@@ -6,7 +6,7 @@ import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
 import com.lixin.capability.digiwin.e10.request.E10DataRequest;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
-import com.lixin.capability.digiwin.e10.response.E10GatewayResponse;
+import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
 import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
@@ -39,13 +39,13 @@ class E10MoGatewayChainTest {
     @Test void workOrderCreateReadConfirmUsesReturnedOpaqueKeysAndExactProtocol() throws Exception {
         try (Fixture f = new Fixture(
                 ok("e10.oapi.wo.data.create", dataBody(), created()),
-                ok("e10.oapi.wo.details.data.read.get", keysBody(), "{\"fixture_detail\":{\"unknown\":[true,null]}}"),
+                ok("e10.oapi.wo.details.data.read.get", keysBody(), "{\"fixture_detail\":{\"unknown\":[true,null]},\"result\":{\"success\":[{}],\"error\":[]}}"),
                 ok("e10.oapi.wo.data.approve", keysBody(), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
-            E10GatewayResponse created = gateway.mo().create(dataRequest());
+            E10BusinessResponse created = gateway.mo().create(dataRequest());
             assertEquals(E10Response.ItemStatus.ALL_SUCCESS, created.getItemStatus());
             E10DataKeysRequest keys = returnedKeys(created);
-            E10GatewayResponse detail = gateway.mo().read(keys);
+            E10BusinessResponse detail = gateway.mo().read(keys);
             assertTrue(detail.getParameter().path("fixture_detail").path("unknown").get(1).isNull());
             assertTrue(gateway.mo().confirm(keys).isSuccess());
             f.verify();
@@ -55,7 +55,7 @@ class E10MoGatewayChainTest {
     @Test void receiptCreateReadConfirmStaysInReceiptServiceType() throws Exception {
         try (Fixture f = new Fixture(
                 ok("e10.oapi.wo.receipt.data.create", dataBody(), created()),
-                ok("e10.oapi.wo.receipt.details.data.read.get", keysBody(), "{\"fixture_detail\":{}}"),
+                ok("e10.oapi.wo.receipt.details.data.read.get", keysBody(), "{\"fixture_detail\":{},\"result\":{\"success\":[{}],\"error\":[]}}"),
                 ok("e10.oapi.wo.receipt.data.approve", keysBody(), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
             E10DataKeysRequest keys = returnedKeys(gateway.moReceipt().create(dataRequest()));
@@ -79,7 +79,7 @@ class E10MoGatewayChainTest {
     @Test void queryRetainsUnknownResponseAndDoesNotAutomaticallyFetchAnotherPage() throws Exception {
         String parameter = "{\"rows\":[{\"fixture_key\":\"opaque-key\"}],\"fixture_count\":200,\"extra\":null}";
         try (Fixture f = new Fixture(ok("e10.oapi.wo.list.data.query.get", queryBody(), parameter))) {
-            E10GatewayResponse response = new OapiMoGateway(f.client).mo().query(queryRequest());
+            E10BusinessResponse response = new OapiMoGateway(f.client).mo().query(queryRequest());
             assertEquals(JSON.readTree(parameter), response.getParameter());
             assertEquals(E10Response.ItemStatus.NOT_APPLICABLE, response.getItemStatus());
             assertEquals(E10Response.ExecutionStatus.SUCCESS, response.getExecutionStatus());
@@ -96,10 +96,8 @@ class E10MoGatewayChainTest {
                     + "\"error\":[{\"fixture_key\":\"failed\"}]},\"extra\":null}";
             Plan plan = new Plan("e10.oapi.wo.data.create", dataBody(), 200, envelope(code, parameter));
             try (Fixture f = new Fixture(plan)) {
-                E10GatewayResponse received = new OapiMoGateway(f.client).mo().create(dataRequest());
-                assertTrue(received.isHttpSuccess());
-                assertFalse(received.requireBusinessResponse().isSuccess());
-                E10Exception e = received.getFailure().get();
+                E10Exception e = assertThrows(E10Exception.class,
+                        () -> new OapiMoGateway(f.client).mo().create(dataRequest()));
                 assertEquals("0".equals(code) ? E10Exception.Reason.RESULT_ERROR : E10Exception.Reason.EXECUTION, e.getReason());
                 E10Response.ExecutionStatus overall = "0".equals(code) ? E10Response.ExecutionStatus.SUCCESS
                         : "-1".equals(code) ? E10Response.ExecutionStatus.FAILURE : E10Response.ExecutionStatus.UNKNOWN;
@@ -117,10 +115,8 @@ class E10MoGatewayChainTest {
 
     @Test void confirmHttpFailureKeepsStatusAndDoesNotRetry() throws Exception {
         try (Fixture f = new Fixture(new Plan("e10.oapi.wo.data.approve", keysBody(), 503, "not-json"))) {
-            E10GatewayResponse received = new OapiMoGateway(f.client).mo().confirm(keysRequest());
-            assertFalse(received.isHttpSuccess());
-            assertFalse(received.getBusinessResponse().isPresent());
-            E10Exception e = received.getFailure().get();
+            E10Exception e = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(f.client).mo().confirm(keysRequest()));
             assertEquals(E10Exception.Reason.HTTP_STATUS, e.getReason());
             assertEquals(Integer.valueOf(503), e.getHttpStatus());
             assertEquals("not-json", e.getRawResponse());
@@ -170,7 +166,7 @@ class E10MoGatewayChainTest {
         return "{\"datas\":[{\"fixture_value\":\"中文\\\"转义\",\"fixture_null\":null}],\"dataExchangeProjectID\":\"fixture-exchange\"}";
     }
 
-    private static E10DataKeysRequest returnedKeys(E10GatewayResponse response) {
+    private static E10DataKeysRequest returnedKeys(E10BusinessResponse response) {
         E10DataKeysRequest request = new E10DataKeysRequest();
         request.setDataKeys(response.getParameter().path("fixture_keys"));
         request.setDataExchangeProjectId("fixture-exchange");

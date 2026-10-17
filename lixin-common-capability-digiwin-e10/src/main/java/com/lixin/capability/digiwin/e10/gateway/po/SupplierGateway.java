@@ -8,81 +8,81 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_PO_SUPPLIER服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_PO_SUPPLIER服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER")
 public final class SupplierGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public SupplierGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 查询供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Query",
             serviceName = "e10.oapi.supplier.list.data.query.get", description = "查询供应商通用信息")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.supplier.list.data.query.get", request);
     }
 
     /** 读取供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Read",
             serviceName = "e10.oapi.supplier.details.data.read.get", description = "读取供应商通用信息")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.details.data.read.get", request);
     }
 
     /** 更新供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Update。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Update",
             serviceName = "e10.oapi.supplier.data.update", description = "更新供应商通用信息")
-    public E10GatewayResponse update(E10DataRequest request) {
+    public E10BusinessResponse update(E10DataRequest request) {
         return executeData("e10.oapi.supplier.data.update", request);
     }
 
     /** 创建供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Create。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Create",
             serviceName = "e10.oapi.supplier.data.create", description = "创建供应商通用信息")
-    public E10GatewayResponse create(E10DataRequest request) {
+    public E10BusinessResponse create(E10DataRequest request) {
         return executeData("e10.oapi.supplier.data.create", request);
     }
 
     /** 删除供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Delete",
             serviceName = "e10.oapi.supplier.data.delete", description = "删除供应商通用信息")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.data.delete", request);
     }
 
     /** 确认核准供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作ReqApproval。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqApproval",
             serviceName = "e10.oapi.supplier.data.approval", description = "确认核准供应商通用信息")
-    public E10GatewayResponse reqApproval(E10DataKeysRequest request) {
+    public E10BusinessResponse reqApproval(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.data.approval", request);
     }
 
     /** 确认未核准供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作ReqUnApproval。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqUnApproval",
             serviceName = "e10.oapi.supplier.data.unapproval", description = "确认未核准供应商通用信息")
-    public E10GatewayResponse reqUnApproval(E10DataKeysRequest request) {
+    public E10BusinessResponse reqUnApproval(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.data.unapproval", request);
     }
 
     /** 确认不准交易供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作ReqVoid。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqVoid",
             serviceName = "e10.oapi.supplier.data.void", description = "确认不准交易供应商通用信息")
-    public E10GatewayResponse reqVoid(E10DataKeysRequest request) {
+    public E10BusinessResponse reqVoid(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.data.void", request);
     }
 

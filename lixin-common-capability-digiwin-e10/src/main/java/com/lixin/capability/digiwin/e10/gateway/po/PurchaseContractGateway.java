@@ -8,63 +8,63 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_PO_PURCHASE_CONTRACT服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_PO_PURCHASE_CONTRACT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT")
 public final class PurchaseContractGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public PurchaseContractGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Confirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Confirm",
             serviceName = "e10.oapi.purchase.contract.data.approve", description = "审核采购合同")
-    public E10GatewayResponse confirm(E10DataKeysRequest request) {
+    public E10BusinessResponse confirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.purchase.contract.data.approve", request);
     }
 
     /** 撤销审核采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作DisConfirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "DisConfirm",
             serviceName = "e10.oapi.purchase.contract.data.disapprove", description = "撤销审核采购合同")
-    public E10GatewayResponse disConfirm(E10DataKeysRequest request) {
+    public E10BusinessResponse disConfirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.purchase.contract.data.disapprove", request);
     }
 
     /** 删除采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Delete",
             serviceName = "e10.oapi.purchase.contract.data..delete", description = "删除采购合同")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.purchase.contract.data..delete", request);
     }
 
     /** 查询采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Query",
             serviceName = "e10.oapi.purchase.contract.list.data.query.get", description = "查询采购合同")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.purchase.contract.list.data.query.get", request);
     }
 
     /** 读取采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Read",
             serviceName = "e10.oapi.purchase.contract.details.data.read.get", description = "读取采购合同")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.purchase.contract.details.data.read.get", request);
     }
 
     /** 作废采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Void。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Void",
             serviceName = "e10.oapi.purchase.contract.data.invalid", description = "作废采购合同")
-    public E10GatewayResponse voidOperation(E10DataKeysRequest request) {
+    public E10BusinessResponse voidOperation(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.purchase.contract.data.invalid", request);
     }
 

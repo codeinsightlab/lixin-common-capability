@@ -164,3 +164,101 @@ Java 8 / Maven 离线验证记录：
 修改文件：E10Gateway、E10GatewayResponse、E10ItemQueryResponse；新增E10BusinessResponse/E10ItemBusinessResponse；调整E10GatewayResponseTest和E10MoGatewayChainTest；新增E10GatewayLayeredResponseTest（9项）；生成器及211个服务类型Gateway只同步响应注释；README、E10 Skill、AGENTS同步新返回语义。本报告追加本节，未修改ktg-mes、数据库或其他能力实现。
 
 分层专项、模块与全量回归均为Java 8本地验证：模块126/126，reactor333/333，package通过，生成一致性及diff检查通过。本节计数记录公共操作模型加入前的时间点；后续公共契约增量与最终计数见[公共契约报告](digiwin-e10-oapi-common-contract-implementation.md)。没有新增ERP请求。
+
+## 10. 2026-10-17 追加：按IntegrationObjects生成OAPI_MO
+
+### 10.1 范围、来源与验收结论
+
+用户授权“执行生成mo”。本次将OAPI_MO的定义生成接入已有Gateway体系，保持`OapiMoGateway → 类型Gateway → 操作`，没有新增ERP调用，没有执行真实创建、更新、审核、删除或撤销。
+
+定义主来源为`docs/contracts/digiwin-e10/source/IntegrationObjects.zip`（SHA-256 `7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8`），读取已按类型展开的DCXML定义。服务索引、源包哈希及CSV/JSON摘要必须一致；真实只读观察仅补充运行表示和6个sys_MainId字段。
+
+**GO：MO定义生成与离线合同验收。不是全部真实ERP接口验收。** 11类型/68操作均有入口，11类Query、57个非Query操作均接入项目响应视图；57个类型化Request、75个请求数据/定位键DTO、76个响应数据/明细DTO按项目分开。Query包含1040个定义列与6个观察扩展。请求/响应字段出现次数分别324/1258（包含明细集合及不同项目重复字段，不是唯一字段数）。未知JSON表示仍保留JsonNode，不能宣称所有字段均有已确认的强标量类型。
+
+| 服务类型 | 操作数 | Query DTO | 交换契约容器 |
+| --- | ---: | --- | --- |
+| OAPI_MO_ISSUE_RECEIPT | 8 | IssueReceiptQueryRow (95字段) | IssueReceiptContract |
+| OAPI_MO_ISSUE_RECEIPT_REQ | 8 | IssueReceiptReqQueryRow (81字段) | IssueReceiptReqContract |
+| OAPI_MO_MATERIAL_SHIFT | 6 | MaterialShiftQueryRow (113字段) | MaterialShiftContract |
+| OAPI_MO_MFG_QC_RESULT | 6 | MfgQcResultQueryRow (47字段) | MfgQcResultContract |
+| OAPI_MO_MO | 8 | MoQueryRow (131字段) | MoContract |
+| OAPI_MO_MO_CHANGE | 6 | MoChangeQueryRow (121字段) | MoChangeContract |
+| OAPI_MO_MO_RECEIPT | 7 | MoReceiptQueryRow (74字段) | MoReceiptContract |
+| OAPI_MO_MO_RECEIPT_REQUISTION | 6 | MoReceiptRequistionQueryRow (92字段) | MoReceiptRequistionContract |
+| OAPI_MO_MO_RECEIPT_TO_ISSUE | 5 | MoReceiptToIssueQueryRow (134字段) | MoReceiptToIssueContract |
+| OAPI_MO_MO_SPLIT | 2 | MoSplitQueryRow (70字段) | MoSplitContract |
+| OAPI_MO_SF_DATA_COLLECT | 6 | SfDataCollectQueryRow (88字段) | SfDataCollectContract |
+
+### 10.2 请求、响应与错误行为
+
+- 请求公共参数继续继承Base，Query仍用E10QueryRequest。交换DTO按操作/方向/Path区分；Create白名单不等同必填，不用Read全部字段反推Create。
+- `contract.mo.XxxContract.OperationRequest`继承原E10DataRequest或E10DataKeysRequest；setRecords/setKeys对DTO取JSON快照。调用方显式设置项目ID；生成的`*_PROJECT_ID`仅为常量，不自动注入。
+- Java属性驼峰，注解精确保留Alias。datas按交换Alias，Update单独收录定位器字段；data_keys按定位器内部属性生成，不和响应Alias混淆。复合键的真实绑定仍待测试环境确认。
+- Query明确Decimal/Int32/Boolean映射BigDecimal/BigInteger/Boolean，其余只在有运行表示证据时收窄；无证据字段保留JsonNode。修正MoQueryRow原先5个BigInteger数量getter为BigDecimal：woBatchQty、stockInApplicationQty、stockInQty、scrapQty、damageQty。
+- 交换字段标量保留JsonNode，不把字符串数字、布尔字符串或日期擅自规范化。嵌套集合只按实际项目Path与PropertyMappings连接。
+- 非Query返回E10OperationGatewayResponse，仍先判断HTTP再进入E10OperationBusinessResponse。execution失败/部分成功正常返回，原getFailure/parameter/execution/状态不变。
+- getSuccessRecords显式提取result.success的单项为项目响应数据；不根据整体失败删掉已有成功项，不自动猜success[].data包装。缺失/null为Optional.empty；空数组为存在的空列表，原节点始终保留。结果结构错误或项目明细类型不符时抛PROTOCOL，保留HTTP、完整原文、原响应和cause。
+- getErrors通过公共E10ItemError保留完整error数组及message/data/stack；error.data不强制复用成功DTO。未知字段、缺失/null和原始执行码均保留。
+- 普通业务状态读取不触发操作数据映射；只有显式提取项目数据时校验项目结构。基础Client的严格JSON/result验证仍先执行，两个空分类数组等既有PROTOCOL规则不放宽。
+- 响应记录及列表只读，原始节点读出复制；序列化返回原始对象，不增加null字段、不丢未知字段。可变Request/数据DTO仍不能在快照或调用期间并发修改；共享Gateway/Client不新增可变请求状态。
+- 通用execute、HTTP错误优先级、正文超限abort、连接池、超时与结果未知分类、无自动重试/重定向/Token策略均未改变。
+
+### 10.3 未闭合边界与兼容性
+
+1. SF_DATA_COLLECT Read的`SF_DATA_COLLECT_D.SHIFT_STAFFS_BY_OP_REPORT`及`SF_DATA_COLLECT_D.SF_DATA_COLLECT_SD`没有父级外部Alias，不生成猜测的集合字段，清单标`unbound=true`；保留完整原始对象。它们的字段白名单也未给出，不能声称已经建立完整内部字段模型。
+2. MO_RECEIPT Read的Alias `is_generate_org_ledger_entry `在原定义中带尾随空格，JsonProperty原样保存，未自动trim；真实部署是否一致需核对。
+3. MO_CHANGE、SF_DATA_COLLECT、MFG_QC_RESULT、MO_SPLIT保留复合定位属性；包中内部键与交换Alias都可确认，真实data_keys绑定、日期/数字表示及Update定位绑定仍需官方说明或测试环境确认，不能称为已联调成功。
+4. 原始实体基类不完全随包提供；业务必填、枚举、权限、缺省行为、并发/批量原子性、服务程序集处理与实际目标版本不能由生成器补猜。Create成功、Read成功及真实写入仍需按用户授权另行验收。
+5. 57个非Query及原先5个通用Query返回类型改为类型化子类，赋值到E10GatewayResponse的源码仍可编译，但JVM返回描述符变化，旧二进制调用方必须重新编译；5个数量getter返回BigDecimal也需适配。E10DataRequest/E10DataKeysRequest移除final以允许生成子类。其他分组不改变返回契约。
+6. 类型化Request是便利入口，不替代ERP业务校验；原JsonNode入口保留，用于已核实但未闭合的字段/表示，不能当作猜测协议的许可。
+
+### 10.4 文件清单与职责
+
+生产代码根目录`lixin-common-capability-digiwin-e10/src/main/java/com/lixin/capability/digiwin/e10/`：
+
+- `E10Gateway.java`：增加类型化键/数据响应适配，不改HTTP传输。
+- `E10OperationResult.java`：新增mapSuccess显式映射，保留原始结果与错误分类。
+- `request/E10DataRequest.java`、`request/E10DataKeysRequest.java`：允许类型化子类。
+- `response/E10ObservedRecord.java`：原始对象序列化及只读明细映射；DTO与原始结构保持一致。
+- 新增`response/E10OperationBusinessResponse.java`、`response/E10OperationGatewayResponse.java`。
+- 上表11个`gateway/mo/*Gateway.java`：Query/交换响应类型适配（类型名去OAPI_MO_转驼峰加Gateway）。
+- 上表11个`response/mo/*QueryRow.java`：5类新增，6类以完整DCXML列重生成。
+- 上表11个`contract/mo/*Contract.java`：新增各项目Request、输入、定位键、响应和明细，函数/字段注释保留来源和未知边界。
+
+测试：新增`src/test/java/com/lixin/capability/digiwin/e10/E10MoDcxmlContractTest.java`（12项）；调整`E10MoObservedResponseTest.java`，历史273个已观察字段必须仍存在，允许DCXML新增列。
+
+生成与资料文件：
+
+- `scripts/generate-e10-gateways.py`：MO改用主定义，保留其他分组catalog入口；--check包含契约清单校验。
+- `scripts/e10_mo_contracts.py`：新增离线MO定义帮助器，不执行公式、程序集或网络。
+- `scripts/e10-mo-generated-contracts.json`：新增逐类/项目/方向/路径/字段清单，标出未绑定路径。
+- `.gitignore`：原scripts全忽略规则为六个E10离线工具/脱敏输入开窄例外，保证生成可复现；不执行git add。
+- 既有但被忽略的`generate-e10-gateways.py`、`import-e10-integration-objects.py`、`e10-mo-read-observed-schema.json`、`e10-item-response-fields.json`随例外可被纳入版本控制；只对前者及新增文件作本轮实现修改，其余原内容未修改。
+
+文档：README新增“OAPI_MO生成契约与使用约束”，同步当前支持范围/兼容性；`skills/digiwin-e10-client-usage-skill.md`同步同一API/异常/数据模型；`docs/contracts/digiwin-e10/README.md`追加Java生成入口与边界；本报告追加第10节；`docs/reviews/digiwin-e10-integration-objects-review.md`保留原审查结论并追加第10节更新实现状态。
+
+没有修改业务系统代码、ktg-mes、POM依赖、数据库或部署配置。开始时仅压缩包分析报告未跟踪，保留其已有内容；没有reset、暂存、提交、推送或打tag。
+
+### 10.5 Java 8离线验证
+
+环境为Amazon Corretto 1.8.0_504 / Maven 3.9.10；设置E10_IT_ENABLED=false、E10_MO_IT_ENABLED=false、WXPUSHER_REAL_TEST=false。普通test不选择真实IT。
+
+| 命令 | 最终结果 |
+| --- | --- |
+| `mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10MoDcxmlContractTest,E10MoObservedResponseTest test` | 专项18/18通过，新增12项 |
+| `mvn -o -q -pl lixin-common-capability-digiwin-e10 test -Dsurefire.forkedProcessTimeoutInSeconds=120` | E10模块157/157，零失败/错误/跳过 |
+| `mvn -o -q clean test -Dsurefire.forkedProcessTimeoutInSeconds=120` | 首轮reactor364/364通过 |
+| `mvn -o -q test -Dsurefire.forkedProcessTimeoutInSeconds=120` | 最终实现（含Update定位分离与二级明细）reactor364/364通过 |
+| `mvn -o -q -pl lixin-common-capability-digiwin-e10 package -Dsurefire.forkedProcessTimeoutInSeconds=120` | 独立模块package通过，157项再次通过 |
+| `mvn -o -pl lixin-common-capability-digiwin-e10 dependency:tree -Dscope=runtime` | 通过；HttpClient4.5.14/HttpCore4.4.16、Jackson2.13.5、SLF4J1.7.36，无Spring/数据库/Token依赖 |
+| `python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check` | 原ZIP、索引与规范化定义一致 |
+| `python3 scripts/generate-e10-gateways.py --check` | 18组/1022入口及MO契约生成一致 |
+| `git diff --check` | 通过；新增源码/脚本另检尾随空白 |
+
+新增合同测试直接读取原ZIP的QueryProjectContainer/DataExchangeProjectContainer，独立比较所有列、类型、57项目方向白名单、定位字段和父子Alias，未仅以生成清单自证。包含7个Create DTO的纯离线序列化、27根字段+3集合、复合定位键、5数量小数精度、二级响应明细、原Alias空格、缺失/null/空数组、整体失败与部分成功、HTTP失败与映射畸形。并发合同用4个工作线程、4个Server线程、最多68个请求/30秒；新增专项总共76个回环请求，全部关闭Client/Server/线程池。既有1022路由、正文慢速超限废弃连接、HTTP错误优先级与UNKNOWN回归也通过。
+
+本次所有数据为定义或合成fixture；真实ERP请求为0。模块打包和回归不构成协议版本、业务必填或真实写入验收。独立JAR包含497个class，逐个检查major version均为52（Java 8）；未打包DCXML解析工具、原始ZIP或生成资料。
+
+### 10.6 回滚与后续
+
+若回滚，仅恢复本节列出的本轮增量；保留既有压缩包审查内容与用户其他工作，不执行全仓reset。无数据迁移、真实外部副作用或发布动作。下一阶段先确认上述未闭合协议，再按用户明确授权安排逐项联调；不得自动执行生成器中列出的写操作。

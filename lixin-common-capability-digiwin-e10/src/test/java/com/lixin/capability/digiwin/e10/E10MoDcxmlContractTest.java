@@ -1,0 +1,392 @@
+package com.lixin.capability.digiwin.e10;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.lixin.capability.digiwin.e10.contract.mo.*;
+import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
+import com.lixin.capability.digiwin.e10.gateway.E10OapiOperation;
+import com.lixin.capability.digiwin.e10.request.*;
+import com.lixin.capability.digiwin.e10.response.*;
+import com.lixin.capability.digiwin.e10.response.mo.MoQueryRow;
+import com.sun.net.httpserver.HttpServer;
+import org.junit.jupiter.api.Test;
+import org.w3c.dom.*;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.InputStream;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import java.util.zip.ZipFile;
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Original ZIP contract tests + bounded loopback fixtures; zero ERP calls and zero business side effects. */
+class E10MoDcxmlContractTest {
+    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final String PKG = "com.lixin.capability.digiwin.e10.";
+    private static Path base() { return E10GatewayCatalogTest.root().resolve("docs/contracts/digiwin-e10"); }
+    private static JsonNode manifest() throws Exception {
+        return JSON.readTree(E10GatewayCatalogTest.root().resolve("scripts/e10-mo-generated-contracts.json").toFile());
+    }
+
+    @Test void everyQueryColumnMatchesOriginalZipIncludingHiddenColumnsAndDecimalTypes() throws Exception {
+        int types = 0, columns = 0, decimals = 0;
+        try (ZipFile zip = new ZipFile(base().resolve("source/IntegrationObjects.zip").toFile())) {
+            StringBuilder sha = new StringBuilder();
+            for (byte b : MessageDigest.getInstance("SHA-256").digest(java.nio.file.Files.readAllBytes(base().resolve("source/IntegrationObjects.zip"))))
+                sha.append(String.format("%02x", b & 255));
+            assertEquals(manifest().path("sourceSha256").asText(), sha.toString());
+            for (JsonNode type : manifest().path("types")) {
+                Document doc = xml(zip, type.path("type").asText(), "QueryProjectContainer.dcxml");
+                Class<?> cls = Class.forName(PKG + "response.mo." + type.path("queryClass").asText());
+                Map<String, Field> actual = fields(cls);
+                Set<String> aliases = new HashSet<>();
+                for (Element col : all(doc.getDocumentElement(), "QueryViewColumn")) {
+                    String alias = text(col, "Alias");
+                    assertTrue(aliases.add(alias)); columns++;
+                    Field field = actual.get(alias);
+                    assertNotNull(field, type.path("type").asText() + "/" + alias);
+                    switch (text(col, "DataType")) {
+                        case "Decimal": assertEquals(BigDecimal.class, field.getType()); decimals++; break;
+                        case "Int32": assertEquals(BigInteger.class, field.getType()); break;
+                        case "Boolean": assertEquals(Boolean.class, field.getType()); break;
+                        default: break; // No unsupported scalar type inferred from absent metadata.
+                    }
+                }
+                actual.remove("sys_MainId"); // Explicit runtime supplement, not a DCXML column.
+                assertEquals(aliases, actual.keySet()); types++;
+            }
+        }
+        assertEquals(11, types); assertEquals(1040, columns); assertEquals(191, decimals);
+    }
+
+    @Test void all57ExchangeProjectsAndEveryDeclaredDirectionMatchOriginalXmlWhitelistsAndCollectionAliases() throws Exception {
+        int operations = 0, unresolvedPaths = 0;
+        try (ZipFile zip = new ZipFile(base().resolve("source/IntegrationObjects.zip").toFile())) {
+            for (JsonNode type : manifest().path("types")) {
+                Document doc = xml(zip, type.path("type").asText(), "DataExchangeProjectContainer.dcxml");
+                Map<String, Element> infos = new HashMap<>(), projects = new HashMap<>();
+                for (Element info : all(doc.getDocumentElement(), "DataExchangeInfo")) infos.put(text(info, "Path"), info);
+                for (Element p : all(doc.getDocumentElement(), "DataExchangeProject")) projects.put(text(p, "Id"), p);
+                String clsPrefix = PKG + "contract.mo." + type.path("contractClass").asText() + "$";
+                for (JsonNode operation : type.path("operations")) {
+                    Element project = projects.get(operation.path("projectId").asText()); assertNotNull(project);
+                    for (String direction : Arrays.asList("request", "response")) {
+                        String xmlDirection = direction.equals("request") ? "Request" : "Response";
+                        for (JsonNode node : operation.path(direction)) {
+                            String path = node.path("path").asText();
+                            Element item = null;
+                            for (Element candidate : all(project, "DataExchangeProjectItem"))
+                                if (text(candidate, "Path").equals(path)) item = candidate;
+                            assertNotNull(item);
+                            Element wrapper = child(item, xmlDirection);
+                            Element config = wrapper == null ? null : child(wrapper, xmlDirection);
+                            assertNotNull(config);
+                            String props = text(config, "Properties");
+                            boolean request = direction.equals("request");
+                            boolean locator = request && operation.path("keyMode").asBoolean();
+                            Element info = infos.get(path); assertNotNull(info);
+                            Map<String, String> mapping = mappings(info);
+                            String locatorProps = "";
+                            if (request) {
+                                Element locators = child(info, "DataLocators");
+                                Element loc = locators == null ? null : child(locators, text(config, "DataLocator"));
+                                locatorProps = loc == null ? "" : text(loc, "Properties");
+                            }
+                            if (request && (locator || props.isEmpty())) props = locatorProps;
+                            Set<String> expected = new HashSet<>();
+                            if (!props.isEmpty()) for (String property : props.split(","))
+                                assertTrue(expected.add(locator ? property : mapping.get(property)), "duplicate field in XML");
+                            if (request && !locator && operation.path("operation").asText().equals("Update") && !locatorProps.isEmpty())
+                                for (String property : locatorProps.split(",")) expected.add(mapping.get(property));
+                            for (JsonNode other : operation.path(direction)) {
+                                String childPath = other.path("path").asText();
+                                if (childPath.isEmpty()) continue;
+                                int dot = childPath.lastIndexOf('.');
+                                String parent = dot < 0 ? "" : childPath.substring(0, dot);
+                                if (!path.equals(parent)) continue;
+                                String property = dot < 0 ? childPath : childPath.substring(dot + 1);
+                                String alias = mapping.get(property);
+                                if (alias == null) { assertTrue(other.path("unbound").asBoolean()); unresolvedPaths++; }
+                                else expected.add(alias);
+                            }
+                            assertEquals(expected, fields(Class.forName(clsPrefix + node.path("className").asText())).keySet(),
+                                    type.path("type").asText() + "/" + operation.path("operation").asText() + "/" + direction + "/" + path);
+                        }
+                    }
+                    operations++;
+                }
+            }
+        }
+        assertEquals(57, operations); assertEquals(2, unresolvedPaths);
+    }
+
+    @Test void allSevenCreateDtosSerializeExactDefinedFieldsAndSnapshotNestedInputs() throws Exception {
+        int count = 0;
+        for (JsonNode type : manifest().path("types")) for (JsonNode operation : type.path("operations")) {
+            if (!"Create".equals(operation.path("operation").asText())) continue;
+            String prefix = PKG + "contract.mo." + type.path("contractClass").asText() + "$";
+            Map<String, JsonNode> nodes = new HashMap<>();
+            for (JsonNode node : operation.path("request")) nodes.put(node.path("path").asText(), node);
+            Object data = synthetic(prefix, nodes.get(""), nodes);
+            JsonNode before = JSON.valueToTree(data);
+            E10DataRequest request = (E10DataRequest) Class.forName(prefix + "CreateRequest").newInstance();
+            request.getClass().getMethod("setRecords", List.class).invoke(request, Collections.singletonList(data));
+            assertEquals(before, JSON.valueToTree(request).path("datas").get(0));
+            assertFalse(JSON.valueToTree(request).has("dataExchangeProjectID"), "No unverified defaults injected");
+            for (Field field : data.getClass().getDeclaredFields()) if (field.getType() == JsonNode.class)
+                data.getClass().getMethod("set" + cap(field.getName()), JsonNode.class).invoke(data, JSON.nullNode());
+            assertEquals(before, request.getDatas().get(0));
+            ObjectNode copy = (ObjectNode) request.getDatas().get(0); copy.removeAll();
+            assertEquals(before, request.getDatas().get(0)); count++;
+        }
+        assertEquals(7, count);
+    }
+
+    @Test void moCreateKeeps27RootInputsSeparateFromResponseKeyAndNestedDetailAliases() throws Exception {
+        MoContract.CreateData data = new MoContract.CreateData();
+        data.setPlanQty(JSON.getNodeFactory().textNode("12.50")); // String numeric representation is preserved.
+        data.setIsEmergency(JSON.getNodeFactory().textNode("False"));
+        MoContract.CreateDataMoD detail = new MoContract.CreateDataMoD();
+        detail.setItemNo(JSON.getNodeFactory().textNode("fixture"));
+        data.setWoDetail(Collections.singletonList(detail));
+        MoContract.CreateRequest request = new MoContract.CreateRequest();
+        request.setRecords(Collections.singletonList(data));
+        JsonNode body = JSON.valueToTree(request);
+        assertEquals("12.50", body.path("datas").get(0).path("plan_qty").textValue());
+        assertEquals("False", body.path("datas").get(0).path("is_emergency").textValue());
+        assertEquals("fixture", body.path("datas").get(0).path("wo_detail").get(0).path("item_no").asText());
+        assertFalse(body.toString().contains("planQty"));
+        assertEquals(30, fields(MoContract.CreateData.class).size()); // 27 scalars + 3 defined collections.
+        assertFalse(fields(MoContract.CreateData.class).containsKey("doc_no"));
+        assertEquals(Collections.singleton("doc_no"), fields(MoContract.CreateResponseData.class).keySet());
+    }
+
+    @Test void compositeLocatorKeysAreNotCollapsedIntoSingleDocNoOrExchangeAliases() throws Exception {
+        assertEquals(new HashSet<>(Arrays.asList("MO_ID_DOC_NO", "CHANGE_VERSION")), fields(MoChangeContract.ReadKey.class).keySet());
+        assertEquals(new HashSet<>(Arrays.asList("MO_ID_DOC_NO", "SPLIT_SEQ")), fields(MoSplitContract.ReadKey.class).keySet());
+        assertEquals(5, fields(SfDataCollectContract.ReadKey.class).size());
+        assertEquals(2, fields(MfgQcResultContract.ReadKey.class).size());
+        MoChangeContract.ReadKey key = new MoChangeContract.ReadKey();
+        key.setMoIdDocNo(JSON.getNodeFactory().textNode("fixture"));
+        key.setChangeVersion(JSON.getNodeFactory().numberNode(3));
+        MoChangeContract.ReadRequest request = new MoChangeContract.ReadRequest();
+        request.setKeys(Collections.singletonList(key));
+        JsonNode sent = JSON.valueToTree(request).path("data_keys").get(0);
+        assertEquals("fixture", sent.path("MO_ID_DOC_NO").asText()); assertEquals(3, sent.path("CHANGE_VERSION").intValue());
+        assertFalse(sent.has("doc_no")); // Declaration test only; composite wire binding still needs ERP validation.
+    }
+
+    @Test void fivePreviouslyNarrowedMoQuantitiesAcceptFractionalValues() throws Exception {
+        ObjectNode row = JSON.createObjectNode();
+        for (String alias : Arrays.asList("wo_batch_qty", "stock_in_application_qty", "stock_in_qty", "scrap_qty", "damage_qty"))
+            row.put(alias, new BigDecimal("12345678901234567890.12345"));
+        MoQueryRow model = MoQueryRow.from(row);
+        assertEquals(new BigDecimal("12345678901234567890.12345"), model.getStockInQty());
+        assertEquals(row, model.getSource()); assertEquals(row, JSON.valueToTree(model));
+    }
+
+    @Test void all68TypedGatewayRoutesWorkWithBoundedConcurrentLoopbackCalls() throws Exception {
+        AtomicInteger hits = new AtomicInteger();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        ExecutorService handlers = Executors.newFixedThreadPool(4), workers = Executors.newFixedThreadPool(4);
+        server.setExecutor(handlers);
+        server.createContext("/fixture", exchange -> {
+            try {
+                JsonNode header = JSON.readTree(exchange.getRequestHeaders().getFirst("digi-service"));
+                JsonNode parameter = JSON.readTree(exchange.getRequestBody()).path("std_data").path("parameter");
+                ObjectNode result = JSON.createObjectNode();
+                if (parameter.has("page_size")) result.putArray("rows").addObject().put("fixture_unknown", true);
+                else result.putObject("result").putArray("success").addObject().put("fixture_unknown", true);
+                result.put("service_echo", header.path("name").asText());
+                byte[] bytes = envelope("0", JSON.writeValueAsString(result)).getBytes(StandardCharsets.UTF_8);
+                hits.incrementAndGet(); exchange.sendResponseHeaders(200, bytes.length); exchange.getResponseBody().write(bytes);
+            } finally { exchange.close(); }
+        });
+        server.start();
+        try (E10OapiClient client = client(server)) {
+            OapiMoGateway root = new OapiMoGateway(client);
+            List<Callable<Void>> tasks = new ArrayList<>();
+            for (Method accessor : OapiMoGateway.class.getDeclaredMethods()) {
+                Object gateway = accessor.invoke(root);
+                for (Method method : gateway.getClass().getDeclaredMethods()) {
+                    E10OapiOperation op = method.getAnnotation(E10OapiOperation.class); assertNotNull(op);
+                    tasks.add(() -> {
+                        E10BaseRequest request;
+                        if (op.operation().equals("Query")) {
+                            E10QueryRequest query = new E10QueryRequest(); query.setPageSize(1); request = query;
+                        } else {
+                            String contract = null;
+                            for (JsonNode t : manifest().path("types")) if (op.type().equals(t.path("type").asText())) contract = t.path("contractClass").asText();
+                            request = (E10BaseRequest) Class.forName(PKG + "contract.mo." + contract + "$" + op.operation() + "Request").newInstance();
+                        }
+                        E10BusinessResponse outer = (E10BusinessResponse) method.invoke(gateway, request);
+                        assertTrue(outer.isSuccess());
+                        assertEquals(op.serviceName(), outer.getParameter().path("service_echo").asText());
+                        if (op.operation().equals("Query")) {
+                            E10QueryBusinessResponse<?> query = (E10QueryBusinessResponse<?>) outer;
+                            assertEquals(1, query.getRows().size());
+                            assertTrue(((E10ObservedRecord) query.getRows().get(0)).getSource().path("fixture_unknown").booleanValue());
+                        } else {
+                            E10OperationBusinessResponse<?> operation = (E10OperationBusinessResponse<?>) outer;
+                            List<?> records = operation.getRecords();
+                            assertEquals(1, records.size()); assertTrue(((E10ObservedRecord) records.get(0)).getSource().path("fixture_unknown").booleanValue());
+                            assertThrows(UnsupportedOperationException.class, records::clear);
+                        }
+                        return null;
+                    });
+                }
+            }
+            assertEquals(68, tasks.size());
+            for (Future<Void> result : workers.invokeAll(tasks, 30, TimeUnit.SECONDS)) result.get();
+            assertEquals(68, hits.get());
+        } finally {
+            workers.shutdownNow(); server.stop(0); handlers.shutdownNow();
+            assertTrue(workers.awaitTermination(5, TimeUnit.SECONDS)); assertTrue(handlers.awaitTermination(5, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test void overallFailureAndPartialSuccessRemainReadableWithoutParsingExceptionText() throws Exception {
+        for (String code : Arrays.asList("0", "-1")) local(200, envelope(code,
+                "{\"result\":{\"success\":[{\"doc_no\":\"fixture\",\"unknown\":null}],\"error\":[{\"message\":\"fixture\",\"data\":{\"plan_qty\":\"0\"},\"stack\":\"fixture\"}]}}"), client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().create(new MoContract.CreateRequest()));
+            E10OperationResult result = E10OperationResult.from(error.getResponse());
+            assertFalse(result.isSuccess()); assertEquals(E10Response.ItemStatus.PARTIAL_SUCCESS, result.getItemStatus());
+            assertEquals(code.equals("0") ? E10Response.ExecutionStatus.SUCCESS : E10Response.ExecutionStatus.FAILURE, result.getExecutionStatus());
+            assertEquals("fixture", result.mapSuccess(MoContract.CreateResponseData::from).get().get(0).getDocNo().textValue());
+            assertEquals("0", result.getErrors().get().get(0).getData().path("plan_qty").textValue());
+            assertEquals(1, result.getSuccess().size());
+        });
+    }
+
+    @Test void typedReadParsesNestedSecondLevelDetailsAndRetainsUnknownAndStringNumbers() throws Exception {
+        JsonNode node = JSON.readTree("{\"wo_quality_inspection_detail\":[{\"wo_quality_inspection_sd\":[{\"fixture\":true}]}],\"unknown\":null}");
+        MfgQcResultContract.ReadResponseData row = MfgQcResultContract.ReadResponseData.from(node);
+        assertEquals(node, row.getSource()); assertEquals(node, JSON.valueToTree(row));
+        assertTrue(row.getWoQualityInspectionDetail().get(0).getWoQualityInspectionSd().get(0).getSource().path("fixture").asBoolean());
+        MoReceiptContract.ReadResponseData receipt = MoReceiptContract.ReadResponseData.from(
+                JSON.readTree("{\"is_generate_org_ledger_entry \":\"False\"}"));
+        assertEquals("False", receipt.getIsGenerateOrgLedgerEntry().textValue());
+        assertTrue(JSON.valueToTree(receipt).has("is_generate_org_ledger_entry "));
+        MoContract.ReadResponseData mo = MoContract.ReadResponseData.from(JSON.readTree("{\"plan_qty\":\"0\",\"wo_detail\":[{\"required_qty\":\"1.25\"}]}"));
+        assertEquals("0", mo.getPlanQty().textValue());
+        assertEquals("1.25", mo.getWoDetail().get(0).getRequiredQty().textValue());
+        assertThrows(UnsupportedOperationException.class, () -> mo.getWoDetail().clear());
+        ((ObjectNode) mo.getWoDetail().get(0).getSource()).removeAll();
+        assertEquals("1.25", mo.getWoDetail().get(0).getRequiredQty().textValue());
+    }
+
+    @Test void explicitMalformedSuccessViewThrowsProtocolPreservingHttpAndRawResponse() throws Exception {
+        local(200, envelope("0", "{\"result\":{\"success\":[{\"wo_detail\":{}}],\"error\":[]}}"), client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().read(new MoContract.ReadRequest()));
+            assertEquals(E10Exception.Reason.PROTOCOL, error.getReason()); assertEquals(200, error.getHttpStatus().intValue());
+            assertNotNull(error.getResponse()); assertNotNull(error.getRawResponse()); assertNotNull(error.getCause());
+        });
+    }
+
+    @Test void noResultDoesNotBecomeFakeEmptyOperationSuccess() throws Exception {
+        local(200, envelope("0", "{}"), client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().create(new MoContract.CreateRequest()));
+            assertEquals(E10Exception.Reason.PROTOCOL, error.getReason()); assertNotNull(error.getResponse());
+        });
+    }
+
+    @Test void optionalSuccessKeepsMissingNullAndEmptyDistinctInBusinessException() throws Exception {
+        for (String result : Arrays.asList("{\"error\":[{}]}", "{\"success\":null,\"error\":[{}]}", "{\"success\":[],\"error\":[{}]}")) local(200, envelope("0", "{\"result\":" + result + "}"), client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().create(new MoContract.CreateRequest()));
+            assertEquals(E10Exception.Reason.RESULT_ERROR, error.getReason());
+            E10OperationResult data = E10OperationResult.from(error.getResponse());
+            JsonNode original = data.getSuccess();
+            assertEquals(original.isArray(), data.mapSuccess(MoContract.CreateResponseData::from).isPresent());
+            assertEquals(E10Response.ItemStatus.ALL_FAILED, data.getItemStatus()); assertFalse(data.isSuccess());
+        });
+        local(503, "not-json", client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().read(new MoContract.ReadRequest()));
+            assertEquals(E10Exception.Reason.HTTP_STATUS, error.getReason()); assertNull(error.getResponse());
+        });
+    }
+
+    private static Object synthetic(String prefix, JsonNode node, Map<String, JsonNode> nodes) throws Exception {
+        Object value = Class.forName(prefix + node.path("className").asText()).newInstance();
+        for (JsonNode f : node.path("fields")) {
+            String method = "set" + cap(f.path("name").asText());
+            if (f.has("childPath")) value.getClass().getMethod(method, List.class).invoke(value,
+                    Collections.singletonList(synthetic(prefix, nodes.get(f.path("childPath").asText()), nodes)));
+            else value.getClass().getMethod(method, JsonNode.class).invoke(value, JSON.getNodeFactory().textNode("fixture中文"));
+        }
+        return value;
+    }
+    private static Map<String, Field> fields(Class<?> cls) {
+        Map<String, Field> result = new HashMap<>();
+        for (Field f : cls.getDeclaredFields()) {
+            JsonProperty prop = f.getAnnotation(JsonProperty.class); assertNotNull(prop);
+            assertTrue(f.getName().matches("[a-z][A-Za-z0-9]*")); assertNull(result.put(prop.value(), f));
+        }
+        return result;
+    }
+    private static String cap(String name) { return name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1); }
+    private static Document xml(ZipFile zip, String type, String file) throws Exception {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance(); factory.setNamespaceAware(true);
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        try (InputStream in = zip.getInputStream(zip.getEntry("IntegrationObjects/" + type + "/" + file))) {
+            return factory.newDocumentBuilder().parse(in);
+        }
+    }
+    private static List<Element> all(Element parent, String name) {
+        List<Element> result = new ArrayList<>(); NodeList list = parent.getElementsByTagNameNS("*", name);
+        for (int i = 0; i < list.getLength(); i++) result.add((Element) list.item(i)); return result;
+    }
+    private static Element child(Element parent, String name) {
+        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element && name.equals(n.getLocalName())) return (Element) n;
+        return null;
+    }
+    private static String text(Element parent, String name) {
+        Element element = child(parent, name); return element == null ? "" : (name.equals("Alias") ? element.getTextContent() : element.getTextContent().trim());
+    }
+    private static Map<String, String> mappings(Element info) {
+        Map<String, String> result = new HashMap<>();
+        for (Element m : all(info, "PropertyMapping")) {
+            String alias = text(m, "Alias"); if (!alias.isEmpty()) result.put(text(m, "Property"), alias);
+        }
+        return result;
+    }
+    private static String envelope(String code, String parameter) {
+        return "{\"std_data\":{\"execution\":{\"code\":\"" + code + "\"},\"parameter\":" + parameter + "}}";
+    }
+    private static E10OapiClient client(HttpServer server) {
+        return E10OapiClient.builder().endpoint("http://127.0.0.1:" + server.getAddress().getPort() + "/fixture")
+                .host(new E10Host("5.7", "fixture", "+8", "127.0.0.1", "", "zh_CN", "fixture"))
+                .service(new E10Service("fixture", "fixture", "fixture")).maxConnections(4).build();
+    }
+    private static void local(int status, String body, Consumer<E10OapiClient> action) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/fixture", exchange -> {
+            try {
+                while (exchange.getRequestBody().read() != -1) { }
+                byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(status, bytes.length); exchange.getResponseBody().write(bytes);
+            } finally { exchange.close(); }
+        });
+        server.start();
+        try (E10OapiClient client = client(server)) { action.accept(client); }
+        finally { server.stop(0); }
+    }
+}

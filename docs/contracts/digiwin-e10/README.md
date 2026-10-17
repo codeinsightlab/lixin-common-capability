@@ -64,6 +64,12 @@ Python 3.9+标准库，无外部依赖。工具拒绝覆盖不同哈希的源包
 - 未发现包含std_data的完整HTTP JSON样例；包里主要是服务、字段、映射与项目定义。
 - 部分类型依赖未随包导出的基础模型/服务器程序集；不能宣称所有类型、必填与业务校验均已闭合。
 - sys_MainId是本次6类运行查询中出现的补充字段，不在这些Query列Alias中。
-- 先前按样本生成的5个工单数量字段被收窄为整数，与包内Decimal定义有差异，仍待后续修正；本次资料导入不修改Java实现。
+- 后续按用户授权生成MO时，5个工单数量字段已按Decimal修正；11类Query与57个交换操作契约已生成，验收范围见Gateway实现报告。资料导入本身仍不触发Java生成。
 
 详细覆盖、请求响应实例及差异见[压缩包分析报告](../../reviews/digiwin-e10-integration-objects-review.md)。
+
+## 2026-10-17：MO Java生成入口
+
+用户另行授权后已按本资料生成MO契约，运行时不读取ZIP。命令为`python3 scripts/generate-e10-gateways.py --group OAPI_MO`；加`--check`只核对，不写文件。MO定义帮助器`scripts/e10_mo_contracts.py`，覆盖清单`scripts/e10-mo-generated-contracts.json`。
+
+已保留两项原始定义边界：采集单Read的两条明细路径缺Alias；生产入库单Read有一个Alias末尾带空格。不能自行补猜或trim；复合定位键的JSON绑定、业务必填、目标部署版本和写操作仍未验收。具体API和限制见根README、E10 Skill及Gateway实现报告。

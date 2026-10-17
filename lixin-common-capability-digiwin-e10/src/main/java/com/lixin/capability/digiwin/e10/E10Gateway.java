@@ -6,9 +6,7 @@ import com.lixin.capability.digiwin.e10.request.E10BaseRequest;
 import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
 import com.lixin.capability.digiwin.e10.request.E10DataRequest;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
-import com.lixin.capability.digiwin.e10.response.E10GatewayResponse;
-import com.lixin.capability.digiwin.e10.response.E10ItemQueryResponse;
-import com.lixin.capability.digiwin.e10.response.E10QueryGatewayResponse;
+import com.lixin.capability.digiwin.e10.response.*;
 import java.util.function.Function;
 
 import java.util.Arrays;
@@ -18,7 +16,7 @@ import java.util.Set;
 
 /**
  * 分组Gateway共用的参数映射与调用入口。Client由调用方持有和关闭；Gateway不创建连接或重试。
- * Gateway可并发复用，调用时不要并发修改同一个可变Request。
+ * Gateway可并发复用，调用时不要并发修改同一个可变Request。正常返回前已检查HTTP和业务状态。
  */
 public abstract class E10Gateway {
     /** 初始化后只读共享的参数映射器，不改变底座传输序列化。 */
@@ -45,60 +43,59 @@ public abstract class E10Gateway {
     /** 返回鼎捷原始OAPI分组名。 */
     public final String getGroup() { return group; }
 
-    /** 映射Query公共参数，直接委托底座并保留其错误分类。 */
-    protected final E10GatewayResponse executeQuery(String serviceName, E10QueryRequest request) {
-        return executeResponse(serviceName, request, QUERY_FIELDS);
+    /** 公共Query：内部检查HTTP/业务状态，仅返回成功业务结果，不猜测未知项目字段。 */
+    protected final E10BusinessResponse executeQuery(String serviceName, E10QueryRequest request) {
+        return new E10BusinessResponse(execute(serviceName, request, QUERY_FIELDS));
     }
 
-    /** 映射键值公共参数；业务键内容由调用方提供。 */
-    protected final E10GatewayResponse executeKeys(String serviceName, E10DataKeysRequest request) {
-        return executeResponse(serviceName, request, KEY_FIELDS);
+    /** 公共键值操作：HTTP/业务失败直接抛底座原异常。 */
+    protected final E10BusinessResponse executeKeys(String serviceName, E10DataKeysRequest request) {
+        return new E10BusinessResponse(execute(serviceName, request, KEY_FIELDS));
     }
 
-    /** 映射数据公共参数；不实现业务校验或幂等。 */
-    protected final E10GatewayResponse executeData(String serviceName, E10DataRequest request) {
-        return executeResponse(serviceName, request, DATA_FIELDS);
+    /** 公共数据操作：不吞部分成功、未知状态或网络错误。 */
+    protected final E10BusinessResponse executeData(String serviceName, E10DataRequest request) {
+        return new E10BusinessResponse(execute(serviceName, request, DATA_FIELDS));
     }
 
-    /** 仅对已取得真实样例的品号查询增加类型视图；协议失败仍由原Client抛出。 */
-    protected final E10ItemQueryResponse executeItemQuery(String serviceName, E10QueryRequest request) {
-        E10GatewayResponse received = executeResponse(serviceName, request, QUERY_FIELDS);
-        try {
-            return received.getFailure().isPresent()
-                    ? E10ItemQueryResponse.fromFailure(received.getFailure().get())
-                    : E10ItemQueryResponse.from(received.getTransportResponse());
-        } catch (IllegalArgumentException e) {
-            E10Response response = received.getTransportResponse();
-            throw new E10Exception(E10Exception.Reason.PROTOCOL, E10Exception.Outcome.RESPONSE_RECEIVED,
-                    response.getHttpStatus(), response.getRawResponse(), response.getCorrelationId(), response, e);
-        }
+    /** 品号查询在返回前完成成功rows的类型校验，外部直接读取getRows。 */
+    protected final E10ItemBusinessResponse executeItemQuery(String serviceName, E10QueryRequest request) {
+        E10Response received = execute(serviceName, request, QUERY_FIELDS);
+        try { return new E10ItemBusinessResponse(received); }
+        catch (IllegalArgumentException cause) { throw protocol(received, cause); }
     }
 
-    /** 使用已取得真实字段证据的行映射；类型异常保留HTTP与完整原始响应。 */
-    protected final <T> E10QueryGatewayResponse<T> executeTypedQuery(
+    /** 按DCXML/样本定义映射Query；返回前完成数据结构检查。 */
+    protected final <T> E10QueryBusinessResponse<T> executeTypedQuery(
             String serviceName, E10QueryRequest request, Function<JsonNode, T> mapper) {
-        E10GatewayResponse received = executeResponse(serviceName, request, QUERY_FIELDS);
-        try {
-            return new E10QueryGatewayResponse<T>(received, mapper);
-        } catch (IllegalArgumentException e) {
-            E10Response response = received.getTransportResponse();
-            throw new E10Exception(E10Exception.Reason.PROTOCOL, E10Exception.Outcome.RESPONSE_RECEIVED,
-                    response.getHttpStatus(), response.getRawResponse(), response.getCorrelationId(), response, e);
-        }
+        E10Response received = execute(serviceName, request, QUERY_FIELDS);
+        try { return new E10QueryBusinessResponse<T>(received, mapper); }
+        catch (IllegalArgumentException cause) { throw protocol(received, cause); }
     }
 
-    /** Gateway正常返回HTTP失败和可解析业务失败；网络/JSON/协议错误保持异常，不吞未知结果。 */
-    private E10GatewayResponse executeResponse(String serviceName, E10BaseRequest request, Set<String> allowedFields) {
-        try {
-            return new E10GatewayResponse(execute(serviceName, request, allowedFields));
-        } catch (E10Exception e) {
-            if (e.getReason() == E10Exception.Reason.HTTP_STATUS
-                    || e.getReason() == E10Exception.Reason.EXECUTION
-                    || e.getReason() == E10Exception.Reason.RESULT_ERROR) {
-                return E10GatewayResponse.fromFailure(e);
-            }
-            throw e;
-        }
+    /** 键值操作直接返回已验证的项目业务数据，失败/部分成功仍保留在原异常。 */
+    protected final <T> E10OperationBusinessResponse<T> executeTypedKeys(
+            String serviceName, E10DataKeysRequest request, Function<JsonNode, T> mapper) {
+        return operation(execute(serviceName, request, KEY_FIELDS), mapper);
+    }
+
+    /** 数据操作直接返回成功业务数据，不引入自动重试或业务幂等。 */
+    protected final <T> E10OperationBusinessResponse<T> executeTypedData(
+            String serviceName, E10DataRequest request, Function<JsonNode, T> mapper) {
+        return operation(execute(serviceName, request, DATA_FIELDS), mapper);
+    }
+
+    /** 在网关边界完成已知项目成功数据校验，避免正常返回后才发现协议错误。 */
+    private static <T> E10OperationBusinessResponse<T> operation(E10Response source, Function<JsonNode, T> mapper) {
+        E10OperationBusinessResponse<T> result = new E10OperationBusinessResponse<T>(source, mapper);
+        result.getRecords();
+        return result;
+    }
+
+    /** 只转换结构映射错误，保留已收到的HTTP/完整响应及本地cause。 */
+    private static E10Exception protocol(E10Response source, IllegalArgumentException cause) {
+        return new E10Exception(E10Exception.Reason.PROTOCOL, E10Exception.Outcome.RESPONSE_RECEIVED,
+                source.getHttpStatus(), source.getRawResponse(), source.getCorrelationId(), source, cause);
     }
 
     private E10Response execute(String serviceName, E10BaseRequest request, Set<String> allowedFields) {

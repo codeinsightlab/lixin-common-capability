@@ -8,45 +8,45 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_GL_VOUCHER服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_GL_VOUCHER服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_GL", type = "OAPI_GL_VOUCHER")
 public final class VoucherGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public VoucherGateway(E10OapiClient client) { super(client, "OAPI_GL"); }
 
     /** 查询会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Query",
             serviceName = "e10.oapi.voucher.list.data.query.get", description = "查询会计凭证")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.voucher.list.data.query.get", request);
     }
 
     /** 读取会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Read",
             serviceName = "e10.oapi.voucher.details.data.read.get", description = "读取会计凭证")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.voucher.details.data.read.get", request);
     }
 
     /** 删除会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Delete",
             serviceName = "e10.oapi.voucher.data.delete", description = "删除会计凭证")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.voucher.data.delete", request);
     }
 
     /** 创建会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Create。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Create",
             serviceName = "e10.oapi.voucher.data.create", description = "创建会计凭证")
-    public E10GatewayResponse create(E10DataRequest request) {
+    public E10BusinessResponse create(E10DataRequest request) {
         return executeData("e10.oapi.voucher.data.create", request);
     }
 

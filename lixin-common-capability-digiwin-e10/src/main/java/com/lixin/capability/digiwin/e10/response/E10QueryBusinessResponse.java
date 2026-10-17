@@ -25,6 +25,8 @@ public final class E10QueryBusinessResponse<T> extends E10BusinessResponse {
         }
         rows = Collections.unmodifiableList(records);
     }
+    /** 查询总数的原始节点；缺失为MissingNode，null保留，不把未返回总数伪造为0。 */
+    public JsonNode getCnt() { return getParameter().path("cnt"); }
     /** 业务成功后读取类型化记录；失败不返回伪造空数据。 */
     public List<T> getRows() {
         if (rows == null) throw new IllegalStateException("query rows are unavailable for unsuccessful business response");

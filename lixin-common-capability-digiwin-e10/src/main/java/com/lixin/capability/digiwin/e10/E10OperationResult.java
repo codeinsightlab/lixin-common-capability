@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 /** 公共数据交换结果；与底座共用ExecutionStatus/ItemStatus，不定义具体业务字段。 */
 public final class E10OperationResult {
@@ -41,6 +42,32 @@ public final class E10OperationResult {
     }
     /** 不把缺失/null替换为空数组，也不推定success项含docNo。 */
     public JsonNode getSuccess() { return response.getParameter().path("result").path("success"); }
+    /**
+     * 显式映射success数组，执行失败/部分成功不丢弃已有成功项。
+     * 缺失/null返回Optional.empty；结构/映射错误抛PROTOCOL保留原始响应。
+     */
+    public <T> Optional<List<T>> mapSuccess(Function<JsonNode, T> mapper) {
+        if (mapper == null) throw new IllegalArgumentException("success mapper is required");
+        JsonNode success = getSuccess();
+        if (success.isMissingNode() || success.isNull()) return Optional.empty();
+        List<T> records = new ArrayList<>();
+        try {
+            for (JsonNode item : success) {
+                T record = mapper.apply(item);
+                if (record == null) throw new IllegalArgumentException("success mapper cannot return null");
+                records.add(record);
+            }
+        } catch (IllegalArgumentException cause) {
+            throw E10ContractSupport.malformed(response, "operation success item mapping failed", cause);
+        }
+        return Optional.of(Collections.unmodifiableList(records));
+    }
+    /** 已知数据交换项目要求显式success数组；缺失/null不能伪造成空成功结果。 */
+    public <T> List<T> requireSuccess(Function<JsonNode, T> mapper) {
+        Optional<List<T>> records = mapSuccess(mapper);
+        if (!records.isPresent()) throw E10ContractSupport.malformed(response, "operation success array is missing or null");
+        return records.get();
+    }
     /** error原始节点；可区分缺失/null/数组。 */
     public JsonNode getErrorNode() { return response.getParameter().path("result").path("error"); }
     /** error数组存在时返回只读完整列表，包括合法空数组；缺失/null时Optional.empty。 */

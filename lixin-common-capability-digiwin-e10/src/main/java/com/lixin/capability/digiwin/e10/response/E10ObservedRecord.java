@@ -1,11 +1,16 @@
 package com.lixin.capability.digiwin.e10.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Function;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** 基于实际观察字段的只读记录；保留未知原始字段，不猜字段必填、日期或枚举。 */
+/** 基于DCXML或实际观察字段的只读记录；保留未知原始字段，不猜必填、日期或枚举。 */
 public abstract class E10ObservedRecord {
     /** 原始行的独立快照，可能含敏感业务数据，不写默认日志。 */
     private final JsonNode source;
@@ -16,6 +21,21 @@ public abstract class E10ObservedRecord {
     }
     /** 完整原始行防御性副本，含未知字段、缺失与null的原始区别。 */
     @JsonIgnore public final JsonNode getSource() { return source.deepCopy(); }
+    /** 序列化完整原始对象，不将缺失字段补null，也不丢失未知字段。 */
+    @JsonValue public final JsonNode toJson() { return source.deepCopy(); }
+    /** 只解析定义中有别名的明细数组；缺失/null不伪造空数组。 */
+    protected final <T> List<T> records(String field, Function<JsonNode, T> mapper) {
+        JsonNode value = source.get(field);
+        if (value == null || value.isNull()) return null;
+        if (!value.isArray()) throw wrongType();
+        List<T> values = new ArrayList<>();
+        for (JsonNode item : value) {
+            T record = mapper.apply(item);
+            if (record == null) throw wrongType();
+            values.add(record);
+        }
+        return Collections.unmodifiableList(values);
+    }
     /** 原始字段副本，未观察类型时保留JsonNode。 */
     protected final JsonNode value(String field) { return source.path(field).deepCopy(); }
     /** 已观察字符串；缺失/null允许，其他类型明确报错。 */

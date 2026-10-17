@@ -8,54 +8,54 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_SD_APPLY_CUSTOMER_FI服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_SD_APPLY_CUSTOMER_FI服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_FI")
 public final class ApplyCustomerFiGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public ApplyCustomerFiGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 读取客户财务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_FI；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_FI", operation = "Read",
             serviceName = "e10.oapi.apply.customer.finance.details.data.read.get", description = "读取客户财务信息申请单")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.apply.customer.finance.details.data.read.get", request);
     }
 
     /** 删除客户财务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_FI；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_FI", operation = "Delete",
             serviceName = "e10.oapi.apply.customer.finance.data.delete", description = "删除客户财务信息申请单")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.apply.customer.finance.data.delete", request);
     }
 
     /** 审核客户财务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_FI；操作Confirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_FI", operation = "Confirm",
             serviceName = "e10.oapi.apply.customer.finance.data.approve", description = "审核客户财务信息申请单")
-    public E10GatewayResponse confirm(E10DataKeysRequest request) {
+    public E10BusinessResponse confirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.apply.customer.finance.data.approve", request);
     }
 
     /** 作废客户财务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_FI；操作Void。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_FI", operation = "Void",
             serviceName = "e10.oapi.apply.customer.finance.data.invalid", description = "作废客户财务信息申请单")
-    public E10GatewayResponse voidOperation(E10DataKeysRequest request) {
+    public E10BusinessResponse voidOperation(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.apply.customer.finance.data.invalid", request);
     }
 
     /** 查询客户财务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_FI；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_FI", operation = "Query",
             serviceName = "e10.oapi.apply.customer.finance.list.data.query.get", description = "查询客户财务信息申请单")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.apply.customer.finance.list.data.query.get", request);
     }
 

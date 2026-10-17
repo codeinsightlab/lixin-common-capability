@@ -8,54 +8,54 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_PO_SUPPLIER_PURCHASE服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_PO_SUPPLIER_PURCHASE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_PURCHASE")
 public final class SupplierPurchaseGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public SupplierPurchaseGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 查询供应商业务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_PURCHASE；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_PURCHASE", operation = "Query",
             serviceName = "e10.oapi.supplier.purchase.list.data.query.get", description = "查询供应商业务信息")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.supplier.purchase.list.data.query.get", request);
     }
 
     /** 读取供应商业务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_PURCHASE；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_PURCHASE", operation = "Read",
             serviceName = "e10.oapi.supplier.purchase.details.data.read.get", description = "读取供应商业务信息")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.purchase.details.data.read.get", request);
     }
 
     /** 更新供应商业务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_PURCHASE；操作Update。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_PURCHASE", operation = "Update",
             serviceName = "e10.oapi.supplier.purchase.data.update", description = "更新供应商业务信息")
-    public E10GatewayResponse update(E10DataRequest request) {
+    public E10BusinessResponse update(E10DataRequest request) {
         return executeData("e10.oapi.supplier.purchase.data.update", request);
     }
 
     /** 创建供应商业务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_PURCHASE；操作Create。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_PURCHASE", operation = "Create",
             serviceName = "e10.oapi.supplier.purchase.data.create", description = "创建供应商业务信息")
-    public E10GatewayResponse create(E10DataRequest request) {
+    public E10BusinessResponse create(E10DataRequest request) {
         return executeData("e10.oapi.supplier.purchase.data.create", request);
     }
 
     /** 变更供应商业务信息状态。分组OAPI_PO；类型OAPI_PO_SUPPLIER_PURCHASE；操作ReqConfirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_PURCHASE", operation = "ReqConfirm",
             serviceName = "e10.oapi.supplier.purchase.data.status.change", description = "变更供应商业务信息状态")
-    public E10GatewayResponse reqConfirm(E10DataKeysRequest request) {
+    public E10BusinessResponse reqConfirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.supplier.purchase.data.status.change", request);
     }
 

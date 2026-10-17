@@ -8,72 +8,72 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_CMS_EMPLOYEE服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_CMS_EMPLOYEE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE")
 public final class EmployeeGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public EmployeeGateway(E10OapiClient client) { super(client, "OAPI_CMS"); }
 
     /** 查询员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Query",
             serviceName = "e10.oapi.employee.list.data.query.get", description = "查询员工基本信息")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.employee.list.data.query.get", request);
     }
 
     /** 创建员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Create。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Create",
             serviceName = "e10.oapi.employee.data.create", description = "创建员工基本信息")
-    public E10GatewayResponse create(E10DataRequest request) {
+    public E10BusinessResponse create(E10DataRequest request) {
         return executeData("e10.oapi.employee.data.create", request);
     }
 
     /** 更新员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Update。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Update",
             serviceName = "e10.oapi.employee.data.update", description = "更新员工基本信息")
-    public E10GatewayResponse update(E10DataRequest request) {
+    public E10BusinessResponse update(E10DataRequest request) {
         return executeData("e10.oapi.employee.data.update", request);
     }
 
     /** 失效员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作UnAvailable。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "UnAvailable",
             serviceName = "e10.oapi.employee.data.unavailable", description = "失效员工基本信息")
-    public E10GatewayResponse unAvailable(E10DataKeysRequest request) {
+    public E10BusinessResponse unAvailable(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.data.unavailable", request);
     }
 
     /** 生效员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Available。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Available",
             serviceName = "e10.oapi.employee.data.available", description = "生效员工基本信息")
-    public E10GatewayResponse available(E10DataKeysRequest request) {
+    public E10BusinessResponse available(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.data.available", request);
     }
 
     /** 删除员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Delete",
             serviceName = "e10.oapi.employee.data.delete", description = "删除员工基本信息")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.data.delete", request);
     }
 
     /** 读取员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Read",
             serviceName = "e10.oapi.employee.details.data.read.get", description = "读取员工基本信息")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.details.data.read.get", request);
     }
 

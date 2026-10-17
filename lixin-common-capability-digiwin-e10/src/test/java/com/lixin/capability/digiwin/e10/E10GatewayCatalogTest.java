@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.lixin.capability.digiwin.e10.gateway.E10OapiOperation;
 import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
-import com.lixin.capability.digiwin.e10.response.E10GatewayResponse;
+import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 
@@ -47,6 +47,9 @@ class E10GatewayCatalogTest {
                 parameter.put("service_echo", service.path("name").asText());
                 parameter.set("request_echo", body);
                 parameter.putArray("rows");
+                JsonNode catalogRow = expected.get(service.path("name").asText());
+                if ("OAPI_MO".equals(catalogRow.path("group").asText()) && !"Query".equals(catalogRow.path("method").asText()))
+                    parameter.putObject("result").putArray("success").addObject();
                 byte[] bytes = JSON.writeValueAsBytes(response);
                 exchange.sendResponseHeaders(200, bytes.length);
                 exchange.getResponseBody().write(bytes);
@@ -96,7 +99,7 @@ class E10GatewayCatalogTest {
                         calls.add(() -> {
                             E10BaseRequest request = request(row);
                             assertEquals(request.getClass(), method.getParameterTypes()[0]);
-                            E10GatewayResponse response = (E10GatewayResponse) method.invoke(gateway, request);
+                            E10BusinessResponse response = (E10BusinessResponse) method.invoke(gateway, request);
                             assertTrue(response.isSuccess());
                             assertEquals(row.path("api").asText(), response.getParameter().path("service_echo").asText());
                             JsonNode sent = response.getParameter().path("request_echo");

@@ -9,7 +9,7 @@ import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
 import com.lixin.capability.digiwin.e10.request.E10DocumentKey;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
-import com.lixin.capability.digiwin.e10.response.E10QueryGatewayResponse;
+import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
 import com.lixin.capability.digiwin.e10.response.mo.MoQueryRow;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
@@ -61,7 +61,7 @@ class E10MoObservedResponseTest {
                 assertTrue(field.getName().matches("[a-z][A-Za-z0-9]*"));
                 declared.add(annotation.value());
             }
-            assertEquals(aliases, declared);
+            assertTrue(declared.containsAll(aliases), "DCXML may define additional columns beyond the observed row");
             ((ObjectNode) ((E10ObservedRecord) record).getSource()).removeAll();
             assertEquals(fixture, ((E10ObservedRecord) record).getSource());
             models++;
@@ -82,21 +82,22 @@ class E10MoObservedResponseTest {
 
     @Test void typedMoQueryRetainsUnknownFieldsAndIndependentSnapshots() throws Exception {
         local(200, envelope("{\"rows\":[{\"doc_no\":\"fixture\",\"unknown\":null}]}"), client -> {
-            E10QueryGatewayResponse<MoQueryRow> response = new OapiMoGateway(client).mo().query(new E10QueryRequest());
-            assertTrue(response.isHttpSuccess()); assertTrue(response.requireBusinessResponse().isSuccess());
-            MoQueryRow row = response.requireBusinessResponse().getRows().get(0);
+            E10QueryBusinessResponse<MoQueryRow> response = new OapiMoGateway(client).mo().query(new E10QueryRequest());
+            assertTrue(response.isSuccess());
+            MoQueryRow row = response.getRows().get(0);
             assertEquals("fixture", row.getDocNo());
             assertTrue(row.getSource().path("unknown").isNull());
-            assertThrows(UnsupportedOperationException.class, () -> response.requireBusinessResponse().getRows().clear());
+            assertThrows(UnsupportedOperationException.class, () -> response.getRows().clear());
         });
     }
 
     @Test void typedMoBusinessFailureDoesNotRequireSuccessfulRows() throws Exception {
         local(200, envelope("{\"result\":{\"error\":[{\"message\":\"fixture\"}]}}"), client -> {
-            E10QueryGatewayResponse<MoQueryRow> response = new OapiMoGateway(client).mo().query(new E10QueryRequest());
-            assertTrue(response.isHttpSuccess()); assertFalse(response.requireBusinessResponse().isSuccess());
-            assertEquals(E10Response.ItemStatus.ALL_FAILED, response.requireBusinessResponse().getItemStatus());
-            assertThrows(IllegalStateException.class, () -> response.requireBusinessResponse().getRows());
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().query(new E10QueryRequest()));
+            assertEquals(E10Exception.Reason.RESULT_ERROR, error.getReason());
+            assertEquals(E10Response.ItemStatus.ALL_FAILED, error.getResponse().getItemStatus());
+            assertFalse(error.getResponse().getParameter().has("rows"));
         });
     }
 
@@ -113,9 +114,10 @@ class E10MoObservedResponseTest {
 
     @Test void typedMoHttpFailureHasNoBusinessLayer() throws Exception {
         local(503, "fixture failure", client -> {
-            E10QueryGatewayResponse<MoQueryRow> response = new OapiMoGateway(client).mo().query(new E10QueryRequest());
-            assertFalse(response.isHttpSuccess()); assertFalse(response.getBusinessResponse().isPresent());
-            assertEquals(E10Exception.Reason.HTTP_STATUS, response.getFailure().get().getReason());
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiMoGateway(client).mo().query(new E10QueryRequest()));
+            assertEquals(E10Exception.Reason.HTTP_STATUS, error.getReason());
+            assertEquals(503, error.getHttpStatus().intValue());
         });
     }
 

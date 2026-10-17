@@ -8,54 +8,54 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_QM_SALE_INSPECTION服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_QM_SALE_INSPECTION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_QM", type = "OAPI_QM_SALE_INSPECTION")
 public final class SaleInspectionGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public SaleInspectionGateway(E10OapiClient client) { super(client, "OAPI_QM"); }
 
     /** 审核销退检验单。分组OAPI_QM；类型OAPI_QM_SALE_INSPECTION；操作Confirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALE_INSPECTION", operation = "Confirm",
             serviceName = "e10.oapi.sale.inspection.data.approve", description = "审核销退检验单")
-    public E10GatewayResponse confirm(E10DataKeysRequest request) {
+    public E10BusinessResponse confirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.sale.inspection.data.approve", request);
     }
 
     /** 撤销审核销退检验单。分组OAPI_QM；类型OAPI_QM_SALE_INSPECTION；操作DisConfirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALE_INSPECTION", operation = "DisConfirm",
             serviceName = "e10.oapi.sale.inspection.data.disapprove", description = "撤销审核销退检验单")
-    public E10GatewayResponse disConfirm(E10DataKeysRequest request) {
+    public E10BusinessResponse disConfirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.sale.inspection.data.disapprove", request);
     }
 
     /** 删除销退检验单。分组OAPI_QM；类型OAPI_QM_SALE_INSPECTION；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALE_INSPECTION", operation = "Delete",
             serviceName = "e10.oapi.sale.inspection.data.delete", description = "删除销退检验单")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.sale.inspection.data.delete", request);
     }
 
     /** 查询销退检验单。分组OAPI_QM；类型OAPI_QM_SALE_INSPECTION；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALE_INSPECTION", operation = "Query",
             serviceName = "e10.oapi.sale.inspection.list.data.query.get", description = "查询销退检验单")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.sale.inspection.list.data.query.get", request);
     }
 
     /** 读取销退检验单。分组OAPI_QM；类型OAPI_QM_SALE_INSPECTION；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALE_INSPECTION", operation = "Read",
             serviceName = "e10.oapi.sale.inspection.details.read.get", description = "读取销退检验单")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.sale.inspection.details.read.get", request);
     }
 

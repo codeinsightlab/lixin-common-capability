@@ -8,63 +8,63 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_AP_EMP_ARAP_DOC服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_AP_EMP_ARAP_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC")
 public final class EmpArapDocGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public EmpArapDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Confirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Confirm",
             serviceName = "e10.oapi.employee.arap.doc.data.approve", description = "审核员工应收付单")
-    public E10GatewayResponse confirm(E10DataKeysRequest request) {
+    public E10BusinessResponse confirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.arap.doc.data.approve", request);
     }
 
     /** 撤销审核员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作DisConfirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.employee.arap.doc.data.disapprove", description = "撤销审核员工应收付单")
-    public E10GatewayResponse disConfirm(E10DataKeysRequest request) {
+    public E10BusinessResponse disConfirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.arap.doc.data.disapprove", request);
     }
 
     /** 删除员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Delete",
             serviceName = "e10.oapi.employee.arap.doc.data.delete", description = "删除员工应收付单")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.arap.doc.data.delete", request);
     }
 
     /** 查询员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Query",
             serviceName = "e10.oapi.employee.arap.doc.list.data.query.get", description = "查询员工应收付单")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.employee.arap.doc.list.data.query.get", request);
     }
 
     /** 读取员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Read",
             serviceName = "e10.oapi.employee.arap.doc.details.data.read.get", description = "读取员工应收付单")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.arap.doc.details.data.read.get", request);
     }
 
     /** 作废员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Void。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Void",
             serviceName = "e10.oapi.employee.arap.doc.data.invalid", description = "作废员工应收付单")
-    public E10GatewayResponse voidOperation(E10DataKeysRequest request) {
+    public E10BusinessResponse voidOperation(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.employee.arap.doc.data.invalid", request);
     }
 

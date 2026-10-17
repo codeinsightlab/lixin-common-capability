@@ -8,72 +8,72 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_SF_WIP_TRANSFER_DOC服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_SF_WIP_TRANSFER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC")
 public final class WipTransferDocGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public WipTransferDocGateway(E10OapiClient client) { super(client, "OAPI_SF"); }
 
     /** 查询转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Query",
             serviceName = "e10.oapi.wip.transfer.list.data.query.get", description = "查询转移单信息")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.wip.transfer.list.data.query.get", request);
     }
 
     /** 读取转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Read。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Read",
             serviceName = "e10.oapi.wip.transfer.details.data.read.get", description = "读取转移单信息")
-    public E10GatewayResponse read(E10DataKeysRequest request) {
+    public E10BusinessResponse read(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.wip.transfer.details.data.read.get", request);
     }
 
     /** 删除转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Delete。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Delete",
             serviceName = "e10.oapi.wip.transfer.data.delete", description = "删除转移单信息")
-    public E10GatewayResponse delete(E10DataKeysRequest request) {
+    public E10BusinessResponse delete(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.wip.transfer.data.delete", request);
     }
 
     /** 审核转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Confirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.wip.transfer.data.approve", description = "审核转移单信息")
-    public E10GatewayResponse confirm(E10DataKeysRequest request) {
+    public E10BusinessResponse confirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.wip.transfer.data.approve", request);
     }
 
     /** 撤销审核转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作DisConfirm。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.wip.transfer.data.disapprove", description = "撤销审核转移单信息")
-    public E10GatewayResponse disConfirm(E10DataKeysRequest request) {
+    public E10BusinessResponse disConfirm(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.wip.transfer.data.disapprove", request);
     }
 
     /** 作废转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Void。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Void",
             serviceName = "e10.oapi.wip.transfer.data.invalid", description = "作废转移单信息")
-    public E10GatewayResponse voidOperation(E10DataKeysRequest request) {
+    public E10BusinessResponse voidOperation(E10DataKeysRequest request) {
         return executeKeys("e10.oapi.wip.transfer.data.invalid", request);
     }
 
     /** 创建转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Create。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Create",
             serviceName = "e10.oapi.wip.transfer.data.create", description = "创建转移单信息")
-    public E10GatewayResponse create(E10DataRequest request) {
+    public E10BusinessResponse create(E10DataRequest request) {
         return executeData("e10.oapi.wip.transfer.data.create", request);
     }
 

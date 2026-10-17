@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
-public final class E10DataKeysRequest extends E10BaseRequest {
+public class E10DataKeysRequest extends E10BaseRequest {
     /** 操作键值；内部字段未在catalog给出，由调用方提供原始JSON。 */
     @JsonProperty("data_keys")
     private JsonNode dataKeys;

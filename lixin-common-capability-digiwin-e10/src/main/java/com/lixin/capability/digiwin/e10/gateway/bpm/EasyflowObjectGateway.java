@@ -8,18 +8,18 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_BPM_EASYFLOW_OBJECT服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_BPM_EASYFLOW_OBJECT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_BPM", type = "OAPI_BPM_EASYFLOW_OBJECT")
 public final class EasyflowObjectGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public EasyflowObjectGateway(E10OapiClient client) { super(client, "OAPI_BPM"); }
 
     /** 查询EASYFLOW_OBJECT。分组OAPI_BPM；类型OAPI_BPM_EASYFLOW_OBJECT；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_BPM", type = "OAPI_BPM_EASYFLOW_OBJECT", operation = "Query",
             serviceName = "e10.oapi.easyflow.object.list.data.query.get", description = "查询EASYFLOW_OBJECT")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.easyflow.object.list.data.query.get", request);
     }
 

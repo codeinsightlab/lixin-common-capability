@@ -1,0 +1,1397 @@
+{
+  "observedAt" : "2026-10-17T05:49:55.045Z",
+  "configurationSource" : "ktg-mes/application-dev.yml:oapi.YWMS",
+  "maxCalls" : 22,
+  "entries" : [ {
+    "type" : "OAPI_MO_MO",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : {
+            "types" : [ "OBJECT" ],
+            "properties" : {
+              "om_site_id" : {
+                "types" : [ "STRING" ]
+              },
+              "plant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_date" : {
+                "types" : [ "STRING" ]
+              },
+              "status" : {
+                "types" : [ "STRING" ]
+              },
+              "is_emergency" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "is_wo_batch" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "item_no" : {
+                "types" : [ "STRING" ]
+              },
+              "item_name" : {
+                "types" : [ "STRING" ]
+              },
+              "item_spec" : {
+                "types" : [ "STRING" ]
+              },
+              "item_feature_no" : {
+                "types" : [ "STRING" ]
+              },
+              "item_feature_spec" : {
+                "types" : [ "STRING" ]
+              },
+              "unit_no" : {
+                "types" : [ "STRING" ]
+              },
+              "unit_name" : {
+                "types" : [ "STRING" ]
+              },
+              "stock_in_application" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "op_control" : {
+                "types" : [ "STRING" ]
+              },
+              "process_no" : {
+                "types" : [ "STRING" ]
+              },
+              "process_name" : {
+                "types" : [ "STRING" ]
+              },
+              "picking_by_op_seq" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "bom_version" : {
+                "types" : [ "STRING" ]
+              },
+              "bom_date" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_no" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_name" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_department_no" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_qty" : {
+                "types" : [ "DECIMAL" ]
+              },
+              "wo_batch_qty" : {
+                "types" : [ "INTEGER" ]
+              },
+              "stock_in_application_qty" : {
+                "types" : [ "INTEGER" ]
+              },
+              "stock_in_qty" : {
+                "types" : [ "INTEGER" ]
+              },
+              "scrap_qty" : {
+                "types" : [ "INTEGER" ]
+              },
+              "damage_qty" : {
+                "types" : [ "INTEGER" ]
+              },
+              "plan_start_date" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_complete_date" : {
+                "types" : [ "STRING" ]
+              },
+              "actual_start_date" : {
+                "types" : [ "STRING" ]
+              },
+              "actual_complete_date" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_source_type_key" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_no" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "production_department_no" : {
+                "types" : [ "STRING" ]
+              },
+              "production_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_no" : {
+                "types" : [ "STRING" ]
+              },
+              "source_wo_no" : {
+                "types" : [ "STRING" ]
+              },
+              "upper_level_wo_no" : {
+                "types" : [ "STRING" ]
+              },
+              "mother_wo_no" : {
+                "types" : [ "STRING" ]
+              },
+              "project_no" : {
+                "types" : [ "STRING" ]
+              },
+              "project_name" : {
+                "types" : [ "STRING" ]
+              },
+              "remark" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_lot_no" : {
+                "types" : [ "STRING" ]
+              },
+              "process_item_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_status" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_name" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_date" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "stock_in_warehouse_no" : {
+                "types" : [ "STRING" ]
+              },
+              "stock_in_warehouse_name" : {
+                "types" : [ "STRING" ]
+              },
+              "plot_no" : {
+                "types" : [ "STRING" ]
+              },
+              "teamwork_no" : {
+                "types" : [ "STRING" ]
+              },
+              "teamwork_name" : {
+                "types" : [ "STRING" ]
+              },
+              "sys_MainId" : {
+                "types" : [ "STRING" ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO",
+    "operation" : "Read",
+    "service" : "e10.oapi.wo.details.data.read.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "RESULT_ERROR",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "ALL_FAILED",
+    "businessSuccess" : false,
+    "successItems" : 0,
+    "errorItems" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "result" : {
+          "types" : [ "OBJECT" ],
+          "properties" : {
+            "success" : {
+              "types" : [ "ARRAY" ],
+              "items" : { }
+            },
+            "error" : {
+              "types" : [ "ARRAY" ],
+              "items" : {
+                "types" : [ "OBJECT" ],
+                "properties" : {
+                  "message" : {
+                    "types" : [ "STRING" ]
+                  },
+                  "data" : {
+                    "types" : [ "ARRAY" ],
+                    "items" : {
+                      "types" : [ "OBJECT" ],
+                      "properties" : {
+                        "DOC_NO" : {
+                          "types" : [ "STRING" ]
+                        }
+                      }
+                    }
+                  },
+                  "stack" : {
+                    "types" : [ "STRING" ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_CHANGE",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.change.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : {
+            "types" : [ "OBJECT" ],
+            "properties" : {
+              "om_site_id" : {
+                "types" : [ "STRING" ]
+              },
+              "plant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_no" : {
+                "types" : [ "STRING" ]
+              },
+              "change_version" : {
+                "types" : [ "STRING" ]
+              },
+              "wo_property" : {
+                "types" : [ "STRING" ]
+              },
+              "status" : {
+                "types" : [ "STRING" ]
+              },
+              "urgent" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "doc_date" : {
+                "types" : [ "STRING" ]
+              },
+              "change_reason" : {
+                "types" : [ "STRING" ]
+              },
+              "item_no" : {
+                "types" : [ "STRING" ]
+              },
+              "item_name" : {
+                "types" : [ "STRING" ]
+              },
+              "item_spec" : {
+                "types" : [ "STRING" ]
+              },
+              "item_feature_no" : {
+                "types" : [ "STRING" ]
+              },
+              "item_feature_spec" : {
+                "types" : [ "STRING" ]
+              },
+              "unit_no" : {
+                "types" : [ "STRING" ]
+              },
+              "unit_name" : {
+                "types" : [ "STRING" ]
+              },
+              "bom_version" : {
+                "types" : [ "STRING" ]
+              },
+              "bom_date" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_no" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_name" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_department_no" : {
+                "types" : [ "STRING" ]
+              },
+              "production_control_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "op_control" : {
+                "types" : [ "STRING" ]
+              },
+              "process_no" : {
+                "types" : [ "STRING" ]
+              },
+              "process_name" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_qty" : {
+                "types" : [ "DECIMAL" ]
+              },
+              "plan_start_date" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_complete_date" : {
+                "types" : [ "STRING" ]
+              },
+              "actual_start_date" : {
+                "types" : [ "STRING" ]
+              },
+              "actual_complete_date" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "production_department_no" : {
+                "types" : [ "STRING" ]
+              },
+              "production_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_lot_no" : {
+                "types" : [ "STRING" ]
+              },
+              "upper_level_wo_no" : {
+                "types" : [ "STRING" ]
+              },
+              "mother_wo_no" : {
+                "types" : [ "STRING" ]
+              },
+              "project_no" : {
+                "types" : [ "STRING" ]
+              },
+              "project_name" : {
+                "types" : [ "STRING" ]
+              },
+              "remark" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_status" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_name" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "create_date" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "sys_MainId" : {
+                "types" : [ "STRING" ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_CHANGE",
+    "operation" : "Read",
+    "service" : "e10.oapi.wo.change.details.data.read.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "RESULT_ERROR",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "ALL_FAILED",
+    "businessSuccess" : false,
+    "successItems" : 0,
+    "errorItems" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "result" : {
+          "types" : [ "OBJECT" ],
+          "properties" : {
+            "success" : {
+              "types" : [ "ARRAY" ],
+              "items" : { }
+            },
+            "error" : {
+              "types" : [ "ARRAY" ],
+              "items" : {
+                "types" : [ "OBJECT" ],
+                "properties" : {
+                  "message" : {
+                    "types" : [ "STRING" ]
+                  },
+                  "data" : {
+                    "types" : [ "ARRAY" ],
+                    "items" : {
+                      "types" : [ "OBJECT" ],
+                      "properties" : {
+                        "DOC_NO" : {
+                          "types" : [ "STRING" ]
+                        }
+                      }
+                    }
+                  },
+                  "stack" : {
+                    "types" : [ "STRING" ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_RECEIPT",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.receipt.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : {
+            "types" : [ "OBJECT" ],
+            "properties" : {
+              "om_site_id" : {
+                "types" : [ "STRING" ]
+              },
+              "plant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_date" : {
+                "types" : [ "STRING" ]
+              },
+              "stock_in_date" : {
+                "types" : [ "STRING" ]
+              },
+              "limit_warehouse_name" : {
+                "types" : [ "STRING" ]
+              },
+              "production_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_type" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "auto_buckle_material_update_code" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "source_doc_type" : {
+                "types" : [ "STRING" ]
+              },
+              "source_doc_no" : {
+                "types" : [ "STRING" ]
+              },
+              "remark" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_status" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_name" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "create_date" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "sys_MainId" : {
+                "types" : [ "STRING" ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_RECEIPT",
+    "operation" : "Read",
+    "service" : "e10.oapi.wo.receipt.details.data.read.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "RESULT_ERROR",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "ALL_FAILED",
+    "businessSuccess" : false,
+    "successItems" : 0,
+    "errorItems" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "result" : {
+          "types" : [ "OBJECT" ],
+          "properties" : {
+            "success" : {
+              "types" : [ "ARRAY" ],
+              "items" : { }
+            },
+            "error" : {
+              "types" : [ "ARRAY" ],
+              "items" : {
+                "types" : [ "OBJECT" ],
+                "properties" : {
+                  "message" : {
+                    "types" : [ "STRING" ]
+                  },
+                  "data" : {
+                    "types" : [ "ARRAY" ],
+                    "items" : {
+                      "types" : [ "OBJECT" ],
+                      "properties" : {
+                        "DOC_NO" : {
+                          "types" : [ "STRING" ]
+                        }
+                      }
+                    }
+                  },
+                  "stack" : {
+                    "types" : [ "STRING" ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_SF_DATA_COLLECT",
+    "operation" : "Query",
+    "service" : "e10.oapi.production.data.collect.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 0,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : { }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_SF_DATA_COLLECT",
+    "operation" : "Read",
+    "state" : "NOT_CALLED_NO_CONFIRMED_QUERY_KEY"
+  }, {
+    "type" : "OAPI_MO_ISSUE_RECEIPT",
+    "operation" : "Query",
+    "service" : "e10.oapi.picking.return.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : {
+            "types" : [ "OBJECT" ],
+            "properties" : {
+              "om_site_id" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_category" : {
+                "types" : [ "STRING" ]
+              },
+              "plant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_date" : {
+                "types" : [ "STRING" ]
+              },
+              "picking_return_date" : {
+                "types" : [ "STRING" ]
+              },
+              "limit_warehouse_no" : {
+                "types" : [ "STRING" ]
+              },
+              "limit_warehouse_name" : {
+                "types" : [ "STRING" ]
+              },
+              "type" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_no" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "picking_return_employee_no" : {
+                "types" : [ "STRING" ]
+              },
+              "picking_return_employee_name" : {
+                "types" : [ "STRING" ]
+              },
+              "picking_return_department_no" : {
+                "types" : [ "STRING" ]
+              },
+              "picking_return_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "source_doc_type" : {
+                "types" : [ "STRING" ]
+              },
+              "source_no" : {
+                "types" : [ "STRING" ]
+              },
+              "remark" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_status" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_name" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "create_date" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "sys_MainId" : {
+                "types" : [ "STRING" ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_ISSUE_RECEIPT",
+    "operation" : "Read",
+    "service" : "e10.oapi.picking.return.details.data.read.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "RESULT_ERROR",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "ALL_FAILED",
+    "businessSuccess" : false,
+    "successItems" : 0,
+    "errorItems" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "result" : {
+          "types" : [ "OBJECT" ],
+          "properties" : {
+            "success" : {
+              "types" : [ "ARRAY" ],
+              "items" : { }
+            },
+            "error" : {
+              "types" : [ "ARRAY" ],
+              "items" : {
+                "types" : [ "OBJECT" ],
+                "properties" : {
+                  "message" : {
+                    "types" : [ "STRING" ]
+                  },
+                  "data" : {
+                    "types" : [ "ARRAY" ],
+                    "items" : {
+                      "types" : [ "OBJECT" ],
+                      "properties" : {
+                        "DOC_NO" : {
+                          "types" : [ "STRING" ]
+                        }
+                      }
+                    }
+                  },
+                  "stack" : {
+                    "types" : [ "STRING" ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MATERIAL_SHIFT",
+    "operation" : "Query",
+    "service" : "e10.oapi.material.shift.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 0,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : { }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MATERIAL_SHIFT",
+    "operation" : "Read",
+    "state" : "NOT_CALLED_NO_CONFIRMED_QUERY_KEY"
+  }, {
+    "type" : "OAPI_MO_MO_RECEIPT_REQUISTION",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.receipt.requistion.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : {
+            "types" : [ "OBJECT" ],
+            "properties" : {
+              "doc_no" : {
+                "types" : [ "STRING" ]
+              },
+              "om_site_id" : {
+                "types" : [ "STRING" ]
+              },
+              "plant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_no" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_type_name" : {
+                "types" : [ "STRING" ]
+              },
+              "doc_date" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_no" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "applicant_no" : {
+                "types" : [ "STRING" ]
+              },
+              "applicant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "application_department_no" : {
+                "types" : [ "STRING" ]
+              },
+              "application_department_name" : {
+                "types" : [ "STRING" ]
+              },
+              "limit_warehouse_no" : {
+                "types" : [ "STRING" ]
+              },
+              "limit_warehouse_name" : {
+                "types" : [ "STRING" ]
+              },
+              "close_code" : {
+                "types" : [ "STRING" ]
+              },
+              "application_date" : {
+                "types" : [ "STRING" ]
+              },
+              "remark" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_status" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_name" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "create_date" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "sys_MainId" : {
+                "types" : [ "STRING" ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_RECEIPT_REQUISTION",
+    "operation" : "Read",
+    "service" : "e10.oapi.wo.receipt.requisition.details.data.read.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "RESULT_ERROR",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "ALL_FAILED",
+    "businessSuccess" : false,
+    "successItems" : 0,
+    "errorItems" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "result" : {
+          "types" : [ "OBJECT" ],
+          "properties" : {
+            "success" : {
+              "types" : [ "ARRAY" ],
+              "items" : { }
+            },
+            "error" : {
+              "types" : [ "ARRAY" ],
+              "items" : {
+                "types" : [ "OBJECT" ],
+                "properties" : {
+                  "message" : {
+                    "types" : [ "STRING" ]
+                  },
+                  "data" : {
+                    "types" : [ "ARRAY" ],
+                    "items" : {
+                      "types" : [ "OBJECT" ],
+                      "properties" : {
+                        "DOC_NO" : {
+                          "types" : [ "STRING" ]
+                        }
+                      }
+                    }
+                  },
+                  "stack" : {
+                    "types" : [ "STRING" ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_ISSUE_RECEIPT_REQ",
+    "operation" : "Query",
+    "service" : "e10.oapi.issue.receipt.req.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 0,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : { }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_ISSUE_RECEIPT_REQ",
+    "operation" : "Read",
+    "state" : "NOT_CALLED_NO_CONFIRMED_QUERY_KEY"
+  }, {
+    "type" : "OAPI_MO_MO_RECEIPT_TO_ISSUE",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.receipt.to.issue.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 0,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : { }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_RECEIPT_TO_ISSUE",
+    "operation" : "Read",
+    "state" : "NOT_CALLED_NO_CONFIRMED_QUERY_KEY"
+  }, {
+    "type" : "OAPI_MO_MO_SPLIT",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.split.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 1,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : {
+            "types" : [ "OBJECT" ],
+            "properties" : {
+              "om_site_id" : {
+                "types" : [ "STRING" ]
+              },
+              "plant_name" : {
+                "types" : [ "STRING" ]
+              },
+              "wo_no" : {
+                "types" : [ "STRING" ]
+              },
+              "lot_wo_flag" : {
+                "types" : [ "BOOLEAN" ]
+              },
+              "lot_no" : {
+                "types" : [ "STRING" ]
+              },
+              "lot_desc" : {
+                "types" : [ "STRING" ]
+              },
+              "effective_date" : {
+                "types" : [ "STRING" ]
+              },
+              "ineffective_date" : {
+                "types" : [ "STRING" ]
+              },
+              "split_seq" : {
+                "types" : [ "STRING" ]
+              },
+              "split_date" : {
+                "types" : [ "STRING" ]
+              },
+              "source_type_key" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_no" : {
+                "types" : [ "STRING" ]
+              },
+              "workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "item_no" : {
+                "types" : [ "STRING" ]
+              },
+              "item_name" : {
+                "types" : [ "STRING" ]
+              },
+              "item_spec" : {
+                "types" : [ "STRING" ]
+              },
+              "item_feature_no" : {
+                "types" : [ "STRING" ]
+              },
+              "item_feature_spec" : {
+                "types" : [ "STRING" ]
+              },
+              "e_code" : {
+                "types" : [ "STRING" ]
+              },
+              "drawing_no" : {
+                "types" : [ "STRING" ]
+              },
+              "unit_no" : {
+                "types" : [ "STRING" ]
+              },
+              "unit_name" : {
+                "types" : [ "STRING" ]
+              },
+              "item_routing_control" : {
+                "types" : [ "STRING" ]
+              },
+              "routing_des" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_qty" : {
+                "types" : [ "DECIMAL" ]
+              },
+              "plan_start_date" : {
+                "types" : [ "STRING" ]
+              },
+              "plan_complete_date" : {
+                "types" : [ "STRING" ]
+              },
+              "admin_unit_no" : {
+                "types" : [ "STRING" ]
+              },
+              "admin_unit_name" : {
+                "types" : [ "STRING" ]
+              },
+              "employee_no" : {
+                "types" : [ "STRING" ]
+              },
+              "employee_name" : {
+                "types" : [ "STRING" ]
+              },
+              "new_doc_type_no" : {
+                "types" : [ "STRING" ]
+              },
+              "new_doc_type_name" : {
+                "types" : [ "STRING" ]
+              },
+              "new_source_type_key" : {
+                "types" : [ "STRING" ]
+              },
+              "new_workstation_no" : {
+                "types" : [ "STRING" ]
+              },
+              "new_workstation_name" : {
+                "types" : [ "STRING" ]
+              },
+              "new_plan_start_date" : {
+                "types" : [ "STRING" ]
+              },
+              "new_plan_complete_date" : {
+                "types" : [ "STRING" ]
+              },
+              "new_planned_qty" : {
+                "types" : [ "DECIMAL" ]
+              },
+              "new_admin_unit_no" : {
+                "types" : [ "STRING" ]
+              },
+              "new_admin_unit_name" : {
+                "types" : [ "STRING" ]
+              },
+              "remark" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_status" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_no" : {
+                "types" : [ "STRING" ]
+              },
+              "approver_name" : {
+                "types" : [ "STRING" ]
+              },
+              "approve_date" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "create_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "create_date" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "last_modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_no" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_user_name" : {
+                "types" : [ "STRING" ]
+              },
+              "modify_date" : {
+                "types" : [ "STRING" ]
+              },
+              "sys_MainId" : {
+                "types" : [ "STRING" ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MO_SPLIT",
+    "operation" : "Read",
+    "state" : "NOT_CALLED_NO_CONFIRMED_QUERY_KEY"
+  }, {
+    "type" : "OAPI_MO_MFG_QC_RESULT",
+    "operation" : "Query",
+    "service" : "e10.oapi.wo.mfg.qc.result.list.data.query.get",
+    "http" : 200,
+    "httpSuccess" : true,
+    "reason" : "NONE",
+    "outcome" : "RESPONSE_RECEIVED",
+    "businessAvailable" : true,
+    "executionCode" : "0",
+    "executionStatus" : "SUCCESS",
+    "itemStatus" : "NOT_APPLICABLE",
+    "businessSuccess" : true,
+    "rows" : 0,
+    "parameterSchema" : {
+      "types" : [ "OBJECT" ],
+      "properties" : {
+        "rows" : {
+          "types" : [ "ARRAY" ],
+          "items" : { }
+        }
+      }
+    }
+  }, {
+    "type" : "OAPI_MO_MFG_QC_RESULT",
+    "operation" : "Read",
+    "state" : "NOT_CALLED_NO_CONFIRMED_QUERY_KEY"
+  } ],
+  "calls" : 16
+}

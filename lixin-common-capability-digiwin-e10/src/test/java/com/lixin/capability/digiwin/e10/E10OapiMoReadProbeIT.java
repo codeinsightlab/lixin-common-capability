@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
-import com.lixin.capability.digiwin.e10.response.E10GatewayResponse;
+import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
@@ -40,7 +40,7 @@ class E10OapiMoReadProbeIT {
             OapiMoGateway group = new OapiMoGateway(client);
             for (String accessor : ACCESSORS) {
                 Object leaf = group.getClass().getMethod(accessor).invoke(group);
-                E10GatewayResponse query = invoke(leaf, "query", queryParameter(), entries);
+                E10BusinessResponse query = invoke(leaf, "query", queryParameter(), entries);
                 String key = documentKey(query);
                 if (key != null) {
                     E10DataKeysRequest read = new E10DataKeysRequest();
@@ -72,7 +72,7 @@ class E10OapiMoReadProbeIT {
         return request;
     }
 
-    private E10GatewayResponse invoke(Object leaf, String operation, Object request, ArrayNode entries) throws Exception {
+    private E10BusinessResponse invoke(Object leaf, String operation, Object request, ArrayNode entries) throws Exception {
         if (!"query".equals(operation) && !"read".equals(operation)) throw new AssertionError("Read-only operation required");
         if (++calls > MAX_CALLS) throw new AssertionError("Read budget exceeded");
         Class<?> requestType = "query".equals(operation) ? E10QueryRequest.class : E10DataKeysRequest.class;
@@ -83,8 +83,8 @@ class E10OapiMoReadProbeIT {
             throw new AssertionError("MO Query/Read allowlist required");
         ObjectNode item = entries.addObject();
         item.put("type", op.type()); item.put("operation", op.operation()); item.put("service", op.serviceName());
-        E10GatewayResponse result;
-        try { result = (E10GatewayResponse) method.invoke(leaf, request); }
+        E10BusinessResponse result;
+        try { result = (E10BusinessResponse) method.invoke(leaf, request); }
         catch (InvocationTargetException wrapped) {
             if (!(wrapped.getCause() instanceof E10Exception)) throw new IllegalStateException("Unexpected local probe failure");
             E10Exception e = (E10Exception) wrapped.getCause();
@@ -96,15 +96,11 @@ class E10OapiMoReadProbeIT {
                     + " reason=" + e.getReason() + " outcome=" + e.getOutcome());
             return null;
         }
-        item.put("http", result.getHttpStatus()); item.put("httpSuccess", result.isHttpSuccess());
-        if (result.getFailure().isPresent()) {
-            item.put("reason", result.getFailure().get().getReason().name());
-            item.put("outcome", result.getFailure().get().getOutcome().name());
-        } else { item.put("reason", "NONE"); item.put("outcome", "RESPONSE_RECEIVED"); }
-        if (result.getBusinessResponse().isPresent()) snapshot(item, result.getTransportResponse());
-        else item.put("businessAvailable", false);
+        item.put("http", result.getTransportResponse().getHttpStatus()); item.put("httpSuccess", true);
+        item.put("reason", "NONE"); item.put("outcome", "RESPONSE_RECEIVED");
+        snapshot(item, result.getTransportResponse());
         System.out.println("E10_MO_PROBE type=" + op.type() + " operation=" + op.operation()
-                + " http=" + result.getHttpStatus() + " businessSuccess=" + result.isSuccess());
+                + " http=" + result.getTransportResponse().getHttpStatus() + " businessSuccess=" + result.isSuccess());
         return result;
     }
 
@@ -124,7 +120,7 @@ class E10OapiMoReadProbeIT {
     }
 
     /** Exact key values exist in memory only. DOC_NO is a read candidate based on ktg-mes serialization. */
-    private static String documentKey(E10GatewayResponse result) {
+    private static String documentKey(E10BusinessResponse result) {
         if (result == null || !result.isSuccess()) return null;
         JsonNode rows = result.getParameter().path("rows");
         if (!rows.isArray() || rows.size() != 1 || !rows.get(0).isObject()) return null;

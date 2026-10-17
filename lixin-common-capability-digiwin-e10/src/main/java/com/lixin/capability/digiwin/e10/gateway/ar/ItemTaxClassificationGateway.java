@@ -8,18 +8,18 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 
-/** OAPI_AR_ITEM_TAX_CLASSIFICATION服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
+/** OAPI_AR_ITEM_TAX_CLASSIFICATION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AR", type = "OAPI_AR_ITEM_TAX_CLASSIFICATION")
 public final class ItemTaxClassificationGateway extends E10Gateway {
     /** 复用调用方的Client，资源仍由调用方关闭。 */
     public ItemTaxClassificationGateway(E10OapiClient client) { super(client, "OAPI_AR"); }
 
     /** 查询存货/服务税分类。分组OAPI_AR；类型OAPI_AR_ITEM_TAX_CLASSIFICATION；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * HTTP/业务失败抛E10Exception；正常返回成功业务结果，完整parameter保留。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_ITEM_TAX_CLASSIFICATION", operation = "Query",
             serviceName = "e10.oapi.item.tax.classification.list.data.query.get", description = "查询存货/服务税分类")
-    public E10GatewayResponse query(E10QueryRequest request) {
+    public E10BusinessResponse query(E10QueryRequest request) {
         return executeQuery("e10.oapi.item.tax.classification.list.data.query.get", request);
     }
 
