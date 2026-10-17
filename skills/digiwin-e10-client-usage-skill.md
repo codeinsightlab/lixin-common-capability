@@ -2,6 +2,8 @@
 
 适用于业务项目接入 `lixin-common-capability-digiwin-e10`，或 AI 为调用方编写接入代码。以当前源码及 [README](../README.md#鼎捷-e10) 为准；历史联调授权与阶段报告不构成新一轮 ERP 调用授权。
 
+**当前阶段已暂停开发和协议研究。** 8项已知操作的生命周期为`DEFERRED`、契约状态为`CONTRACT_UNVERIFIED`，共10个额外项目属性尚未确认外部JSON绑定，类型化请求不完整。状态仅为元数据及API文档标记，不改变既有调用能力。不得因发现这些Known Limitations自动研究DCXML、修复绑定或请求ERP；恢复须有用户明确的新阶段指令。详见[阶段性收尾报告](../docs/reviews/digiwin-e10-stage-closeout.md)。
+
 ## 1. 先选择调用入口
 
 - 常规业务使用分组 Gateway：`gateway.mo().query(request).getRows()`；非 Query 操作使用 `getRecords()`。SDK 已完成 HTTP、OAPI 执行状态、逐项结果及已知结构校验，正常返回就是本次调用的成功结果。
@@ -224,7 +226,7 @@ public final class E10SkillPartialExample {
 
 - 18组、211类型、1022操作已有入口：210个 Query、812个非 Query。208个有独立定义的类型生成207个 Query 行 DTO、803个交换操作契约；一个已定义类型没有 Query，不生成空类。
 - `OAPI_AP_EXP_PAYABLE_DOC`、`OAPI_BPM_GP_SIGN_INFO`、`OAPI_CP_MDS` 缺少独立定义，共12操作仍使用公共请求与 List<JsonNode>，不能宣称业务字段已完整建模。例：`new OapiCpGateway(client).mds().query(request).getRows()`。
-- 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](../docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
+- 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以lifecycleStatus=DEFERRED、contractStatus=CONTRACT_UNVERIFIED、unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](../docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
 - 13条明细路径缺父级外部 Alias，以 `COLLECTION_ALIAS_MISSING` / `unbound=true` 标记，不猜集合字段。完整清单见 [Gateway 报告第12节](../docs/reviews/digiwin-e10-oapi-gateway-implementation.md#12-2026-10-17-追加全分组推广评估与实现)及 `scripts/e10-generated-contracts.json`；按 group/type 筛选读取，勿默认加载整份大清单。
 - `MO_RECEIPT Read` 的 `is_generate_org_ledger_entry ` 尾随空格按源定义保留，目标部署拼写未确认。复合定位键绑定、其他项目、必填/枚举/默认规则、日期/数值/布尔表示和部署版本均不能凭生成通过确认。
 - 模型对应服务声明的默认项目。非默认自定义项目先核对字段及类型；未建模但已确认的项目可用底层 execute 保留原始 parameter。

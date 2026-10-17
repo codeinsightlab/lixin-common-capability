@@ -67,6 +67,7 @@ class IntegrationContracts:
         self.observed['OAPI_IM_ITEM'] = {a: {'types': [{'String': 'STRING', 'Boolean': 'BOOLEAN', 'BigInteger': 'INTEGER'}[k]]} for a, k, _ in item_fields}
         self.warnings = []
         self.operations = {}
+        self.deferred_services = set()
         spec = importlib.util.spec_from_file_location('e10_reference_import', ROOT / 'scripts/import-e10-integration-objects.py')
         importer = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(importer)
@@ -348,13 +349,19 @@ public final class {cls} {{
                     continue
                 self.operations[service['service']] = cls + '.' + op + 'ResponseData'
                 om = dict(operation=op, service=service['service'], projectId=project_id, keyMode=key_mode, request=[], response=[])
+                deferred = any(node['unresolvedRequestProperties'] for node in request_nodes.values())
+                status_note = ''
+                if deferred:
+                    om.update(lifecycleStatus='DEFERRED', contractStatus='CONTRACT_UNVERIFIED')
+                    self.deferred_services.add(service['service'])
+                    status_note = ' DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。'
                 code += f'    /** DCXML项目标识；常量供调用方选择，不自动发送。 */\n    public static final String {op.upper()}_PROJECT_ID = {literal(project_id)};\n\n'
                 root_cls = op + ('Key' if key_mode else 'Data')
                 request_cls = op + 'Request'
                 parent = 'E10DataKeysRequest' if key_mode else 'E10DataRequest'
                 setter = 'setDataKeys' if key_mode else 'setDatas'
                 method = 'setKeys' if key_mode else 'setRecords'
-                code += f'''    /** {comment(service['description'])}公共参数与类型化数据；不自动设置项目ID。 */
+                code += f'''    /** {comment(service['description'])}公共参数与类型化数据；不自动设置项目ID。{status_note} */
     public static final class {request_cls} extends {parent} {{
         /** 提交DTO快照；后续修改原列表/DTO不会改变已设置的请求正文。 */
         public void {method}(List<{root_cls}> values) {{
@@ -379,7 +386,7 @@ public final class {cls} {{
                         if dr == 'request' and node['locator']:
                             desc += '；定位器内部键名；复合键外部绑定待联调'
                         if node['unresolvedRequestProperties']:
-                            desc += '；另有Request.Properties的JSON绑定未闭合，见生成清单，不猜测字段路径'
+                            desc += '；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用'
                         if not node['declared']:
                             desc += '；未声明字段白名单，不代表允许字段全集为空'
                         rendered = self.mutable_record(dto_cls, fields, desc) if dr == 'request' else self.immutable_record(dto_cls, fields, desc, True)

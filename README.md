@@ -325,6 +325,8 @@ WxPusherSendResult result = wxPusherService.sendToUid(
 
 ## 鼎捷 E10
 
+**阶段状态：已暂停进一步开发和协议研究。** 8个操作标记为`DEFERRED / CONTRACT_UNVERIFIED`，涉及10个外部JSON绑定未确认的属性，类型化请求不完整；该标记不新增异常、编译限制或运行时拦截。现有Client、Gateway、DTO、生成器与测试全部保留。完整清单、Known Limitations及恢复条件见[阶段性收尾报告](docs/reviews/digiwin-e10-stage-closeout.md)。离线合同验证不等于真实ERP验收，不自动启动下一阶段。
+
 ### 依赖与初始化
 
 E10 Phase 1 是 Java 8 独立 JAR，无 Spring 自动装配和配置前缀，不包含在 all-starter 中：
@@ -458,7 +460,7 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 - 208类型按已导出服务的默认项目生成字段、嵌套集合与显式Alias；207个Query DTO共15835定义列与7个观察补充字段。Query字段只在有明确DataType/观察表示时用Java标量，其他字段保留JsonNode；交换输入/输出标量不擅自转换日期、数字字符串或布尔字符串。
 - 803个有项目定义的交换操作生成803个Request、925个输入/定位节点和1127个响应/明细节点；字段白名单不是必填清单，项目常量不自动注入。仅有Query的类型不生成空的Contract容器。
 - OAPI_AP_EXP_PAYABLE_DOC、OAPI_BPM_GP_SIGN_INFO、OAPI_CP_MDS缺少独立定义，共3个Query/9个非Query仍完整执行公共HTTP/业务检查，但结果为List<JsonNode>，未知参数使用通用datas/data_keys。不得称这12操作已具有完整业务DTO。
-- 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
+- 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以lifecycleStatus=DEFERRED、contractStatus=CONTRACT_UNVERIFIED、unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
 - 13条明细路径缺少外部集合Alias，清单以unbound=true与COLLECTION_ALIAS_MISSING标记，不补猜父级字段；源码和原始响应仍保留。复合定位键、尾随空格Alias、业务必填、目标版本及真实操作仍需联调。
 - 类型化视图对应服务声明的默认项目，其他自定义项目的字段/类型不保证相同；需要非默认项目时先核对定义，未建模结果可用通用execute保留原始parameter。库不擅定所有部署的默认值与可用项目。
 - 所有结果列表只读；JsonNode型结果每次读取深拷贝，调用方修改节点不污染后续读取或并发共享。强DTO记录保留未知字段且getSource防御性复制。

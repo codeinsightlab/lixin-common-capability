@@ -183,6 +183,8 @@ public final class {child} extends E10Gateway {{
                 row_mapper = f', {record}::from' if record != 'JsonNode' else ', JsonNode::deepCopy'
                 if record == 'JsonNode':
                     note = '缺少独立项目定义；成功项保留JsonNode，业务字段与嵌套结构不补猜。'
+            if row['api'] in model.deferred_services:
+                note += ' DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。'
             description = row['description'].replace('*/', '* /')
             code += f'''    /** {description}。分组{group}；类型{row['type']}；操作{row['method']}。
      * {note}

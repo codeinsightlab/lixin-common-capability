@@ -29812,7 +29812,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             },
             {
               "operation": "ReqDisConfirm",
@@ -33781,7 +33783,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             },
             {
               "operation": "ReqDisConfirm",
@@ -272780,7 +272784,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             },
             {
               "operation": "ReqUnApproval",
@@ -274396,7 +274402,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             }
           ]
         },
@@ -277013,7 +277021,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             }
           ]
         },
@@ -312592,7 +312602,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             },
             {
               "operation": "ReqUnApproval",
@@ -315659,7 +315671,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             }
           ]
         },
@@ -319521,7 +319535,9 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "lifecycleStatus": "DEFERRED",
+              "contractStatus": "CONTRACT_UNVERIFIED"
             }
           ]
         },

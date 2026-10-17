@@ -1,5 +1,7 @@
 # 鼎捷 E10 OAPI 分层 Gateway 实现与验证
 
+阶段性收尾（2026-10-17）：当前暂停进一步开发和协议研究；8项已转为`DEFERRED / CONTRACT_UNVERIFIED`，不改变既有调用能力。最新状态、Known Limitations、验证及恢复条件见[阶段性收尾报告](digiwin-e10-stage-closeout.md)。以下内容保留为历史证据。
+
 日期：2026-10-17。范围：依据用户授权提供全部 catalog Gateway，优先 OAPI_MO；按最新要求保留 `group → type → operation` 层级。
 
 版本说明：第1—8节保留最初Gateway与MO测试的历史记录；本日后续用户确认的分层响应返回语义以第9节为准。

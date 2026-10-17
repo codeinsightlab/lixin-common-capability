@@ -81,7 +81,7 @@ public final class EmpClaimDocGateway extends E10Gateway {
     }
 
     /** 确认申请员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作ReqConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "ReqConfirm",
             serviceName = "e10.oapi.employee.claim.doc.data.reqconfirm", description = "确认申请员工报销单")

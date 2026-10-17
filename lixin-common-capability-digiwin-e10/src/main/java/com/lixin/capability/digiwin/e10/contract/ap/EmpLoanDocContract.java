@@ -751,7 +751,7 @@ public final class EmpLoanDocContract {
     /** DCXML项目标识；常量供调用方选择，不自动发送。 */
     public static final String REQCONFIRM_PROJECT_ID = "ReqConfirm_0001";
 
-    /** 确认申请员工借款单公共参数与类型化数据；不自动设置项目ID。 */
+    /** 确认申请员工借款单公共参数与类型化数据；不自动设置项目ID。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。 */
     public static final class ReqConfirmRequest extends E10DataKeysRequest {
         /** 提交DTO快照；后续修改原列表/DTO不会改变已设置的请求正文。 */
         public void setKeys(List<ReqConfirmKey> values) {
@@ -759,7 +759,7 @@ public final class EmpLoanDocContract {
         }
     }
 
-    /** OAPI_AP_EMP_LOAN_DOC ReqConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；另有Request.Properties的JSON绑定未闭合，见生成清单，不猜测字段路径；只收录已定义字段，字段白名单不是必填规则。 */
+    /** OAPI_AP_EMP_LOAN_DOC ReqConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
             isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)

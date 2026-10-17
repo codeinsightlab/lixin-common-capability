@@ -205,7 +205,12 @@ class E10AllGatewayContractTest {
                                 assertEquals("WIRE_BINDING_UNCONFIRMED", pending.path("reason").asText());
                             }
                             assertEquals(extras, retained, type.path("type").asText() + "/" + operation.path("operation").asText());
-                            if (!extras.isEmpty()) { affected.add(type.path("type").asText() + "/" + operation.path("operation").asText()); extraProperties += extras.size(); }
+                            if (!extras.isEmpty()) {
+                                assertEquals("DEFERRED", operation.path("lifecycleStatus").asText());
+                                assertEquals("CONTRACT_UNVERIFIED", operation.path("contractStatus").asText());
+                                affected.add(type.path("type").asText() + "/" + operation.path("operation").asText());
+                                extraProperties += extras.size();
+                            }
                             Set<String> bound = new TreeSet<>();
                             for (JsonNode field : node.path("fields")) if (!field.has("childPath")) {
                                 assertEquals(field.path("property").asText(), field.path("alias").asText());
