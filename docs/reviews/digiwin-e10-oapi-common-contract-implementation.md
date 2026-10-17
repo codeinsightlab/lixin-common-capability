@@ -1,5 +1,6 @@
 # 鼎捷 E10 OAPI 公共操作契约实现
 
+> 后续契约更新：Gateway已改为直接返回成功业务数据，旧外层包装已删除；本报告保留当时审查证据，当前API以[Gateway报告第11节](digiwin-e10-oapi-gateway-implementation.md#11-2026-10-17-追加sdk直接返回成功业务数据并清理旧分层)、README和Skill为准。
 日期：2026-10-17。项目：lixin-common-capability；模块：lixin-common-capability-digiwin-e10。
 
 ## 1. 范围与结论

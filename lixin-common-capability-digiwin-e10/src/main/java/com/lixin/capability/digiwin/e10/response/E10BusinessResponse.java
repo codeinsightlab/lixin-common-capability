@@ -10,9 +10,9 @@ public class E10BusinessResponse {
     /** 底座不可变解析快照；本层不保存或伪造额外业务值。 */
     private final E10Response source;
 
-    /** 从已解析的std_data构建业务视图。 */
+    /** 从已通过状态检查的成功响应构建业务数据；失败结果不能构造成成功DTO。 */
     public E10BusinessResponse(E10Response source) {
-        if (source == null) throw new IllegalArgumentException("parsed response is required");
+        if (source == null || !source.isSuccess()) throw new IllegalArgumentException("successful response is required");
         this.source = source;
     }
 
@@ -30,7 +30,7 @@ public class E10BusinessResponse {
     public final String getCorrelationId() { return source.getCorrelationId(); }
     /** 高级诊断用不可变底座快照；正常调用无需再检查其HTTP/业务状态。 */
     @JsonIgnore public final E10Response getTransportResponse() { return source; }
-    /** 兼容合并状态；新调用方应分别读取两个状态维度。 */
+    /** 诊断用合并状态；Gateway正常返回已表示成功，调用方无需重复判断。 */
     public final E10Response.Status getStatus() { return source.getStatus(); }
     /** 仅execution成功且逐项全部成功或不适用时为true。 */
     public final boolean isSuccess() { return source.isSuccess(); }

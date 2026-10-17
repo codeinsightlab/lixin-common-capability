@@ -1,0 +1,186 @@
+package com.lixin.capability.digiwin.e10;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.lixin.capability.digiwin.e10.gateway.OapiImGateway;
+import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
+import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
+import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
+import com.sun.net.httpserver.HttpServer;
+import org.junit.jupiter.api.Test;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Only synthetic loopback responses. HTTP, business and protocol failure are independent. */
+class E10GatewaySuccessResultTest {
+    @Test void executionFailureThrowsWithHttpCodeOriginalExecutionAndParameter() throws Exception {
+        String raw = envelope("-1", "{\"fixture_unknown\":null}");
+        local(200, bytes(raw), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class, () -> query(client));
+            assertEquals(E10Exception.Reason.EXECUTION, error.getReason());
+            assertEquals(Integer.valueOf(200), error.getHttpStatus());
+            assertEquals(raw, error.getRawResponse());
+            assertEquals("-1", error.getResponse().getExecution().getCode());
+            assertTrue(error.getResponse().getParameter().path("fixture_unknown").isNull());
+            assertEquals(E10Response.ExecutionStatus.FAILURE, error.getResponse().getExecutionStatus());
+            assertEquals(error.getCorrelationId(), error.getResponse().getCorrelationId());
+        });
+    }
+
+    @Test void partialResultsThrowAndRemainIndependentOfOverallFailure() throws Exception {
+        String parameter = "{\"result\":{\"success\":[{\"fixture_key\":1}],\"error\":[{\"fixture_key\":2}]}}";
+        for (String code : new String[]{"0", "-1", "new-code"}) local(200, bytes(envelope(code, parameter)), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class, () -> query(client));
+            E10Response source = error.getResponse();
+            assertFalse(source.isSuccess()); assertEquals(E10Response.ItemStatus.PARTIAL_SUCCESS, source.getItemStatus());
+            assertEquals("0".equals(code) ? E10Response.ExecutionStatus.SUCCESS
+                    : "-1".equals(code) ? E10Response.ExecutionStatus.FAILURE : E10Response.ExecutionStatus.UNKNOWN,
+                    source.getExecutionStatus());
+            assertEquals(1, source.getParameter().path("result").path("success").size());
+            assertEquals(1, source.getParameter().path("result").path("error").size());
+            assertEquals("0".equals(code) ? E10Exception.Reason.RESULT_ERROR : E10Exception.Reason.EXECUTION, error.getReason());
+        });
+    }
+
+    @Test void executionZeroWithOnlyErrorsIsStillBusinessException() throws Exception {
+        local(200, bytes(envelope("0", "{\"result\":{\"error\":[{\"fixture_error\":true}]}}")), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class, () -> query(client));
+            assertEquals(E10Exception.Reason.RESULT_ERROR, error.getReason());
+            assertEquals(E10Response.ItemStatus.ALL_FAILED, error.getResponse().getItemStatus());
+        });
+    }
+
+    @Test void typedItemFailureThrowsWithoutInventingSuccessfulRows() throws Exception {
+        local(200, bytes(envelope("-1", "{\"fixture_error\":true}")), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiImGateway(client).item().query(new E10QueryRequest()));
+            assertEquals(E10Exception.Reason.EXECUTION, error.getReason());
+            assertTrue(error.getResponse().getParameter().path("fixture_error").booleanValue());
+            assertFalse(error.getResponse().getParameter().has("rows"));
+        });
+    }
+
+    @Test void typedItemSuccessDirectlyReturnsBusinessDataWithoutHttpBranches() throws Exception {
+        local(200, bytes(envelope("0", "{\"rows\":[{\"item_no\":\"fixture\"}]}")), 4096, client -> {
+            com.lixin.capability.digiwin.e10.response.E10ItemBusinessResponse result =
+                    new OapiImGateway(client).item().query(new E10QueryRequest());
+            assertEquals("fixture", result.getRows().get(0).getItemNo());
+            assertTrue(result.isSuccess()); assertNotNull(result.getRawResponse());
+        });
+    }
+
+    @Test void httpFailuresThrowAtGatewayBoundaryAndPreserveDiagnosticPriority() throws Exception {
+        int[] statuses = {500, 503, 401, 429};
+        byte[][] bodies = {bytes(envelope("0", "{\"rows\":[]}")), new byte[]{(byte) 0xff}, new byte[0], new byte[1024]};
+        for (int i = 0; i < statuses.length; i++) {
+            final int status = statuses[i];
+            local(status, bodies[i], 512, client -> {
+                E10Exception error = assertThrows(E10Exception.class, () -> query(client));
+                assertEquals(E10Exception.Reason.HTTP_STATUS, error.getReason());
+                assertEquals(Integer.valueOf(status), error.getHttpStatus());
+                assertNull(error.getResponse());
+                if (status == 503 || status == 429) { assertNull(error.getRawResponse()); assertNotNull(error.getCause()); }
+                if (status == 429) assertEquals(E10Exception.Outcome.UNKNOWN, error.getOutcome());
+            });
+        }
+    }
+
+    @Test void typedItemHttpFailureThrowsBeforeBusinessParsing() throws Exception {
+        local(503, bytes("not-json"), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiImGateway(client).item().query(new E10QueryRequest()));
+            assertEquals(E10Exception.Reason.HTTP_STATUS, error.getReason());
+            assertEquals(Integer.valueOf(503), error.getHttpStatus());
+        });
+    }
+
+    @Test void malformed2xxStillThrowsInsteadOfReturningUntrustedBusinessResult() throws Exception {
+        byte[][] malformed = {new byte[]{(byte) 0xff}, bytes("not-json"), bytes(envelope("0", "{\"result\":[]}"))};
+        for (int i = 0; i < malformed.length; i++) {
+            final E10Exception.Reason reason = i == 2 ? E10Exception.Reason.PROTOCOL : E10Exception.Reason.JSON_PARSE;
+            local(200, malformed[i], 4096, client -> {
+                E10Exception error = assertThrows(E10Exception.class, () -> query(client));
+                assertEquals(reason, error.getReason()); assertEquals(Integer.valueOf(200), error.getHttpStatus());
+            });
+        }
+    }
+
+    @Test void genericClientRetainsStrictBusinessExceptionCompatibility() throws Exception {
+        local(200, bytes(envelope("-1", "{}")), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> client.execute("e10.oapi.wo.list.data.query.get", new ObjectMapper().createObjectNode()));
+            assertEquals(E10Exception.Reason.EXECUTION, error.getReason()); assertNotNull(error.getResponse());
+        });
+    }
+
+    @Test void untypedOtherGroupGatewaysAlsoPropagateBusinessAndHttpFailures() throws Exception {
+        local(200, bytes(envelope("-1", "{}")), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiImGateway(client).item().create(new com.lixin.capability.digiwin.e10.request.E10DataRequest()));
+            assertEquals(E10Exception.Reason.EXECUTION, error.getReason());
+        });
+        local(403, bytes("fixture"), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiImGateway(client).item().read(new com.lixin.capability.digiwin.e10.request.E10DataKeysRequest()));
+            assertEquals(E10Exception.Reason.HTTP_STATUS, error.getReason());
+            assertEquals(Integer.valueOf(403), error.getHttpStatus());
+        });
+    }
+
+    @Test void moQueryDirectRowsKeepsOptionalCountMissingNullAndExactValue() throws Exception {
+        for (String parameter : new String[]{"{\"rows\":[]}", "{\"rows\":[],\"cnt\":null}", "{\"rows\":[],\"cnt\":12}"})
+            local(200, bytes(envelope("0", parameter)), 4096, client -> {
+                com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse<com.lixin.capability.digiwin.e10.response.mo.MoQueryRow> result =
+                        new OapiMoGateway(client).mo().query(new E10QueryRequest());
+                assertTrue(result.getRows().isEmpty());
+                try { assertEquals(new ObjectMapper().readTree(parameter).path("cnt"), result.getCnt()); }
+                catch (java.io.IOException e) { throw new AssertionError(e); }
+            });
+    }
+
+    @Test void externalCallerOnlyNeedsGatewayQueryGetRows() throws Exception {
+        local(200, bytes(envelope("0", "{\"rows\":[{\"doc_no\":\"fixture\",\"plan_qty\":1.25}]}")), 4096, client -> {
+            OapiMoGateway gateway = new OapiMoGateway(client);
+            E10QueryRequest request = new E10QueryRequest(); request.setPageNo(1); request.setPageSize(20);
+            java.util.List<com.lixin.capability.digiwin.e10.response.mo.MoQueryRow> rows =
+                    gateway.mo().query(request).getRows();
+            assertEquals("fixture", rows.get(0).getDocNo());
+            assertEquals(new java.math.BigDecimal("1.25"), rows.get(0).getPlanQty());
+            assertThrows(UnsupportedOperationException.class, rows::clear);
+        });
+    }
+
+    private static E10BusinessResponse query(E10OapiClient client) {
+        return new OapiMoGateway(client).mo().query(new E10QueryRequest());
+    }
+    private static byte[] bytes(String value) { return value.getBytes(StandardCharsets.UTF_8); }
+    private static String envelope(String code, String parameter) {
+        return "{\"std_data\":{\"execution\":{\"code\":\"" + code + "\"},\"parameter\":" + parameter + "}}";
+    }
+
+    /** One bounded request per fixture; defaults cannot be redirected to an external endpoint. */
+    private static void local(int status, byte[] body, int limit, Consumer<E10OapiClient> action) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        AtomicInteger calls = new AtomicInteger();
+        server.createContext("/fixture", exchange -> {
+            try {
+                calls.incrementAndGet();
+                byte[] buffer = new byte[1024];
+                while (exchange.getRequestBody().read(buffer) != -1) { }
+                exchange.sendResponseHeaders(status, body.length == 0 ? -1 : body.length);
+                if (body.length != 0) exchange.getResponseBody().write(body);
+            } finally { exchange.close(); }
+        });
+        server.start();
+        try (E10OapiClient client = E10OapiClient.builder()
+                .endpoint("http://127.0.0.1:" + server.getAddress().getPort() + "/fixture")
+                .host(new E10Host("5.7", "fixture", "+8", "127.0.0.1", "", "zh_CN", "fixture"))
+                .service(new E10Service("fixture", "fixture", "fixture"))
+                .maxResponseBytes(limit).requestTimeoutMillis(3000).build()) {
+            action.accept(client);
+            assertEquals(1, calls.get());
+        } finally { server.stop(0); }
+    }
+}

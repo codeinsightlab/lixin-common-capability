@@ -87,9 +87,7 @@ public abstract class E10Gateway {
 
     /** 在网关边界完成已知项目成功数据校验，避免正常返回后才发现协议错误。 */
     private static <T> E10OperationBusinessResponse<T> operation(E10Response source, Function<JsonNode, T> mapper) {
-        E10OperationBusinessResponse<T> result = new E10OperationBusinessResponse<T>(source, mapper);
-        result.getRecords();
-        return result;
+        return new E10OperationBusinessResponse<T>(source, mapper);
     }
 
     /** 只转换结构映射错误，保留已收到的HTTP/完整响应及本地cause。 */

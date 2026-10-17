@@ -92,7 +92,7 @@ for (MoQueryRow row : rows) {
 - 品号`OapiImGateway.item().query(request)`直接返回`E10ItemBusinessResponse`，正常返回后使用`getRows()`读取只读`List<E10Item>`。已见52字段按原别名映射；缺失或畸形rows/字段类型在返回前抛PROTOCOL并保留原始响应。
 - HTTP非2xx直接抛`HTTP_STATUS`，不解析/伪造业务结果；非法UTF-8或超限的诊断读取不覆盖主要分类。HTTP 2xx下的execution非成功、逐项错误或部分成功抛原`EXECUTION/RESULT_ERROR`；完整成功/失败项保留在异常`getResponse()`。
 - 配置/请求/关闭、网络/超时、2xx JSON或协议畸形仍抛原E10Exception；没有HTTP响应时不伪造HTTP码。即使已知HTTP码，读取超时仍可能UNKNOWN；HTTP失败的诊断未读全时Outcome也可能UNKNOWN。禁止对失败或未知的写入自动重试。
-- **兼容性变化：** 所有1022个Gateway操作现在直接返回业务DTO，并统一采用严格抛错策略。原`E10GatewayResponse`赋值及requireBusinessResponse调用需要迁移，旧源码/二进制都需重新编译。四种旧外层Response类型已Deprecated，仅保留手工诊断视图，Gateway不再返回它们。
+- **兼容性变化：** 所有1022个Gateway操作现在直接返回业务DTO，并统一采用严格抛错策略。原`E10GatewayResponse`赋值及requireBusinessResponse调用需要迁移，旧源码/二进制都需重新编译。四种旧外层Response包装类型已删除，不保留过时分层调用通道。
 - 通用`E10OapiClient.execute`的严格抛错策略不变。Gateway不再捕获业务/HTTP失败并转成正常返回；超时、大小上限abort、连接池、状态分类、无重试策略继续复用底座。分组名不充当service.id/ip。
 
 MO服务与DTO以IntegrationObjects DCXML的分组索引、逐项目定义为依据，并校验源包SHA-256及CSV/JSON摘要；其他分组继续按CSV/JSON生成入口。工具要求Python 3.9+，可重复性检查不写文件、不发送HTTP：
@@ -110,7 +110,7 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 
 - 11类Query统一直接返回`E10QueryBusinessResponse<XxxQueryRow>`；外部直接`getRows()`及`getCnt()`。1040个DCXML列（含隐藏列）与6个已观察sys_MainId补充字段按原定义保留；不补齐未返回列。
 - 57个非Query操作直接返回`E10OperationBusinessResponse<XxxContract.OperationResponseData>`，外部直接`getRecords()`。网关返回前完成已知项目result与成功项/明细结构校验，缺失或畸形数据抛PROTOCOL；不把未知结果或部分成功当作正常成功数据。
-- 成功记录按实际result.success单项对象映射，不猜success[].data包装。`getSuccessRecords()`仍保留Optional提取接口，但正常Gateway成功路径可直接用getRecords。失败/部分成功从E10Exception.getResponse读取，再用E10OperationResult保留原success/error；缺失/null/空数组不混淆，不伪造空成功。
+- 成功记录按实际result.success单项对象映射，不猜success[].data包装。操作DTO直接提供getRecords，已移除旧的getSuccessRecords/getOperationResult/getErrors分层提取接口。失败/部分成功从E10Exception.getResponse读取，再由独立E10OperationResult解析原success/error；缺失/null/空数组不混淆，不伪造空成功。
 - 请求位于`contract.mo.XxxContract`：例如`MoContract.CreateRequest/CreateData`、`MoContract.ReadRequest/ReadKey`；所有类按项目区分，明细按Path建立集合，Java驼峰与显式JsonProperty保持外部别名。Query继续用`E10QueryRequest`。每个交换操作有`*_PROJECT_ID`常量，调用方显式选择，不自动发送默认值。
 - 数据请求的标量使用交换Alias；Update额外收录其定位器声明的定位字段（如datas[].doc_no/明细seq），与data_keys内部键名分开，实际部署绑定仍待确认。
 - 类型化Request继承原`E10DataRequest/E10DataKeysRequest`，原通用JsonNode入口仍可用；`setRecords/setKeys`在设置时取独立JSON快照，DTO后续修改不影响已设置正文。公共Request仍可变，取快照/执行时不得并发修改同一个实例。

@@ -146,6 +146,8 @@ Java 8 / Maven 离线验证记录：
 
 ## 9. 2026-10-17 追加：HTTP外层与业务内层
 
+> 历史实现记录。用户后续要求SDK内部处理HTTP/业务失败并清理旧包装，当前契约以第11节为准。
+
 用户明确选择：HTTP 200且业务信封合法时，execution失败或部分成功正常返回，由调用方逐层检查。Gateway据此调整，通用 `E10OapiClient.execute` 原有严格异常策略没有修改。
 
 已只读核对ktg-mes：`erpapi/oapi/utils/OApiHttpUtils.java:72`仅HTTP 200时解析；`OApiResponseUtils.java:23-29`检查execution=-1，再读取success/error；`46-48`查询读取rows。旧实现只拒绝-1、混合结果可能只返回success，并有非200返回null，不作为新Client规范。本次保留严格code=0与两维状态规则，不复制这些宽松行为。
@@ -166,6 +168,8 @@ Java 8 / Maven 离线验证记录：
 分层专项、模块与全量回归均为Java 8本地验证：模块126/126，reactor333/333，package通过，生成一致性及diff检查通过。本节计数记录公共操作模型加入前的时间点；后续公共契约增量与最终计数见[公共契约报告](digiwin-e10-oapi-common-contract-implementation.md)。没有新增ERP请求。
 
 ## 10. 2026-10-17 追加：按IntegrationObjects生成OAPI_MO
+
+> 本节记录生成完成时的返回API；后续成功结果API及旧代码清理见第11节，字段来源/未知协议边界仍适用。
 
 ### 10.1 范围、来源与验收结论
 
@@ -262,3 +266,58 @@ Java 8 / Maven 离线验证记录：
 ### 10.6 回滚与后续
 
 若回滚，仅恢复本节列出的本轮增量；保留既有压缩包审查内容与用户其他工作，不执行全仓reset。无数据迁移、真实外部副作用或发布动作。下一阶段先确认上述未闭合协议，再按用户明确授权安排逐项联调；不得自动执行生成器中列出的写操作。
+
+## 11. 2026-10-17 追加：SDK直接返回成功业务数据并清理旧分层
+
+### 11.1 用户要求与最终调用方式
+
+用户明确要求网络/业务检查都在SDK完成，业务开发只需：
+
+```java
+List<MoQueryRow> rows = gateway.mo().query(request).getRows();
+```
+
+当前所有18组/1022个操作均采用“成功返回业务DTO，失败抛E10Exception”。MO Query直接返回E10QueryBusinessResponse<MoQueryRow>，getRows返回只读记录；getCnt保留缺失/null/值。品号Query返回E10ItemBusinessResponse；MO其他57操作直接返回E10OperationBusinessResponse，使用getRecords读取已验证成功数据。未建模的其他服务返回E10BusinessResponse保留parameter，不猜内部字段。
+
+HTTP、execution、逐项结果和已知DTO结构在Gateway返回前校验；调用方不写isHttpSuccess、requireBusinessResponse或isSuccess分支。HTTP非2xx、非成功/未知execution、全部失败或部分成功均直接抛原分类异常。超时和断连的UNKNOWN不折叠为未执行，不自动重试。部分成功异常保留完整success/error、execution、parameter、原文、HTTP与关联标识，必要时用E10OperationResult.from(exception.getResponse())独立提取；不会只取成功项并宣称全部成功。
+
+已知MO操作缺少result、success项或明细结构畸形时，在调用边界抛PROTOCOL；正常返回前完成映射并保存只读结果，getRecords不会再次映射或发HTTP。Query/Item缺少rows或字段类型畸形同样抛PROTOCOL。未确认的其他服务字段不擅加业务必填校验；通用execute不变。
+
+### 11.2 已移除的过时代码与测试
+
+- 删除response/E10GatewayResponse.java、E10ItemQueryResponse.java、E10QueryGatewayResponse.java、E10OperationGatewayResponse.java；不保留Deprecated外层通道。
+- 删除Gateway的HTTP_STATUS/EXECUTION/RESULT_ERROR catch后转正常结果路径。
+- 移除Query/Item DTO中失败时rows=null及调用方再检查失败状态的旧分支；业务DTO构造参数必须是成功响应。
+- 操作DTO移除旧getSuccessRecords/getOperationResult/getErrors分层提取API，只直接暴露getRecords；独立公共E10OperationResult/E10ItemError继续负责异常诊断，仍有实际用途。
+- 原E10GatewayLayeredResponseTest、E10GatewayResponseTest已移除，仍有效的用例迁移到E10GatewaySuccessResultTest、E10GatewayResultTest。旧“失败正常返回”断言改成调用处assertThrows；不保留断言旧契约的测试。
+- 旧链路/目录fixture补齐明确result.success，继续检查路由、Header、MD5、唯一信封、资源和无重试；不为维持旧fixture放宽生产校验。
+
+### 11.3 文件清单与兼容性
+
+- E10Gateway：直接返回业务DTO、传递原异常、提前完成已知数据映射。
+- response/E10BusinessResponse、E10QueryBusinessResponse、E10ItemBusinessResponse、E10OperationBusinessResponse：直接成功数据契约，Query增加getCnt，操作记录只读且提前映射。原文/底座快照为显式高级诊断，标JsonIgnore，不是正常SDK调用步骤。
+- E10OperationResult：requireSuccess显式要求成功数组，mapSuccess继续供异常结果提取，不抹掉缺失/null区别。
+- scripts/generate-e10-gateways.py及211个gateway子类型：同步全部1022个返回签名与成功/失败注释。服务名、参数别名、请求正文、MD5身份构造没有改变。
+- 测试：E10GatewaySuccessResultTest（含精确外部调用模板、cnt三态、其他分组异常传播）、E10GatewayResultTest、E10GatewayCatalogTest、E10MoGatewayChainTest、E10MoObservedResponseTest、E10MoDcxmlContractTest同步当前契约；只读探测IT适配返回类型，未运行真实探测，预算/Query-Read白名单不变。
+- README与skills/digiwin-e10-client-usage-skill.md同步直接取rows/getRecords、异常、删除类型和迁移方式；AGENTS第17节同步新契约，本报告追加第11节并标记旧章节时点。
+
+这是有意的破坏性API变更：旧外层类型和requireBusinessResponse调用不能继续使用，调用方需要改源码并重新编译。E10OapiClient底座、超时/UNKNOWN、无重试、资源释放、业务幂等边界及其他模块没有改变。没有修改ktg-mes、POM、数据库或部署配置。
+
+本轮开始保留上轮未提交工作；期间Git HEAD由外部推进至9e71d4d，本代理未执行git add/commit/reset/push/tag，也未回退外部提交。最终以工作区源码和clean构建验证，新增/改名测试需随实现纳入后续提交。
+
+### 11.4 验证与边界
+
+Java 8 Corretto 1.8.0_504，Maven3.9.10；E10_IT_ENABLED=false、E10_MO_IT_ENABLED=false、WXPUSHER_REAL_TEST=false。所有请求测试只访问127.0.0.1，真实ERP请求0。
+
+- 模块回归与reactor最终结果、独立package、删除class和Java8字节码检查见本节末尾验证回执。
+- 生成器/importer的--check和git diff --check必须通过；清理后使用clean，防止已删除外层class或旧测试留在target。
+- 仍未确认：复合data_keys真实绑定、缺Alias的两条采集路径、尾随空格Alias、目标ERP版本/必填/日期数值表示、真实写入与批量原子性。本次API收敛没有把离线证据升级为真实验收。
+
+GO范围为成功数据API、旧代码清理与离线合同。回滚需同时恢复Gateway签名、DTO、生成器、测试和README/Skill；禁止只恢复catch失败正常返回路径而留下新使用契约。回滚不涉及数据或部署，不执行全仓reset。
+
+#### 第11节最终验证回执
+
+- `mvn -o -q clean test -Dsurefire.forkedProcessTimeoutInSeconds=120`：Java8 reactor **367/367**，其中E10模块 **160/160**，零失败/错误/跳过；最新清理后执行，测试包含所有1022路由和精确的query(request).getRows()调用。
+- `mvn -o -q -pl lixin-common-capability-digiwin-e10 package -Dsurefire.forkedProcessTimeoutInSeconds=120`：独立模块package通过，模块160项再次通过。
+- importer/generator `--check`及`git diff --check`通过；源码、target/classes、target/test-classes均无四种旧包装/两个旧测试类。JAR493个class全部major52，确认没有旧包装残留。
+- README、E10 Skill、AGENTS已同步；旧公共契约报告加当前契约提示，不删除历史验证事实。本次没有新增依赖，真实ERP请求0；未确认的真实协议边界见11.4。
