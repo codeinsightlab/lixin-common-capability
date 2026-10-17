@@ -101,6 +101,35 @@ UTF-8 摘要/Body/响应、Header Unicode 转义、timestamp offset、必填身�
 
 只使用环境变量：`E10_IT_ENDPOINT`、`E10_IT_HOST_VER/PROD/TIMEZONE/IP/ID/LANG/ACCT`、`E10_IT_SERVICE_PROD/IP/ID`（斜杠代表分别展开前缀的多个变量）。无身份默认值；HOST_ID必须存在但可为空，其余非空。完整endpoint须匹配本轮指定TARGET；service.id原值传递，service.ip允许逻辑标识。操作者必须先确认身份、最终账套、权限，禁止用旧配置或截图补全缺失字段。
 
-入口固定 `e10.oapi.picking.return.list.data.query.get`，只一次execute，parameter固定第一页5条及空conditions/orders、isGetSchema/isGetCount=false；这是用户授权候选Body，不是已确认官方schema。不扩页、不改其他接口、不创建业务DTO。连接/借连接/读取/整体网络超时3000/3000/10000/15000ms，1MiB响应上限、最大连接1，关闭自有资源；底座仍无重试/重定向。失败后停止，禁止循环运行；本轮一次正式请求，只有证实本地配置错误并修复后允许一次受控复验。
+入口当前固定 `e10.oapi.item.list.data.query.get`，只一次execute，parameter当前为page_size=5/page_no=1/is_get_schema=false/is_get_count=false/conditions=[]/orders=[]，不传queryProjectID；字段名来自用户提供的工具成功报文，并经本次Java只读调用成功验证，不能推广为所有接口schema。不扩页、不改其他接口、不创建业务DTO。连接/借连接/读取/整体网络超时3000/3000/10000/15000ms，1MiB响应上限、最大连接1，关闭自有资源；底座仍无重试/重定向。失败后停止，禁止循环运行；本轮一次正式请求，只有证实本地配置错误并修复后允许一次受控复验。
 
-显式命令见README；Maven的`-o`不代表IT不访问网络。常规模块/全量回归不选择任何真实IT。诊断输出不含身份/摘要/远端描述/token_id/业务正文，仅稳定分类、状态、耗时、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性及结构统计；不保留真实raw文件。响应在内存中比较parameter树和execution已知字段，rows为空允许，cnt可缺。未观察到的字段类型、额外认证、时间/摘要兼容性不能因入口存在或离线通过就宣称真实验证完成。
+显式命令见README；Maven的`-o`不代表IT不访问网络。常规模块/全量回归不选择任何真实IT。默认诊断输出不含身份/摘要/原始远端描述/token_id值/业务正文，仅稳定分类、状态、耗时、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性及结构统计；不保留真实raw文件。响应在内存中比较parameter树和execution已知字段，rows为空允许，cnt可缺。未观察到的字段类型、额外认证、时间/摘要兼容性不能因入口存在或离线通过就宣称真实验证完成。
+
+
+## Phase 2.1 测试诊断约束
+
+`E10_IT_DIAGNOSTICS=true`只属于真实IT/test辅助类，不能增加到Library API或通用日志配置。它单独不触发HTTP；必须另行明确授权真实请求、显式选择IT且 `E10_IT_ENABLED=true`。Phase 2.1阶段只有离线回环重放；后续真实调用另有用户明确授权，不能因诊断准备完成就自动重试旧调用。
+
+默认错误description仍隐藏。双开关均精确小写true才允许固定安全摘要：输入≤1024个UTF-16代码单元、输出≤96字符；超限整段隐藏，控制字符过滤，已知身份/IP/URL/疑似凭据清理后仍不回显任意远端文本。只输出固定 `SUMMARY_*_MENTION`（参数/权限/签名/时间戳/服务不存在/内部执行错误词组命中）；它不是根因判定。JSON/HTTP描述和无法安全识别的内容继续隐藏，禁止为提高可读性直接打印剩余字符串。
+
+结构化字段来自E10Exception.getResponse：HTTP、elapsedMs、Reason、Outcome、code/sql_code、description安全摘要、ExecutionStatus和ItemStatus。无response时状态UNAVAILABLE，缺HTTP仍可记录null；数值code与已知身份完全相同也隐藏。不解析异常message，不输出cause/堆栈、原始报文、Header、digi-key、Token值或人员/单据。不保存或上传诊断报文，不增加配置来源，不改变底座协议、异常、重试、认证或日志策略。离线重放中的模拟描述不得当作历史真实失败原因。
+
+本地catalog只提供name/alias/default，没有required/type证明；禁止因queryProjectID默认值或snake_case alias就自动改候选Body。后续用户已授权继续只读尝试，当前IT已切换为通用品号Query；具体授权与早期3次失败见联调报告第12节，随后成功实证见第13节。不得把历史“本阶段禁止调用”视作这次授权后的实证，也不得将新授权扩展到写入或其他账套猜测。
+
+
+## 授权后的Header对照入口
+
+`E10OapiHeaderParityIT`显式运行时复用E10_IT_ENABLED和完整身份环境变量，但目的地始终是127.0.0.1随机端口，完全不请求ERP。它使用真实Client验证截图参考服务/通用品号服务的Header字段、原JSON字符串和实际收到的H+S的UTF-8大写MD5。默认Maven不选择IT；输出仅固定服务名及布尔结果，不能打印断言的expected/actual身份字符串，不输出旧截图digest或timestamp。不得将本地摘要一致性标记为服务端签名验收。
+
+诊断现在还支持双开关下的固定indicators词典标签（如SERVICE、RUNTIME、PARAMETER、QUERY_PROJECT_ID），仅表明词语命中，不输出描述子串，不推断根因。正式Library无新API/协议变更，无自动重试。每次真实IT仅发一次；手工受控复验需符合当前明确授权和数据范围，已取得官方工具成功报文，并按其snake_case字段完成Java成功复验；当前已停止追加ERP调用。
+
+
+用户提供的原始Header文本向量已按H+S验算MD5匹配；实际身份/摘要不落盘。该向量timestamp为16位，Client当前仍生成17位新timestamp，不自动采用旧模板值，不将本地摘要一致性当作服务端成功。随后工具成功Body和Java成功响应已补齐：Java17位新timestamp可用于当前服务，不据此改为旧16位模板。
+
+
+## 当前成功实证的限制
+
+用户提供的工具成功Body使用snake_case，未传queryProjectID；Java IT缩为第一页5条后获得HTTP200、字符串code0及5条rows，execution/parameter保留校验通过。测试入口只修改wire参数，通用Client/摘要/17位新timestamp/公开API不变。禁止在SDK中自动改字段名或补业务参数；调用方必须提供目标服务已确认的wire schema。真实业务内容、token_id、人员、品号值不落盘，不把示例字段/业务接口加入Library。成功仅限本次OAPI_IM_ITEM只读查询和确认身份，不证明其他账套、接口或写入安全。
+
+
+本次Query已验证name/alias含义：name为元数据参数名，alias为当前服务对外JSON字段名；调用方构造JsonNode时按alias原值提供，不能只复制name或统一做snake_case转换。其他服务仍需对应schema/成功Body证据；default不是强制发送标记。

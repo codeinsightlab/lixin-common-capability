@@ -15,15 +15,15 @@ import java.util.concurrent.TimeUnit;
 @EnabledIfEnvironmentVariable(named = "E10_IT_ENABLED", matches = "true")
 class E10OapiLiveReadIT {
     static final String TARGET = "http://192.168.18.36:8014/External";
-    static final String SERVICE = "e10.oapi.picking.return.list.data.query.get";
+    static final String SERVICE = "e10.oapi.item.list.data.query.get";
 
     @Test
     void readsOnlyFirstPageOnce() {
         long start = System.nanoTime();
         try (E10OapiClient client = configuredClient(System.getenv())) {
-            // Candidate body authorized by the Phase 2 task; not an official schema claim.
+            // Match the user's successful official-tool body, bounded to five rows.
             E10Response response = client.execute(SERVICE, candidateParameter());
-            printExecution(response);
+            System.out.println(E10OapiLiveDiagnostics.success(response, elapsed(start), System.getenv()));
             JsonNode rows = response.getParameter().path("rows");
             check(rows.isArray(), "Protocol: parameter.rows must be an array");
             check(rows.size() <= 5, "Protocol: rows exceeded requested page size");
@@ -47,29 +47,16 @@ class E10OapiLiveReadIT {
                     + " elapsedMs=" + elapsed(start) + " execution=0 rows=" + rows.size()
                     + " objectRows=" + objects + " parameterPreserved=true executionPreserved=true");
         } catch (E10Exception e) {
-            if (e.getResponse() != null) printExecution(e.getResponse());
             // Deliberately detach sensitive causes/rawResponse from Surefire's failure report.
-            throw new AssertionError("E10_LIVE_READ reason=" + e.getReason() + " outcome=" + e.getOutcome()
-                    + " http=" + e.getHttpStatus() + " elapsedMs=" + elapsed(start)
-                    + " causeType=" + (e.getCause() == null ? "none" : e.getCause().getClass().getSimpleName()));
+            throw new AssertionError(E10OapiLiveDiagnostics.failure(e, elapsed(start), System.getenv()));
         } catch (Exception e) {
             throw new AssertionError("E10_LIVE_READ localFailure=" + e.getClass().getSimpleName()
                     + " elapsedMs=" + elapsed(start));
         }
     }
 
-    private static void printExecution(E10Response response) {
-        E10Execution e = response.getExecution();
-        System.out.println("E10_LIVE_METADATA http=" + response.getHttpStatus()
-                + " executionCode=" + safeCode(e.getCode()) + " sqlCode=" + safeCode(e.getSqlCode())
-                + " description=" + ("执行成功".equals(e.getDescription()) ? "SUCCESS_TEXT" : "WITHHELD")
-                + " tokenIdPresent=" + (e.getTokenId() != null));
-    }
-
     static String safeCode(String value) {
-        if (value == null) return "MISSING";
-        if (value.isEmpty()) return "EMPTY";
-        return value.matches("-?[0-9]{1,12}") ? value : "WITHHELD";
+        return E10OapiLiveDiagnostics.safeCode(value);
     }
 
     static E10OapiClient configuredClient(Map<String, String> env) {
@@ -88,7 +75,7 @@ class E10OapiLiveReadIT {
 
     static ObjectNode candidateParameter() {
         ObjectNode node = new ObjectMapper().createObjectNode();
-        node.put("pageSize", 5).put("pageNo", 1).put("isGetSchema", false).put("isGetCount", false);
+        node.put("page_size", 5).put("page_no", 1).put("is_get_schema", false).put("is_get_count", false);
         node.putArray("conditions");
         node.putArray("orders");
         return node;

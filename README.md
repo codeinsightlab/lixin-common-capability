@@ -777,7 +777,7 @@ E10Service service = new E10Service(serviceProduct, serviceIdentifier, finalServ
 
 独立测试入口 `E10OapiLiveReadIT` 默认禁用，Surefire 默认命名规则也不选择 `*IT`；普通 `mvn test` 仍只运行离线测试。真实 ERP 验收状态见 [只读联调报告](docs/reviews/digiwin-e10-oapi-live-read-verification.md)。新增入口不代表联调已通过。
 
-只接受本轮指定网关（完整 URL 必须与 IT 中 TARGET 一致），固定调用 `e10.oapi.picking.return.list.data.query.get`，第一页5条；候选 parameter 为 `pageSize=5, pageNo=1, isGetSchema=false, isGetCount=false, conditions=[], orders=[]`。它来自本轮任务授权的候选结构，不是官方完整 schema；入口不提供其他 service 或 Body 覆盖参数，不实现业务 Client/DTO。
+只接受本轮指定网关（完整 URL 必须与 IT 中 TARGET 一致），当前固定调用 `e10.oapi.item.list.data.query.get`，第一页5条；当前 parameter 为 `page_size=5, page_no=1, is_get_schema=false, is_get_count=false, conditions=[], orders=[]`，不包含queryProjectID。字段名/结构来自用户提供的官方工具成功报文，并已由本次Java只读调用验证；不是所有业务接口的统一schema；入口不提供其他 service 或 Body 覆盖参数，不实现业务 Client/DTO。
 
 唯一配置来源为进程环境变量，全部由操作者按已确认配置注入：
 
@@ -808,4 +808,42 @@ mvn -o -q -pl lixin-common-capability-digiwin-e10 \
 
 每次入口执行只有一次 `execute`，不重试、不重定向、不循环翻页；连接/借连接/读取/整体网络超时为3000/3000/10000/15000ms，响应上限1MiB，连接数1，try-with-resources关闭 Client。失败后先记录和定位，禁止自动重跑；本轮最多一次正式调用，仅证实本地配置错误并修复后才允许一次受控复验。
 
-输出只含HTTP状态、耗时、稳定分类、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性、rows数量/对象数量和保留校验结果，不输出原始Header、digi-key、远端description、token_id或业务正文。完整parameter与execution已知字段在内存中对照rawResponse验证，不保存真实报文；空rows允许通过，不要求cnt。真实样本未包含的中文/日期/Null等类型不能据此宣称实证兼容。未启用时显示跳过，不代表真实验收成功。
+输出只含HTTP状态、耗时、稳定分类、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性、rows数量/对象数量和保留校验结果，不输出原始Header、digi-key、原始远端description、token_id值或业务正文。完整parameter与execution已知字段在内存中对照rawResponse验证，不保存真实报文；空rows允许通过，不要求cnt。真实样本未包含的中文/日期/Null等类型不能据此宣称实证兼容。未启用时显示跳过，不代表真实验收成功。
+
+
+### E10 Phase 2.1：本地诊断（等待新的真实调用授权）
+
+Phase 2.1交付阶段仅完成离线重放和诊断增强；后续重新授权的真实成功实证见下文及报告第13节。`E10_IT_DIAGNOSTICS=true` **不能单独触发HTTP**：真实IT仍须被显式选择且 `E10_IT_ENABLED=true`；下一次真实请求须另获明确授权，之前的调用预算不续用。
+
+该开关仅属于test源码，不是Library公开配置或API。不开启时错误description仍为WITHHELD。两个开关均精确为小写true时，仅输出受限的安全摘要；不回显远端自由文本：
+
+- 输入最多1024个UTF-16代码单元，超过则整段WITHHELD_OVERSIZE，不输出截断前缀。
+- 过滤控制/格式字符，移除已知环境身份、IP、URL和疑似凭据；只允许固定摘要输出（最长96字符）。未知人员/单据或混淆凭据无法靠正则保证删除，因此清理后仍不输出原文。
+- 参数、权限、签名、时间戳、服务不存在、内部执行错误的已知词组可输出 `SUMMARY_*_MENTION`；它仅表示文字命中，不是对服务端根因的判定。未知描述、JSON或HTTP报文继续隐藏；描述中没有可识别词组时诊断仍可能不足。
+- 输出HTTP状态、耗时、Reason、Outcome、受限execution.code/sql_code、脱敏description摘要、ExecutionStatus和ItemStatus。异常通过getResponse读取，不反向解析message；无结构化响应时状态UNAVAILABLE，不打印异常cause、堆栈或rawResponse。数值code若与已知身份完全相同也隐藏。
+
+仅使用现有环境身份配置脱敏，不加载第二套配置；不自动保存/上传报文，不改通用Client默认日志。15项新增离线用例只访问127.0.0.1随机端口，覆盖模拟参数/权限拒绝、敏感/超长描述、双开关、成功空rows与部分成功等。详细来源差异和未确认协议见[Phase 2.1报告](docs/reviews/digiwin-e10-oapi-live-read-verification.md#11-phase-21--失败归因与诊断增强)。
+
+
+### 后续授权复验与实际Header核对
+
+用户另行授权继续只读尝试后，IT目标已固定切换为 `e10.oapi.item.list.data.query.get`（catalog：OAPI_IM / OAPI_IM_ITEM / Query），早期曾在候选Body增加catalog记录的queryProjectID默认值但仍失败；用户提供成功报文后已删除它，改为snake_case参数。最终真实调用HTTP200/code=0、rows=5，已停止ERP调用。新一轮授权和历史调用预算、结果以联调报告第12节为准；SDK仍没有自动重试。
+
+诊断新增 `indicators`：双开关下仅输出固定词典标签（SERVICE、RUNTIME等），无任意原文。标签是词语命中，不能作为根因判定。未开启时继续隐藏。
+
+`E10OapiHeaderParityIT`是另一个显式选择的test入口，使用同一 `E10_IT_ENABLED` 和已确认身份环境变量，但**只向127.0.0.1随机端口发送**。它捕获真实Client生成的Header，校验字段、JSON原字符串、17位新timestamp和 `UPPER_HEX(MD5(UTF8(H+S)))`；输出只有布尔结果和服务名。普通Maven测试不选择此IT。不输出/保存身份Header、摘要或报文；本地校验通过不等于ERP验证签名通过，不复用截图旧timestamp/digi-key。
+
+
+用户原始Header文本已在内存验证：给出的digi-key精确等于原H+S的MD5大写值。样本timestamp为16位；Client生成17位新timestamp的最终请求已成功，不修改生成格式或复用旧timestamp。原始完整业务响应不落盘，当前只读成功的实证范围和限制见联调报告第13节。
+
+
+### 当前已验证的品号查询参数
+
+```json
+{"std_data":{"parameter":{"page_size":5,"page_no":1,"is_get_schema":false,"is_get_count":false,"conditions":[],"orders":[]}}}
+```
+
+这是显式IT中的一次有界只读查询示例，不是Library的具体业务接口；execute只接收内层parameter。相同截图身份下，camelCase候选失败，采用工具成功报文的snake_case后Java调用成功，说明调用方必须按目标接口的实际wire schema提供字段。SDK保持字段原值，不自动把camelCase改名，也不自动补queryProjectID。MD5、timestamp、公共信封和通用Client未修改；不能将这次成功推广到其他接口/账套或写入幂等。
+
+
+对本次已验证的Query，catalog中的 `alias` 对应HTTP JSON字段名：pageSize→page_size、pageNo→page_no、isGetSchema→is_get_schema、isGetCount→is_get_count。构造parameter应使用alias原值；通用Client不负责自动映射，default记录也不等于必填。

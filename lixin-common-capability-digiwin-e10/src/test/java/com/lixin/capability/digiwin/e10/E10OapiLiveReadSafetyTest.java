@@ -34,12 +34,18 @@ class E10OapiLiveReadSafetyTest {
     }
 
     @Test void fixesCandidateToOneSmallReadPage() {
-        assertEquals(5, E10OapiLiveReadIT.candidateParameter().path("pageSize").intValue());
-        assertEquals(1, E10OapiLiveReadIT.candidateParameter().path("pageNo").intValue());
-        assertFalse(E10OapiLiveReadIT.candidateParameter().path("isGetSchema").booleanValue());
-        assertFalse(E10OapiLiveReadIT.candidateParameter().path("isGetCount").booleanValue());
+        assertEquals(6, E10OapiLiveReadIT.candidateParameter().size());
+        assertFalse(E10OapiLiveReadIT.candidateParameter().has("queryProjectID"));
+        assertEquals(5, E10OapiLiveReadIT.candidateParameter().path("page_size").intValue());
+        assertEquals(1, E10OapiLiveReadIT.candidateParameter().path("page_no").intValue());
+        assertTrue(E10OapiLiveReadIT.candidateParameter().path("is_get_schema").isBoolean());
+        assertTrue(E10OapiLiveReadIT.candidateParameter().path("is_get_count").isBoolean());
+        assertFalse(E10OapiLiveReadIT.candidateParameter().path("is_get_schema").booleanValue());
+        assertFalse(E10OapiLiveReadIT.candidateParameter().path("is_get_count").booleanValue());
+        assertTrue(E10OapiLiveReadIT.candidateParameter().path("conditions").isArray());
+        assertTrue(E10OapiLiveReadIT.candidateParameter().path("orders").isArray());
         assertEquals(0, E10OapiLiveReadIT.candidateParameter().path("conditions").size());
         assertEquals(0, E10OapiLiveReadIT.candidateParameter().path("orders").size());
-        assertEquals("e10.oapi.picking.return.list.data.query.get", E10OapiLiveReadIT.SERVICE);
+        assertEquals("e10.oapi.item.list.data.query.get", E10OapiLiveReadIT.SERVICE);
     }
 }
