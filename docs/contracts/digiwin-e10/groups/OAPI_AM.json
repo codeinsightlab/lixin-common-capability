@@ -1,0 +1,1337 @@
+{
+  "group": "OAPI_AM",
+  "member": "IntegrationObjects/OAPI_AM/StdRestfulInfoContainer.dcxml",
+  "services": [
+    {
+      "description": "查询资产外送单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.outside.list.data.query.get",
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "description": "读取资产外送单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.outside.details.data.read.get",
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "description": "删除资产外送单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.outside.data.delete",
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "description": "审核资产外送单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.outside.data.approve",
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "description": "撤销审核资产外送单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.outside.data.disapprove",
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "description": "作废资产外送单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.outside.data.invalid",
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "description": "查询资产收回单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.return.list.data.query.get",
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "description": "读取资产收回单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.return.details.data.read.get",
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "description": "删除资产收回单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.return.data.delete",
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "description": "审核资产收回单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.return.data.approve",
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "description": "撤销审核资产收回单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.return.data.disapprove",
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "description": "作废资产收回单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.return.data.invalid",
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "description": "查询资产出售单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.sell.list.data.query.get",
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "description": "读取资产出售单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.sell.details.data.read.get",
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "description": "删除资产出售单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.sell.data.delete",
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "description": "审核资产出售单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.sell.data.approve",
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "description": "撤销审核资产出售单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.sell.data.disapprove",
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "description": "作废资产出售单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.sell.data.invalid",
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "description": "查询资产报废单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.scrap.list.data.query.get",
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "description": "读取资产报废单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.scrap.details.data.read.get",
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "description": "删除资产报废单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.scrap.data.delete",
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "description": "审核资产报废单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.scrap.data.approve",
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "description": "撤销审核资产报废单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.scrap.data.disapprove",
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "description": "作废资产报废单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.scrap.data.invalid",
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "description": "查询资产改良单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.improve.list.data.query.get",
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "description": "读取资产改良单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.improve.details.data.read.get",
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "description": "删除资产改良单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.improve.data.delete",
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "description": "审核资产改良单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.improve.data.approve",
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "description": "撤销审核资产改良单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.improve.data.disapprove",
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "description": "作废资产改良单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.improve.data.invalid",
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "description": "查询资产重估单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.revalue.list.data.query.get",
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "description": "读取资产重估单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.revalue.details.data.read.get",
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "description": "删除资产重估单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.revalue.data.delete",
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "description": "审核资产重估单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.revalue.data.approve",
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "description": "撤销审核资产重估单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.revalue.data.disapprove",
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "description": "作废资产重估单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.revalue.data.invalid",
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "description": "查询资产减值准备单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.impairment.list.data.query.get",
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "description": "读取资产减值准备单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.impairment.details.data.read.get",
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "description": "删除资产减值准备单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.impairment.data.delete",
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "description": "审核资产减值准备单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.impairment.data.approve",
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "description": "撤销审核资产减值准备单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.impairment.data.disapprove",
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "description": "作废资产减值准备单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.impairment.data.invalid",
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "description": "查询资产转移单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.transfer.list.data.query.get",
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "description": "读取资产转移单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.transfer.details.data.read.get",
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "description": "删除资产转移单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.transfer.data.delete",
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "description": "审核资产转移单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.transfer.data.approve",
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "description": "撤销审核资产转移单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.transfer.data.disapprove",
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "description": "作废资产转移单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.transfer.data.invalid",
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "description": "查询资产调整单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.adjust.list.data.query.get",
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "description": "读取资产调整单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.adjust.details.data.read.get",
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "description": "删除资产调整单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.adjust.data.delete",
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "description": "审核资产调整单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.adjust.data.approve",
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "description": "撤销审核资产调整单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.adjust.data.disapprove",
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "description": "作废资产调整单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.adjust.data.invalid",
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "description": "审核资产信息",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.data.approve",
+      "type": "OAPI_AM_ASSET"
+    },
+    {
+      "description": "撤销审核资产信息",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.assetdata.disapprove",
+      "type": "OAPI_AM_ASSET"
+    },
+    {
+      "description": "删除资产信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.data.delete",
+      "type": "OAPI_AM_ASSET"
+    },
+    {
+      "description": "查询资产信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.asset.list.data.query.get",
+      "type": "OAPI_AM_ASSET"
+    },
+    {
+      "description": "读取资产信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.details.data.read.get",
+      "type": "OAPI_AM_ASSET"
+    },
+    {
+      "description": "作废资产信息",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.asset.data.invalid",
+      "type": "OAPI_AM_ASSET"
+    }
+  ],
+  "sourceSha256": "7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8"
+}

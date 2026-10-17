@@ -2,6 +2,8 @@
 
 日期：2026-10-17。范围：依据用户授权提供全部 catalog Gateway，优先 OAPI_MO；按最新要求保留 `group → type → operation` 层级。
 
+版本说明：第1—8节保留最初Gateway与MO测试的历史记录；本日后续用户确认的分层响应返回语义以第9节为准。
+
 ## 1. 结论与证据边界
 
 - **源码事实：** 18 个分组入口、211 个服务类型 Gateway、1022 个操作。OAPI_MO 有 11 个类型、68 个操作，先完成其分层合同测试后再生成其余分组。
@@ -141,3 +143,24 @@ Java 8 / Maven 离线验证记录：
 - `python3 scripts/generate-e10-gateways.py --check`：18 分组/1022 方法一致；`git diff --check` 及新增测试文件尾随空白检查通过。
 
 回滚本次追加只需移除新测试及本节，不影响生产 API 或既有 Gateway 实现。
+
+## 9. 2026-10-17 追加：HTTP外层与业务内层
+
+用户明确选择：HTTP 200且业务信封合法时，execution失败或部分成功正常返回，由调用方逐层检查。Gateway据此调整，通用 `E10OapiClient.execute` 原有严格异常策略没有修改。
+
+已只读核对ktg-mes：`erpapi/oapi/utils/OApiHttpUtils.java:72`仅HTTP 200时解析；`OApiResponseUtils.java:23-29`检查execution=-1，再读取success/error；`46-48`查询读取rows。旧实现只拒绝-1、混合结果可能只返回success，并有非200返回null，不作为新Client规范。本次保留严格code=0与两维状态规则，不复制这些宽松行为。
+
+| 情况 | Gateway行为 |
+| --- | --- |
+| HTTP 2xx，业务成功 | 外层E10GatewayResponse，HTTP成功；内层E10BusinessResponse成功 |
+| HTTP 2xx，execution失败/未知码、逐项失败或部分成功 | 正常返回外层HTTP成功与内层业务失败，完整execution/parameter及原分类异常保留 |
+| HTTP非2xx | 正常返回外层HTTP失败，内层Optional为空；不解析或编造业务结果，getFailure保留原HTTP_STATUS/Outcome/cause |
+| 超时/断连、配置/参数/关闭、2xx JSON/协议畸形 | 仍抛原E10Exception；不伪造HTTP码或空业务结果，UNKNOWN不折叠为业务未执行 |
+
+外层新增 `isHttpSuccess/getBusinessResponse/requireBusinessResponse/getFailure`。内层提供execution、parameter与独立状态。旧平铺getter和isSuccess保留，但isSuccess仍是总成功，不能拿来判断HTTP；HTTP失败调用require或旧业务getter会抛原HTTP_STATUS。品号类型增加E10ItemBusinessResponse，只有业务成功才严格验证rows；失败不要求成功rows，也不返回伪造空列表。
+
+**兼容性影响：** Gateway的HTTP_STATUS/EXECUTION/RESULT_ERROR由抛错变成正常分层返回。原来只写catch的调用方必须改为逐层检查；需要旧策略可显式抛出getFailure中的原异常。方法签名、通用execute、认证、状态枚举、大小限制、超时、连接池、重试与资源释放策略均未更改。
+
+修改文件：E10Gateway、E10GatewayResponse、E10ItemQueryResponse；新增E10BusinessResponse/E10ItemBusinessResponse；调整E10GatewayResponseTest和E10MoGatewayChainTest；新增E10GatewayLayeredResponseTest（9项）；生成器及211个服务类型Gateway只同步响应注释；README、E10 Skill、AGENTS同步新返回语义。本报告追加本节，未修改ktg-mes、数据库或其他能力实现。
+
+分层专项、模块与全量回归均为Java 8本地验证：模块126/126，reactor333/333，package通过，生成一致性及diff检查通过。本节计数记录公共操作模型加入前的时间点；后续公共契约增量与最终计数见[公共契约报告](digiwin-e10-oapi-common-contract-implementation.md)。没有新增ERP请求。

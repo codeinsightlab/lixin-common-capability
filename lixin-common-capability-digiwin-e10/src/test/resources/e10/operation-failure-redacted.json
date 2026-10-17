@@ -1,0 +1,99 @@
+{
+  "std_data": {
+    "execution": {
+      "code": "0",
+      "sql_code": "",
+      "description": "执行成功",
+      "token_id": "[REDACTED]"
+    },
+    "parameter": {
+      "result": {
+        "success": [],
+        "error": [
+          {
+            "message": "传入的工厂不存在、或未生效！",
+            "data": {
+              "doc_no": "",
+              "extract_mode": "",
+              "om_site_id": "",
+              "doc_type_no": "",
+              "item_no": "",
+              "item_feature_no": "",
+              "bom_version": "",
+              "production_department_no": "",
+              "op_control": "",
+              "process_no": "",
+              "production_control_department_no": "",
+              "production_control_no": "",
+              "plot_no": "",
+              "stock_in_warehouse_no": "",
+              "project_no": "",
+              "workstation_source_type_key": "",
+              "workstation_no": "",
+              "remark": "",
+              "upper_level_wo_no": "",
+              "mother_wo_no": "",
+              "doc_date": "1900-01-01 00:00:00",
+              "bom_date": "1900-01-01 00:00:00",
+              "plan_start_date": "1900-01-01 00:00:00",
+              "plan_complete_date": "1900-01-01 00:00:00",
+              "is_emergency": "False",
+              "picking_by_op_seq": "False",
+              "stock_in_application": "False",
+              "plan_qty": "0",
+              "wo_detail": [
+                {
+                  "item_no": "",
+                  "item_feature_no": "",
+                  "feeding_mode": "",
+                  "operation_no": "",
+                  "subop_no": "",
+                  "warehouse_no": "",
+                  "storage_spaces_no": "",
+                  "lot_no": "",
+                  "plug_position": "",
+                  "remark": "",
+                  "upper_level_item_no": "",
+                  "upper_level_item_feature_no": "",
+                  "seq": "0",
+                  "required_qty": "0",
+                  "plan_qty": "0",
+                  "least_required_qty": "0",
+                  "over_picking_rate": "0",
+                  "lack_picking_rate": "0",
+                  "plan_picking_date": "1900-01-01 00:00:00"
+                }
+              ],
+              "wo_product_info": [
+                {
+                  "output_type": "",
+                  "item_no": "",
+                  "item_feature_no": "",
+                  "warehouse_no": "",
+                  "remark": "",
+                  "seq": "0",
+                  "plan_qty": "0"
+                }
+              ],
+              "wo_demand_info": [
+                {
+                  "demand_source": "",
+                  "demand_doc_no": "",
+                  "prod_item_no": "",
+                  "prod_item_feature_no": "",
+                  "remark": "",
+                  "seq": "0",
+                  "demand_sub_seq": "0",
+                  "demand_seq": "0",
+                  "demand_qty": "0",
+                  "is_lock": "False"
+                }
+              ]
+            },
+            "stack": "[REDACTED server diagnostic]"
+          }
+        ]
+      }
+    }
+  }
+}

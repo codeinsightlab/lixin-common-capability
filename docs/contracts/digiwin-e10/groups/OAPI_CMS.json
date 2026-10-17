@@ -1,0 +1,2757 @@
+{
+  "group": "OAPI_CMS",
+  "member": "IntegrationObjects/OAPI_CMS/StdRestfulInfoContainer.dcxml",
+  "services": [
+    {
+      "description": "查询单据性质",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.doc.list.data.query.get",
+      "type": "OAPI_CMS_DOC"
+    },
+    {
+      "description": "查询仓库信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.warehouse.list.data.query.get",
+      "type": "OAPI_CMS_WAREHOUSE"
+    },
+    {
+      "description": "读取仓库信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.warehouse.details.data.read.get",
+      "type": "OAPI_CMS_WAREHOUSE"
+    },
+    {
+      "description": "创建货币",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.currency.data.create",
+      "type": "OAPI_CMS_CURRENCY"
+    },
+    {
+      "description": "查询货币信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.currency.list.data.query.get",
+      "type": "OAPI_CMS_CURRENCY"
+    },
+    {
+      "description": "查询班组信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.work.team.list.data.query.get",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "创建机器信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.data.create",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "更新机器信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.data.update",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "查询机器信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.machine.list.data.query.get",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "创建机器组信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.team.data.create",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "更新机器组信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.team.data.update",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "查询机器组信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.machine.team.list.data.query.get",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "查询工作中心信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.workstation.list.data.query.get",
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "description": "创建班组信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.team.data.create",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "更新班组信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.team.data.update",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "创建工作中心信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.workstation.data.create",
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "description": "查询行政单元基本信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.administration.unit.list.data.query.get",
+      "type": "OAPI_CMS_ADMIN_UNIT"
+    },
+    {
+      "description": "创建行政单元基本信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.administration.unit.data.create",
+      "type": "OAPI_CMS_ADMIN_UNIT"
+    },
+    {
+      "description": "更新行政单元基本信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.administration.unit.data.update",
+      "type": "OAPI_CMS_ADMIN_UNIT"
+    },
+    {
+      "description": "查询员工基本信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.employee.list.data.query.get",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "创建员工基本信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.employee.data.create",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "更新员工基本信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.employee.data.update",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "删除货币",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.currency.data.delete",
+      "type": "OAPI_CMS_CURRENCY"
+    },
+    {
+      "description": "生效班组信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.team.data.available",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "失效班组信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.team.data.unavailable",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "删除班组信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.team.data.delete",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "生效机器信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.data.available",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "失效机器信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.data.unavailable",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "删除机器信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.data.delete",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "生效机器组信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.team.data.available",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "失效机器组信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.team.data.unavailable",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "删除机器组信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.team.data.delete",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "查询工作历信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.work.calendar.list.data.query.get",
+      "type": "OAPI_CMS_WORK_CALENDAR"
+    },
+    {
+      "description": "生效工作中心信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.workstation.data.available",
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "description": "失效工作中心信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.workstation.data.unavailable",
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "description": "删除工作中心信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.workstation.data.delete",
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "description": "删除行政单元基本信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.administration.unit.data.delete",
+      "type": "OAPI_CMS_ADMIN_UNIT"
+    },
+    {
+      "description": "失效员工基本信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.employee.data.unavailable",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "生效员工基本信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.employee.data.available",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "删除员工基本信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.employee.data.delete",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "读取班组信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.team.details.data.read.get",
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "description": "读取机器信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.details.data.read.get",
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "description": "读取员工基本信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.employee.details.data.read.get",
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "description": "读取行政单元基本信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.administration.unit.details.data.read.get",
+      "type": "OAPI_CMS_ADMIN_UNIT"
+    },
+    {
+      "description": "读取机器组信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.machine.team.details.data.read.get",
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "description": "读取工作历信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.work.calendar.details.data.read.get",
+      "type": "OAPI_CMS_WORK_CALENDAR"
+    },
+    {
+      "description": "读取工作中心信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.workstation.details.data.read.get",
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "description": "查询公司信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.company.list.data.query.get",
+      "type": "OAPI_CMS_COMPANY"
+    },
+    {
+      "description": "查询工厂/储运信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.plant.list.data.query.get",
+      "type": "OAPI_CMS_PLANT"
+    },
+    {
+      "description": "查询职位体系",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.position.system.list.data.query.get",
+      "type": "OAPI_CMS_JOB_SYSTEM"
+    },
+    {
+      "description": "读取职位体系",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.position.system.details.data.read.get",
+      "type": "OAPI_CMS_JOB_SYSTEM"
+    },
+    {
+      "description": "查询销售域信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.sales.center.list.data.query.get",
+      "type": "OAPI_CMS_SALES_CENTER"
+    },
+    {
+      "description": "查询采购域信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.supply.center.list.data.query.get",
+      "type": "OAPI_CMS_SUPPLY_CENTER"
+    },
+    {
+      "description": "查询成本域",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.cost.center.list.data.query.get",
+      "type": "OAPI_CMS_COST_DOMAIN"
+    },
+    {
+      "description": "查询服务域",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.service.center.list.data.query.get",
+      "type": "OAPI_CMS_SERVICE_CENTER"
+    },
+    {
+      "description": "查询核决层级",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.decision.level.list.data.query.get",
+      "type": "OAPI_CMS_DECISION_LEVEL"
+    },
+    {
+      "description": "读取核决层级",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.decision.level.details.data.read.get",
+      "type": "OAPI_CMS_DECISION_LEVEL"
+    },
+    {
+      "description": "查询收付款条件",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.payment.term.list.data.query.get",
+      "type": "OAPI_CMS_PAYMENT_TERM"
+    },
+    {
+      "description": "查询交易对象群组信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.bp.cluster.list.data.query.get",
+      "type": "OAPI_CMS_BP_CLUSTER"
+    },
+    {
+      "description": "查询客户/供应商税分类",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.cs.tax.classification.list.data.query.get",
+      "type": "OAPI_CMS_CS_TAX_CLASSIFICATION"
+    },
+    {
+      "description": "查询税种税率",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.tax.list.data.query.get",
+      "type": "OAPI_CMS_TAX"
+    },
+    {
+      "description": "查询内部联络单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.inner.liaison.list.data.query.get",
+      "type": "OAPI_CMS_INNER_LIAISON"
+    },
+    {
+      "description": "查询计量单位",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.unit.list.data.query.get",
+      "type": "OAPI_CMS_UNIT"
+    },
+    {
+      "description": "创建计量单位",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.unit.data.create",
+      "type": "OAPI_CMS_UNIT"
+    },
+    {
+      "description": "查询税务发票种类税率",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.tax.inv.category.rate.list.data.query.get",
+      "type": "OAPI_CMS_TAX_INV_CATEGORY_RATE"
+    },
+    {
+      "description": "读取税务发票种类税率",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.tax.inv.category.rate.details.data.read.get",
+      "type": "OAPI_CMS_TAX_INV_CATEGORY_RATE"
+    },
+    {
+      "description": "查询通用单位换算",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.common.units.conversion.list.data.query.get",
+      "type": "OAPI_CMS_COMMON_UNITS_CONVERSION"
+    },
+    {
+      "description": "查询税务发票种类",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.tax.invoice.category.list.data.query.get",
+      "type": "OAPI_CMS_TAX_INVOICE_CATEGORY"
+    },
+    {
+      "description": "查询公司参数",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.para.company.list.data.query.get",
+      "type": "OAPI_CMS_PARA_COMPANY"
+    },
+    {
+      "description": "创建税种税率",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.tax.list.data.create",
+      "type": "OAPI_CMS_TAX"
+    },
+    {
+      "description": "更新税种税率",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.tax.list.data.update",
+      "type": "OAPI_CMS_TAX"
+    },
+    {
+      "description": "查询业务汇率",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.trans.exchange.list.data.query.get",
+      "type": "OAPI_CMS_TRANS_EXCHANGE"
+    },
+    {
+      "description": "读取业务汇率",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.trans.exchange.details.data.read.get",
+      "type": "OAPI_CMS_TRANS_EXCHANGE"
+    },
+    {
+      "description": "查询工厂参数",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.para.plant.list.data.query.get",
+      "type": "OAPI_CMS_PARA_PLANT"
+    },
+    {
+      "description": "查询货币容差与单价精度",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.currency.precision.list.data.query.get",
+      "type": "OAPI_CMS_CURRENCY_PRECISION"
+    },
+    {
+      "description": "删除货币容差与单价精度",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.currency.precision.data.delete",
+      "type": "OAPI_CMS_CURRENCY_PRECISION"
+    },
+    {
+      "description": "查询银行账号信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.bank.account.list.data.query.get",
+      "type": "OAPI_CMS_BANK_ACCOUNT"
+    },
+    {
+      "description": "读取银行账号信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bank.account.details.data.read.get",
+      "type": "OAPI_CMS_BANK_ACCOUNT"
+    },
+    {
+      "description": "查询成本要素",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.cost.element.list.data.query.get",
+      "type": "OAPI_CMS_COST_ELEMENT"
+    },
+    {
+      "description": "读取采购域信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supply.center.details.data.read.get",
+      "type": "OAPI_CMS_SUPPLY_CENTER"
+    },
+    {
+      "description": "读取销售域信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.sales.center.details.data.read.get",
+      "type": "OAPI_CMS_SALES_CENTER"
+    },
+    {
+      "description": "查询银行信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.bank.list.data.query.get",
+      "type": "OAPI_CMS_BANK"
+    },
+    {
+      "description": "查询税分类矩阵",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.tax.matrix.list.data.query.get",
+      "type": "OAPI_CMS_TAX_MATRIX"
+    },
+    {
+      "description": "删除结算方式信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.settlement.method.data.delete",
+      "type": "OAPI_CMS_SETTLEMENT_METHOD"
+    },
+    {
+      "description": "查询结算方式信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.settlement.method.list.data.query.get",
+      "type": "OAPI_CMS_SETTLEMENT_METHOD"
+    },
+    {
+      "description": "生效交易对象群组信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.cluster.data.available",
+      "type": "OAPI_CMS_BP_CLUSTER"
+    },
+    {
+      "description": "失效交易对象群组信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.cluster.data.unavailable",
+      "type": "OAPI_CMS_BP_CLUSTER"
+    },
+    {
+      "description": "删除交易对象群组信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.cluster.data.delete",
+      "type": "OAPI_CMS_BP_CLUSTER"
+    },
+    {
+      "description": "读取交易对象群组信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.cluster.details.data.read.get",
+      "type": "OAPI_CMS_BP_CLUSTER"
+    },
+    {
+      "description": "生效交易对象属性信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.property.data.available",
+      "type": "OAPI_CMS_BP_PROPERTY"
+    },
+    {
+      "description": "失效交易对象属性信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.property.data.unavailable",
+      "type": "OAPI_CMS_BP_PROPERTY"
+    },
+    {
+      "description": "删除交易对象属性信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.property.data.delete",
+      "type": "OAPI_CMS_BP_PROPERTY"
+    },
+    {
+      "description": "查询交易对象属性信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.bp.property.list.data.query.get",
+      "type": "OAPI_CMS_BP_PROPERTY"
+    },
+    {
+      "description": "读取交易对象属性信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.bp.property.details.data.read.get",
+      "type": "OAPI_CMS_BP_PROPERTY"
+    },
+    {
+      "description": "读取工厂/储运信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.plant.details.data.read.get",
+      "type": "OAPI_CMS_PLANT"
+    },
+    {
+      "description": "查询编号规则",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.no.rule.list.data.query.get",
+      "type": "OAPI_CMS_NO_RULE"
+    },
+    {
+      "description": "生效税分类矩阵",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.tax.matrix.data.available",
+      "type": "OAPI_CMS_TAX_MATRIX"
+    },
+    {
+      "description": "失效税分类矩阵",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.tax.matrix.data.unavailable",
+      "type": "OAPI_CMS_TAX_MATRIX"
+    },
+    {
+      "description": "删除税分类矩阵",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.tax.matrix.data.delete",
+      "type": "OAPI_CMS_TAX_MATRIX"
+    },
+    {
+      "description": "读取公司参数",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.para.company.details.data.read.get",
+      "type": "OAPI_CMS_PARA_COMPANY"
+    }
+  ],
+  "sourceSha256": "7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8"
+}

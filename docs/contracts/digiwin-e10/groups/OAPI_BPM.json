@@ -1,0 +1,111 @@
+{
+  "group": "OAPI_BPM",
+  "member": "IntegrationObjects/OAPI_BPM/StdRestfulInfoContainer.dcxml",
+  "services": [
+    {
+      "description": "查询EASYFLOW_OBJECT",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.easyflow.object.list.data.query.get",
+      "type": "OAPI_BPM_EASYFLOW_OBJECT"
+    },
+    {
+      "description": "创建GP_SIGN_INFO",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.gp.sign.info.data.create",
+      "type": "OAPI_BPM_GP_SIGN_INFO"
+    },
+    {
+      "description": "查询GP_SIGN_INFO",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.gp.sign.info.list.data.query.get",
+      "type": "OAPI_BPM_GP_SIGN_INFO"
+    }
+  ],
+  "sourceSha256": "7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8"
+}

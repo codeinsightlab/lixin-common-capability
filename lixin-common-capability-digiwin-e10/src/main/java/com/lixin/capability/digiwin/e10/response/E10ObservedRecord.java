@@ -1,0 +1,51 @@
+package com.lixin.capability.digiwin.e10.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
+/** 基于实际观察字段的只读记录；保留未知原始字段，不猜字段必填、日期或枚举。 */
+public abstract class E10ObservedRecord {
+    /** 原始行的独立快照，可能含敏感业务数据，不写默认日志。 */
+    private final JsonNode source;
+    /** 原始行必须为对象。 */
+    protected E10ObservedRecord(JsonNode node) {
+        if (node == null || !node.isObject()) throw new IllegalArgumentException("query row must be an object");
+        source = node.deepCopy();
+    }
+    /** 完整原始行防御性副本，含未知字段、缺失与null的原始区别。 */
+    @JsonIgnore public final JsonNode getSource() { return source.deepCopy(); }
+    /** 原始字段副本，未观察类型时保留JsonNode。 */
+    protected final JsonNode value(String field) { return source.path(field).deepCopy(); }
+    /** 已观察字符串；缺失/null允许，其他类型明确报错。 */
+    protected final String text(String field) {
+        JsonNode value = source.get(field);
+        if (value == null || value.isNull()) return null;
+        if (!value.isTextual()) throw wrongType();
+        return value.textValue();
+    }
+    /** 已观察布尔值，不将字符串布尔自动转换。 */
+    protected final Boolean bool(String field) {
+        JsonNode value = source.get(field);
+        if (value == null || value.isNull()) return null;
+        if (!value.isBoolean()) throw wrongType();
+        return value.booleanValue();
+    }
+    /** 已观察整数，不推定上下界。 */
+    protected final BigInteger integer(String field) {
+        JsonNode value = source.get(field);
+        if (value == null || value.isNull()) return null;
+        if (!value.isIntegralNumber()) throw wrongType();
+        return value.bigIntegerValue();
+    }
+    /** 已观察JSON数值，使用BigDecimal保留精度；不接受数字字符串。 */
+    protected final BigDecimal decimal(String field) {
+        JsonNode value = source.get(field);
+        if (value == null || value.isNull()) return null;
+        if (!value.isNumber()) throw wrongType();
+        return value.decimalValue();
+    }
+    /** 固定本地诊断，不包含字段值、单号或身份。 */
+    private static IllegalArgumentException wrongType() { return new IllegalArgumentException("observed row field has unexpected JSON type"); }
+}

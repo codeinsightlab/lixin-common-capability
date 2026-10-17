@@ -8,6 +8,8 @@ import com.lixin.capability.digiwin.e10.request.E10DataRequest;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10GatewayResponse;
 import com.lixin.capability.digiwin.e10.response.E10ItemQueryResponse;
+import com.lixin.capability.digiwin.e10.response.E10QueryGatewayResponse;
+import java.util.function.Function;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -65,6 +67,19 @@ public abstract class E10Gateway {
             return received.getFailure().isPresent()
                     ? E10ItemQueryResponse.fromFailure(received.getFailure().get())
                     : E10ItemQueryResponse.from(received.getTransportResponse());
+        } catch (IllegalArgumentException e) {
+            E10Response response = received.getTransportResponse();
+            throw new E10Exception(E10Exception.Reason.PROTOCOL, E10Exception.Outcome.RESPONSE_RECEIVED,
+                    response.getHttpStatus(), response.getRawResponse(), response.getCorrelationId(), response, e);
+        }
+    }
+
+    /** 使用已取得真实字段证据的行映射；类型异常保留HTTP与完整原始响应。 */
+    protected final <T> E10QueryGatewayResponse<T> executeTypedQuery(
+            String serviceName, E10QueryRequest request, Function<JsonNode, T> mapper) {
+        E10GatewayResponse received = executeResponse(serviceName, request, QUERY_FIELDS);
+        try {
+            return new E10QueryGatewayResponse<T>(received, mapper);
         } catch (IllegalArgumentException e) {
             E10Response response = received.getTransportResponse();
             throw new E10Exception(E10Exception.Reason.PROTOCOL, E10Exception.Outcome.RESPONSE_RECEIVED,

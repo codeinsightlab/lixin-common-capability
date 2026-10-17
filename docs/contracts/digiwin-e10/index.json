@@ -1,0 +1,6692 @@
+{
+  "formatVersion": 1,
+  "groups": [
+    {
+      "group": "OAPI_AM",
+      "index": "groups/OAPI_AM.json",
+      "services": 60
+    },
+    {
+      "group": "OAPI_AP",
+      "index": "groups/OAPI_AP.json",
+      "services": 87
+    },
+    {
+      "group": "OAPI_AR",
+      "index": "groups/OAPI_AR.json",
+      "services": 38
+    },
+    {
+      "group": "OAPI_BM",
+      "index": "groups/OAPI_BM.json",
+      "services": 23
+    },
+    {
+      "group": "OAPI_BPM",
+      "index": "groups/OAPI_BPM.json",
+      "services": 3
+    },
+    {
+      "group": "OAPI_CMS",
+      "index": "groups/OAPI_CMS.json",
+      "services": 100
+    },
+    {
+      "group": "OAPI_CNNM",
+      "index": "groups/OAPI_CNNM.json",
+      "services": 19
+    },
+    {
+      "group": "OAPI_CP",
+      "index": "groups/OAPI_CP.json",
+      "services": 12
+    },
+    {
+      "group": "OAPI_CST",
+      "index": "groups/OAPI_CST.json",
+      "services": 7
+    },
+    {
+      "group": "OAPI_EP",
+      "index": "groups/OAPI_EP.json",
+      "services": 12
+    },
+    {
+      "group": "OAPI_EQT",
+      "index": "groups/OAPI_EQT.json",
+      "services": 42
+    },
+    {
+      "group": "OAPI_GL",
+      "index": "groups/OAPI_GL.json",
+      "services": 8
+    },
+    {
+      "group": "OAPI_IM",
+      "index": "groups/OAPI_IM.json",
+      "services": 180
+    },
+    {
+      "group": "OAPI_MO",
+      "index": "groups/OAPI_MO.json",
+      "services": 68
+    },
+    {
+      "group": "OAPI_PO",
+      "index": "groups/OAPI_PO.json",
+      "services": 155
+    },
+    {
+      "group": "OAPI_QM",
+      "index": "groups/OAPI_QM.json",
+      "services": 30
+    },
+    {
+      "group": "OAPI_SD",
+      "index": "groups/OAPI_SD.json",
+      "services": 146
+    },
+    {
+      "group": "OAPI_SF",
+      "index": "groups/OAPI_SF.json",
+      "services": 32
+    }
+  ],
+  "note": "Only requested contractPath files are materialized. XML aliases, types and formulas are reference data, not executable instructions.",
+  "source": {
+    "archive": "source/IntegrationObjects.zip",
+    "defaultLanguageFiles": 1334,
+    "files": 2658,
+    "sha256": "7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8",
+    "uncompressedBytes": 43665794
+  },
+  "types": [
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.assetdata.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_ADJUST.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.adjust.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.adjust.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.adjust.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.adjust.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.adjust.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.adjust.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_ADJUST"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_IMPAIRMENT.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.impairment.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.impairment.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.impairment.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.impairment.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.impairment.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.impairment.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_IMPAIRMENT"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_IMPROVE.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.improve.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.improve.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.improve.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.improve.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.improve.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.improve.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_IMPROVE"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_OUTSIDE.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.outside.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.outside.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.outside.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.outside.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.outside.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.outside.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_OUTSIDE"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_RETURN.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.return.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.return.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.return.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.return.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.return.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.return.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_RETURN"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_REVALUE.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.revalue.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.revalue.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.revalue.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.revalue.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.revalue.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.revalue.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_REVALUE"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_SCRAP.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.scrap.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.scrap.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.scrap.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.scrap.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.scrap.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.scrap.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_SCRAP"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_SELL.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.sell.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.sell.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.sell.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.sell.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.sell.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.sell.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_SELL"
+    },
+    {
+      "contractPath": "contracts/OAPI_AM_ASSET_TRANSFER.json",
+      "operations": [
+        {
+          "group": "OAPI_AM",
+          "operation": "Query",
+          "service": "e10.oapi.asset.transfer.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Read",
+          "service": "e10.oapi.asset.transfer.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Delete",
+          "service": "e10.oapi.asset.transfer.data.delete"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Confirm",
+          "service": "e10.oapi.asset.transfer.data.approve"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.asset.transfer.data.disapprove"
+        },
+        {
+          "group": "OAPI_AM",
+          "operation": "Void",
+          "service": "e10.oapi.asset.transfer.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AM_ASSET_TRANSFER"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_AP_REFUND_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.ap.refund.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.ap.refund.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.ap.refund.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.ap.refund.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.ap.refund.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.ap.refund.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_AP_REFUND_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_AP_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.ap.transfer.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.ap.transfer.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.ap.transfer.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.ap.transfer.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.ap.transfer.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.ap.transfer.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_AP_TRANSFER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_EMP_ARAP_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.employee.arap.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.employee.arap.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.employee.arap.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.employee.arap.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.employee.arap.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.employee.arap.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_EMP_ARAP_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_EMP_CLAIM_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.employee.claim.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.employee.claim.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.employee.claim.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.employee.claim.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.employee.claim.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.employee.claim.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Create",
+          "service": "e10.oapi.employee.claim.doc.data.create"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.employee.claim.doc.data.reqconfirm"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "ReqDisConfirm",
+          "service": "e10.oapi.employee.claim.doc.data.reqdisconfirm"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_EMP_CLAIM_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_EMP_COLL_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.employee.collection.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.employee.collection.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.employee.collection.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.employee.collection.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.employee.collection.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.employee.collection.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_EMP_COLL_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_EMP_LOAN_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.employee.loan.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.employee.loan.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.employee.loan.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.employee.loan.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.employee.loan.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.employee.loan.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.employee.loan.doc.data.reqconfirm"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "ReqDisConfirm",
+          "service": "e10.oapi.employee.loan.doc.data.reqdisconfirm"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_EMP_LOAN_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_EMP_PAYMENT_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.employee.payment.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.employee.payment.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.employee.payment.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.employee.payment.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.employee.payment.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.employee.payment.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_EMP_PAYMENT_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_ESTIMATE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.estimate.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.estimate.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.estimate.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.estimate.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.estimate.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.estimate.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_ESTIMATE_DOC"
+    },
+    {
+      "contractPath": null,
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.expense.payable.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.expense.payable.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.expense.payable.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.expense.payable.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.expense.payable.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.expense.payable.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": false,
+      "type": "OAPI_AP_EXP_PAYABLE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_OTHER_PAYABLE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.other.payable.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.other.payable.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.other.payable.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.other.payable.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.other.payable.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.other.payable.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_OTHER_PAYABLE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_PAYABLE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.payable.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.payable.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.payable.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.payable.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.payable.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.payable.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_PAYABLE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_PAYABLE_OBJECT.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.payable.object.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_PAYABLE_OBJECT"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_PAYMENT_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.payment.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.payment.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.payment.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.payment.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.payment.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.payment.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Create",
+          "service": "e10.oapi.payment.doc.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_PAYMENT_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AP_PAYMENT_REQ_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AP",
+          "operation": "Confirm",
+          "service": "e10.oapi.payment.req.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.payment.req.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Delete",
+          "service": "e10.oapi.payment.req.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Read",
+          "service": "e10.oapi.payment.req.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Void",
+          "service": "e10.oapi.payment.req.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "Query",
+          "service": "e10.oapi.payment.req.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.payment.req.doc.data.reqconfirm"
+        },
+        {
+          "group": "OAPI_AP",
+          "operation": "ReqDisConfirm",
+          "service": "e10.oapi.payment.req.doc.data.reqdisconfirm"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AP_PAYMENT_REQ_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_AR_REFUND_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Confirm",
+          "service": "e10.oapi.ar.refund.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.ar.refund.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Delete",
+          "service": "e10.oapi.ar.refund.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.ar.refund.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Read",
+          "service": "e10.oapi.ar.refund.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Void",
+          "service": "e10.oapi.ar.refund.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_AR_REFUND_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_AR_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Confirm",
+          "service": "e10.oapi.ar.transfer.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.ar.transfer.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Delete",
+          "service": "e10.oapi.ar.transfer.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.ar.transfer.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Read",
+          "service": "e10.oapi.ar.transfer.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Void",
+          "service": "e10.oapi.ar.transfer.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_AR_TRANSFER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_COLLECTION_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Confirm",
+          "service": "e10.oapi.collection.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.collection.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Delete",
+          "service": "e10.oapi.collection.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.collection.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Read",
+          "service": "e10.oapi.collection.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Void",
+          "service": "e10.oapi.collection.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_COLLECTION_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_ITEM_TAX_CLASSIFICATION.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.item.tax.classification.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_ITEM_TAX_CLASSIFICATION"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_OFFSET_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Confirm",
+          "service": "e10.oapi.offset.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.offset.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Delete",
+          "service": "e10.oapi.offset.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.offset.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Read",
+          "service": "e10.oapi.offset.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Void",
+          "service": "e10.oapi.offset.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_OFFSET_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_OTHER_RECEIVABLE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Confirm",
+          "service": "e10.oapi.other.receivable.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.other.receivable.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Delete",
+          "service": "e10.oapi.other.receivable.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.other.receivable.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Read",
+          "service": "e10.oapi.other.receivable.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Void",
+          "service": "e10.oapi.other.receivable.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_OTHER_RECEIVABLE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_RECEIVABLE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Confirm",
+          "service": "e10.oapi.receivable.doc.data.approve"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.receivable.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Delete",
+          "service": "e10.oapi.receivable.doc.data.delete"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.receivable.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Read",
+          "service": "e10.oapi.receivable.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_AR",
+          "operation": "Void",
+          "service": "e10.oapi.receivable.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_RECEIVABLE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_AR_RECEIVABLE_OBJECT.json",
+      "operations": [
+        {
+          "group": "OAPI_AR",
+          "operation": "Query",
+          "service": "e10.oapi.receivable.object.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_AR_RECEIVABLE_OBJECT"
+    },
+    {
+      "contractPath": "contracts/OAPI_BM_BOM.json",
+      "operations": [
+        {
+          "group": "OAPI_BM",
+          "operation": "Read",
+          "service": "e10.oapi.bom.details.data.read.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Query",
+          "service": "e10.oapi.bom.list.data.query.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Create",
+          "service": "e10.oapi.bom.data.create"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Available",
+          "service": "e10.oapi.bom.data.available"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.bom.data.unavailable"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Delete",
+          "service": "e10.oapi.bom.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_BM_BOM"
+    },
+    {
+      "contractPath": "contracts/OAPI_BM_ECN.json",
+      "operations": [
+        {
+          "group": "OAPI_BM",
+          "operation": "Delete",
+          "service": "e10.oapi.ecn.data.delete"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Query",
+          "service": "e10.oapi.ecn.list.data.query.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Read",
+          "service": "e10.oapi.ecn.details.data.read.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Confirm",
+          "service": "e10.oapi.ecn.data.approve"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Void",
+          "service": "e10.oapi.ecn.data.invalid"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Create",
+          "service": "e10.oapi.ecn.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_BM_ECN"
+    },
+    {
+      "contractPath": "contracts/OAPI_BM_ECR.json",
+      "operations": [
+        {
+          "group": "OAPI_BM",
+          "operation": "Confirm",
+          "service": "e10.oapi.ecr.data.approve"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.ecr.data.disapprove"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Delete",
+          "service": "e10.oapi.ecr.data.delete"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Read",
+          "service": "e10.oapi.ecr.details.data.read.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Void",
+          "service": "e10.oapi.ecr.data.invalid"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Query",
+          "service": "e10.oapi.ecr.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_BM_ECR"
+    },
+    {
+      "contractPath": "contracts/OAPI_BM_REPLACE_ITEM.json",
+      "operations": [
+        {
+          "group": "OAPI_BM",
+          "operation": "Delete",
+          "service": "e10.oapi.replace.item.data.delete"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Query",
+          "service": "e10.oapi.replace.item.list.data.query.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Read",
+          "service": "e10.oapi.replace.item.details.data.read.get"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "Available",
+          "service": "e10.oapi.replace.item.data.available"
+        },
+        {
+          "group": "OAPI_BM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.replace.item.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_BM_REPLACE_ITEM"
+    },
+    {
+      "contractPath": "contracts/OAPI_BPM_EASYFLOW_OBJECT.json",
+      "operations": [
+        {
+          "group": "OAPI_BPM",
+          "operation": "Query",
+          "service": "e10.oapi.easyflow.object.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_BPM_EASYFLOW_OBJECT"
+    },
+    {
+      "contractPath": null,
+      "operations": [
+        {
+          "group": "OAPI_BPM",
+          "operation": "Create",
+          "service": "e10.oapi.gp.sign.info.data.create"
+        },
+        {
+          "group": "OAPI_BPM",
+          "operation": "Query",
+          "service": "e10.oapi.gp.sign.info.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": false,
+      "type": "OAPI_BPM_GP_SIGN_INFO"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_ADMIN_UNIT.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.administration.unit.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.administration.unit.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Update",
+          "service": "e10.oapi.administration.unit.data.update"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.administration.unit.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.administration.unit.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_ADMIN_UNIT"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_BANK.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.bank.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_BANK"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_BANK_ACCOUNT.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.bank.account.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.bank.account.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_BANK_ACCOUNT"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_BP_CLUSTER.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.bp.cluster.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.bp.cluster.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.bp.cluster.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.bp.cluster.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.bp.cluster.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_BP_CLUSTER"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_BP_PROPERTY.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.bp.property.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.bp.property.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.bp.property.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.bp.property.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.bp.property.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_BP_PROPERTY"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_COMMON_UNITS_CONVERSION.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.common.units.conversion.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_COMMON_UNITS_CONVERSION"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_COMPANY.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.company.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_COMPANY"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_COST_DOMAIN.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.cost.center.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_COST_DOMAIN"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_COST_ELEMENT.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.cost.element.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_COST_ELEMENT"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_CS_TAX_CLASSIFICATION.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.cs.tax.classification.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_CS_TAX_CLASSIFICATION"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_CURRENCY.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.currency.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.currency.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.currency.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_CURRENCY"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_CURRENCY_PRECISION.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.currency.precision.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.currency.precision.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_CURRENCY_PRECISION"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_DECISION_LEVEL.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.decision.level.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.decision.level.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_DECISION_LEVEL"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.doc.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_EMPLOYEE.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.employee.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.employee.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Update",
+          "service": "e10.oapi.employee.data.update"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.employee.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.employee.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.employee.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.employee.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_EMPLOYEE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_INNER_LIAISON.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.inner.liaison.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_INNER_LIAISON"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_JOB_SYSTEM.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.position.system.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.position.system.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_JOB_SYSTEM"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_MACHINE.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.machine.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Update",
+          "service": "e10.oapi.machine.data.update"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.machine.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.machine.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.machine.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.machine.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.machine.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_MACHINE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_MACHINE_TEAM.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.machine.team.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Update",
+          "service": "e10.oapi.machine.team.data.update"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.machine.team.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.machine.team.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.machine.team.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.machine.team.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.machine.team.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_MACHINE_TEAM"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_NO_RULE.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.no.rule.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_NO_RULE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_PARA_COMPANY.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.para.company.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.para.company.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_PARA_COMPANY"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_PARA_PLANT.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.para.plant.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_PARA_PLANT"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_PAYMENT_TERM.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.payment.term.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_PAYMENT_TERM"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_PLANT.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.plant.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.plant.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_PLANT"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_SALES_CENTER.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.sales.center.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.sales.center.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_SALES_CENTER"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_SERVICE_CENTER.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.service.center.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_SERVICE_CENTER"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_SETTLEMENT_METHOD.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.settlement.method.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.settlement.method.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_SETTLEMENT_METHOD"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_SUPPLY_CENTER.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.supply.center.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.supply.center.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_SUPPLY_CENTER"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_TAX.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.tax.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.tax.list.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Update",
+          "service": "e10.oapi.tax.list.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_TAX"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_TAX_INVOICE_CATEGORY.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.tax.invoice.category.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_TAX_INVOICE_CATEGORY"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_TAX_INV_CATEGORY_RATE.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.tax.inv.category.rate.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.tax.inv.category.rate.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_TAX_INV_CATEGORY_RATE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_TAX_MATRIX.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.tax.matrix.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.tax.matrix.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.tax.matrix.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.tax.matrix.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_TAX_MATRIX"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_TRANS_EXCHANGE.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.trans.exchange.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.trans.exchange.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_TRANS_EXCHANGE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_UNIT.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.unit.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.unit.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_UNIT"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_WAREHOUSE.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.warehouse.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.warehouse.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_WAREHOUSE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_WORK_CALENDAR.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.work.calendar.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.work.calendar.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_WORK_CALENDAR"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_WORK_CENTER.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.workstation.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.workstation.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.workstation.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.workstation.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.workstation.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.workstation.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_WORK_CENTER"
+    },
+    {
+      "contractPath": "contracts/OAPI_CMS_WORK_TEAM.json",
+      "operations": [
+        {
+          "group": "OAPI_CMS",
+          "operation": "Query",
+          "service": "e10.oapi.work.team.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Create",
+          "service": "e10.oapi.work.team.data.create"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Update",
+          "service": "e10.oapi.work.team.data.update"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Available",
+          "service": "e10.oapi.work.team.data.available"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.work.team.data.unavailable"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Delete",
+          "service": "e10.oapi.work.team.data.delete"
+        },
+        {
+          "group": "OAPI_CMS",
+          "operation": "Read",
+          "service": "e10.oapi.work.team.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CMS_WORK_TEAM"
+    },
+    {
+      "contractPath": "contracts/OAPI_CNNM_BANK_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Confirm",
+          "service": "e10.oapi.bank.transfer.doc.data.approve"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.bank.transfer.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Delete",
+          "service": "e10.oapi.bank.transfer.doc.data.delete"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Query",
+          "service": "e10.oapi.bank.transfer.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Read",
+          "service": "e10.oapi.bank.transfer.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Void",
+          "service": "e10.oapi.bank.transfer.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CNNM_BANK_TRANSFER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_CNNM_CASH_RECYCLING_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Confirm",
+          "service": "e10.oapi.cash.access.doc.data.approve"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.cash.access.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Delete",
+          "service": "e10.oapi.cash.access.doc.data.delete"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Query",
+          "service": "e10.oapi.cash.access.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Read",
+          "service": "e10.oapi.cash.access.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Void",
+          "service": "e10.oapi.cash.access.doc.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CNNM_CASH_RECYCLING_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_CNNM_CP_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Query",
+          "service": "e10.oapi.expense.receipt.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Confirm",
+          "service": "e10.oapi.expense.receipt.doc.data.approve"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.expense.receipt.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Delete",
+          "service": "e10.oapi.expense.receipt.doc.data.delete"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Read",
+          "service": "e10.oapi.expense.receipt.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Void",
+          "service": "e10.oapi.expense.receipt.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_CNNM",
+          "operation": "Create",
+          "service": "e10.oapi.expense.receipt.doc.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CNNM_CP_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_CP_FORECAST.json",
+      "operations": [
+        {
+          "group": "OAPI_CP",
+          "operation": "Query",
+          "service": "e10.oapi.forecast.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Delete",
+          "service": "e10.oapi.forecast.data.delete"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.forecast.data.disapprove"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Confirm",
+          "service": "e10.oapi.forecast.data.approve"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Void",
+          "service": "e10.oapi.forecast.data.invalid"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Read",
+          "service": "e10.oapi.forecast.data.read.get"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Create",
+          "service": "e10.oapi.forecast.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CP_FORECAST"
+    },
+    {
+      "contractPath": null,
+      "operations": [
+        {
+          "group": "OAPI_CP",
+          "operation": "Update",
+          "service": "e10.oapi.mds.data.update"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Delete",
+          "service": "e10.oapi.mds.data.delete"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Query",
+          "service": "e10.oapi.mds.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CP",
+          "operation": "Read",
+          "service": "e10.oapi.mds.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": false,
+      "type": "OAPI_CP_MDS"
+    },
+    {
+      "contractPath": "contracts/OAPI_CP_PLAN_STRATEGY.json",
+      "operations": [
+        {
+          "group": "OAPI_CP",
+          "operation": "Query",
+          "service": "e10.oapi.plan.strategy.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CP_PLAN_STRATEGY"
+    },
+    {
+      "contractPath": "contracts/OAPI_CST_ADMIN_UNIT_STDRATE.json",
+      "operations": [
+        {
+          "group": "OAPI_CST",
+          "operation": "Query",
+          "service": "e10.oapi.admin.unit.stdrate.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CST",
+          "operation": "Read",
+          "service": "e10.oapi.admin.unit.stdrate.details.data.read.get"
+        },
+        {
+          "group": "OAPI_CST",
+          "operation": "Delete",
+          "service": "e10.oapi.admin.unit.stdrate.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CST_ADMIN_UNIT_STDRATE"
+    },
+    {
+      "contractPath": "contracts/OAPI_CST_COST_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_CST",
+          "operation": "Query",
+          "service": "e10.oapi.cost.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_CST",
+          "operation": "Read",
+          "service": "e10.oapi.cost.doc.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CST_COST_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_CST_ITEM_STDCST.json",
+      "operations": [
+        {
+          "group": "OAPI_CST",
+          "operation": "Read",
+          "service": "e10.oapi.item.stdcst.details.data.read.get"
+        },
+        {
+          "group": "OAPI_CST",
+          "operation": "Query",
+          "service": "e10.oapi.item.stdcst.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_CST_ITEM_STDCST"
+    },
+    {
+      "contractPath": "contracts/OAPI_EP_EXPORT_COST_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_EP",
+          "operation": "Query",
+          "service": "e10.oapi.export.cost.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Read",
+          "service": "e10.oapi.export.cost.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Delete",
+          "service": "e10.oapi.export.cost.doc.data.delete"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Confirm",
+          "service": "e10.oapi.export.cost.doc.data.approve"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.export.cost.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Void",
+          "service": "e10.oapi.export.cost.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EP_EXPORT_COST_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_EP_EXPORT_SHIPPING_INST.json",
+      "operations": [
+        {
+          "group": "OAPI_EP",
+          "operation": "Query",
+          "service": "e10.oapi.export.shipping.inst.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Read",
+          "service": "e10.oapi.export.shipping.inst.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Delete",
+          "service": "e10.oapi.export.shipping.inst.data.delete"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Confirm",
+          "service": "e10.oapi.export.shipping.inst.data.approve"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.export.shipping.inst.data.disapprove"
+        },
+        {
+          "group": "OAPI_EP",
+          "operation": "Void",
+          "service": "e10.oapi.export.shipping.inst.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EP_EXPORT_SHIPPING_INST"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_EQT_CHANGE.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.eqt.change.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.eqt.change.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.eqt.change.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.eqt.change.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.eqt.change.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.eqt.change.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_EQT_CHANGE"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_EQT_SETTLEMENT_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.eqt.settlement.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.eqt.settlement.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.eqt.settlement.doc.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.eqt.settlement.doc.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.eqt.settlement.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.eqt.settlement.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_EQT_SETTLEMENT_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_EQT_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.eqt.transfer.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.eqt.transfer.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.eqt.transfer.doc.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.eqt.transfer.doc.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.eqt.transfer.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.eqt.transfer.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_EQT_TRANSFER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_INSP_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.insp.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.insp.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.insp.doc.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.insp.doc.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.insp.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.insp.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_INSP_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_OUT_REPAIR_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.out.repair.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.out.repair.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.out.repair.doc.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.out.repair.doc.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.out.repair.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.out.repair.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_OUT_REPAIR_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_REPAIR_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.repair.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.repair.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.repair.doc.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.repair.doc.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.repair.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.repair.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_REPAIR_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_EQT_REPAIR_REQUESTION.json",
+      "operations": [
+        {
+          "group": "OAPI_EQT",
+          "operation": "Query",
+          "service": "e10.oapi.repair.requestion.list.data.query.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Read",
+          "service": "e10.oapi.repair.requestion.details.data.read.get"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Delete",
+          "service": "e10.oapi.repair.requestion.data.delete"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Confirm",
+          "service": "e10.oapi.repair.requestion.data.approve"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.repair.requestion.data.disapprove"
+        },
+        {
+          "group": "OAPI_EQT",
+          "operation": "Void",
+          "service": "e10.oapi.repair.requestion.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_EQT_REPAIR_REQUESTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_GL_ACCOUNT_BALANCE.json",
+      "operations": [
+        {
+          "group": "OAPI_GL",
+          "operation": "Query",
+          "service": "e10.oapi.account.balance.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_GL_ACCOUNT_BALANCE"
+    },
+    {
+      "contractPath": "contracts/OAPI_GL_CASHFLOW_DATASET.json",
+      "operations": [
+        {
+          "group": "OAPI_GL",
+          "operation": "Query",
+          "service": "e10.oapi.cashflow.dataset.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_GL_CASHFLOW_DATASET"
+    },
+    {
+      "contractPath": "contracts/OAPI_GL_COMPANY_ACCPERIOD_INFO.json",
+      "operations": [
+        {
+          "group": "OAPI_GL",
+          "operation": "Query",
+          "service": "e10.oapi.company.accperiod.info.list.data.query.get"
+        },
+        {
+          "group": "OAPI_GL",
+          "operation": "Read",
+          "service": "e10.oapi.company.accperiod.info.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_GL_COMPANY_ACCPERIOD_INFO"
+    },
+    {
+      "contractPath": "contracts/OAPI_GL_VOUCHER.json",
+      "operations": [
+        {
+          "group": "OAPI_GL",
+          "operation": "Query",
+          "service": "e10.oapi.voucher.list.data.query.get"
+        },
+        {
+          "group": "OAPI_GL",
+          "operation": "Read",
+          "service": "e10.oapi.voucher.details.data.read.get"
+        },
+        {
+          "group": "OAPI_GL",
+          "operation": "Delete",
+          "service": "e10.oapi.voucher.data.delete"
+        },
+        {
+          "group": "OAPI_GL",
+          "operation": "Create",
+          "service": "e10.oapi.voucher.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_GL_VOUCHER"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_APPLY_FEATURE_COST_INFO.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.apply.feature.cost.info.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.feature.cost.info.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.feature.cost.info.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.apply.feature.cost.info.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.apply.feature.cost.info.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_APPLY_FEATURE_COST_INFO"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_APPLY_ITEM.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.item.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.item.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.apply.item.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.apply.item.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.apply.item.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_APPLY_ITEM"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_APPLY_ITEM_FINANCIAL.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.item.financial.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.item.financial.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.apply.item.financial.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.apply.item.financial.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.apply.item.financial.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_APPLY_ITEM_FINANCIAL"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_APPLY_ITEM_PLANT.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.item.plant.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.item.plant.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.apply.item.plant.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.apply.item.plant.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.apply.item.plant.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_APPLY_ITEM_PLANT"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_APPLY_ITEM_PURCHASE.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.item.purchase.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.item.purchase.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.apply.item.purchase.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.apply.item.purchase.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.apply.item.purchase.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_APPLY_ITEM_PURCHASE"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_APPLY_ITEM_SALES.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.apply.item.sales.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.apply.item.sales.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.item.sales.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.item.sales.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.apply.item.sales.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_APPLY_ITEM_SALES"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_BORROW_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.borrow.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.borrow.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.borrow.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.borrow.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.borrow.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.borrow.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_BORROW_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_BORROW_RETURN_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.borrow.return.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.borrow.return.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.borrow.return.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.borrow.return.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.borrow.return.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.borrow.return.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_BORROW_RETURN_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_FEATURE.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.feature.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.feature.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_FEATURE"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_FEATURE_GROUP.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.feature.group.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.feature.group.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.feature.group.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.feature.group.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_FEATURE_GROUP"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_INNER_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.inner.transfer.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.inner.transfer.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.inner.transfer.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.inner.transfer.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.inner.transfer.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.inner.transfer.doc.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_INNER_TRANSFER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_INV_OPENING_COST.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.inv.opening.cost.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_INV_OPENING_COST"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_INV_OPENING_COST_DETAIL.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.inv.opening.cost.detail.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_INV_OPENING_COST_DETAIL"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_INV_UNIT_COST.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.inv.unit.cost.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_INV_UNIT_COST"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.item.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Update",
+          "service": "e10.oapi.item.data.update"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_ALIAS_GROUP.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.alias.group.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.alias.group.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.alias.group.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.alias.group.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_ALIAS_GROUP"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_FINANCIAL.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.financial.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.financial.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.item.financial.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Update",
+          "service": "e10.oapi.item.financial.data.update"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.financial.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.financial.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_FINANCIAL"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_GROUP.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.group.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.group.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.group.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.group.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.group.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_GROUP"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_GROUP_FINANCIAL.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.group.financial.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.group.financial.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.group.financial.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.group.financial.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.group.financial.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_GROUP_FINANCIAL"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_GROUP_PLANT.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.group.plant.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.group.plant.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.group.plant.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.group.plant.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.group.plant.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_GROUP_PLANT"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_GROUP_PURCHASE.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.group.purchase.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.group.purchase.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.group.purchase.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.group.purchase.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.group.purchase.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_GROUP_PURCHASE"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_GROUP_SALES.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.group.sales.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.group.sales.data.unavailable"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.group.sales.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.group.sales.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.group.sales.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_GROUP_SALES"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_LOT.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.lot.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.lot.data.unavailable"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.lot.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.item.lot.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.item.lot.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_LOT"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_PLANT.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.plant.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.plant.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.item.plant.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.plant.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.plant.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_PLANT"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_PURCHASE.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.purchase.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.purchase.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Update",
+          "service": "e10.oapi.item.purchase.data.update"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.item.purchase.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.purchase.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.purchase.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_PURCHASE"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_SALES.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.sales.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.item.sales.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.item.sales.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Available",
+          "service": "e10.oapi.item.sales.data.available"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.sales.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_SALES"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_WAREHOUSE.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.warehouse.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Update",
+          "service": "e10.oapi.item.warehouse.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_WAREHOUSE"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_ITEM_WAREHOUSE_BIN.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.item.warehouse.bin.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_ITEM_WAREHOUSE_BIN"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_PROJECT.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.project.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Update",
+          "service": "e10.oapi.project.data.update"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.project.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.project.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.project.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_PROJECT"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_RESERVATION_RELEASE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.reservation.release.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.reservation.release.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.reservation.release.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.reservation.release.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.reservation.release.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.reservation.release.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_RESERVATION_RELEASE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_SCRAP_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.scrap.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.scrap.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.scrap.doc.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.scrap.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.scrap.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.scrap.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.scrap.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_SCRAP_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_STOCK_QC_REQUISTION.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.stock.qc.requisition.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.stock.qc.requisition.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.stock.qc.requisition.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.stock.qc.requisition.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.stock.qc.requisition.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.stock.qc.requisition.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_STOCK_QC_REQUISTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_STOCK_REQUISITION.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.stock.requisition.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.stock.requisition.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.stock.requisition.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.stock.requisition.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.stock.requisition.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.stock.requisition.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_STOCK_REQUISITION"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_TRANSACTION_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.transaction.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.transaction.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.transaction.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.transaction.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.transaction.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.transaction.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.transaction.doc.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Update",
+          "service": "e10.oapi.transaction.doc.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_TRANSACTION_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_TRANSACTION_LINE.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.transaction.line.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_TRANSACTION_LINE"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.transfer.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.transfer.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Create",
+          "service": "e10.oapi.transfer.doc.data.create"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.transfer.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.transfer.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.transfer.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.transfer.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_TRANSFER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_TRANSFER_IN_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.transfer.in.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.transfer.in.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.transfer.in.doc.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.transfer.in.doc.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.transfer.in.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.transfer.in.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_TRANSFER_IN_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_IM_TRANSFER_REQUISITION.json",
+      "operations": [
+        {
+          "group": "OAPI_IM",
+          "operation": "Confirm",
+          "service": "e10.oapi.transfer.requisition.data.approve"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.transfer.requisition.data.disapprove"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Delete",
+          "service": "e10.oapi.transfer.requisition.data.delete"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Void",
+          "service": "e10.oapi.transfer.requisition.data.invalid"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Query",
+          "service": "e10.oapi.transfer.requisition.list.data.query.get"
+        },
+        {
+          "group": "OAPI_IM",
+          "operation": "Read",
+          "service": "e10.oapi.transfer.requisition.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_IM_TRANSFER_REQUISITION"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_ISSUE_RECEIPT.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.picking.return.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.picking.return.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.picking.return.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.picking.return.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.picking.return.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.picking.return.data.invalid"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.picking.return.data.create"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Update",
+          "service": "e10.oapi.picking.return.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_ISSUE_RECEIPT"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_ISSUE_RECEIPT_REQ.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.issue.receipt.req.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.issue.receipt.req.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.issue.receipt.req.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.issue.receipt.req.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.issue.receipt.req.data.invalid"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.issue.receipt.req.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Update",
+          "service": "e10.oapi.issue.receipt.req.data.update"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.issue.receipt.req.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_ISSUE_RECEIPT_REQ"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MATERIAL_SHIFT.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.material.shift.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.material.shift.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.material.shift.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.material.shift.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.material.shift.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.material.shift.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MATERIAL_SHIFT"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MFG_QC_RESULT.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.mfg.qc.result.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.mfg.qc.result.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.wo.mfg.qc.result.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.wo.mfg.qc.result.data.create"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.wo.mfg.qc.result.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.wo.mfg.qc.result.data.disapprove"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MFG_QC_RESULT"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MO.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.wo.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.wo.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.wo.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.wo.data.invalid"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.wo.data.create"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Update",
+          "service": "e10.oapi.wo.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MO"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MO_CHANGE.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.change.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.change.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.wo.change.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.wo.change.data.invalid"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.wo.change.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.wo.change.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MO_CHANGE"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MO_RECEIPT.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.receipt.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.receipt.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.wo.receipt.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.wo.receipt.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.wo.receipt.data.invalid"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.wo.receipt.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.wo.receipt.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MO_RECEIPT"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MO_RECEIPT_REQUISTION.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.receipt.requisition.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.wo.receipt.requisition.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.wo.receipt.requisition.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.wo.receipt.requisition.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.wo.receipt.requisition.data.invalid"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.receipt.requistion.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MO_RECEIPT_REQUISTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MO_RECEIPT_TO_ISSUE.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.receipt.to.issue.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.receipt.to.issue.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.wo.receipt.to.issue.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.wo.receipt.to.issue.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Void",
+          "service": "e10.oapi.wo.receipt.to.issue.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MO_RECEIPT_TO_ISSUE"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_MO_SPLIT.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.wo.split.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.wo.split.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_MO_SPLIT"
+    },
+    {
+      "contractPath": "contracts/OAPI_MO_SF_DATA_COLLECT.json",
+      "operations": [
+        {
+          "group": "OAPI_MO",
+          "operation": "Delete",
+          "service": "e10.oapi.production.data.collect.data.delete"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Read",
+          "service": "e10.oapi.production.data.collect.details.data.read.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Query",
+          "service": "e10.oapi.production.data.collect.list.data.query.get"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.production.data.collect.data.disapprove"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Confirm",
+          "service": "e10.oapi.production.data.collect.data.approve"
+        },
+        {
+          "group": "OAPI_MO",
+          "operation": "Create",
+          "service": "e10.oapi.production.data.collect.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_MO_SF_DATA_COLLECT"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_APPLY_SUPPLIER.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.apply.supplier.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.apply.supplier.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.supplier.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.supplier.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.apply.supplier.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_APPLY_SUPPLIER"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_APPLY_SUPPLIER_FI.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.apply.supplier.fi.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.apply.supplier.fi.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.supplier.fi.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.supplier.fi.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.apply.supplier.fi.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_APPLY_SUPPLIER_FI"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_APPLY_SUPPLIER_PURCHASE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.apply.supplier.purchase.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.apply.supplier.purchase.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.supplier.purchase.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.supplier.purchase.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.apply.supplier.purchase.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_APPLY_SUPPLIER_PURCHASE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_EXPENSES_FUTURE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.expenses.future.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.expenses.future.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.expenses.future.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.expenses.future.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.expenses.future.data.disapprove"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_EXPENSES_FUTURE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_INNER_ORDER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.inner.order.doc.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.inner.order.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.inner.order.doc.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.inner.order.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.inner.order.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.inner.order.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_INNER_SETTLEMENT_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.inner.settlement.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.inner.settlement.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.inner.settlement.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.inner.settlement.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.inner.settlement.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.inner.settlement.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_INQUIRIES.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.inquiry.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.inquiry.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.inquiry.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.inquiry.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.inquiry.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.inquiry.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.inquiry.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Update",
+          "service": "e10.oapi.inquiry.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_ITEM_CERTIFICATION.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.item.certification.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.item.certification.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.item.certification.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Available",
+          "service": "e10.oapi.item.certification.data.available"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.certification.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_ITEM_CERTIFICATION"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_ITEM_SUPPLIER_PRICE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Available",
+          "service": "e10.oapi.item.supplier.price.data.available"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.supplier.price.data.unavailable"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.item.supplier.price.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.item.supplier.price.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.item.supplier.price.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.item.supplier.price.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_NEGOTIATE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.negotiate.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.negotiate.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.negotiate.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.negotiate.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.negotiate.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.negotiate.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.negotiate.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PO_CHANGE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.po.change.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.po.change.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.po.change.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.po.change.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.po.change.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.po.change.data.approve"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PO_QC_RESULT.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.po.qc.result.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.po.qc.result.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.po.qc.result.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.po.qc.result.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PO_QC_RESULT"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_ARRIVAL.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.arrival.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.arrival.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.arrival.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.arrival.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.arrival.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.arrival.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.purchase.arrival.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Terminate",
+          "service": "e10.oapi.purchase.arrival.data.terminate"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisTerminate",
+          "service": "e10.oapi.purchase.arrival.data.disterminate"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_CONTRACT.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.contract.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.contract.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.contract.data..delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.contract.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.contract.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.contract.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_ISSUE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.issue.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.issue.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.issue.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.issue.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.issue.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.issue.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.purchase.issue.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_ORDER.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.order.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.order.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.order.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.order.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.order.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.order.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.purchase.order.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Update",
+          "service": "e10.oapi.purchase.order.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_RECEIPT.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.receipt.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.receipt.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.receipt.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.receipt.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.receipt.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.receipt.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.purchase.receipt.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_REJECT_RETURN.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.reject.return.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.reject.return.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.reject.return.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.reject.return.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.reject.return.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.reject.return.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.purchase.reject.return.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_PURCHASE_RETURN.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.purchase.return.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.purchase.return.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.purchase.return.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.purchase.return.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.purchase.return.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.purchase.return.data.invalid"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.purchase.return.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_REQUISITION.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.requisition.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.requisition.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.requisition.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.requisition.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.requisition.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.requisition.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.requisition.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_SUPPLIER.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.supplier.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.supplier.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Update",
+          "service": "e10.oapi.supplier.data.update"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.supplier.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.supplier.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "ReqApproval",
+          "service": "e10.oapi.supplier.data.approval"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "ReqUnApproval",
+          "service": "e10.oapi.supplier.data.unapproval"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "ReqVoid",
+          "service": "e10.oapi.supplier.data.void"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_SUPPLIER_FI.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.supplier.fi.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Update",
+          "service": "e10.oapi.supplier.fi.data.update"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.supplier.fi.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.supplier.fi.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.supplier.fi.data.status.change"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_SUPPLIER_FI"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_SUPPLIER_PURCHASE.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.supplier.purchase.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.supplier.purchase.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Update",
+          "service": "e10.oapi.supplier.purchase.data.update"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Create",
+          "service": "e10.oapi.supplier.purchase.data.create"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.supplier.purchase.data.status.change"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_SUPPLIER_PURCHASE"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_SUPPLY_SYNERGY.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.po.supply.synergy.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.po.supply.synergy.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.po.supply.synergy.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Available",
+          "service": "e10.oapi.po.supply.synergy.data.available"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.po.supply.synergy.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_SUPPLY_SYNERGY"
+    },
+    {
+      "contractPath": "contracts/OAPI_PO_VMI_SETTLEMENT_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_PO",
+          "operation": "Query",
+          "service": "e10.oapi.vmi.settlement.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Read",
+          "service": "e10.oapi.vmi.settlement.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Delete",
+          "service": "e10.oapi.vmi.settlement.doc.data.delete"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Confirm",
+          "service": "e10.oapi.vmi.settlement.doc.data.approve"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.vmi.settlement.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_PO",
+          "operation": "Void",
+          "service": "e10.oapi.vmi.settlement.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_QM_MO_INSPECTION.json",
+      "operations": [
+        {
+          "group": "OAPI_QM",
+          "operation": "Read",
+          "service": "e10.oapi.mo.inspection.details.data.read.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Query",
+          "service": "e10.oapi.mo.inspection.list.data.query.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Confirm",
+          "service": "e10.oapi.mo.inspection.data.approve"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.mo.inspection.data.disapprove"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Delete",
+          "service": "e10.oapi.mo.inspection.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_QM_MO_INSPECTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_QM_MO_R_INSPECTION.json",
+      "operations": [
+        {
+          "group": "OAPI_QM",
+          "operation": "Confirm",
+          "service": "e10.oapi.mo.r.inspection.data.approve"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.mo.r.inspection.data.disapprove"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Delete",
+          "service": "e10.oapi.mo.r.inspection.data.delete"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Query",
+          "service": "e10.oapi.mo.r.inspection.list.data.query.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Read",
+          "service": "e10.oapi.mo.r.inspection.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_QM_MO_R_INSPECTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_QM_PO_ARRIVAL_INSPECTION.json",
+      "operations": [
+        {
+          "group": "OAPI_QM",
+          "operation": "Confirm",
+          "service": "e10.oapi.po.arrival.inspection.data.approve"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.po.arrival.inspection.data.disapprove"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Delete",
+          "service": "e10.oapi.po.arrival.inspection.data.delete"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Read",
+          "service": "e10.oapi.po.arrival.inspection.data.read.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Query",
+          "service": "e10.oapi.po.arrival.inspection.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_QM_PO_ARRIVAL_INSPECTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_QM_SALES_ISSUE_INSPECTION.json",
+      "operations": [
+        {
+          "group": "OAPI_QM",
+          "operation": "Query",
+          "service": "e10.oapi.sales.issue.inspection.list.query.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Read",
+          "service": "e10.oapi.sales.issue.inspection.data.read.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.issue.inspection.data.approve"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.issue.inspection.data.disapprove"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.issue.inspection.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_QM_SALES_ISSUE_INSPECTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_QM_SALE_INSPECTION.json",
+      "operations": [
+        {
+          "group": "OAPI_QM",
+          "operation": "Confirm",
+          "service": "e10.oapi.sale.inspection.data.approve"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sale.inspection.data.disapprove"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Delete",
+          "service": "e10.oapi.sale.inspection.data.delete"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Query",
+          "service": "e10.oapi.sale.inspection.list.data.query.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Read",
+          "service": "e10.oapi.sale.inspection.details.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_QM_SALE_INSPECTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_QM_STOCK_QC_INSPECTION.json",
+      "operations": [
+        {
+          "group": "OAPI_QM",
+          "operation": "Query",
+          "service": "e10.oapi.stock.qc.inspection.list.data.query.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Read",
+          "service": "e10.oapi.stock.qc.inspection.details.data.read.get"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Delete",
+          "service": "e10.oapi.stock.qc.inspection.data.delete"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "Confirm",
+          "service": "e10.oapi.stock.qc.inspection.data.approve"
+        },
+        {
+          "group": "OAPI_QM",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.stock.qc.inspection.data.disapprove"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_QM_STOCK_QC_INSPECTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_APPLY_CUSTOMER.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.apply.customer.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.customer.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.customer.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.apply.customer.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.apply.customer.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_APPLY_CUSTOMER"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_APPLY_CUSTOMER_FI.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.apply.customer.finance.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.customer.finance.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.customer.finance.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.apply.customer.finance.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.apply.customer.finance.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_APPLY_CUSTOMER_FI"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_APPLY_CUSTOMER_SALES.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.apply.customer.sales.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.apply.customer.sales.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.apply.customer.sales.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.apply.customer.sales.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.apply.customer.sales.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_APPLY_CUSTOMER_SALES"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CONSIGN.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.consign.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Update",
+          "service": "e10.oapi.consign.data.update"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.consign.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.consign.data.unavailable"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Available",
+          "service": "e10.oapi.consign.data.available"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.consign.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CONSIGN"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CONSIGN_TRANSFER_IN.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.consign.transfer.in.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.consign.transfer.in.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.consign.transfer.in.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.consign.transfer.in.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.consign.transfer.in.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.consign.transfer.in.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CONSIGN_TRANSFER_IN"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CONSIGN_TRANSFER_OUT.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.consign.transfer.out.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.consign.transfer.out.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.consign.transfer.out.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.consign.transfer.out.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.consign.transfer.out.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.consign.transfer.out.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CONSIGN_TRANSFER_OUT"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CONTRACT.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.contract.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.contract.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.contract.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.contract.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.contract.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.contract.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.contract.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CONTRACT"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CUSTOMER.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.customer.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.customer.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.customer.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Update",
+          "service": "e10.oapi.customer.data.update"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.customer.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "ReqApproval",
+          "service": "e10.oapi.customer.data.approval"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "ReqUnApproval",
+          "service": "e10.oapi.customer.data.unapproval"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "ReqVoid",
+          "service": "e10.oapi.customer.data.void"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CUSTOMER"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CUSTOMER_CREDIT.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Update",
+          "service": "e10.oapi.customer.credit.data.update"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.customer.credit.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.customer.credit.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CUSTOMER_CREDIT"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CUSTOMER_FI.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.customer.fi.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.customer.fi.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.customer.fi.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Update",
+          "service": "e10.oapi.customer.fi.data.update"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.customer.fi.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.customer.fi.data.status.change"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CUSTOMER_FI"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CUSTOMER_ITEM.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.customer.item.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.customer.item.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Update",
+          "service": "e10.oapi.customer.item.data.update"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Available",
+          "service": "e10.oapi.customer.item.data.available"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.customer.item.data.unavailable"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.customer.item.data.delete"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CUSTOMER_ITEM"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_CUSTOMER_SALES.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.customer.sales.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.customer.sales.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.customer.sales.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Update",
+          "service": "e10.oapi.customer.sales.data.update"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.customer.sales.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "ReqConfirm",
+          "service": "e10.oapi.customer.sales.data.status.change"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_CUSTOMER_SALES"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_DISCOUNT_TABLE.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.discount.table.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.discount.table.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_DISCOUNT_TABLE"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_ITEM_CLASS_FORECAST_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.item.class.forecast.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.item.class.forecast.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.item.class.forecast.doc.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.item.class.forecast.doc.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.item.class.forecast.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.item.class.forecast.doc.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_ITEM_CLASS_FORECAST_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_KIT_DISTRIBUTION.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.kit.distribution.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.kit.distribution.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.kit.distribution.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.kit.distribution.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.kit.distribution.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.kit.distribution.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_KIT_DISTRIBUTION"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_PRICE_TABLE.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.price.table.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.price.table.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.price.table.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_PRICE_TABLE"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_QUOTATION.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.quotation.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.quotation.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.quotation.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.quotation.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.quotation.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.quotation.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.quotation.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_QUOTATION"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_DELIVERY.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.delivery.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.delivery.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.delivery.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.delivery.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.delivery.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.sales.delivery.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.sales.delivery.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_DELIVERY"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_FORECAST_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.forecast.doc.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.forecast.doc.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.forecast.doc.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.forecast.doc.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.sales.forecast.doc.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.forecast.doc.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.sales.forecast.doc.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_FORECAST_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_ISSUE.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.issue.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.issue.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.sales.issue.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.issue.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.issue.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.issue.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.sales.issue.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_ISSUE"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_ORDER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.order.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.order.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.order.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.order.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.order.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.sales.order.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.sales.order.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_ORDER_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_RETURN.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.return.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.return.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.return.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.return.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.return.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.sales.return.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.sales.return.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_RETURN"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_RETURN_RECEIPT.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.return.receipt.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.return.receipt.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.return.receipt.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.sales.return.receipt.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.sales.return.receipt.data.disapprove"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.sales.return.receipt.data.invalid"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.sales.return.receipt.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_RETURN_RECEIPT"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SALES_SYNERGY.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Available",
+          "service": "e10.oapi.sales.synergy.data.available"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.sales.synergy.data.unavailable"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.sales.synergy.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.sales.synergy.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.sales.synergy.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SALES_SYNERGY"
+    },
+    {
+      "contractPath": "contracts/OAPI_SD_SO_CHANGE_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_SD",
+          "operation": "Create",
+          "service": "e10.oapi.so.change.data.create"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Query",
+          "service": "e10.oapi.so.change.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Read",
+          "service": "e10.oapi.so.change.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Confirm",
+          "service": "e10.oapi.so.change.data.approve"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Delete",
+          "service": "e10.oapi.so.change.data.delete"
+        },
+        {
+          "group": "OAPI_SD",
+          "operation": "Void",
+          "service": "e10.oapi.so.change.data.invalid"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SD_SO_CHANGE_DOC"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_ITEM_ROUTING.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.item.routing.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.item.routing.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Delete",
+          "service": "e10.oapi.item.routing.data.delete"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Create",
+          "service": "e10.oapi.item.routing.data.create"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Update",
+          "service": "e10.oapi.item.routing.data.update"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Available",
+          "service": "e10.oapi.item.routing.data.available"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.item.routing.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_ITEM_ROUTING"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_MFG_QC_RESULT.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Confirm",
+          "service": "e10.oapi.mfg.qc.result.data.approve"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.mfg.qc.result.data.disapprove"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_MFG_QC_RESULT"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_MO_ROUTING.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.wo.routing.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.wo.routing.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Update",
+          "service": "e10.oapi.wo.routing.data.update"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_MO_ROUTING"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_MO_ROUTING_DISPATCH.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.mo.routing.dispatch.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.mo.routing.dispatch.details.data.read.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_MO_ROUTING_DISPATCH"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_OPERATION.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.operation.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.operation.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Delete",
+          "service": "e10.oapi.operation.data.delete"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Update",
+          "service": "e10.oapi.operation.data.update"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Create",
+          "service": "e10.oapi.operation.data.create"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Available",
+          "service": "e10.oapi.operation.data.available"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "UnAvailable",
+          "service": "e10.oapi.operation.data.unavailable"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_OPERATION"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_SF_DATA_LIST.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.production.information.items.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.production.information.items.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_SF_DATA_LIST"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_SF_DATA_PATTERN.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.sf.data.pattern.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.sf.data.pattern.list.data.query.get"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_SF_DATA_PATTERN"
+    },
+    {
+      "contractPath": "contracts/OAPI_SF_WIP_TRANSFER_DOC.json",
+      "operations": [
+        {
+          "group": "OAPI_SF",
+          "operation": "Query",
+          "service": "e10.oapi.wip.transfer.list.data.query.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Read",
+          "service": "e10.oapi.wip.transfer.details.data.read.get"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Delete",
+          "service": "e10.oapi.wip.transfer.data.delete"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Confirm",
+          "service": "e10.oapi.wip.transfer.data.approve"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "DisConfirm",
+          "service": "e10.oapi.wip.transfer.data.disapprove"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Void",
+          "service": "e10.oapi.wip.transfer.data.invalid"
+        },
+        {
+          "group": "OAPI_SF",
+          "operation": "Create",
+          "service": "e10.oapi.wip.transfer.data.create"
+        }
+      ],
+      "sourceDirectoryPresent": true,
+      "type": "OAPI_SF_WIP_TRANSFER_DOC"
+    }
+  ]
+}

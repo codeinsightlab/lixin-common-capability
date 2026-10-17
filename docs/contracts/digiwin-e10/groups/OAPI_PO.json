@@ -1,0 +1,3422 @@
+{
+  "group": "OAPI_PO",
+  "member": "IntegrationObjects/OAPI_PO/StdRestfulInfoContainer.dcxml",
+  "services": [
+    {
+      "description": "查询采购订单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "读取采购订单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "查询请购单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.requisition.list.data.query.get",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "读取请购单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.requisition.details.data.read.get",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "查询到货单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "读取到货单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "创建采购订单变更单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.change.data.create",
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "description": "查询采购订单变更单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.po.change.list.data.query.get",
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "description": "读取采购订单变更单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.change.details.data.read.get",
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "description": "作废采购订单变更单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.change.data.invalid",
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "description": "删除采购订单变更单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.change.data.delete",
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "description": "审核采购订单变更单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.change.data.approve",
+      "type": "OAPI_PO_PO_CHANGE"
+    },
+    {
+      "description": "创建请购单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.requisition.data.create",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "审核采购入库单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.data.approve",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "撤销审核采购入库单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "删除采购入库单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.data.delete",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "查询采购入库单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "读取采购入库单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "作废采购入库单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.data.invalid",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "审核询价单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.data.approve",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "撤销审核询价单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.data.disapprove",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "删除询价单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.data.delete",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "查询询价单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.inquiry.list.data.query.get",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "读取询价单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.details.data.read.get",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "作废询价单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.data.invalid",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "审核采购退货单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.data.approve",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "撤销审核采购退货单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "删除采购退货单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.data.delete",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "查询采购退货单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "读取采购退货单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "作废采购退货单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.data.invalid",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "查询供应商业务信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.supplier.purchase.list.data.query.get",
+      "type": "OAPI_PO_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "读取供应商业务信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.purchase.details.data.read.get",
+      "type": "OAPI_PO_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "创建供应商财务信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.fi.data.create",
+      "type": "OAPI_PO_SUPPLIER_FI"
+    },
+    {
+      "description": "更新供应商财务信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.fi.data.update",
+      "type": "OAPI_PO_SUPPLIER_FI"
+    },
+    {
+      "description": "查询供应商业务信息申请单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.purchase.list.data.query.get",
+      "type": "OAPI_PO_APPLY_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "读取供应商业务信息申请单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.purchase.details.data.read.get",
+      "type": "OAPI_PO_APPLY_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "删除供应商业务信息申请单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.purchase.data.delete",
+      "type": "OAPI_PO_APPLY_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "审核供应商业务信息申请单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.purchase.data.approve",
+      "type": "OAPI_PO_APPLY_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "作废供应商业务信息申请单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.purchase.data.invalid",
+      "type": "OAPI_PO_APPLY_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "查询供应商财务信息申请单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.fi.list.data.query.get",
+      "type": "OAPI_PO_APPLY_SUPPLIER_FI"
+    },
+    {
+      "description": "读取供应商财务信息申请单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.fi.details.data.read.get",
+      "type": "OAPI_PO_APPLY_SUPPLIER_FI"
+    },
+    {
+      "description": "审核供应商财务信息申请单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.fi.data.approve",
+      "type": "OAPI_PO_APPLY_SUPPLIER_FI"
+    },
+    {
+      "description": "删除供应商财务信息申请单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.fi.data.delete",
+      "type": "OAPI_PO_APPLY_SUPPLIER_FI"
+    },
+    {
+      "description": "作废供应商财务信息申请单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.fi.data.invalid",
+      "type": "OAPI_PO_APPLY_SUPPLIER_FI"
+    },
+    {
+      "description": "查询供应商通用信息申请",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.list.data.query.get",
+      "type": "OAPI_PO_APPLY_SUPPLIER"
+    },
+    {
+      "description": "读取供应商通用信息申请",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.details.data.read.get",
+      "type": "OAPI_PO_APPLY_SUPPLIER"
+    },
+    {
+      "description": "审核供应商通用信息申请",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.data.approve",
+      "type": "OAPI_PO_APPLY_SUPPLIER"
+    },
+    {
+      "description": "删除供应商通用信息申请",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.data.delete",
+      "type": "OAPI_PO_APPLY_SUPPLIER"
+    },
+    {
+      "description": "作废供应商通用信息申请",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.apply.supplier.data.invalid",
+      "type": "OAPI_PO_APPLY_SUPPLIER"
+    },
+    {
+      "description": "审核维护拒收退货单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.data.approve",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "撤销审核维护拒收退货单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "删除维护拒收退货单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.data.delete",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "查询维护拒收退货单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "读取维护拒收退货单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "作废维护拒收退货单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.data.invalid",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "查询供应商通用信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.supplier.list.data.query.get",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "读取供应商通用信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.details.data.read.get",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "审核议价审核单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.negotiate.data.approve",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "撤销审核议价审核单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.negotiate.data.disapprove",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "删除议价审核单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.negotiate.data.delete",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "查询议价审核单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.negotiate.list.data.query.get",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "读取议价审核单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.negotiate.details.data.read.get",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "作废议价审核单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.negotiate.data.invalid",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "删除采购订单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.data.delete",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "审核采购订单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.data.approve",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "撤销审核采购订单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "作废采购订单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.data.invalid",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "删除请购单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.requisition.data.delete",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "审核请购单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.requisition.data.approve",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "撤销审核请购单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.requisition.data.disapprove",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "作废请购单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.requisition.data.invalid",
+      "type": "OAPI_PO_REQUISITION"
+    },
+    {
+      "description": "删除到货单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.delete",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "审核到货单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.approve",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "撤销审核到货单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "作废到货单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.invalid",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "创建到货单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.create",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "删除采购退货出库单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.data.delete",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "审核采购退货出库单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.data.approve",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "撤销审核采购退货出库单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "作废采购退货出库单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.data.invalid",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "创建采购订单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.data.create",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "更新采购订单",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.order.data.update",
+      "type": "OAPI_PO_PURCHASE_ORDER"
+    },
+    {
+      "description": "创建采购入库单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.receipt.data.create",
+      "type": "OAPI_PO_PURCHASE_RECEIPT"
+    },
+    {
+      "description": "创建询价单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.data.create",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "更新询价单",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0002\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inquiry.data.update",
+      "type": "OAPI_PO_INQUIRIES"
+    },
+    {
+      "description": "创建维护拒收退货单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.reject.return.data.create",
+      "type": "OAPI_PO_PURCHASE_REJECT_RETURN"
+    },
+    {
+      "description": "创建议价审核单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.negotiate.data.create",
+      "type": "OAPI_PO_NEGOTIATE"
+    },
+    {
+      "description": "查询采购退货出库单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "读取采购退货出库单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "查询VMI结算单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.vmi.settlement.doc.list.data.query.get",
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "description": "读取VMI结算单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.vmi.settlement.doc.details.data.read.get",
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "description": "删除VMI结算单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.vmi.settlement.doc.data.delete",
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "description": "审核VMI结算单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.vmi.settlement.doc.data.approve",
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "description": "撤销审核VMI结算单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.vmi.settlement.doc.data.disapprove",
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "description": "作废VMI结算单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.vmi.settlement.doc.data.invalid",
+      "type": "OAPI_PO_VMI_SETTLEMENT_DOC"
+    },
+    {
+      "description": "更新供应商通用信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.data.update",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "创建供应商通用信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.data.create",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "更新供应商业务信息",
+      "operation": "Update",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Update_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.purchase.data.update",
+      "type": "OAPI_PO_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "创建供应商业务信息",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.purchase.data.create",
+      "type": "OAPI_PO_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "查询采购费用预估单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.expenses.future.list.data.query.get",
+      "type": "OAPI_PO_EXPENSES_FUTURE"
+    },
+    {
+      "description": "读取采购费用预估单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.expenses.future.details.data.read.get",
+      "type": "OAPI_PO_EXPENSES_FUTURE"
+    },
+    {
+      "description": "删除采购费用预估单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.expenses.future.data.delete",
+      "type": "OAPI_PO_EXPENSES_FUTURE"
+    },
+    {
+      "description": "审核采购费用预估单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.expenses.future.data.approve",
+      "type": "OAPI_PO_EXPENSES_FUTURE"
+    },
+    {
+      "description": "撤销审核采购费用预估单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.expenses.future.data.disapprove",
+      "type": "OAPI_PO_EXPENSES_FUTURE"
+    },
+    {
+      "description": "审核内部结算单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.settlement.data.approve",
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "description": "撤销审核内部结算单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.settlement.data.disapprove",
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "description": "删除内部结算单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.settlement.data.delete",
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "description": "查询内部结算单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.inner.settlement.doc.list.data.query.get",
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "description": "读取内部结算单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.settlement.doc.details.data.read.get",
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "description": "作废内部结算单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.settlement.data.invalid",
+      "type": "OAPI_PO_INNER_SETTLEMENT_DOC"
+    },
+    {
+      "description": "审核内部订单",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.order.doc.data.approve",
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "description": "撤销审核内部订单",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.order.doc.data.disapprove",
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "description": "删除内部订单",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.order.doc.data.delete",
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "description": "查询内部订单",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.inner.order.doc.list.data.query.get",
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "description": "读取内部订单",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.order.doc.details.data.read.get",
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "description": "作废内部订单",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.inner.order.doc.data.invalid",
+      "type": "OAPI_PO_INNER_ORDER_DOC"
+    },
+    {
+      "description": "审核采购合同",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.contract.data.approve",
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "description": "撤销审核采购合同",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.contract.data.disapprove",
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "description": "删除采购合同",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.contract.data..delete",
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "description": "查询采购合同",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.purchase.contract.list.data.query.get",
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "description": "读取采购合同",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.contract.details.data.read.get",
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "description": "作废采购合同",
+      "operation": "Void",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Void_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.contract.data.invalid",
+      "type": "OAPI_PO_PURCHASE_CONTRACT"
+    },
+    {
+      "description": "生效供应商料件价格",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.supplier.price.data.available",
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "description": "失效供应商料件价格",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.supplier.price.data.unavailable",
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "description": "删除供应商料件价格",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.supplier.price.data.delete",
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "description": "查询供应商料件价格",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.item.supplier.price.list.data.query.get",
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "description": "读取供应商料件价格",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.supplier.price.details.data.read.get",
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "description": "查询品号认可信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.item.certification.list.data.query.get",
+      "type": "OAPI_PO_ITEM_CERTIFICATION"
+    },
+    {
+      "description": "读取品号认可信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.certification.details.data.read.get",
+      "type": "OAPI_PO_ITEM_CERTIFICATION"
+    },
+    {
+      "description": "删除品号认可信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.certification.data.delete",
+      "type": "OAPI_PO_ITEM_CERTIFICATION"
+    },
+    {
+      "description": "生效品号认可信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.certification.data.available",
+      "type": "OAPI_PO_ITEM_CERTIFICATION"
+    },
+    {
+      "description": "失效品号认可信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.certification.data.unavailable",
+      "type": "OAPI_PO_ITEM_CERTIFICATION"
+    },
+    {
+      "description": "查询供应商财务信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.supplier.fi.list.data.query.get",
+      "type": "OAPI_PO_SUPPLIER_FI"
+    },
+    {
+      "description": "读取供应商财务信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.fi.details.data.read.get",
+      "type": "OAPI_PO_SUPPLIER_FI"
+    },
+    {
+      "description": "创建采购退货单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.return.data.create",
+      "type": "OAPI_PO_PURCHASE_RETURN"
+    },
+    {
+      "description": "创建采购退货出库单",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.issue.data.create",
+      "type": "OAPI_PO_PURCHASE_ISSUE"
+    },
+    {
+      "description": "创建供应商料件价格",
+      "operation": "Create",
+      "parameters": [
+        {
+          "alias": "datas",
+          "defaultRaw": null,
+          "name": "datas"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Create_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.item.supplier.price.data.create",
+      "type": "OAPI_PO_ITEM_SUPPLIER_PRICE"
+    },
+    {
+      "description": "读取供应协同关系信息",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.supply.synergy.data.read.get",
+      "type": "OAPI_PO_SUPPLY_SYNERGY"
+    },
+    {
+      "description": "查询供应协同关系信息",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.po.supply.synergy.list.data.query.get",
+      "type": "OAPI_PO_SUPPLY_SYNERGY"
+    },
+    {
+      "description": "删除供应协同关系信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.supply.synergy.data.delete",
+      "type": "OAPI_PO_SUPPLY_SYNERGY"
+    },
+    {
+      "description": "生效供应协同关系信息",
+      "operation": "Available",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Available_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.supply.synergy.data.available",
+      "type": "OAPI_PO_SUPPLY_SYNERGY"
+    },
+    {
+      "description": "失效供应协同关系信息",
+      "operation": "UnAvailable",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"UnAvailable_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.supply.synergy.data.unavailable",
+      "type": "OAPI_PO_SUPPLY_SYNERGY"
+    },
+    {
+      "description": "审核维护质检业务",
+      "operation": "Confirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Confirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.qc.result.data.approve",
+      "type": "OAPI_PO_PO_QC_RESULT"
+    },
+    {
+      "description": "撤销审核维护质检业务",
+      "operation": "DisConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.qc.result.data.disapprove",
+      "type": "OAPI_PO_PO_QC_RESULT"
+    },
+    {
+      "description": "读取维护质检业务",
+      "operation": "Read",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Read_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.po.qc.result.details.data.read.get",
+      "type": "OAPI_PO_PO_QC_RESULT"
+    },
+    {
+      "description": "查询维护质检业务",
+      "operation": "Query",
+      "parameters": [
+        {
+          "alias": "queryProjectID",
+          "defaultRaw": "\"QPD_001\"",
+          "name": "queryProjectID"
+        },
+        {
+          "alias": "page_size",
+          "defaultRaw": null,
+          "name": "pageSize"
+        },
+        {
+          "alias": "page_no",
+          "defaultRaw": null,
+          "name": "pageNo"
+        },
+        {
+          "alias": "is_get_schema",
+          "defaultRaw": null,
+          "name": "isGetSchema"
+        },
+        {
+          "alias": "is_get_count",
+          "defaultRaw": null,
+          "name": "isGetCount"
+        },
+        {
+          "alias": "conditions",
+          "defaultRaw": null,
+          "name": "conditions"
+        },
+        {
+          "alias": "orders",
+          "defaultRaw": null,
+          "name": "orders"
+        }
+      ],
+      "service": "e10.oapi.po.qc.result.list.data.query.get",
+      "type": "OAPI_PO_PO_QC_RESULT"
+    },
+    {
+      "description": "删除供应商通用信息",
+      "operation": "Delete",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Delete_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.data.delete",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "确认核准供应商通用信息",
+      "operation": "ReqApproval",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"ReqApproval_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.data.approval",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "确认未核准供应商通用信息",
+      "operation": "ReqUnApproval",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"ReqUnApproval_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.data.unapproval",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "确认不准交易供应商通用信息",
+      "operation": "ReqVoid",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"ReqVoid_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.data.void",
+      "type": "OAPI_PO_SUPPLIER"
+    },
+    {
+      "description": "变更供应商财务信息状态",
+      "operation": "ReqConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"ReqConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.fi.data.status.change",
+      "type": "OAPI_PO_SUPPLIER_FI"
+    },
+    {
+      "description": "变更供应商业务信息状态",
+      "operation": "ReqConfirm",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"ReqConfirm_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.supplier.purchase.data.status.change",
+      "type": "OAPI_PO_SUPPLIER_PURCHASE"
+    },
+    {
+      "description": "到货单指定结束",
+      "operation": "Terminate",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"Terminate_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.terminate",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    },
+    {
+      "description": "到货单取消指定结束",
+      "operation": "DisTerminate",
+      "parameters": [
+        {
+          "alias": "data_keys",
+          "defaultRaw": null,
+          "name": "dataKeys"
+        },
+        {
+          "alias": "dataExchangeProjectID",
+          "defaultRaw": "\"DisTerminate_0001\"",
+          "name": "dataExchangeProjectID"
+        }
+      ],
+      "service": "e10.oapi.purchase.arrival.data.disterminate",
+      "type": "OAPI_PO_PURCHASE_ARRIVAL"
+    }
+  ],
+  "sourceSha256": "7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8"
+}

@@ -415,10 +415,10 @@ WxPusher V1 当前不支持：
 - `lixin-common-capability-digiwin-e10` 仍为独立 Java 8 JAR，不创建 Starter、不加入 all-starter。
 - 保留 `E10OapiClient.execute(serviceName, parameter)` 通用 POST、公共信封、digi-* Header/MD5、execution/parameter 解析和错误分类。
 - 按用户本轮授权增加 catalog Gateway：必须按 `group → type → operation` 分层，例如 `OapiMoGateway.mo().query(request)`；不得把服务类型平铺为一个大类的方法。
-- 根目录 CSV/JSON 是服务名、分组、操作与参数alias的来源；Java属性使用驼峰，外部字段用显式Jackson注解，不猜默认值、必填规则和嵌套字段。
-- 公共参数收录到Base；响应逐个依据官方schema或真实样例分析。无证据的嵌套请求/响应保留JsonNode，不宣称已有完整业务DTO或真实ERP验收。
+- `docs/contracts/digiwin-e10/source/IntegrationObjects.zip`及对应DCXML是接口定义主来源；先按索引读取目标分组/类型，根目录CSV/JSON只作为已核对的服务摘要，运行样本作为补充。定义冲突必须记录，不以单条样本覆盖完整契约。Java属性使用驼峰，外部字段用显式Jackson注解，不猜默认值、必填规则和嵌套字段。
+- 公共参数收录到Base；独立公共QueryParameter/QueryResult/OperationResult/ItemError只描述协议，未知业务字段保持JsonNode，提取器不能触发HTTP或替代原有两维状态。响应逐个依据官方schema或真实样例分析。无证据的嵌套请求/响应保留JsonNode，不宣称已有完整业务DTO或真实ERP验收。
 - 不依赖 Spring、MES、FactoryContext；所有 ERP 身份和完整 endpoint 由调用方显式提供。OAPI分组不是digi-service.id/ip的默认值。
 - 禁止自动重试、重定向和 Token 获取/刷新；超时或断连必须表达结果未知，不得假定 ERP 未处理。Gateway复用底座分类、部分成功和资源释放语义；返回外层HTTP状态与内层业务结果，由调用方逐层判断。HTTP_STATUS/EXECUTION/RESULT_ERROR在Gateway正常返回并保留原分类异常；网络/超时、JSON或协议畸形仍抛异常，不能伪造成功或空业务结果。通用execute继续保持严格抛错策略。
-- 不实现DCXML解析器、MES Adapter、数据库、业务状态机或业务幂等；生成工具只做离线catalog映射，不触发HTTP。
+- Java Client运行时不实现DCXML解析器、MES Adapter、数据库、业务状态机或业务幂等；仓库离线资料工具可以解析DCXML作索引，但不得执行公式、导入ERP或触发HTTP。资料导入与Java生成是独立动作，资料归档不表示已修正DTO或完成协议验收。
 - 默认测试仅用回环地址Mock HTTP Server；任何真实ERP调用另需明确授权，禁止把离线合同覆盖冒充写入或真实协议验收。
 - README 与 `skills/digiwin-e10-client-usage-skill.md` 必须同步公共API和错误语义；新增Gateway函数、DTO字段均需注释，未知含义不猜测。通用错误处理和业务边界约束继续适用。

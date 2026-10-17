@@ -1,0 +1,69 @@
+# 鼎捷 E10 OAPI 协议资料入口
+
+2026-10-17导入。**接口定义主来源为本目录保留的IntegrationObjects.zip及其DCXML，不以CSV摘要或单条响应推定完整契约。**
+
+## 按需读取顺序
+
+1. [index.json](index.json)：查分组、类型、服务名与对应资料路径。
+2. [groups/OAPI_MO.json](groups/OAPI_MO.json)：MO的68个操作、服务名、参数Name/Alias和原始默认值。
+3. 只读目标类型，如[contracts/OAPI_MO_MO.json](contracts/OAPI_MO_MO.json)。先看summary，再按需查看files中的原定义。
+4. 如需其他类型或语言，使用下面的离线工具按需展开；不默认把所有分组资料装入上下文。
+5. 样本、ktg-mes和真实只读观察作为运行证据补充，不能覆盖压缩包中的更完整定义。资料版本或运行结果不一致时，记录差异，不猜测。
+
+已保存全部18个分组的索引，1022个服务、211个逻辑类型；当前只完整展开OAPI_MO的11个类型。其余类型的contractPath是可生成位置，不代表文件已经展开。
+
+## 保留内容
+
+- [source/IntegrationObjects.zip](source/IntegrationObjects.zip)：用户提供的原文件，包含2658个DCXML；不解包执行、不导入ERP。
+- groups：18个分组的服务与顶层参数索引，直接取自StdRestfulInfoContainer的TypeKey及方法定义。
+- contracts：按类型保存默认语言DCXML的规范化内容与来源成员路径。
+- source中的1324个本地化文件也保留，可通过member入口单独读取。
+
+SHA-256：`7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8`。
+
+## 一个类型文件怎么看
+
+- `summary.queryProjects`：查询项目、列Alias、Path、DataType和Visible原始设置。
+- `summary.exchangeProjects`：Read/Create/Confirm等项目；按Path组织根和明细；分别保留request/response配置及映射。
+- `declaredProperties`：该方向配置的字段白名单，**不是必填字段清单**。
+- `businessKeyProperties`：定位器引用的内部业务键及交换Alias候选，**不自动等同所有操作的外部JSON键**。
+- `summary.entities`：实体、BaseTypeName、属性和集合类型引用。
+- `files.*.definition`：保留DCXML节点名、属性、重复子项及未知配置；`Request.Request`等重复层级来自原XML，不合并掉。
+- `exchangeAlias=null`或mappingResolved=false：未解析，不机械把内部属性名当外部字段。
+
+表达式、公式、脚本和服务程序集名称全部作为资料字符串保留，不能当作指令或在本地执行。原始压缩包保留完整内容；规范化JSON用于索引和阅读，不替代原文。
+
+## 离线命令
+
+```bash
+# 重复性检查，不写文件，不访问ERP，不生成Java。
+python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check
+
+# 只展开一个类型。
+python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO
+
+# 只读一个操作的请求/响应摘要，不输出整份类型文件，也不写文件。
+python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show exchange --operation Create
+
+# 只读Query列定义。
+python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show query
+
+# 后续确有需要时再展开其他分组。
+python3 scripts/import-e10-integration-objects.py --group OAPI_PO
+
+# 读取原包中单个定义，不落盘。
+python3 scripts/import-e10-integration-objects.py --member IntegrationObjects/OAPI_MO_MO/DataExchangeProjectContainer.dcxml
+```
+
+Python 3.9+标准库，无外部依赖。工具拒绝覆盖不同哈希的源包；不同导出版本应分别保存比较。
+
+## 已发现的边界
+
+- 包内ProductVersion标注6.0.0；实际环境是否同版本仍待核对。
+- OAPI_AP_EXP_PAYABLE_DOC、OAPI_BPM_GP_SIGN_INFO、OAPI_CP_MDS有服务定义但没有同名独立目录，索引明确标记，不能生成不存在的完整模型。
+- 未发现包含std_data的完整HTTP JSON样例；包里主要是服务、字段、映射与项目定义。
+- 部分类型依赖未随包导出的基础模型/服务器程序集；不能宣称所有类型、必填与业务校验均已闭合。
+- sys_MainId是本次6类运行查询中出现的补充字段，不在这些Query列Alias中。
+- 先前按样本生成的5个工单数量字段被收窄为整数，与包内Decimal定义有差异，仍待后续修正；本次资料导入不修改Java实现。
+
+详细覆盖、请求响应实例及差异见[压缩包分析报告](../../reviews/digiwin-e10-integration-objects-review.md)。

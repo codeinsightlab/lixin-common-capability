@@ -7,6 +7,7 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiOperation;
 import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
+import com.lixin.capability.digiwin.e10.response.mo.*;
 
 /** OAPI_MO_MFG_QC_RESULT服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_MFG_QC_RESULT")

@@ -7,6 +7,7 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiOperation;
 import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
+import com.lixin.capability.digiwin.e10.response.mo.*;
 
 /** OAPI_MO_MO_RECEIPT_REQUISTION服务类型；函数对应catalog操作，不自动重试、不处理业务状态。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION")
@@ -60,12 +61,12 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     }
 
     /** 查询生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作Query。
-     * HTTP与业务分层返回；业务响应字段尚无样例，完整parameter保留。
+     * 字段来自本次真实只读查询的类型观察；未知字段仍由原始parameter保留。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "Query",
             serviceName = "e10.oapi.wo.receipt.requistion.list.data.query.get", description = "查询生产入库申请单")
-    public E10GatewayResponse query(E10QueryRequest request) {
-        return executeQuery("e10.oapi.wo.receipt.requistion.list.data.query.get", request);
+    public E10QueryGatewayResponse<MoReceiptRequistionQueryRow> query(E10QueryRequest request) {
+        return executeTypedQuery("e10.oapi.wo.receipt.requistion.list.data.query.get", request, MoReceiptRequistionQueryRow::from);
     }
 
 }

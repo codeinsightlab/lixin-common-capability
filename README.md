@@ -378,9 +378,21 @@ try (E10OapiClient client = E10OapiClient.builder()
 - Outcome 为 NOT_SENT / UNKNOWN / RESPONSE_RECEIVED。**超时或断连可能已在 ERP 产生副作用，UNKNOWN 必须交业务方核对；收到响应也不等于业务已落库。** 默认禁用自动重试、重定向和自动认证，不获取 / 刷新 Token，不得盲目重放请求。
 - rawResponse 仅为完整 UTF-8 解码原文；超限或编码无效时不提供原文，不用截断文本代替。原文、parameter、description、tokenId、cause 可能含敏感数据，不直接写日志或返回前端；不要启用 Apache wire/header 日志。
 
-**范围限制：** Gateway只做catalog路由与已知字段映射；不实现DCXML解析、MES Adapter、数据库、业务状态机、业务幂等或自动重试。
+**范围限制：** Gateway只做catalog路由与已知字段映射；Java运行时不实现DCXML解析、MES Adapter、数据库、业务状态机、业务幂等或自动重试。
 
 完整状态映射、legacy API 兼容性和诊断约束：[E10 接入 Skill](skills/digiwin-e10-client-usage-skill.md)。
+
+### 协议定义来源与当前核对状态
+
+接口定义以[IntegrationObjects资料入口](docs/contracts/digiwin-e10/README.md)中的原始ZIP/DCXML为主来源；CSV/JSON是摘要，真实响应补充运行时字段和类型表示。已导入18组/1022服务索引，OAPI_MO的11类请求、响应、Query、映射及实体定义已完整展开到独立JSON，可按类型/操作读取。
+
+```bash
+# 只读工单Create的请求/响应配置，不生成Java、不请求ERP。
+python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show exchange --operation Create
+python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check
+```
+
+库运行时不解析DCXML，离线脚本只整理资料。当前Java DTO尚未完成按包校正：已发现5个工单数量字段按单条样本收窄为整数，与包内Decimal不一致；部分MO服务使用复合业务键，不能推广单个DOC_NO。详见[压缩包审查](docs/reviews/digiwin-e10-integration-objects-review.md)。资料已可读取，不代表这些差异已修复。
 
 ### 按 OAPI 分组、服务类型、操作调用
 
@@ -435,6 +447,36 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 ```
 
 覆盖与证据边界见[Gateway实现报告](docs/reviews/digiwin-e10-oapi-gateway-implementation.md)。
+
+### 公共 Query / Operation 契约
+
+公共模型位于`com.lixin.capability.digiwin.e10`，与具体业务DTO分离：
+
+```java
+E10QueryParameter query = E10QueryParameter.builder()
+        .pageSize(20).pageNo(1).isGetSchema(false).isGetCount(false).build();
+E10Response raw = client.execute(queryServiceName, query.toParameterNode());
+E10QueryResult result = E10QueryResult.from(raw);
+JsonNode rows = result.getRows();
+JsonNode cnt = result.getCnt(); // 缺失时为MissingNode，不补0。
+
+// 对已收到的操作类Gateway响应，只在HTTP成功后提取公共业务结果：
+if (operationResponse.isHttpSuccess()) {
+    E10OperationResult operation = E10OperationResult.from(operationResponse.getTransportResponse());
+    boolean businessSuccess = operation.isSuccess();
+    // getExecutionStatus()/getItemStatus()分别表示整体与逐项状态。
+    // getErrors()是Optional只读列表；E10ItemError的message/data/stack均保留为JsonNode。
+}
+```
+
+- `E10QueryParameter`不可变；Builder默认20条、第1页、两个false、空conditions/orders，是库的本地策略，不是官方默认/上限。pageSize/pageNo本地要求正数，可覆盖；不定义过滤操作符、不做业务过滤。条件/排序及`toParameterNode()`均防御性复制，输出六个已验证字段，不包std_data、不注入queryProjectID。原`E10QueryRequest`仍是无自动默认值的可变Gateway请求，两者用途及默认策略不同。
+- `E10QueryResult.from(E10Response)`显式要求parameter对象及rows数组。rows缺失、null、类型错误分别报告固定本地原因的PROTOCOL，并保留原响应，可从原节点结构区分；空rows合法。cnt保持原始JsonNode，缺失、null及原值可区分，不擅定所有接口的数量类型。
+- `E10OperationResult.from(E10Response)`只解析已收到的响应，不发送HTTP。要求result对象；success/error可缺失/null/数组，字段缺失不伪造成空数组。getSuccess/getErrorNode/getResult/getParameter/getResponse保留原始结构；getErrors仅error数组存在时返回Optional只读列表，包括合法空数组。两个空数组或无分类项保持UNKNOWN，不能判成功。
+- OperationResult沿用原ExecutionStatus/ItemStatus，只有整体SUCCESS且逐项ALL_SUCCESS时isSuccess为true；execution=0且error非空仍失败。通用Client抛错时，可对`exception.getResponse()`调用同一解析器；Gateway的业务失败正常返回时，对`response.getTransportResponse()`解析。两种路径均保留全部批量成功/失败项，不要求docNo，不覆盖原执行码。
+- `E10ItemError`保留完整错误及未知字段。message/stack按已见字符串结构解析，可缺失/null；其他类型明确报错，完整原文仍在原响应中，不强制转换或只保留第一条错误。data保留任意JSON及其字符串数字/布尔字符串/嵌套结构，不把工单明细写进公共类。
+- stack/data/远端message可能敏感，只允许显式读取；默认toString不包含这些值，不把.NET堆栈转成Java异常。公共提取失败抛PROTOCOL并保留原始E10Response；原始调用能力、错误码及HTTP资源行为不变。
+
+真实响应衍生Fixture只用于离线验证，凭据、业务值及完整服务端堆栈已脱敏。范围与验收见[公共契约实现报告](docs/reviews/digiwin-e10-oapi-common-contract-implementation.md)。
 
 ### 联调证据与真实测试入口
 
