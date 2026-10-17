@@ -74,58 +74,58 @@ public final class CostDomainQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static CostDomainQueryRow from(JsonNode node) { return new CostDomainQueryRow(node); }
 
-    /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-    /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-    /** 读取cost_center_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取成本中心编号（cost_center_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCostCenterNo() { return costCenterNo.deepCopy(); }
 
-    /** 读取cost_center_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取成本中心名称（cost_center_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCostCenterName() { return costCenterName.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
 }

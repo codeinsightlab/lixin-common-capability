@@ -83,67 +83,67 @@ public final class EasyflowObjectQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static EasyflowObjectQueryRow from(JsonNode node) { return new EasyflowObjectQueryRow(node); }
 
-    /** 读取doc_type_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型字段编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
-    /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单号字段编号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
-    /** 读取is_individual_case；缺失/null和未知字段可由getSource区分。 */
+    /** 读取是否个案（is_individual_case）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsIndividualCase() { return isIndividualCase; }
 
-    /** 读取program_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取作业名称（program_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProgramName() { return programName.deepCopy(); }
 
-    /** 读取program_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取作业编号（program_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProgramId() { return programId.deepCopy(); }
 
-    /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+    /** 读取作业组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-    /** 读取program_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取作业类型（program_type）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProgramType() { return programType.deepCopy(); }
 
-    /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
 
-    /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf002() { return udf002; }
 
-    /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf003() { return udf003; }
 
-    /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf011() { return udf011; }
 
-    /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf012() { return udf012; }
 
-    /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf013() { return udf013; }
 
-    /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-    /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-    /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-    /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-    /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-    /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-    /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-    /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf042() { return udf042.deepCopy(); }
 
 }

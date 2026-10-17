@@ -343,26 +343,20 @@ E10 Phase 1 是 Java 8 独立 JAR，无 Spring 自动装配和配置前缀，不
 import com.fasterxml.jackson.databind.JsonNode;
 import com.lixin.capability.digiwin.e10.E10Host;
 import com.lixin.capability.digiwin.e10.E10OapiClient;
-import com.lixin.capability.digiwin.e10.E10Response;
 import com.lixin.capability.digiwin.e10.E10Service;
 
-E10Host host = new E10Host(ver, callerProduct, timezoneOffset, callerIp,
-        callerId, language, erpAccount);
-E10Service service = new E10Service(serviceProduct, serviceIdentifier, finalServiceId);
-
-try (E10OapiClient client = E10OapiClient.builder()
-        .endpoint(endpoint)
-        .host(host)
-        .service(service)
-        .connectTimeoutMillis(3000)
-        .connectionRequestTimeoutMillis(3000)
-        .responseTimeoutMillis(10000)
-        .requestTimeoutMillis(30000)
-        .maxConnections(20)
-        .maxResponseBytes(4 * 1024 * 1024)
-        .build()) {
-    E10Response response = client.execute(serviceName, parameters);
-    JsonNode output = response.getParameter();
+public final class E10RawExample {
+    // host/service/endpoint由调用方已确认配置提供；本方法被调用时才发HTTP。
+    public static JsonNode execute(String endpoint, E10Host host, E10Service service,
+            String serviceName, JsonNode parameters) {
+        try (E10OapiClient client = E10OapiClient.builder()
+                .endpoint(endpoint).host(host).service(service)
+                .connectTimeoutMillis(3000).connectionRequestTimeoutMillis(3000)
+                .responseTimeoutMillis(10000).requestTimeoutMillis(30000)
+                .maxConnections(20).maxResponseBytes(4 * 1024 * 1024).build()) {
+            return client.execute(serviceName, parameters).getParameter();
+        }
+    }
 }
 ```
 
@@ -402,28 +396,35 @@ Gateway保留catalog的三级结构：`OAPI_MO → OAPI_MO_MO / OAPI_MO_MO_RECEI
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.mo.MoQueryRow;
+import com.lixin.capability.digiwin.e10.E10OapiClient;
 
-// client由调用方按已确认endpoint/host/service配置创建，按应用生命周期复用。
-OapiMoGateway moGateway = new OapiMoGateway(client);
-E10QueryRequest request = new E10QueryRequest();
-request.setPageSize(20);
-request.setPageNo(1);
-request.setIsGetSchema(false);
-request.setIsGetCount(false);
-request.setConditions(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
-request.setOrders(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
+public final class E10MoQueryExample {
+    public static java.util.List<MoQueryRow> query(E10OapiClient client) {
 
-// 正常返回即通过HTTP、execution/逐项状态及已知rows结构校验。
-// HTTP失败、业务失败、部分成功、未知码或协议错误均抛E10Exception。
-java.util.List<MoQueryRow> rows = moGateway.mo().query(request).getRows();
-// 如需cnt，可保留query()的返回DTO读取getCnt()；不要为取总数重复发请求。
-for (MoQueryRow row : rows) {
-    String docNo = row.getDocNo();
-    java.math.BigDecimal planQty = row.getPlanQty();
-    // 由业务项目处理记录，避免默认记录完整业务数据。
+        // client由调用方按已确认endpoint/host/service配置创建，按应用生命周期复用。
+        OapiMoGateway moGateway = new OapiMoGateway(client);
+        E10QueryRequest request = new E10QueryRequest();
+        request.setPageSize(20);
+        request.setPageNo(1);
+        request.setIsGetSchema(false);
+        request.setIsGetCount(false);
+        request.setConditions(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
+        request.setOrders(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
+
+        // 正常返回即通过HTTP、execution/逐项状态及已知rows结构校验。
+        // HTTP失败、业务失败、部分成功、未知码或协议错误均抛E10Exception。
+        java.util.List<MoQueryRow> rows = moGateway.mo().query(request).getRows();
+        // 如需cnt，可保留query()的返回DTO读取getCnt()；不要为取总数重复发请求。
+        for (MoQueryRow row : rows) {
+            String docNo = row.getDocNo();
+            java.math.BigDecimal planQty = row.getPlanQty();
+            // 由业务项目处理记录，避免默认记录完整业务数据。
+        }
+        // 不需要isHttpSuccess()/requireBusinessResponse()/isSuccess()分支。
+        // 不自动翻页；Client在应用结束时close。
+        return rows;
+    }
 }
-// 不需要isHttpSuccess()/requireBusinessResponse()/isSuccess()分支。
-// 不自动翻页；Client在应用结束时close。
 ```
 
 - 全部18个OAPI分组、211个服务类型、1022个操作均有入口；210个Query直接getRows，812个非Query直接getRecords。类型不平铺到分组根类，208类型有字段定义，3类型/12操作是明确标记的通用JSON边界。
@@ -448,6 +449,8 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 
 覆盖与证据边界见[Gateway实现报告](docs/reviews/digiwin-e10-oapi-gateway-implementation.md)。
 
+字段及getter/setter注释同步显示已有中文含义与外部Alias。交换映射Description缺失时，仅复用同一类型、相同完整内部属性Path且含义唯一的Query列DisplayName；不按英文Alias猜翻译，不跨类型套用。此关联只补说明，不改变请求/响应字段、JSON类型、必填性或协议绑定。
+
 
 ### 全分组推广范围与缺口
 
@@ -455,16 +458,29 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 - 208类型按已导出服务的默认项目生成字段、嵌套集合与显式Alias；207个Query DTO共15835定义列与7个观察补充字段。Query字段只在有明确DataType/观察表示时用Java标量，其他字段保留JsonNode；交换输入/输出标量不擅自转换日期、数字字符串或布尔字符串。
 - 803个有项目定义的交换操作生成803个Request、925个输入/定位节点和1127个响应/明细节点；字段白名单不是必填清单，项目常量不自动注入。仅有Query的类型不生成空的Contract容器。
 - OAPI_AP_EXP_PAYABLE_DOC、OAPI_BPM_GP_SIGN_INFO、OAPI_CP_MDS缺少独立定义，共3个Query/9个非Query仍完整执行公共HTTP/业务检查，但结果为List<JsonNode>，未知参数使用通用datas/data_keys。不得称这12操作已具有完整业务DTO。
+- 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
 - 13条明细路径缺少外部集合Alias，清单以unbound=true与COLLECTION_ALIAS_MISSING标记，不补猜父级字段；源码和原始响应仍保留。复合定位键、尾随空格Alias、业务必填、目标版本及真实操作仍需联调。
 - 类型化视图对应服务声明的默认项目，其他自定义项目的字段/类型不保证相同；需要非默认项目时先核对定义，未建模结果可用通用execute保留原始parameter。库不擅定所有部署的默认值与可用项目。
 - 所有结果列表只读；JsonNode型结果每次读取深拷贝，调用方修改节点不污染后续读取或并发共享。强DTO记录保留未知字段且getSource防御性复制。
 - 原e10_mo_contracts.py和品号特殊执行路径已删除；所有分组统一使用e10_contracts.py与三种类型化执行入口，不保留旧的通用分层返回入口。HTTP协议、依赖和无重试/UNKNOWN规则不变。
 
 ```java
-// 有定义的服务使用具体行DTO：
-List<MoQueryRow> rows = gateway.mo().query(request).getRows();
-// 缺少独立定义的服务只能保留原始字段，不补猜DTO：
-List<JsonNode> rawRows = new OapiCpGateway(client).mds().query(request).getRows();
+import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.E10OapiClient;
+import com.lixin.capability.digiwin.e10.gateway.OapiCpGateway;
+import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
+import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
+import com.lixin.capability.digiwin.e10.response.mo.MoQueryRow;
+import java.util.List;
+
+public final class E10CoverageExample {
+    public static List<MoQueryRow> typed(OapiMoGateway gateway, E10QueryRequest request) {
+        return gateway.mo().query(request).getRows();
+    }
+    public static List<JsonNode> unmodeled(E10OapiClient client, E10QueryRequest request) {
+        return new OapiCpGateway(client).mds().query(request).getRows();
+    }
+}
 ```
 
 全部生成或核对使用`python3 scripts/generate-e10-gateways.py` / `--check`；`--group OAPI_PO`可只处理指定分组，保留其他分组。生成器只清理其管理的选中分组目录中、带生成标记的过时文件，不删除手工源码。它不请求ERP，也不编排任何业务流程。
@@ -485,17 +501,22 @@ List<JsonNode> rawRows = new OapiCpGateway(client).mds().query(request).getRows(
 - **兼容性：** MO与其他分组均改为直接返回业务结果，需更新调用方返回类型并移除外层判断；失败统一catch E10Exception。五个数量getter由BigInteger改BigDecimal需适配；E10DataRequest/E10DataKeysRequest允许类型化子类。HTTP协议、身份配置和通用execute保持不变。
 
 ```java
-// 离线构造示例，不代表该单据满足ERP必填条件；本示例不发送创建请求。
-com.fasterxml.jackson.databind.ObjectMapper json = new com.fasterxml.jackson.databind.ObjectMapper();
-com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateData data =
-        new com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateData();
-data.setOmSiteId(json.getNodeFactory().textNode("<由调用方提供>"));
-data.setPlanQty(json.getNodeFactory().textNode("1.25")); // 保留调用方确认的wire表示。
-com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest typedRequest =
-        new com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest();
-typedRequest.setRecords(java.util.Collections.singletonList(data));
-// 如已确认采用该项目：typedRequest.setDataExchangeProjectId(MoContract.CREATE_PROJECT_ID);
-// 明确授权写操作后才调用 moGateway.mo().create(typedRequest)。
+public final class E10CreateInputExample {
+    public static com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest build() {
+        // 离线构造示例，不代表该单据满足ERP必填条件；本示例不发送创建请求。
+        com.fasterxml.jackson.databind.ObjectMapper json = new com.fasterxml.jackson.databind.ObjectMapper();
+        com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateData data =
+                new com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateData();
+        data.setOmSiteId(json.getNodeFactory().textNode("<由调用方提供>"));
+        data.setPlanQty(json.getNodeFactory().textNode("1.25")); // 保留调用方确认的wire表示。
+        com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest typedRequest =
+                new com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest();
+        typedRequest.setRecords(java.util.Collections.singletonList(data));
+        // 如已确认采用该项目：typedRequest.setDataExchangeProjectId(MoContract.CREATE_PROJECT_ID);
+        // 明确授权写操作后才调用 moGateway.mo().create(typedRequest)。
+        return typedRequest;
+    }
+}
 ```
 
 全部分组的字段/项目/未绑定路径清单见`scripts/e10-generated-contracts.json`；MO专项仍使用`scripts/e10-mo-generated-contracts.json`；生成工具为`generate-e10-gateways.py`与`e10_contracts.py`。只生成MO：
@@ -511,19 +532,31 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 公共模型位于`com.lixin.capability.digiwin.e10`，与具体业务DTO分离：
 
 ```java
-E10QueryParameter query = E10QueryParameter.builder()
-        .pageSize(20).pageNo(1).isGetSchema(false).isGetCount(false).build();
-E10Response raw = client.execute(queryServiceName, query.toParameterNode());
-E10QueryResult result = E10QueryResult.from(raw);
-JsonNode rows = result.getRows();
-JsonNode cnt = result.getCnt(); // 缺失时为MissingNode，不补0。
+import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.E10Exception;
+import com.lixin.capability.digiwin.e10.E10OapiClient;
+import com.lixin.capability.digiwin.e10.E10OperationResult;
+import com.lixin.capability.digiwin.e10.E10QueryParameter;
+import com.lixin.capability.digiwin.e10.E10QueryResult;
+import com.lixin.capability.digiwin.e10.E10Response;
 
-// 对已收到的操作类Gateway响应，只在HTTP成功后提取公共业务结果：
-if (operationResponse.isHttpSuccess()) {
-    E10OperationResult operation = E10OperationResult.from(operationResponse.getTransportResponse());
-    boolean businessSuccess = operation.isSuccess();
-    // getExecutionStatus()/getItemStatus()分别表示整体与逐项状态。
-    // getErrors()是Optional只读列表；E10ItemError的message/data/stack均保留为JsonNode。
+public final class E10CommonResultExample {
+    public static JsonNode queryRows(E10OapiClient client, String queryServiceName) {
+        E10QueryParameter query = E10QueryParameter.builder()
+                .pageSize(20).pageNo(1).isGetSchema(false).isGetCount(false).build();
+        E10QueryResult result = E10QueryResult.from(client.execute(queryServiceName, query.toParameterNode()));
+        return result.getRows(); // cnt可在同一个result读取，不补0、不重复请求。
+    }
+    // 常规Gateway直接getRecords；仅在catch中有意核对部分成功时使用提取器。
+    public static E10OperationResult partialResult(E10Exception failure) {
+        E10Response response = failure.getResponse();
+        if (response == null || response.getItemStatus() != E10Response.ItemStatus.PARTIAL_SUCCESS) throw failure;
+        try { return E10OperationResult.from(response); }
+        catch (E10Exception diagnosticFailure) {
+            failure.addSuppressed(diagnosticFailure);
+            throw failure; // 诊断失败不能替换原始调用异常。
+        }
+    }
 }
 ```
 
@@ -567,6 +600,15 @@ mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10OapiLiveReadIT test
 ```
 
 `-o` 仅禁止 Maven 下载依赖，**不会阻止 IT 访问真实 ERP**。失败后停止定位，不能自动重跑。`E10_IT_DIAGNOSTICS=true` 单独不会触发 HTTP，仅控制受限诊断摘要；`E10OapiHeaderParityIT` 仅访问回环地址做 Header 对照，本地对照不能替代 ERP 验收。
+
+文档中的全部 E10 Java 示例均为完整类；使用当前模块 JAR 与运行时依赖独立编译，仅编译、不执行示例。Java8 下在仓库根目录运行（先完成模块 package）：
+
+```bash
+mvn -o -q -pl lixin-common-capability-digiwin-e10 dependency:build-classpath -DincludeScope=runtime -Dmdep.outputFile=/private/tmp/e10-runtime-classpath.txt
+python3 scripts/check-e10-doc-examples.py --classpath-file /private/tmp/e10-runtime-classpath.txt --self-test
+```
+
+检查覆盖 README 的 E10 章节及 E10 Skill 的全部 Java 代码块，不使用 target/classes 或测试依赖；负向检查要求已删除的 isHttpSuccess 示例编译失败。JAVA_HOME 必须指向 Java8。本地包、依赖清单和源码契约检查不代表真实 ERP 验收。
 
 ## 错误处理与原始响应
 

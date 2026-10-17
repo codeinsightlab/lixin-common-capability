@@ -39,16 +39,16 @@ public final class MfgQcResultContract {
     public static final class ReadKey {
         /** 入库单号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；null表示未提供。 */
+        /** 读取入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo = copy(value); }
 
         /** 序号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；null表示未提供。 */
+        /** 读取序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber = copy(value); }
 
     }
@@ -183,121 +183,121 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取source_doc_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取源单.RTK（source_doc_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceDocTypeKey() { return sourceDocTypeKey.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-        /** 读取stock_in_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取stock_in_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入库数量（stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStockInQty() { return stockInQty.deepCopy(); }
 
-        /** 读取application_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取申请数量（application_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApplicationQty() { return applicationQty.deepCopy(); }
 
-        /** 读取mo_doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单单号（mo_doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMoDocNo() { return moDocNo.deepCopy(); }
 
-        /** 读取business_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
 
-        /** 读取business_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
 
-        /** 读取business_unit_decimal_places；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务单位小数位数（business_unit_decimal_places）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessUnitDecimalPlaces() { return businessUnitDecimalPlaces.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取engineering_code；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工程码（engineering_code）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEngineeringCode() { return engineeringCode.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取item_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
 
-        /** 读取inv_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvUnitNo() { return invUnitNo.deepCopy(); }
 
-        /** 读取inv_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位名称（inv_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvUnitName() { return invUnitName.deepCopy(); }
 
-        /** 读取inv_unit_decimal_places；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位小数位数（inv_unit_decimal_places）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvUnitDecimalPlaces() { return invUnitDecimalPlaces.deepCopy(); }
 
-        /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
 
-        /** 读取workstation_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
 
-        /** 读取graph_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGraphNo() { return graphNo.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取wo_quality_inspection_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取维护工单质检业务单身（wo_quality_inspection_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataMfgQcResultD> getWoQualityInspectionDetail() { return woQualityInspectionDetail; }
 
     }
@@ -348,37 +348,37 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataMfgQcResultD from(JsonNode node) { return new ReadResponseDataMfgQcResultD(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取po_inspection_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取检验单号（po_inspection_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPoInspectionNo() { return poInspectionNo.deepCopy(); }
 
-        /** 读取qc_times；缺失/null和未知字段可由getSource区分。 */
+        /** 读取检验次数（qc_times）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getQcTimes() { return qcTimes.deepCopy(); }
 
-        /** 读取inspection_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取检验日期（inspection_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInspectionDate() { return inspectionDate.deepCopy(); }
 
-        /** 读取eligible_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取合格数量（eligible_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEligibleQty() { return eligibleQty.deepCopy(); }
 
-        /** 读取uneligible_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取不合格数量（uneligible_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUneligibleQty() { return uneligibleQty.deepCopy(); }
 
-        /** 读取damage_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDamageQty() { return damageQty.deepCopy(); }
 
-        /** 读取wait_judge_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取待判定量（wait_judge_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWaitJudgeQty() { return waitJudgeQty.deepCopy(); }
 
-        /** 读取result_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取判断状态（result_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getResultStatus() { return resultStatus.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取wo_quality_inspection_sd；缺失/null和未知字段可由getSource区分。 */
+        /** 读取维护工单质检业务子单身（wo_quality_inspection_sd）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataMfgQcResultDMfgQcResultSd> getWoQualityInspectionSd() { return woQualityInspectionSd; }
 
     }
@@ -420,28 +420,28 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataMfgQcResultDMfgQcResultSd from(JsonNode node) { return new ReadResponseDataMfgQcResultDMfgQcResultSd(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取accepted_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取允收数量（accepted_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAcceptedQty() { return acceptedQty.deepCopy(); }
 
-        /** 读取concession_receiving_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取让步接收数量（concession_receiving_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getConcessionReceivingQty() { return concessionReceivingQty.deepCopy(); }
 
-        /** 读取rejected_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取拒收数量（rejected_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRejectedQty() { return rejectedQty.deepCopy(); }
 
-        /** 读取scrap_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getScrapQty() { return scrapQty.deepCopy(); }
 
-        /** 读取damage_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDamageQty() { return damageQty.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }
@@ -464,16 +464,16 @@ public final class MfgQcResultContract {
     public static final class DeleteKey {
         /** 入库单号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；null表示未提供。 */
+        /** 读取入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo = copy(value); }
 
         /** 序号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；null表示未提供。 */
+        /** 读取序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber = copy(value); }
 
     }
@@ -497,10 +497,10 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取stock_in_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
 
     }
@@ -523,23 +523,23 @@ public final class MfgQcResultContract {
     public static final class CreateData {
         /** 营运据点编号；外部字段om_site_id。 */
         @JsonProperty("om_site_id") private JsonNode omSiteId;
-        /** 读取om_site_id；null表示未提供。 */
+        /** 读取营运据点编号（om_site_id）；null表示未提供。 */
         public JsonNode getOmSiteId() { return copy(omSiteId); }
-        /** 设置om_site_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmSiteId(JsonNode value) { omSiteId = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 维护工单质检业务单身；外部字段wo_quality_inspection_detail。 */
         @JsonProperty("wo_quality_inspection_detail") private List<CreateDataMfgQcResultD> woQualityInspectionDetail;
-        /** 读取wo_quality_inspection_detail；null表示未提供。 */
+        /** 读取维护工单质检业务单身（wo_quality_inspection_detail）；null表示未提供。 */
         public List<CreateDataMfgQcResultD> getWoQualityInspectionDetail() { return (woQualityInspectionDetail == null ? null : Collections.unmodifiableList(woQualityInspectionDetail)); }
-        /** 设置wo_quality_inspection_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置维护工单质检业务单身（wo_quality_inspection_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setWoQualityInspectionDetail(List<CreateDataMfgQcResultD> value) { woQualityInspectionDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -551,51 +551,51 @@ public final class MfgQcResultContract {
     public static final class CreateDataMfgQcResultD {
         /** 检验单号；外部字段po_inspection_no。 */
         @JsonProperty("po_inspection_no") private JsonNode poInspectionNo;
-        /** 读取po_inspection_no；null表示未提供。 */
+        /** 读取检验单号（po_inspection_no）；null表示未提供。 */
         public JsonNode getPoInspectionNo() { return copy(poInspectionNo); }
-        /** 设置po_inspection_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置检验单号（po_inspection_no）；不做未获证实的类型转换或默认值填充。 */
         public void setPoInspectionNo(JsonNode value) { poInspectionNo = copy(value); }
 
         /** 检验日期；外部字段inspection_date。 */
         @JsonProperty("inspection_date") private JsonNode inspectionDate;
-        /** 读取inspection_date；null表示未提供。 */
+        /** 读取检验日期（inspection_date）；null表示未提供。 */
         public JsonNode getInspectionDate() { return copy(inspectionDate); }
-        /** 设置inspection_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置检验日期（inspection_date）；不做未获证实的类型转换或默认值填充。 */
         public void setInspectionDate(JsonNode value) { inspectionDate = copy(value); }
 
         /** 合格数量；外部字段eligible_qty。 */
         @JsonProperty("eligible_qty") private JsonNode eligibleQty;
-        /** 读取eligible_qty；null表示未提供。 */
+        /** 读取合格数量（eligible_qty）；null表示未提供。 */
         public JsonNode getEligibleQty() { return copy(eligibleQty); }
-        /** 设置eligible_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置合格数量（eligible_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setEligibleQty(JsonNode value) { eligibleQty = copy(value); }
 
         /** 不合格数量；外部字段uneligible_qty。 */
         @JsonProperty("uneligible_qty") private JsonNode uneligibleQty;
-        /** 读取uneligible_qty；null表示未提供。 */
+        /** 读取不合格数量（uneligible_qty）；null表示未提供。 */
         public JsonNode getUneligibleQty() { return copy(uneligibleQty); }
-        /** 设置uneligible_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置不合格数量（uneligible_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setUneligibleQty(JsonNode value) { uneligibleQty = copy(value); }
 
         /** 破坏数量；外部字段damage_qty。 */
         @JsonProperty("damage_qty") private JsonNode damageQty;
-        /** 读取damage_qty；null表示未提供。 */
+        /** 读取破坏数量（damage_qty）；null表示未提供。 */
         public JsonNode getDamageQty() { return copy(damageQty); }
-        /** 设置damage_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置破坏数量（damage_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setDamageQty(JsonNode value) { damageQty = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 维护工单质检业务子单身；外部字段wo_quality_inspection_sd。 */
         @JsonProperty("wo_quality_inspection_sd") private List<CreateDataMfgQcResultDMfgQcResultSd> woQualityInspectionSd;
-        /** 读取wo_quality_inspection_sd；null表示未提供。 */
+        /** 读取维护工单质检业务子单身（wo_quality_inspection_sd）；null表示未提供。 */
         public List<CreateDataMfgQcResultDMfgQcResultSd> getWoQualityInspectionSd() { return (woQualityInspectionSd == null ? null : Collections.unmodifiableList(woQualityInspectionSd)); }
-        /** 设置wo_quality_inspection_sd；不做未获证实的类型转换或默认值填充。 */
+        /** 设置维护工单质检业务子单身（wo_quality_inspection_sd）；不做未获证实的类型转换或默认值填充。 */
         public void setWoQualityInspectionSd(List<CreateDataMfgQcResultDMfgQcResultSd> value) { woQualityInspectionSd = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -607,44 +607,44 @@ public final class MfgQcResultContract {
     public static final class CreateDataMfgQcResultDMfgQcResultSd {
         /** 允收数量；外部字段accepted_qty。 */
         @JsonProperty("accepted_qty") private JsonNode acceptedQty;
-        /** 读取accepted_qty；null表示未提供。 */
+        /** 读取允收数量（accepted_qty）；null表示未提供。 */
         public JsonNode getAcceptedQty() { return copy(acceptedQty); }
-        /** 设置accepted_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置允收数量（accepted_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setAcceptedQty(JsonNode value) { acceptedQty = copy(value); }
 
         /** 让步接收数量；外部字段concession_receiving_qty。 */
         @JsonProperty("concession_receiving_qty") private JsonNode concessionReceivingQty;
-        /** 读取concession_receiving_qty；null表示未提供。 */
+        /** 读取让步接收数量（concession_receiving_qty）；null表示未提供。 */
         public JsonNode getConcessionReceivingQty() { return copy(concessionReceivingQty); }
-        /** 设置concession_receiving_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置让步接收数量（concession_receiving_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setConcessionReceivingQty(JsonNode value) { concessionReceivingQty = copy(value); }
 
         /** 报废数量；外部字段scrap_qty。 */
         @JsonProperty("scrap_qty") private JsonNode scrapQty;
-        /** 读取scrap_qty；null表示未提供。 */
+        /** 读取报废数量（scrap_qty）；null表示未提供。 */
         public JsonNode getScrapQty() { return copy(scrapQty); }
-        /** 设置scrap_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置报废数量（scrap_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setScrapQty(JsonNode value) { scrapQty = copy(value); }
 
         /** 拒收数量；外部字段rejected_qty。 */
         @JsonProperty("rejected_qty") private JsonNode rejectedQty;
-        /** 读取rejected_qty；null表示未提供。 */
+        /** 读取拒收数量（rejected_qty）；null表示未提供。 */
         public JsonNode getRejectedQty() { return copy(rejectedQty); }
-        /** 设置rejected_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置拒收数量（rejected_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setRejectedQty(JsonNode value) { rejectedQty = copy(value); }
 
         /** 破坏数量；外部字段damage_qty。 */
         @JsonProperty("damage_qty") private JsonNode damageQty;
-        /** 读取damage_qty；null表示未提供。 */
+        /** 读取破坏数量（damage_qty）；null表示未提供。 */
         public JsonNode getDamageQty() { return copy(damageQty); }
-        /** 设置damage_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置破坏数量（damage_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setDamageQty(JsonNode value) { damageQty = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -671,13 +671,13 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取stock_in_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
     }
@@ -700,23 +700,23 @@ public final class MfgQcResultContract {
     public static final class ConfirmKey {
         /** 入库单号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；null表示未提供。 */
+        /** 读取入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo = copy(value); }
 
         /** 序号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；null表示未提供。 */
+        /** 读取序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber = copy(value); }
 
         /** 工单质检业务单身；外部字段wo_quality_inspection_detail。 */
         @JsonProperty("wo_quality_inspection_detail") private List<ConfirmKeyMfgQcResultD> woQualityInspectionDetail;
-        /** 读取wo_quality_inspection_detail；null表示未提供。 */
+        /** 读取工单质检业务单身（wo_quality_inspection_detail）；null表示未提供。 */
         public List<ConfirmKeyMfgQcResultD> getWoQualityInspectionDetail() { return (woQualityInspectionDetail == null ? null : Collections.unmodifiableList(woQualityInspectionDetail)); }
-        /** 设置wo_quality_inspection_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单质检业务单身（wo_quality_inspection_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setWoQualityInspectionDetail(List<ConfirmKeyMfgQcResultD> value) { woQualityInspectionDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -728,16 +728,16 @@ public final class MfgQcResultContract {
     public static final class ConfirmKeyMfgQcResultD {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
         /** 工单质检业务子单身；外部字段wo_quality_inspection_sd。 */
         @JsonProperty("wo_quality_inspection_sd") private List<ConfirmKeyMfgQcResultDMfgQcResultSd> woQualityInspectionSd;
-        /** 读取wo_quality_inspection_sd；null表示未提供。 */
+        /** 读取工单质检业务子单身（wo_quality_inspection_sd）；null表示未提供。 */
         public List<ConfirmKeyMfgQcResultDMfgQcResultSd> getWoQualityInspectionSd() { return (woQualityInspectionSd == null ? null : Collections.unmodifiableList(woQualityInspectionSd)); }
-        /** 设置wo_quality_inspection_sd；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单质检业务子单身（wo_quality_inspection_sd）；不做未获证实的类型转换或默认值填充。 */
         public void setWoQualityInspectionSd(List<ConfirmKeyMfgQcResultDMfgQcResultSd> value) { woQualityInspectionSd = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -749,9 +749,9 @@ public final class MfgQcResultContract {
     public static final class ConfirmKeyMfgQcResultDMfgQcResultSd {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
     }
@@ -775,10 +775,10 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ConfirmResponseData from(JsonNode node) { return new ConfirmResponseData(node); }
 
-        /** 读取stock_in_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
     }
@@ -801,23 +801,23 @@ public final class MfgQcResultContract {
     public static final class DisConfirmKey {
         /** 入库单号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；null表示未提供。 */
+        /** 读取入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo = copy(value); }
 
         /** 序号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber。 */
         @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber;
-        /** 读取SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；null表示未提供。 */
+        /** 读取序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；null表示未提供。 */
         public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber() { return copy(sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber); }
-        /** 设置SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber = copy(value); }
 
         /** 工单质检业务单身；外部字段wo_quality_inspection_detail。 */
         @JsonProperty("wo_quality_inspection_detail") private List<DisConfirmKeyMfgQcResultD> woQualityInspectionDetail;
-        /** 读取wo_quality_inspection_detail；null表示未提供。 */
+        /** 读取工单质检业务单身（wo_quality_inspection_detail）；null表示未提供。 */
         public List<DisConfirmKeyMfgQcResultD> getWoQualityInspectionDetail() { return (woQualityInspectionDetail == null ? null : Collections.unmodifiableList(woQualityInspectionDetail)); }
-        /** 设置wo_quality_inspection_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单质检业务单身（wo_quality_inspection_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setWoQualityInspectionDetail(List<DisConfirmKeyMfgQcResultD> value) { woQualityInspectionDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -829,16 +829,16 @@ public final class MfgQcResultContract {
     public static final class DisConfirmKeyMfgQcResultD {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
         /** 工单质检业务子单身；外部字段wo_quality_inspection_sd。 */
         @JsonProperty("wo_quality_inspection_sd") private List<DisConfirmKeyMfgQcResultDMfgQcResultSd> woQualityInspectionSd;
-        /** 读取wo_quality_inspection_sd；null表示未提供。 */
+        /** 读取工单质检业务子单身（wo_quality_inspection_sd）；null表示未提供。 */
         public List<DisConfirmKeyMfgQcResultDMfgQcResultSd> getWoQualityInspectionSd() { return (woQualityInspectionSd == null ? null : Collections.unmodifiableList(woQualityInspectionSd)); }
-        /** 设置wo_quality_inspection_sd；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单质检业务子单身（wo_quality_inspection_sd）；不做未获证实的类型转换或默认值填充。 */
         public void setWoQualityInspectionSd(List<DisConfirmKeyMfgQcResultDMfgQcResultSd> value) { woQualityInspectionSd = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -850,9 +850,9 @@ public final class MfgQcResultContract {
     public static final class DisConfirmKeyMfgQcResultDMfgQcResultSd {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
     }
@@ -876,10 +876,10 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DisConfirmResponseData from(JsonNode node) { return new DisConfirmResponseData(node); }
 
-        /** 读取stock_in_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
     }

@@ -160,6 +160,83 @@ class E10AllGatewayContractTest {
         assertEquals(803, count); assertEquals(13, unbound);
     }
 
+    /** Independently retain project inputs without inventing a data_keys binding absent from the ZIP. */
+    @Test void everyKeyOperationPreservesProjectPropertiesAndExplicitlyMarksEightUnclosedBindings() throws Exception {
+        Set<String> affected = new TreeSet<>(); int keyOperations = 0, extraProperties = 0;
+        try (ZipFile zip = new ZipFile(archive().toFile())) {
+            for (JsonNode group : Data.MANIFEST.path("groups")) {
+                Document services = xml(zip, group.path("group").asText(), "StdRestfulInfoContainer.dcxml");
+                for (JsonNode type : group.path("types")) {
+                    Document exchange = xml(zip, type.path("type").asText(), "DataExchangeProjectContainer.dcxml");
+                    Map<String, Element> infos = new HashMap<>(), projects = new HashMap<>();
+                    for (Element info : all(exchange.getDocumentElement(), "DataExchangeInfo")) infos.put(text(info, "Path"), info);
+                    for (Element project : all(exchange.getDocumentElement(), "DataExchangeProject")) projects.put(text(project, "Id"), project);
+                    for (JsonNode operation : type.path("operations")) {
+                        Element method = null;
+                        for (Element candidate : all(services.getDocumentElement(), "StdMethodInfomation"))
+                            if (operation.path("service").asText().equals(text(candidate, "ServiceNameAlias"))) method = candidate;
+                        assertNotNull(method);
+                        List<Element> parameters = all(method, "Parameter");
+                        if (!"dataKeys".equals(text(parameters.get(0), "Name"))) continue;
+                        assertEquals("data_keys", text(parameters.get(0), "Alias"));
+                        assertTrue(operation.path("keyMode").asBoolean()); keyOperations++;
+                        String projectId = null;
+                        for (Element parameter : parameters) if ("dataExchangeProjectID".equals(text(parameter, "Name")))
+                            projectId = JSON.readTree(text(parameter, "DefaultValue")).textValue();
+                        assertEquals(projectId, operation.path("projectId").asText());
+                        Element project = projects.get(projectId); assertNotNull(project);
+                        for (JsonNode node : operation.path("request")) {
+                            String path = node.path("path").asText(); Element item = null;
+                            for (Element candidate : all(project, "DataExchangeProjectItem")) if (path.equals(text(candidate, "Path"))) item = candidate;
+                            assertNotNull(item); Element request = child(child(item, "Request"), "Request"), info = infos.get(path);
+                            Set<String> declared = propertySet(text(request, "Properties"));
+                            Element locator = null;
+                            Element locators = child(info, "DataLocators");
+                            if (locators != null) for (Node candidate = locators.getFirstChild(); candidate != null; candidate = candidate.getNextSibling())
+                                if (candidate instanceof Element && text((Element) candidate, "Id").equals(text(request, "DataLocator"))) locator = (Element) candidate;
+                            Set<String> keys = propertySet(text(locator, "Properties"));
+                            Map<String, String> aliases = mappings(info);
+                            Set<String> extras = new TreeSet<>(declared); extras.removeAll(keys);
+                            Set<String> retained = new TreeSet<>();
+                            for (JsonNode pending : node.path("unresolvedRequestProperties")) {
+                                String property = pending.path("property").asText(); assertTrue(retained.add(property));
+                                assertEquals(aliases.get(property), pending.path("exchangeAlias").asText());
+                                assertTrue(pending.has("jsonPath") && pending.get("jsonPath").isNull());
+                                assertEquals("WIRE_BINDING_UNCONFIRMED", pending.path("reason").asText());
+                            }
+                            assertEquals(extras, retained, type.path("type").asText() + "/" + operation.path("operation").asText());
+                            if (!extras.isEmpty()) { affected.add(type.path("type").asText() + "/" + operation.path("operation").asText()); extraProperties += extras.size(); }
+                            Set<String> bound = new TreeSet<>();
+                            for (JsonNode field : node.path("fields")) if (!field.has("childPath")) {
+                                assertEquals(field.path("property").asText(), field.path("alias").asText());
+                                bound.add(field.path("alias").asText());
+                            }
+                            assertEquals(keys, bound); // Do not silently promote project fields into locator-key JSON.
+                        }
+                        Map<String, JsonNode> nodes = new HashMap<>();
+                        for (JsonNode node : operation.path("request")) nodes.put(node.path("path").asText(), node);
+                        Object key = input(prefix(group, type), nodes.get(""), nodes);
+                        Object request = Class.forName(prefix(group, type) + operation.path("operation").asText() + "Request").newInstance();
+                        request.getClass().getMethod("setKeys", List.class).invoke(request, Collections.singletonList(key));
+                        ObjectNode expected = JSON.createObjectNode(); expected.putArray("data_keys").add(JSON.valueToTree(key));
+                        assertEquals(expected, JSON.valueToTree(request)); // Exact public container; no extra datas/top-level fields.
+                    }
+                }
+            }
+        }
+        assertEquals(709, keyOperations); assertEquals(10, extraProperties);
+        assertEquals(new TreeSet<>(Arrays.asList(
+                "OAPI_AP_EMP_CLAIM_DOC/ReqConfirm", "OAPI_AP_EMP_LOAN_DOC/ReqConfirm",
+                "OAPI_PO_SUPPLIER/ReqApproval", "OAPI_PO_SUPPLIER_FI/ReqConfirm", "OAPI_PO_SUPPLIER_PURCHASE/ReqConfirm",
+                "OAPI_SD_CUSTOMER/ReqApproval", "OAPI_SD_CUSTOMER_FI/ReqConfirm", "OAPI_SD_CUSTOMER_SALES/ReqConfirm")), affected);
+    }
+
+    private static Set<String> propertySet(String value) {
+        Set<String> result = new TreeSet<>();
+        if (!value.isEmpty()) result.addAll(Arrays.asList(value.split(",")));
+        return result;
+    }
+
     @Test void allTypedRequestsAndResponseNodesSerializeSnapshotsWithExactAliases() throws Exception {
         int requests = 0, responses = 0;
         for (JsonNode group : Data.MANIFEST.path("groups")) for (JsonNode type : group.path("types")) {

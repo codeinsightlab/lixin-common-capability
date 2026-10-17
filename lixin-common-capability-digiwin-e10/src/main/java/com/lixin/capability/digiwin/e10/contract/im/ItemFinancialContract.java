@@ -39,16 +39,16 @@ public final class ItemFinancialContract {
     public static final class ReadKey {
         /** 品号.品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号.品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号.品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 组织类型.公司.公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
     }
@@ -174,112 +174,112 @@ public final class ItemFinancialContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取inv_accounting_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货会计分类.分类编号（inv_accounting_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvAccountingClassificationNo() { return invAccountingClassificationNo.deepCopy(); }
 
-        /** 读取inv_accounting_classification_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货会计分类.分类名称（inv_accounting_classification_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvAccountingClassificationName() { return invAccountingClassificationName.deepCopy(); }
 
-        /** 读取inv_cost_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货成本分类.分类编号（inv_cost_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvCostClassificationNo() { return invCostClassificationNo.deepCopy(); }
 
-        /** 读取inv_cost_classification_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货成本分类.分类名称（inv_cost_classification_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvCostClassificationName() { return invCostClassificationName.deepCopy(); }
 
-        /** 读取in_process_approximate_qty_estimate_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInProcessApproximateQtyEstimateClassificationNo() { return inProcessApproximateQtyEstimateClassificationNo.deepCopy(); }
 
-        /** 读取in_process_approximate_qty_estimate_classification_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取在制约量估算分类.分类名称（in_process_approximate_qty_estimate_classification_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInProcessApproximateQtyEstimateClassificationName() { return inProcessApproximateQtyEstimateClassificationName.deepCopy(); }
 
-        /** 读取item_sales_warranty_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号销售保修分类.分类编号（item_sales_warranty_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSalesWarrantyClassificationNo() { return itemSalesWarrantyClassificationNo.deepCopy(); }
 
-        /** 读取item_sales_warranty_classification_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号销售保修分类.分类名称（item_sales_warranty_classification_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSalesWarrantyClassificationName() { return itemSalesWarrantyClassificationName.deepCopy(); }
 
-        /** 读取budget_control_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预算控制分类.分类编号（budget_control_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBudgetControlClassificationNo() { return budgetControlClassificationNo.deepCopy(); }
 
-        /** 读取budget_control_classification_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预算控制分类.分类名称（budget_control_classification_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBudgetControlClassificationName() { return budgetControlClassificationName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取tax_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取税目.编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTaxNo() { return taxNo.deepCopy(); }
 
-        /** 读取tax_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取税目.名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTaxName() { return taxName.deepCopy(); }
 
-        /** 读取differentiate_costs_by_item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取按特征码区分成本（differentiate_costs_by_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDifferentiateCostsByItemFeatureNo() { return differentiateCostsByItemFeatureNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司.公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-        /** 读取company_full_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司信息.全称（company_full_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompanyFullName() { return companyFullName.deepCopy(); }
 
-        /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司信息.简称（company_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-        /** 读取item_desc；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品号描述（item_desc）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
 
-        /** 读取classified_goods；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.归类品（classified_goods）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getClassifiedGoods() { return classifiedGoods.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人.登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人.用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取item_finitem_feature_value；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号财务属性值信息（item_finitem_feature_value）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataItemFiFeatureValue> getItemFinitemFeatureValue() { return itemFinitemFeatureValue; }
 
     }
@@ -357,64 +357,64 @@ public final class ItemFinancialContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataItemFiFeatureValue from(JsonNode node) { return new ReadResponseDataItemFiFeatureValue(node); }
 
-        /** 读取attribute_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性代码.属性编号（attribute_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAttributeNo() { return attributeNo.deepCopy(); }
 
-        /** 读取attribute_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性代码.属性名称（attribute_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAttributeName() { return attributeName.deepCopy(); }
 
-        /** 读取category；缺失/null和未知字段可由getSource区分。 */
+        /** 读取类别（category）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCategory() { return category.deepCopy(); }
 
-        /** 读取attribute_value；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
 
-        /** 读取attribute_value_desc；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性值描述（attribute_value_desc）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAttributeValueDesc() { return attributeValueDesc.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     }
@@ -437,58 +437,58 @@ public final class ItemFinancialContract {
     public static final class CreateData {
         /** 按特征码区分成本；外部字段differentiate_costs_by_item_feature_no。 */
         @JsonProperty("differentiate_costs_by_item_feature_no") private JsonNode differentiateCostsByItemFeatureNo;
-        /** 读取differentiate_costs_by_item_feature_no；null表示未提供。 */
+        /** 读取按特征码区分成本（differentiate_costs_by_item_feature_no）；null表示未提供。 */
         public JsonNode getDifferentiateCostsByItemFeatureNo() { return copy(differentiateCostsByItemFeatureNo); }
-        /** 设置differentiate_costs_by_item_feature_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置按特征码区分成本（differentiate_costs_by_item_feature_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDifferentiateCostsByItemFeatureNo(JsonNode value) { differentiateCostsByItemFeatureNo = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 存货成本分类.分类编号；外部字段inv_cost_classification_no。 */
         @JsonProperty("inv_cost_classification_no") private JsonNode invCostClassificationNo;
-        /** 读取inv_cost_classification_no；null表示未提供。 */
+        /** 读取存货成本分类.分类编号（inv_cost_classification_no）；null表示未提供。 */
         public JsonNode getInvCostClassificationNo() { return copy(invCostClassificationNo); }
-        /** 设置inv_cost_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货成本分类.分类编号（inv_cost_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setInvCostClassificationNo(JsonNode value) { invCostClassificationNo = copy(value); }
 
         /** 存货会计分类.分类编号；外部字段inv_accounting_classification_no。 */
         @JsonProperty("inv_accounting_classification_no") private JsonNode invAccountingClassificationNo;
-        /** 读取inv_accounting_classification_no；null表示未提供。 */
+        /** 读取存货会计分类.分类编号（inv_accounting_classification_no）；null表示未提供。 */
         public JsonNode getInvAccountingClassificationNo() { return copy(invAccountingClassificationNo); }
-        /** 设置inv_accounting_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货会计分类.分类编号（inv_accounting_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setInvAccountingClassificationNo(JsonNode value) { invAccountingClassificationNo = copy(value); }
 
         /** 品号销售保修分类.分类编号；外部字段item_sales_warranty_classification_no。 */
         @JsonProperty("item_sales_warranty_classification_no") private JsonNode itemSalesWarrantyClassificationNo;
-        /** 读取item_sales_warranty_classification_no；null表示未提供。 */
+        /** 读取品号销售保修分类.分类编号（item_sales_warranty_classification_no）；null表示未提供。 */
         public JsonNode getItemSalesWarrantyClassificationNo() { return copy(itemSalesWarrantyClassificationNo); }
-        /** 设置item_sales_warranty_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号销售保修分类.分类编号（item_sales_warranty_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemSalesWarrantyClassificationNo(JsonNode value) { itemSalesWarrantyClassificationNo = copy(value); }
 
         /** 预算控制分类.分类编号；外部字段budget_control_classification_no。 */
         @JsonProperty("budget_control_classification_no") private JsonNode budgetControlClassificationNo;
-        /** 读取budget_control_classification_no；null表示未提供。 */
+        /** 读取预算控制分类.分类编号（budget_control_classification_no）；null表示未提供。 */
         public JsonNode getBudgetControlClassificationNo() { return copy(budgetControlClassificationNo); }
-        /** 设置budget_control_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预算控制分类.分类编号（budget_control_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setBudgetControlClassificationNo(JsonNode value) { budgetControlClassificationNo = copy(value); }
 
         /** 在制约量估算分类.分类编号；外部字段in_process_approximate_qty_estimate_classification_no。 */
         @JsonProperty("in_process_approximate_qty_estimate_classification_no") private JsonNode inProcessApproximateQtyEstimateClassificationNo;
-        /** 读取in_process_approximate_qty_estimate_classification_no；null表示未提供。 */
+        /** 读取在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；null表示未提供。 */
         public JsonNode getInProcessApproximateQtyEstimateClassificationNo() { return copy(inProcessApproximateQtyEstimateClassificationNo); }
-        /** 设置in_process_approximate_qty_estimate_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setInProcessApproximateQtyEstimateClassificationNo(JsonNode value) { inProcessApproximateQtyEstimateClassificationNo = copy(value); }
 
         /** 品号财务属性值信息；外部字段item_finitem_feature_value。 */
         @JsonProperty("item_finitem_feature_value") private List<CreateDataItemFiFeatureValue> itemFinitemFeatureValue;
-        /** 读取item_finitem_feature_value；null表示未提供。 */
+        /** 读取品号财务属性值信息（item_finitem_feature_value）；null表示未提供。 */
         public List<CreateDataItemFiFeatureValue> getItemFinitemFeatureValue() { return (itemFinitemFeatureValue == null ? null : Collections.unmodifiableList(itemFinitemFeatureValue)); }
-        /** 设置item_finitem_feature_value；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号财务属性值信息（item_finitem_feature_value）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFinitemFeatureValue(List<CreateDataItemFiFeatureValue> value) { itemFinitemFeatureValue = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -500,23 +500,23 @@ public final class ItemFinancialContract {
     public static final class CreateDataItemFiFeatureValue {
         /** 属性值；外部字段attribute_value。 */
         @JsonProperty("attribute_value") private JsonNode attributeValue;
-        /** 读取attribute_value；null表示未提供。 */
+        /** 读取属性值（attribute_value）；null表示未提供。 */
         public JsonNode getAttributeValue() { return copy(attributeValue); }
-        /** 设置attribute_value；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性值（attribute_value）；不做未获证实的类型转换或默认值填充。 */
         public void setAttributeValue(JsonNode value) { attributeValue = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 属性值描述；外部字段attribute_value_desc。 */
         @JsonProperty("attribute_value_desc") private JsonNode attributeValueDesc;
-        /** 读取attribute_value_desc；null表示未提供。 */
+        /** 读取属性值描述（attribute_value_desc）；null表示未提供。 */
         public JsonNode getAttributeValueDesc() { return copy(attributeValueDesc); }
-        /** 设置attribute_value_desc；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性值描述（attribute_value_desc）；不做未获证实的类型转换或默认值填充。 */
         public void setAttributeValueDesc(JsonNode value) { attributeValueDesc = copy(value); }
 
     }
@@ -543,13 +543,13 @@ public final class ItemFinancialContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司.公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
     }
@@ -572,65 +572,65 @@ public final class ItemFinancialContract {
     public static final class UpdateData {
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 存货成本分类.分类编号；外部字段inv_cost_classification_no。 */
         @JsonProperty("inv_cost_classification_no") private JsonNode invCostClassificationNo;
-        /** 读取inv_cost_classification_no；null表示未提供。 */
+        /** 读取存货成本分类.分类编号（inv_cost_classification_no）；null表示未提供。 */
         public JsonNode getInvCostClassificationNo() { return copy(invCostClassificationNo); }
-        /** 设置inv_cost_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货成本分类.分类编号（inv_cost_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setInvCostClassificationNo(JsonNode value) { invCostClassificationNo = copy(value); }
 
         /** 存货会计分类.分类编号；外部字段inv_accounting_classification_no。 */
         @JsonProperty("inv_accounting_classification_no") private JsonNode invAccountingClassificationNo;
-        /** 读取inv_accounting_classification_no；null表示未提供。 */
+        /** 读取存货会计分类.分类编号（inv_accounting_classification_no）；null表示未提供。 */
         public JsonNode getInvAccountingClassificationNo() { return copy(invAccountingClassificationNo); }
-        /** 设置inv_accounting_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货会计分类.分类编号（inv_accounting_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setInvAccountingClassificationNo(JsonNode value) { invAccountingClassificationNo = copy(value); }
 
         /** 品号销售保修分类.分类编号；外部字段item_sales_warranty_classification_no。 */
         @JsonProperty("item_sales_warranty_classification_no") private JsonNode itemSalesWarrantyClassificationNo;
-        /** 读取item_sales_warranty_classification_no；null表示未提供。 */
+        /** 读取品号销售保修分类.分类编号（item_sales_warranty_classification_no）；null表示未提供。 */
         public JsonNode getItemSalesWarrantyClassificationNo() { return copy(itemSalesWarrantyClassificationNo); }
-        /** 设置item_sales_warranty_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号销售保修分类.分类编号（item_sales_warranty_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemSalesWarrantyClassificationNo(JsonNode value) { itemSalesWarrantyClassificationNo = copy(value); }
 
         /** 预算控制分类.分类编号；外部字段budget_control_classification_no。 */
         @JsonProperty("budget_control_classification_no") private JsonNode budgetControlClassificationNo;
-        /** 读取budget_control_classification_no；null表示未提供。 */
+        /** 读取预算控制分类.分类编号（budget_control_classification_no）；null表示未提供。 */
         public JsonNode getBudgetControlClassificationNo() { return copy(budgetControlClassificationNo); }
-        /** 设置budget_control_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预算控制分类.分类编号（budget_control_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setBudgetControlClassificationNo(JsonNode value) { budgetControlClassificationNo = copy(value); }
 
         /** 在制约量估算分类.分类编号；外部字段in_process_approximate_qty_estimate_classification_no。 */
         @JsonProperty("in_process_approximate_qty_estimate_classification_no") private JsonNode inProcessApproximateQtyEstimateClassificationNo;
-        /** 读取in_process_approximate_qty_estimate_classification_no；null表示未提供。 */
+        /** 读取在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；null表示未提供。 */
         public JsonNode getInProcessApproximateQtyEstimateClassificationNo() { return copy(inProcessApproximateQtyEstimateClassificationNo); }
-        /** 设置in_process_approximate_qty_estimate_classification_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；不做未获证实的类型转换或默认值填充。 */
         public void setInProcessApproximateQtyEstimateClassificationNo(JsonNode value) { inProcessApproximateQtyEstimateClassificationNo = copy(value); }
 
         /** 品号.品号；外部字段item_no。 */
         @JsonProperty("item_no") private JsonNode itemNo;
-        /** 读取item_no；null表示未提供。 */
+        /** 读取品号.品号（item_no）；null表示未提供。 */
         public JsonNode getItemNo() { return copy(itemNo); }
-        /** 设置item_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号.品号（item_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemNo(JsonNode value) { itemNo = copy(value); }
 
         /** 组织类型.公司.公司编号；外部字段om_company_id。 */
         @JsonProperty("om_company_id") private JsonNode omCompanyId;
-        /** 读取om_company_id；null表示未提供。 */
+        /** 读取组织类型.公司.公司编号（om_company_id）；null表示未提供。 */
         public JsonNode getOmCompanyId() { return copy(omCompanyId); }
-        /** 设置om_company_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.公司.公司编号（om_company_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmCompanyId(JsonNode value) { omCompanyId = copy(value); }
 
         /** 品号财务属性值信息；外部字段item_finitem_feature_value。 */
         @JsonProperty("item_finitem_feature_value") private List<UpdateDataItemFiFeatureValue> itemFinitemFeatureValue;
-        /** 读取item_finitem_feature_value；null表示未提供。 */
+        /** 读取品号财务属性值信息（item_finitem_feature_value）；null表示未提供。 */
         public List<UpdateDataItemFiFeatureValue> getItemFinitemFeatureValue() { return (itemFinitemFeatureValue == null ? null : Collections.unmodifiableList(itemFinitemFeatureValue)); }
-        /** 设置item_finitem_feature_value；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号财务属性值信息（item_finitem_feature_value）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFinitemFeatureValue(List<UpdateDataItemFiFeatureValue> value) { itemFinitemFeatureValue = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -642,9 +642,9 @@ public final class ItemFinancialContract {
     public static final class UpdateDataItemFiFeatureValue {
         /** 属性代码.属性编号；外部字段attribute_no。 */
         @JsonProperty("attribute_no") private JsonNode attributeNo;
-        /** 读取attribute_no；null表示未提供。 */
+        /** 读取属性代码.属性编号（attribute_no）；null表示未提供。 */
         public JsonNode getAttributeNo() { return copy(attributeNo); }
-        /** 设置attribute_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性代码.属性编号（attribute_no）；不做未获证实的类型转换或默认值填充。 */
         public void setAttributeNo(JsonNode value) { attributeNo = copy(value); }
 
     }
@@ -671,13 +671,13 @@ public final class ItemFinancialContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司.公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
     }
@@ -700,16 +700,16 @@ public final class ItemFinancialContract {
     public static final class AvailableKey {
         /** 品号.品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号.品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号.品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 组织类型.公司.公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
     }
@@ -733,10 +733,10 @@ public final class ItemFinancialContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司.公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
     }
@@ -759,16 +759,16 @@ public final class ItemFinancialContract {
     public static final class UnAvailableKey {
         /** 品号.品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号.品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号.品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 组织类型.公司.公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
     }
@@ -792,10 +792,10 @@ public final class ItemFinancialContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号.品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.公司.公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
     }

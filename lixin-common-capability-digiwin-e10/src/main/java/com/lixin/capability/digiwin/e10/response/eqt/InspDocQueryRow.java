@@ -278,262 +278,262 @@ public final class InspDocQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static InspDocQueryRow from(JsonNode node) { return new InspDocQueryRow(node); }
 
-    /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-    /** 读取doc_type_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
-    /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-    /** 读取doc_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocDate() { return docDate.deepCopy(); }
 
-    /** 读取patrol_qc_template_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检模板编号（patrol_qc_template_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcTemplateNo() { return patrolQcTemplateNo.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取patrol_qc_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检日期（patrol_qc_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDate() { return patrolQcDate.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
-    /** 读取doc_type_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
-    /** 读取patrol_qc_template_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检模板名称（patrol_qc_template_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcTemplateName() { return patrolQcTemplateName.deepCopy(); }
 
-    /** 读取department_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取服务单位或部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
 
-    /** 读取department_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取服务单位或部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
 
-    /** 读取liable_person_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取负责人编号（liable_person_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLiablePersonNo() { return liablePersonNo.deepCopy(); }
 
-    /** 读取liable_person_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取负责人名称（liable_person_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLiablePersonName() { return liablePersonName.deepCopy(); }
 
-    /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
 
-    /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf002() { return udf002; }
 
-    /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf003() { return udf003; }
 
-    /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf011() { return udf011; }
 
-    /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf012() { return udf012; }
 
-    /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf013() { return udf013; }
 
-    /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-    /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-    /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-    /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-    /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-    /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-    /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-    /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-    /** 读取equipment_category_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_设备类别编号（equipment_category_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentCategoryNo() { return equipmentCategoryNo.deepCopy(); }
 
-    /** 读取equipment_category_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_设备类别名称（equipment_category_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentCategoryName() { return equipmentCategoryName.deepCopy(); }
 
-    /** 读取equipment_model_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_设备型号编号（equipment_model_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentModelNo() { return equipmentModelNo.deepCopy(); }
 
-    /** 读取equipment_model_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_设备型号名称（equipment_model_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentModelName() { return equipmentModelName.deepCopy(); }
 
-    /** 读取equipment_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_设备编号（equipment_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentNo() { return equipmentNo.deepCopy(); }
 
-    /** 读取equipment_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_设备名称（equipment_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentName() { return equipmentName.deepCopy(); }
 
-    /** 读取patrol_qc_detail_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_备注（patrol_qc_detail_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailRemark() { return patrolQcDetailRemark.deepCopy(); }
 
-    /** 读取patrol_qc_detail_seq；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_序号（patrol_qc_detail_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPatrolQcDetailSeq() { return patrolQcDetailSeq; }
 
-    /** 读取patrol_qc_detail_udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段0（patrol_qc_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcDetailUdf001() { return patrolQcDetailUdf001; }
 
-    /** 读取patrol_qc_detail_udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段1（patrol_qc_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcDetailUdf002() { return patrolQcDetailUdf002; }
 
-    /** 读取patrol_qc_detail_udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段2（patrol_qc_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcDetailUdf003() { return patrolQcDetailUdf003; }
 
-    /** 读取patrol_qc_detail_udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段3（patrol_qc_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcDetailUdf011() { return patrolQcDetailUdf011; }
 
-    /** 读取patrol_qc_detail_udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段4（patrol_qc_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcDetailUdf012() { return patrolQcDetailUdf012; }
 
-    /** 读取patrol_qc_detail_udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段5（patrol_qc_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcDetailUdf013() { return patrolQcDetailUdf013; }
 
-    /** 读取patrol_qc_detail_udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段6（patrol_qc_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf021() { return patrolQcDetailUdf021.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段7（patrol_qc_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf022() { return patrolQcDetailUdf022.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段8（patrol_qc_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf023() { return patrolQcDetailUdf023.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段9（patrol_qc_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf024() { return patrolQcDetailUdf024.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段10（patrol_qc_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf025() { return patrolQcDetailUdf025.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段11（patrol_qc_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf026() { return patrolQcDetailUdf026.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段12（patrol_qc_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf041() { return patrolQcDetailUdf041.deepCopy(); }
 
-    /** 读取patrol_qc_detail_udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检单身_自定义字段13（patrol_qc_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcDetailUdf042() { return patrolQcDetailUdf042.deepCopy(); }
 
-    /** 读取is_knowledge_base；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_加入知识库（is_knowledge_base）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsKnowledgeBase() { return isKnowledgeBase; }
 
-    /** 读取is_check；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_已检（is_check）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsCheck() { return isCheck; }
 
-    /** 读取patrol_qc_project_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_巡检项目编号（patrol_qc_project_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcProjectNo() { return patrolQcProjectNo.deepCopy(); }
 
-    /** 读取patrol_qc_project_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_巡检项目名称（patrol_qc_project_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcProjectName() { return patrolQcProjectName.deepCopy(); }
 
-    /** 读取patrol_qc_result；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_巡检结果（patrol_qc_result）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcResult() { return patrolQcResult.deepCopy(); }
 
-    /** 读取patrol_qc_situation；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_巡检情况说明（patrol_qc_situation）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSituation() { return patrolQcSituation.deepCopy(); }
 
-    /** 读取no_check；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_不检（no_check）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getNoCheck() { return noCheck; }
 
-    /** 读取patrol_qc_sub_detail_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_备注（patrol_qc_sub_detail_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailRemark() { return patrolQcSubDetailRemark.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_seq；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_序号（patrol_qc_sub_detail_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPatrolQcSubDetailSeq() { return patrolQcSubDetailSeq; }
 
-    /** 读取patrol_qc_sub_detail_UDF001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段0（patrol_qc_sub_detail_UDF001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcSubDetailUdf001() { return patrolQcSubDetailUdf001; }
 
-    /** 读取patrol_qc_sub_detail_UDF002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段1（patrol_qc_sub_detail_UDF002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcSubDetailUdf002() { return patrolQcSubDetailUdf002; }
 
-    /** 读取patrol_qc_sub_detail_UDF003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段2（patrol_qc_sub_detail_UDF003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcSubDetailUdf003() { return patrolQcSubDetailUdf003; }
 
-    /** 读取patrol_qc_sub_detail_UDF011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段3（patrol_qc_sub_detail_UDF011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcSubDetailUdf011() { return patrolQcSubDetailUdf011; }
 
-    /** 读取patrol_qc_sub_detail_UDF012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段4（patrol_qc_sub_detail_UDF012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcSubDetailUdf012() { return patrolQcSubDetailUdf012; }
 
-    /** 读取patrol_qc_sub_detail_UDF013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段5（patrol_qc_sub_detail_UDF013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPatrolQcSubDetailUdf013() { return patrolQcSubDetailUdf013; }
 
-    /** 读取patrol_qc_sub_detail_UDF021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段6（patrol_qc_sub_detail_UDF021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf021() { return patrolQcSubDetailUdf021.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段7（patrol_qc_sub_detail_UDF022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf022() { return patrolQcSubDetailUdf022.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段8（patrol_qc_sub_detail_UDF023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf023() { return patrolQcSubDetailUdf023.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段9（patrol_qc_sub_detail_UDF024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf024() { return patrolQcSubDetailUdf024.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段10（patrol_qc_sub_detail_UDF025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf025() { return patrolQcSubDetailUdf025.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段11（patrol_qc_sub_detail_UDF026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf026() { return patrolQcSubDetailUdf026.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段12（patrol_qc_sub_detail_UDF041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf041() { return patrolQcSubDetailUdf041.deepCopy(); }
 
-    /** 读取patrol_qc_sub_detail_UDF042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取巡检明细_自定义字段13（patrol_qc_sub_detail_UDF042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPatrolQcSubDetailUdf042() { return patrolQcSubDetailUdf042.deepCopy(); }
 
-    /** 读取appprover_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（appprover_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAppproverNo() { return appproverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
 }

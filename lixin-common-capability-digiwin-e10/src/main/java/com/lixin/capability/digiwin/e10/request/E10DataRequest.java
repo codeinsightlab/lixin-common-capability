@@ -15,9 +15,9 @@ public class E10DataRequest extends E10BaseRequest {
     @JsonProperty("datas")
     private JsonNode datas;
 
-    /** 读取datas；返回防御性副本。 */
+    /** 读取提交的数据（datas）；返回防御性副本。 */
     public JsonNode getDatas() { return copy(datas); }
-    /** 设置datas；null表示不发送，显式JSON null使用NullNode。 */
+    /** 设置提交的数据（datas）；null表示不发送，显式JSON null使用NullNode。 */
     public void setDatas(JsonNode value) { datas = copy(value); }
 
 }

@@ -39,9 +39,9 @@ public final class ItemAliasGroupContract {
     public static final class DeleteKey {
         /** 别名编号；外部字段ITEM_ALIAS_GROUP_CODE。 */
         @JsonProperty("ITEM_ALIAS_GROUP_CODE") private JsonNode itemAliasGroupCode;
-        /** 读取ITEM_ALIAS_GROUP_CODE；null表示未提供。 */
+        /** 读取别名编号（ITEM_ALIAS_GROUP_CODE）；null表示未提供。 */
         public JsonNode getItemAliasGroupCode() { return copy(itemAliasGroupCode); }
-        /** 设置ITEM_ALIAS_GROUP_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置别名编号（ITEM_ALIAS_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemAliasGroupCode(JsonNode value) { itemAliasGroupCode = copy(value); }
 
     }
@@ -62,7 +62,7 @@ public final class ItemAliasGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取alias_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取别名编号（alias_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAliasNo() { return aliasNo.deepCopy(); }
 
     }
@@ -85,9 +85,9 @@ public final class ItemAliasGroupContract {
     public static final class AvailableKey {
         /** 别名编号；外部字段ITEM_ALIAS_GROUP_CODE。 */
         @JsonProperty("ITEM_ALIAS_GROUP_CODE") private JsonNode itemAliasGroupCode;
-        /** 读取ITEM_ALIAS_GROUP_CODE；null表示未提供。 */
+        /** 读取别名编号（ITEM_ALIAS_GROUP_CODE）；null表示未提供。 */
         public JsonNode getItemAliasGroupCode() { return copy(itemAliasGroupCode); }
-        /** 设置ITEM_ALIAS_GROUP_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置别名编号（ITEM_ALIAS_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemAliasGroupCode(JsonNode value) { itemAliasGroupCode = copy(value); }
 
     }
@@ -108,7 +108,7 @@ public final class ItemAliasGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取alias_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取别名编号（alias_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAliasNo() { return aliasNo.deepCopy(); }
 
     }
@@ -131,9 +131,9 @@ public final class ItemAliasGroupContract {
     public static final class UnAvailableKey {
         /** 别名编号；外部字段ITEM_ALIAS_GROUP_CODE。 */
         @JsonProperty("ITEM_ALIAS_GROUP_CODE") private JsonNode itemAliasGroupCode;
-        /** 读取ITEM_ALIAS_GROUP_CODE；null表示未提供。 */
+        /** 读取别名编号（ITEM_ALIAS_GROUP_CODE）；null表示未提供。 */
         public JsonNode getItemAliasGroupCode() { return copy(itemAliasGroupCode); }
-        /** 设置ITEM_ALIAS_GROUP_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置别名编号（ITEM_ALIAS_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemAliasGroupCode(JsonNode value) { itemAliasGroupCode = copy(value); }
 
     }
@@ -154,7 +154,7 @@ public final class ItemAliasGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取alias_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取别名编号（alias_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAliasNo() { return aliasNo.deepCopy(); }
 
     }

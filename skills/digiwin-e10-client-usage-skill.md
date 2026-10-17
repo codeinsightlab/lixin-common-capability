@@ -105,6 +105,8 @@ python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show query
 
 ## 4. 请求字段与类型化构造
 
+字段及getter/setter注释同步显示已有中文含义与外部Alias。交换映射Description缺失时，仅复用同一类型、相同完整内部属性Path且含义唯一的Query列DisplayName；不按英文Alias猜翻译，不跨类型套用。此关联只补说明，不改变请求/响应字段、JSON类型、必填性或协议绑定。
+
 | Java 字段 | 外部别名 | 规则 |
 | --- | --- | --- |
 | queryProjectId | queryProjectID | Query 方案；不自动注入默认方案 |
@@ -124,14 +126,20 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.lixin.capability.digiwin.e10.contract.mo.MoContract;
 import java.util.Collections;
 
-MoContract.CreateData data = new MoContract.CreateData();
-data.setOmSiteId(JsonNodeFactory.instance.textNode("<由调用方提供>"));
-data.setPlanQty(JsonNodeFactory.instance.textNode("1.25")); // 示例保留字符串表示。
-MoContract.CreateRequest request = new MoContract.CreateRequest();
-request.setRecords(Collections.singletonList(data));
-// 已确认使用该项目时才设置：
-// request.setDataExchangeProjectId(MoContract.CREATE_PROJECT_ID);
-// 本示例不调用create；实际写入需另行明确授权并核对业务必填。
+public final class E10SkillInputExample {
+    public static MoContract.CreateRequest build() {
+
+    MoContract.CreateData data = new MoContract.CreateData();
+    data.setOmSiteId(JsonNodeFactory.instance.textNode("<由调用方提供>"));
+    data.setPlanQty(JsonNodeFactory.instance.textNode("1.25")); // 示例保留字符串表示。
+    MoContract.CreateRequest request = new MoContract.CreateRequest();
+    request.setRecords(Collections.singletonList(data));
+    // 已确认使用该项目时才设置：
+    // request.setDataExchangeProjectId(MoContract.CREATE_PROJECT_ID);
+    // 本示例不调用create；实际写入需另行明确授权并核对业务必填。
+    return request;
+    }
+}
 ```
 
 - `setRecords` / `setKeys` 设置时生成独立 JSON 快照；之后修改数据 DTO 不会更改已设置正文。Request、Builder 可变，不承诺线程安全，执行取快照时不得并发修改。
@@ -173,13 +181,20 @@ import com.lixin.capability.digiwin.e10.E10Exception;
 import com.lixin.capability.digiwin.e10.E10OperationResult;
 import com.lixin.capability.digiwin.e10.E10Response;
 
-// 辅助方法：调用方在catch(E10Exception failure)中有意选择部分结果核对时使用。
-static E10OperationResult partialResult(E10Exception failure) {
-    E10Response response = failure.getResponse();
-    if (response == null || response.getItemStatus() != E10Response.ItemStatus.PARTIAL_SUCCESS) {
-        throw failure;
+public final class E10SkillPartialExample {
+
+    // 辅助方法：调用方在catch(E10Exception failure)中有意选择部分结果核对时使用。
+    public static E10OperationResult partialResult(E10Exception failure) {
+        E10Response response = failure.getResponse();
+        if (response == null || response.getItemStatus() != E10Response.ItemStatus.PARTIAL_SUCCESS) {
+            throw failure;
+        }
+        try { return E10OperationResult.from(response); }
+        catch (E10Exception diagnosticFailure) {
+            failure.addSuppressed(diagnosticFailure);
+            throw failure;
+        }
     }
-    return E10OperationResult.from(response);
 }
 ```
 
@@ -209,6 +224,7 @@ static E10OperationResult partialResult(E10Exception failure) {
 
 - 18组、211类型、1022操作已有入口：210个 Query、812个非 Query。208个有独立定义的类型生成207个 Query 行 DTO、803个交换操作契约；一个已定义类型没有 Query，不生成空类。
 - `OAPI_AP_EXP_PAYABLE_DOC`、`OAPI_BPM_GP_SIGN_INFO`、`OAPI_CP_MDS` 缺少独立定义，共12操作仍使用公共请求与 List<JsonNode>，不能宣称业务字段已完整建模。例：`new OapiCpGateway(client).mds().query(request).getRows()`。
+- 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](../docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
 - 13条明细路径缺父级外部 Alias，以 `COLLECTION_ALIAS_MISSING` / `unbound=true` 标记，不猜集合字段。完整清单见 [Gateway 报告第12节](../docs/reviews/digiwin-e10-oapi-gateway-implementation.md#12-2026-10-17-追加全分组推广评估与实现)及 `scripts/e10-generated-contracts.json`；按 group/type 筛选读取，勿默认加载整份大清单。
 - `MO_RECEIPT Read` 的 `is_generate_org_ledger_entry ` 尾随空格按源定义保留，目标部署拼写未确认。复合定位键绑定、其他项目、必填/枚举/默认规则、日期/数值/布尔表示和部署版本均不能凭生成通过确认。
 - 模型对应服务声明的默认项目。非默认自定义项目先核对字段及类型；未建模但已确认的项目可用底层 execute 保留原始 parameter。
@@ -239,3 +255,12 @@ E10_IT_ENABLED=false E10_MO_IT_ENABLED=false WXPUSHER_REAL_TEST=false \
 - `E10OapiLiveReadIT` 与 `E10OapiMoReadProbeIT` 是显式测试工具，普通 mvn test 不选择；真实调用还需要本轮明确授权、确认目标与完整身份、显式选择 IT 及对应精确 true 开关。不得沿用历史授权、截图或擅自读取旧项目 dev 配置补齐身份，不因 Maven -o 就认为不会联网。没有授权时只做本地验证。
 - IT 身份变量为 `E10_IT_ENDPOINT`、`E10_IT_HOST_VER/PROD/TIMEZONE/IP/ID/LANG/ACCT`、`E10_IT_SERVICE_PROD/IP/ID`（斜杠表示分别展开变量）。HOST_ID 必须存在但可为空，不提供身份默认值；MO 工具另需 `E10_MO_IT_ENABLED=true`。具体预算与允许服务先读对应测试和历史报告，不扩大到写操作或自动循环重试。
 - `E10OapiHeaderParityIT` 目的地仅本地回环；摘要对照通过不等于 ERP 接受请求。`E10_IT_DIAGNOSTICS=true` 仅启用测试中的固定安全摘要，不触发 HTTP、不改变 SDK 日志/API，禁止输出身份、原文、token值或任意远端描述。
+
+文档中的全部 E10 Java 示例均为完整类；使用当前模块 JAR 与运行时依赖独立编译，仅编译、不执行示例。Java8 下在仓库根目录运行（先完成模块 package）：
+
+```bash
+mvn -o -q -pl lixin-common-capability-digiwin-e10 dependency:build-classpath -DincludeScope=runtime -Dmdep.outputFile=/private/tmp/e10-runtime-classpath.txt
+python3 scripts/check-e10-doc-examples.py --classpath-file /private/tmp/e10-runtime-classpath.txt --self-test
+```
+
+检查覆盖 README 的 E10 章节及 E10 Skill 的全部 Java 代码块，不使用 target/classes 或测试依赖；负向检查要求已删除的 isHttpSuccess 示例编译失败。JAVA_HOME 必须指向 Java8。本地包、依赖清单和源码契约检查不代表真实 ERP 验收。

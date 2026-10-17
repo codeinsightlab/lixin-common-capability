@@ -111,13 +111,13 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     @JsonProperty("current_period_year_receivable") private final JsonNode currentPeriodYearReceivable;
     /** 现行期间_期号—应收；外部字段current_period_period_no_receivable。 */
     @JsonProperty("current_period_period_no_receivable") private final JsonNode currentPeriodPeriodNoReceivable;
-    /** 现行期间_年—应付 ；外部字段current_period_year_payable。 */
+    /** 现行期间_年—应付；外部字段current_period_year_payable。 */
     @JsonProperty("current_period_year_payable") private final JsonNode currentPeriodYearPayable;
     /** 现行期间_期号—应付；外部字段current_period_period_no_payable。 */
     @JsonProperty("current_period_period_no_payable") private final JsonNode currentPeriodPeriodNoPayable;
     /** 现行期间_年—存货；外部字段current_period_year_inventory。 */
     @JsonProperty("current_period_year_inventory") private final JsonNode currentPeriodYearInventory;
-    /** 现行期间_期号—存货 ；外部字段current_period_period_no_inventory。 */
+    /** 现行期间_期号—存货；外部字段current_period_period_no_inventory。 */
     @JsonProperty("current_period_period_no_inventory") private final JsonNode currentPeriodPeriodNoInventory;
     /** 开放日期范围起—运营账簿；外部字段open_date_range_start_operating_ledger。 */
     @JsonProperty("open_date_range_start_operating_ledger") private final JsonNode openDateRangeStartOperatingLedger;
@@ -157,7 +157,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     @JsonProperty("enable_period_period_no_payable") private final JsonNode enablePeriodPeriodNoPayable;
     /** 启用期间_年—存货；外部字段enable_period_year_inventory。 */
     @JsonProperty("enable_period_year_inventory") private final JsonNode enablePeriodYearInventory;
-    /** 启用期间_期号—存货 ；外部字段enable_period_period_no_inventory。 */
+    /** 启用期间_期号—存货；外部字段enable_period_period_no_inventory。 */
     @JsonProperty("enable_period_period_no_inventory") private final JsonNode enablePeriodPeriodNoInventory;
     /** 存货冻结至-日期；外部字段inventory_freeze_until_date。 */
     @JsonProperty("inventory_freeze_until_date") private final JsonNode inventoryFreezeUntilDate;
@@ -291,9 +291,9 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     @JsonProperty("asset_category_dataset_code") private final JsonNode assetCategoryDatasetCode;
     /** 资产类别表名称；外部字段asset_category_dataset_name。 */
     @JsonProperty("asset_category_dataset_name") private final JsonNode assetCategoryDatasetName;
-    /** 固定资产计量模式   ；外部字段am_fa_measurement_mode。 */
+    /** 固定资产计量模式；外部字段am_fa_measurement_mode。 */
     @JsonProperty("am_fa_measurement_mode") private final BigInteger amFaMeasurementMode;
-    /** 无形资产计量模式 ；外部字段am_ia_measurement_mode。 */
+    /** 无形资产计量模式；外部字段am_ia_measurement_mode。 */
     @JsonProperty("am_ia_measurement_mode") private final BigInteger amIaMeasurementMode;
     /** 投资性房地产计量模式；外部字段am_ip_measurement_mode。 */
     @JsonProperty("am_ip_measurement_mode") private final BigInteger amIpMeasurementMode;
@@ -461,445 +461,445 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ParaCompanyQueryRow from(JsonNode node) { return new ParaCompanyQueryRow(node); }
 
-    /** 读取cross_domain_transfer_cost_valuation_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取跨域调拨成本取价方法（cross_domain_transfer_cost_valuation_method）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCrossDomainTransferCostValuationMethod() { return crossDomainTransferCostValuationMethod.deepCopy(); }
 
-    /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-    /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-    /** 读取standard_cost_group_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取标准成本群组名称（standard_cost_group_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getStandardCostGroupName() { return standardCostGroupName.deepCopy(); }
 
-    /** 读取standard_cost_group_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取标准成本群组编号（standard_cost_group_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getStandardCostGroupNo() { return standardCostGroupNo.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取function_currency_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取记账本位币编号（function_currency_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getFunctionCurrencyNo() { return functionCurrencyNo.deepCopy(); }
 
-    /** 读取belong_tax_area_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取所属税区编号（belong_tax_area_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBelongTaxAreaNo() { return belongTaxAreaNo.deepCopy(); }
 
-    /** 读取belong_tax_area_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取所属税区名称（belong_tax_area_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBelongTaxAreaName() { return belongTaxAreaName.deepCopy(); }
 
-    /** 读取currency_exchange_rate_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取货币汇率表编号（currency_exchange_rate_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrencyExchangeRateNo() { return currencyExchangeRateNo.deepCopy(); }
 
-    /** 读取currency_exchange_rate_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取货币汇率表名称（currency_exchange_rate_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrencyExchangeRateName() { return currencyExchangeRateName.deepCopy(); }
 
-    /** 读取new_account_year_automatically_inherits_the_account_period_table_used_in_the_previous_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取新会计年度自动继承上一年度使用的会计期间表（new_account_year_automatically_inherits_the_account_period_table_used_in_the_previous_year）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getNewAccountYearAutomaticallyInheritsTheAccountPeriodTableUsedInThePreviousYear() { return newAccountYearAutomaticallyInheritsTheAccountPeriodTableUsedInThePreviousYear; }
 
-    /** 读取the_number_of_concurrently_open_account_periods_including_the_current_period；缺失/null和未知字段可由getSource区分。 */
+    /** 读取同时连续开放会计期间数目(包括现行期间)（the_number_of_concurrently_open_account_periods_including_the_current_period）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTheNumberOfConcurrentlyOpenAccountPeriodsIncludingTheCurrentPeriod() { return theNumberOfConcurrentlyOpenAccountPeriodsIncludingTheCurrentPeriod; }
 
-    /** 读取cash_flow_statement_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现金流量表编号（cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCashFlowStatementNo() { return cashFlowStatementNo.deepCopy(); }
 
-    /** 读取cash_flow_statement_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现金流量表名称（cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCashFlowStatementName() { return cashFlowStatementName.deepCopy(); }
 
-    /** 读取enable_alternative_cash_flow；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用备选现金流量（enable_alternative_cash_flow）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableAlternativeCashFlow() { return enableAlternativeCashFlow; }
 
-    /** 读取alternative_cash_flow_statement_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备选现金流量表编号（alternative_cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAlternativeCashFlowStatementNo() { return alternativeCashFlowStatementNo.deepCopy(); }
 
-    /** 读取alternative_cash_flow_statement_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备选现金流量表名称（alternative_cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAlternativeCashFlowStatementName() { return alternativeCashFlowStatementName.deepCopy(); }
 
-    /** 读取org_ledger_entry_chart_account_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运营账簿—科目表编号（org_ledger_entry_chart_account_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOrgLedgerEntryChartAccountNo() { return orgLedgerEntryChartAccountNo.deepCopy(); }
 
-    /** 读取org_ledger_entry_chart_account_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运营账簿—科目表名称（org_ledger_entry_chart_account_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOrgLedgerEntryChartAccountName() { return orgLedgerEntryChartAccountName.deepCopy(); }
 
-    /** 读取org_ledger_entry_enable_alternative_account；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运营账簿—启用备选科目（org_ledger_entry_enable_alternative_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getOrgLedgerEntryEnableAlternativeAccount() { return orgLedgerEntryEnableAlternativeAccount; }
 
-    /** 读取org_ledger_entry_alternative_account_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运营账簿—备选科目表编号（org_ledger_entry_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOrgLedgerEntryAlternativeAccountNo() { return orgLedgerEntryAlternativeAccountNo.deepCopy(); }
 
-    /** 读取org_ledger_entry_alternative_account_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运营账簿—备选科目表名称（org_ledger_entry_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOrgLedgerEntryAlternativeAccountName() { return orgLedgerEntryAlternativeAccountName.deepCopy(); }
 
-    /** 读取enable_manage_ledger_entry；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用管理账簿（enable_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableManageLedgerEntry() { return enableManageLedgerEntry; }
 
-    /** 读取manage_ledger_entry_chart_account_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取管理账簿—科目表编号（manage_ledger_entry_chart_account_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getManageLedgerEntryChartAccountNo() { return manageLedgerEntryChartAccountNo.deepCopy(); }
 
-    /** 读取manage_ledger_entry_chart_account_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取管理账簿—科目表名称（manage_ledger_entry_chart_account_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getManageLedgerEntryChartAccountName() { return manageLedgerEntryChartAccountName.deepCopy(); }
 
-    /** 读取manage_ledger_entry_enable_alternative_account；缺失/null和未知字段可由getSource区分。 */
+    /** 读取管理账簿—启用备选科目（manage_ledger_entry_enable_alternative_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getManageLedgerEntryEnableAlternativeAccount() { return manageLedgerEntryEnableAlternativeAccount; }
 
-    /** 读取manage_ledger_entry_alternative_account_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取管理账簿—备选科目表编号（manage_ledger_entry_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getManageLedgerEntryAlternativeAccountNo() { return manageLedgerEntryAlternativeAccountNo.deepCopy(); }
 
-    /** 读取manage_ledger_entry_alternative_account_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取管理账簿—备选科目表名称（manage_ledger_entry_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getManageLedgerEntryAlternativeAccountName() { return manageLedgerEntryAlternativeAccountName.deepCopy(); }
 
-    /** 读取sale_business_default_exchange_rate_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取销售业务默认汇率类型（sale_business_default_exchange_rate_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSaleBusinessDefaultExchangeRateType() { return saleBusinessDefaultExchangeRateType; }
 
-    /** 读取purchase_business_default_exchange_rate_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购业务默认汇率类型（purchase_business_default_exchange_rate_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPurchaseBusinessDefaultExchangeRateType() { return purchaseBusinessDefaultExchangeRateType; }
 
-    /** 读取inventory_assessment_grade；缺失/null和未知字段可由getSource区分。 */
+    /** 读取存货评估等级（inventory_assessment_grade）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getInventoryAssessmentGrade() { return inventoryAssessmentGrade; }
 
-    /** 读取current_period_year_operating_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—运营账簿（current_period_year_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearOperatingLedger() { return currentPeriodYearOperatingLedger.deepCopy(); }
 
-    /** 读取current_period_period_no_operating_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—运营账簿（current_period_period_no_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoOperatingLedger() { return currentPeriodPeriodNoOperatingLedger.deepCopy(); }
 
-    /** 读取current_period_year_management_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—管理账簿（current_period_year_management_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearManagementLedger() { return currentPeriodYearManagementLedger.deepCopy(); }
 
-    /** 读取current_period_period_no_management_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—管理账簿（current_period_period_no_management_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoManagementLedger() { return currentPeriodPeriodNoManagementLedger.deepCopy(); }
 
-    /** 读取current_period_year_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—应收（current_period_year_receivable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearReceivable() { return currentPeriodYearReceivable.deepCopy(); }
 
-    /** 读取current_period_period_no_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—应收（current_period_period_no_receivable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoReceivable() { return currentPeriodPeriodNoReceivable.deepCopy(); }
 
-    /** 读取current_period_year_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—应付（current_period_year_payable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearPayable() { return currentPeriodYearPayable.deepCopy(); }
 
-    /** 读取current_period_period_no_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—应付（current_period_period_no_payable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoPayable() { return currentPeriodPeriodNoPayable.deepCopy(); }
 
-    /** 读取current_period_year_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—存货（current_period_year_inventory）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearInventory() { return currentPeriodYearInventory.deepCopy(); }
 
-    /** 读取current_period_period_no_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—存货（current_period_period_no_inventory）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoInventory() { return currentPeriodPeriodNoInventory.deepCopy(); }
 
-    /** 读取open_date_range_start_operating_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—运营账簿（open_date_range_start_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartOperatingLedger() { return openDateRangeStartOperatingLedger.deepCopy(); }
 
-    /** 读取open_date_range_end_operating_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—运营账簿（open_date_range_end_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndOperatingLedger() { return openDateRangeEndOperatingLedger.deepCopy(); }
 
-    /** 读取open_date_range_start_management_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—管理账簿（open_date_range_start_management_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartManagementLedger() { return openDateRangeStartManagementLedger.deepCopy(); }
 
-    /** 读取open_date_range_end_management_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—管理账簿（open_date_range_end_management_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndManagementLedger() { return openDateRangeEndManagementLedger.deepCopy(); }
 
-    /** 读取open_date_range_start_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—应收（open_date_range_start_receivable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartReceivable() { return openDateRangeStartReceivable.deepCopy(); }
 
-    /** 读取open_date_range_end_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—应收（open_date_range_end_receivable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndReceivable() { return openDateRangeEndReceivable.deepCopy(); }
 
-    /** 读取open_date_range_start_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—应付（open_date_range_start_payable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartPayable() { return openDateRangeStartPayable.deepCopy(); }
 
-    /** 读取open_date_range_end_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—应付（open_date_range_end_payable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndPayable() { return openDateRangeEndPayable.deepCopy(); }
 
-    /** 读取open_date_range_start_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—存货（open_date_range_start_inventory）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartInventory() { return openDateRangeStartInventory.deepCopy(); }
 
-    /** 读取open_date_range_end_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—存货（open_date_range_end_inventory）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndInventory() { return openDateRangeEndInventory.deepCopy(); }
 
-    /** 读取enable_period_year_operating_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—运营账簿（enable_period_year_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearOperatingLedger() { return enablePeriodYearOperatingLedger.deepCopy(); }
 
-    /** 读取enable_period_period_no_operating_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—运营账簿（enable_period_period_no_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoOperatingLedger() { return enablePeriodPeriodNoOperatingLedger.deepCopy(); }
 
-    /** 读取enable_period_year_management_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—管理账簿（enable_period_year_management_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearManagementLedger() { return enablePeriodYearManagementLedger.deepCopy(); }
 
-    /** 读取enable_period_period_no_management_ledger；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—管理账簿（enable_period_period_no_management_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoManagementLedger() { return enablePeriodPeriodNoManagementLedger.deepCopy(); }
 
-    /** 读取enable_period_year_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—应收（enable_period_year_receivable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearReceivable() { return enablePeriodYearReceivable.deepCopy(); }
 
-    /** 读取enable_period_period_no_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—应收（enable_period_period_no_receivable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoReceivable() { return enablePeriodPeriodNoReceivable.deepCopy(); }
 
-    /** 读取enable_period_year_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—应付（enable_period_year_payable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearPayable() { return enablePeriodYearPayable.deepCopy(); }
 
-    /** 读取enable_period_period_no_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—应付（enable_period_period_no_payable）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoPayable() { return enablePeriodPeriodNoPayable.deepCopy(); }
 
-    /** 读取enable_period_year_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—存货（enable_period_year_inventory）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearInventory() { return enablePeriodYearInventory.deepCopy(); }
 
-    /** 读取enable_period_period_no_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—存货（enable_period_period_no_inventory）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoInventory() { return enablePeriodPeriodNoInventory.deepCopy(); }
 
-    /** 读取inventory_freeze_until_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取存货冻结至-日期（inventory_freeze_until_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getInventoryFreezeUntilDate() { return inventoryFreezeUntilDate.deepCopy(); }
 
-    /** 读取generate_entry_per_document_receivable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取应收-按业务单据逐张生成分录（generate_entry_per_document_receivable）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentReceivable() { return generateEntryPerDocumentReceivable; }
 
-    /** 读取generate_entry_per_document_payable；缺失/null和未知字段可由getSource区分。 */
+    /** 读取应付-按业务单据逐张生成分录（generate_entry_per_document_payable）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentPayable() { return generateEntryPerDocumentPayable; }
 
-    /** 读取generate_entry_per_document_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取存货-按业务单据逐张生成分录（generate_entry_per_document_inventory）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentInventory() { return generateEntryPerDocumentInventory; }
 
-    /** 读取generate_entry_per_document_cashier；缺失/null和未知字段可由getSource区分。 */
+    /** 读取出纳-按业务单据逐张生成分录（generate_entry_per_document_cashier）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentCashier() { return generateEntryPerDocumentCashier; }
 
-    /** 读取generate_entry_per_bill_cashier；缺失/null和未知字段可由getSource区分。 */
+    /** 读取出纳-按票据逐张生成分录（generate_entry_per_bill_cashier）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerBillCashier() { return generateEntryPerBillCashier; }
 
-    /** 读取generate_entry_per_bill_line_cashier；缺失/null和未知字段可由getSource区分。 */
+    /** 读取出纳-按票据行为逐张生成分录（generate_entry_per_bill_line_cashier）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerBillLineCashier() { return generateEntryPerBillLineCashier; }
 
-    /** 读取generate_entry_per_document_bill；缺失/null和未知字段可由getSource区分。 */
+    /** 读取票据-按业务单据逐张生成分录（generate_entry_per_document_bill）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentBill() { return generateEntryPerDocumentBill; }
 
-    /** 读取generate_entry_per_bill_line_account_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取票据-按票据行为记账日期逐张生成分录（generate_entry_per_bill_line_account_date）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerBillLineAccountDate() { return generateEntryPerBillLineAccountDate; }
 
-    /** 读取generate_entry_per_document_asset；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产-按业务单据逐张生成分录（generate_entry_per_document_asset）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentAsset() { return generateEntryPerDocumentAsset; }
 
-    /** 读取enable_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用报告账簿1（enable_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableReportLedger1() { return enableReportLedger1; }
 
-    /** 读取report_ledger_1_base_currency；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1-记账本位币（report_ledger_1_base_currency）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1BaseCurrency() { return reportLedger1BaseCurrency.deepCopy(); }
 
-    /** 读取report_ledger_1_currency_exchange_table；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1-货币汇率表（report_ledger_1_currency_exchange_table）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1CurrencyExchangeTable() { return reportLedger1CurrencyExchangeTable.deepCopy(); }
 
-    /** 读取report_ledger_1_chart_of_account；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1-会计科目表（report_ledger_1_chart_of_account）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1ChartOfAccount() { return reportLedger1ChartOfAccount.deepCopy(); }
 
-    /** 读取report_ledger_1_cash_flow_statement；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1-现金流量表（report_ledger_1_cash_flow_statement）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1CashFlowStatement() { return reportLedger1CashFlowStatement.deepCopy(); }
 
-    /** 读取enable_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用报告账簿2（enable_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableReportLedger2() { return enableReportLedger2; }
 
-    /** 读取report_ledger_2_base_currency；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2-记账本位币（report_ledger_2_base_currency）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2BaseCurrency() { return reportLedger2BaseCurrency.deepCopy(); }
 
-    /** 读取report_ledger_2_currency_exchange_table；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2-货币汇率表（report_ledger_2_currency_exchange_table）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2CurrencyExchangeTable() { return reportLedger2CurrencyExchangeTable.deepCopy(); }
 
-    /** 读取report_ledger_2_chart_of_account；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2-会计科目表（report_ledger_2_chart_of_account）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2ChartOfAccount() { return reportLedger2ChartOfAccount.deepCopy(); }
 
-    /** 读取report_ledger_2_cash_flow_statement；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2-现金流量表（report_ledger_2_cash_flow_statement）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2CashFlowStatement() { return reportLedger2CashFlowStatement.deepCopy(); }
 
-    /** 读取current_period_period_no_general_ledger_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—总账报告账簿1（current_period_period_no_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoGeneralLedgerReportLedger1() { return currentPeriodPeriodNoGeneralLedgerReportLedger1.deepCopy(); }
 
-    /** 读取current_period_year_general_ledger_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—总账报告账簿1（current_period_year_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearGeneralLedgerReportLedger1() { return currentPeriodYearGeneralLedgerReportLedger1.deepCopy(); }
 
-    /** 读取open_date_range_end_general_ledger_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—总账报告账簿1（open_date_range_end_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndGeneralLedgerReportLedger1() { return openDateRangeEndGeneralLedgerReportLedger1.deepCopy(); }
 
-    /** 读取open_date_range_start_general_ledger_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—总账报告账簿1（open_date_range_start_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartGeneralLedgerReportLedger1() { return openDateRangeStartGeneralLedgerReportLedger1.deepCopy(); }
 
-    /** 读取enable_period_period_no_general_ledger_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—总账报告账簿1（enable_period_period_no_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoGeneralLedgerReportLedger1() { return enablePeriodPeriodNoGeneralLedgerReportLedger1.deepCopy(); }
 
-    /** 读取enable_period_year_general_ledger_report_ledger_1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—总账报告账簿1（enable_period_year_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearGeneralLedgerReportLedger1() { return enablePeriodYearGeneralLedgerReportLedger1.deepCopy(); }
 
-    /** 读取current_period_period_no_general_ledger_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—总账报告账簿2（current_period_period_no_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodPeriodNoGeneralLedgerReportLedger2() { return currentPeriodPeriodNoGeneralLedgerReportLedger2.deepCopy(); }
 
-    /** 读取current_period_year_general_ledger_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—总账报告账簿2（current_period_year_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrentPeriodYearGeneralLedgerReportLedger2() { return currentPeriodYearGeneralLedgerReportLedger2.deepCopy(); }
 
-    /** 读取open_date_range_end_general_ledger_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—总账报告账簿2（open_date_range_end_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeEndGeneralLedgerReportLedger2() { return openDateRangeEndGeneralLedgerReportLedger2.deepCopy(); }
 
-    /** 读取open_date_range_start_general_ledger_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—总账报告账簿2（open_date_range_start_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpenDateRangeStartGeneralLedgerReportLedger2() { return openDateRangeStartGeneralLedgerReportLedger2.deepCopy(); }
 
-    /** 读取enable_period_period_no_general_ledger_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—总账报告账簿2（enable_period_period_no_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoGeneralLedgerReportLedger2() { return enablePeriodPeriodNoGeneralLedgerReportLedger2.deepCopy(); }
 
-    /** 读取enable_period_year_general_ledger_report_ledger_2；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—总账报告账簿2（enable_period_year_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearGeneralLedgerReportLedger2() { return enablePeriodYearGeneralLedgerReportLedger2.deepCopy(); }
 
-    /** 读取report_ledger_1_enable_alternate_account；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1—启用备选科目（report_ledger_1_enable_alternate_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReportLedger1EnableAlternateAccount() { return reportLedger1EnableAlternateAccount; }
 
-    /** 读取report_ledger_2_enable_alternate_account；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2—启用备选科目（report_ledger_2_enable_alternate_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReportLedger2EnableAlternateAccount() { return reportLedger2EnableAlternateAccount; }
 
-    /** 读取report_ledger_1_enable_alternative_cash_flow；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1—启用备选现金流量（report_ledger_1_enable_alternative_cash_flow）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReportLedger1EnableAlternativeCashFlow() { return reportLedger1EnableAlternativeCashFlow; }
 
-    /** 读取report_ledger_2_enable_alternative_cash_flow；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2—启用备选现金流量（report_ledger_2_enable_alternative_cash_flow）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReportLedger2EnableAlternativeCashFlow() { return reportLedger2EnableAlternativeCashFlow; }
 
-    /** 读取report_ledger_1_alternative_account_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1—备选科目表编号（report_ledger_1_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1AlternativeAccountNo() { return reportLedger1AlternativeAccountNo.deepCopy(); }
 
-    /** 读取report_ledger_1_alternative_account_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1—备选科目表名称（report_ledger_1_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1AlternativeAccountName() { return reportLedger1AlternativeAccountName.deepCopy(); }
 
-    /** 读取report_ledger_2_alternative_account_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2—备选科目表编号（report_ledger_2_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2AlternativeAccountNo() { return reportLedger2AlternativeAccountNo.deepCopy(); }
 
-    /** 读取report_ledger_2_alternative_account_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2—备选科目表名称（report_ledger_2_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2AlternativeAccountName() { return reportLedger2AlternativeAccountName.deepCopy(); }
 
-    /** 读取report_ledger_1_alternative_cash_flow_statement_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1—备选现金流量表编号（report_ledger_1_alternative_cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1AlternativeCashFlowStatementNo() { return reportLedger1AlternativeCashFlowStatementNo.deepCopy(); }
 
-    /** 读取report_ledger_1_alternative_cash_flow_statement_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿1—备选现金流量表名称（report_ledger_1_alternative_cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger1AlternativeCashFlowStatementName() { return reportLedger1AlternativeCashFlowStatementName.deepCopy(); }
 
-    /** 读取report_ledger_2_alternative_cash_flow_statement_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2—备选现金流量表编号（report_ledger_2_alternative_cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2AlternativeCashFlowStatementNo() { return reportLedger2AlternativeCashFlowStatementNo.deepCopy(); }
 
-    /** 读取report_ledger_2_alternative_cash_flow_statement_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取报告账簿2—备选现金流量表名称（report_ledger_2_alternative_cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReportLedger2AlternativeCashFlowStatementName() { return reportLedger2AlternativeCashFlowStatementName.deepCopy(); }
 
-    /** 读取calculate_amount_by_item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取依品号计算金额（calculate_amount_by_item_no）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCalculateAmountByItemNo() { return calculateAmountByItemNo; }
 
-    /** 读取budget_flag；缺失/null和未知字段可由getSource区分。 */
+    /** 读取预算管理标识（budget_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getBudgetFlag() { return budgetFlag; }
 
-    /** 读取twnm_current_period_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—票据（twnm_current_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmCurrentPeriodCode() { return twnmCurrentPeriodCode.deepCopy(); }
 
-    /** 读取twnm_current_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—票据（twnm_current_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmCurrentYear() { return twnmCurrentYear.deepCopy(); }
 
-    /** 读取am_current_period_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—资产（am_current_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmCurrentPeriodCode() { return amCurrentPeriodCode.deepCopy(); }
 
-    /** 读取am_current_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—资产（am_current_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmCurrentYear() { return amCurrentYear.deepCopy(); }
 
-    /** 读取cnnm_current_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_年—出纳（cnnm_current_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCnnmCurrentYear() { return cnnmCurrentYear.deepCopy(); }
 
-    /** 读取cnnm_current_period_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取现行期间_期号—出纳（cnnm_current_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCnnmCurrentPeriodCode() { return cnnmCurrentPeriodCode.deepCopy(); }
 
-    /** 读取twnm_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—票据（twnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmOpenCutoffDate() { return twnmOpenCutoffDate.deepCopy(); }
 
-    /** 读取twnm_open_start_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—票据（twnm_open_start_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmOpenStartDate() { return twnmOpenStartDate.deepCopy(); }
 
-    /** 读取am_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—资产（am_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmOpenCutoffDate() { return amOpenCutoffDate.deepCopy(); }
 
-    /** 读取am_open_start_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—资产（am_open_start_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmOpenStartDate() { return amOpenStartDate.deepCopy(); }
 
-    /** 读取cnnm_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围止—出纳（cnnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCnnmOpenCutoffDate() { return cnnmOpenCutoffDate.deepCopy(); }
 
-    /** 读取cnnm_open_start_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取开放日期范围起—出纳（cnnm_open_start_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCnnmOpenStartDate() { return cnnmOpenStartDate.deepCopy(); }
 
-    /** 读取twnm_start_period_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—票据（twnm_start_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmStartPeriodCode() { return twnmStartPeriodCode.deepCopy(); }
 
-    /** 读取twnm_start_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—票据（twnm_start_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmStartYear() { return twnmStartYear.deepCopy(); }
 
-    /** 读取am_start_period_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—资产（am_start_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmStartPeriodCode() { return amStartPeriodCode.deepCopy(); }
 
-    /** 读取am_start_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—资产（am_start_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmStartYear() { return amStartYear.deepCopy(); }
 
-    /** 读取cnnm_start_period_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_期号—出纳（cnnm_start_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCnnmStartPeriodCode() { return cnnmStartPeriodCode.deepCopy(); }
 
-    /** 读取cnnm_start_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用期间_年—出纳（cnnm_start_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCnnmStartYear() { return cnnmStartYear.deepCopy(); }
 
-    /** 读取asset_category_dataset_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产类别表编号（asset_category_dataset_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetCategoryDatasetCode() { return assetCategoryDatasetCode.deepCopy(); }
 
-    /** 读取asset_category_dataset_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产类别表名称（asset_category_dataset_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetCategoryDatasetName() { return assetCategoryDatasetName.deepCopy(); }
 
-    /** 读取am_fa_measurement_mode；缺失/null和未知字段可由getSource区分。 */
+    /** 读取固定资产计量模式（am_fa_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmFaMeasurementMode() { return amFaMeasurementMode; }
 
-    /** 读取am_ia_measurement_mode；缺失/null和未知字段可由getSource区分。 */
+    /** 读取无形资产计量模式（am_ia_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmIaMeasurementMode() { return amIaMeasurementMode; }
 
-    /** 读取am_ip_measurement_mode；缺失/null和未知字段可由getSource区分。 */
+    /** 读取投资性房地产计量模式（am_ip_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmIpMeasurementMode() { return amIpMeasurementMode; }
 
-    /** 读取am_impairment_reverse_flag；缺失/null和未知字段可由getSource区分。 */
+    /** 读取减值准备可转回标识（am_impairment_reverse_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAmImpairmentReverseFlag() { return amImpairmentReverseFlag; }
 
-    /** 读取am_tax_dimension_flag；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用资产税务维度标识（am_tax_dimension_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAmTaxDimensionFlag() { return amTaxDimensionFlag; }
 
-    /** 读取am_td_impairment_flag；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务维度计提减值准备标识（am_td_impairment_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAmTdImpairmentFlag() { return amTdImpairmentFlag; }
 
-    /** 读取cnnm_comldraft_prmc_flag；缺失/null和未知字段可由getSource区分。 */
+    /** 读取商业汇票受控付款申请管理标识（cnnm_comldraft_prmc_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCnnmComldraftPrmcFlag() { return cnnmComldraftPrmcFlag; }
 
 }

@@ -39,23 +39,23 @@ public final class MfgQcResultContract {
     public static final class ConfirmKey {
         /** 工单单号；外部字段MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO。 */
         @JsonProperty("MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO") private JsonNode moRoutingDIdParentMoIdDocNo;
-        /** 读取MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO；null表示未提供。 */
+        /** 读取工单单号（MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO）；null表示未提供。 */
         public JsonNode getMoRoutingDIdParentMoIdDocNo() { return copy(moRoutingDIdParentMoIdDocNo); }
-        /** 设置MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单单号（MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setMoRoutingDIdParentMoIdDocNo(JsonNode value) { moRoutingDIdParentMoIdDocNo = copy(value); }
 
         /** 工单工艺工序；外部字段MO_ROUTING_D_ID_OPERATION_SEQ。 */
         @JsonProperty("MO_ROUTING_D_ID_OPERATION_SEQ") private JsonNode moRoutingDIdOperationSeq;
-        /** 读取MO_ROUTING_D_ID_OPERATION_SEQ；null表示未提供。 */
+        /** 读取工单工艺工序（MO_ROUTING_D_ID_OPERATION_SEQ）；null表示未提供。 */
         public JsonNode getMoRoutingDIdOperationSeq() { return copy(moRoutingDIdOperationSeq); }
-        /** 设置MO_ROUTING_D_ID_OPERATION_SEQ；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单工艺工序（MO_ROUTING_D_ID_OPERATION_SEQ）；不做未获证实的类型转换或默认值填充。 */
         public void setMoRoutingDIdOperationSeq(JsonNode value) { moRoutingDIdOperationSeq = copy(value); }
 
         /** 工艺质检业务单身；外部字段mfg_qc_result_detail。 */
         @JsonProperty("mfg_qc_result_detail") private List<ConfirmKeyMfgQcResultD> mfgQcResultDetail;
-        /** 读取mfg_qc_result_detail；null表示未提供。 */
+        /** 读取工艺质检业务单身（mfg_qc_result_detail）；null表示未提供。 */
         public List<ConfirmKeyMfgQcResultD> getMfgQcResultDetail() { return (mfgQcResultDetail == null ? null : Collections.unmodifiableList(mfgQcResultDetail)); }
-        /** 设置mfg_qc_result_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工艺质检业务单身（mfg_qc_result_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setMfgQcResultDetail(List<ConfirmKeyMfgQcResultD> value) { mfgQcResultDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -67,16 +67,16 @@ public final class MfgQcResultContract {
     public static final class ConfirmKeyMfgQcResultD {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
         /** 工艺质检业务子单身；外部字段mfg_qc_result_sub_detail。 */
         @JsonProperty("mfg_qc_result_sub_detail") private List<ConfirmKeyMfgQcResultDMfgQcResultSd> mfgQcResultSubDetail;
-        /** 读取mfg_qc_result_sub_detail；null表示未提供。 */
+        /** 读取工艺质检业务子单身（mfg_qc_result_sub_detail）；null表示未提供。 */
         public List<ConfirmKeyMfgQcResultDMfgQcResultSd> getMfgQcResultSubDetail() { return (mfgQcResultSubDetail == null ? null : Collections.unmodifiableList(mfgQcResultSubDetail)); }
-        /** 设置mfg_qc_result_sub_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工艺质检业务子单身（mfg_qc_result_sub_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setMfgQcResultSubDetail(List<ConfirmKeyMfgQcResultDMfgQcResultSd> value) { mfgQcResultSubDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -88,9 +88,9 @@ public final class MfgQcResultContract {
     public static final class ConfirmKeyMfgQcResultDMfgQcResultSd {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
     }
@@ -114,10 +114,10 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ConfirmResponseData from(JsonNode node) { return new ConfirmResponseData(node); }
 
-        /** 读取wo_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWoNo() { return woNo.deepCopy(); }
 
-        /** 读取operation_seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单工艺工序（operation_seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOperationSeq() { return operationSeq.deepCopy(); }
 
     }
@@ -140,23 +140,23 @@ public final class MfgQcResultContract {
     public static final class DisConfirmKey {
         /** 工单单号；外部字段MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO。 */
         @JsonProperty("MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO") private JsonNode moRoutingDIdParentMoIdDocNo;
-        /** 读取MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO；null表示未提供。 */
+        /** 读取工单单号（MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO）；null表示未提供。 */
         public JsonNode getMoRoutingDIdParentMoIdDocNo() { return copy(moRoutingDIdParentMoIdDocNo); }
-        /** 设置MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单单号（MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setMoRoutingDIdParentMoIdDocNo(JsonNode value) { moRoutingDIdParentMoIdDocNo = copy(value); }
 
         /** 工单工艺工序；外部字段MO_ROUTING_D_ID_OPERATION_SEQ。 */
         @JsonProperty("MO_ROUTING_D_ID_OPERATION_SEQ") private JsonNode moRoutingDIdOperationSeq;
-        /** 读取MO_ROUTING_D_ID_OPERATION_SEQ；null表示未提供。 */
+        /** 读取工单工艺工序（MO_ROUTING_D_ID_OPERATION_SEQ）；null表示未提供。 */
         public JsonNode getMoRoutingDIdOperationSeq() { return copy(moRoutingDIdOperationSeq); }
-        /** 设置MO_ROUTING_D_ID_OPERATION_SEQ；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工单工艺工序（MO_ROUTING_D_ID_OPERATION_SEQ）；不做未获证实的类型转换或默认值填充。 */
         public void setMoRoutingDIdOperationSeq(JsonNode value) { moRoutingDIdOperationSeq = copy(value); }
 
         /** 工艺质检业务单身；外部字段mfg_qc_result_detail。 */
         @JsonProperty("mfg_qc_result_detail") private List<DisConfirmKeyMfgQcResultD> mfgQcResultDetail;
-        /** 读取mfg_qc_result_detail；null表示未提供。 */
+        /** 读取工艺质检业务单身（mfg_qc_result_detail）；null表示未提供。 */
         public List<DisConfirmKeyMfgQcResultD> getMfgQcResultDetail() { return (mfgQcResultDetail == null ? null : Collections.unmodifiableList(mfgQcResultDetail)); }
-        /** 设置mfg_qc_result_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工艺质检业务单身（mfg_qc_result_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setMfgQcResultDetail(List<DisConfirmKeyMfgQcResultD> value) { mfgQcResultDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -168,16 +168,16 @@ public final class MfgQcResultContract {
     public static final class DisConfirmKeyMfgQcResultD {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
         /** 工艺质检业务子单身；外部字段mfg_qc_result_sub_detail。 */
         @JsonProperty("mfg_qc_result_sub_detail") private List<DisConfirmKeyMfgQcResultDMfgQcResultSd> mfgQcResultSubDetail;
-        /** 读取mfg_qc_result_sub_detail；null表示未提供。 */
+        /** 读取工艺质检业务子单身（mfg_qc_result_sub_detail）；null表示未提供。 */
         public List<DisConfirmKeyMfgQcResultDMfgQcResultSd> getMfgQcResultSubDetail() { return (mfgQcResultSubDetail == null ? null : Collections.unmodifiableList(mfgQcResultSubDetail)); }
-        /** 设置mfg_qc_result_sub_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工艺质检业务子单身（mfg_qc_result_sub_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setMfgQcResultSubDetail(List<DisConfirmKeyMfgQcResultDMfgQcResultSd> value) { mfgQcResultSubDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -189,9 +189,9 @@ public final class MfgQcResultContract {
     public static final class DisConfirmKeyMfgQcResultDMfgQcResultSd {
         /** 序号；外部字段SequenceNumber。 */
         @JsonProperty("SequenceNumber") private JsonNode sequenceNumber;
-        /** 读取SequenceNumber；null表示未提供。 */
+        /** 读取序号（SequenceNumber）；null表示未提供。 */
         public JsonNode getSequenceNumber() { return copy(sequenceNumber); }
-        /** 设置SequenceNumber；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
         public void setSequenceNumber(JsonNode value) { sequenceNumber = copy(value); }
 
     }
@@ -215,10 +215,10 @@ public final class MfgQcResultContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DisConfirmResponseData from(JsonNode node) { return new DisConfirmResponseData(node); }
 
-        /** 读取wo_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWoNo() { return woNo.deepCopy(); }
 
-        /** 读取operation_seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单工艺工序（operation_seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOperationSeq() { return operationSeq.deepCopy(); }
 
     }

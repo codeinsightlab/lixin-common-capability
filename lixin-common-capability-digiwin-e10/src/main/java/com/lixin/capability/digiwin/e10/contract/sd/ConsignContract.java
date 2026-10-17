@@ -39,16 +39,16 @@ public final class ConsignContract {
     public static final class CreateData {
         /** 出库仓库编号；外部字段stock_out_warehouse_no。 */
         @JsonProperty("stock_out_warehouse_no") private JsonNode stockOutWarehouseNo;
-        /** 读取stock_out_warehouse_no；null表示未提供。 */
+        /** 读取出库仓库编号（stock_out_warehouse_no）；null表示未提供。 */
         public JsonNode getStockOutWarehouseNo() { return copy(stockOutWarehouseNo); }
-        /** 设置stock_out_warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置出库仓库编号（stock_out_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setStockOutWarehouseNo(JsonNode value) { stockOutWarehouseNo = copy(value); }
 
         /** 寄售仓库编号；外部字段consignment_warehouse_no。 */
         @JsonProperty("consignment_warehouse_no") private JsonNode consignmentWarehouseNo;
-        /** 读取consignment_warehouse_no；null表示未提供。 */
+        /** 读取寄售仓库编号（consignment_warehouse_no）；null表示未提供。 */
         public JsonNode getConsignmentWarehouseNo() { return copy(consignmentWarehouseNo); }
-        /** 设置consignment_warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置寄售仓库编号（consignment_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setConsignmentWarehouseNo(JsonNode value) { consignmentWarehouseNo = copy(value); }
 
     }
@@ -75,13 +75,13 @@ public final class ConsignContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取delivery_customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
 
     }
@@ -104,37 +104,37 @@ public final class ConsignContract {
     public static final class UpdateData {
         /** 出库仓库编号；外部字段stock_out_warehouse_no。 */
         @JsonProperty("stock_out_warehouse_no") private JsonNode stockOutWarehouseNo;
-        /** 读取stock_out_warehouse_no；null表示未提供。 */
+        /** 读取出库仓库编号（stock_out_warehouse_no）；null表示未提供。 */
         public JsonNode getStockOutWarehouseNo() { return copy(stockOutWarehouseNo); }
-        /** 设置stock_out_warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置出库仓库编号（stock_out_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setStockOutWarehouseNo(JsonNode value) { stockOutWarehouseNo = copy(value); }
 
         /** 寄售仓库编号；外部字段consignment_warehouse_no。 */
         @JsonProperty("consignment_warehouse_no") private JsonNode consignmentWarehouseNo;
-        /** 读取consignment_warehouse_no；null表示未提供。 */
+        /** 读取寄售仓库编号（consignment_warehouse_no）；null表示未提供。 */
         public JsonNode getConsignmentWarehouseNo() { return copy(consignmentWarehouseNo); }
-        /** 设置consignment_warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置寄售仓库编号（consignment_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setConsignmentWarehouseNo(JsonNode value) { consignmentWarehouseNo = copy(value); }
 
         /** 营运域编号；外部字段om_region_id。 */
         @JsonProperty("om_region_id") private JsonNode omRegionId;
-        /** 读取om_region_id；null表示未提供。 */
+        /** 读取营运域编号（om_region_id）；null表示未提供。 */
         public JsonNode getOmRegionId() { return copy(omRegionId); }
-        /** 设置om_region_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmRegionId(JsonNode value) { omRegionId = copy(value); }
 
         /** 营运据点编号；外部字段om_site_id。 */
         @JsonProperty("om_site_id") private JsonNode omSiteId;
-        /** 读取om_site_id；null表示未提供。 */
+        /** 读取营运据点编号（om_site_id）；null表示未提供。 */
         public JsonNode getOmSiteId() { return copy(omSiteId); }
-        /** 设置om_site_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmSiteId(JsonNode value) { omSiteId = copy(value); }
 
         /** 收货客户编号；外部字段delivery_customer_no。 */
         @JsonProperty("delivery_customer_no") private JsonNode deliveryCustomerNo;
-        /** 读取delivery_customer_no；null表示未提供。 */
+        /** 读取收货客户编号（delivery_customer_no）；null表示未提供。 */
         public JsonNode getDeliveryCustomerNo() { return copy(deliveryCustomerNo); }
-        /** 设置delivery_customer_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置收货客户编号（delivery_customer_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDeliveryCustomerNo(JsonNode value) { deliveryCustomerNo = copy(value); }
 
     }
@@ -161,13 +161,13 @@ public final class ConsignContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取delivery_customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
 
     }
@@ -190,23 +190,23 @@ public final class ConsignContract {
     public static final class UnAvailableKey {
         /** 营运域编号；外部字段SALES_CENTER_ID_SALES_CENTER_CODE。 */
         @JsonProperty("SALES_CENTER_ID_SALES_CENTER_CODE") private JsonNode salesCenterIdSalesCenterCode;
-        /** 读取SALES_CENTER_ID_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getSalesCenterIdSalesCenterCode() { return copy(salesCenterIdSalesCenterCode); }
-        /** 设置SALES_CENTER_ID_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSalesCenterIdSalesCenterCode(JsonNode value) { salesCenterIdSalesCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段PLANT_ID_PLANT_CODE。 */
         @JsonProperty("PLANT_ID_PLANT_CODE") private JsonNode plantIdPlantCode;
-        /** 读取PLANT_ID_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（PLANT_ID_PLANT_CODE）；null表示未提供。 */
         public JsonNode getPlantIdPlantCode() { return copy(plantIdPlantCode); }
-        /** 设置PLANT_ID_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（PLANT_ID_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setPlantIdPlantCode(JsonNode value) { plantIdPlantCode = copy(value); }
 
         /** 收货客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
         @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-        /** 读取CUSTOMER_ID_CUSTOMER_CODE；null表示未提供。 */
+        /** 读取收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
         public JsonNode getCustomerIdCustomerCode() { return copy(customerIdCustomerCode); }
-        /** 设置CUSTOMER_ID_CUSTOMER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = copy(value); }
 
     }
@@ -233,13 +233,13 @@ public final class ConsignContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取delivery_customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
 
     }
@@ -262,23 +262,23 @@ public final class ConsignContract {
     public static final class AvailableKey {
         /** 营运域编号；外部字段SALES_CENTER_ID_SALES_CENTER_CODE。 */
         @JsonProperty("SALES_CENTER_ID_SALES_CENTER_CODE") private JsonNode salesCenterIdSalesCenterCode;
-        /** 读取SALES_CENTER_ID_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getSalesCenterIdSalesCenterCode() { return copy(salesCenterIdSalesCenterCode); }
-        /** 设置SALES_CENTER_ID_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSalesCenterIdSalesCenterCode(JsonNode value) { salesCenterIdSalesCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段PLANT_ID_PLANT_CODE。 */
         @JsonProperty("PLANT_ID_PLANT_CODE") private JsonNode plantIdPlantCode;
-        /** 读取PLANT_ID_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（PLANT_ID_PLANT_CODE）；null表示未提供。 */
         public JsonNode getPlantIdPlantCode() { return copy(plantIdPlantCode); }
-        /** 设置PLANT_ID_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（PLANT_ID_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setPlantIdPlantCode(JsonNode value) { plantIdPlantCode = copy(value); }
 
         /** 收货客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
         @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-        /** 读取CUSTOMER_ID_CUSTOMER_CODE；null表示未提供。 */
+        /** 读取收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
         public JsonNode getCustomerIdCustomerCode() { return copy(customerIdCustomerCode); }
-        /** 设置CUSTOMER_ID_CUSTOMER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = copy(value); }
 
     }
@@ -305,13 +305,13 @@ public final class ConsignContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取delivery_customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
 
     }
@@ -334,23 +334,23 @@ public final class ConsignContract {
     public static final class DeleteKey {
         /** 营运域编号；外部字段SALES_CENTER_ID_SALES_CENTER_CODE。 */
         @JsonProperty("SALES_CENTER_ID_SALES_CENTER_CODE") private JsonNode salesCenterIdSalesCenterCode;
-        /** 读取SALES_CENTER_ID_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getSalesCenterIdSalesCenterCode() { return copy(salesCenterIdSalesCenterCode); }
-        /** 设置SALES_CENTER_ID_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSalesCenterIdSalesCenterCode(JsonNode value) { salesCenterIdSalesCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段PLANT_ID_PLANT_CODE。 */
         @JsonProperty("PLANT_ID_PLANT_CODE") private JsonNode plantIdPlantCode;
-        /** 读取PLANT_ID_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（PLANT_ID_PLANT_CODE）；null表示未提供。 */
         public JsonNode getPlantIdPlantCode() { return copy(plantIdPlantCode); }
-        /** 设置PLANT_ID_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（PLANT_ID_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setPlantIdPlantCode(JsonNode value) { plantIdPlantCode = copy(value); }
 
         /** 收货客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
         @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-        /** 读取CUSTOMER_ID_CUSTOMER_CODE；null表示未提供。 */
+        /** 读取收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
         public JsonNode getCustomerIdCustomerCode() { return copy(customerIdCustomerCode); }
-        /** 设置CUSTOMER_ID_CUSTOMER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = copy(value); }
 
     }
@@ -377,13 +377,13 @@ public final class ConsignContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取delivery_customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
 
     }

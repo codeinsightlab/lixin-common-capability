@@ -39,37 +39,37 @@ public final class CurrencyContract {
     public static final class CreateData {
         /** 金额取位模式；外部字段decimal_places_type。 */
         @JsonProperty("decimal_places_type") private JsonNode decimalPlacesType;
-        /** 读取decimal_places_type；null表示未提供。 */
+        /** 读取金额取位模式（decimal_places_type）；null表示未提供。 */
         public JsonNode getDecimalPlacesType() { return copy(decimalPlacesType); }
-        /** 设置decimal_places_type；不做未获证实的类型转换或默认值填充。 */
+        /** 设置金额取位模式（decimal_places_type）；不做未获证实的类型转换或默认值填充。 */
         public void setDecimalPlacesType(JsonNode value) { decimalPlacesType = copy(value); }
 
         /** 金额小数位数；外部字段decimal_places。 */
         @JsonProperty("decimal_places") private JsonNode decimalPlaces;
-        /** 读取decimal_places；null表示未提供。 */
+        /** 读取金额小数位数（decimal_places）；null表示未提供。 */
         public JsonNode getDecimalPlaces() { return copy(decimalPlaces); }
-        /** 设置decimal_places；不做未获证实的类型转换或默认值填充。 */
+        /** 设置金额小数位数（decimal_places）；不做未获证实的类型转换或默认值填充。 */
         public void setDecimalPlaces(JsonNode value) { decimalPlaces = copy(value); }
 
         /** 单位；外部字段unit。 */
         @JsonProperty("unit") private JsonNode unit;
-        /** 读取unit；null表示未提供。 */
+        /** 读取单位（unit）；null表示未提供。 */
         public JsonNode getUnit() { return copy(unit); }
-        /** 设置unit；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单位（unit）；不做未获证实的类型转换或默认值填充。 */
         public void setUnit(JsonNode value) { unit = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 名称；外部字段currency_name。 */
         @JsonProperty("currency_name") private JsonNode currencyName;
-        /** 读取currency_name；null表示未提供。 */
+        /** 读取名称（currency_name）；null表示未提供。 */
         public JsonNode getCurrencyName() { return copy(currencyName); }
-        /** 设置currency_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置名称（currency_name）；不做未获证实的类型转换或默认值填充。 */
         public void setCurrencyName(JsonNode value) { currencyName = copy(value); }
 
     }
@@ -90,7 +90,7 @@ public final class CurrencyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取currency_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
 
     }
@@ -113,9 +113,9 @@ public final class CurrencyContract {
     public static final class DeleteKey {
         /** 货币编号；外部字段CURRENCY_CODE。 */
         @JsonProperty("CURRENCY_CODE") private JsonNode currencyCode;
-        /** 读取CURRENCY_CODE；null表示未提供。 */
+        /** 读取货币编号（CURRENCY_CODE）；null表示未提供。 */
         public JsonNode getCurrencyCode() { return copy(currencyCode); }
-        /** 设置CURRENCY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置货币编号（CURRENCY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCurrencyCode(JsonNode value) { currencyCode = copy(value); }
 
     }
@@ -136,7 +136,7 @@ public final class CurrencyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取currency_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
 
     }

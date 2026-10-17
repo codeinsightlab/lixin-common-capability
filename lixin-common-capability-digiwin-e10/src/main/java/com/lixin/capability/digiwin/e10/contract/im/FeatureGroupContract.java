@@ -39,9 +39,9 @@ public final class FeatureGroupContract {
     public static final class ReadKey {
         /** 群组编号；外部字段FEATURE_GROUP_CODE。 */
         @JsonProperty("FEATURE_GROUP_CODE") private JsonNode featureGroupCode;
-        /** 读取FEATURE_GROUP_CODE；null表示未提供。 */
+        /** 读取群组编号（FEATURE_GROUP_CODE）；null表示未提供。 */
         public JsonNode getFeatureGroupCode() { return copy(featureGroupCode); }
-        /** 设置FEATURE_GROUP_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（FEATURE_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setFeatureGroupCode(JsonNode value) { featureGroupCode = copy(value); }
 
     }
@@ -179,124 +179,124 @@ public final class FeatureGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取feature_group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（feature_group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureGroupNo() { return featureGroupNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取feature_group_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组名称（feature_group_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureGroupName() { return featureGroupName.deepCopy(); }
 
-        /** 读取item_feature_control；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用特征码（item_feature_control）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureControl() { return itemFeatureControl.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取business_area_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务领域（business_area_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessAreaNo() { return businessAreaNo.deepCopy(); }
 
-        /** 读取item_coding_format；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号编码格式（item_coding_format）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemCodingFormat() { return itemCodingFormat.deepCopy(); }
 
-        /** 读取item_coding_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号编码样式（item_coding_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemCodingType() { return itemCodingType.deepCopy(); }
 
-        /** 读取feature_no_coding_format；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码编码格式（feature_no_coding_format）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureNoCodingFormat() { return featureNoCodingFormat.deepCopy(); }
 
-        /** 读取feature_coding_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码编码样式（feature_coding_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureCodingType() { return featureCodingType.deepCopy(); }
 
-        /** 读取feature_generate_mode；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码产生模式（feature_generate_mode）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureGenerateMode() { return featureGenerateMode.deepCopy(); }
 
-        /** 读取source；缺失/null和未知字段可由getSource区分。 */
+        /** 读取来源（source）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceValue() { return sourceValue.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取item_group_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号群组单身（item_group_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataFeatureGroupD> getItemGroupDetail() { return itemGroupDetail; }
 
     }
@@ -410,100 +410,100 @@ public final class FeatureGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataFeatureGroupD from(JsonNode node) { return new ReadResponseDataFeatureGroupD(node); }
 
-        /** 读取feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性编号（feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureNo() { return featureNo.deepCopy(); }
 
-        /** 读取feature_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性名称（feature_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureName() { return featureName.deepCopy(); }
 
-        /** 读取feature_value；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性默认值（feature_value）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureValue() { return featureValue.deepCopy(); }
 
-        /** 读取feature_value_desc；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性默认值描述（feature_value_desc）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureValueDesc() { return featureValueDesc.deepCopy(); }
 
-        /** 读取in_coding；缺失/null和未知字段可由getSource区分。 */
+        /** 读取纳入编码（in_coding）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInCoding() { return inCoding.deepCopy(); }
 
-        /** 读取section_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取段号（section_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSectionNo() { return sectionNo.deepCopy(); }
 
-        /** 读取similarity_check；缺失/null和未知字段可由getSource区分。 */
+        /** 读取相似性检查（similarity_check）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSimilarityCheck() { return similarityCheck.deepCopy(); }
 
-        /** 读取default_item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取默认品名（default_item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDefaultItemName() { return defaultItemName.deepCopy(); }
 
-        /** 读取default_item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取默认规格（default_item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDefaultItemSpec() { return defaultItemSpec.deepCopy(); }
 
-        /** 读取item_separator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号分隔符（item_separator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSeparator() { return itemSeparator.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取uniform_set；缺失/null和未知字段可由getSource区分。 */
+        /** 读取统一设置（uniform_set）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUniformSet() { return uniformSet.deepCopy(); }
 
-        /** 读取value_mode；缺失/null和未知字段可由getSource区分。 */
+        /** 读取取值方式（value_mode）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getValueMode() { return valueMode.deepCopy(); }
 
-        /** 读取default_item_desc；缺失/null和未知字段可由getSource区分。 */
+        /** 读取默认描述（default_item_desc）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDefaultItemDesc() { return defaultItemDesc.deepCopy(); }
 
-        /** 读取classification_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取分类名称（classification_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getClassificationName() { return classificationName.deepCopy(); }
 
-        /** 读取item_name_separator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名分隔符（item_name_separator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNameSeparator() { return itemNameSeparator.deepCopy(); }
 
-        /** 读取item_spec_separator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格分隔符（item_spec_separator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpecSeparator() { return itemSpecSeparator.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
     }
@@ -526,9 +526,9 @@ public final class FeatureGroupContract {
     public static final class AvailableKey {
         /** 群组编号；外部字段FEATURE_GROUP_CODE。 */
         @JsonProperty("FEATURE_GROUP_CODE") private JsonNode featureGroupCode;
-        /** 读取FEATURE_GROUP_CODE；null表示未提供。 */
+        /** 读取群组编号（FEATURE_GROUP_CODE）；null表示未提供。 */
         public JsonNode getFeatureGroupCode() { return copy(featureGroupCode); }
-        /** 设置FEATURE_GROUP_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（FEATURE_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setFeatureGroupCode(JsonNode value) { featureGroupCode = copy(value); }
 
     }
@@ -549,7 +549,7 @@ public final class FeatureGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取feature_group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（feature_group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureGroupNo() { return featureGroupNo.deepCopy(); }
 
     }
@@ -572,9 +572,9 @@ public final class FeatureGroupContract {
     public static final class UnAvailableKey {
         /** 群组编号；外部字段FEATURE_GROUP_CODE。 */
         @JsonProperty("FEATURE_GROUP_CODE") private JsonNode featureGroupCode;
-        /** 读取FEATURE_GROUP_CODE；null表示未提供。 */
+        /** 读取群组编号（FEATURE_GROUP_CODE）；null表示未提供。 */
         public JsonNode getFeatureGroupCode() { return copy(featureGroupCode); }
-        /** 设置FEATURE_GROUP_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（FEATURE_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setFeatureGroupCode(JsonNode value) { featureGroupCode = copy(value); }
 
     }
@@ -595,7 +595,7 @@ public final class FeatureGroupContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取feature_group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（feature_group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureGroupNo() { return featureGroupNo.deepCopy(); }
 
     }

@@ -218,202 +218,202 @@ public final class SupplierPurchaseQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static SupplierPurchaseQueryRow from(JsonNode node) { return new SupplierPurchaseQueryRow(node); }
 
-    /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-    /** 读取supply_center_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
 
-    /** 读取supplier_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
 
-    /** 读取supplier_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierName() { return supplierName.deepCopy(); }
 
-    /** 读取supplier_full_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取核准状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取days；缺失/null和未知字段可由getSource区分。 */
+    /** 读取日数（days）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDays() { return days; }
 
-    /** 读取deposit_rate；缺失/null和未知字段可由getSource区分。 */
+    /** 读取订金比例（deposit_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDepositRate() { return depositRate; }
 
-    /** 读取is_damage_qty_valuation；缺失/null和未知字段可由getSource区分。 */
+    /** 读取破坏量计价（is_damage_qty_valuation）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsDamageQtyValuation() { return isDamageQtyValuation; }
 
-    /** 读取some_day；缺失/null和未知字段可由getSource区分。 */
+    /** 读取逢某日（some_day）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSomeDay() { return someDay; }
 
-    /** 读取is_add_day；缺失/null和未知字段可由getSource区分。 */
+    /** 读取加日（is_add_day）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsAddDay() { return isAddDay; }
 
-    /** 读取is_every_day；缺失/null和未知字段可由getSource区分。 */
+    /** 读取逢（is_every_day）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsEveryDay() { return isEveryDay; }
 
-    /** 读取is_add_month；缺失/null和未知字段可由getSource区分。 */
+    /** 读取加月（is_add_month）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsAddMonth() { return isAddMonth; }
 
-    /** 读取month_number；缺失/null和未知字段可由getSource区分。 */
+    /** 读取月数（month_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getMonthNumber() { return monthNumber; }
 
-    /** 读取allow_batch_delivery；缺失/null和未知字段可由getSource区分。 */
+    /** 读取允许分批交货（allow_batch_delivery）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAllowBatchDelivery() { return allowBatchDelivery; }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取settlement_start_date_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算起算日类型（settlement_start_date_type）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementStartDateType() { return settlementStartDateType.deepCopy(); }
 
-    /** 读取tax_included；缺失/null和未知字段可由getSource区分。 */
+    /** 读取含税（tax_included）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getTaxIncluded() { return taxIncluded; }
 
-    /** 读取vmi_business；缺失/null和未知字段可由getSource区分。 */
+    /** 读取VMI业务（vmi_business）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getVmiBusiness() { return vmiBusiness; }
 
-    /** 读取tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税分类编号（tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxClassificationNo() { return taxClassificationNo.deepCopy(); }
 
-    /** 读取tax_classification_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税分类名称（tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxClassificationName() { return taxClassificationName.deepCopy(); }
 
-    /** 读取currency_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取币种编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
 
-    /** 读取currency_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取币种名称（currency_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrencyName() { return currencyName.deepCopy(); }
 
-    /** 读取transport_mode_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运输方式编号（transport_mode_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTransportModeNo() { return transportModeNo.deepCopy(); }
 
-    /** 读取transport_mode_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运输方式描述（transport_mode_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTransportModeDescription() { return transportModeDescription.deepCopy(); }
 
-    /** 读取settlement_supplier_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算供应商编号（settlement_supplier_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementSupplierNo() { return settlementSupplierNo.deepCopy(); }
 
-    /** 读取settlement_supplier_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算供应商简称（settlement_supplier_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementSupplierName() { return settlementSupplierName.deepCopy(); }
 
-    /** 读取payment_condition_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
 
-    /** 读取payment_condition_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
 
-    /** 读取purchase_department_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购部门编号（purchase_department_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPurchaseDepartmentNo() { return purchaseDepartmentNo.deepCopy(); }
 
-    /** 读取purchase_department_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购部门名称（purchase_department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPurchaseDepartmentName() { return purchaseDepartmentName.deepCopy(); }
 
-    /** 读取purchaser_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购员编号（purchaser_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPurchaserNo() { return purchaserNo.deepCopy(); }
 
-    /** 读取purchaser_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取采购员姓名（purchaser_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPurchaserName() { return purchaserName.deepCopy(); }
 
-    /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
 
-    /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf002() { return udf002; }
 
-    /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf003() { return udf003; }
 
-    /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf011() { return udf011; }
 
-    /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf012() { return udf012; }
 
-    /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf013() { return udf013; }
 
-    /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-    /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-    /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-    /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-    /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-    /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-    /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-    /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取tax_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxNo() { return taxNo.deepCopy(); }
 
-    /** 读取tax_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxName() { return taxName.deepCopy(); }
 
-    /** 读取direct_settlement；缺失/null和未知字段可由getSource区分。 */
+    /** 读取直接结账（direct_settlement）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getDirectSettlement() { return directSettlement; }
 
-    /** 读取attached_invoice_with_goods；缺失/null和未知字段可由getSource区分。 */
+    /** 读取随货附票（attached_invoice_with_goods）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAttachedInvoiceWithGoods() { return attachedInvoiceWithGoods; }
 
-    /** 读取abc_level；缺失/null和未知字段可由getSource区分。 */
+    /** 读取ABC等级（abc_level）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAbcLevel() { return abcLevel.deepCopy(); }
 
-    /** 读取tax_calculation_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税额计算方式（tax_calculation_method）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxCalculationMethod() { return taxCalculationMethod.deepCopy(); }
 
-    /** 读取delivery_date_level；缺失/null和未知字段可由getSource区分。 */
+    /** 读取交期等级（delivery_date_level）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDeliveryDateLevel() { return deliveryDateLevel.deepCopy(); }
 
 }

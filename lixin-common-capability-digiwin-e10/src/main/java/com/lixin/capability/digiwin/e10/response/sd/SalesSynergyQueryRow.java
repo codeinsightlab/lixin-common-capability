@@ -134,118 +134,118 @@ public final class SalesSynergyQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static SalesSynergyQueryRow from(JsonNode node) { return new SalesSynergyQueryRow(node); }
 
-    /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取销售域（om_region_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-    /** 读取sales_center_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
 
-    /** 读取synergy_relation_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取协同关系编号（synergy_relation_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSynergyRelationNo() { return synergyRelationNo.deepCopy(); }
 
-    /** 读取synergy_relation_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取协同关系名称（synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSynergyRelationName() { return synergyRelationName.deepCopy(); }
 
-    /** 读取settlement_company_full_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算公司全称（settlement_company_full_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementCompanyFullName() { return settlementCompanyFullName.deepCopy(); }
 
-    /** 读取delivery_plant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取发货工厂/储运名称（delivery_plant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDeliveryPlantName() { return deliveryPlantName.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取main_synergy_relation；缺失/null和未知字段可由getSource区分。 */
+    /** 读取主要协同关系（main_synergy_relation）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMainSynergyRelation() { return mainSynergyRelation; }
 
-    /** 读取whole_synergy；缺失/null和未知字段可由getSource区分。 */
+    /** 读取整单协同（whole_synergy）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getWholeSynergy() { return wholeSynergy; }
 
-    /** 读取generate_dire；缺失/null和未知字段可由getSource区分。 */
+    /** 读取抛转方向（generate_dire）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getGenerateDire() { return generateDire.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取settlement_company_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算公司编号（settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementCompanyNo() { return settlementCompanyNo.deepCopy(); }
 
-    /** 读取settlement_company_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算公司简称（settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementCompanyName() { return settlementCompanyName.deepCopy(); }
 
-    /** 读取delivery_plant_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取发货工厂/储运编号（delivery_plant_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDeliveryPlantNo() { return deliveryPlantNo.deepCopy(); }
 
-    /** 读取delivery_company_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取发货公司编号（delivery_company_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDeliveryCompanyNo() { return deliveryCompanyNo.deepCopy(); }
 
-    /** 读取delivery_company_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取发货公司名称（delivery_company_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDeliveryCompanyName() { return deliveryCompanyName.deepCopy(); }
 
-    /** 读取settlement_path_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算路径类型（settlement_path_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSettlementPathType() { return settlementPathType; }
 
-    /** 读取settlement_source；缺失/null和未知字段可由getSource区分。 */
+    /** 读取一段式立账发起方（settlement_source）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSettlementSource() { return settlementSource; }
 
-    /** 读取independent_settlement；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算公司对外独立立账（independent_settlement）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIndependentSettlement() { return independentSettlement; }
 
-    /** 读取receivable_doc_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算公司应收单类型编号（receivable_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReceivableDocNo() { return receivableDocNo.deepCopy(); }
 
-    /** 读取receivable_doc_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结算公司应收单类型名称（receivable_doc_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReceivableDocName() { return receivableDocName.deepCopy(); }
 
-    /** 读取generate_auto；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自动抛转（generate_auto）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateAuto() { return generateAuto; }
 
-    /** 读取out_sales_delivery_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取对外销货单编号（out_sales_delivery_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOutSalesDeliveryNo() { return outSalesDeliveryNo.deepCopy(); }
 
-    /** 读取out_sales_delivery_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取对外销货单名称（out_sales_delivery_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOutSalesDeliveryName() { return outSalesDeliveryName.deepCopy(); }
 
-    /** 读取out_shipping_return_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取对外销退单编号（out_shipping_return_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOutShippingReturnNo() { return outShippingReturnNo.deepCopy(); }
 
-    /** 读取out_shipping_return_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取对外销退单名称（out_shipping_return_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOutShippingReturnName() { return outShippingReturnName.deepCopy(); }
 
 }

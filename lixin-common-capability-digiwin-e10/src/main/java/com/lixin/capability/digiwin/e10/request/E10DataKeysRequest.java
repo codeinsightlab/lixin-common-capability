@@ -15,9 +15,9 @@ public class E10DataKeysRequest extends E10BaseRequest {
     @JsonProperty("data_keys")
     private JsonNode dataKeys;
 
-    /** 读取dataKeys；返回防御性副本。 */
+    /** 读取操作键值（data_keys）；返回防御性副本。 */
     public JsonNode getDataKeys() { return copy(dataKeys); }
-    /** 设置dataKeys；null表示不发送，显式JSON null使用NullNode。 */
+    /** 设置操作键值（data_keys）；null表示不发送，显式JSON null使用NullNode。 */
     public void setDataKeys(JsonNode value) { dataKeys = copy(value); }
 
 }

@@ -167,151 +167,151 @@ public final class BomQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static BomQueryRow from(JsonNode node) { return new BomQueryRow(node); }
 
-    /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-    /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-    /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取主件品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-    /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemName() { return itemName.deepCopy(); }
 
-    /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-    /** 读取unit_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUnitName() { return unitName.deepCopy(); }
 
-    /** 读取quote_factory_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取引用工厂名称（quote_factory_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getQuoteFactoryName() { return quoteFactoryName.deepCopy(); }
 
-    /** 读取standard_batch_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取标准批量（standard_batch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getStandardBatchQty() { return standardBatchQty; }
 
-    /** 读取version；缺失/null和未知字段可由getSource区分。 */
+    /** 读取版次（version）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getVersion() { return version.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取unit_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUnitNo() { return unitNo.deepCopy(); }
 
-    /** 读取quote_factory_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取引用工厂编号（quote_factory_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getQuoteFactoryNo() { return quoteFactoryNo.deepCopy(); }
 
-    /** 读取bom_d_item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_元件品号（bom_d_item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBomDItemNo() { return bomDItemNo.deepCopy(); }
 
-    /** 读取category；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_类别（category）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCategory() { return category.deepCopy(); }
 
-    /** 读取bom_d_item_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_品名（bom_d_item_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBomDItemName() { return bomDItemName.deepCopy(); }
 
-    /** 读取bom_d_item_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_规格（bom_d_item_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBomDItemSpec() { return bomDItemSpec.deepCopy(); }
 
-    /** 读取component_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_组成用量（component_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getComponentQty() { return componentQty; }
 
-    /** 读取base_number；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_底数（base_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getBaseNumber() { return baseNumber; }
 
-    /** 读取distribute_qty_loss；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_分量损耗（distribute_qty_loss）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getDistributeQtyLoss() { return distributeQtyLoss; }
 
-    /** 读取fix_loss_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_固定损耗量（fix_loss_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getFixLossQty() { return fixLossQty; }
 
-    /** 读取change_loss_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_变动损耗（change_loss_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getChangeLossQty() { return changeLossQty; }
 
-    /** 读取over_picking_rate；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_超领率（over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getOverPickingRate() { return overPickingRate; }
 
-    /** 读取lack_picking_rate；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_缺领率（lack_picking_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLackPickingRate() { return lackPickingRate; }
 
-    /** 读取effective_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
 
-    /** 读取expiration_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
 
-    /** 读取cost_calc；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_成本计算（cost_calc）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCostCalc() { return costCalc; }
 
-    /** 读取material_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_材料类型（material_type）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMaterialType() { return materialType.deepCopy(); }
 
-    /** 读取feeding_time_distance；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_投料间距（feeding_time_distance）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getFeedingTimeDistance() { return feedingTimeDistance; }
 
-    /** 读取plug_position；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_插件位置（plug_position）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlugPosition() { return plugPosition.deepCopy(); }
 
-    /** 读取bom_d_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_备注（bom_d_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBomDRemark() { return bomDRemark.deepCopy(); }
 
-    /** 读取graph_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getGraphNo() { return graphNo.deepCopy(); }
 
-    /** 读取feature_no_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
 
-    /** 读取op_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_工艺（op_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpNo() { return opNo.deepCopy(); }
 
-    /** 读取op_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpName() { return opName.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取ebom_engineering_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取EBOM工程码（ebom_engineering_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEbomEngineeringCode() { return ebomEngineeringCode.deepCopy(); }
 
-    /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取BOM用量信息_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
 }

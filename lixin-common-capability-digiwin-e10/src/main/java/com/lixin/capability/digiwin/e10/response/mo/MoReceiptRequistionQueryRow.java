@@ -296,280 +296,280 @@ public final class MoReceiptRequistionQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static MoReceiptRequistionQueryRow from(JsonNode node) { return new MoReceiptRequistionQueryRow(node); }
 
-    /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
     public String getOmSiteId() { return omSiteId; }
 
-    /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
     public String getPlantName() { return plantName; }
 
-    /** 读取doc_type_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
     public String getDocTypeName() { return docTypeName; }
 
-    /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocNo() { return docNo; }
 
-    /** 读取doc_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
 
-    /** 读取limit_warehouse_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取限用仓库名称（limit_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
     public String getLimitWarehouseName() { return limitWarehouseName; }
 
-    /** 读取workstation_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
     public String getWorkstationName() { return workstationName; }
 
-    /** 读取applicant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取申请人员姓名（applicant_name）；缺失/null和未知字段可由getSource区分。 */
     public String getApplicantName() { return applicantName; }
 
-    /** 读取application_department_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取申请部门名称（application_department_name）；缺失/null和未知字段可由getSource区分。 */
     public String getApplicationDepartmentName() { return applicationDepartmentName; }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public String getRemark() { return remark; }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveStatus() { return approveStatus; }
 
-    /** 读取close_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取结束码（close_code）；缺失/null和未知字段可由getSource区分。 */
     public String getCloseCode() { return closeCode; }
 
-    /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_序号（seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSeq() { return seq; }
 
-    /** 读取wo_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getWoNo() { return woNo.deepCopy(); }
 
-    /** 读取product_type；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_产出类型（product_type）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductType() { return productType.deepCopy(); }
 
-    /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-    /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_品名（item_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemName() { return itemName.deepCopy(); }
 
-    /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-    /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-    /** 读取item_feature_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
 
-    /** 读取application_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_申请数量（application_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getApplicationQty() { return applicationQty; }
 
-    /** 读取unit_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUnitNo() { return unitNo.deepCopy(); }
 
-    /** 读取unit_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUnitName() { return unitName.deepCopy(); }
 
-    /** 读取application_second_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_第二申请数量（application_second_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getApplicationSecondQty() { return applicationSecondQty; }
 
-    /** 读取application_inventory_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_申请库存数量（application_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getApplicationInventoryQty() { return applicationInventoryQty; }
 
-    /** 读取warehouse_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
 
-    /** 读取warehouse_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
 
-    /** 读取storage_spaces_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
 
-    /** 读取storage_spaces_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
 
-    /** 读取effective_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
 
-    /** 读取effective_deadline；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_有效截止日期（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
 
-    /** 读取lot_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLotNo() { return lotNo.deepCopy(); }
 
-    /** 读取lot_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
 
-    /** 读取qc_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_检验状态（qc_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getQcStatus() { return qcStatus.deepCopy(); }
 
-    /** 读取qualified_business_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_合格业务数量（qualified_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getQualifiedBusinessQty() { return qualifiedBusinessQty; }
 
-    /** 读取unqualified_business_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_不合格业务数量（unqualified_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUnqualifiedBusinessQty() { return unqualifiedBusinessQty; }
 
-    /** 读取accepted_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_允收数量（accepted_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAcceptedQty() { return acceptedQty; }
 
-    /** 读取inspection_damage_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_检验破坏业务数量（inspection_damage_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInspectionDamageQty() { return inspectionDamageQty; }
 
-    /** 读取rejected_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_拒收数量（rejected_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getRejectedQty() { return rejectedQty; }
 
-    /** 读取concession_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_让步接收量（concession_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getConcessionQty() { return concessionQty; }
 
-    /** 读取damage_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDamageQty() { return damageQty; }
 
-    /** 读取scrap_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getScrapQty() { return scrapQty; }
 
-    /** 读取production_stock_in_application_detail_close_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_结束码（production_stock_in_application_detail_close_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailCloseCode() { return productionStockInApplicationDetailCloseCode.deepCopy(); }
 
-    /** 读取is_emergency；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_紧急（is_emergency）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsEmergency() { return isEmergency; }
 
-    /** 读取production_stock_in_application_detail_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_备注（production_stock_in_application_detail_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailRemark() { return productionStockInApplicationDetailRemark.deepCopy(); }
 
-    /** 读取doc_type_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocTypeNo() { return docTypeNo; }
 
-    /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
     public String getWorkstationNo() { return workstationNo; }
 
-    /** 读取application_department_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取申请部门编号（application_department_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApplicationDepartmentNo() { return applicationDepartmentNo; }
 
-    /** 读取applicant_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取申请人员编号（applicant_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApplicantNo() { return applicantNo; }
 
-    /** 读取limit_warehouse_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取限用仓库编号（limit_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
     public String getLimitWarehouseNo() { return limitWarehouseNo; }
 
-    /** 读取application_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取申请日期（application_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApplicationDate() { return applicationDate; }
 
-    /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
 
-    /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf002() { return udf002; }
 
-    /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf003() { return udf003; }
 
-    /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf011() { return udf011; }
 
-    /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf012() { return udf012; }
 
-    /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf013() { return udf013; }
 
-    /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-    /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-    /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-    /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-    /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-    /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-    /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-    /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段0（production_stock_in_application_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getProductionStockInApplicationDetailUdf001() { return productionStockInApplicationDetailUdf001; }
 
-    /** 读取production_stock_in_application_detail_udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段1（production_stock_in_application_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getProductionStockInApplicationDetailUdf002() { return productionStockInApplicationDetailUdf002; }
 
-    /** 读取production_stock_in_application_detail_udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段2（production_stock_in_application_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getProductionStockInApplicationDetailUdf003() { return productionStockInApplicationDetailUdf003; }
 
-    /** 读取production_stock_in_application_detail_udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段3（production_stock_in_application_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getProductionStockInApplicationDetailUdf011() { return productionStockInApplicationDetailUdf011; }
 
-    /** 读取production_stock_in_application_detail_udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段4（production_stock_in_application_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getProductionStockInApplicationDetailUdf012() { return productionStockInApplicationDetailUdf012; }
 
-    /** 读取production_stock_in_application_detail_udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段5（production_stock_in_application_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getProductionStockInApplicationDetailUdf013() { return productionStockInApplicationDetailUdf013; }
 
-    /** 读取production_stock_in_application_detail_udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段6（production_stock_in_application_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf021() { return productionStockInApplicationDetailUdf021.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段7（production_stock_in_application_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf022() { return productionStockInApplicationDetailUdf022.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段8（production_stock_in_application_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf023() { return productionStockInApplicationDetailUdf023.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段9（production_stock_in_application_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf024() { return productionStockInApplicationDetailUdf024.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段10（production_stock_in_application_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf025() { return productionStockInApplicationDetailUdf025.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段11（production_stock_in_application_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf026() { return productionStockInApplicationDetailUdf026.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段12（production_stock_in_application_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf041() { return productionStockInApplicationDetailUdf041.deepCopy(); }
 
-    /** 读取production_stock_in_application_detail_udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取生产入库申请明细_自定义字段13（production_stock_in_application_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProductionStockInApplicationDetailUdf042() { return productionStockInApplicationDetailUdf042.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverNo() { return approverNo; }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverName() { return approverName; }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateUserNo() { return createUserNo; }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateUserName() { return createUserName; }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyUserNo() { return lastModifyUserNo; }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyUserName() { return lastModifyUserName; }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyUserNo() { return modifyUserNo; }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyUserName() { return modifyUserName; }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
-    /** 读取sys_MainId；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运行样本补充字段，不在DCXML查询列中（sys_MainId）；缺失/null和未知字段可由getSource区分。 */
     public String getSysMainId() { return sysMainId; }
 
 }

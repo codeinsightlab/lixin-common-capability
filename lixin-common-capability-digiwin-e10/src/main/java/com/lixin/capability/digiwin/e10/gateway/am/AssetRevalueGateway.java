@@ -11,20 +11,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.lixin.capability.digiwin.e10.response.am.*;
 import com.lixin.capability.digiwin.e10.contract.am.*;
 
-/**
- * OAPI_AM_ASSET_REVALUE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。
- */
+/** OAPI_AM_ASSET_REVALUE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE")
 public final class AssetRevalueGateway extends E10Gateway {
-    /**
-     * 复用调用方的Client，资源仍由调用方关闭。
-     */
-    public AssetRevalueGateway(E10OapiClient client) {
-        super(client, "OAPI_AM");
-    }
+    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    public AssetRevalueGateway(E10OapiClient client) { super(client, "OAPI_AM"); }
 
-    /**
-     * 查询资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Query。
+    /** 查询资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Query。
      * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Query",
@@ -33,8 +26,7 @@ public final class AssetRevalueGateway extends E10Gateway {
         return executeTypedQuery("e10.oapi.asset.revalue.list.data.query.get", request, AssetRevalueQueryRow::from);
     }
 
-    /**
-     * 读取资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Read。
+    /** 读取资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Read。
      * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Read",
@@ -43,8 +35,7 @@ public final class AssetRevalueGateway extends E10Gateway {
         return executeTypedKeys("e10.oapi.asset.revalue.details.data.read.get", request, AssetRevalueContract.ReadResponseData::from);
     }
 
-    /**
-     * 删除资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Delete。
+    /** 删除资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Delete。
      * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Delete",
@@ -53,8 +44,7 @@ public final class AssetRevalueGateway extends E10Gateway {
         return executeTypedKeys("e10.oapi.asset.revalue.data.delete", request, AssetRevalueContract.DeleteResponseData::from);
     }
 
-    /**
-     * 审核资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Confirm。
+    /** 审核资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Confirm。
      * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Confirm",
@@ -63,8 +53,7 @@ public final class AssetRevalueGateway extends E10Gateway {
         return executeTypedKeys("e10.oapi.asset.revalue.data.approve", request, AssetRevalueContract.ConfirmResponseData::from);
     }
 
-    /**
-     * 撤销审核资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作DisConfirm。
+    /** 撤销审核资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作DisConfirm。
      * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "DisConfirm",
@@ -73,8 +62,7 @@ public final class AssetRevalueGateway extends E10Gateway {
         return executeTypedKeys("e10.oapi.asset.revalue.data.disapprove", request, AssetRevalueContract.DisConfirmResponseData::from);
     }
 
-    /**
-     * 作废资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Void。
+    /** 作废资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Void。
      * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Void",

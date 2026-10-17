@@ -39,16 +39,16 @@ public final class CostDocContract {
     public static final class ReadKey {
         /** 营运公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
         /** 单号；外部字段DOC_NO。 */
         @JsonProperty("DOC_NO") private JsonNode docNo;
-        /** 读取DOC_NO；null表示未提供。 */
+        /** 读取单号（DOC_NO）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
     }
@@ -240,178 +240,178 @@ public final class CostDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-        /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-        /** 读取doc_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据类型（doc_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocType() { return docType.deepCopy(); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
-        /** 读取item_nature；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号性质（item_nature）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNature() { return itemNature.deepCopy(); }
 
-        /** 读取wo_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单类型（wo_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWoType() { return woType.deepCopy(); }
 
-        /** 读取wo_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWoNo() { return woNo.deepCopy(); }
 
-        /** 读取wo_property；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工单性质（wo_property）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWoProperty() { return woProperty.deepCopy(); }
 
-        /** 读取main_product_cost_doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主产品成本单（main_product_cost_doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMainProductCostDocNo() { return mainProductCostDocNo.deepCopy(); }
 
-        /** 读取plant_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantNo() { return plantNo.deepCopy(); }
 
-        /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取engineering_code；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工程码（engineering_code）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEngineeringCode() { return engineeringCode.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取item_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
 
-        /** 读取unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitName() { return unitName.deepCopy(); }
 
-        /** 读取accounting_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取会计年度（accounting_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
 
-        /** 读取accounting_period_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期号（accounting_period_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAccountingPeriodPeriodNo() { return accountingPeriodPeriodNo.deepCopy(); }
 
-        /** 读取production_stock_in_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取生产入库（production_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getProductionStockInQty() { return productionStockInQty.deepCopy(); }
 
-        /** 读取outsourcing_stock_in_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取委外入库（outsourcing_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOutsourcingStockInQty() { return outsourcingStockInQty.deepCopy(); }
 
-        /** 读取scrap_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getScrapQty() { return scrapQty.deepCopy(); }
 
-        /** 读取damage_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDamageQty() { return damageQty.deepCopy(); }
 
-        /** 读取cost_split_rate；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本拆分比率（cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostSplitRate() { return costSplitRate.deepCopy(); }
 
-        /** 读取output_rate；缺失/null和未知字段可由getSource区分。 */
+        /** 读取产出比例（output_rate）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOutputRate() { return outputRate.deepCopy(); }
 
-        /** 读取standard_qty_conversion_factor；缺失/null和未知字段可由getSource区分。 */
+        /** 读取标准数量换算系数（standard_qty_conversion_factor）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStandardQtyConversionFactor() { return standardQtyConversionFactor.deepCopy(); }
 
-        /** 读取closed_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期已完工标识（closed_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getClosedFlag() { return closedFlag.deepCopy(); }
 
-        /** 读取actual_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取实际开工日（actual_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getActualStartDate() { return actualStartDate.deepCopy(); }
 
-        /** 读取actual_complete_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取实际完工日（actual_complete_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getActualCompleteDate() { return actualCompleteDate.deepCopy(); }
 
-        /** 读取lower_level_wipeu_mqty_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取下阶在制参照投入材料数量标识（lower_level_wipeu_mqty_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLowerLevelWipeuMqtyFlag() { return lowerLevelWipeuMqtyFlag.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取cost_split_rate_lock_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本拆分比率锁定标识（cost_split_rate_lock_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostSplitRateLockFlag() { return costSplitRateLockFlag.deepCopy(); }
 
-        /** 读取dasi_opening_eu_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取拆件母件期初约当数量（dasi_opening_eu_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDasiOpeningEuQty() { return dasiOpeningEuQty.deepCopy(); }
 
-        /** 读取dasi_input_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取拆件母件本期投入数量（dasi_input_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDasiInputQty() { return dasiInputQty.deepCopy(); }
 
-        /** 读取dasi_ending_eu_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取拆件母件期末约当数量（dasi_ending_eu_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDasiEndingEuQty() { return dasiEndingEuQty.deepCopy(); }
 
-        /** 读取opening_in_process_cost_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初在制成本合计（opening_in_process_cost_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningInProcessCostTotal() { return openingInProcessCostTotal.deepCopy(); }
 
-        /** 读取comp_cost_amt_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主产品转出成本合计（comp_cost_amt_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompCostAmtTotal() { return compCostAmtTotal.deepCopy(); }
 
-        /** 读取current_period_input_cost_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期投入成本合计（current_period_input_cost_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodInputCostTotal() { return currentPeriodInputCostTotal.deepCopy(); }
 
-        /** 读取current_period_transfer_out_adjust_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期转出调整合计（current_period_transfer_out_adjust_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodTransferOutAdjustTotal() { return currentPeriodTransferOutAdjustTotal.deepCopy(); }
 
-        /** 读取current_period_multi_transfer_out_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期多产出转出合计（current_period_multi_transfer_out_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodMultiTransferOutTotal() { return currentPeriodMultiTransferOutTotal.deepCopy(); }
 
-        /** 读取ending_in_process_cost_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制成本合计（ending_in_process_cost_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessCostTotal() { return endingInProcessCostTotal.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取cost_doc_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本计算单单身（cost_doc_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataCostDocD> getCostDocDetail() { return costDocDetail; }
 
-        /** 读取cost_doc_disassembly；缺失/null和未知字段可由getSource区分。 */
+        /** 读取拆件工单成本拆分信息（cost_doc_disassembly）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataCostDocDisassembly> getCostDocDisassembly() { return costDocDisassembly; }
 
     }
@@ -432,7 +432,7 @@ public final class CostDocContract {
         @JsonProperty("opening_clwipeu_qty") private final JsonNode openingClwipeuQty;
         /** 期初下阶在制约量；外部字段opening_llwipeu_qty。 */
         @JsonProperty("opening_llwipeu_qty") private final JsonNode openingLlwipeuQty;
-        /** 期初在制成本 ；外部字段opening_in_process_cost。 */
+        /** 期初在制成本；外部字段opening_in_process_cost。 */
         @JsonProperty("opening_in_process_cost") private final JsonNode openingInProcessCost;
         /** 期初在制本阶成本；外部字段opening_current_in_process_cost。 */
         @JsonProperty("opening_current_in_process_cost") private final JsonNode openingCurrentInProcessCost;
@@ -462,7 +462,7 @@ public final class CostDocContract {
         @JsonProperty("current_period_multi_current_transfer_out_cost") private final JsonNode currentPeriodMultiCurrentTransferOutCost;
         /** 本期多产出下阶转出成本；外部字段current_period_multi_lower_transfer_out_cost。 */
         @JsonProperty("current_period_multi_lower_transfer_out_cost") private final JsonNode currentPeriodMultiLowerTransferOutCost;
-        /** 期末本阶在制约量锁定标识 ；外部字段ending_current_in_process_appr_qty_lock_flag。 */
+        /** 期末本阶在制约量锁定标识；外部字段ending_current_in_process_appr_qty_lock_flag。 */
         @JsonProperty("ending_current_in_process_appr_qty_lock_flag") private final JsonNode endingCurrentInProcessApprQtyLockFlag;
         /** 期末本阶在制约量；外部字段ending_current_in_process_appr_qty。 */
         @JsonProperty("ending_current_in_process_appr_qty") private final JsonNode endingCurrentInProcessApprQty;
@@ -543,118 +543,118 @@ public final class CostDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataCostDocD from(JsonNode node) { return new ReadResponseDataCostDocD(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取cost_element_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本要素编号（cost_element_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostElementNo() { return costElementNo.deepCopy(); }
 
-        /** 读取cost_element_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本要素名称（cost_element_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostElementName() { return costElementName.deepCopy(); }
 
-        /** 读取cost_element_category；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本要素类别（cost_element_category）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostElementCategory() { return costElementCategory.deepCopy(); }
 
-        /** 读取opening_clwipeu_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初本阶在制约量（opening_clwipeu_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningClwipeuQty() { return openingClwipeuQty.deepCopy(); }
 
-        /** 读取opening_llwipeu_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初下阶在制约量（opening_llwipeu_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningLlwipeuQty() { return openingLlwipeuQty.deepCopy(); }
 
-        /** 读取opening_in_process_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初在制成本（opening_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningInProcessCost() { return openingInProcessCost.deepCopy(); }
 
-        /** 读取opening_current_in_process_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初在制本阶成本（opening_current_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningCurrentInProcessCost() { return openingCurrentInProcessCost.deepCopy(); }
 
-        /** 读取opening_lower_in_process_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初在制下阶成本（opening_lower_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningLowerInProcessCost() { return openingLowerInProcessCost.deepCopy(); }
 
-        /** 读取current_period_input_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期投入成本（current_period_input_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodInputCost() { return currentPeriodInputCost.deepCopy(); }
 
-        /** 读取current_period_current_input_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期本阶投入成本（current_period_current_input_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodCurrentInputCost() { return currentPeriodCurrentInputCost.deepCopy(); }
 
-        /** 读取current_period_lower_input_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期下阶投入成本（current_period_lower_input_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodLowerInputCost() { return currentPeriodLowerInputCost.deepCopy(); }
 
-        /** 读取current_period_transfer_out_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期转出成本（current_period_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodTransferOutCost() { return currentPeriodTransferOutCost.deepCopy(); }
 
-        /** 读取current_period_current_transfer_out_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期本阶转出成本（current_period_current_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodCurrentTransferOutCost() { return currentPeriodCurrentTransferOutCost.deepCopy(); }
 
-        /** 读取current_period_lower_transfer_out_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期下阶转出成本（current_period_lower_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodLowerTransferOutCost() { return currentPeriodLowerTransferOutCost.deepCopy(); }
 
-        /** 读取current_period_transfer_out_cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期转出成本调整金额（current_period_transfer_out_cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodTransferOutCostAmt() { return currentPeriodTransferOutCostAmt.deepCopy(); }
 
-        /** 读取current_period_current_transfer_out_cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期本阶转出成本调整金额（current_period_current_transfer_out_cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodCurrentTransferOutCostAmt() { return currentPeriodCurrentTransferOutCostAmt.deepCopy(); }
 
-        /** 读取current_period_lowerl_transfer_out_cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期下阶转出成本调整金额（current_period_lowerl_transfer_out_cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodLowerlTransferOutCostAmt() { return currentPeriodLowerlTransferOutCostAmt.deepCopy(); }
 
-        /** 读取current_period_multi_transfer_out_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期多产出转出成本（current_period_multi_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodMultiTransferOutCost() { return currentPeriodMultiTransferOutCost.deepCopy(); }
 
-        /** 读取current_period_multi_current_transfer_out_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期多产出本阶转出成本（current_period_multi_current_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodMultiCurrentTransferOutCost() { return currentPeriodMultiCurrentTransferOutCost.deepCopy(); }
 
-        /** 读取current_period_multi_lower_transfer_out_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取本期多产出下阶转出成本（current_period_multi_lower_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrentPeriodMultiLowerTransferOutCost() { return currentPeriodMultiLowerTransferOutCost.deepCopy(); }
 
-        /** 读取ending_current_in_process_appr_qty_lock_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末本阶在制约量锁定标识（ending_current_in_process_appr_qty_lock_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingCurrentInProcessApprQtyLockFlag() { return endingCurrentInProcessApprQtyLockFlag.deepCopy(); }
 
-        /** 读取ending_current_in_process_appr_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末本阶在制约量（ending_current_in_process_appr_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingCurrentInProcessApprQty() { return endingCurrentInProcessApprQty.deepCopy(); }
 
-        /** 读取ending_lower_in_process_appr_qty_lock_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末下阶在制约量锁定标识（ending_lower_in_process_appr_qty_lock_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingLowerInProcessApprQtyLockFlag() { return endingLowerInProcessApprQtyLockFlag.deepCopy(); }
 
-        /** 读取ending_lower_in_process_appr_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末下阶在制约量（ending_lower_in_process_appr_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingLowerInProcessApprQty() { return endingLowerInProcessApprQty.deepCopy(); }
 
-        /** 读取ending_in_process_cost_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制成本合计（ending_in_process_cost_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessCostTotal() { return endingInProcessCostTotal.deepCopy(); }
 
-        /** 读取ending_in_process_current_cost_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制本阶成本合计（ending_in_process_current_cost_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessCurrentCostTotal() { return endingInProcessCurrentCostTotal.deepCopy(); }
 
-        /** 读取ending_in_process_lower_cost_total；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制下阶成本合计（ending_in_process_lower_cost_total）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessLowerCostTotal() { return endingInProcessLowerCostTotal.deepCopy(); }
 
-        /** 读取ending_in_process_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制成本（ending_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessCost() { return endingInProcessCost.deepCopy(); }
 
-        /** 读取ending_in_process_current_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制本阶成本（ending_in_process_current_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessCurrentCost() { return endingInProcessCurrentCost.deepCopy(); }
 
-        /** 读取ending_in_process_lower_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末在制下阶成本（ending_in_process_lower_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingInProcessLowerCost() { return endingInProcessLowerCost.deepCopy(); }
 
-        /** 读取ending_multi_in_process_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末多产出在制成本（ending_multi_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingMultiInProcessCost() { return endingMultiInProcessCost.deepCopy(); }
 
-        /** 读取ending_multi_in_process_current_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末多产出在制本阶成本（ending_multi_in_process_current_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingMultiInProcessCurrentCost() { return endingMultiInProcessCurrentCost.deepCopy(); }
 
-        /** 读取ending_multi_in_process_lower_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期末多产出在制下阶成本（ending_multi_in_process_lower_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndingMultiInProcessLowerCost() { return endingMultiInProcessLowerCost.deepCopy(); }
 
-        /** 读取adjustment_cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取调整单成本金额（adjustment_cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAdjustmentCostAmt() { return adjustmentCostAmt.deepCopy(); }
 
-        /** 读取adjustment_current_cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取调整单本阶成本金额（adjustment_current_cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAdjustmentCurrentCostAmt() { return adjustmentCurrentCostAmt.deepCopy(); }
 
-        /** 读取adjustment_lower_cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取调整单下阶成本金额（adjustment_lower_cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAdjustmentLowerCostAmt() { return adjustmentLowerCostAmt.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }
@@ -723,55 +723,55 @@ public final class CostDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataCostDocDisassembly from(JsonNode node) { return new ReadResponseDataCostDocDisassembly(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取output_item_cost_doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取产出品号成本单（output_item_cost_doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOutputItemCostDocNo() { return outputItemCostDocNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取产出品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取item_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
 
-        /** 读取production_stock_in_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取生产入库（production_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getProductionStockInQty() { return productionStockInQty.deepCopy(); }
 
-        /** 读取outsourcing_stock_in_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取委外入库（outsourcing_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOutsourcingStockInQty() { return outsourcingStockInQty.deepCopy(); }
 
-        /** 读取scrap_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getScrapQty() { return scrapQty.deepCopy(); }
 
-        /** 读取damage_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDamageQty() { return damageQty.deepCopy(); }
 
-        /** 读取default_unit_cost_split_rate；缺失/null和未知字段可由getSource区分。 */
+        /** 读取默认单位成本拆分比率（default_unit_cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDefaultUnitCostSplitRate() { return defaultUnitCostSplitRate.deepCopy(); }
 
-        /** 读取unit_cost_split_rate；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位成本拆分比率（unit_cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitCostSplitRate() { return unitCostSplitRate.deepCopy(); }
 
-        /** 读取cost_split_rate；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本拆分比率（cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostSplitRate() { return costSplitRate.deepCopy(); }
 
-        /** 读取cost_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本金额（cost_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostAmt() { return costAmt.deepCopy(); }
 
-        /** 读取unit_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位成本（unit_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitCost() { return unitCost.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }

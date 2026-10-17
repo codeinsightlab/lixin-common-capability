@@ -39,51 +39,51 @@ public final class TaxContract {
     public static final class CreateData {
         /** 税区编号；外部字段tax_area_no。 */
         @JsonProperty("tax_area_no") private JsonNode taxAreaNo;
-        /** 读取tax_area_no；null表示未提供。 */
+        /** 读取税区编号（tax_area_no）；null表示未提供。 */
         public JsonNode getTaxAreaNo() { return copy(taxAreaNo); }
-        /** 设置tax_area_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税区编号（tax_area_no）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxAreaNo(JsonNode value) { taxAreaNo = copy(value); }
 
         /** 税种名称；外部字段tax_name。 */
         @JsonProperty("tax_name") private JsonNode taxName;
-        /** 读取tax_name；null表示未提供。 */
+        /** 读取税种名称（tax_name）；null表示未提供。 */
         public JsonNode getTaxName() { return copy(taxName); }
-        /** 设置tax_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税种名称（tax_name）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxName(JsonNode value) { taxName = copy(value); }
 
         /** 课税类别；外部字段tax_type。 */
         @JsonProperty("tax_type") private JsonNode taxType;
-        /** 读取tax_type；null表示未提供。 */
+        /** 读取课税类别（tax_type）；null表示未提供。 */
         public JsonNode getTaxType() { return copy(taxType); }
-        /** 设置tax_type；不做未获证实的类型转换或默认值填充。 */
+        /** 设置课税类别（tax_type）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxType(JsonNode value) { taxType = copy(value); }
 
         /** 税率；外部字段tax_rate。 */
         @JsonProperty("tax_rate") private JsonNode taxRate;
-        /** 读取tax_rate；null表示未提供。 */
+        /** 读取税率（tax_rate）；null表示未提供。 */
         public JsonNode getTaxRate() { return copy(taxRate); }
-        /** 设置tax_rate；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税率（tax_rate）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxRate(JsonNode value) { taxRate = copy(value); }
 
         /** VAT标识；外部字段vat_flag。 */
         @JsonProperty("vat_flag") private JsonNode vatFlag;
-        /** 读取vat_flag；null表示未提供。 */
+        /** 读取VAT标识（vat_flag）；null表示未提供。 */
         public JsonNode getVatFlag() { return copy(vatFlag); }
-        /** 设置vat_flag；不做未获证实的类型转换或默认值填充。 */
+        /** 设置VAT标识（vat_flag）；不做未获证实的类型转换或默认值填充。 */
         public void setVatFlag(JsonNode value) { vatFlag = copy(value); }
 
         /** 计税方式；外部字段tax_calculation_method。 */
         @JsonProperty("tax_calculation_method") private JsonNode taxCalculationMethod;
-        /** 读取tax_calculation_method；null表示未提供。 */
+        /** 读取计税方式（tax_calculation_method）；null表示未提供。 */
         public JsonNode getTaxCalculationMethod() { return copy(taxCalculationMethod); }
-        /** 设置tax_calculation_method；不做未获证实的类型转换或默认值填充。 */
+        /** 设置计税方式（tax_calculation_method）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxCalculationMethod(JsonNode value) { taxCalculationMethod = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -104,7 +104,7 @@ public final class TaxContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取tax_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTaxNo() { return taxNo.deepCopy(); }
 
     }
@@ -127,58 +127,58 @@ public final class TaxContract {
     public static final class UpdateData {
         /** 税区编号；外部字段tax_area_no。 */
         @JsonProperty("tax_area_no") private JsonNode taxAreaNo;
-        /** 读取tax_area_no；null表示未提供。 */
+        /** 读取税区编号（tax_area_no）；null表示未提供。 */
         public JsonNode getTaxAreaNo() { return copy(taxAreaNo); }
-        /** 设置tax_area_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税区编号（tax_area_no）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxAreaNo(JsonNode value) { taxAreaNo = copy(value); }
 
         /** 税种名称；外部字段tax_name。 */
         @JsonProperty("tax_name") private JsonNode taxName;
-        /** 读取tax_name；null表示未提供。 */
+        /** 读取税种名称（tax_name）；null表示未提供。 */
         public JsonNode getTaxName() { return copy(taxName); }
-        /** 设置tax_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税种名称（tax_name）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxName(JsonNode value) { taxName = copy(value); }
 
         /** 课税类别；外部字段tax_type。 */
         @JsonProperty("tax_type") private JsonNode taxType;
-        /** 读取tax_type；null表示未提供。 */
+        /** 读取课税类别（tax_type）；null表示未提供。 */
         public JsonNode getTaxType() { return copy(taxType); }
-        /** 设置tax_type；不做未获证实的类型转换或默认值填充。 */
+        /** 设置课税类别（tax_type）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxType(JsonNode value) { taxType = copy(value); }
 
         /** 税率；外部字段tax_rate。 */
         @JsonProperty("tax_rate") private JsonNode taxRate;
-        /** 读取tax_rate；null表示未提供。 */
+        /** 读取税率（tax_rate）；null表示未提供。 */
         public JsonNode getTaxRate() { return copy(taxRate); }
-        /** 设置tax_rate；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税率（tax_rate）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxRate(JsonNode value) { taxRate = copy(value); }
 
         /** VAT标识；外部字段vat_flag。 */
         @JsonProperty("vat_flag") private JsonNode vatFlag;
-        /** 读取vat_flag；null表示未提供。 */
+        /** 读取VAT标识（vat_flag）；null表示未提供。 */
         public JsonNode getVatFlag() { return copy(vatFlag); }
-        /** 设置vat_flag；不做未获证实的类型转换或默认值填充。 */
+        /** 设置VAT标识（vat_flag）；不做未获证实的类型转换或默认值填充。 */
         public void setVatFlag(JsonNode value) { vatFlag = copy(value); }
 
         /** 计税方式；外部字段tax_calculation_method。 */
         @JsonProperty("tax_calculation_method") private JsonNode taxCalculationMethod;
-        /** 读取tax_calculation_method；null表示未提供。 */
+        /** 读取计税方式（tax_calculation_method）；null表示未提供。 */
         public JsonNode getTaxCalculationMethod() { return copy(taxCalculationMethod); }
-        /** 设置tax_calculation_method；不做未获证实的类型转换或默认值填充。 */
+        /** 设置计税方式（tax_calculation_method）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxCalculationMethod(JsonNode value) { taxCalculationMethod = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 税种编号；外部字段tax_no。 */
         @JsonProperty("tax_no") private JsonNode taxNo;
-        /** 读取tax_no；null表示未提供。 */
+        /** 读取税种编号（tax_no）；null表示未提供。 */
         public JsonNode getTaxNo() { return copy(taxNo); }
-        /** 设置tax_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
         public void setTaxNo(JsonNode value) { taxNo = copy(value); }
 
     }
@@ -199,7 +199,7 @@ public final class TaxContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取tax_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTaxNo() { return taxNo.deepCopy(); }
 
     }

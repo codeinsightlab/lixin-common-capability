@@ -89,73 +89,73 @@ public final class TaxMatrixQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static TaxMatrixQueryRow from(JsonNode node) { return new TaxMatrixQueryRow(node); }
 
-    /** 读取tax_area_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税区编号（tax_area_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxAreaNo() { return taxAreaNo.deepCopy(); }
 
-    /** 读取tax_area_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税区名称（tax_area_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxAreaName() { return taxAreaName.deepCopy(); }
 
-    /** 读取item_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取存货/服务税分类编号（item_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemTaxClassificationNo() { return itemTaxClassificationNo.deepCopy(); }
 
-    /** 读取item_tax_classification_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取存货/服务税分类名称（item_tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemTaxClassificationName() { return itemTaxClassificationName.deepCopy(); }
 
-    /** 读取cs_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取客户/供应商税分类编号（cs_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCsTaxClassificationNo() { return csTaxClassificationNo.deepCopy(); }
 
-    /** 读取cs_tax_classification_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取客户/供应商税分类名称（cs_tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCsTaxClassificationName() { return csTaxClassificationName.deepCopy(); }
 
-    /** 读取tax_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxNo() { return taxNo.deepCopy(); }
 
-    /** 读取tax_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxName() { return taxName.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取tax_rate；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
 
 }

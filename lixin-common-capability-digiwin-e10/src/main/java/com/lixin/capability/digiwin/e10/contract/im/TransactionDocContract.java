@@ -39,9 +39,9 @@ public final class TransactionDocContract {
     public static final class ConfirmKey {
         /** 单号；外部字段DOC_NO。 */
         @JsonProperty("DOC_NO") private JsonNode docNo;
-        /** 读取DOC_NO；null表示未提供。 */
+        /** 读取单号（DOC_NO）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
     }
@@ -62,7 +62,7 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ConfirmResponseData from(JsonNode node) { return new ConfirmResponseData(node); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     }
@@ -85,9 +85,9 @@ public final class TransactionDocContract {
     public static final class DisConfirmKey {
         /** 单号；外部字段DOC_NO。 */
         @JsonProperty("DOC_NO") private JsonNode docNo;
-        /** 读取DOC_NO；null表示未提供。 */
+        /** 读取单号（DOC_NO）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
     }
@@ -108,7 +108,7 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DisConfirmResponseData from(JsonNode node) { return new DisConfirmResponseData(node); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     }
@@ -131,9 +131,9 @@ public final class TransactionDocContract {
     public static final class DeleteKey {
         /** 单号；外部字段DOC_NO。 */
         @JsonProperty("DOC_NO") private JsonNode docNo;
-        /** 读取DOC_NO；null表示未提供。 */
+        /** 读取单号（DOC_NO）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
     }
@@ -154,7 +154,7 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     }
@@ -177,9 +177,9 @@ public final class TransactionDocContract {
     public static final class VoidKey {
         /** 单号；外部字段DOC_NO。 */
         @JsonProperty("DOC_NO") private JsonNode docNo;
-        /** 读取DOC_NO；null表示未提供。 */
+        /** 读取单号（DOC_NO）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
     }
@@ -200,7 +200,7 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static VoidResponseData from(JsonNode node) { return new VoidResponseData(node); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     }
@@ -223,9 +223,9 @@ public final class TransactionDocContract {
     public static final class ReadKey {
         /** 单号；外部字段DOC_NO。 */
         @JsonProperty("DOC_NO") private JsonNode docNo;
-        /** 读取DOC_NO；null表示未提供。 */
+        /** 读取单号（DOC_NO）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置DOC_NO；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
     }
@@ -417,178 +417,178 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-        /** 读取doc_type_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
-        /** 读取doc_type_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
-        /** 读取category；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据性质（category）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCategory() { return category.deepCopy(); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
-        /** 读取limit_warehouse_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取限用仓库编号（limit_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLimitWarehouseNo() { return limitWarehouseNo.deepCopy(); }
 
-        /** 读取limit_warehouse_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取限用仓库名称（limit_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLimitWarehouseName() { return limitWarehouseName.deepCopy(); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
-        /** 读取employee_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取人员姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
 
-        /** 读取department_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
 
-        /** 读取department_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
 
-        /** 读取doc_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocDate() { return docDate.deepCopy(); }
 
-        /** 读取trade_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取交易日期（trade_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTradeDate() { return tradeDate.deepCopy(); }
 
-        /** 读取number_of_pieces；缺失/null和未知字段可由getSource区分。 */
+        /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getNumberOfPieces() { return numberOfPieces.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取transaction_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取交易类别（transaction_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransactionType() { return transactionType.deepCopy(); }
 
-        /** 读取is_generate_org_ledger_entry；缺失/null和未知字段可由getSource区分。 */
+        /** 读取已生成运营账簿分录（is_generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry.deepCopy(); }
 
-        /** 读取org_ledger_entry_lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取运营账簿分录批号（org_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOrgLedgerEntryLotNo() { return orgLedgerEntryLotNo.deepCopy(); }
 
-        /** 读取is_generate_manage_ledger_entry；缺失/null和未知字段可由getSource区分。 */
+        /** 读取已生成管理账簿分录（is_generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry.deepCopy(); }
 
-        /** 读取manage_ledger_entry_lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取管理账簿分录批号（manage_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getManageLedgerEntryLotNo() { return manageLedgerEntryLotNo.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取total_business_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务数量合计（total_business_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTotalBusinessQty() { return totalBusinessQty.deepCopy(); }
 
-        /** 读取company_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司编号（company_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompanyNo() { return companyNo.deepCopy(); }
 
-        /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-        /** 读取limit_plant_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取限用工厂/储运编号（limit_plant_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLimitPlantNo() { return limitPlantNo.deepCopy(); }
 
-        /** 读取limit_plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取限用工厂/储运名称（limit_plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLimitPlantName() { return limitPlantName.deepCopy(); }
 
-        /** 读取ppv_routing_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工艺委外价差调整（ppv_routing_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPpvRoutingIndicator() { return ppvRoutingIndicator.deepCopy(); }
 
-        /** 读取post_gl_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取需生成分录（post_gl_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPostGlIndicator() { return postGlIndicator.deepCopy(); }
 
-        /** 读取opening_account；缺失/null和未知字段可由getSource区分。 */
+        /** 读取期初开账（opening_account）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOpeningAccount() { return openingAccount.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取stock_in_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存交易单单身（stock_in_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataTransactionDocD> getStockInDetail() { return stockInDetail; }
 
     }
@@ -804,202 +804,202 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataTransactionDocD from(JsonNode node) { return new ReadResponseDataTransactionDocD(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取item_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
 
-        /** 读取warehouse_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
 
-        /** 读取warehouse_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
 
-        /** 读取storage_spaces_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
 
-        /** 读取storage_spaces_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
 
-        /** 读取lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLotNo() { return lotNo.deepCopy(); }
 
-        /** 读取lot_description；缺失/null和未知字段可由getSource区分。 */
+        /** 读取批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
 
-        /** 读取effective_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
 
-        /** 读取effective_deadline；缺失/null和未知字段可由getSource区分。 */
+        /** 读取有效截止日期（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
 
-        /** 读取business_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessQty() { return businessQty.deepCopy(); }
 
-        /** 读取business_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
 
-        /** 读取business_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
 
-        /** 读取project_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getProjectNo() { return projectNo.deepCopy(); }
 
-        /** 读取project_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getProjectName() { return projectName.deepCopy(); }
 
-        /** 读取inventory_unit_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位数量（inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInventoryUnitQty() { return inventoryUnitQty.deepCopy(); }
 
-        /** 读取second_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSecondQty() { return secondQty.deepCopy(); }
 
-        /** 读取unit_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位成本（unit_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitCost() { return unitCost.deepCopy(); }
 
-        /** 读取cost_amount；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本金额（cost_amount）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostAmount() { return costAmount.deepCopy(); }
 
-        /** 读取number_of_pieces；缺失/null和未知字段可由getSource区分。 */
+        /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getNumberOfPieces() { return numberOfPieces.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取sn_collect_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序列号已采集量（sn_collect_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSnCollectQty() { return snCollectQty.deepCopy(); }
 
-        /** 读取sn_collect_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序列号检核码（sn_collect_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSnCollectStatus() { return snCollectStatus.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取来源单据（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取source_doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
 
-        /** 读取source_doc_seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceDocSeq() { return sourceDocSeq.deepCopy(); }
 
-        /** 读取source_sub_doc_seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取来源次序号（source_sub_doc_seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceSubDocSeq() { return sourceSubDocSeq.deepCopy(); }
 
-        /** 读取engineering_code；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工程码（engineering_code）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEngineeringCode() { return engineeringCode.deepCopy(); }
 
-        /** 读取graph_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGraphNo() { return graphNo.deepCopy(); }
 
-        /** 读取inv_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvUnitNo() { return invUnitNo.deepCopy(); }
 
-        /** 读取inv_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位名称（inv_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvUnitName() { return invUnitName.deepCopy(); }
 
-        /** 读取second_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取第二单位编号（second_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSecondUnitNo() { return secondUnitNo.deepCopy(); }
 
-        /** 读取second_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取第二单位名称（second_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSecondUnitName() { return secondUnitName.deepCopy(); }
 
-        /** 读取trans_object_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取交易对象类型（trans_object_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransObjectType() { return transObjectType.deepCopy(); }
 
-        /** 读取trans_object_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取交易对象编号（trans_object_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransObjectNo() { return transObjectNo.deepCopy(); }
 
-        /** 读取trans_object_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取交易对象名称（trans_object_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransObjectName() { return transObjectName.deepCopy(); }
 
-        /** 读取plant_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantNo() { return plantNo.deepCopy(); }
 
-        /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-        /** 读取cost_adjust_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本调整类型（cost_adjust_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostAdjustType() { return costAdjustType.deepCopy(); }
 
-        /** 读取post_gl_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取需生成分录（post_gl_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPostGlIndicator() { return postGlIndicator.deepCopy(); }
 
-        /** 读取reference_source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取参考源单（reference_source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getReferenceSourceTypeKey() { return referenceSourceTypeKey.deepCopy(); }
 
-        /** 读取reference_source_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取参考单号（reference_source_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getReferenceSourceNo() { return referenceSourceNo.deepCopy(); }
 
-        /** 读取reference_source_seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取参考序号（reference_source_seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getReferenceSourceSeq() { return referenceSourceSeq.deepCopy(); }
 
-        /** 读取transfer_asset_source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取转资源单（transfer_asset_source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransferAssetSourceTypeKey() { return transferAssetSourceTypeKey.deepCopy(); }
 
-        /** 读取transfer_asset_source_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取转资单号（transfer_asset_source_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransferAssetSourceNo() { return transferAssetSourceNo.deepCopy(); }
 
-        /** 读取transfer_asset_source_seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取转资序号（transfer_asset_source_seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransferAssetSourceSeq() { return transferAssetSourceSeq.deepCopy(); }
 
-        /** 读取transfer_asset_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取转资状态（transfer_asset_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransferAssetStatus() { return transferAssetStatus.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取stock_in_sd；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存交易单成本明细（stock_in_sd）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataTransactionDocDTransactionDocSd> getStockInSd() { return stockInSd; }
 
     }
@@ -1035,22 +1035,22 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataTransactionDocDTransactionDocSd from(JsonNode node) { return new ReadResponseDataTransactionDocDTransactionDocSd(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取unit_cost；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位成本（unit_cost）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitCost() { return unitCost.deepCopy(); }
 
-        /** 读取cost_amount；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本金额（cost_amount）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostAmount() { return costAmount.deepCopy(); }
 
-        /** 读取cost_element_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本要素编号（cost_element_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostElementNo() { return costElementNo.deepCopy(); }
 
-        /** 读取cost_element_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取成本要素名称（cost_element_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCostElementName() { return costElementName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }
@@ -1073,58 +1073,58 @@ public final class TransactionDocContract {
     public static final class CreateData {
         /** 营运据点编号；外部字段om_site_id。 */
         @JsonProperty("om_site_id") private JsonNode omSiteId;
-        /** 读取om_site_id；null表示未提供。 */
+        /** 读取营运据点编号（om_site_id）；null表示未提供。 */
         public JsonNode getOmSiteId() { return copy(omSiteId); }
-        /** 设置om_site_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmSiteId(JsonNode value) { omSiteId = copy(value); }
 
         /** 单据类型编号；外部字段doc_type_no。 */
         @JsonProperty("doc_type_no") private JsonNode docTypeNo;
-        /** 读取doc_type_no；null表示未提供。 */
+        /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
         public JsonNode getDocTypeNo() { return copy(docTypeNo); }
-        /** 设置doc_type_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDocTypeNo(JsonNode value) { docTypeNo = copy(value); }
 
         /** 单据日期；外部字段doc_date。 */
         @JsonProperty("doc_date") private JsonNode docDate;
-        /** 读取doc_date；null表示未提供。 */
+        /** 读取单据日期（doc_date）；null表示未提供。 */
         public JsonNode getDocDate() { return copy(docDate); }
-        /** 设置doc_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单据日期（doc_date）；不做未获证实的类型转换或默认值填充。 */
         public void setDocDate(JsonNode value) { docDate = copy(value); }
 
         /** 限用仓库编号；外部字段limit_warehouse_no。 */
         @JsonProperty("limit_warehouse_no") private JsonNode limitWarehouseNo;
-        /** 读取limit_warehouse_no；null表示未提供。 */
+        /** 读取限用仓库编号（limit_warehouse_no）；null表示未提供。 */
         public JsonNode getLimitWarehouseNo() { return copy(limitWarehouseNo); }
-        /** 设置limit_warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置限用仓库编号（limit_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setLimitWarehouseNo(JsonNode value) { limitWarehouseNo = copy(value); }
 
         /** 人员编号；外部字段employee_no。 */
         @JsonProperty("employee_no") private JsonNode employeeNo;
-        /** 读取employee_no；null表示未提供。 */
+        /** 读取人员编号（employee_no）；null表示未提供。 */
         public JsonNode getEmployeeNo() { return copy(employeeNo); }
-        /** 设置employee_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置人员编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeNo(JsonNode value) { employeeNo = copy(value); }
 
         /** 部门编号；外部字段department_no。 */
         @JsonProperty("department_no") private JsonNode departmentNo;
-        /** 读取department_no；null表示未提供。 */
+        /** 读取部门编号（department_no）；null表示未提供。 */
         public JsonNode getDepartmentNo() { return copy(departmentNo); }
-        /** 设置department_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置部门编号（department_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDepartmentNo(JsonNode value) { departmentNo = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 库存交易单单身；外部字段stock_in_detail。 */
         @JsonProperty("stock_in_detail") private List<CreateDataTransactionDocD> stockInDetail;
-        /** 读取stock_in_detail；null表示未提供。 */
+        /** 读取库存交易单单身（stock_in_detail）；null表示未提供。 */
         public List<CreateDataTransactionDocD> getStockInDetail() { return (stockInDetail == null ? null : Collections.unmodifiableList(stockInDetail)); }
-        /** 设置stock_in_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置库存交易单单身（stock_in_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setStockInDetail(List<CreateDataTransactionDocD> value) { stockInDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -1136,107 +1136,107 @@ public final class TransactionDocContract {
     public static final class CreateDataTransactionDocD {
         /** 品号；外部字段item_no。 */
         @JsonProperty("item_no") private JsonNode itemNo;
-        /** 读取item_no；null表示未提供。 */
+        /** 读取品号（item_no）；null表示未提供。 */
         public JsonNode getItemNo() { return copy(itemNo); }
-        /** 设置item_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemNo(JsonNode value) { itemNo = copy(value); }
 
         /** 特征码；外部字段item_feature_no。 */
         @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
-        /** 读取item_feature_no；null表示未提供。 */
+        /** 读取特征码（item_feature_no）；null表示未提供。 */
         public JsonNode getItemFeatureNo() { return copy(itemFeatureNo); }
-        /** 设置item_feature_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureNo(JsonNode value) { itemFeatureNo = copy(value); }
 
         /** 业务数量；外部字段business_qty。 */
         @JsonProperty("business_qty") private JsonNode businessQty;
-        /** 读取business_qty；null表示未提供。 */
+        /** 读取业务数量（business_qty）；null表示未提供。 */
         public JsonNode getBusinessQty() { return copy(businessQty); }
-        /** 设置business_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置业务数量（business_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setBusinessQty(JsonNode value) { businessQty = copy(value); }
 
         /** 仓库编号；外部字段warehouse_no。 */
         @JsonProperty("warehouse_no") private JsonNode warehouseNo;
-        /** 读取warehouse_no；null表示未提供。 */
+        /** 读取仓库编号（warehouse_no）；null表示未提供。 */
         public JsonNode getWarehouseNo() { return copy(warehouseNo); }
-        /** 设置warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置仓库编号（warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setWarehouseNo(JsonNode value) { warehouseNo = copy(value); }
 
         /** 库位编号；外部字段storage_spaces_no。 */
         @JsonProperty("storage_spaces_no") private JsonNode storageSpacesNo;
-        /** 读取storage_spaces_no；null表示未提供。 */
+        /** 读取库位编号（storage_spaces_no）；null表示未提供。 */
         public JsonNode getStorageSpacesNo() { return copy(storageSpacesNo); }
-        /** 设置storage_spaces_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置库位编号（storage_spaces_no）；不做未获证实的类型转换或默认值填充。 */
         public void setStorageSpacesNo(JsonNode value) { storageSpacesNo = copy(value); }
 
         /** 批号；外部字段lot_no。 */
         @JsonProperty("lot_no") private JsonNode lotNo;
-        /** 读取lot_no；null表示未提供。 */
+        /** 读取批号（lot_no）；null表示未提供。 */
         public JsonNode getLotNo() { return copy(lotNo); }
-        /** 设置lot_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置批号（lot_no）；不做未获证实的类型转换或默认值填充。 */
         public void setLotNo(JsonNode value) { lotNo = copy(value); }
 
         /** 业务单位编号；外部字段business_unit_no。 */
         @JsonProperty("business_unit_no") private JsonNode businessUnitNo;
-        /** 读取business_unit_no；null表示未提供。 */
+        /** 读取业务单位编号（business_unit_no）；null表示未提供。 */
         public JsonNode getBusinessUnitNo() { return copy(businessUnitNo); }
-        /** 设置business_unit_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置业务单位编号（business_unit_no）；不做未获证实的类型转换或默认值填充。 */
         public void setBusinessUnitNo(JsonNode value) { businessUnitNo = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 项目编号；外部字段project_no。 */
         @JsonProperty("project_no") private JsonNode projectNo;
-        /** 读取project_no；null表示未提供。 */
+        /** 读取项目编号（project_no）；null表示未提供。 */
         public JsonNode getProjectNo() { return copy(projectNo); }
-        /** 设置project_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
         public void setProjectNo(JsonNode value) { projectNo = copy(value); }
 
         /** 来源单据；外部字段source_type_key。 */
         @JsonProperty("source_type_key") private JsonNode sourceTypeKey;
-        /** 读取source_type_key；null表示未提供。 */
+        /** 读取来源单据（source_type_key）；null表示未提供。 */
         public JsonNode getSourceTypeKey() { return copy(sourceTypeKey); }
-        /** 设置source_type_key；不做未获证实的类型转换或默认值填充。 */
+        /** 设置来源单据（source_type_key）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceTypeKey(JsonNode value) { sourceTypeKey = copy(value); }
 
         /** 来源单号；外部字段source_doc_no。 */
         @JsonProperty("source_doc_no") private JsonNode sourceDocNo;
-        /** 读取source_doc_no；null表示未提供。 */
+        /** 读取来源单号（source_doc_no）；null表示未提供。 */
         public JsonNode getSourceDocNo() { return copy(sourceDocNo); }
-        /** 设置source_doc_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置来源单号（source_doc_no）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceDocNo(JsonNode value) { sourceDocNo = copy(value); }
 
         /** 来源序号；外部字段source_doc_seq。 */
         @JsonProperty("source_doc_seq") private JsonNode sourceDocSeq;
-        /** 读取source_doc_seq；null表示未提供。 */
+        /** 读取来源序号（source_doc_seq）；null表示未提供。 */
         public JsonNode getSourceDocSeq() { return copy(sourceDocSeq); }
-        /** 设置source_doc_seq；不做未获证实的类型转换或默认值填充。 */
+        /** 设置来源序号（source_doc_seq）；不做未获证实的类型转换或默认值填充。 */
         public void setSourceDocSeq(JsonNode value) { sourceDocSeq = copy(value); }
 
         /** 第二数量；外部字段second_qty。 */
         @JsonProperty("second_qty") private JsonNode secondQty;
-        /** 读取second_qty；null表示未提供。 */
+        /** 读取第二数量（second_qty）；null表示未提供。 */
         public JsonNode getSecondQty() { return copy(secondQty); }
-        /** 设置second_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置第二数量（second_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setSecondQty(JsonNode value) { secondQty = copy(value); }
 
         /** 单位成本；外部字段unit_cost。 */
         @JsonProperty("unit_cost") private JsonNode unitCost;
-        /** 读取unit_cost；null表示未提供。 */
+        /** 读取单位成本（unit_cost）；null表示未提供。 */
         public JsonNode getUnitCost() { return copy(unitCost); }
-        /** 设置unit_cost；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单位成本（unit_cost）；不做未获证实的类型转换或默认值填充。 */
         public void setUnitCost(JsonNode value) { unitCost = copy(value); }
 
         /** 成本金额；外部字段cost_amount。 */
         @JsonProperty("cost_amount") private JsonNode costAmount;
-        /** 读取cost_amount；null表示未提供。 */
+        /** 读取成本金额（cost_amount）；null表示未提供。 */
         public JsonNode getCostAmount() { return copy(costAmount); }
-        /** 设置cost_amount；不做未获证实的类型转换或默认值填充。 */
+        /** 设置成本金额（cost_amount）；不做未获证实的类型转换或默认值填充。 */
         public void setCostAmount(JsonNode value) { costAmount = copy(value); }
 
     }
@@ -1257,7 +1257,7 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     }
@@ -1280,16 +1280,16 @@ public final class TransactionDocContract {
     public static final class UpdateData {
         /** 单号；外部字段doc_no。 */
         @JsonProperty("doc_no") private JsonNode docNo;
-        /** 读取doc_no；null表示未提供。 */
+        /** 读取单号（doc_no）；null表示未提供。 */
         public JsonNode getDocNo() { return copy(docNo); }
-        /** 设置doc_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单号（doc_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDocNo(JsonNode value) { docNo = copy(value); }
 
         /** 库存交易单单身；外部字段stock_in_detail。 */
         @JsonProperty("stock_in_detail") private List<UpdateDataTransactionDocD> stockInDetail;
-        /** 读取stock_in_detail；null表示未提供。 */
+        /** 读取库存交易单单身（stock_in_detail）；null表示未提供。 */
         public List<UpdateDataTransactionDocD> getStockInDetail() { return (stockInDetail == null ? null : Collections.unmodifiableList(stockInDetail)); }
-        /** 设置stock_in_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置库存交易单单身（stock_in_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setStockInDetail(List<UpdateDataTransactionDocD> value) { stockInDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -1301,16 +1301,16 @@ public final class TransactionDocContract {
     public static final class UpdateDataTransactionDocD {
         /** 业务数量；外部字段business_qty。 */
         @JsonProperty("business_qty") private JsonNode businessQty;
-        /** 读取business_qty；null表示未提供。 */
+        /** 读取业务数量（business_qty）；null表示未提供。 */
         public JsonNode getBusinessQty() { return copy(businessQty); }
-        /** 设置business_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置业务数量（business_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setBusinessQty(JsonNode value) { businessQty = copy(value); }
 
         /** 序号；外部字段seq。 */
         @JsonProperty("seq") private JsonNode seq;
-        /** 读取seq；null表示未提供。 */
+        /** 读取序号（seq）；null表示未提供。 */
         public JsonNode getSeq() { return copy(seq); }
-        /** 设置seq；不做未获证实的类型转换或默认值填充。 */
+        /** 设置序号（seq）；不做未获证实的类型转换或默认值填充。 */
         public void setSeq(JsonNode value) { seq = copy(value); }
 
     }
@@ -1331,7 +1331,7 @@ public final class TransactionDocContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     }

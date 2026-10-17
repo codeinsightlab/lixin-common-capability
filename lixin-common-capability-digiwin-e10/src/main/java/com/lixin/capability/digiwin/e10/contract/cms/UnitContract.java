@@ -39,51 +39,51 @@ public final class UnitContract {
     public static final class CreateData {
         /** 单位名称；外部字段unit_name。 */
         @JsonProperty("unit_name") private JsonNode unitName;
-        /** 读取unit_name；null表示未提供。 */
+        /** 读取单位名称（unit_name）；null表示未提供。 */
         public JsonNode getUnitName() { return copy(unitName); }
-        /** 设置unit_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置单位名称（unit_name）；不做未获证实的类型转换或默认值填充。 */
         public void setUnitName(JsonNode value) { unitName = copy(value); }
 
         /** 类型；外部字段type。 */
         @JsonProperty("type") private JsonNode type;
-        /** 读取type；null表示未提供。 */
+        /** 读取类型（type）；null表示未提供。 */
         public JsonNode getType() { return copy(type); }
-        /** 设置type；不做未获证实的类型转换或默认值填充。 */
+        /** 设置类型（type）；不做未获证实的类型转换或默认值填充。 */
         public void setType(JsonNode value) { type = copy(value); }
 
         /** 体积单位.单位编号；外部字段volume_unit_no。 */
         @JsonProperty("volume_unit_no") private JsonNode volumeUnitNo;
-        /** 读取volume_unit_no；null表示未提供。 */
+        /** 读取体积单位.单位编号（volume_unit_no）；null表示未提供。 */
         public JsonNode getVolumeUnitNo() { return copy(volumeUnitNo); }
-        /** 设置volume_unit_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置体积单位.单位编号（volume_unit_no）；不做未获证实的类型转换或默认值填充。 */
         public void setVolumeUnitNo(JsonNode value) { volumeUnitNo = copy(value); }
 
         /** 小数位数；外部字段decimal_places。 */
         @JsonProperty("decimal_places") private JsonNode decimalPlaces;
-        /** 读取decimal_places；null表示未提供。 */
+        /** 读取小数位数（decimal_places）；null表示未提供。 */
         public JsonNode getDecimalPlaces() { return copy(decimalPlaces); }
-        /** 设置decimal_places；不做未获证实的类型转换或默认值填充。 */
+        /** 设置小数位数（decimal_places）；不做未获证实的类型转换或默认值填充。 */
         public void setDecimalPlaces(JsonNode value) { decimalPlaces = copy(value); }
 
         /** 在制约量小数位数；外部字段in_process_approximate_qty_decimal_places。 */
         @JsonProperty("in_process_approximate_qty_decimal_places") private JsonNode inProcessApproximateQtyDecimalPlaces;
-        /** 读取in_process_approximate_qty_decimal_places；null表示未提供。 */
+        /** 读取在制约量小数位数（in_process_approximate_qty_decimal_places）；null表示未提供。 */
         public JsonNode getInProcessApproximateQtyDecimalPlaces() { return copy(inProcessApproximateQtyDecimalPlaces); }
-        /** 设置in_process_approximate_qty_decimal_places；不做未获证实的类型转换或默认值填充。 */
+        /** 设置在制约量小数位数（in_process_approximate_qty_decimal_places）；不做未获证实的类型转换或默认值填充。 */
         public void setInProcessApproximateQtyDecimalPlaces(JsonNode value) { inProcessApproximateQtyDecimalPlaces = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 基本单位；外部字段base_unit。 */
         @JsonProperty("base_unit") private JsonNode baseUnit;
-        /** 读取base_unit；null表示未提供。 */
+        /** 读取基本单位（base_unit）；null表示未提供。 */
         public JsonNode getBaseUnit() { return copy(baseUnit); }
-        /** 设置base_unit；不做未获证实的类型转换或默认值填充。 */
+        /** 设置基本单位（base_unit）；不做未获证实的类型转换或默认值填充。 */
         public void setBaseUnit(JsonNode value) { baseUnit = copy(value); }
 
     }
@@ -104,7 +104,7 @@ public final class UnitContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitNo() { return unitNo.deepCopy(); }
 
     }

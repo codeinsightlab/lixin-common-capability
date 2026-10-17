@@ -39,16 +39,16 @@ public final class SettlementMethodContract {
     public static final class DeleteKey {
         /** 公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
         /** 结算方式编号；外部字段SETTLEMENT_METHOD_CODE。 */
         @JsonProperty("SETTLEMENT_METHOD_CODE") private JsonNode settlementMethodCode;
-        /** 读取SETTLEMENT_METHOD_CODE；null表示未提供。 */
+        /** 读取结算方式编号（SETTLEMENT_METHOD_CODE）；null表示未提供。 */
         public JsonNode getSettlementMethodCode() { return copy(settlementMethodCode); }
-        /** 设置SETTLEMENT_METHOD_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置结算方式编号（SETTLEMENT_METHOD_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSettlementMethodCode(JsonNode value) { settlementMethodCode = copy(value); }
 
     }
@@ -72,10 +72,10 @@ public final class SettlementMethodContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-        /** 读取settlement_method_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
 
     }

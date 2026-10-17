@@ -39,23 +39,23 @@ public final class CurrencyPrecisionContract {
     public static final class DeleteKey {
         /** 组织类型.RTK；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型.RTK（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.RTK（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 货币编号；外部字段CURRENCY_ID_CURRENCY_CODE。 */
         @JsonProperty("CURRENCY_ID_CURRENCY_CODE") private JsonNode currencyIdCurrencyCode;
-        /** 读取CURRENCY_ID_CURRENCY_CODE；null表示未提供。 */
+        /** 读取货币编号（CURRENCY_ID_CURRENCY_CODE）；null表示未提供。 */
         public JsonNode getCurrencyIdCurrencyCode() { return copy(currencyIdCurrencyCode); }
-        /** 设置CURRENCY_ID_CURRENCY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置货币编号（CURRENCY_ID_CURRENCY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCurrencyIdCurrencyCode(JsonNode value) { currencyIdCurrencyCode = copy(value); }
 
         /** 公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
     }
@@ -82,13 +82,13 @@ public final class CurrencyPrecisionContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取currency_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
     }

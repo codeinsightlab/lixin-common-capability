@@ -39,16 +39,16 @@ public final class TaxMatrixContract {
     public static final class AvailableKey {
         /** 存货/服务税分类编号；外部字段ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE。 */
         @JsonProperty("ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE") private JsonNode itemTaxClassificationIdItemTaxClassificationCode;
-        /** 读取ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE；null表示未提供。 */
+        /** 读取存货/服务税分类编号（ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE）；null表示未提供。 */
         public JsonNode getItemTaxClassificationIdItemTaxClassificationCode() { return copy(itemTaxClassificationIdItemTaxClassificationCode); }
-        /** 设置ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货/服务税分类编号（ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemTaxClassificationIdItemTaxClassificationCode(JsonNode value) { itemTaxClassificationIdItemTaxClassificationCode = copy(value); }
 
         /** 客户/供应商税分类编号；外部字段CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE。 */
         @JsonProperty("CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE") private JsonNode csTaxClassificationIdCsTaxClassificationCode;
-        /** 读取CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE；null表示未提供。 */
+        /** 读取客户/供应商税分类编号（CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE）；null表示未提供。 */
         public JsonNode getCsTaxClassificationIdCsTaxClassificationCode() { return copy(csTaxClassificationIdCsTaxClassificationCode); }
-        /** 设置CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户/供应商税分类编号（CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCsTaxClassificationIdCsTaxClassificationCode(JsonNode value) { csTaxClassificationIdCsTaxClassificationCode = copy(value); }
 
     }
@@ -72,10 +72,10 @@ public final class TaxMatrixContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取item_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货/服务税分类编号（item_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemTaxClassificationNo() { return itemTaxClassificationNo.deepCopy(); }
 
-        /** 读取cs_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户/供应商税分类编号（cs_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCsTaxClassificationNo() { return csTaxClassificationNo.deepCopy(); }
 
     }
@@ -98,16 +98,16 @@ public final class TaxMatrixContract {
     public static final class UnAvailableKey {
         /** 存货/服务税分类编号；外部字段ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE。 */
         @JsonProperty("ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE") private JsonNode itemTaxClassificationIdItemTaxClassificationCode;
-        /** 读取ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE；null表示未提供。 */
+        /** 读取存货/服务税分类编号（ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE）；null表示未提供。 */
         public JsonNode getItemTaxClassificationIdItemTaxClassificationCode() { return copy(itemTaxClassificationIdItemTaxClassificationCode); }
-        /** 设置ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货/服务税分类编号（ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemTaxClassificationIdItemTaxClassificationCode(JsonNode value) { itemTaxClassificationIdItemTaxClassificationCode = copy(value); }
 
         /** 客户/供应商税分类编号；外部字段CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE。 */
         @JsonProperty("CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE") private JsonNode csTaxClassificationIdCsTaxClassificationCode;
-        /** 读取CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE；null表示未提供。 */
+        /** 读取客户/供应商税分类编号（CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE）；null表示未提供。 */
         public JsonNode getCsTaxClassificationIdCsTaxClassificationCode() { return copy(csTaxClassificationIdCsTaxClassificationCode); }
-        /** 设置CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户/供应商税分类编号（CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCsTaxClassificationIdCsTaxClassificationCode(JsonNode value) { csTaxClassificationIdCsTaxClassificationCode = copy(value); }
 
     }
@@ -131,10 +131,10 @@ public final class TaxMatrixContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取item_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货/服务税分类编号（item_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemTaxClassificationNo() { return itemTaxClassificationNo.deepCopy(); }
 
-        /** 读取cs_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户/供应商税分类编号（cs_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCsTaxClassificationNo() { return csTaxClassificationNo.deepCopy(); }
 
     }
@@ -157,16 +157,16 @@ public final class TaxMatrixContract {
     public static final class DeleteKey {
         /** 存货/服务税分类编号；外部字段ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE。 */
         @JsonProperty("ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE") private JsonNode itemTaxClassificationIdItemTaxClassificationCode;
-        /** 读取ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE；null表示未提供。 */
+        /** 读取存货/服务税分类编号（ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE）；null表示未提供。 */
         public JsonNode getItemTaxClassificationIdItemTaxClassificationCode() { return copy(itemTaxClassificationIdItemTaxClassificationCode); }
-        /** 设置ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置存货/服务税分类编号（ITEM_TAX_CLASSIFICATION_ID_ITEM_TAX_CLASSIFICATION_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemTaxClassificationIdItemTaxClassificationCode(JsonNode value) { itemTaxClassificationIdItemTaxClassificationCode = copy(value); }
 
         /** 客户/供应商税分类编号；外部字段CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE。 */
         @JsonProperty("CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE") private JsonNode csTaxClassificationIdCsTaxClassificationCode;
-        /** 读取CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE；null表示未提供。 */
+        /** 读取客户/供应商税分类编号（CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE）；null表示未提供。 */
         public JsonNode getCsTaxClassificationIdCsTaxClassificationCode() { return copy(csTaxClassificationIdCsTaxClassificationCode); }
-        /** 设置CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户/供应商税分类编号（CS_TAX_CLASSIFICATION_ID_CS_TAX_CLASSIFICATION_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCsTaxClassificationIdCsTaxClassificationCode(JsonNode value) { csTaxClassificationIdCsTaxClassificationCode = copy(value); }
 
     }
@@ -190,10 +190,10 @@ public final class TaxMatrixContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取item_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货/服务税分类编号（item_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemTaxClassificationNo() { return itemTaxClassificationNo.deepCopy(); }
 
-        /** 读取cs_tax_classification_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户/供应商税分类编号（cs_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCsTaxClassificationNo() { return csTaxClassificationNo.deepCopy(); }
 
     }

@@ -39,44 +39,44 @@ public final class ReplaceItemContract {
     public static final class DeleteKey {
         /** 组织类型.RTK；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型.RTK（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.RTK（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 工厂/储运编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 元件品号；外部字段SUB_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("SUB_ITEM_ID_ITEM_CODE") private JsonNode subItemIdItemCode;
-        /** 读取SUB_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取元件品号（SUB_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getSubItemIdItemCode() { return copy(subItemIdItemCode); }
-        /** 设置SUB_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件品号（SUB_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemIdItemCode(JsonNode value) { subItemIdItemCode = copy(value); }
 
         /** 主件品号；外部字段PARENT_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("PARENT_ITEM_ID_ITEM_CODE") private JsonNode parentItemIdItemCode;
-        /** 读取PARENT_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取主件品号（PARENT_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getParentItemIdItemCode() { return copy(parentItemIdItemCode); }
-        /** 设置PARENT_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件品号（PARENT_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemIdItemCode(JsonNode value) { parentItemIdItemCode = copy(value); }
 
         /** 元件特征码；外部字段SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode subItemFeatureIdItemFeatureCode;
-        /** 读取SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getSubItemFeatureIdItemFeatureCode() { return copy(subItemFeatureIdItemFeatureCode); }
-        /** 设置SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemFeatureIdItemFeatureCode(JsonNode value) { subItemFeatureIdItemFeatureCode = copy(value); }
 
         /** 主件特征码；外部字段PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode parentItemFeatureIdItemFeatureCode;
-        /** 读取PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getParentItemFeatureIdItemFeatureCode() { return copy(parentItemFeatureIdItemFeatureCode); }
-        /** 设置PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemFeatureIdItemFeatureCode(JsonNode value) { parentItemFeatureIdItemFeatureCode = copy(value); }
 
     }
@@ -112,22 +112,22 @@ public final class ReplaceItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取component_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
 
-        /** 读取master_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件品号（master_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterNo() { return masterNo.deepCopy(); }
 
-        /** 读取component_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
 
-        /** 读取master_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
 
     }
@@ -150,44 +150,44 @@ public final class ReplaceItemContract {
     public static final class ReadKey {
         /** 组织类型.RTK；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型.RTK（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.RTK（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 工厂/储运编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 元件品号；外部字段SUB_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("SUB_ITEM_ID_ITEM_CODE") private JsonNode subItemIdItemCode;
-        /** 读取SUB_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取元件品号（SUB_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getSubItemIdItemCode() { return copy(subItemIdItemCode); }
-        /** 设置SUB_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件品号（SUB_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemIdItemCode(JsonNode value) { subItemIdItemCode = copy(value); }
 
         /** 主件品号；外部字段PARENT_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("PARENT_ITEM_ID_ITEM_CODE") private JsonNode parentItemIdItemCode;
-        /** 读取PARENT_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取主件品号（PARENT_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getParentItemIdItemCode() { return copy(parentItemIdItemCode); }
-        /** 设置PARENT_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件品号（PARENT_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemIdItemCode(JsonNode value) { parentItemIdItemCode = copy(value); }
 
         /** 元件特征码；外部字段SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode subItemFeatureIdItemFeatureCode;
-        /** 读取SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getSubItemFeatureIdItemFeatureCode() { return copy(subItemFeatureIdItemFeatureCode); }
-        /** 设置SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemFeatureIdItemFeatureCode(JsonNode value) { subItemFeatureIdItemFeatureCode = copy(value); }
 
         /** 主件特征码；外部字段PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode parentItemFeatureIdItemFeatureCode;
-        /** 读取PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getParentItemFeatureIdItemFeatureCode() { return copy(parentItemFeatureIdItemFeatureCode); }
-        /** 设置PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemFeatureIdItemFeatureCode(JsonNode value) { parentItemFeatureIdItemFeatureCode = copy(value); }
 
     }
@@ -346,145 +346,145 @@ public final class ReplaceItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取component_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
 
-        /** 读取master_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件品号（master_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterNo() { return masterNo.deepCopy(); }
 
-        /** 读取master_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取can_mix；缺失/null和未知字段可由getSource区分。 */
+        /** 读取可混料（can_mix）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCanMix() { return canMix.deepCopy(); }
 
-        /** 读取component_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
 
-        /** 读取master_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件.库存单位.单位编号（master_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterUnitNo() { return masterUnitNo.deepCopy(); }
 
-        /** 读取master_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件.库存单位.单位名称（master_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterUnitName() { return masterUnitName.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.工厂/储运信息.工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-        /** 读取component_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.品名（component_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentName() { return componentName.deepCopy(); }
 
-        /** 读取master_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件.品名（master_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterName() { return masterName.deepCopy(); }
 
-        /** 读取master_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件.规格（master_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterSpec() { return masterSpec.deepCopy(); }
 
-        /** 读取component_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.规格（component_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentSpec() { return componentSpec.deepCopy(); }
 
-        /** 读取component_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件特征码.规格（component_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureSpec() { return componentFeatureSpec.deepCopy(); }
 
-        /** 读取master_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码.规格（master_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterFeatureSpec() { return masterFeatureSpec.deepCopy(); }
 
-        /** 读取component_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.库存单位.单位编号（component_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentUnitNo() { return componentUnitNo.deepCopy(); }
 
-        /** 读取component_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.库存单位.单位名称（component_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentUnitName() { return componentUnitName.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取replace_item_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取取替代料单身（replace_item_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataReplaceItemD> getReplaceItemDetail() { return replaceItemDetail; }
 
     }
@@ -583,85 +583,85 @@ public final class ReplaceItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataReplaceItemD from(JsonNode node) { return new ReadResponseDataReplaceItemD(node); }
 
-        /** 读取qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取数量（qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getQty() { return qty.deepCopy(); }
 
-        /** 读取effective_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
 
-        /** 读取expiration_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取replaced_order；缺失/null和未知字段可由getSource区分。 */
+        /** 读取取替代料顺序（replaced_order）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getReplacedOrder() { return replacedOrder.deepCopy(); }
 
-        /** 读取replaced_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取取替代类型（replaced_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getReplacedType() { return replacedType.deepCopy(); }
 
-        /** 读取component_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码.特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
 
-        /** 读取component_feature_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码.规格（component_feature_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureSpec() { return componentFeatureSpec.deepCopy(); }
 
-        /** 读取component_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
 
-        /** 读取component_item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.品名（component_item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentItemName() { return componentItemName.deepCopy(); }
 
-        /** 读取component_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.规格（component_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentSpec() { return componentSpec.deepCopy(); }
 
-        /** 读取component_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.库存单位.单位编号（component_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentUnitNo() { return componentUnitNo.deepCopy(); }
 
-        /** 读取component_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件.库存单位.单位名称（component_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentUnitName() { return componentUnitName.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     }
@@ -684,44 +684,44 @@ public final class ReplaceItemContract {
     public static final class AvailableKey {
         /** 组织类型.RTK；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型.RTK（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.RTK（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 工厂/储运编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 元件品号；外部字段SUB_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("SUB_ITEM_ID_ITEM_CODE") private JsonNode subItemIdItemCode;
-        /** 读取SUB_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取元件品号（SUB_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getSubItemIdItemCode() { return copy(subItemIdItemCode); }
-        /** 设置SUB_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件品号（SUB_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemIdItemCode(JsonNode value) { subItemIdItemCode = copy(value); }
 
         /** 主件品号；外部字段PARENT_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("PARENT_ITEM_ID_ITEM_CODE") private JsonNode parentItemIdItemCode;
-        /** 读取PARENT_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取主件品号（PARENT_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getParentItemIdItemCode() { return copy(parentItemIdItemCode); }
-        /** 设置PARENT_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件品号（PARENT_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemIdItemCode(JsonNode value) { parentItemIdItemCode = copy(value); }
 
         /** 元件特征码；外部字段SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode subItemFeatureIdItemFeatureCode;
-        /** 读取SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getSubItemFeatureIdItemFeatureCode() { return copy(subItemFeatureIdItemFeatureCode); }
-        /** 设置SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemFeatureIdItemFeatureCode(JsonNode value) { subItemFeatureIdItemFeatureCode = copy(value); }
 
         /** 主件特征码；外部字段PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode parentItemFeatureIdItemFeatureCode;
-        /** 读取PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getParentItemFeatureIdItemFeatureCode() { return copy(parentItemFeatureIdItemFeatureCode); }
-        /** 设置PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemFeatureIdItemFeatureCode(JsonNode value) { parentItemFeatureIdItemFeatureCode = copy(value); }
 
     }
@@ -757,22 +757,22 @@ public final class ReplaceItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取component_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
 
-        /** 读取master_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件品号（master_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterNo() { return masterNo.deepCopy(); }
 
-        /** 读取component_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
 
-        /** 读取master_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
 
     }
@@ -795,44 +795,44 @@ public final class ReplaceItemContract {
     public static final class UnAvailableKey {
         /** 组织类型.RTK；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型.RTK（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型.RTK（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 工厂/储运编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 元件品号；外部字段SUB_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("SUB_ITEM_ID_ITEM_CODE") private JsonNode subItemIdItemCode;
-        /** 读取SUB_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取元件品号（SUB_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getSubItemIdItemCode() { return copy(subItemIdItemCode); }
-        /** 设置SUB_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件品号（SUB_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemIdItemCode(JsonNode value) { subItemIdItemCode = copy(value); }
 
         /** 主件品号；外部字段PARENT_ITEM_ID_ITEM_CODE。 */
         @JsonProperty("PARENT_ITEM_ID_ITEM_CODE") private JsonNode parentItemIdItemCode;
-        /** 读取PARENT_ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取主件品号（PARENT_ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getParentItemIdItemCode() { return copy(parentItemIdItemCode); }
-        /** 设置PARENT_ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件品号（PARENT_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemIdItemCode(JsonNode value) { parentItemIdItemCode = copy(value); }
 
         /** 元件特征码；外部字段SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode subItemFeatureIdItemFeatureCode;
-        /** 读取SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getSubItemFeatureIdItemFeatureCode() { return copy(subItemFeatureIdItemFeatureCode); }
-        /** 设置SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setSubItemFeatureIdItemFeatureCode(JsonNode value) { subItemFeatureIdItemFeatureCode = copy(value); }
 
         /** 主件特征码；外部字段PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode parentItemFeatureIdItemFeatureCode;
-        /** 读取PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getParentItemFeatureIdItemFeatureCode() { return copy(parentItemFeatureIdItemFeatureCode); }
-        /** 设置PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setParentItemFeatureIdItemFeatureCode(JsonNode value) { parentItemFeatureIdItemFeatureCode = copy(value); }
 
     }
@@ -868,22 +868,22 @@ public final class ReplaceItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取component_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
 
-        /** 读取master_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件品号（master_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterNo() { return masterNo.deepCopy(); }
 
-        /** 读取component_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
 
-        /** 读取master_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取主件特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
 
     }

@@ -302,286 +302,286 @@ public final class AssetAdjustQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AssetAdjustQueryRow from(JsonNode node) { return new AssetAdjustQueryRow(node); }
 
-    /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-    /** 读取accounting_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取会计年度（accounting_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
 
-    /** 读取accounting_period；缺失/null和未知字段可由getSource区分。 */
+    /** 读取会计期间（accounting_period）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAccountingPeriod() { return accountingPeriod.deepCopy(); }
 
-    /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-    /** 读取doc_type_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
-    /** 读取doc_type_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
-    /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
-    /** 读取doc_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocDate() { return docDate.deepCopy(); }
 
-    /** 读取bookkeeping_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
 
-    /** 读取asset_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetNo() { return assetNo.deepCopy(); }
 
-    /** 读取asset_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetName() { return assetName.deepCopy(); }
 
-    /** 读取asset_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
 
-    /** 读取asset_category_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原资产类别名称（asset_category_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetCategoryName() { return assetCategoryName.deepCopy(); }
 
-    /** 读取asset_property；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产性质（asset_property）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAssetProperty() { return assetProperty; }
 
-    /** 读取countway；缺失/null和未知字段可由getSource区分。 */
+    /** 读取计量模式（countway）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getCountway() { return countway; }
 
-    /** 读取amortization_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取摊提状态（amortization_status）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmortizationStatus() { return amortizationStatus; }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取asset_category_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原资产类别编号（asset_category_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetCategoryNo() { return assetCategoryNo.deepCopy(); }
 
-    /** 读取extend_amortization；缺失/null和未知字段可由getSource区分。 */
+    /** 读取延续摊（extend_amortization）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getExtendAmortization() { return extendAmortization; }
 
-    /** 读取get_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原取得成本（get_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getGetCost() { return getCost; }
 
-    /** 读取carrying_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原账面价值（carrying_value）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getCarryingValue() { return carryingValue; }
 
-    /** 读取amortization_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原摊提方法（amortization_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmortizationMethod() { return amortizationMethod; }
 
-    /** 读取impairment_provision；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原减值准备（impairment_provision）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getImpairmentProvision() { return impairmentProvision; }
 
-    /** 读取improve_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原改良成本（improve_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getImproveCost() { return improveCost; }
 
-    /** 读取residual_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原净残值（residual_value）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getResidualValue() { return residualValue; }
 
-    /** 读取revaluation_price_difference；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原重估差价（revaluation_price_difference）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getRevaluationPriceDifference() { return revaluationPriceDifference; }
 
-    /** 读取amortization_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原开始摊提日期（amortization_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAmortizationDate() { return amortizationDate.deepCopy(); }
 
-    /** 读取amortization_period_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原待摊提期数（amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmortizationPeriodQty() { return amortizationPeriodQty; }
 
-    /** 读取remaining_workload_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原剩余工作量（remaining_workload_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getRemainingWorkloadQty() { return remainingWorkloadQty; }
 
-    /** 读取accumulative_amortization；缺失/null和未知字段可由getSource区分。 */
+    /** 读取原累计摊提（accumulative_amortization）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAccumulativeAmortization() { return accumulativeAmortization; }
 
-    /** 读取new_amortization_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取新摊提方法（new_amortization_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNewAmortizationMethod() { return newAmortizationMethod; }
 
-    /** 读取new_amortization_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取新开始摊提日期（new_amortization_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNewAmortizationDate() { return newAmortizationDate.deepCopy(); }
 
-    /** 读取difference_accumulative_amortization；缺失/null和未知字段可由getSource区分。 */
+    /** 读取累计摊提_调整额（difference_accumulative_amortization）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceAccumulativeAmortization() { return differenceAccumulativeAmortization; }
 
-    /** 读取difference_get_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取取得成本_调整额（difference_get_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceGetCost() { return differenceGetCost; }
 
-    /** 读取difference_carrying_amt；缺失/null和未知字段可由getSource区分。 */
+    /** 读取账面价值_调整额（difference_carrying_amt）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceCarryingAmt() { return differenceCarryingAmt; }
 
-    /** 读取difference_impairment_provision；缺失/null和未知字段可由getSource区分。 */
+    /** 读取减值准备_调整额（difference_impairment_provision）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceImpairmentProvision() { return differenceImpairmentProvision; }
 
-    /** 读取difference_improve_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取改良成本_调整额（difference_improve_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceImproveCost() { return differenceImproveCost; }
 
-    /** 读取difference_residual_amt；缺失/null和未知字段可由getSource区分。 */
+    /** 读取净残值_调整额（difference_residual_amt）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceResidualAmt() { return differenceResidualAmt; }
 
-    /** 读取difference_revaluation_price_difference；缺失/null和未知字段可由getSource区分。 */
+    /** 读取重估差价_调整额（difference_revaluation_price_difference）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceRevaluationPriceDifference() { return differenceRevaluationPriceDifference; }
 
-    /** 读取difference_amortization_period_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取待摊提期数_调整额（difference_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDifferenceAmortizationPeriodQty() { return differenceAmortizationPeriodQty; }
 
-    /** 读取difference_unused_units；缺失/null和未知字段可由getSource区分。 */
+    /** 读取剩余工作量_调整额（difference_unused_units）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDifferenceUnusedUnits() { return differenceUnusedUnits; }
 
-    /** 读取tax_accumulative_amortization；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原累计摊提（tax_accumulative_amortization）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxAccumulativeAmortization() { return taxAccumulativeAmortization; }
 
-    /** 读取tax_get_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原取得成本（tax_get_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxGetCost() { return taxGetCost; }
 
-    /** 读取tax_carrying_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原账面价值（tax_carrying_value）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxCarryingValue() { return taxCarryingValue; }
 
-    /** 读取tax_amortization_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原摊提方法（tax_amortization_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTaxAmortizationMethod() { return taxAmortizationMethod; }
 
-    /** 读取tax_amortization_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_摊提状态（tax_amortization_status）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTaxAmortizationStatus() { return taxAmortizationStatus; }
 
-    /** 读取tax_extend_amortization；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_延续摊（tax_extend_amortization）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getTaxExtendAmortization() { return taxExtendAmortization; }
 
-    /** 读取tax_impairment_provision；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原减值准备（tax_impairment_provision）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxImpairmentProvision() { return taxImpairmentProvision; }
 
-    /** 读取tax_improve_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原改良成本（tax_improve_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxImproveCost() { return taxImproveCost; }
 
-    /** 读取tax_residual_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原净残值（tax_residual_value）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxResidualValue() { return taxResidualValue; }
 
-    /** 读取tax_revaluation_price_difference；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原重估差价（tax_revaluation_price_difference）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRevaluationPriceDifference() { return taxRevaluationPriceDifference; }
 
-    /** 读取tax_amortization_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原开始摊提日期（tax_amortization_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxAmortizationDate() { return taxAmortizationDate.deepCopy(); }
 
-    /** 读取tax_amortization_period_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_原待摊提期数（tax_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTaxAmortizationPeriodQty() { return taxAmortizationPeriodQty; }
 
-    /** 读取tax_new_amortization_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_新开始摊提日期（tax_new_amortization_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxNewAmortizationDate() { return taxNewAmortizationDate.deepCopy(); }
 
-    /** 读取tax_new_amortization_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_新摊提方法（tax_new_amortization_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTaxNewAmortizationMethod() { return taxNewAmortizationMethod; }
 
-    /** 读取tax_difference_accumulative_amortization；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_累计摊提_调整额（tax_difference_accumulative_amortization）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceAccumulativeAmortization() { return taxDifferenceAccumulativeAmortization; }
 
-    /** 读取tax_difference_get_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_取得成本_调整额（tax_difference_get_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceGetCost() { return taxDifferenceGetCost; }
 
-    /** 读取tax_difference_carrying_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_账面价值_调整额（tax_difference_carrying_value）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceCarryingValue() { return taxDifferenceCarryingValue; }
 
-    /** 读取tax_difference_impairment_provision；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_减值准备_调整额（tax_difference_impairment_provision）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceImpairmentProvision() { return taxDifferenceImpairmentProvision; }
 
-    /** 读取tax_difference_improve_cost；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_改良成本_调整额（tax_difference_improve_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceImproveCost() { return taxDifferenceImproveCost; }
 
-    /** 读取tax_difference_residual_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_净残值_调整额（tax_difference_residual_value）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceResidualValue() { return taxDifferenceResidualValue; }
 
-    /** 读取tax_difference_revaluation_price_difference；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_重估差价_调整额（tax_difference_revaluation_price_difference）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxDifferenceRevaluationPriceDifference() { return taxDifferenceRevaluationPriceDifference; }
 
-    /** 读取tax_difference_amortization_period_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取税务_待摊提期数_调整额（tax_difference_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTaxDifferenceAmortizationPeriodQty() { return taxDifferenceAmortizationPeriodQty; }
 
-    /** 读取manage_ledger_entry_lot_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取管理账簿分录批号（manage_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getManageLedgerEntryLotNo() { return manageLedgerEntryLotNo.deepCopy(); }
 
-    /** 读取generate_manage_ledger_entry；缺失/null和未知字段可由getSource区分。 */
+    /** 读取已生成管理账簿分录（generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateManageLedgerEntry() { return generateManageLedgerEntry; }
 
-    /** 读取org_ledger_entry_lot_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运营账簿分录批号（org_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOrgLedgerEntryLotNo() { return orgLedgerEntryLotNo.deepCopy(); }
 
-    /** 读取generate_org_ledger_entry；缺失/null和未知字段可由getSource区分。 */
+    /** 读取已生成运营账簿分录（generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateOrgLedgerEntry() { return generateOrgLedgerEntry; }
 
-    /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
 
-    /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf002() { return udf002; }
 
-    /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf003() { return udf003; }
 
-    /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf011() { return udf011; }
 
-    /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf012() { return udf012; }
 
-    /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf013() { return udf013; }
 
-    /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-    /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-    /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-    /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-    /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-    /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-    /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-    /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf042() { return udf042.deepCopy(); }
 
 }

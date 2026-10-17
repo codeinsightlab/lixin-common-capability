@@ -39,9 +39,9 @@ public final class ParaCompanyContract {
     public static final class ReadKey {
         /** 营运公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
         @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-        /** 读取Owner_Org_COMPANY_COMPANY_CODE；null表示未提供。 */
+        /** 读取营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgCompanyCompanyCode() { return copy(ownerOrgCompanyCompanyCode); }
-        /** 设置Owner_Org_COMPANY_COMPANY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = copy(value); }
 
     }
@@ -130,13 +130,13 @@ public final class ParaCompanyContract {
         @JsonProperty("ar_current_year") private final JsonNode arCurrentYear;
         /** 现行期间_期号—应付；外部字段ap_current_period_no。 */
         @JsonProperty("ap_current_period_no") private final JsonNode apCurrentPeriodNo;
-        /** 现行期间_年—应付 ；外部字段ap_current_year。 */
+        /** 现行期间_年—应付；外部字段ap_current_year。 */
         @JsonProperty("ap_current_year") private final JsonNode apCurrentYear;
         /** 现行期间_期号—票据；外部字段twnm_current_period_no。 */
         @JsonProperty("twnm_current_period_no") private final JsonNode twnmCurrentPeriodNo;
         /** 现行期间_年—票据；外部字段twnm_current_year。 */
         @JsonProperty("twnm_current_year") private final JsonNode twnmCurrentYear;
-        /** 现行期间_期号—存货 ；外部字段inv_current_period_no。 */
+        /** 现行期间_期号—存货；外部字段inv_current_period_no。 */
         @JsonProperty("inv_current_period_no") private final JsonNode invCurrentPeriodNo;
         /** 现行期间_年—存货；外部字段inv_current_year。 */
         @JsonProperty("inv_current_year") private final JsonNode invCurrentYear;
@@ -190,7 +190,7 @@ public final class ParaCompanyContract {
         @JsonProperty("maccbook_start_year") private final JsonNode maccbookStartYear;
         /** 启用期间_期号—应收；外部字段ar_start_period_no。 */
         @JsonProperty("ar_start_period_no") private final JsonNode arStartPeriodNo;
-        /** 启用期间_年—应收 ；外部字段ar_start_year。 */
+        /** 启用期间_年—应收；外部字段ar_start_year。 */
         @JsonProperty("ar_start_year") private final JsonNode arStartYear;
         /** 启用期间_期号—应付；外部字段ap_start_period_no。 */
         @JsonProperty("ap_start_period_no") private final JsonNode apStartPeriodNo;
@@ -200,7 +200,7 @@ public final class ParaCompanyContract {
         @JsonProperty("twnm_start_period_no") private final JsonNode twnmStartPeriodNo;
         /** 启用期间_年—票据；外部字段twnm_start_year。 */
         @JsonProperty("twnm_start_year") private final JsonNode twnmStartYear;
-        /** 启用期间_期号—存货 ；外部字段inv_start_period_no。 */
+        /** 启用期间_期号—存货；外部字段inv_start_period_no。 */
         @JsonProperty("inv_start_period_no") private final JsonNode invStartPeriodNo;
         /** 启用期间_年—存货；外部字段inv_start_year。 */
         @JsonProperty("inv_start_year") private final JsonNode invStartYear;
@@ -304,9 +304,9 @@ public final class ParaCompanyContract {
         @JsonProperty("asset_category_dataset_no") private final JsonNode assetCategoryDatasetNo;
         /** 资产类别表名称；外部字段asset_category_dataset_name。 */
         @JsonProperty("asset_category_dataset_name") private final JsonNode assetCategoryDatasetName;
-        /** 固定资产计量模式   ；外部字段am_fa_measurement_mode。 */
+        /** 固定资产计量模式；外部字段am_fa_measurement_mode。 */
         @JsonProperty("am_fa_measurement_mode") private final JsonNode amFaMeasurementMode;
-        /** 无形资产计量模式 ；外部字段am_ia_measurement_mode。 */
+        /** 无形资产计量模式；外部字段am_ia_measurement_mode。 */
         @JsonProperty("am_ia_measurement_mode") private final JsonNode amIaMeasurementMode;
         /** 投资性房地产计量模式；外部字段am_ip_measurement_mode。 */
         @JsonProperty("am_ip_measurement_mode") private final JsonNode amIpMeasurementMode;
@@ -503,448 +503,448 @@ public final class ParaCompanyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取om_company_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
-        /** 读取company_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-        /** 读取stdcst_group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取标准成本组编号（stdcst_group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStdcstGroupNo() { return stdcstGroupNo.deepCopy(); }
 
-        /** 读取stdcst_group_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取标准成本组名称（stdcst_group_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStdcstGroupName() { return stdcstGroupName.deepCopy(); }
 
-        /** 读取currency_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取记账本位币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
 
-        /** 读取transfer_cst_pricing_method；缺失/null和未知字段可由getSource区分。 */
+        /** 读取跨域调拨成本取价方法（transfer_cst_pricing_method）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTransferCstPricingMethod() { return transferCstPricingMethod.deepCopy(); }
 
-        /** 读取tax_region_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取所属税区编号（tax_region_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTaxRegionNo() { return taxRegionNo.deepCopy(); }
 
-        /** 读取tax_region_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取所属税区名称（tax_region_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTaxRegionName() { return taxRegionName.deepCopy(); }
 
-        /** 读取exchange_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取货币汇率表编号（exchange_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getExchangeDatasetNo() { return exchangeDatasetNo.deepCopy(); }
 
-        /** 读取exchange_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取货币汇率表名称（exchange_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getExchangeDatasetName() { return exchangeDatasetName.deepCopy(); }
 
-        /** 读取accperiod_dataset_inherit；缺失/null和未知字段可由getSource区分。 */
+        /** 读取新会计年度自动继承上一年度使用的会计期间表（accperiod_dataset_inherit）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAccperiodDatasetInherit() { return accperiodDatasetInherit.deepCopy(); }
 
-        /** 读取keep_open_period_number；缺失/null和未知字段可由getSource区分。 */
+        /** 读取同时连续开放会计期间数目(包括现行期间)（keep_open_period_number）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getKeepOpenPeriodNumber() { return keepOpenPeriodNumber.deepCopy(); }
 
-        /** 读取cashflow_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现金流量表编号（cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCashflowDatasetNo() { return cashflowDatasetNo.deepCopy(); }
 
-        /** 读取cashflow_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现金流量表名称（cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCashflowDatasetName() { return cashflowDatasetName.deepCopy(); }
 
-        /** 读取alter_cashflow_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用备选现金流量（alter_cashflow_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterCashflowIndicator() { return alterCashflowIndicator.deepCopy(); }
 
-        /** 读取alter_cashflow_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备选现金流量表编号（alter_cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterCashflowDatasetNo() { return alterCashflowDatasetNo.deepCopy(); }
 
-        /** 读取alter_cashflow_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备选现金流量表名称（alter_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterCashflowDatasetName() { return alterCashflowDatasetName.deepCopy(); }
 
-        /** 读取acccode_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取运营账簿—科目表编号（acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAcccodeDatasetNo() { return acccodeDatasetNo.deepCopy(); }
 
-        /** 读取acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取运营账簿—科目表名称（acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAcccodeDatasetName() { return acccodeDatasetName.deepCopy(); }
 
-        /** 读取alter_oacccode_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取运营账簿—启用备选科目（alter_oacccode_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterOacccodeIndicator() { return alterOacccodeIndicator.deepCopy(); }
 
-        /** 读取alter_acccode_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取运营账簿—备选科目表编号（alter_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterAcccodeDatasetNo() { return alterAcccodeDatasetNo.deepCopy(); }
 
-        /** 读取alter_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取运营账簿—备选科目表名称（alter_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterAcccodeDatasetName() { return alterAcccodeDatasetName.deepCopy(); }
 
-        /** 读取maccount_book_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用管理账簿（maccount_book_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccountBookIndicator() { return maccountBookIndicator.deepCopy(); }
 
-        /** 读取macccode_acccode_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取管理账簿—科目表编号（macccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMacccodeAcccodeDatasetNo() { return macccodeAcccodeDatasetNo.deepCopy(); }
 
-        /** 读取macccode_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取管理账簿—科目表名称（macccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMacccodeAcccodeDatasetName() { return macccodeAcccodeDatasetName.deepCopy(); }
 
-        /** 读取alter_macccode_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取管理账簿—启用备选科目（alter_macccode_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterMacccodeIndicator() { return alterMacccodeIndicator.deepCopy(); }
 
-        /** 读取alter_macccode_acccode_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取管理账簿—备选科目表编号（alter_macccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterMacccodeAcccodeDatasetNo() { return alterMacccodeAcccodeDatasetNo.deepCopy(); }
 
-        /** 读取alter_macccode_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取管理账簿—备选科目表名称（alter_macccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterMacccodeAcccodeDatasetName() { return alterMacccodeAcccodeDatasetName.deepCopy(); }
 
-        /** 读取sales_default_exg_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取销售业务默认汇率类型（sales_default_exg_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSalesDefaultExgType() { return salesDefaultExgType.deepCopy(); }
 
-        /** 读取pur_default_exg_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取采购业务默认汇率类型（pur_default_exg_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPurDefaultExgType() { return purDefaultExgType.deepCopy(); }
 
-        /** 读取approvestatus；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approvestatus）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
 
-        /** 读取inventory_valuation_level；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货评估等级（inventory_valuation_level）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInventoryValuationLevel() { return inventoryValuationLevel.deepCopy(); }
 
-        /** 读取budget_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预算管理标识（budget_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBudgetFlag() { return budgetFlag.deepCopy(); }
 
-        /** 读取oaccbook_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—总账运营账簿（oaccbook_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOaccbookCurrentPeriodNo() { return oaccbookCurrentPeriodNo.deepCopy(); }
 
-        /** 读取oaccbook_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—总账运营账簿（oaccbook_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOaccbookCurrentYear() { return oaccbookCurrentYear.deepCopy(); }
 
-        /** 读取maccbook_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—总账管理账簿（maccbook_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccbookCurrentPeriodNo() { return maccbookCurrentPeriodNo.deepCopy(); }
 
-        /** 读取maccbook_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—总账管理账簿（maccbook_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccbookCurrentYear() { return maccbookCurrentYear.deepCopy(); }
 
-        /** 读取ar_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—应收（ar_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArCurrentPeriodNo() { return arCurrentPeriodNo.deepCopy(); }
 
-        /** 读取ar_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—应收（ar_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArCurrentYear() { return arCurrentYear.deepCopy(); }
 
-        /** 读取ap_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—应付（ap_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApCurrentPeriodNo() { return apCurrentPeriodNo.deepCopy(); }
 
-        /** 读取ap_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—应付（ap_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApCurrentYear() { return apCurrentYear.deepCopy(); }
 
-        /** 读取twnm_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—票据（twnm_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmCurrentPeriodNo() { return twnmCurrentPeriodNo.deepCopy(); }
 
-        /** 读取twnm_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—票据（twnm_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmCurrentYear() { return twnmCurrentYear.deepCopy(); }
 
-        /** 读取inv_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—存货（inv_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvCurrentPeriodNo() { return invCurrentPeriodNo.deepCopy(); }
 
-        /** 读取inv_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—存货（inv_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvCurrentYear() { return invCurrentYear.deepCopy(); }
 
-        /** 读取am_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—资产（am_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmCurrentPeriodNo() { return amCurrentPeriodNo.deepCopy(); }
 
-        /** 读取am_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—资产（am_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmCurrentYear() { return amCurrentYear.deepCopy(); }
 
-        /** 读取cnnm_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—出纳（cnnm_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmCurrentPeriodNo() { return cnnmCurrentPeriodNo.deepCopy(); }
 
-        /** 读取cnnm_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—出纳（cnnm_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmCurrentYear() { return cnnmCurrentYear.deepCopy(); }
 
-        /** 读取oaccbook_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—总账运营账簿（oaccbook_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOaccbookOpenCutoffDate() { return oaccbookOpenCutoffDate.deepCopy(); }
 
-        /** 读取oaccbook_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—总账运营账簿（oaccbook_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOaccbookOpenStartDate() { return oaccbookOpenStartDate.deepCopy(); }
 
-        /** 读取maccbook_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—总账管理账簿（maccbook_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccbookOpenCutoffDate() { return maccbookOpenCutoffDate.deepCopy(); }
 
-        /** 读取maccbook_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—总账管理账簿（maccbook_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccbookOpenStartDate() { return maccbookOpenStartDate.deepCopy(); }
 
-        /** 读取ar_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—应收（ar_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArOpenCutoffDate() { return arOpenCutoffDate.deepCopy(); }
 
-        /** 读取ar_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—应收（ar_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArOpenStartDate() { return arOpenStartDate.deepCopy(); }
 
-        /** 读取ap_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—应付（ap_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApOpenCutoffDate() { return apOpenCutoffDate.deepCopy(); }
 
-        /** 读取ap_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—应付（ap_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApOpenStartDate() { return apOpenStartDate.deepCopy(); }
 
-        /** 读取twnm_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—票据（twnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmOpenCutoffDate() { return twnmOpenCutoffDate.deepCopy(); }
 
-        /** 读取twnm_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—票据（twnm_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmOpenStartDate() { return twnmOpenStartDate.deepCopy(); }
 
-        /** 读取inv_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—存货（inv_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvOpenCutoffDate() { return invOpenCutoffDate.deepCopy(); }
 
-        /** 读取inv_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—存货（inv_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvOpenStartDate() { return invOpenStartDate.deepCopy(); }
 
-        /** 读取am_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—资产（am_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmOpenCutoffDate() { return amOpenCutoffDate.deepCopy(); }
 
-        /** 读取am_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—资产（am_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmOpenStartDate() { return amOpenStartDate.deepCopy(); }
 
-        /** 读取cnnm_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—出纳（cnnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmOpenCutoffDate() { return cnnmOpenCutoffDate.deepCopy(); }
 
-        /** 读取cnnm_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—出纳（cnnm_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmOpenStartDate() { return cnnmOpenStartDate.deepCopy(); }
 
-        /** 读取oaccbook_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—总账运营账簿（oaccbook_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOaccbookStartYear() { return oaccbookStartYear.deepCopy(); }
 
-        /** 读取oaccbook_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—总账运营账簿（oaccbook_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOaccbookStartPeriodNo() { return oaccbookStartPeriodNo.deepCopy(); }
 
-        /** 读取maccbook_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—总账管理账簿（maccbook_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccbookStartPeriodNo() { return maccbookStartPeriodNo.deepCopy(); }
 
-        /** 读取maccbook_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—总账管理账簿（maccbook_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMaccbookStartYear() { return maccbookStartYear.deepCopy(); }
 
-        /** 读取ar_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—应收（ar_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArStartPeriodNo() { return arStartPeriodNo.deepCopy(); }
 
-        /** 读取ar_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—应收（ar_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArStartYear() { return arStartYear.deepCopy(); }
 
-        /** 读取ap_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—应付（ap_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApStartPeriodNo() { return apStartPeriodNo.deepCopy(); }
 
-        /** 读取ap_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—应付（ap_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApStartYear() { return apStartYear.deepCopy(); }
 
-        /** 读取twnm_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—票据（twnm_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmStartPeriodNo() { return twnmStartPeriodNo.deepCopy(); }
 
-        /** 读取twnm_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—票据（twnm_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmStartYear() { return twnmStartYear.deepCopy(); }
 
-        /** 读取inv_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—存货（inv_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvStartPeriodNo() { return invStartPeriodNo.deepCopy(); }
 
-        /** 读取inv_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—存货（inv_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvStartYear() { return invStartYear.deepCopy(); }
 
-        /** 读取am_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—资产（am_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmStartPeriodNo() { return amStartPeriodNo.deepCopy(); }
 
-        /** 读取am_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—资产（am_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmStartYear() { return amStartYear.deepCopy(); }
 
-        /** 读取cnnm_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—出纳（cnnm_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmStartPeriodNo() { return cnnmStartPeriodNo.deepCopy(); }
 
-        /** 读取cnnm_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—出纳（cnnm_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmStartYear() { return cnnmStartYear.deepCopy(); }
 
-        /** 读取inventory_frozen_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货冻结至-日期（inventory_frozen_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInventoryFrozenDate() { return inventoryFrozenDate.deepCopy(); }
 
-        /** 读取ar_otovm_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取应收-按业务单据逐张生成分录（ar_otovm_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getArOtovmIndicator() { return arOtovmIndicator.deepCopy(); }
 
-        /** 读取ap_otovm_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取应付-按业务单据逐张成分录（ap_otovm_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApOtovmIndicator() { return apOtovmIndicator.deepCopy(); }
 
-        /** 读取inv_otovm_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取存货-按业务单据逐张生成分录（inv_otovm_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInvOtovmIndicator() { return invOtovmIndicator.deepCopy(); }
 
-        /** 读取cnnm_otovm_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取出纳-按业务单据逐张生成分录（cnnm_otovm_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmOtovmIndicator() { return cnnmOtovmIndicator.deepCopy(); }
 
-        /** 读取cnnm_otovm2_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取出纳-按票据逐张生成分录（cnnm_otovm2_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmOtovm2Indicator() { return cnnmOtovm2Indicator.deepCopy(); }
 
-        /** 读取cnnm_otovm3_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取出纳-按票据行为逐张生成分录（cnnm_otovm3_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmOtovm3Indicator() { return cnnmOtovm3Indicator.deepCopy(); }
 
-        /** 读取twnm_otovm_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取台湾票据-按业务单据逐张生成分录（twnm_otovm_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmOtovmIndicator() { return twnmOtovmIndicator.deepCopy(); }
 
-        /** 读取twnm_otovm2_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取台湾票据-按单据记账日期逐张生成分录（twnm_otovm2_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTwnmOtovm2Indicator() { return twnmOtovm2Indicator.deepCopy(); }
 
-        /** 读取am_otovm_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取资产-按业务单据逐张生成分录（am_otovm_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmOtovmIndicator() { return amOtovmIndicator.deepCopy(); }
 
-        /** 读取raccount_book1_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用报告账簿1（raccount_book1_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccountBook1Indicator() { return raccountBook1Indicator.deepCopy(); }
 
-        /** 读取rb1_function_currency_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—记账本位币编号（rb1_function_currency_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb1FunctionCurrencyNo() { return rb1FunctionCurrencyNo.deepCopy(); }
 
-        /** 读取rb1_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—科目表名称（rb1_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb1AcccodeDatasetName() { return rb1AcccodeDatasetName.deepCopy(); }
 
-        /** 读取rb1_exchange_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—货币汇率表名称（rb1_exchange_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb1ExchangeDatasetName() { return rb1ExchangeDatasetName.deepCopy(); }
 
-        /** 读取rb1_cashflow_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—现金流量表名称（rb1_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb1CashflowDatasetName() { return rb1CashflowDatasetName.deepCopy(); }
 
-        /** 读取raccount_book2_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用报告账簿2（raccount_book2_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccountBook2Indicator() { return raccountBook2Indicator.deepCopy(); }
 
-        /** 读取rb2_function_currency_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—记账本位币编号（rb2_function_currency_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb2FunctionCurrencyNo() { return rb2FunctionCurrencyNo.deepCopy(); }
 
-        /** 读取rb2_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—科目表名称（rb2_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb2AcccodeDatasetName() { return rb2AcccodeDatasetName.deepCopy(); }
 
-        /** 读取rb2_exchange_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—货币汇率表名称（rb2_exchange_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb2ExchangeDatasetName() { return rb2ExchangeDatasetName.deepCopy(); }
 
-        /** 读取rb2_cashflow_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—现金流量表名称（rb2_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRb2CashflowDatasetName() { return rb2CashflowDatasetName.deepCopy(); }
 
-        /** 读取raccbook1_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—总账报告账簿1（raccbook1_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook1StartPeriodNo() { return raccbook1StartPeriodNo.deepCopy(); }
 
-        /** 读取raccbook1_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—总账报告账簿1（raccbook1_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook1StartYear() { return raccbook1StartYear.deepCopy(); }
 
-        /** 读取raccbook2_start_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_期号—总账报告账簿2（raccbook2_start_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook2StartPeriodNo() { return raccbook2StartPeriodNo.deepCopy(); }
 
-        /** 读取raccbook2_start_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用期间_年—总账报告账簿2（raccbook2_start_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook2StartYear() { return raccbook2StartYear.deepCopy(); }
 
-        /** 读取raccbook1_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—总账报告账簿1（raccbook1_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook1CurrentPeriodNo() { return raccbook1CurrentPeriodNo.deepCopy(); }
 
-        /** 读取raccbook1_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—总账报告账簿1（raccbook1_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook1CurrentYear() { return raccbook1CurrentYear.deepCopy(); }
 
-        /** 读取raccbook2_current_period_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_期号—总账报告账簿2（raccbook2_current_period_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook2CurrentPeriodNo() { return raccbook2CurrentPeriodNo.deepCopy(); }
 
-        /** 读取raccbook2_current_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取现行期间_年—总账报告账簿2（raccbook2_current_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook2CurrentYear() { return raccbook2CurrentYear.deepCopy(); }
 
-        /** 读取raccbook1_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—总账报告账簿1（raccbook1_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook1OpenCutoffDate() { return raccbook1OpenCutoffDate.deepCopy(); }
 
-        /** 读取raccbook1_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—总账报告账簿1（raccbook1_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook1OpenStartDate() { return raccbook1OpenStartDate.deepCopy(); }
 
-        /** 读取raccbook2_open_cutoff_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围止—总账报告账簿2（raccbook2_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook2OpenCutoffDate() { return raccbook2OpenCutoffDate.deepCopy(); }
 
-        /** 读取raccbook2_open_start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取开放日期范围起—总账报告账簿2（raccbook2_open_start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRaccbook2OpenStartDate() { return raccbook2OpenStartDate.deepCopy(); }
 
-        /** 读取alter_r1acccode_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—启用备选科目（alter_r1acccode_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR1acccodeIndicator() { return alterR1acccodeIndicator.deepCopy(); }
 
-        /** 读取alter_r2acccode_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—启用备选科目（alter_r2acccode_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR2acccodeIndicator() { return alterR2acccodeIndicator.deepCopy(); }
 
-        /** 读取alter_r1cashflow_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—启用备选现金流量（alter_r1cashflow_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR1cashflowIndicator() { return alterR1cashflowIndicator.deepCopy(); }
 
-        /** 读取alter_r2cashflow_indicator；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—启用备选现金流量（alter_r2cashflow_indicator）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR2cashflowIndicator() { return alterR2cashflowIndicator.deepCopy(); }
 
-        /** 读取alter_r1acccode_acccode_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—备选科目表编号（alter_r1acccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR1acccodeAcccodeDatasetNo() { return alterR1acccodeAcccodeDatasetNo.deepCopy(); }
 
-        /** 读取alter_r1acccode_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—备选科目表名称（alter_r1acccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR1acccodeAcccodeDatasetName() { return alterR1acccodeAcccodeDatasetName.deepCopy(); }
 
-        /** 读取alter_r2acccode_acccode_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—备选科目表编号（alter_r2acccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR2acccodeAcccodeDatasetNo() { return alterR2acccodeAcccodeDatasetNo.deepCopy(); }
 
-        /** 读取alter_r2acccode_acccode_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—备选科目表名称（alter_r2acccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR2acccodeAcccodeDatasetName() { return alterR2acccodeAcccodeDatasetName.deepCopy(); }
 
-        /** 读取alter_r1cashflow_cashflow_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—备选现金流量表编号（alter_r1cashflow_cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR1cashflowCashflowDatasetNo() { return alterR1cashflowCashflowDatasetNo.deepCopy(); }
 
-        /** 读取alter_r1cashflow_cashflow_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿1—备选现金流量表名称（alter_r1cashflow_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR1cashflowCashflowDatasetName() { return alterR1cashflowCashflowDatasetName.deepCopy(); }
 
-        /** 读取alter_r2cashflow_cashflow_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—备选现金流量表编号（alter_r2cashflow_cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR2cashflowCashflowDatasetNo() { return alterR2cashflowCashflowDatasetNo.deepCopy(); }
 
-        /** 读取alter_r2cashflow_cashflow_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取报告账簿2—备选现金流量表名称（alter_r2cashflow_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAlterR2cashflowCashflowDatasetName() { return alterR2cashflowCashflowDatasetName.deepCopy(); }
 
-        /** 读取asset_category_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取资产类别表编号（asset_category_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAssetCategoryDatasetNo() { return assetCategoryDatasetNo.deepCopy(); }
 
-        /** 读取asset_category_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取资产类别表名称（asset_category_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAssetCategoryDatasetName() { return assetCategoryDatasetName.deepCopy(); }
 
-        /** 读取am_fa_measurement_mode；缺失/null和未知字段可由getSource区分。 */
+        /** 读取固定资产计量模式（am_fa_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmFaMeasurementMode() { return amFaMeasurementMode.deepCopy(); }
 
-        /** 读取am_ia_measurement_mode；缺失/null和未知字段可由getSource区分。 */
+        /** 读取无形资产计量模式（am_ia_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmIaMeasurementMode() { return amIaMeasurementMode.deepCopy(); }
 
-        /** 读取am_ip_measurement_mode；缺失/null和未知字段可由getSource区分。 */
+        /** 读取投资性房地产计量模式（am_ip_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmIpMeasurementMode() { return amIpMeasurementMode.deepCopy(); }
 
-        /** 读取am_impairment_reverse_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取减值准备可转回标识（am_impairment_reverse_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmImpairmentReverseFlag() { return amImpairmentReverseFlag.deepCopy(); }
 
-        /** 读取am_tax_dimension_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取启用资产税务维度标识（am_tax_dimension_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmTaxDimensionFlag() { return amTaxDimensionFlag.deepCopy(); }
 
-        /** 读取am_td_impairment_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取税务维度计提减值准备标识（am_td_impairment_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAmTdImpairmentFlag() { return amTdImpairmentFlag.deepCopy(); }
 
-        /** 读取item_amt；缺失/null和未知字段可由getSource区分。 */
+        /** 读取依品号计算金额（item_amt）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemAmt() { return itemAmt.deepCopy(); }
 
-        /** 读取cnnm_comldraft_prmc_flag；缺失/null和未知字段可由getSource区分。 */
+        /** 读取商业汇票受控付款申请管理标识（cnnm_comldraft_prmc_flag）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCnnmComldraftPrmcFlag() { return cnnmComldraftPrmcFlag.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改者姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改者姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取para_company_details；缺失/null和未知字段可由getSource区分。 */
+        /** 读取公司参数单身（para_company_details）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataParaCompanyD> getParaCompanyDetails() { return paraCompanyDetails; }
 
     }
@@ -971,13 +971,13 @@ public final class ParaCompanyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataParaCompanyD from(JsonNode node) { return new ReadResponseDataParaCompanyD(node); }
 
-        /** 读取account_year；缺失/null和未知字段可由getSource区分。 */
+        /** 读取会计年度（account_year）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAccountYear() { return accountYear.deepCopy(); }
 
-        /** 读取accperiod_dataset_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取会计期间表编号（accperiod_dataset_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAccperiodDatasetNo() { return accperiodDatasetNo.deepCopy(); }
 
-        /** 读取accperiod_dataset_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取会计期间表名称（accperiod_dataset_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAccperiodDatasetName() { return accperiodDatasetName.deepCopy(); }
 
     }

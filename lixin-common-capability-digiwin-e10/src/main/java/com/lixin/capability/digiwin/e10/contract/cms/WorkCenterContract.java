@@ -39,51 +39,51 @@ public final class WorkCenterContract {
     public static final class CreateData {
         /** 工作中心名称；外部字段workstation_name。 */
         @JsonProperty("workstation_name") private JsonNode workstationName;
-        /** 读取workstation_name；null表示未提供。 */
+        /** 读取工作中心名称（workstation_name）；null表示未提供。 */
         public JsonNode getWorkstationName() { return copy(workstationName); }
-        /** 设置workstation_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心名称（workstation_name）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkstationName(JsonNode value) { workstationName = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 部门编号；外部字段department_no。 */
         @JsonProperty("department_no") private JsonNode departmentNo;
-        /** 读取department_no；null表示未提供。 */
+        /** 读取部门编号（department_no）；null表示未提供。 */
         public JsonNode getDepartmentNo() { return copy(departmentNo); }
-        /** 设置department_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置部门编号（department_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDepartmentNo(JsonNode value) { departmentNo = copy(value); }
 
         /** WIP仓库编号；外部字段wip_warehouse_no。 */
         @JsonProperty("wip_warehouse_no") private JsonNode wipWarehouseNo;
-        /** 读取wip_warehouse_no；null表示未提供。 */
+        /** 读取WIP仓库编号（wip_warehouse_no）；null表示未提供。 */
         public JsonNode getWipWarehouseNo() { return copy(wipWarehouseNo); }
-        /** 设置wip_warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置WIP仓库编号（wip_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setWipWarehouseNo(JsonNode value) { wipWarehouseNo = copy(value); }
 
         /** 工作中心信息单身；外部字段workstation_detail。 */
         @JsonProperty("workstation_detail") private List<CreateDataWorkCenterD> workstationDetail;
-        /** 读取workstation_detail；null表示未提供。 */
+        /** 读取工作中心信息单身（workstation_detail）；null表示未提供。 */
         public List<CreateDataWorkCenterD> getWorkstationDetail() { return (workstationDetail == null ? null : Collections.unmodifiableList(workstationDetail)); }
-        /** 设置workstation_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心信息单身（workstation_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkstationDetail(List<CreateDataWorkCenterD> value) { workstationDetail = (value == null ? null : new ArrayList<>(value)); }
 
         /** 工作中心人员单身；外部字段workstation_employee_detail。 */
         @JsonProperty("workstation_employee_detail") private List<CreateDataWorkCenterDEmp> workstationEmployeeDetail;
-        /** 读取workstation_employee_detail；null表示未提供。 */
+        /** 读取工作中心人员单身（workstation_employee_detail）；null表示未提供。 */
         public List<CreateDataWorkCenterDEmp> getWorkstationEmployeeDetail() { return (workstationEmployeeDetail == null ? null : Collections.unmodifiableList(workstationEmployeeDetail)); }
-        /** 设置workstation_employee_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心人员单身（workstation_employee_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkstationEmployeeDetail(List<CreateDataWorkCenterDEmp> value) { workstationEmployeeDetail = (value == null ? null : new ArrayList<>(value)); }
 
         /** 工作中心班组单身；外部字段workstation_work_team_detail。 */
         @JsonProperty("workstation_work_team_detail") private List<CreateDataWorkCenterDTeam> workstationWorkTeamDetail;
-        /** 读取workstation_work_team_detail；null表示未提供。 */
+        /** 读取工作中心班组单身（workstation_work_team_detail）；null表示未提供。 */
         public List<CreateDataWorkCenterDTeam> getWorkstationWorkTeamDetail() { return (workstationWorkTeamDetail == null ? null : Collections.unmodifiableList(workstationWorkTeamDetail)); }
-        /** 设置workstation_work_team_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心班组单身（workstation_work_team_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkstationWorkTeamDetail(List<CreateDataWorkCenterDTeam> value) { workstationWorkTeamDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -95,9 +95,9 @@ public final class WorkCenterContract {
     public static final class CreateDataWorkCenterD {
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -109,9 +109,9 @@ public final class WorkCenterContract {
     public static final class CreateDataWorkCenterDTeam {
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -123,9 +123,9 @@ public final class WorkCenterContract {
     public static final class CreateDataWorkCenterDEmp {
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -149,10 +149,10 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
     }
@@ -175,16 +175,16 @@ public final class WorkCenterContract {
     public static final class AvailableKey {
         /** 工作中心编号；外部字段WORK_CENTER_CODE。 */
         @JsonProperty("WORK_CENTER_CODE") private JsonNode workCenterCode;
-        /** 读取WORK_CENTER_CODE；null表示未提供。 */
+        /** 读取工作中心编号（WORK_CENTER_CODE）；null表示未提供。 */
         public JsonNode getWorkCenterCode() { return copy(workCenterCode); }
-        /** 设置WORK_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心编号（WORK_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkCenterCode(JsonNode value) { workCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
     }
@@ -208,10 +208,10 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
     }
@@ -234,16 +234,16 @@ public final class WorkCenterContract {
     public static final class UnAvailableKey {
         /** 工作中心编号；外部字段WORK_CENTER_CODE。 */
         @JsonProperty("WORK_CENTER_CODE") private JsonNode workCenterCode;
-        /** 读取WORK_CENTER_CODE；null表示未提供。 */
+        /** 读取工作中心编号（WORK_CENTER_CODE）；null表示未提供。 */
         public JsonNode getWorkCenterCode() { return copy(workCenterCode); }
-        /** 设置WORK_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心编号（WORK_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkCenterCode(JsonNode value) { workCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
     }
@@ -267,10 +267,10 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
     }
@@ -293,16 +293,16 @@ public final class WorkCenterContract {
     public static final class DeleteKey {
         /** 工作中心编号；外部字段WORK_CENTER_CODE。 */
         @JsonProperty("WORK_CENTER_CODE") private JsonNode workCenterCode;
-        /** 读取WORK_CENTER_CODE；null表示未提供。 */
+        /** 读取工作中心编号（WORK_CENTER_CODE）；null表示未提供。 */
         public JsonNode getWorkCenterCode() { return copy(workCenterCode); }
-        /** 设置WORK_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心编号（WORK_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkCenterCode(JsonNode value) { workCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
     }
@@ -326,10 +326,10 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
     }
@@ -352,16 +352,16 @@ public final class WorkCenterContract {
     public static final class ReadKey {
         /** 工作中心编号；外部字段WORK_CENTER_CODE。 */
         @JsonProperty("WORK_CENTER_CODE") private JsonNode workCenterCode;
-        /** 读取WORK_CENTER_CODE；null表示未提供。 */
+        /** 读取工作中心编号（WORK_CENTER_CODE）；null表示未提供。 */
         public JsonNode getWorkCenterCode() { return copy(workCenterCode); }
-        /** 设置WORK_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工作中心编号（WORK_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setWorkCenterCode(JsonNode value) { workCenterCode = copy(value); }
 
         /** 营运据点编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取营运据点编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运据点编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
     }
@@ -454,79 +454,79 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取workstation_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
 
-        /** 读取workstation_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取department_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
 
-        /** 读取department_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
 
-        /** 读取wip_warehouse_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取WIP仓库编号（wip_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWipWarehouseNo() { return wipWarehouseNo.deepCopy(); }
 
-        /** 读取wip_warehouse_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取WIP仓库名称（wip_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWipWarehouseName() { return wipWarehouseName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取workstation_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心信息单身（workstation_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataWorkCenterD> getWorkstationDetail() { return workstationDetail; }
 
-        /** 读取workstation_employee_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心人员单身（workstation_employee_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataWorkCenterDEmp> getWorkstationEmployeeDetail() { return workstationEmployeeDetail; }
 
-        /** 读取workstation_work_team_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作中心班组单身（workstation_work_team_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataWorkCenterDTeam> getWorkstationWorkTeamDetail() { return workstationWorkTeamDetail; }
 
     }
@@ -556,16 +556,16 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataWorkCenterD from(JsonNode node) { return new ReadResponseDataWorkCenterD(node); }
 
-        /** 读取machine_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取机器编号（machine_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMachineNo() { return machineNo.deepCopy(); }
 
-        /** 读取machine_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取机器名称（machine_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMachineName() { return machineName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取machine_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取机器类型（machine_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMachineType() { return machineType.deepCopy(); }
 
     }
@@ -592,13 +592,13 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataWorkCenterDTeam from(JsonNode node) { return new ReadResponseDataWorkCenterDTeam(node); }
 
-        /** 读取work_team_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作组编号（work_team_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkTeamNo() { return workTeamNo.deepCopy(); }
 
-        /** 读取work_team_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工作组名称（work_team_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWorkTeamName() { return workTeamName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }
@@ -625,13 +625,13 @@ public final class WorkCenterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataWorkCenterDEmp from(JsonNode node) { return new ReadResponseDataWorkCenterDEmp(node); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
-        /** 读取employee_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }

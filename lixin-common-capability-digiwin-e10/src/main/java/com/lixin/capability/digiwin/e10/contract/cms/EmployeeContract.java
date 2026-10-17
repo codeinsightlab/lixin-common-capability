@@ -39,93 +39,93 @@ public final class EmployeeContract {
     public static final class CreateData {
         /** 代理人编号；外部字段agent_no。 */
         @JsonProperty("agent_no") private JsonNode agentNo;
-        /** 读取agent_no；null表示未提供。 */
+        /** 读取代理人编号（agent_no）；null表示未提供。 */
         public JsonNode getAgentNo() { return copy(agentNo); }
-        /** 设置agent_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置代理人编号（agent_no）；不做未获证实的类型转换或默认值填充。 */
         public void setAgentNo(JsonNode value) { agentNo = copy(value); }
 
         /** 员工姓名；外部字段employee_name。 */
         @JsonProperty("employee_name") private JsonNode employeeName;
-        /** 读取employee_name；null表示未提供。 */
+        /** 读取员工姓名（employee_name）；null表示未提供。 */
         public JsonNode getEmployeeName() { return copy(employeeName); }
-        /** 设置employee_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工姓名（employee_name）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeName(JsonNode value) { employeeName = copy(value); }
 
         /** 邮箱；外部字段email。 */
         @JsonProperty("email") private JsonNode email;
-        /** 读取email；null表示未提供。 */
+        /** 读取邮箱（email）；null表示未提供。 */
         public JsonNode getEmail() { return copy(email); }
-        /** 设置email；不做未获证实的类型转换或默认值填充。 */
+        /** 设置邮箱（email）；不做未获证实的类型转换或默认值填充。 */
         public void setEmail(JsonNode value) { email = copy(value); }
 
         /** 证件类型；外部字段certificate_type。 */
         @JsonProperty("certificate_type") private JsonNode certificateType;
-        /** 读取certificate_type；null表示未提供。 */
+        /** 读取证件类型（certificate_type）；null表示未提供。 */
         public JsonNode getCertificateType() { return copy(certificateType); }
-        /** 设置certificate_type；不做未获证实的类型转换或默认值填充。 */
+        /** 设置证件类型（certificate_type）；不做未获证实的类型转换或默认值填充。 */
         public void setCertificateType(JsonNode value) { certificateType = copy(value); }
 
         /** 邮件显示名称；外部字段email_display_name。 */
         @JsonProperty("email_display_name") private JsonNode emailDisplayName;
-        /** 读取email_display_name；null表示未提供。 */
+        /** 读取邮件显示名称（email_display_name）；null表示未提供。 */
         public JsonNode getEmailDisplayName() { return copy(emailDisplayName); }
-        /** 设置email_display_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置邮件显示名称（email_display_name）；不做未获证实的类型转换或默认值填充。 */
         public void setEmailDisplayName(JsonNode value) { emailDisplayName = copy(value); }
 
         /** 证件编号；外部字段certificate_no。 */
         @JsonProperty("certificate_no") private JsonNode certificateNo;
-        /** 读取certificate_no；null表示未提供。 */
+        /** 读取证件编号（certificate_no）；null表示未提供。 */
         public JsonNode getCertificateNo() { return copy(certificateNo); }
-        /** 设置certificate_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置证件编号（certificate_no）；不做未获证实的类型转换或默认值填充。 */
         public void setCertificateNo(JsonNode value) { certificateNo = copy(value); }
 
         /** 手机号；外部字段mobile_no。 */
         @JsonProperty("mobile_no") private JsonNode mobileNo;
-        /** 读取mobile_no；null表示未提供。 */
+        /** 读取手机号（mobile_no）；null表示未提供。 */
         public JsonNode getMobileNo() { return copy(mobileNo); }
-        /** 设置mobile_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置手机号（mobile_no）；不做未获证实的类型转换或默认值填充。 */
         public void setMobileNo(JsonNode value) { mobileNo = copy(value); }
 
         /** 金融机构编号；外部字段fin_institution_no。 */
         @JsonProperty("fin_institution_no") private JsonNode finInstitutionNo;
-        /** 读取fin_institution_no；null表示未提供。 */
+        /** 读取金融机构编号（fin_institution_no）；null表示未提供。 */
         public JsonNode getFinInstitutionNo() { return copy(finInstitutionNo); }
-        /** 设置fin_institution_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置金融机构编号（fin_institution_no）；不做未获证实的类型转换或默认值填充。 */
         public void setFinInstitutionNo(JsonNode value) { finInstitutionNo = copy(value); }
 
         /** 入职日期；外部字段start_work_date。 */
         @JsonProperty("start_work_date") private JsonNode startWorkDate;
-        /** 读取start_work_date；null表示未提供。 */
+        /** 读取入职日期（start_work_date）；null表示未提供。 */
         public JsonNode getStartWorkDate() { return copy(startWorkDate); }
-        /** 设置start_work_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置入职日期（start_work_date）；不做未获证实的类型转换或默认值填充。 */
         public void setStartWorkDate(JsonNode value) { startWorkDate = copy(value); }
 
         /** 离职日期；外部字段resignation_date。 */
         @JsonProperty("resignation_date") private JsonNode resignationDate;
-        /** 读取resignation_date；null表示未提供。 */
+        /** 读取离职日期（resignation_date）；null表示未提供。 */
         public JsonNode getResignationDate() { return copy(resignationDate); }
-        /** 设置resignation_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置离职日期（resignation_date）；不做未获证实的类型转换或默认值填充。 */
         public void setResignationDate(JsonNode value) { resignationDate = copy(value); }
 
         /** 金融账号；外部字段fin_account_no。 */
         @JsonProperty("fin_account_no") private JsonNode finAccountNo;
-        /** 读取fin_account_no；null表示未提供。 */
+        /** 读取金融账号（fin_account_no）；null表示未提供。 */
         public JsonNode getFinAccountNo() { return copy(finAccountNo); }
-        /** 设置fin_account_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置金融账号（fin_account_no）；不做未获证实的类型转换或默认值填充。 */
         public void setFinAccountNo(JsonNode value) { finAccountNo = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 员工行政单元明细；外部字段employee_detail。 */
         @JsonProperty("employee_detail") private List<CreateDataEmployeeD> employeeDetail;
-        /** 读取employee_detail；null表示未提供。 */
+        /** 读取员工行政单元明细（employee_detail）；null表示未提供。 */
         public List<CreateDataEmployeeD> getEmployeeDetail() { return (employeeDetail == null ? null : Collections.unmodifiableList(employeeDetail)); }
-        /** 设置employee_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工行政单元明细（employee_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeDetail(List<CreateDataEmployeeD> value) { employeeDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -137,44 +137,44 @@ public final class EmployeeContract {
     public static final class CreateDataEmployeeD {
         /** 直属主管编号；外部字段direct_supervisor_no。 */
         @JsonProperty("direct_supervisor_no") private JsonNode directSupervisorNo;
-        /** 读取direct_supervisor_no；null表示未提供。 */
+        /** 读取直属主管编号（direct_supervisor_no）；null表示未提供。 */
         public JsonNode getDirectSupervisorNo() { return copy(directSupervisorNo); }
-        /** 设置direct_supervisor_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置直属主管编号（direct_supervisor_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDirectSupervisorNo(JsonNode value) { directSupervisorNo = copy(value); }
 
         /** 是否主要行政单元；外部字段is_main_administration_unit。 */
         @JsonProperty("is_main_administration_unit") private JsonNode isMainAdministrationUnit;
-        /** 读取is_main_administration_unit；null表示未提供。 */
+        /** 读取是否主要行政单元（is_main_administration_unit）；null表示未提供。 */
         public JsonNode getIsMainAdministrationUnit() { return copy(isMainAdministrationUnit); }
-        /** 设置is_main_administration_unit；不做未获证实的类型转换或默认值填充。 */
+        /** 设置是否主要行政单元（is_main_administration_unit）；不做未获证实的类型转换或默认值填充。 */
         public void setIsMainAdministrationUnit(JsonNode value) { isMainAdministrationUnit = copy(value); }
 
         /** 职等编号；外部字段function_level_no。 */
         @JsonProperty("function_level_no") private JsonNode functionLevelNo;
-        /** 读取function_level_no；null表示未提供。 */
+        /** 读取职等编号（function_level_no）；null表示未提供。 */
         public JsonNode getFunctionLevelNo() { return copy(functionLevelNo); }
-        /** 设置function_level_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置职等编号（function_level_no）；不做未获证实的类型转换或默认值填充。 */
         public void setFunctionLevelNo(JsonNode value) { functionLevelNo = copy(value); }
 
         /** 失效日期；外部字段expiration_date。 */
         @JsonProperty("expiration_date") private JsonNode expirationDate;
-        /** 读取expiration_date；null表示未提供。 */
+        /** 读取失效日期（expiration_date）；null表示未提供。 */
         public JsonNode getExpirationDate() { return copy(expirationDate); }
-        /** 设置expiration_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置失效日期（expiration_date）；不做未获证实的类型转换或默认值填充。 */
         public void setExpirationDate(JsonNode value) { expirationDate = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 生效日期；外部字段effective_date。 */
         @JsonProperty("effective_date") private JsonNode effectiveDate;
-        /** 读取effective_date；null表示未提供。 */
+        /** 读取生效日期（effective_date）；null表示未提供。 */
         public JsonNode getEffectiveDate() { return copy(effectiveDate); }
-        /** 设置effective_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置生效日期（effective_date）；不做未获证实的类型转换或默认值填充。 */
         public void setEffectiveDate(JsonNode value) { effectiveDate = copy(value); }
 
     }
@@ -195,7 +195,7 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
     }
@@ -218,100 +218,100 @@ public final class EmployeeContract {
     public static final class UpdateData {
         /** 代理人编号；外部字段agent_no。 */
         @JsonProperty("agent_no") private JsonNode agentNo;
-        /** 读取agent_no；null表示未提供。 */
+        /** 读取代理人编号（agent_no）；null表示未提供。 */
         public JsonNode getAgentNo() { return copy(agentNo); }
-        /** 设置agent_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置代理人编号（agent_no）；不做未获证实的类型转换或默认值填充。 */
         public void setAgentNo(JsonNode value) { agentNo = copy(value); }
 
         /** 证件编号；外部字段certificate_no。 */
         @JsonProperty("certificate_no") private JsonNode certificateNo;
-        /** 读取certificate_no；null表示未提供。 */
+        /** 读取证件编号（certificate_no）；null表示未提供。 */
         public JsonNode getCertificateNo() { return copy(certificateNo); }
-        /** 设置certificate_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置证件编号（certificate_no）；不做未获证实的类型转换或默认值填充。 */
         public void setCertificateNo(JsonNode value) { certificateNo = copy(value); }
 
         /** 证件类型；外部字段certificate_type。 */
         @JsonProperty("certificate_type") private JsonNode certificateType;
-        /** 读取certificate_type；null表示未提供。 */
+        /** 读取证件类型（certificate_type）；null表示未提供。 */
         public JsonNode getCertificateType() { return copy(certificateType); }
-        /** 设置certificate_type；不做未获证实的类型转换或默认值填充。 */
+        /** 设置证件类型（certificate_type）；不做未获证实的类型转换或默认值填充。 */
         public void setCertificateType(JsonNode value) { certificateType = copy(value); }
 
         /** 离职日期；外部字段resignation_date。 */
         @JsonProperty("resignation_date") private JsonNode resignationDate;
-        /** 读取resignation_date；null表示未提供。 */
+        /** 读取离职日期（resignation_date）；null表示未提供。 */
         public JsonNode getResignationDate() { return copy(resignationDate); }
-        /** 设置resignation_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置离职日期（resignation_date）；不做未获证实的类型转换或默认值填充。 */
         public void setResignationDate(JsonNode value) { resignationDate = copy(value); }
 
         /** 邮箱；外部字段email。 */
         @JsonProperty("email") private JsonNode email;
-        /** 读取email；null表示未提供。 */
+        /** 读取邮箱（email）；null表示未提供。 */
         public JsonNode getEmail() { return copy(email); }
-        /** 设置email；不做未获证实的类型转换或默认值填充。 */
+        /** 设置邮箱（email）；不做未获证实的类型转换或默认值填充。 */
         public void setEmail(JsonNode value) { email = copy(value); }
 
         /** 邮件显示名称；外部字段email_display_name。 */
         @JsonProperty("email_display_name") private JsonNode emailDisplayName;
-        /** 读取email_display_name；null表示未提供。 */
+        /** 读取邮件显示名称（email_display_name）；null表示未提供。 */
         public JsonNode getEmailDisplayName() { return copy(emailDisplayName); }
-        /** 设置email_display_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置邮件显示名称（email_display_name）；不做未获证实的类型转换或默认值填充。 */
         public void setEmailDisplayName(JsonNode value) { emailDisplayName = copy(value); }
 
         /** 员工姓名；外部字段employee_name。 */
         @JsonProperty("employee_name") private JsonNode employeeName;
-        /** 读取employee_name；null表示未提供。 */
+        /** 读取员工姓名（employee_name）；null表示未提供。 */
         public JsonNode getEmployeeName() { return copy(employeeName); }
-        /** 设置employee_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工姓名（employee_name）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeName(JsonNode value) { employeeName = copy(value); }
 
         /** 金融账号；外部字段fin_account_no。 */
         @JsonProperty("fin_account_no") private JsonNode finAccountNo;
-        /** 读取fin_account_no；null表示未提供。 */
+        /** 读取金融账号（fin_account_no）；null表示未提供。 */
         public JsonNode getFinAccountNo() { return copy(finAccountNo); }
-        /** 设置fin_account_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置金融账号（fin_account_no）；不做未获证实的类型转换或默认值填充。 */
         public void setFinAccountNo(JsonNode value) { finAccountNo = copy(value); }
 
         /** 金融机构编号；外部字段fin_institution_no。 */
         @JsonProperty("fin_institution_no") private JsonNode finInstitutionNo;
-        /** 读取fin_institution_no；null表示未提供。 */
+        /** 读取金融机构编号（fin_institution_no）；null表示未提供。 */
         public JsonNode getFinInstitutionNo() { return copy(finInstitutionNo); }
-        /** 设置fin_institution_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置金融机构编号（fin_institution_no）；不做未获证实的类型转换或默认值填充。 */
         public void setFinInstitutionNo(JsonNode value) { finInstitutionNo = copy(value); }
 
         /** 手机号；外部字段mobile_no。 */
         @JsonProperty("mobile_no") private JsonNode mobileNo;
-        /** 读取mobile_no；null表示未提供。 */
+        /** 读取手机号（mobile_no）；null表示未提供。 */
         public JsonNode getMobileNo() { return copy(mobileNo); }
-        /** 设置mobile_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置手机号（mobile_no）；不做未获证实的类型转换或默认值填充。 */
         public void setMobileNo(JsonNode value) { mobileNo = copy(value); }
 
         /** 入职日期；外部字段start_work_date。 */
         @JsonProperty("start_work_date") private JsonNode startWorkDate;
-        /** 读取start_work_date；null表示未提供。 */
+        /** 读取入职日期（start_work_date）；null表示未提供。 */
         public JsonNode getStartWorkDate() { return copy(startWorkDate); }
-        /** 设置start_work_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置入职日期（start_work_date）；不做未获证实的类型转换或默认值填充。 */
         public void setStartWorkDate(JsonNode value) { startWorkDate = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 员工编号；外部字段employee_no。 */
         @JsonProperty("employee_no") private JsonNode employeeNo;
-        /** 读取employee_no；null表示未提供。 */
+        /** 读取员工编号（employee_no）；null表示未提供。 */
         public JsonNode getEmployeeNo() { return copy(employeeNo); }
-        /** 设置employee_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeNo(JsonNode value) { employeeNo = copy(value); }
 
         /** 员工行政单元明细；外部字段employee_detail。 */
         @JsonProperty("employee_detail") private List<UpdateDataEmployeeD> employeeDetail;
-        /** 读取employee_detail；null表示未提供。 */
+        /** 读取员工行政单元明细（employee_detail）；null表示未提供。 */
         public List<UpdateDataEmployeeD> getEmployeeDetail() { return (employeeDetail == null ? null : Collections.unmodifiableList(employeeDetail)); }
-        /** 设置employee_detail；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工行政单元明细（employee_detail）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeDetail(List<UpdateDataEmployeeD> value) { employeeDetail = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -323,51 +323,51 @@ public final class EmployeeContract {
     public static final class UpdateDataEmployeeD {
         /** 失效日期；外部字段expiration_date。 */
         @JsonProperty("expiration_date") private JsonNode expirationDate;
-        /** 读取expiration_date；null表示未提供。 */
+        /** 读取失效日期（expiration_date）；null表示未提供。 */
         public JsonNode getExpirationDate() { return copy(expirationDate); }
-        /** 设置expiration_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置失效日期（expiration_date）；不做未获证实的类型转换或默认值填充。 */
         public void setExpirationDate(JsonNode value) { expirationDate = copy(value); }
 
         /** 职等编号；外部字段function_level_no。 */
         @JsonProperty("function_level_no") private JsonNode functionLevelNo;
-        /** 读取function_level_no；null表示未提供。 */
+        /** 读取职等编号（function_level_no）；null表示未提供。 */
         public JsonNode getFunctionLevelNo() { return copy(functionLevelNo); }
-        /** 设置function_level_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置职等编号（function_level_no）；不做未获证实的类型转换或默认值填充。 */
         public void setFunctionLevelNo(JsonNode value) { functionLevelNo = copy(value); }
 
         /** 是否主要行政单元；外部字段is_main_administration_unit。 */
         @JsonProperty("is_main_administration_unit") private JsonNode isMainAdministrationUnit;
-        /** 读取is_main_administration_unit；null表示未提供。 */
+        /** 读取是否主要行政单元（is_main_administration_unit）；null表示未提供。 */
         public JsonNode getIsMainAdministrationUnit() { return copy(isMainAdministrationUnit); }
-        /** 设置is_main_administration_unit；不做未获证实的类型转换或默认值填充。 */
+        /** 设置是否主要行政单元（is_main_administration_unit）；不做未获证实的类型转换或默认值填充。 */
         public void setIsMainAdministrationUnit(JsonNode value) { isMainAdministrationUnit = copy(value); }
 
         /** 直属主管编号；外部字段direct_supervisor_no。 */
         @JsonProperty("direct_supervisor_no") private JsonNode directSupervisorNo;
-        /** 读取direct_supervisor_no；null表示未提供。 */
+        /** 读取直属主管编号（direct_supervisor_no）；null表示未提供。 */
         public JsonNode getDirectSupervisorNo() { return copy(directSupervisorNo); }
-        /** 设置direct_supervisor_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置直属主管编号（direct_supervisor_no）；不做未获证实的类型转换或默认值填充。 */
         public void setDirectSupervisorNo(JsonNode value) { directSupervisorNo = copy(value); }
 
         /** 生效日期；外部字段effective_date。 */
         @JsonProperty("effective_date") private JsonNode effectiveDate;
-        /** 读取effective_date；null表示未提供。 */
+        /** 读取生效日期（effective_date）；null表示未提供。 */
         public JsonNode getEffectiveDate() { return copy(effectiveDate); }
-        /** 设置effective_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置生效日期（effective_date）；不做未获证实的类型转换或默认值填充。 */
         public void setEffectiveDate(JsonNode value) { effectiveDate = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 行政单元编号；外部字段administration_unit_no。 */
         @JsonProperty("administration_unit_no") private JsonNode administrationUnitNo;
-        /** 读取administration_unit_no；null表示未提供。 */
+        /** 读取行政单元编号（administration_unit_no）；null表示未提供。 */
         public JsonNode getAdministrationUnitNo() { return copy(administrationUnitNo); }
-        /** 设置administration_unit_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置行政单元编号（administration_unit_no）；不做未获证实的类型转换或默认值填充。 */
         public void setAdministrationUnitNo(JsonNode value) { administrationUnitNo = copy(value); }
 
     }
@@ -388,7 +388,7 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
     }
@@ -411,9 +411,9 @@ public final class EmployeeContract {
     public static final class UnAvailableKey {
         /** 员工编号；外部字段EMPLOYEE_CODE。 */
         @JsonProperty("EMPLOYEE_CODE") private JsonNode employeeCode;
-        /** 读取EMPLOYEE_CODE；null表示未提供。 */
+        /** 读取员工编号（EMPLOYEE_CODE）；null表示未提供。 */
         public JsonNode getEmployeeCode() { return copy(employeeCode); }
-        /** 设置EMPLOYEE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工编号（EMPLOYEE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeCode(JsonNode value) { employeeCode = copy(value); }
 
     }
@@ -434,7 +434,7 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
     }
@@ -457,9 +457,9 @@ public final class EmployeeContract {
     public static final class AvailableKey {
         /** 员工编号；外部字段EMPLOYEE_CODE。 */
         @JsonProperty("EMPLOYEE_CODE") private JsonNode employeeCode;
-        /** 读取EMPLOYEE_CODE；null表示未提供。 */
+        /** 读取员工编号（EMPLOYEE_CODE）；null表示未提供。 */
         public JsonNode getEmployeeCode() { return copy(employeeCode); }
-        /** 设置EMPLOYEE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工编号（EMPLOYEE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeCode(JsonNode value) { employeeCode = copy(value); }
 
     }
@@ -480,7 +480,7 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
     }
@@ -503,9 +503,9 @@ public final class EmployeeContract {
     public static final class DeleteKey {
         /** 员工编号；外部字段EMPLOYEE_CODE。 */
         @JsonProperty("EMPLOYEE_CODE") private JsonNode employeeCode;
-        /** 读取EMPLOYEE_CODE；null表示未提供。 */
+        /** 读取员工编号（EMPLOYEE_CODE）；null表示未提供。 */
         public JsonNode getEmployeeCode() { return copy(employeeCode); }
-        /** 设置EMPLOYEE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工编号（EMPLOYEE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeCode(JsonNode value) { employeeCode = copy(value); }
 
     }
@@ -526,7 +526,7 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
     }
@@ -549,9 +549,9 @@ public final class EmployeeContract {
     public static final class ReadKey {
         /** 员工编号；外部字段EMPLOYEE_CODE。 */
         @JsonProperty("EMPLOYEE_CODE") private JsonNode employeeCode;
-        /** 读取EMPLOYEE_CODE；null表示未提供。 */
+        /** 读取员工编号（EMPLOYEE_CODE）；null表示未提供。 */
         public JsonNode getEmployeeCode() { return copy(employeeCode); }
-        /** 设置EMPLOYEE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置员工编号（EMPLOYEE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setEmployeeCode(JsonNode value) { employeeCode = copy(value); }
 
     }
@@ -701,136 +701,136 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取agent_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取代理人编号（agent_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAgentNo() { return agentNo.deepCopy(); }
 
-        /** 读取agent_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取代理人姓名（agent_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAgentName() { return agentName.deepCopy(); }
 
-        /** 读取certificate_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取证件编号（certificate_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCertificateNo() { return certificateNo.deepCopy(); }
 
-        /** 读取certificate_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取证件类型（certificate_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCertificateType() { return certificateType.deepCopy(); }
 
-        /** 读取employee_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
-        /** 读取employee_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
 
-        /** 读取start_work_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取入职日期（start_work_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStartWorkDate() { return startWorkDate.deepCopy(); }
 
-        /** 读取resignation_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取离职日期（resignation_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getResignationDate() { return resignationDate.deepCopy(); }
 
-        /** 读取email；缺失/null和未知字段可由getSource区分。 */
+        /** 读取邮箱（email）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmail() { return email.deepCopy(); }
 
-        /** 读取email_display_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取邮件显示名称（email_display_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEmailDisplayName() { return emailDisplayName.deepCopy(); }
 
-        /** 读取fin_institution_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取金融机构编号（fin_institution_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFinInstitutionNo() { return finInstitutionNo.deepCopy(); }
 
-        /** 读取fin_institution_shortname；缺失/null和未知字段可由getSource区分。 */
+        /** 读取金融机构简称（fin_institution_shortname）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFinInstitutionShortname() { return finInstitutionShortname.deepCopy(); }
 
-        /** 读取fin_institution_full_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取金融机构全称（fin_institution_full_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFinInstitutionFullName() { return finInstitutionFullName.deepCopy(); }
 
-        /** 读取mobile_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取手机号（mobile_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getMobileNo() { return mobileNo.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取fin_account_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取金融账号（fin_account_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFinAccountNo() { return finAccountNo.deepCopy(); }
 
-        /** 读取employee_detail；缺失/null和未知字段可由getSource区分。 */
+        /** 读取员工行政单元明细（employee_detail）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataEmployeeD> getEmployeeDetail() { return employeeDetail; }
 
     }
@@ -920,76 +920,76 @@ public final class EmployeeContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataEmployeeD from(JsonNode node) { return new ReadResponseDataEmployeeD(node); }
 
-        /** 读取administration_unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取行政单元编号（administration_unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAdministrationUnitNo() { return administrationUnitNo.deepCopy(); }
 
-        /** 读取administration_unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取行政单元名称（administration_unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getAdministrationUnitName() { return administrationUnitName.deepCopy(); }
 
-        /** 读取direct_supervisor_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取直属主管编号（direct_supervisor_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDirectSupervisorNo() { return directSupervisorNo.deepCopy(); }
 
-        /** 读取direct_supervisor_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取直属主管姓名（direct_supervisor_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDirectSupervisorName() { return directSupervisorName.deepCopy(); }
 
-        /** 读取is_main_administration_unit；缺失/null和未知字段可由getSource区分。 */
+        /** 读取是否主要行政单元（is_main_administration_unit）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getIsMainAdministrationUnit() { return isMainAdministrationUnit.deepCopy(); }
 
-        /** 读取function_level_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取职等编号（function_level_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFunctionLevelNo() { return functionLevelNo.deepCopy(); }
 
-        /** 读取function_level_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取职等名称（function_level_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFunctionLevelName() { return functionLevelName.deepCopy(); }
 
-        /** 读取effective_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
 
-        /** 读取expiration_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     }

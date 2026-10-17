@@ -317,301 +317,301 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static MoRInspectionQueryRow from(JsonNode node) { return new MoRInspectionQueryRow(node); }
 
-    /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-    /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-    /** 读取doc_type_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
-    /** 读取doc_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
-    /** 读取wo_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getWoNo() { return woNo.deepCopy(); }
 
-    /** 读取op_seq；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工序（op_seq）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOpSeq() { return opSeq.deepCopy(); }
 
-    /** 读取workstation_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
 
-    /** 读取op；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺（op）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOp() { return op.deepCopy(); }
 
-    /** 读取next_op_seq；缺失/null和未知字段可由getSource区分。 */
+    /** 读取后道工序（next_op_seq）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNextOpSeq() { return nextOpSeq.deepCopy(); }
 
-    /** 读取next_op；缺失/null和未知字段可由getSource区分。 */
+    /** 读取后道工艺（next_op）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNextOp() { return nextOp.deepCopy(); }
 
-    /** 读取send_inspector_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取送检人员名称（send_inspector_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSendInspectorName() { return sendInspectorName.deepCopy(); }
 
-    /** 读取send_inspection_department_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取送检部门名称（send_inspection_department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSendInspectionDepartmentName() { return sendInspectionDepartmentName.deepCopy(); }
 
-    /** 读取inspection_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取检验日期（inspection_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getInspectionDate() { return inspectionDate.deepCopy(); }
 
-    /** 读取doc_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocDate() { return docDate.deepCopy(); }
 
-    /** 读取inspection_deadline；缺失/null和未知字段可由getSource区分。 */
+    /** 读取检验期限（inspection_deadline）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getInspectionDeadline() { return inspectionDeadline.deepCopy(); }
 
-    /** 读取business_check_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取业务判断状态（business_check_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBusinessCheckStatus() { return businessCheckStatus.deepCopy(); }
 
-    /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-    /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemName() { return itemName.deepCopy(); }
 
-    /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-    /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-    /** 读取quality_control_unit_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品管单位名称（quality_control_unit_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getQualityControlUnitName() { return qualityControlUnitName.deepCopy(); }
 
-    /** 读取send_inspection_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取送检数量（send_inspection_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSendInspectionQty() { return sendInspectionQty; }
 
-    /** 读取strict_level；缺失/null和未知字段可由getSource区分。 */
+    /** 读取宽严程度（strict_level）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getStrictLevel() { return strictLevel.deepCopy(); }
 
-    /** 读取inspection_person_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取检验人员名称（inspection_person_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getInspectionPersonName() { return inspectionPersonName.deepCopy(); }
 
-    /** 读取inspection_department_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取检验部门名称（inspection_department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getInspectionDepartmentName() { return inspectionDepartmentName.deepCopy(); }
 
-    /** 读取eligible_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取合格数量（eligible_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getEligibleQty() { return eligibleQty; }
 
-    /** 读取uneligible_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取不合格数量（uneligible_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUneligibleQty() { return uneligibleQty; }
 
-    /** 读取damage_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDamageQty() { return damageQty; }
 
-    /** 读取judge_result；缺失/null和未知字段可由getSource区分。 */
+    /** 读取判定结果（judge_result）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getJudgeResult() { return judgeResult.deepCopy(); }
 
-    /** 读取judge_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取判定说明（judge_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getJudgeDescription() { return judgeDescription.deepCopy(); }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取mo_r_inspection_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取主键（mo_r_inspection_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionId() { return moRInspectionId.deepCopy(); }
 
-    /** 读取feature_no_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_inspection_sequence；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数检验顺序（mo_r_inspection_detail_count_inspection_sequence）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getMoRInspectionDetailCountInspectionSequence() { return moRInspectionDetailCountInspectionSequence; }
 
-    /** 读取mo_r_inspection_detail_count_inspection_project_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数检验项目编号（mo_r_inspection_detail_count_inspection_project_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountInspectionProjectNo() { return moRInspectionDetailCountInspectionProjectNo.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_inspection_project_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数检验项目名称（mo_r_inspection_detail_count_inspection_project_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountInspectionProjectName() { return moRInspectionDetailCountInspectionProjectName.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_inspection_project_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数检验项目说明（mo_r_inspection_detail_count_inspection_project_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountInspectionProjectDescription() { return moRInspectionDetailCountInspectionProjectDescription.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_defect_level；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数缺点等级（mo_r_inspection_detail_count_defect_level）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountDefectLevel() { return moRInspectionDetailCountDefectLevel.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_sampling_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数抽样数量（mo_r_inspection_detail_count_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetailCountSamplingQty() { return moRInspectionDetailCountSamplingQty; }
 
-    /** 读取mo_r_inspection_detail_count_ac；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数AC（mo_r_inspection_detail_count_ac）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetailCountAc() { return moRInspectionDetailCountAc; }
 
-    /** 读取mo_r_inspection_detail_count_re；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数RE（mo_r_inspection_detail_count_re）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetailCountRe() { return moRInspectionDetailCountRe; }
 
-    /** 读取mo_r_inspection_detail_count_defect_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数不良数量（mo_r_inspection_detail_count_defect_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetailCountDefectQty() { return moRInspectionDetailCountDefectQty; }
 
-    /** 读取mo_r_inspection_detail_count_defect_reason_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数不良原因编号（mo_r_inspection_detail_count_defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountDefectReasonNo() { return moRInspectionDetailCountDefectReasonNo.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_defect_reason_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数不良原因说明（mo_r_inspection_detail_count_defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountDefectReasonDescription() { return moRInspectionDetailCountDefectReasonDescription.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail_count_eligible；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数合格（mo_r_inspection_detail_count_eligible）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMoRInspectionDetailCountEligible() { return moRInspectionDetailCountEligible; }
 
-    /** 读取mo_r_inspection_detail_count_effect_judge_result；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数影响判定结果（mo_r_inspection_detail_count_effect_judge_result）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMoRInspectionDetailCountEffectJudgeResult() { return moRInspectionDetailCountEffectJudgeResult; }
 
-    /** 读取mo_r_inspection_detail_count_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细_计数备注（mo_r_inspection_detail_count_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetailCountRemark() { return moRInspectionDetailCountRemark.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_inspection_sequence；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量检验顺序（mo_r_inspection_detail1_measure_inspection_sequence）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getMoRInspectionDetail1MeasureInspectionSequence() { return moRInspectionDetail1MeasureInspectionSequence; }
 
-    /** 读取mo_r_inspection_detail1_measure_inspection_project_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量检验项目编号（mo_r_inspection_detail1_measure_inspection_project_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureInspectionProjectNo() { return moRInspectionDetail1MeasureInspectionProjectNo.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_inspection_project_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量检验项目名称（mo_r_inspection_detail1_measure_inspection_project_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureInspectionProjectName() { return moRInspectionDetail1MeasureInspectionProjectName.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_inspection_project_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量检验项目说明（mo_r_inspection_detail1_measure_inspection_project_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureInspectionProjectDescription() { return moRInspectionDetail1MeasureInspectionProjectDescription.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_defect_level；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量缺点等级（mo_r_inspection_detail1_measure_defect_level）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureDefectLevel() { return moRInspectionDetail1MeasureDefectLevel.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_receive_constant_k；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量接收常数k（mo_r_inspection_detail1_measure_receive_constant_k）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureReceiveConstantK() { return moRInspectionDetail1MeasureReceiveConstantK; }
 
-    /** 读取mo_r_inspection_detail1_measure_sample_standard_deviation_s；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量样本标准差S（mo_r_inspection_detail1_measure_sample_standard_deviation_s）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureSampleStandardDeviationS() { return moRInspectionDetail1MeasureSampleStandardDeviationS; }
 
-    /** 读取mo_r_inspection_detail1_measure_average_value_x；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量平均值X（mo_r_inspection_detail1_measure_average_value_x）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureAverageValueX() { return moRInspectionDetail1MeasureAverageValueX; }
 
-    /** 读取mo_r_inspection_detail1_measure_quality_ql；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量质量QL（mo_r_inspection_detail1_measure_quality_ql）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureQualityQl() { return moRInspectionDetail1MeasureQualityQl; }
 
-    /** 读取mo_r_inspection_detail1_measure_quality_qu；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量质量QU（mo_r_inspection_detail1_measure_quality_qu）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureQualityQu() { return moRInspectionDetail1MeasureQualityQu; }
 
-    /** 读取mo_r_inspection_detail1_measure_defect_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量不良数量（mo_r_inspection_detail1_measure_defect_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureDefectQty() { return moRInspectionDetail1MeasureDefectQty; }
 
-    /** 读取mo_r_inspection_detail1_measure_defect_reason_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量不良原因编号（mo_r_inspection_detail1_measure_defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureDefectReasonNo() { return moRInspectionDetail1MeasureDefectReasonNo.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_defect_reason_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量不良原因说明（mo_r_inspection_detail1_measure_defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureDefectReasonDescription() { return moRInspectionDetail1MeasureDefectReasonDescription.deepCopy(); }
 
-    /** 读取mo_r_inspection_detail1_measure_eligible；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量合格（mo_r_inspection_detail1_measure_eligible）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMoRInspectionDetail1MeasureEligible() { return moRInspectionDetail1MeasureEligible; }
 
-    /** 读取mo_r_inspection_detail1_measure_effect_judge_result；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量影响判定结果（mo_r_inspection_detail1_measure_effect_judge_result）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMoRInspectionDetail1MeasureEffectJudgeResult() { return moRInspectionDetail1MeasureEffectJudgeResult; }
 
-    /** 读取mo_r_inspection_detail1_measure_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量备注（mo_r_inspection_detail1_measure_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionDetail1MeasureRemark() { return moRInspectionDetail1MeasureRemark.deepCopy(); }
 
-    /** 读取mo_r_inspection_sub_detail_ac；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验子明细_AC（mo_r_inspection_sub_detail_ac）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionSubDetailAc() { return moRInspectionSubDetailAc; }
 
-    /** 读取mo_r_inspection_sub_detail_defect_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验子明细_不良数量（mo_r_inspection_sub_detail_defect_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionSubDetailDefectQty() { return moRInspectionSubDetailDefectQty; }
 
-    /** 读取mo_r_inspection_sub_detail_sampling_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验子明细_抽样数量（mo_r_inspection_sub_detail_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionSubDetailSamplingQty() { return moRInspectionSubDetailSamplingQty; }
 
-    /** 读取mo_r_inspection_sub_detail_re；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验子明细_RE（mo_r_inspection_sub_detail_re）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionSubDetailRe() { return moRInspectionSubDetailRe; }
 
-    /** 读取mo_r_inspection_sub_detail_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验子明细_备注（mo_r_inspection_sub_detail_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoRInspectionSubDetailRemark() { return moRInspectionSubDetailRemark.deepCopy(); }
 
-    /** 读取mo_r_inspection_sub_detail_qc_times；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验子明细_检验次数（mo_r_inspection_sub_detail_qc_times）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getMoRInspectionSubDetailQcTimes() { return moRInspectionSubDetailQcTimes; }
 
-    /** 读取mo_r_inspection_detail1_measure_sampling_qty；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺检验单明细1_计量抽样数量（mo_r_inspection_detail1_measure_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoRInspectionDetail1MeasureSamplingQty() { return moRInspectionDetail1MeasureSamplingQty; }
 
-    /** 读取qc_times；缺失/null和未知字段可由getSource区分。 */
+    /** 读取检验次数（qc_times）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getQcTimes() { return qcTimes; }
 
-    /** 读取need_reinspection；缺失/null和未知字段可由getSource区分。 */
+    /** 读取需复检（need_reinspection）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getNeedReinspection() { return needReinspection; }
 
-    /** 读取apprvoer_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（apprvoer_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApprvoerNo() { return apprvoerNo.deepCopy(); }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
 
-    /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf002() { return udf002; }
 
-    /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf003() { return udf003; }
 
-    /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf011() { return udf011; }
 
-    /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf012() { return udf012; }
 
-    /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf013() { return udf013; }
 
-    /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-    /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-    /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-    /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-    /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-    /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-    /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-    /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getUdf042() { return udf042.deepCopy(); }
 
 }

@@ -221,205 +221,205 @@ public final class E10Item extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static E10Item from(JsonNode node) { return new E10Item(node); }
 
-    /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public String getItemNo() { return itemNo; }
 
-    /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
     public String getItemName() { return itemName; }
 
-    /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
     public String getItemSpec() { return itemSpec; }
 
-    /** 读取item_desc；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号描述（item_desc）；缺失/null和未知字段可由getSource区分。 */
     public String getItemDesc() { return itemDesc; }
 
-    /** 读取can_modify_item_name_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取归类品（can_modify_item_name_spec）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCanModifyItemNameSpec() { return canModifyItemNameSpec; }
 
-    /** 读取unit_mode；缺失/null和未知字段可由getSource区分。 */
+    /** 读取计量体系（unit_mode）；缺失/null和未知字段可由getSource区分。 */
     public String getUnitMode() { return unitMode; }
 
-    /** 读取inv_unit_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取库存单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
     public String getInvUnitNo() { return invUnitNo; }
 
-    /** 读取inventory_unit_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取库存单位名称（inventory_unit_name）；缺失/null和未知字段可由getSource区分。 */
     public String getInventoryUnitName() { return inventoryUnitName; }
 
-    /** 读取second_unit_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取第二单位编号（second_unit_no）；缺失/null和未知字段可由getSource区分。 */
     public String getSecondUnitNo() { return secondUnitNo; }
 
-    /** 读取second_unit_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取第二单位名称（second_unit_name）；缺失/null和未知字段可由getSource区分。 */
     public String getSecondUnitName() { return secondUnitName; }
 
-    /** 读取item_group_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号群组编号（item_group_no）；缺失/null和未知字段可由getSource区分。 */
     public String getItemGroupNo() { return itemGroupNo; }
 
-    /** 读取item_group_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号群组名称（item_group_name）；缺失/null和未知字段可由getSource区分。 */
     public String getItemGroupName() { return itemGroupName; }
 
-    /** 读取item_feature_control；缺失/null和未知字段可由getSource区分。 */
+    /** 读取启用特征码（item_feature_control）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getItemFeatureControl() { return itemFeatureControl; }
 
-    /** 读取lot_control；缺失/null和未知字段可由getSource区分。 */
+    /** 读取批号管理（lot_control）；缺失/null和未知字段可由getSource区分。 */
     public String getLotControl() { return lotControl; }
 
-    /** 读取is_sn_control；缺失/null和未知字段可由getSource区分。 */
+    /** 读取序列号管理（is_sn_control）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsSnControl() { return isSnControl; }
 
-    /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveStatus() { return approveStatus; }
 
-    /** 读取drawing_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取图号（drawing_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDrawingNo() { return drawingNo; }
 
-    /** 读取feature_generate_mode；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码产生模式（feature_generate_mode）；缺失/null和未知字段可由getSource区分。 */
     public String getFeatureGenerateMode() { return featureGenerateMode; }
 
-    /** 读取shortcut；缺失/null和未知字段可由getSource区分。 */
+    /** 读取快捷码（shortcut）；缺失/null和未知字段可由getSource区分。 */
     public String getShortcut() { return shortcut; }
 
-    /** 读取inventory_check_mode；缺失/null和未知字段可由getSource区分。 */
+    /** 读取库存检查方式（inventory_check_mode）；缺失/null和未知字段可由getSource区分。 */
     public String getInventoryCheckMode() { return inventoryCheckMode; }
 
-    /** 读取is_inventory；缺失/null和未知字段可由getSource区分。 */
+    /** 读取存货（is_inventory）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsInventory() { return isInventory; }
 
-    /** 读取need_certification；缺失/null和未知字段可由getSource区分。 */
+    /** 读取认样检查（need_certification）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getNeedCertification() { return needCertification; }
 
-    /** 读取lot_effective_days；缺失/null和未知字段可由getSource区分。 */
+    /** 读取批号有效天数（lot_effective_days）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLotEffectiveDays() { return lotEffectiveDays; }
 
-    /** 读取lot_coding_rule；缺失/null和未知字段可由getSource区分。 */
+    /** 读取批号编码规则（lot_coding_rule）；缺失/null和未知字段可由getSource区分。 */
     public String getLotCodingRule() { return lotCodingRule; }
 
-    /** 读取lot_coding_illustrate；缺失/null和未知字段可由getSource区分。 */
+    /** 读取批号编码说明（lot_coding_illustrate）；缺失/null和未知字段可由getSource区分。 */
     public String getLotCodingIllustrate() { return lotCodingIllustrate; }
 
-    /** 读取lot_reinspection_days；缺失/null和未知字段可由getSource区分。 */
+    /** 读取批号复检天数（lot_reinspection_days）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLotReinspectionDays() { return lotReinspectionDays; }
 
-    /** 读取lot_wait_days；缺失/null和未知字段可由getSource区分。 */
+    /** 读取批号等待天数（lot_wait_days）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLotWaitDays() { return lotWaitDays; }
 
-    /** 读取sn_coding_rule；缺失/null和未知字段可由getSource区分。 */
+    /** 读取序列号编码规则（sn_coding_rule）；缺失/null和未知字段可由getSource区分。 */
     public String getSnCodingRule() { return snCodingRule; }
 
-    /** 读取sn_coding_illustrate；缺失/null和未知字段可由getSource区分。 */
+    /** 读取序列号编码说明（sn_coding_illustrate）；缺失/null和未知字段可由getSource区分。 */
     public String getSnCodingIllustrate() { return snCodingIllustrate; }
 
-    /** 读取is_multiple_output；缺失/null和未知字段可由getSource区分。 */
+    /** 读取多产出（is_multiple_output）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsMultipleOutput() { return isMultipleOutput; }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public String getRemark() { return remark; }
 
-    /** 读取is_service；缺失/null和未知字段可由getSource区分。 */
+    /** 读取服务（is_service）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsService() { return isService; }
 
-    /** 读取is_asset；缺失/null和未知字段可由getSource区分。 */
+    /** 读取资产（is_asset）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsAsset() { return isAsset; }
 
-    /** 读取modify_lot_expiry_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改批号有效日期（modify_lot_expiry_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyLotExpiryDate() { return modifyLotExpiryDate; }
 
-    /** 读取attribute_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取属性编号（attribute_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAttributeNo() { return attributeNo.deepCopy(); }
 
-    /** 读取attribute_value；缺失/null和未知字段可由getSource区分。 */
+    /** 读取属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
 
-    /** 读取attribute_value_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
 
-    /** 读取item_feature_value_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（item_feature_value_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureValueRemark() { return itemFeatureValueRemark.deepCopy(); }
 
-    /** 读取doc_status_attribute；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据状态属性（doc_status_attribute）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocStatusAttribute() { return docStatusAttribute.deepCopy(); }
 
-    /** 读取item_feature_drawing_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取图号（item_feature_drawing_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureDrawingNo() { return itemFeatureDrawingNo.deepCopy(); }
 
-    /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-    /** 读取feature_no_spec；缺失/null和未知字段可由getSource区分。 */
+    /** 读取规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
 
-    /** 读取item_feature_remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（item_feature_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureRemark() { return itemFeatureRemark.deepCopy(); }
 
-    /** 读取item_picture；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号图片（item_picture）；缺失/null和未知字段可由getSource区分。 */
     public String getItemPicture() { return itemPicture; }
 
-    /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverNo() { return approverNo; }
 
-    /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverName() { return approverName; }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateUserNo() { return createUserNo; }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateUserName() { return createUserName; }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyUserNo() { return lastModifyUserNo; }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyUserName() { return lastModifyUserName; }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyUserNo() { return modifyUserNo; }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyUserName() { return modifyUserName; }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
-    /** 读取e_code；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工程码（e_code）；缺失/null和未知字段可由getSource区分。 */
     public String getECode() { return eCode; }
 
-    /** 读取life_cycle_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取单据状态属性（life_cycle_status）；缺失/null和未知字段可由getSource区分。 */
     public String getLifeCycleStatus() { return lifeCycleStatus; }
 
-    /** 读取proudct_life_cycle_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取产品生命周期名称（proudct_life_cycle_name）；缺失/null和未知字段可由getSource区分。 */
     public String getProductLifeCycleName() { return productLifeCycleName; }
 
-    /** 读取product_life_cycle_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取产品生命周期代码（product_life_cycle_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProductLifeCycleNo() { return productLifeCycleNo; }
 
-    /** 读取customer_bom_status；缺失/null和未知字段可由getSource区分。 */
+    /** 读取客户BOM状态（customer_bom_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCustomerBomStatus() { return customerBomStatus.deepCopy(); }
 
-    /** 读取customer_bom_version；缺失/null和未知字段可由getSource区分。 */
+    /** 读取客户BOM版次（customer_bom_version）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCustomerBomVersion() { return customerBomVersion.deepCopy(); }
 
-    /** 读取generate_customer_bom；缺失/null和未知字段可由getSource区分。 */
+    /** 读取已产生客戶BOM（generate_customer_bom）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateCustomerBom() { return generateCustomerBom; }
 
-    /** 读取routing_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺路线编号（routing_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRoutingNo() { return routingNo.deepCopy(); }
 
-    /** 读取routing_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工艺路线名称（routing_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRoutingName() { return routingName.deepCopy(); }
 
-    /** 读取feature_no_description；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码描述（feature_no_description）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getFeatureNoDescription() { return featureNoDescription.deepCopy(); }
 
-    /** 读取sys_MainId；缺失/null和未知字段可由getSource区分。 */
+    /** 读取运行样本补充字段，不在DCXML查询列中（sys_MainId）；缺失/null和未知字段可由getSource区分。 */
     public String getSysMainId() { return sysMainId; }
 
 }

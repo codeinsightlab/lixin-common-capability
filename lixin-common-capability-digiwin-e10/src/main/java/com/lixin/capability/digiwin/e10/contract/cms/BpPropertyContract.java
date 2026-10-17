@@ -39,23 +39,23 @@ public final class BpPropertyContract {
     public static final class AvailableKey {
         /** 属性编号；外部字段BP_PROPERTY_CODE。 */
         @JsonProperty("BP_PROPERTY_CODE") private JsonNode bpPropertyCode;
-        /** 读取BP_PROPERTY_CODE；null表示未提供。 */
+        /** 读取属性编号（BP_PROPERTY_CODE）；null表示未提供。 */
         public JsonNode getBpPropertyCode() { return copy(bpPropertyCode); }
-        /** 设置BP_PROPERTY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性编号（BP_PROPERTY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpPropertyCode(JsonNode value) { bpPropertyCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织类型编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -82,13 +82,13 @@ public final class BpPropertyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取bp_property_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
     }
@@ -111,23 +111,23 @@ public final class BpPropertyContract {
     public static final class UnAvailableKey {
         /** 属性编号；外部字段BP_PROPERTY_CODE。 */
         @JsonProperty("BP_PROPERTY_CODE") private JsonNode bpPropertyCode;
-        /** 读取BP_PROPERTY_CODE；null表示未提供。 */
+        /** 读取属性编号（BP_PROPERTY_CODE）；null表示未提供。 */
         public JsonNode getBpPropertyCode() { return copy(bpPropertyCode); }
-        /** 设置BP_PROPERTY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性编号（BP_PROPERTY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpPropertyCode(JsonNode value) { bpPropertyCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织类型编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -154,13 +154,13 @@ public final class BpPropertyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取bp_property_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
     }
@@ -183,23 +183,23 @@ public final class BpPropertyContract {
     public static final class DeleteKey {
         /** 属性编号；外部字段BP_PROPERTY_CODE。 */
         @JsonProperty("BP_PROPERTY_CODE") private JsonNode bpPropertyCode;
-        /** 读取BP_PROPERTY_CODE；null表示未提供。 */
+        /** 读取属性编号（BP_PROPERTY_CODE）；null表示未提供。 */
         public JsonNode getBpPropertyCode() { return copy(bpPropertyCode); }
-        /** 设置BP_PROPERTY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性编号（BP_PROPERTY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpPropertyCode(JsonNode value) { bpPropertyCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织类型编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -226,13 +226,13 @@ public final class BpPropertyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取bp_property_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
     }
@@ -255,23 +255,23 @@ public final class BpPropertyContract {
     public static final class ReadKey {
         /** 属性编号；外部字段BP_PROPERTY_CODE。 */
         @JsonProperty("BP_PROPERTY_CODE") private JsonNode bpPropertyCode;
-        /** 读取BP_PROPERTY_CODE；null表示未提供。 */
+        /** 读取属性编号（BP_PROPERTY_CODE）；null表示未提供。 */
         public JsonNode getBpPropertyCode() { return copy(bpPropertyCode); }
-        /** 设置BP_PROPERTY_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置属性编号（BP_PROPERTY_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpPropertyCode(JsonNode value) { bpPropertyCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织类型编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -367,82 +367,82 @@ public final class BpPropertyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取bp_property_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
 
-        /** 读取bp_property_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性名称（bp_property_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyName() { return bpPropertyName.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
-        /** 读取center_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型名称（center_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterName() { return centerName.deepCopy(); }
 
-        /** 读取bp_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取对象类型（bp_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpType() { return bpType.deepCopy(); }
 
-        /** 读取property_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性类型（property_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPropertyType() { return propertyType.deepCopy(); }
 
-        /** 读取data_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取数据类型（data_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDataType() { return dataType.deepCopy(); }
 
-        /** 读取data_size；缺失/null和未知字段可由getSource区分。 */
+        /** 读取数据长度（data_size）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDataSize() { return dataSize.deepCopy(); }
 
-        /** 读取use_method；缺失/null和未知字段可由getSource区分。 */
+        /** 读取取值方式（use_method）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUseMethod() { return useMethod.deepCopy(); }
 
-        /** 读取begin_range；缺失/null和未知字段可由getSource区分。 */
+        /** 读取区间-起（begin_range）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBeginRange() { return beginRange.deepCopy(); }
 
-        /** 读取end_range；缺失/null和未知字段可由getSource区分。 */
+        /** 读取区间-止（end_range）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndRange() { return endRange.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approvestatus；缺失/null和未知字段可由getSource区分。 */
+        /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
 
-        /** 读取approve_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approve_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveNo() { return approveNo.deepCopy(); }
 
-        /** 读取approve_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approve_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveUserName() { return approveUserName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyNo() { return lastModifyNo.deepCopy(); }
 
-        /** 读取last_modify_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyName() { return lastModifyName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyNo() { return modifyNo.deepCopy(); }
 
-        /** 读取modify_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyName() { return modifyName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
     }
@@ -472,16 +472,16 @@ public final class BpPropertyContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataBpPropertyD from(JsonNode node) { return new ReadResponseDataBpPropertyD(node); }
 
-        /** 读取approvestatus；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approvestatus）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
 
-        /** 读取property_value；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性值（property_value）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPropertyValue() { return propertyValue.deepCopy(); }
 
-        /** 读取property_value_desc；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性值描述（property_value_desc）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPropertyValueDesc() { return propertyValueDesc.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }

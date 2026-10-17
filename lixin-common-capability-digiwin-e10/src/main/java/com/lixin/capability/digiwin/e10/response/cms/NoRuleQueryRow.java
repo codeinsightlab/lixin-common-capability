@@ -155,139 +155,139 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static NoRuleQueryRow from(JsonNode node) { return new NoRuleQueryRow(node); }
 
-    /** 读取no_rule_id；缺失/null和未知字段可由getSource区分。 */
+    /** 读取主键（no_rule_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoRuleId() { return noRuleId.deepCopy(); }
 
-    /** 读取no_category；缺失/null和未知字段可由getSource区分。 */
+    /** 读取类别（no_category）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoCategory() { return noCategory.deepCopy(); }
 
-    /** 读取no_rule_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取规则编号（no_rule_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoRuleNo() { return noRuleNo.deepCopy(); }
 
-    /** 读取no_rule_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取规则说明（no_rule_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoRuleName() { return noRuleName.deepCopy(); }
 
-    /** 读取approvestatus；缺失/null和未知字段可由getSource区分。 */
+    /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
 
-    /** 读取only_rule；缺失/null和未知字段可由getSource区分。 */
+    /** 读取编号取值范围（only_rule）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOnlyRule() { return onlyRule.deepCopy(); }
 
-    /** 读取prefix_definition；缺失/null和未知字段可由getSource区分。 */
+    /** 读取前置码定义（prefix_definition）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPrefixDefinition() { return prefixDefinition.deepCopy(); }
 
-    /** 读取number_prefix；缺失/null和未知字段可由getSource区分。 */
+    /** 读取前置码（number_prefix）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNumberPrefix() { return numberPrefix.deepCopy(); }
 
-    /** 读取suffix_definition；缺失/null和未知字段可由getSource区分。 */
+    /** 读取后置码定义（suffix_definition）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSuffixDefinition() { return suffixDefinition.deepCopy(); }
 
-    /** 读取number_suffix；缺失/null和未知字段可由getSource区分。 */
+    /** 读取后置码（number_suffix）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNumberSuffix() { return numberSuffix.deepCopy(); }
 
-    /** 读取assign_method；缺失/null和未知字段可由getSource区分。 */
+    /** 读取编码方式（assign_method）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssignMethod() { return assignMethod.deepCopy(); }
 
-    /** 读取date_choose；缺失/null和未知字段可由getSource区分。 */
+    /** 读取日期编码依据（date_choose）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDateChoose() { return dateChoose.deepCopy(); }
 
-    /** 读取start_number；缺失/null和未知字段可由getSource区分。 */
+    /** 读取起始编号（start_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getStartNumber() { return startNumber; }
 
-    /** 读取segment_separator；缺失/null和未知字段可由getSource区分。 */
+    /** 读取分隔符（segment_separator）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSegmentSeparator() { return segmentSeparator.deepCopy(); }
 
-    /** 读取total_length；缺失/null和未知字段可由getSource区分。 */
+    /** 读取编码总长（total_length）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTotalLength() { return totalLength; }
 
-    /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取year_digits；缺失/null和未知字段可由getSource区分。 */
+    /** 读取年度位数（year_digits）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getYearDigits() { return yearDigits.deepCopy(); }
 
-    /** 读取number_length；缺失/null和未知字段可由getSource区分。 */
+    /** 读取流水号位数（number_length）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNumberLength() { return numberLength; }
 
-    /** 读取approver_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人编号（approver_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverUserNo() { return approverUserNo.deepCopy(); }
 
-    /** 读取approver_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核人姓名（approver_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverUserName() { return approverUserName.deepCopy(); }
 
-    /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-    /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-    /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-    /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-    /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-    /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-    /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-    /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-    /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-    /** 读取plant_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂/储运编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantNo() { return plantNo.deepCopy(); }
 
-    /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-    /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-    /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+    /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemName() { return itemName.deepCopy(); }
 
-    /** 读取item_desc；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码描述（item_desc）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
 
-    /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-    /** 读取last_used_number；缺失/null和未知字段可由getSource区分。 */
+    /** 读取已用流水号（last_used_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getLastUsedNumber() { return lastUsedNumber; }
 
-    /** 读取number_prefix1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取前置码（number_prefix1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNumberPrefix1() { return numberPrefix1.deepCopy(); }
 
-    /** 读取number_suffix1；缺失/null和未知字段可由getSource区分。 */
+    /** 读取后置码（number_suffix1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNumberSuffix1() { return numberSuffix1.deepCopy(); }
 
-    /** 读取reamrk；缺失/null和未知字段可由getSource区分。 */
+    /** 读取备注（reamrk）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReamrk() { return reamrk.deepCopy(); }
 
-    /** 读取no_date；缺失/null和未知字段可由getSource区分。 */
+    /** 读取日期（no_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoDate() { return noDate.deepCopy(); }
 
-    /** 读取no_month；缺失/null和未知字段可由getSource区分。 */
+    /** 读取月份（no_month）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoMonth() { return noMonth.deepCopy(); }
 
-    /** 读取no_period；缺失/null和未知字段可由getSource区分。 */
+    /** 读取季（no_period）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoPeriod() { return noPeriod.deepCopy(); }
 
-    /** 读取no_week；缺失/null和未知字段可由getSource区分。 */
+    /** 读取周（no_week）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoWeek() { return noWeek.deepCopy(); }
 
-    /** 读取no_year；缺失/null和未知字段可由getSource区分。 */
+    /** 读取年度（no_year）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoYear() { return noYear.deepCopy(); }
 
 }

@@ -39,23 +39,23 @@ public final class ItemLotContract {
     public static final class AvailableKey {
         /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-        /** 读取ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getItemFeatureIdItemFeatureCode() { return copy(itemFeatureIdItemFeatureCode); }
-        /** 设置ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = copy(value); }
 
         /** 批号；外部字段LOT_CODE。 */
         @JsonProperty("LOT_CODE") private JsonNode lotCode;
-        /** 读取LOT_CODE；null表示未提供。 */
+        /** 读取批号（LOT_CODE）；null表示未提供。 */
         public JsonNode getLotCode() { return copy(lotCode); }
-        /** 设置LOT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置批号（LOT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setLotCode(JsonNode value) { lotCode = copy(value); }
 
     }
@@ -82,13 +82,13 @@ public final class ItemLotContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLotNo() { return lotNo.deepCopy(); }
 
     }
@@ -111,23 +111,23 @@ public final class ItemLotContract {
     public static final class UnAvailableKey {
         /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-        /** 读取ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getItemFeatureIdItemFeatureCode() { return copy(itemFeatureIdItemFeatureCode); }
-        /** 设置ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = copy(value); }
 
         /** 批号；外部字段LOT_CODE。 */
         @JsonProperty("LOT_CODE") private JsonNode lotCode;
-        /** 读取LOT_CODE；null表示未提供。 */
+        /** 读取批号（LOT_CODE）；null表示未提供。 */
         public JsonNode getLotCode() { return copy(lotCode); }
-        /** 设置LOT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置批号（LOT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setLotCode(JsonNode value) { lotCode = copy(value); }
 
     }
@@ -154,13 +154,13 @@ public final class ItemLotContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLotNo() { return lotNo.deepCopy(); }
 
     }
@@ -183,37 +183,37 @@ public final class ItemLotContract {
     public static final class CreateData {
         /** 生效日期；外部字段effective_date。 */
         @JsonProperty("effective_date") private JsonNode effectiveDate;
-        /** 读取effective_date；null表示未提供。 */
+        /** 读取生效日期（effective_date）；null表示未提供。 */
         public JsonNode getEffectiveDate() { return copy(effectiveDate); }
-        /** 设置effective_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置生效日期（effective_date）；不做未获证实的类型转换或默认值填充。 */
         public void setEffectiveDate(JsonNode value) { effectiveDate = copy(value); }
 
         /** 允许出库日；外部字段allow_stock_out_date。 */
         @JsonProperty("allow_stock_out_date") private JsonNode allowStockOutDate;
-        /** 读取allow_stock_out_date；null表示未提供。 */
+        /** 读取允许出库日（allow_stock_out_date）；null表示未提供。 */
         public JsonNode getAllowStockOutDate() { return copy(allowStockOutDate); }
-        /** 设置allow_stock_out_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置允许出库日（allow_stock_out_date）；不做未获证实的类型转换或默认值填充。 */
         public void setAllowStockOutDate(JsonNode value) { allowStockOutDate = copy(value); }
 
         /** 有效截止日；外部字段effective_deadline。 */
         @JsonProperty("effective_deadline") private JsonNode effectiveDeadline;
-        /** 读取effective_deadline；null表示未提供。 */
+        /** 读取有效截止日（effective_deadline）；null表示未提供。 */
         public JsonNode getEffectiveDeadline() { return copy(effectiveDeadline); }
-        /** 设置effective_deadline；不做未获证实的类型转换或默认值填充。 */
+        /** 设置有效截止日（effective_deadline）；不做未获证实的类型转换或默认值填充。 */
         public void setEffectiveDeadline(JsonNode value) { effectiveDeadline = copy(value); }
 
         /** 批号说明；外部字段lot_description。 */
         @JsonProperty("lot_description") private JsonNode lotDescription;
-        /** 读取lot_description；null表示未提供。 */
+        /** 读取批号说明（lot_description）；null表示未提供。 */
         public JsonNode getLotDescription() { return copy(lotDescription); }
-        /** 设置lot_description；不做未获证实的类型转换或默认值填充。 */
+        /** 设置批号说明（lot_description）；不做未获证实的类型转换或默认值填充。 */
         public void setLotDescription(JsonNode value) { lotDescription = copy(value); }
 
-        /** ；外部字段remark。 */
+        /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -240,13 +240,13 @@ public final class ItemLotContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLotNo() { return lotNo.deepCopy(); }
 
     }
@@ -269,23 +269,23 @@ public final class ItemLotContract {
     public static final class DeleteKey {
         /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-        /** 读取ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getItemFeatureIdItemFeatureCode() { return copy(itemFeatureIdItemFeatureCode); }
-        /** 设置ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = copy(value); }
 
         /** 批号；外部字段LOT_CODE。 */
         @JsonProperty("LOT_CODE") private JsonNode lotCode;
-        /** 读取LOT_CODE；null表示未提供。 */
+        /** 读取批号（LOT_CODE）；null表示未提供。 */
         public JsonNode getLotCode() { return copy(lotCode); }
-        /** 设置LOT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置批号（LOT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setLotCode(JsonNode value) { lotCode = copy(value); }
 
     }
@@ -312,13 +312,13 @@ public final class ItemLotContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取lot_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLotNo() { return lotNo.deepCopy(); }
 
     }

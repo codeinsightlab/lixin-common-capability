@@ -39,23 +39,23 @@ public final class ForecastContract {
     public static final class DeleteKey {
         /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 时距编号；外部字段TIME_BUCKET_ID_TIME_BUCKET_CODE。 */
         @JsonProperty("TIME_BUCKET_ID_TIME_BUCKET_CODE") private JsonNode timeBucketIdTimeBucketCode;
-        /** 读取TIME_BUCKET_ID_TIME_BUCKET_CODE；null表示未提供。 */
+        /** 读取时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；null表示未提供。 */
         public JsonNode getTimeBucketIdTimeBucketCode() { return copy(timeBucketIdTimeBucketCode); }
-        /** 设置TIME_BUCKET_ID_TIME_BUCKET_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setTimeBucketIdTimeBucketCode(JsonNode value) { timeBucketIdTimeBucketCode = copy(value); }
 
         /** 预测日期；外部字段FORECAST_DATE。 */
         @JsonProperty("FORECAST_DATE") private JsonNode forecastDate;
-        /** 读取FORECAST_DATE；null表示未提供。 */
+        /** 读取预测日期（FORECAST_DATE）；null表示未提供。 */
         public JsonNode getForecastDate() { return copy(forecastDate); }
-        /** 设置FORECAST_DATE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测日期（FORECAST_DATE）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastDate(JsonNode value) { forecastDate = copy(value); }
 
     }
@@ -85,16 +85,16 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取time_distance_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
 
-        /** 读取forecast_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastDate() { return forecastDate.deepCopy(); }
 
     }
@@ -117,23 +117,23 @@ public final class ForecastContract {
     public static final class DisConfirmKey {
         /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 时距编号；外部字段TIME_BUCKET_ID_TIME_BUCKET_CODE。 */
         @JsonProperty("TIME_BUCKET_ID_TIME_BUCKET_CODE") private JsonNode timeBucketIdTimeBucketCode;
-        /** 读取TIME_BUCKET_ID_TIME_BUCKET_CODE；null表示未提供。 */
+        /** 读取时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；null表示未提供。 */
         public JsonNode getTimeBucketIdTimeBucketCode() { return copy(timeBucketIdTimeBucketCode); }
-        /** 设置TIME_BUCKET_ID_TIME_BUCKET_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setTimeBucketIdTimeBucketCode(JsonNode value) { timeBucketIdTimeBucketCode = copy(value); }
 
         /** 预测日期；外部字段FORECAST_DATE。 */
         @JsonProperty("FORECAST_DATE") private JsonNode forecastDate;
-        /** 读取FORECAST_DATE；null表示未提供。 */
+        /** 读取预测日期（FORECAST_DATE）；null表示未提供。 */
         public JsonNode getForecastDate() { return copy(forecastDate); }
-        /** 设置FORECAST_DATE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测日期（FORECAST_DATE）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastDate(JsonNode value) { forecastDate = copy(value); }
 
     }
@@ -163,16 +163,16 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DisConfirmResponseData from(JsonNode node) { return new DisConfirmResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取time_distance_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
 
-        /** 读取forecast_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastDate() { return forecastDate.deepCopy(); }
 
     }
@@ -195,23 +195,23 @@ public final class ForecastContract {
     public static final class ConfirmKey {
         /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 时距编号；外部字段TIME_BUCKET_ID_TIME_BUCKET_CODE。 */
         @JsonProperty("TIME_BUCKET_ID_TIME_BUCKET_CODE") private JsonNode timeBucketIdTimeBucketCode;
-        /** 读取TIME_BUCKET_ID_TIME_BUCKET_CODE；null表示未提供。 */
+        /** 读取时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；null表示未提供。 */
         public JsonNode getTimeBucketIdTimeBucketCode() { return copy(timeBucketIdTimeBucketCode); }
-        /** 设置TIME_BUCKET_ID_TIME_BUCKET_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setTimeBucketIdTimeBucketCode(JsonNode value) { timeBucketIdTimeBucketCode = copy(value); }
 
         /** 预测日期；外部字段FORECAST_DATE。 */
         @JsonProperty("FORECAST_DATE") private JsonNode forecastDate;
-        /** 读取FORECAST_DATE；null表示未提供。 */
+        /** 读取预测日期（FORECAST_DATE）；null表示未提供。 */
         public JsonNode getForecastDate() { return copy(forecastDate); }
-        /** 设置FORECAST_DATE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测日期（FORECAST_DATE）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastDate(JsonNode value) { forecastDate = copy(value); }
 
     }
@@ -241,16 +241,16 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ConfirmResponseData from(JsonNode node) { return new ConfirmResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取time_distance_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
 
-        /** 读取forecast_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastDate() { return forecastDate.deepCopy(); }
 
     }
@@ -273,23 +273,23 @@ public final class ForecastContract {
     public static final class VoidKey {
         /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 时距编号；外部字段TIME_BUCKET_ID_TIME_BUCKET_CODE。 */
         @JsonProperty("TIME_BUCKET_ID_TIME_BUCKET_CODE") private JsonNode timeBucketIdTimeBucketCode;
-        /** 读取TIME_BUCKET_ID_TIME_BUCKET_CODE；null表示未提供。 */
+        /** 读取时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；null表示未提供。 */
         public JsonNode getTimeBucketIdTimeBucketCode() { return copy(timeBucketIdTimeBucketCode); }
-        /** 设置TIME_BUCKET_ID_TIME_BUCKET_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setTimeBucketIdTimeBucketCode(JsonNode value) { timeBucketIdTimeBucketCode = copy(value); }
 
         /** 预测日期；外部字段FORECAST_DATE。 */
         @JsonProperty("FORECAST_DATE") private JsonNode forecastDate;
-        /** 读取FORECAST_DATE；null表示未提供。 */
+        /** 读取预测日期（FORECAST_DATE）；null表示未提供。 */
         public JsonNode getForecastDate() { return copy(forecastDate); }
-        /** 设置FORECAST_DATE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测日期（FORECAST_DATE）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastDate(JsonNode value) { forecastDate = copy(value); }
 
     }
@@ -319,16 +319,16 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static VoidResponseData from(JsonNode node) { return new VoidResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取time_distance_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
 
-        /** 读取forecast_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastDate() { return forecastDate.deepCopy(); }
 
     }
@@ -351,23 +351,23 @@ public final class ForecastContract {
     public static final class ReadKey {
         /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
         @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-        /** 读取Owner_Org_PLANT_PLANT_CODE；null表示未提供。 */
+        /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgPlantPlantCode() { return copy(ownerOrgPlantPlantCode); }
-        /** 设置Owner_Org_PLANT_PLANT_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = copy(value); }
 
         /** 时距编号；外部字段TIME_BUCKET_ID_TIME_BUCKET_CODE。 */
         @JsonProperty("TIME_BUCKET_ID_TIME_BUCKET_CODE") private JsonNode timeBucketIdTimeBucketCode;
-        /** 读取TIME_BUCKET_ID_TIME_BUCKET_CODE；null表示未提供。 */
+        /** 读取时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；null表示未提供。 */
         public JsonNode getTimeBucketIdTimeBucketCode() { return copy(timeBucketIdTimeBucketCode); }
-        /** 设置TIME_BUCKET_ID_TIME_BUCKET_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setTimeBucketIdTimeBucketCode(JsonNode value) { timeBucketIdTimeBucketCode = copy(value); }
 
         /** 预测日期；外部字段FORECAST_DATE。 */
         @JsonProperty("FORECAST_DATE") private JsonNode forecastDate;
-        /** 读取FORECAST_DATE；null表示未提供。 */
+        /** 读取预测日期（FORECAST_DATE）；null表示未提供。 */
         public JsonNode getForecastDate() { return copy(forecastDate); }
-        /** 设置FORECAST_DATE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测日期（FORECAST_DATE）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastDate(JsonNode value) { forecastDate = copy(value); }
 
     }
@@ -502,121 +502,121 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取forecast_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastDate() { return forecastDate.deepCopy(); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取plant_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-        /** 读取start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测起始日期（start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStartDate() { return startDate.deepCopy(); }
 
-        /** 读取time_distance_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
 
-        /** 读取time_distance_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距名称（time_distance_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceName() { return timeDistanceName.deepCopy(); }
 
-        /** 读取forecast_method；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测方式（forecast_method）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastMethod() { return forecastMethod.deepCopy(); }
 
-        /** 读取end_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测结束日期（end_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndDate() { return endDate.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取approver_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
-        /** 读取approver_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproverName() { return approverName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取forecast_details；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测单身信息（forecast_details）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataForecastD> getForecastDetails() { return forecastDetails; }
 
-        /** 读取forecast_value；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测单身横排信息（forecast_value）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataForecastDV> getForecastValue() { return forecastValue; }
 
     }
@@ -1069,439 +1069,439 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataForecastDV from(JsonNode node) { return new ReadResponseDataForecastDV(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取feature_no_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
 
-        /** 读取graph_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGraphNo() { return graphNo.deepCopy(); }
 
-        /** 读取is_independent_demand；缺失/null和未知字段可由getSource区分。 */
+        /** 读取独立需求（is_independent_demand）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getIsIndependentDemand() { return isIndependentDemand.deepCopy(); }
 
-        /** 读取unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitNo() { return unitNo.deepCopy(); }
 
-        /** 读取unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitName() { return unitName.deepCopy(); }
 
-        /** 读取columns01；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列1（columns01）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns01() { return columns01.deepCopy(); }
 
-        /** 读取columns02；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列2（columns02）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns02() { return columns02.deepCopy(); }
 
-        /** 读取columns03；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列3（columns03）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns03() { return columns03.deepCopy(); }
 
-        /** 读取columns04；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列4（columns04）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns04() { return columns04.deepCopy(); }
 
-        /** 读取columns05；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列5（columns05）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns05() { return columns05.deepCopy(); }
 
-        /** 读取columns06；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列6（columns06）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns06() { return columns06.deepCopy(); }
 
-        /** 读取columns07；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列7（columns07）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns07() { return columns07.deepCopy(); }
 
-        /** 读取columns08；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列8（columns08）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns08() { return columns08.deepCopy(); }
 
-        /** 读取columns09；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列9（columns09）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns09() { return columns09.deepCopy(); }
 
-        /** 读取columns10；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列10（columns10）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns10() { return columns10.deepCopy(); }
 
-        /** 读取columns11；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列11（columns11）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns11() { return columns11.deepCopy(); }
 
-        /** 读取columns12；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列12（columns12）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns12() { return columns12.deepCopy(); }
 
-        /** 读取columns13；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列13（columns13）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns13() { return columns13.deepCopy(); }
 
-        /** 读取columns14；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列14（columns14）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns14() { return columns14.deepCopy(); }
 
-        /** 读取columns15；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列15（columns15）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns15() { return columns15.deepCopy(); }
 
-        /** 读取columns16；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列16（columns16）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns16() { return columns16.deepCopy(); }
 
-        /** 读取columns17；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列17（columns17）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns17() { return columns17.deepCopy(); }
 
-        /** 读取columns18；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列18（columns18）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns18() { return columns18.deepCopy(); }
 
-        /** 读取columns19；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列19（columns19）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns19() { return columns19.deepCopy(); }
 
-        /** 读取columns20；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列20（columns20）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns20() { return columns20.deepCopy(); }
 
-        /** 读取columns21；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列21（columns21）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns21() { return columns21.deepCopy(); }
 
-        /** 读取columns22；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列22（columns22）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns22() { return columns22.deepCopy(); }
 
-        /** 读取columns23；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列23（columns23）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns23() { return columns23.deepCopy(); }
 
-        /** 读取columns24；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列24（columns24）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns24() { return columns24.deepCopy(); }
 
-        /** 读取columns25；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列25（columns25）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns25() { return columns25.deepCopy(); }
 
-        /** 读取columns26；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列26（columns26）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns26() { return columns26.deepCopy(); }
 
-        /** 读取columns27；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列27（columns27）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns27() { return columns27.deepCopy(); }
 
-        /** 读取columns28；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列28（columns28）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns28() { return columns28.deepCopy(); }
 
-        /** 读取columns29；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列29（columns29）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns29() { return columns29.deepCopy(); }
 
-        /** 读取columns30；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列30（columns30）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns30() { return columns30.deepCopy(); }
 
-        /** 读取columns31；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列31（columns31）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns31() { return columns31.deepCopy(); }
 
-        /** 读取columns32；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列32（columns32）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns32() { return columns32.deepCopy(); }
 
-        /** 读取columns33；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列33（columns33）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns33() { return columns33.deepCopy(); }
 
-        /** 读取columns34；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列34（columns34）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns34() { return columns34.deepCopy(); }
 
-        /** 读取columns35；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列35（columns35）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns35() { return columns35.deepCopy(); }
 
-        /** 读取columns36；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列36（columns36）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns36() { return columns36.deepCopy(); }
 
-        /** 读取columns37；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列37（columns37）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns37() { return columns37.deepCopy(); }
 
-        /** 读取columns38；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列38（columns38）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns38() { return columns38.deepCopy(); }
 
-        /** 读取columns39；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列39（columns39）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns39() { return columns39.deepCopy(); }
 
-        /** 读取columns40；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列40（columns40）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns40() { return columns40.deepCopy(); }
 
-        /** 读取columns41；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列41（columns41）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns41() { return columns41.deepCopy(); }
 
-        /** 读取columns42；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列42（columns42）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns42() { return columns42.deepCopy(); }
 
-        /** 读取columns43；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列43（columns43）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns43() { return columns43.deepCopy(); }
 
-        /** 读取columns44；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列44（columns44）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns44() { return columns44.deepCopy(); }
 
-        /** 读取columns45；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列45（columns45）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns45() { return columns45.deepCopy(); }
 
-        /** 读取columns46；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列46（columns46）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns46() { return columns46.deepCopy(); }
 
-        /** 读取columns47；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列47（columns47）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns47() { return columns47.deepCopy(); }
 
-        /** 读取columns48；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列48（columns48）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns48() { return columns48.deepCopy(); }
 
-        /** 读取columns49；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列49（columns49）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns49() { return columns49.deepCopy(); }
 
-        /** 读取columns50；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列50（columns50）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns50() { return columns50.deepCopy(); }
 
-        /** 读取columns51；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列51（columns51）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns51() { return columns51.deepCopy(); }
 
-        /** 读取columns52；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列52（columns52）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns52() { return columns52.deepCopy(); }
 
-        /** 读取columns53；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列53（columns53）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns53() { return columns53.deepCopy(); }
 
-        /** 读取columns54；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列54（columns54）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns54() { return columns54.deepCopy(); }
 
-        /** 读取columns55；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列55（columns55）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns55() { return columns55.deepCopy(); }
 
-        /** 读取columns56；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列56（columns56）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns56() { return columns56.deepCopy(); }
 
-        /** 读取columns57；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列57（columns57）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns57() { return columns57.deepCopy(); }
 
-        /** 读取columns58；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列58（columns58）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns58() { return columns58.deepCopy(); }
 
-        /** 读取columns59；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列59（columns59）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns59() { return columns59.deepCopy(); }
 
-        /** 读取columns60；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列60（columns60）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns60() { return columns60.deepCopy(); }
 
-        /** 读取columns61；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列61（columns61）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns61() { return columns61.deepCopy(); }
 
-        /** 读取columns62；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列62（columns62）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns62() { return columns62.deepCopy(); }
 
-        /** 读取columns63；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列63（columns63）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns63() { return columns63.deepCopy(); }
 
-        /** 读取columns64；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列64（columns64）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns64() { return columns64.deepCopy(); }
 
-        /** 读取columns65；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列65（columns65）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns65() { return columns65.deepCopy(); }
 
-        /** 读取columns66；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列66（columns66）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns66() { return columns66.deepCopy(); }
 
-        /** 读取columns67；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列67（columns67）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns67() { return columns67.deepCopy(); }
 
-        /** 读取columns68；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列68（columns68）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns68() { return columns68.deepCopy(); }
 
-        /** 读取columns69；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列69（columns69）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns69() { return columns69.deepCopy(); }
 
-        /** 读取columns70；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列70（columns70）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns70() { return columns70.deepCopy(); }
 
-        /** 读取columns71；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列71（columns71）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns71() { return columns71.deepCopy(); }
 
-        /** 读取columns72；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列72（columns72）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns72() { return columns72.deepCopy(); }
 
-        /** 读取columns73；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列73（columns73）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns73() { return columns73.deepCopy(); }
 
-        /** 读取columns74；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列74（columns74）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns74() { return columns74.deepCopy(); }
 
-        /** 读取columns75；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列75（columns75）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns75() { return columns75.deepCopy(); }
 
-        /** 读取columns76；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列76（columns76）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns76() { return columns76.deepCopy(); }
 
-        /** 读取columns77；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列77（columns77）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns77() { return columns77.deepCopy(); }
 
-        /** 读取columns78；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列78（columns78）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns78() { return columns78.deepCopy(); }
 
-        /** 读取columns79；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列79（columns79）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns79() { return columns79.deepCopy(); }
 
-        /** 读取columns80；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列80（columns80）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns80() { return columns80.deepCopy(); }
 
-        /** 读取columns81；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列81（columns81）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns81() { return columns81.deepCopy(); }
 
-        /** 读取columns82；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列82（columns82）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns82() { return columns82.deepCopy(); }
 
-        /** 读取columns83；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列83（columns83）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns83() { return columns83.deepCopy(); }
 
-        /** 读取columns84；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列84（columns84）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns84() { return columns84.deepCopy(); }
 
-        /** 读取columns85；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列85（columns85）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns85() { return columns85.deepCopy(); }
 
-        /** 读取columns86；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列86（columns86）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns86() { return columns86.deepCopy(); }
 
-        /** 读取columns87；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列87（columns87）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns87() { return columns87.deepCopy(); }
 
-        /** 读取columns88；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列88（columns88）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns88() { return columns88.deepCopy(); }
 
-        /** 读取columns89；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列89（columns89）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns89() { return columns89.deepCopy(); }
 
-        /** 读取columns90；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列90（columns90）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns90() { return columns90.deepCopy(); }
 
-        /** 读取columns91；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列91（columns91）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns91() { return columns91.deepCopy(); }
 
-        /** 读取columns92；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列92（columns92）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns92() { return columns92.deepCopy(); }
 
-        /** 读取columns93；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列93（columns93）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns93() { return columns93.deepCopy(); }
 
-        /** 读取columns94；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列94（columns94）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns94() { return columns94.deepCopy(); }
 
-        /** 读取columns95；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列95（columns95）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns95() { return columns95.deepCopy(); }
 
-        /** 读取columns96；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列96（columns96）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns96() { return columns96.deepCopy(); }
 
-        /** 读取columns97；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列97（columns97）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns97() { return columns97.deepCopy(); }
 
-        /** 读取columns98；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列98（columns98）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns98() { return columns98.deepCopy(); }
 
-        /** 读取columns99；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列99（columns99）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns99() { return columns99.deepCopy(); }
 
-        /** 读取columns100；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列100（columns100）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns100() { return columns100.deepCopy(); }
 
-        /** 读取columns101；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列101（columns101）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns101() { return columns101.deepCopy(); }
 
-        /** 读取columns102；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列102（columns102）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns102() { return columns102.deepCopy(); }
 
-        /** 读取columns103；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列103（columns103）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns103() { return columns103.deepCopy(); }
 
-        /** 读取columns104；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列104（columns104）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns104() { return columns104.deepCopy(); }
 
-        /** 读取columns105；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列105（columns105）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns105() { return columns105.deepCopy(); }
 
-        /** 读取columns106；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列106（columns106）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns106() { return columns106.deepCopy(); }
 
-        /** 读取columns107；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列107（columns107）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns107() { return columns107.deepCopy(); }
 
-        /** 读取columns108；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列108（columns108）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns108() { return columns108.deepCopy(); }
 
-        /** 读取columns109；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列109（columns109）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns109() { return columns109.deepCopy(); }
 
-        /** 读取columns110；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列110（columns110）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns110() { return columns110.deepCopy(); }
 
-        /** 读取columns111；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列111（columns111）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns111() { return columns111.deepCopy(); }
 
-        /** 读取columns112；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列112（columns112）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns112() { return columns112.deepCopy(); }
 
-        /** 读取columns113；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列113（columns113）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns113() { return columns113.deepCopy(); }
 
-        /** 读取columns114；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列114（columns114）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns114() { return columns114.deepCopy(); }
 
-        /** 读取columns115；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列115（columns115）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns115() { return columns115.deepCopy(); }
 
-        /** 读取columns116；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列116（columns116）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns116() { return columns116.deepCopy(); }
 
-        /** 读取columns117；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列117（columns117）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns117() { return columns117.deepCopy(); }
 
-        /** 读取columns118；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列118（columns118）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns118() { return columns118.deepCopy(); }
 
-        /** 读取columns119；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列119（columns119）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns119() { return columns119.deepCopy(); }
 
-        /** 读取columns120；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列120（columns120）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumns120() { return columns120.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
-        /** 读取forecast_value_details；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测子单身信息（forecast_value_details）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataForecastDVForecastSd> getForecastValueDetails() { return forecastValueDetails; }
 
     }
@@ -1576,61 +1576,61 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataForecastDVForecastSd from(JsonNode node) { return new ReadResponseDataForecastDVForecastSd(node); }
 
-        /** 读取seq；缺失/null和未知字段可由getSource区分。 */
+        /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSeq() { return seq.deepCopy(); }
 
-        /** 读取columns_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列序号（columns_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumnsNo() { return columnsNo.deepCopy(); }
 
-        /** 读取forecast_source；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测来源（forecast_source）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastSource() { return forecastSource.deepCopy(); }
 
-        /** 读取forecast_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测数量（forecast_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastQty() { return forecastQty.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     }
@@ -1738,94 +1738,94 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataForecastD from(JsonNode node) { return new ReadResponseDataForecastD(node); }
 
-        /** 读取column_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取列序号（column_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getColumnNo() { return columnNo.deepCopy(); }
 
-        /** 读取forecast_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测数量（forecast_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastQty() { return forecastQty.deepCopy(); }
 
-        /** 读取inventory_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getInventoryQty() { return inventoryQty.deepCopy(); }
 
-        /** 读取is_independent_demand；缺失/null和未知字段可由getSource区分。 */
+        /** 读取独立需求（is_independent_demand）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getIsIndependentDemand() { return isIndependentDemand.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemName() { return itemName.deepCopy(); }
 
-        /** 读取item_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取feature_no_spec；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
 
-        /** 读取graph_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGraphNo() { return graphNo.deepCopy(); }
 
-        /** 读取plan_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取计划状态（plan_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPlanStatus() { return planStatus.deepCopy(); }
 
-        /** 读取start_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取起始日期（start_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStartDate() { return startDate.deepCopy(); }
 
-        /** 读取end_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取结束日期（end_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEndDate() { return endDate.deepCopy(); }
 
-        /** 读取unit_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitNo() { return unitNo.deepCopy(); }
 
-        /** 读取unit_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUnitName() { return unitName.deepCopy(); }
 
-        /** 读取demand_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取需求日期（demand_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDemandDate() { return demandDate.deepCopy(); }
 
-        /** 读取udf001；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf001() { return udf001.deepCopy(); }
 
-        /** 读取udf002；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf002() { return udf002.deepCopy(); }
 
-        /** 读取udf003；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf003() { return udf003.deepCopy(); }
 
-        /** 读取udf011；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf011() { return udf011.deepCopy(); }
 
-        /** 读取udf012；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf012() { return udf012.deepCopy(); }
 
-        /** 读取udf013；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf013() { return udf013.deepCopy(); }
 
-        /** 读取udf021；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf021() { return udf021.deepCopy(); }
 
-        /** 读取udf022；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf022() { return udf022.deepCopy(); }
 
-        /** 读取udf023；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf023() { return udf023.deepCopy(); }
 
-        /** 读取udf024；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf024() { return udf024.deepCopy(); }
 
-        /** 读取udf025；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf025() { return udf025.deepCopy(); }
 
-        /** 读取udf026；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf026() { return udf026.deepCopy(); }
 
-        /** 读取udf041；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf041() { return udf041.deepCopy(); }
 
-        /** 读取udf042；缺失/null和未知字段可由getSource区分。 */
+        /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     }
@@ -1848,30 +1848,30 @@ public final class ForecastContract {
     public static final class CreateData {
         /** 预测起始日期；外部字段start_date。 */
         @JsonProperty("start_date") private JsonNode startDate;
-        /** 读取start_date；null表示未提供。 */
+        /** 读取预测起始日期（start_date）；null表示未提供。 */
         public JsonNode getStartDate() { return copy(startDate); }
-        /** 设置start_date；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测起始日期（start_date）；不做未获证实的类型转换或默认值填充。 */
         public void setStartDate(JsonNode value) { startDate = copy(value); }
 
         /** 预测方式；外部字段forecast_method。 */
         @JsonProperty("forecast_method") private JsonNode forecastMethod;
-        /** 读取forecast_method；null表示未提供。 */
+        /** 读取预测方式（forecast_method）；null表示未提供。 */
         public JsonNode getForecastMethod() { return copy(forecastMethod); }
-        /** 设置forecast_method；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测方式（forecast_method）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastMethod(JsonNode value) { forecastMethod = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 预测单身信息；外部字段forecast_details。 */
         @JsonProperty("forecast_details") private List<CreateDataForecastD> forecastDetails;
-        /** 读取forecast_details；null表示未提供。 */
+        /** 读取预测单身信息（forecast_details）；null表示未提供。 */
         public List<CreateDataForecastD> getForecastDetails() { return (forecastDetails == null ? null : Collections.unmodifiableList(forecastDetails)); }
-        /** 设置forecast_details；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测单身信息（forecast_details）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastDetails(List<CreateDataForecastD> value) { forecastDetails = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -1883,23 +1883,23 @@ public final class ForecastContract {
     public static final class CreateDataForecastD {
         /** 独立需求；外部字段is_independent_demand。 */
         @JsonProperty("is_independent_demand") private JsonNode isIndependentDemand;
-        /** 读取is_independent_demand；null表示未提供。 */
+        /** 读取独立需求（is_independent_demand）；null表示未提供。 */
         public JsonNode getIsIndependentDemand() { return copy(isIndependentDemand); }
-        /** 设置is_independent_demand；不做未获证实的类型转换或默认值填充。 */
+        /** 设置独立需求（is_independent_demand）；不做未获证实的类型转换或默认值填充。 */
         public void setIsIndependentDemand(JsonNode value) { isIndependentDemand = copy(value); }
 
         /** 预测数量；外部字段forecast_qty。 */
         @JsonProperty("forecast_qty") private JsonNode forecastQty;
-        /** 读取forecast_qty；null表示未提供。 */
+        /** 读取预测数量（forecast_qty）；null表示未提供。 */
         public JsonNode getForecastQty() { return copy(forecastQty); }
-        /** 设置forecast_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测数量（forecast_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastQty(JsonNode value) { forecastQty = copy(value); }
 
         /** 预测子单身信息；外部字段forecast_sub_details。 */
         @JsonProperty("forecast_sub_details") private List<CreateDataForecastDForecastSdTemp> forecastSubDetails;
-        /** 读取forecast_sub_details；null表示未提供。 */
+        /** 读取预测子单身信息（forecast_sub_details）；null表示未提供。 */
         public List<CreateDataForecastDForecastSdTemp> getForecastSubDetails() { return (forecastSubDetails == null ? null : Collections.unmodifiableList(forecastSubDetails)); }
-        /** 设置forecast_sub_details；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测子单身信息（forecast_sub_details）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastSubDetails(List<CreateDataForecastDForecastSdTemp> value) { forecastSubDetails = (value == null ? null : new ArrayList<>(value)); }
 
     }
@@ -1911,23 +1911,23 @@ public final class ForecastContract {
     public static final class CreateDataForecastDForecastSdTemp {
         /** 预测来源；外部字段forecast_source。 */
         @JsonProperty("forecast_source") private JsonNode forecastSource;
-        /** 读取forecast_source；null表示未提供。 */
+        /** 读取预测来源（forecast_source）；null表示未提供。 */
         public JsonNode getForecastSource() { return copy(forecastSource); }
-        /** 设置forecast_source；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测来源（forecast_source）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastSource(JsonNode value) { forecastSource = copy(value); }
 
         /** 预测数量；外部字段forecast_qty。 */
         @JsonProperty("forecast_qty") private JsonNode forecastQty;
-        /** 读取forecast_qty；null表示未提供。 */
+        /** 读取预测数量（forecast_qty）；null表示未提供。 */
         public JsonNode getForecastQty() { return copy(forecastQty); }
-        /** 设置forecast_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置预测数量（forecast_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setForecastQty(JsonNode value) { forecastQty = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -1954,13 +1954,13 @@ public final class ForecastContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取om_site_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
-        /** 读取time_distance_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
 
-        /** 读取forecast_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getForecastDate() { return forecastDate.deepCopy(); }
 
     }

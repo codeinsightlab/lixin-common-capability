@@ -39,30 +39,30 @@ public final class CustomerItemContract {
     public static final class CreateData {
         /** 客户品名；外部字段customer_item_name。 */
         @JsonProperty("customer_item_name") private JsonNode customerItemName;
-        /** 读取customer_item_name；null表示未提供。 */
+        /** 读取客户品名（customer_item_name）；null表示未提供。 */
         public JsonNode getCustomerItemName() { return copy(customerItemName); }
-        /** 设置customer_item_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户品名（customer_item_name）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemName(JsonNode value) { customerItemName = copy(value); }
 
         /** 客户规格；外部字段customer_item_spec。 */
         @JsonProperty("customer_item_spec") private JsonNode customerItemSpec;
-        /** 读取customer_item_spec；null表示未提供。 */
+        /** 读取客户规格（customer_item_spec）；null表示未提供。 */
         public JsonNode getCustomerItemSpec() { return copy(customerItemSpec); }
-        /** 设置customer_item_spec；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户规格（customer_item_spec）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemSpec(JsonNode value) { customerItemSpec = copy(value); }
 
         /** 客户商品描述；外部字段customer_item_description。 */
         @JsonProperty("customer_item_description") private JsonNode customerItemDescription;
-        /** 读取customer_item_description；null表示未提供。 */
+        /** 读取客户商品描述（customer_item_description）；null表示未提供。 */
         public JsonNode getCustomerItemDescription() { return copy(customerItemDescription); }
-        /** 设置customer_item_description；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户商品描述（customer_item_description）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemDescription(JsonNode value) { customerItemDescription = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
     }
@@ -95,19 +95,19 @@ public final class CustomerItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static CreateResponseData from(JsonNode node) { return new CreateResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取customer_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
 
     }
@@ -130,65 +130,65 @@ public final class CustomerItemContract {
     public static final class UpdateData {
         /** 客户品名；外部字段customer_item_name。 */
         @JsonProperty("customer_item_name") private JsonNode customerItemName;
-        /** 读取customer_item_name；null表示未提供。 */
+        /** 读取客户品名（customer_item_name）；null表示未提供。 */
         public JsonNode getCustomerItemName() { return copy(customerItemName); }
-        /** 设置customer_item_name；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户品名（customer_item_name）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemName(JsonNode value) { customerItemName = copy(value); }
 
         /** 客户规格；外部字段customer_item_spec。 */
         @JsonProperty("customer_item_spec") private JsonNode customerItemSpec;
-        /** 读取customer_item_spec；null表示未提供。 */
+        /** 读取客户规格（customer_item_spec）；null表示未提供。 */
         public JsonNode getCustomerItemSpec() { return copy(customerItemSpec); }
-        /** 设置customer_item_spec；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户规格（customer_item_spec）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemSpec(JsonNode value) { customerItemSpec = copy(value); }
 
         /** 客户商品描述；外部字段customer_item_description。 */
         @JsonProperty("customer_item_description") private JsonNode customerItemDescription;
-        /** 读取customer_item_description；null表示未提供。 */
+        /** 读取客户商品描述（customer_item_description）；null表示未提供。 */
         public JsonNode getCustomerItemDescription() { return copy(customerItemDescription); }
-        /** 设置customer_item_description；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户商品描述（customer_item_description）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemDescription(JsonNode value) { customerItemDescription = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 营运域编号；外部字段om_region_id。 */
         @JsonProperty("om_region_id") private JsonNode omRegionId;
-        /** 读取om_region_id；null表示未提供。 */
+        /** 读取营运域编号（om_region_id）；null表示未提供。 */
         public JsonNode getOmRegionId() { return copy(omRegionId); }
-        /** 设置om_region_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmRegionId(JsonNode value) { omRegionId = copy(value); }
 
         /** 客户编号；外部字段customer_no。 */
         @JsonProperty("customer_no") private JsonNode customerNo;
-        /** 读取customer_no；null表示未提供。 */
+        /** 读取客户编号（customer_no）；null表示未提供。 */
         public JsonNode getCustomerNo() { return copy(customerNo); }
-        /** 设置customer_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerNo(JsonNode value) { customerNo = copy(value); }
 
         /** 品号；外部字段item_no。 */
         @JsonProperty("item_no") private JsonNode itemNo;
-        /** 读取item_no；null表示未提供。 */
+        /** 读取品号（item_no）；null表示未提供。 */
         public JsonNode getItemNo() { return copy(itemNo); }
-        /** 设置item_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemNo(JsonNode value) { itemNo = copy(value); }
 
         /** 特征码；外部字段item_feature_no。 */
         @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
-        /** 读取item_feature_no；null表示未提供。 */
+        /** 读取特征码（item_feature_no）；null表示未提供。 */
         public JsonNode getItemFeatureNo() { return copy(itemFeatureNo); }
-        /** 设置item_feature_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureNo(JsonNode value) { itemFeatureNo = copy(value); }
 
         /** 客户品号；外部字段customer_item_no。 */
         @JsonProperty("customer_item_no") private JsonNode customerItemNo;
-        /** 读取customer_item_no；null表示未提供。 */
+        /** 读取客户品号（customer_item_no）；null表示未提供。 */
         public JsonNode getCustomerItemNo() { return copy(customerItemNo); }
-        /** 设置customer_item_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户品号（customer_item_no）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemNo(JsonNode value) { customerItemNo = copy(value); }
 
     }
@@ -224,22 +224,22 @@ public final class CustomerItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取customer_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
 
     }
@@ -262,37 +262,37 @@ public final class CustomerItemContract {
     public static final class AvailableKey {
         /** 营运域编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取营运域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
         /** 客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
         @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-        /** 读取CUSTOMER_ID_CUSTOMER_CODE；null表示未提供。 */
+        /** 读取客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
         public JsonNode getCustomerIdCustomerCode() { return copy(customerIdCustomerCode); }
-        /** 设置CUSTOMER_ID_CUSTOMER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = copy(value); }
 
         /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-        /** 读取ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getItemFeatureIdItemFeatureCode() { return copy(itemFeatureIdItemFeatureCode); }
-        /** 设置ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = copy(value); }
 
         /** 客户品号；外部字段CUSTOMER_ITEM_CODE。 */
         @JsonProperty("CUSTOMER_ITEM_CODE") private JsonNode customerItemCode;
-        /** 读取CUSTOMER_ITEM_CODE；null表示未提供。 */
+        /** 读取客户品号（CUSTOMER_ITEM_CODE）；null表示未提供。 */
         public JsonNode getCustomerItemCode() { return copy(customerItemCode); }
-        /** 设置CUSTOMER_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户品号（CUSTOMER_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemCode(JsonNode value) { customerItemCode = copy(value); }
 
     }
@@ -325,19 +325,19 @@ public final class CustomerItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取customer_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
 
     }
@@ -360,37 +360,37 @@ public final class CustomerItemContract {
     public static final class UnAvailableKey {
         /** 营运域编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取营运域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
         /** 客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
         @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-        /** 读取CUSTOMER_ID_CUSTOMER_CODE；null表示未提供。 */
+        /** 读取客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
         public JsonNode getCustomerIdCustomerCode() { return copy(customerIdCustomerCode); }
-        /** 设置CUSTOMER_ID_CUSTOMER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = copy(value); }
 
         /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-        /** 读取ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getItemFeatureIdItemFeatureCode() { return copy(itemFeatureIdItemFeatureCode); }
-        /** 设置ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = copy(value); }
 
         /** 客户品号；外部字段CUSTOMER_ITEM_CODE。 */
         @JsonProperty("CUSTOMER_ITEM_CODE") private JsonNode customerItemCode;
-        /** 读取CUSTOMER_ITEM_CODE；null表示未提供。 */
+        /** 读取客户品号（CUSTOMER_ITEM_CODE）；null表示未提供。 */
         public JsonNode getCustomerItemCode() { return copy(customerItemCode); }
-        /** 设置CUSTOMER_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户品号（CUSTOMER_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemCode(JsonNode value) { customerItemCode = copy(value); }
 
     }
@@ -423,19 +423,19 @@ public final class CustomerItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取customer_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
 
     }
@@ -458,37 +458,37 @@ public final class CustomerItemContract {
     public static final class DeleteKey {
         /** 营运域编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取营运域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置营运域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
         /** 客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
         @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-        /** 读取CUSTOMER_ID_CUSTOMER_CODE；null表示未提供。 */
+        /** 读取客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
         public JsonNode getCustomerIdCustomerCode() { return copy(customerIdCustomerCode); }
-        /** 设置CUSTOMER_ID_CUSTOMER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = copy(value); }
 
         /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
         @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-        /** 读取ITEM_ID_ITEM_CODE；null表示未提供。 */
+        /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
         public JsonNode getItemIdItemCode() { return copy(itemIdItemCode); }
-        /** 设置ITEM_ID_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemIdItemCode(JsonNode value) { itemIdItemCode = copy(value); }
 
         /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
         @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-        /** 读取ITEM_FEATURE_ID_ITEM_FEATURE_CODE；null表示未提供。 */
+        /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
         public JsonNode getItemFeatureIdItemFeatureCode() { return copy(itemFeatureIdItemFeatureCode); }
-        /** 设置ITEM_FEATURE_ID_ITEM_FEATURE_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = copy(value); }
 
         /** 客户品号；外部字段CUSTOMER_ITEM_CODE。 */
         @JsonProperty("CUSTOMER_ITEM_CODE") private JsonNode customerItemCode;
-        /** 读取CUSTOMER_ITEM_CODE；null表示未提供。 */
+        /** 读取客户品号（CUSTOMER_ITEM_CODE）；null表示未提供。 */
         public JsonNode getCustomerItemCode() { return copy(customerItemCode); }
-        /** 设置CUSTOMER_ITEM_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置客户品号（CUSTOMER_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setCustomerItemCode(JsonNode value) { customerItemCode = copy(value); }
 
     }
@@ -521,19 +521,19 @@ public final class CustomerItemContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取om_region_id；缺失/null和未知字段可由getSource区分。 */
+        /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
 
-        /** 读取customer_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取customer_item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
 
     }

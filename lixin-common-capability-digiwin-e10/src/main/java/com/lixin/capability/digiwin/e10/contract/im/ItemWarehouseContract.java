@@ -39,79 +39,79 @@ public final class ItemWarehouseContract {
     public static final class UpdateData {
         /** 标准存货量；外部字段standard_inventory_qty。 */
         @JsonProperty("standard_inventory_qty") private JsonNode standardInventoryQty;
-        /** 读取standard_inventory_qty；null表示未提供。 */
+        /** 读取标准存货量（standard_inventory_qty）；null表示未提供。 */
         public JsonNode getStandardInventoryQty() { return copy(standardInventoryQty); }
-        /** 设置standard_inventory_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置标准存货量（standard_inventory_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setStandardInventoryQty(JsonNode value) { standardInventoryQty = copy(value); }
 
         /** 标准周转次数；外部字段standard_turnover_rate。 */
         @JsonProperty("standard_turnover_rate") private JsonNode standardTurnoverRate;
-        /** 读取standard_turnover_rate；null表示未提供。 */
+        /** 读取标准周转次数（standard_turnover_rate）；null表示未提供。 */
         public JsonNode getStandardTurnoverRate() { return copy(standardTurnoverRate); }
-        /** 设置standard_turnover_rate；不做未获证实的类型转换或默认值填充。 */
+        /** 设置标准周转次数（standard_turnover_rate）；不做未获证实的类型转换或默认值填充。 */
         public void setStandardTurnoverRate(JsonNode value) { standardTurnoverRate = copy(value); }
 
         /** 安全存量；外部字段safety_inventory_qty。 */
         @JsonProperty("safety_inventory_qty") private JsonNode safetyInventoryQty;
-        /** 读取safety_inventory_qty；null表示未提供。 */
+        /** 读取安全存量（safety_inventory_qty）；null表示未提供。 */
         public JsonNode getSafetyInventoryQty() { return copy(safetyInventoryQty); }
-        /** 设置safety_inventory_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置安全存量（safety_inventory_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setSafetyInventoryQty(JsonNode value) { safetyInventoryQty = copy(value); }
 
         /** 最高存量；外部字段highest_inventory_qty。 */
         @JsonProperty("highest_inventory_qty") private JsonNode highestInventoryQty;
-        /** 读取highest_inventory_qty；null表示未提供。 */
+        /** 读取最高存量（highest_inventory_qty）；null表示未提供。 */
         public JsonNode getHighestInventoryQty() { return copy(highestInventoryQty); }
-        /** 设置highest_inventory_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置最高存量（highest_inventory_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setHighestInventoryQty(JsonNode value) { highestInventoryQty = copy(value); }
 
         /** 补货点；外部字段replenish_point。 */
         @JsonProperty("replenish_point") private JsonNode replenishPoint;
-        /** 读取replenish_point；null表示未提供。 */
+        /** 读取补货点（replenish_point）；null表示未提供。 */
         public JsonNode getReplenishPoint() { return copy(replenishPoint); }
-        /** 设置replenish_point；不做未获证实的类型转换或默认值填充。 */
+        /** 设置补货点（replenish_point）；不做未获证实的类型转换或默认值填充。 */
         public void setReplenishPoint(JsonNode value) { replenishPoint = copy(value); }
 
         /** 经济批量；外部字段economy_batch_qty。 */
         @JsonProperty("economy_batch_qty") private JsonNode economyBatchQty;
-        /** 读取economy_batch_qty；null表示未提供。 */
+        /** 读取经济批量（economy_batch_qty）；null表示未提供。 */
         public JsonNode getEconomyBatchQty() { return copy(economyBatchQty); }
-        /** 设置economy_batch_qty；不做未获证实的类型转换或默认值填充。 */
+        /** 设置经济批量（economy_batch_qty）；不做未获证实的类型转换或默认值填充。 */
         public void setEconomyBatchQty(JsonNode value) { economyBatchQty = copy(value); }
 
         /** 备注；外部字段remark。 */
         @JsonProperty("remark") private JsonNode remark;
-        /** 读取remark；null表示未提供。 */
+        /** 读取备注（remark）；null表示未提供。 */
         public JsonNode getRemark() { return copy(remark); }
-        /** 设置remark；不做未获证实的类型转换或默认值填充。 */
+        /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
         public void setRemark(JsonNode value) { remark = copy(value); }
 
         /** 仓库编号；外部字段warehouse_no。 */
         @JsonProperty("warehouse_no") private JsonNode warehouseNo;
-        /** 读取warehouse_no；null表示未提供。 */
+        /** 读取仓库编号（warehouse_no）；null表示未提供。 */
         public JsonNode getWarehouseNo() { return copy(warehouseNo); }
-        /** 设置warehouse_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置仓库编号（warehouse_no）；不做未获证实的类型转换或默认值填充。 */
         public void setWarehouseNo(JsonNode value) { warehouseNo = copy(value); }
 
         /** 品号；外部字段item_no。 */
         @JsonProperty("item_no") private JsonNode itemNo;
-        /** 读取item_no；null表示未提供。 */
+        /** 读取品号（item_no）；null表示未提供。 */
         public JsonNode getItemNo() { return copy(itemNo); }
-        /** 设置item_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemNo(JsonNode value) { itemNo = copy(value); }
 
         /** 特征码；外部字段item_feature_no。 */
         @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
-        /** 读取item_feature_no；null表示未提供。 */
+        /** 读取特征码（item_feature_no）；null表示未提供。 */
         public JsonNode getItemFeatureNo() { return copy(itemFeatureNo); }
-        /** 设置item_feature_no；不做未获证实的类型转换或默认值填充。 */
+        /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
         public void setItemFeatureNo(JsonNode value) { itemFeatureNo = copy(value); }
 
         /** 工厂编号；外部字段om_site_id。 */
         @JsonProperty("om_site_id") private JsonNode omSiteId;
-        /** 读取om_site_id；null表示未提供。 */
+        /** 读取工厂编号（om_site_id）；null表示未提供。 */
         public JsonNode getOmSiteId() { return copy(omSiteId); }
-        /** 设置om_site_id；不做未获证实的类型转换或默认值填充。 */
+        /** 设置工厂编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
         public void setOmSiteId(JsonNode value) { omSiteId = copy(value); }
 
     }
@@ -159,34 +159,34 @@ public final class ItemWarehouseContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UpdateResponseData from(JsonNode node) { return new UpdateResponseData(node); }
 
-        /** 读取warehouse_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
 
-        /** 读取item_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemNo() { return itemNo.deepCopy(); }
 
-        /** 读取item_feature_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
-        /** 读取standard_inventory_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取标准存货量（standard_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStandardInventoryQty() { return standardInventoryQty.deepCopy(); }
 
-        /** 读取standard_turnover_rate；缺失/null和未知字段可由getSource区分。 */
+        /** 读取标准周转次数（standard_turnover_rate）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getStandardTurnoverRate() { return standardTurnoverRate.deepCopy(); }
 
-        /** 读取safety_inventory_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取安全存量（safety_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSafetyInventoryQty() { return safetyInventoryQty.deepCopy(); }
 
-        /** 读取highest_inventory_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最高存量（highest_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getHighestInventoryQty() { return highestInventoryQty.deepCopy(); }
 
-        /** 读取replenish_point；缺失/null和未知字段可由getSource区分。 */
+        /** 读取补货点（replenish_point）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getReplenishPoint() { return replenishPoint.deepCopy(); }
 
-        /** 读取economy_batch_qty；缺失/null和未知字段可由getSource区分。 */
+        /** 读取经济批量（economy_batch_qty）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getEconomyBatchQty() { return economyBatchQty.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
     }

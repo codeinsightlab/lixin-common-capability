@@ -39,23 +39,23 @@ public final class BpClusterContract {
     public static final class AvailableKey {
         /** 群组编号；外部字段BP_CLUSTER_CODE。 */
         @JsonProperty("BP_CLUSTER_CODE") private JsonNode bpClusterCode;
-        /** 读取BP_CLUSTER_CODE；null表示未提供。 */
+        /** 读取群组编号（BP_CLUSTER_CODE）；null表示未提供。 */
         public JsonNode getBpClusterCode() { return copy(bpClusterCode); }
-        /** 设置BP_CLUSTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（BP_CLUSTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpClusterCode(JsonNode value) { bpClusterCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -82,13 +82,13 @@ public final class BpClusterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static AvailableResponseData from(JsonNode node) { return new AvailableResponseData(node); }
 
-        /** 读取group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGroupNo() { return groupNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
     }
@@ -111,23 +111,23 @@ public final class BpClusterContract {
     public static final class UnAvailableKey {
         /** 群组编号；外部字段BP_CLUSTER_CODE。 */
         @JsonProperty("BP_CLUSTER_CODE") private JsonNode bpClusterCode;
-        /** 读取BP_CLUSTER_CODE；null表示未提供。 */
+        /** 读取群组编号（BP_CLUSTER_CODE）；null表示未提供。 */
         public JsonNode getBpClusterCode() { return copy(bpClusterCode); }
-        /** 设置BP_CLUSTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（BP_CLUSTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpClusterCode(JsonNode value) { bpClusterCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -154,13 +154,13 @@ public final class BpClusterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static UnAvailableResponseData from(JsonNode node) { return new UnAvailableResponseData(node); }
 
-        /** 读取group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGroupNo() { return groupNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
     }
@@ -183,23 +183,23 @@ public final class BpClusterContract {
     public static final class DeleteKey {
         /** 群组编号；外部字段BP_CLUSTER_CODE。 */
         @JsonProperty("BP_CLUSTER_CODE") private JsonNode bpClusterCode;
-        /** 读取BP_CLUSTER_CODE；null表示未提供。 */
+        /** 读取群组编号（BP_CLUSTER_CODE）；null表示未提供。 */
         public JsonNode getBpClusterCode() { return copy(bpClusterCode); }
-        /** 设置BP_CLUSTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（BP_CLUSTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpClusterCode(JsonNode value) { bpClusterCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -226,13 +226,13 @@ public final class BpClusterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static DeleteResponseData from(JsonNode node) { return new DeleteResponseData(node); }
 
-        /** 读取group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGroupNo() { return groupNo.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
     }
@@ -255,23 +255,23 @@ public final class BpClusterContract {
     public static final class ReadKey {
         /** 群组编号；外部字段BP_CLUSTER_CODE。 */
         @JsonProperty("BP_CLUSTER_CODE") private JsonNode bpClusterCode;
-        /** 读取BP_CLUSTER_CODE；null表示未提供。 */
+        /** 读取群组编号（BP_CLUSTER_CODE）；null表示未提供。 */
         public JsonNode getBpClusterCode() { return copy(bpClusterCode); }
-        /** 设置BP_CLUSTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置群组编号（BP_CLUSTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setBpClusterCode(JsonNode value) { bpClusterCode = copy(value); }
 
         /** 组织类型关键；外部字段Owner_Org.RTK。 */
         @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-        /** 读取Owner_Org.RTK；null表示未提供。 */
+        /** 读取组织类型关键（Owner_Org.RTK）；null表示未提供。 */
         public JsonNode getOwnerOrgRtk() { return copy(ownerOrgRtk); }
-        /** 设置Owner_Org.RTK；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织类型关键（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = copy(value); }
 
         /** 组织编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
         @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-        /** 读取Owner_Org_SALES_CENTER_SALES_CENTER_CODE；null表示未提供。 */
+        /** 读取组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
         public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return copy(ownerOrgSalesCenterSalesCenterCode); }
-        /** 设置Owner_Org_SALES_CENTER_SALES_CENTER_CODE；不做未获证实的类型转换或默认值填充。 */
+        /** 设置组织编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
         public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = copy(value); }
 
     }
@@ -352,67 +352,67 @@ public final class BpClusterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseData from(JsonNode node) { return new ReadResponseData(node); }
 
-        /** 读取group_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组编号（group_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGroupNo() { return groupNo.deepCopy(); }
 
-        /** 读取group_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取群组名称（group_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getGroupName() { return groupName.deepCopy(); }
 
-        /** 读取object_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取对象类型（object_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getObjectType() { return objectType.deepCopy(); }
 
-        /** 读取source_type_key；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
-        /** 读取center_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织编号（center_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterNo() { return centerNo.deepCopy(); }
 
-        /** 读取center_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取组织名称（center_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCenterName() { return centerName.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approve_status；缺失/null和未知字段可由getSource区分。 */
+        /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-        /** 读取approve_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人编号（approve_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveNo() { return approveNo.deepCopy(); }
 
-        /** 读取approve_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核人姓名（approve_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveName() { return approveName.deepCopy(); }
 
-        /** 读取approve_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApproveDate() { return approveDate.deepCopy(); }
 
-        /** 读取create_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
 
-        /** 读取create_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
-        /** 读取create_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getCreateDate() { return createDate.deepCopy(); }
 
-        /** 读取last_modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
 
-        /** 读取last_modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
-        /** 读取last_modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
 
-        /** 读取modify_user_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
 
-        /** 读取modify_user_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-        /** 读取modify_date；缺失/null和未知字段可由getSource区分。 */
+        /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
 
-        /** 读取bp_cluster_d；缺失/null和未知字段可由getSource区分。 */
+        /** 读取交易对象群组属性信息（bp_cluster_d）；缺失/null和未知字段可由getSource区分。 */
         public List<ReadResponseDataBpClusterD> getBpClusterD() { return bpClusterD; }
 
     }
@@ -466,40 +466,40 @@ public final class BpClusterContract {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static ReadResponseDataBpClusterD from(JsonNode node) { return new ReadResponseDataBpClusterD(node); }
 
-        /** 读取bp_property_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
 
-        /** 读取bp_property_name；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性名称（bp_property_name）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyName() { return bpPropertyName.deepCopy(); }
 
-        /** 读取bp_property_data_type；缺失/null和未知字段可由getSource区分。 */
+        /** 读取属性类型（bp_property_data_type）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getBpPropertyDataType() { return bpPropertyDataType.deepCopy(); }
 
-        /** 读取use_method；缺失/null和未知字段可由getSource区分。 */
+        /** 读取取值方式（use_method）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getUseMethod() { return useMethod.deepCopy(); }
 
-        /** 读取included_coding；缺失/null和未知字段可由getSource区分。 */
+        /** 读取纳入编码（included_coding）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getIncludedCoding() { return includedCoding.deepCopy(); }
 
-        /** 读取section_no；缺失/null和未知字段可由getSource区分。 */
+        /** 读取编码段号（section_no）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getSectionNo() { return sectionNo.deepCopy(); }
 
-        /** 读取delimiter；缺失/null和未知字段可由getSource区分。 */
+        /** 读取分隔符（delimiter）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDelimiter() { return delimiter.deepCopy(); }
 
-        /** 读取data_size；缺失/null和未知字段可由getSource区分。 */
+        /** 读取长度（data_size）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getDataSize() { return dataSize.deepCopy(); }
 
-        /** 读取property_value；缺失/null和未知字段可由getSource区分。 */
+        /** 读取默认值（property_value）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPropertyValue() { return propertyValue.deepCopy(); }
 
-        /** 读取property_value_desc；缺失/null和未知字段可由getSource区分。 */
+        /** 读取默认值描述（property_value_desc）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getPropertyValueDesc() { return propertyValueDesc.deepCopy(); }
 
-        /** 读取remark；缺失/null和未知字段可由getSource区分。 */
+        /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getRemark() { return remark.deepCopy(); }
 
-        /** 读取approvestatus；缺失/null和未知字段可由getSource区分。 */
+        /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
         public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
 
     }
