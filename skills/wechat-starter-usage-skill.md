@@ -1,5 +1,7 @@
 # Skill: WeChat Starter Usage for common-capability v0.1.0
 
+中文配置与最小调用示例见 [README](../README.md#微信)；完整接入约束以本文和当前源码为准。
+
 This Skill is for external AI tools such as Codex, GPT, or project agents that need to integrate WeChat capabilities into a business Spring Boot project.
 
 When a business project needs WeChat Mini Program login, phone number parsing, Mini Program code generation, subscribe messages, normal merchant JSAPI payment, refund requests, payment notify parsing, or refund notify parsing, use this starter first. Do not reimplement WeChat SDK initialization, Mini Program code HTTP calls, WeChat Pay signature verification, notify decryption, response parsing, or exception classification in the business project.
@@ -46,7 +48,7 @@ Rules:
 
 - Prefer the on-demand WeChat starter for business projects that only need WeChat.
 - The all-starter is only an aggregation package.
-- The all-starter currently aggregates WeChat, OSS, Netease IM, and Weather starters.
+- The all-starter currently aggregates WeChat, OSS, Netease IM, Weather, and WxPusher starters; it does not include the standalone E10 JAR.
 - Do not import the old `lixin-common-capability-spring-boot-starter`.
 
 ## Auto Configuration
@@ -69,10 +71,8 @@ lixin:
     wechat:
       miniapp:
         enabled: true
-        app-id: wx_xxx
-        secret: xxx
-        token: xxx
-        aes-key: xxx
+        app-id: ${WECHAT_MINIAPP_APP_ID}
+        secret: ${WECHAT_MINIAPP_SECRET}
         storage:
           type: memory
           key-prefix: lixin:wechat:miniapp
@@ -82,16 +82,19 @@ lixin:
         default-lang: zh_CN
       pay:
         enabled: true
-        app-id: wx_xxx
-        mch-id: xxx
-        private-key-path: /path/to/apiclient_key.pem
-        merchant-serial-number: xxx
-        api-v3-key: xxx
+        app-id: ${WECHAT_PAY_APP_ID}
+        mch-id: ${WECHAT_PAY_MCH_ID}
+        private-key-path: ${WECHAT_PAY_PRIVATE_KEY_PATH}
+        merchant-serial-number: ${WECHAT_PAY_MERCHANT_SERIAL_NUMBER}
+        api-v3-key: ${WECHAT_PAY_API_V3_KEY}
         notify-url: https://example.com/pay/notify
         refund-notify-url: https://example.com/pay/refund/notify
 ```
 
 Configuration rules:
+
+- Supply credentials through the environment variables shown above; do not hardcode real credentials. Callback URLs must point to the business project.
+- Optional Mini Program `token` and `aes-key` remain available as `miniapp.token` and `miniapp.aes-key`.
 
 - V1 only supports `miniapp.storage.type=memory`.
 - Do not write Redis storage examples.

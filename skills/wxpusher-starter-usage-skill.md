@@ -1,5 +1,7 @@
 # WxPusher Starter Usage Skill
 
+中文配置与最小调用示例见 [README](../README.md#wxpusher)；完整接入约束以本文和当前源码为准。
+
 Use this skill when an external AI / Codex / GPT needs to integrate the `lixin-common-capability-wxpusher-spring-boot-starter`.
 
 ## Source Boundary
@@ -34,6 +36,8 @@ Use the all-starter only when the project wants all current starters:
 The all-starter currently aggregates WeChat, OSS, Netease IM, Weather, and WxPusher starters.
 
 ## Auto Configuration
+
+未启用时，默认自动装配不会注册对应 Service Bean。Service 内部的 disabled 失败分支只适用于已持有的实例，不代表关闭配置后仍可直接注入。
 
 The WxPusher starter supports Spring Boot 3/4 auto configuration through:
 

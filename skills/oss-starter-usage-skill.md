@@ -1,5 +1,7 @@
 # OSS Starter Usage Skill
 
+中文配置与最小调用示例见 [README](../README.md#阿里云-oss)；完整接入约束以本文和当前源码为准。
+
 Use this skill when an external AI / Codex / GPT needs to integrate the `lixin-common-capability-oss-spring-boot-starter`.
 
 ## Source Boundary
@@ -30,7 +32,7 @@ Use the all-starter only when the project wants all current starters:
 </dependency>
 ```
 
-The all-starter currently aggregates WeChat, OSS, Netease IM, and Weather starters.
+The all-starter currently aggregates WeChat, OSS, Netease IM, Weather, and WxPusher starters; it does not include the standalone E10 JAR.
 
 ## Auto Configuration
 

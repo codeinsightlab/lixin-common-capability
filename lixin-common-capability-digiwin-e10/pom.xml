@@ -5,7 +5,7 @@
     <parent><groupId>com.lixin</groupId><artifactId>lixin-common-capability</artifactId><version>0.1.0-SNAPSHOT</version></parent>
     <artifactId>lixin-common-capability-digiwin-e10</artifactId>
     <packaging>jar</packaging>
-    <description>Standalone Java 8 E10 OAPI transport; no Spring or business APIs.</description>
+    <description>Standalone Java 8 E10 OAPI transport and catalog gateways; no Spring or business state.</description>
     <dependencies>
         <dependency><groupId>org.apache.httpcomponents</groupId><artifactId>httpclient</artifactId></dependency>
         <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>

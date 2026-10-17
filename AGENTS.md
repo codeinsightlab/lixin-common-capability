@@ -410,11 +410,15 @@ WxPusher V1 当前不支持：
 如果后续源码、README、Skill 或发布流程发生变化，且影响本文档约束，必须同步更新 `AGENTS.md`。
 
 
-## 17. 鼎捷 E10 Phase 1 当前边界
+## 17. 鼎捷 E10 当前边界
 
-- `lixin-common-capability-digiwin-e10` 仅提供 `E10OapiClient.execute(serviceName, parameter)` 通用 POST、公共信封、digi-* Header/MD5、execution/parameter 解析和错误分类。
-- 不依赖 Spring、MES、FactoryContext；所有 ERP 身份和完整 endpoint 由调用方显式提供。
-- 默认禁止自动重试、重定向和 Token 获取/刷新；超时或断连必须表达结果未知，不得假定 ERP 未处理。
-- 不实现具体 OAPI 业务接口、DCXML 解析器、DTO 生成、Adapter、数据库、业务状态机或业务幂等。
-- 新模块测试仅使用回环地址 Mock HTTP Server，禁止访问真实 ERP；UTF-8/转义/时区等假设不得宣传为已联调确认。
-- README 与 `skills/digiwin-e10-client-usage-skill.md` 必须同步当前公共 API 和错误语义；通用错误处理和业务边界约束继续适用。
+- `lixin-common-capability-digiwin-e10` 仍为独立 Java 8 JAR，不创建 Starter、不加入 all-starter。
+- 保留 `E10OapiClient.execute(serviceName, parameter)` 通用 POST、公共信封、digi-* Header/MD5、execution/parameter 解析和错误分类。
+- 按用户本轮授权增加 catalog Gateway：必须按 `group → type → operation` 分层，例如 `OapiMoGateway.mo().query(request)`；不得把服务类型平铺为一个大类的方法。
+- 根目录 CSV/JSON 是服务名、分组、操作与参数alias的来源；Java属性使用驼峰，外部字段用显式Jackson注解，不猜默认值、必填规则和嵌套字段。
+- 公共参数收录到Base；响应逐个依据官方schema或真实样例分析。无证据的嵌套请求/响应保留JsonNode，不宣称已有完整业务DTO或真实ERP验收。
+- 不依赖 Spring、MES、FactoryContext；所有 ERP 身份和完整 endpoint 由调用方显式提供。OAPI分组不是digi-service.id/ip的默认值。
+- 禁止自动重试、重定向和 Token 获取/刷新；超时或断连必须表达结果未知，不得假定 ERP 未处理。Gateway复用底座分类、部分成功和资源释放语义；返回外层HTTP状态与内层业务结果，由调用方逐层判断。HTTP_STATUS/EXECUTION/RESULT_ERROR在Gateway正常返回并保留原分类异常；网络/超时、JSON或协议畸形仍抛异常，不能伪造成功或空业务结果。通用execute继续保持严格抛错策略。
+- 不实现DCXML解析器、MES Adapter、数据库、业务状态机或业务幂等；生成工具只做离线catalog映射，不触发HTTP。
+- 默认测试仅用回环地址Mock HTTP Server；任何真实ERP调用另需明确授权，禁止把离线合同覆盖冒充写入或真实协议验收。
+- README 与 `skills/digiwin-e10-client-usage-skill.md` 必须同步公共API和错误语义；新增Gateway函数、DTO字段均需注释，未知含义不猜测。通用错误处理和业务边界约束继续适用。

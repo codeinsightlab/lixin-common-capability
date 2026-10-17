@@ -1,110 +1,68 @@
 # lixin-common-capability
 
-`lixin-common-capability` is a Spring Boot 2.x, 3.x, and 4.x compatible common capability starter project.
+这是我在个人项目开发中，持续积累和沉淀通用应用能力的仓库。把用过的第三方接入方式整理成可复用的 Java 模块，并配套提供 Skill，方便自己和 AI 在后续项目中继续使用。
 
-V1 focuses on generic WeChat capability boundaries, Aliyun OSS basic gateway capability, Netease IM account gateway plus callback signature verification, Amap current weather query capability, and WxPusher standard message sending capability. Business projects decide when to call these clients and how to handle their own domain state.
+AI 时代，代码可以更快生成，已经验证过的接入方式也值得保留下来。这里同时沉淀实现代码、配置示例、使用约束和验证记录，让 AI 接手新项目时有现成依据，减少重复查文档、封装 SDK 和踩同样的坑，避免重复造轮子。“已验证”的具体范围以各模块的测试和联调记录为准。
 
-## Incubating Runtime Notes
+目前包含微信、阿里云 OSS、网易云信 IM、高德天气、WxPusher 的 Spring Boot Starter，以及鼎捷 E10 独立 Java Client。模块负责 SDK 初始化、API 调用、签名 / 验签 / 解密、参数校验、响应解析和错误分类；用户绑定、订单、钱包、业务幂等、Controller 和数据库仍由使用它的项目负责。
 
-- Big screen auto-scroll and fixed-height virtual-list runtime notes are documented in `docs/big-screen-auto-scroll.md`.
-- Industrial product outpainting and showroom wide-screen asset production rules are documented in `docs/industrial-product-outpainting.md`.
-- Minimal headless helper functions are kept in `runtime/big-screen-runtime.mjs`.
-- This runtime area is not a Spring Boot starter, not a Vue component package, and not a business dashboard implementation.
-- It records reusable front-end/runtime and asset-production rules such as rAF loops, loop offset normalization, fixed virtual windows, row chunking, placeholder padding, product subject locking, and wide-screen showroom outpainting boundaries.
+## 导航
 
-## V1 Supported Capabilities
+- [配合 AI 使用](#配合-ai-使用)：让 AI 复用已有实现与接入约束
+- [模块与能力](#模块与能力)：选择需要的依赖
+- [快速开始](#快速开始)：安装、引入与自动装配
+- [微信](#微信)：小程序、订阅消息、普通商户支付与回调解析
+- [阿里云 OSS](#阿里云-oss)：上传、删除、签名 URL
+- [网易云信 IM](#网易云信-im)：账号、Token 与回调验签
+- [高德天气](#高德天气)：实况天气与本地缓存
+- [WxPusher](#wxpusher)：标准消息推送
+- [鼎捷 E10](#鼎捷-e10)：独立 Java Client
+- [错误处理与原始响应](#错误处理与原始响应)
+- [开发与验证](#开发与验证)
+- [其他文档](#其他文档)
 
-- Mini Program `code2Session`
-- Mini Program phone number parsing
-- Mini Program `access_token` access
-- Mini Program unlimited code generation through `getwxacodeunlimit`
-- Subscribe message sending
-- WeChat Pay normal merchant JSAPI prepay
-- WeChat Pay normal merchant refund request
-- Payment notify signature verification, decryption, and parsing
-- Refund notify signature verification, decryption, and parsing
-- Aliyun OSS upload from `InputStream`
-- Aliyun OSS upload from `byte[]`
-- Aliyun OSS object deletion
-- Aliyun OSS signed URL generation
-- Netease IM account creation
-- Netease IM account profile update
-- Netease IM token refresh
-- Netease IM callback signature verification
-- Amap current weather query
-- WxPusher standard message sending to UID
-- WxPusher standard message sending to multiple UIDs
-- WxPusher standard message sending to Topic
+## 配合 AI 使用
 
-## Explicitly Not Supported In V1
+[skills/](skills/) 中按能力提供接入说明，包含依赖、配置、Client / Service、调用示例、错误语义和不支持的范围。让 AI 协助接入时，将对应 Skill 作为上下文，并要求它先复用已有模块。
 
-- WeChat ecommerce/commerce pay, also known as Shoufutong (微信收付通)
-- WeChat service provider mode
-- `subMchId`, `spMchId`, `subAppId`
-- Merchant onboarding
-- Profit sharing
-- Transfer to user balance
-- Order state handling
-- Member handling
-- Wallet balance handling
-- Business transaction ledger handling
-- Business notify idempotency handling
-- Controller examples as a default business implementation
-- Admin pages
-- Mini Program code scene business token generation
-- Mini Program code scan landing business flow
-- Invite, family, baby, or member business state handling
-- Multi payment channel SPI
-- OSS multi provider SPI
-- Tencent COS, MinIO, Qiniu, or other OSS providers
-- Public URL assembly by `base-url + objectKey`
-- Automatic objectKey generation
-- Local file upload handling
-- File table persistence
-- User avatar binding
-- Order image relation handling
-- File permission, audit, or risk-control handling
-- Business objectKey directory rules such as `avatar/{userId}` or `order/{orderId}`
-- Image compression, watermarking, or cropping
-- WeChat onboarding media upload or other business-specific file upload flows
-- Netease IM user registration or login
-- Binding `SysUser`, `LoginUser`, or business user IDs to Netease IM `accountId`
-- IM token persistence
-- Conversation lists, message records, read/unread state, or conversation deletion
-- Historical chat synchronization
-- IM event persistence or event dispatch
-- Order chat relation handling
-- Business rules such as `conversationId = from + "|1|" + to`
-- Weather auto location
-- Weather geocode or reverse geocode
-- Multi-city management
-- Weather forecast
-- Hourly weather forecast
-- Weather business dashboard APIs such as `/bigdatadashboard/weather`
-- MES dashboard integration or frontend integration
-- WxPusher simple push token (SPT) sending
-- WxPusher UID binding table or binding workflow
-- WxPusher parameter QR code creation
-- WxPusher callback handling
-- WxPusher send status query or message deletion
-- Using WxPusher delivery result as business state transition basis
-- Retry center, queue, async executor, or compensation workflow for WxPusher sending
+例如，接入阿里云 OSS 时，可以这样描述任务：
 
-## Maven Dependency
+> 请先阅读本仓库的 `skills/oss-starter-usage-skill.md`，按其中的依赖、配置和调用方式接入阿里云 OSS。复用已有上传、删除和签名 URL 能力；业务目录、附件关系和落库逻辑放在当前项目中。
 
-This is a local/internal module. Business projects are recommended to import capability starters on demand.
+接入后仍需在目标项目中验证配置、依赖和实际调用结果；Skill 用来传递已有经验与约束，不替代环境验证。
 
-Use the WeChat starter when the project only needs WeChat capabilities:
+## 模块与能力
 
-```xml
-<dependency>
-    <groupId>com.lixin</groupId>
-    <artifactId>lixin-common-capability-wechat-spring-boot-starter</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
+所有 Maven 模块的 `groupId` 均为 `com.lixin`，当前源码版本为 `0.1.0-SNAPSHOT`。
+
+| 模块 / artifactId | 当前提供的能力 | 对外入口 |
+| --- | --- | --- |
+| `lixin-common-capability-wechat-spring-boot-starter` | 小程序登录凭证、手机号、access token、小程序码；订阅消息；普通商户 JSAPI 下单、退款及回调解析 | `WechatMiniappClient`、`WechatSubscribeClient`、`WechatPayClient`、`WechatPayNotifyClient` |
+| `lixin-common-capability-oss-spring-boot-starter` | 阿里云 OSS 流 / 字节上传、删除、签名 URL | `LixinOssClient` |
+| `lixin-common-capability-netease-im-spring-boot-starter` | 网易云信账号创建、资料更新、Token 刷新、回调验签 | `NeteaseImAccountClient`、`NeteaseImCallbackVerifier` |
+| `lixin-common-capability-weather-spring-boot-starter` | 高德实况天气、按 provider + cityCode 本地缓存 | `WeatherService` |
+| `lixin-common-capability-wxpusher-spring-boot-starter` | 向单个 UID、多个 UID 或 Topic 发送标准消息 | `WxPusherService` |
+| `lixin-common-capability-digiwin-e10` | 通用 OAPI POST、按 OAPI 分层 Gateway、公共参数和有证据的响应模型 | `E10OapiClient`、`Oapi*Gateway` |
+| `lixin-common-capability-all-spring-boot-starter` | 聚合以上五个 Spring Boot Starter，不包含 E10 | 仅聚合依赖 |
+| `lixin-common-capability-core` | 跨能力共用的基础模块 | 随能力模块引入 |
+
+优先按需引入单个模块。`all-starter` 适用于明确需要全部五个 Starter 的项目；引入依赖不会自动开启所有能力。
+
+## 快速开始
+
+### 1. 准备依赖
+
+当前为本地 / 内部模块，不假定已发布到 Maven Central。未配置内部 Maven 仓库时，先在本仓库根目录安装到本地：
+
+```bash
+mvn -q install
 ```
 
-Use the OSS starter when the project only needs Aliyun OSS gateway capabilities:
+父 POM 使用 Java 8 source / target，Spring Boot 依赖管理基线为 `2.7.18`。各 Starter 同时保留 Boot 2 的 `spring.factories` 和 Boot 3/4 的 `AutoConfiguration.imports` 注册入口；这不等于已完成所有 Boot / JDK 组合的运行验证，业务项目仍需验证自己的依赖组合。
+
+### 2. 引入所需模块
+
+例如，只需要阿里云 OSS 时：
 
 ```xml
 <dependency>
@@ -114,67 +72,33 @@ Use the OSS starter when the project only needs Aliyun OSS gateway capabilities:
 </dependency>
 ```
 
-Use the Netease IM starter when the project only needs Netease IM account gateway and callback signature verification:
+接入其他能力时，将 `artifactId` 替换为上表对应模块，保持同一版本。需要全部 Starter 时使用 `lixin-common-capability-all-spring-boot-starter`；E10 始终单独引入。
 
-```xml
-<dependency>
-    <groupId>com.lixin</groupId>
-    <artifactId>lixin-common-capability-netease-im-spring-boot-starter</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
+### 3. 配置并注入
 
-Use the Weather starter when the project only needs current weather query capability:
+按下文复制所需能力的 YAML，并通过环境变量提供真实凭据。多个 YAML 片段合并到同一个 `application.yml` 时，共用一组 `lixin.capability` 根节点，不要重复定义同名键。
 
-```xml
-<dependency>
-    <groupId>com.lixin</groupId>
-    <artifactId>lixin-common-capability-weather-spring-boot-starter</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
+默认自动装配条件如下；各 `enabled` 默认均为 `false`：
 
-Use the WxPusher starter when the project only needs WxPusher standard message sending capability:
+| 配置开关 | 开启后提供的主要 Bean | 条件说明 |
+| --- | --- | --- |
+| `lixin.capability.wechat.miniapp.enabled` | `WechatMiniappClient`、`WxMaService` | 要求 app-id、secret；storage 仅支持 memory |
+| `lixin.capability.wechat.subscribe.enabled` | `WechatSubscribeClient` | 还需要 `WxMaService`，通常同时启用 miniapp |
+| `lixin.capability.wechat.pay.enabled` | `WechatPayClient`、`WechatPayNotifyClient` | 要求商户配置及 notify-url |
+| `lixin.capability.oss.enabled` | `LixinOssClient` | 仅支持 aliyun，校验凭据与 Bucket 配置 |
+| `lixin.capability.netease.im.enabled` | `NeteaseImAccountClient`、`NeteaseImCallbackVerifier` | 校验 app-key、app-secret、地址和超时 |
+| `lixin.capability.weather.enabled` | `WeatherService`、高德 Provider、本地缓存 | 校验 Key、城市、地址、extensions 和超时 / 缓存设置 |
+| `lixin.capability.wxpusher.enabled` | `WxPusherService` | 缺少 app-token 时，调用返回失败结果 |
 
-```xml
-<dependency>
-    <groupId>com.lixin</groupId>
-    <artifactId>lixin-common-capability-wxpusher-spring-boot-starter</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
+未启用时，默认不注册对应能力 Bean。不要把 Service 内部的“关闭时返回失败结果”理解为关闭配置后仍能直接注入 Service。默认 Bean 使用 `@ConditionalOnMissingBean`，可按对应类型提供自定义实现；不需要在业务项目长期维护 `@Import` 桥接类。
 
-Use the all-starter when the project wants to import every capability starter provided by this project:
+下文 Java 示例的 import 放在业务类文件顶部，调用语句放在方法体内；Client / Service 由构造器注入。完整 DTO、其他方法和约束见各能力对应的 Skill。
 
-```xml
-<dependency>
-    <groupId>com.lixin</groupId>
-    <artifactId>lixin-common-capability-all-spring-boot-starter</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
+## 微信
 
-The all-starter is only an aggregation package. It currently aggregates the WeChat starter, OSS starter, Netease IM starter, Weather starter, and WxPusher starter. The current WeChat, OSS, Netease IM, Weather, and WxPusher configuration prefixes, usage examples, and error handling rules remain valid.
+### 配置
 
-## Auto Configuration Compatibility
-
-Each capability starter supports Spring Boot 3/4 auto configuration through:
-
-```text
-META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
-```
-
-Each line in that file is the fully qualified auto configuration class name for the starter. The starters also keep:
-
-```text
-META-INF/spring.factories
-```
-
-`spring.factories` is retained for Spring Boot 2.x compatibility. Business projects must not add long-term `@Import` bridge classes for these starters.
-
-## Configuration Example
-
-The WeChat configuration prefix is `lixin.capability.wechat`.
+配置前缀：`lixin.capability.wechat`。按需开启 miniapp、subscribe、pay；仅使用小程序时可删除 subscribe 和 pay 段。
 
 ```yaml
 lixin:
@@ -182,10 +106,8 @@ lixin:
     wechat:
       miniapp:
         enabled: true
-        app-id: wx_xxx
-        secret: xxx
-        token: xxx
-        aes-key: xxx
+        app-id: ${WECHAT_MINIAPP_APP_ID}
+        secret: ${WECHAT_MINIAPP_SECRET}
         storage:
           type: memory
           key-prefix: lixin:wechat:miniapp
@@ -195,18 +117,52 @@ lixin:
         default-lang: zh_CN
       pay:
         enabled: true
-        app-id: wx_xxx
-        mch-id: xxx
-        private-key-path: /path/to/apiclient_key.pem
-        merchant-serial-number: xxx
-        api-v3-key: xxx
+        app-id: ${WECHAT_PAY_APP_ID}
+        mch-id: ${WECHAT_PAY_MCH_ID}
+        private-key-path: ${WECHAT_PAY_PRIVATE_KEY_PATH}
+        merchant-serial-number: ${WECHAT_PAY_MERCHANT_SERIAL_NUMBER}
+        api-v3-key: ${WECHAT_PAY_API_V3_KEY}
         notify-url: https://example.com/pay/notify
         refund-notify-url: https://example.com/pay/refund/notify
 ```
 
-V1 only supports Mini Program `storage.type: memory`.
+回调 URL 替换为业务项目自己的地址；商户私钥路径必须在部署环境可读。小程序还可按需设置 `miniapp.token`、`miniapp.aes-key`，V1 的 storage 仅支持内存。
 
-The OSS configuration prefix is `lixin.capability.oss`. `enabled` defaults to `false`; when it is `true`, `provider`, `endpoint`, `bucket-name`, `access-key-id`, and `access-key-secret` are required. OSS V1 only supports `provider: aliyun`.
+### 调用入口
+
+| Client | 方法 |
+| --- | --- |
+| `WechatMiniappClient` | `code2Session`、`getPhoneNumber`、`getAccessToken`、`createWxaCodeUnlimit` |
+| `WechatSubscribeClient` | `send` |
+| `WechatPayClient` | `jsapiPrepay`、`refund` |
+| `WechatPayNotifyClient` | `parsePaymentNotify`、`parseRefundNotify` |
+
+小程序登录凭证示例，注入 `com.lixin.capability.wechat.miniapp.client.WechatMiniappClient`：
+
+```java
+import com.lixin.capability.wechat.miniapp.dto.Code2SessionRequest;
+import com.lixin.capability.wechat.miniapp.dto.Code2SessionResponse;
+
+Code2SessionRequest request = new Code2SessionRequest();
+request.setCode(code); // 小程序端取得的临时 code
+Code2SessionResponse response = wechatMiniappClient.code2Session(request);
+```
+
+`code2Session` 只交换微信会话信息，业务方自行完成登录和用户绑定。
+
+小程序码的 `scene`、`page` 由业务方提供：scene 非空且不超过 32 字符；page 不以 `/` 开头，不含 query / fragment。`envVersion` 支持 release / trial / develop，默认 release；`checkPath` 默认 true，`width` 默认 430。响应提供 PNG 字节和 Base64，不生成邀请规则或扫码后的业务流程。
+
+支付回调由业务方收集原始 Header 与 Body，构造 `WechatNotifyRequest` 后调用解析方法。验签 / 解密完成后，业务方仍须核对结构化字段、实现幂等及业务状态处理。
+
+**范围限制：** 仅普通商户模式；不支持收付通、服务商模式、subMchId / spMchId / subAppId、商户进件、分账、转账到零钱，不处理订单、会员、钱包和交易流水。
+
+完整配置、支付 / 退款 / 回调示例：[微信接入 Skill](skills/wechat-starter-usage-skill.md)。小程序码说明：[小程序码文档](docs/wechat-miniapp-code.md)。
+
+## 阿里云 OSS
+
+### 配置
+
+配置前缀：`lixin.capability.oss`。启用时要求 provider、endpoint、bucket-name、access-key-id、access-key-secret；仅支持 `aliyun`。
 
 ```yaml
 lixin:
@@ -222,9 +178,34 @@ lixin:
       object-key-prefix: dev/
 ```
 
-`object-key-prefix` is only an environment-level common prefix such as `dev/`, `test/`, or `prod/`. Business projects must still pass the `objectKey` and own business directory strategy outside the starter.
+将 endpoint 和 bucket-name 替换为实际值。`object-key-prefix` 用于 dev/、test/、prod/ 等环境前缀；业务方仍须传入 objectKey，并自行决定业务目录。
 
-The Netease IM configuration prefix is `lixin.capability.netease.im`. `enabled` defaults to `false`; when it is `true`, `app-key` and `app-secret` are required. `base-url` defaults to the official server API base URL `https://api.yunxinapi.com/nimserver`.
+### 上传示例
+
+注入 `com.lixin.capability.oss.client.LixinOssClient`：
+
+```java
+import com.lixin.capability.oss.dto.UploadBytesRequest;
+import com.lixin.capability.oss.dto.UploadObjectResponse;
+
+UploadBytesRequest request = new UploadBytesRequest();
+request.setObjectKey(objectKey);
+request.setBytes(bytes);
+request.setContentType("image/png");
+UploadObjectResponse response = lixinOssClient.uploadBytes(request);
+```
+
+另外支持 `uploadInputStream`、`deleteObject`、`generateUrl`。流上传要求正数 contentLength；`generateUrl` 生成阿里云签名 URL，未传有效期时使用 default-expire-seconds。
+
+**范围限制：** 不支持 COS / MinIO / 七牛、多厂商 SPI、公开 URL 拼接、自动 objectKey、本地文件上传、图片处理、附件落库或业务关系绑定。
+
+完整请求字段和示例：[OSS 接入 Skill](skills/oss-starter-usage-skill.md)。
+
+## 网易云信 IM
+
+### 配置
+
+配置前缀：`lixin.capability.netease.im`。启用时要求 app-key、app-secret；base-url 非空，timeout-millis 必须大于 0。
 
 ```yaml
 lixin:
@@ -238,9 +219,32 @@ lixin:
         base-url: https://api.yunxinapi.com/nimserver
 ```
 
-Do not add business fields such as `userId`, `sysUser`, `tokenStorage`, `order`, or `conversation` to Netease IM starter configuration.
+### 创建账号示例
 
-The Weather configuration prefix is `lixin.capability.weather`. `enabled` defaults to `false`; when it is `true`, `provider`, `amap.key`, `amap.city-code`, `amap.extensions`, and positive timeout/cache settings are validated. Weather V1 only supports `provider: amap` and `amap.extensions: base`.
+注入 `com.lixin.capability.netease.im.client.NeteaseImAccountClient`：
+
+```java
+import com.lixin.capability.netease.im.dto.CreateImAccountRequest;
+import com.lixin.capability.netease.im.dto.CreateImAccountResponse;
+
+CreateImAccountRequest request = new CreateImAccountRequest();
+request.setAccountId(accountId);
+CreateImAccountResponse response = accountClient.createAccount(request);
+```
+
+另外支持 `updateAccountProfile`、`refreshToken`。accountId 由业务方提供，扩展字段使用 extensionJson 字符串；Starter 只返回 Token，不负责保存。
+
+回调注入 `com.lixin.capability.netease.im.callback.NeteaseImCallbackVerifier`，调用 `verify`。请求中的 bodyMd5 表达原始 Body 的 MD5；签名不匹配返回 `verified=false`，参数缺失仍抛异常。
+
+**范围限制：** 不处理用户注册 / 登录、用户与 accid 绑定、会话、消息、已读未读、历史同步、事件分发、订单聊天关系；不对业务方暴露第三方 SDK DTO。
+
+完整请求字段和回调示例：[网易云信接入 Skill](skills/netease-im-starter-usage-skill.md)。手工验收入口：[手工测试说明](docs/manual-test/netease-im-manual-test.md)。
+
+## 高德天气
+
+### 配置
+
+配置前缀：`lixin.capability.weather`。仅支持 `provider: amap`、`extensions: base` 实况天气。
 
 ```yaml
 lixin:
@@ -256,9 +260,32 @@ lixin:
         timeout-millis: 5000
 ```
 
-`AMAP_WEATHER_KEY` is the Amap Web Service API key. Do not hardcode it in source code or tests. `city-code` is an Amap city adcode such as Hangzhou `330100`. `cache-minutes` controls local in-memory cache TTL for `provider + cityCode`; default is `10`. Weather V1 is a public capability only and does not expose MES dashboard APIs or frontend behavior.
+Key 使用高德 Web 服务 API Key，启用时不能为空。city-code 为城市 adcode，例如杭州 330100，可由 WeatherQuery.cityCode 覆盖。缓存按 provider + cityCode 保存在当前进程内，默认 10 分钟；cache-minutes 为 0 时不缓存，不能为负数。
 
-The WxPusher configuration prefix is `lixin.capability.wxpusher`. `enabled` defaults to `false`. When disabled, `WxPusherService` skips sending and returns `success=false`. `app-token` must come from backend configuration and must not be hardcoded or logged. The starter uses the official `wxpusher-sdk-java` dependency internally. Business projects must inject `WxPusherService` and must not import or call official SDK types directly.
+### 查询示例
+
+注入 `com.lixin.capability.weather.service.WeatherService`：
+
+```java
+import com.lixin.capability.weather.dto.WeatherQuery;
+import com.lixin.capability.weather.dto.WeatherResult;
+
+WeatherQuery query = new WeatherQuery();
+query.setCityCode("330100");
+WeatherResult result = weatherService.getCurrentWeather(query);
+```
+
+必须检查 `result.isSuccess()`；调用失败以 `success=false` 和 message 表达。结果统一提供城市、省份、天气、温度、湿度、风向、风力、报告时间和 provider，不暴露高德原始 JSON。启动配置错误与调用前参数错误仍可能抛异常，不能只用 try/catch 判断查询是否成功。
+
+**范围限制：** 不支持自动定位、经纬度反查、多城市管理、未来 / 小时预报、多供应商复杂路由；不提供 MES 看板接口、前端集成或默认 Controller。
+
+完整结果字段与错误约束：[天气接入 Skill](skills/weather-starter-usage-skill.md)。
+
+## WxPusher
+
+### 配置
+
+配置前缀：`lixin.capability.wxpusher`。app-token 从后端配置读取，不写入源码或日志。
 
 ```yaml
 lixin:
@@ -271,432 +298,36 @@ lixin:
       read-timeout-ms: 5000
 ```
 
-WxPusher V1 uses the official standard POST API `/send/message` with JSON fields `appToken`, `content`, `summary`, `contentType`, `uids`, `topicIds`, and `url`. `title` in `WxPusherService` maps to the official `summary` field. Official limits applied by the starter include `content <= 40000`, `summary <= 100`, `url <= 1000`, `uids <= 2000`, and `topicIds <= 5`.
+**当前实现限制：** 内部使用官方 SDK `com.smjcco.wxpusher:client-sdk:3.0.2`。base-url、connect-timeout-ms、read-timeout-ms 仅保留配置兼容性，SDK 模式下不生效，地址和超时由 SDK 内部固定。
 
-WxPusher V1 currently delegates sending to official SDK `com.smjcco.wxpusher:client-sdk:3.0.2`. In SDK mode, `base-url`, `connect-timeout-ms`, and `read-timeout-ms` are retained for configuration compatibility but are not applied by the official SDK. The official SDK fixes its base URL and timeout internally. Because SDK `MessageResult` exposes the deprecated `messageId` but not the newer `messageContentId` / `sendRecordId`, `messageContentId` and `sendRecordIds` in `WxPusherSendResult` may be empty when the SDK does not expose those values.
+### 发送示例
 
-## WxPusher Usage
+注入 `com.lixin.capability.wxpusher.service.WxPusherService`，业务模块不直接使用官方 SDK 类型：
 
 ```java
 import com.lixin.capability.wxpusher.dto.WxPusherSendResult;
-import com.lixin.capability.wxpusher.service.WxPusherService;
 
-public class ReminderExample {
-    private final WxPusherService wxPusherService;
-
-    public ReminderExample(WxPusherService wxPusherService) {
-        this.wxPusherService = wxPusherService;
-    }
-
-    public WxPusherSendResult sendReminder(String uid) {
-        return wxPusherService.sendToUid(
-                uid,
-                "待办提醒",
-                "你有一条新的待办，请及时处理。",
-                1,
-                "https://example.com/todo");
-    }
-}
+WxPusherSendResult result = wxPusherService.sendToUid(
+        uid,
+        "待办提醒",
+        "你有一条新的待办，请及时处理。",
+        1,
+        "https://example.com/todo");
 ```
 
-`WxPusherSendResult` contains:
+另外支持 `sendToUids` 和 `sendToTopic`。title 映射到标准 `/send/message` 接口的 summary；contentType 支持 1（文本）、2（HTML）、3（Markdown），未传默认 1。当前校验 content ≤ 40000、summary ≤ 100、url ≤ 1000、uids ≤ 2000、topicIds ≤ 5。
 
-- `success`
-- `message`
-- `providerCode`
-- `providerMessage`
-- `messageContentId`
-- `sendRecordIds`
-- `rawResponse`
+必须检查 `result.isSuccess()`。缺少 app-token、参数不合法、第三方失败等返回 `success=false`；直接持有的 Service 在关闭状态下也返回失败且不发送。结果包含 message、providerCode、providerMessage、messageContentId、sendRecordIds、rawResponse；官方 SDK 未暴露的新 ID 字段可能为空。
 
-Business projects should treat WxPusher as notification enhancement only. Business state must be guaranteed by the business system's own todo, transfer, receive, order, or workflow state. WxPusher send failure is returned as `success=false` and should not be used as a reason to roll back the main business transaction.
+**范围限制：** 仅标准推送，不支持 SPT、UID 绑定、参数二维码、回调、发送状态查询、删除消息、付费授权查询、消息队列、重试中心或异步线程池。发送结果只作为通知结果，不能作为订单、待办、调拨等业务状态的依据。
 
-## Mini Program Usage
+完整方法签名和结果约束：[WxPusher 接入 Skill](skills/wxpusher-starter-usage-skill.md)。
 
-```java
-import com.lixin.capability.wechat.miniapp.client.WechatMiniappClient;
-import com.lixin.capability.wechat.miniapp.dto.Code2SessionRequest;
-import com.lixin.capability.wechat.miniapp.dto.Code2SessionResponse;
-import com.lixin.capability.wechat.miniapp.dto.PhoneNumberRequest;
-import com.lixin.capability.wechat.miniapp.dto.PhoneNumberResponse;
-import com.lixin.capability.wechat.miniapp.dto.WxaCodeUnlimitRequest;
-import com.lixin.capability.wechat.miniapp.dto.WxaCodeUnlimitResponse;
+## 鼎捷 E10
 
-public class MiniappExample {
-    private final WechatMiniappClient wechatMiniappClient;
+### 依赖与初始化
 
-    public MiniappExample(WechatMiniappClient wechatMiniappClient) {
-        this.wechatMiniappClient = wechatMiniappClient;
-    }
-
-    public Code2SessionResponse code2Session(String code) {
-        Code2SessionRequest request = new Code2SessionRequest();
-        request.setCode(code);
-        return wechatMiniappClient.code2Session(request);
-    }
-
-    public PhoneNumberResponse getPhoneNumber(String phoneCode) {
-        PhoneNumberRequest request = new PhoneNumberRequest();
-        request.setCode(phoneCode);
-        return wechatMiniappClient.getPhoneNumber(request);
-    }
-
-    public String getAccessToken() {
-        return wechatMiniappClient.getAccessToken();
-    }
-
-    public WxaCodeUnlimitResponse createInviteCode(String scene) {
-        WxaCodeUnlimitRequest request = new WxaCodeUnlimitRequest();
-        request.setScene(scene);
-        request.setPage("pages/baby/collaboration-invite");
-        request.setCheckPath(false);
-        request.setEnvVersion("trial");
-        request.setWidth(430);
-        return wechatMiniappClient.createWxaCodeUnlimit(request);
-    }
-}
-```
-
-`createWxaCodeUnlimit` uses the Mini Program SDK instead of handwritten HTTP. `scene` and `page` are required. `scene` must not be blank and must not exceed 32 characters. `page` must not start with `/` and must not contain query or fragment text. `envVersion` supports `release`, `trial`, and `develop`; blank values default to `release`. `checkPath` defaults to `true`, and `width` defaults to `430`.
-
-The response returns PNG bytes, `contentType=image/png`, and Base64 text. WeChat SDK failures are converted to `WechatCapabilityApiException` with WeChat error code and raw error details when available. The starter does not log or expose access tokens, app secrets, or full business scene tokens. Business projects remain responsible for generating scene values, storing invite state, handling scanned users, and converting bytes/Base64 into their own API response shape.
-
-## Subscribe Message Usage
-
-```java
-import com.lixin.capability.wechat.subscribe.client.WechatSubscribeClient;
-import com.lixin.capability.wechat.subscribe.dto.SubscribeMessageData;
-import com.lixin.capability.wechat.subscribe.dto.SubscribeMessageSendRequest;
-import com.lixin.capability.wechat.subscribe.dto.SubscribeMessageSendResponse;
-
-import java.util.Collections;
-
-public class SubscribeExample {
-    private final WechatSubscribeClient wechatSubscribeClient;
-
-    public SubscribeExample(WechatSubscribeClient wechatSubscribeClient) {
-        this.wechatSubscribeClient = wechatSubscribeClient;
-    }
-
-    public SubscribeMessageSendResponse send(String openId, String templateId) {
-        SubscribeMessageData data = new SubscribeMessageData();
-        data.setName("thing1");
-        data.setValue("notification");
-
-        SubscribeMessageSendRequest request = new SubscribeMessageSendRequest();
-        request.setToUser(openId);
-        request.setTemplateId(templateId);
-        request.setPage("pages/index/index");
-        request.setData(Collections.singletonList(data));
-        return wechatSubscribeClient.send(request);
-    }
-}
-```
-
-## WeChat Pay JSAPI Usage
-
-```java
-import com.lixin.capability.wechat.pay.client.WechatPayClient;
-import com.lixin.capability.wechat.pay.dto.JsapiPrepayRequest;
-import com.lixin.capability.wechat.pay.dto.JsapiPrepayResponse;
-
-public class JsapiPayExample {
-    private final WechatPayClient wechatPayClient;
-
-    public JsapiPayExample(WechatPayClient wechatPayClient) {
-        this.wechatPayClient = wechatPayClient;
-    }
-
-    public JsapiPrepayResponse prepay(String openId, String outTradeNo) {
-        JsapiPrepayRequest request = new JsapiPrepayRequest();
-        request.setDescription("Product description");
-        request.setOutTradeNo(outTradeNo);
-        request.setAmountTotal(100);
-        request.setCurrency("CNY");
-        request.setPayerOpenId(openId);
-        return wechatPayClient.jsapiPrepay(request);
-    }
-}
-```
-
-## Refund Usage
-
-```java
-import com.lixin.capability.wechat.pay.client.WechatPayClient;
-import com.lixin.capability.wechat.pay.dto.RefundRequest;
-import com.lixin.capability.wechat.pay.dto.RefundResponse;
-
-public class RefundExample {
-    private final WechatPayClient wechatPayClient;
-
-    public RefundExample(WechatPayClient wechatPayClient) {
-        this.wechatPayClient = wechatPayClient;
-    }
-
-    public RefundResponse refund(String outTradeNo, String outRefundNo) {
-        RefundRequest request = new RefundRequest();
-        request.setOutTradeNo(outTradeNo);
-        request.setOutRefundNo(outRefundNo);
-        request.setReason("Requested by user");
-        request.setRefundAmount(100);
-        request.setTotalAmount(100);
-        request.setCurrency("CNY");
-        return wechatPayClient.refund(request);
-    }
-}
-```
-
-## Payment Notify Usage
-
-```java
-import com.lixin.capability.wechat.pay.client.WechatPayNotifyClient;
-import com.lixin.capability.wechat.pay.notify.PaymentNotifyResponse;
-import com.lixin.capability.wechat.pay.notify.WechatNotifyRequest;
-
-public class PaymentNotifyExample {
-    private final WechatPayNotifyClient wechatPayNotifyClient;
-
-    public PaymentNotifyExample(WechatPayNotifyClient wechatPayNotifyClient) {
-        this.wechatPayNotifyClient = wechatPayNotifyClient;
-    }
-
-    public PaymentNotifyResponse parse(String serialNumber, String nonce,
-                                       String timestamp, String signature, String body) {
-        WechatNotifyRequest request = new WechatNotifyRequest();
-        request.setSerialNumber(serialNumber);
-        request.setNonce(nonce);
-        request.setTimestamp(timestamp);
-        request.setSignature(signature);
-        request.setBody(body);
-
-        PaymentNotifyResponse response = wechatPayNotifyClient.parsePaymentNotify(request);
-        // Business projects handle outTradeNo and tradeState after parsing.
-        return response;
-    }
-}
-```
-
-## Refund Notify Usage
-
-```java
-import com.lixin.capability.wechat.pay.client.WechatPayNotifyClient;
-import com.lixin.capability.wechat.pay.notify.RefundNotifyResponse;
-import com.lixin.capability.wechat.pay.notify.WechatNotifyRequest;
-
-public class RefundNotifyExample {
-    private final WechatPayNotifyClient wechatPayNotifyClient;
-
-    public RefundNotifyExample(WechatPayNotifyClient wechatPayNotifyClient) {
-        this.wechatPayNotifyClient = wechatPayNotifyClient;
-    }
-
-    public RefundNotifyResponse parse(String serialNumber, String nonce,
-                                      String timestamp, String signature, String body) {
-        WechatNotifyRequest request = new WechatNotifyRequest();
-        request.setSerialNumber(serialNumber);
-        request.setNonce(nonce);
-        request.setTimestamp(timestamp);
-        request.setSignature(signature);
-        request.setBody(body);
-
-        RefundNotifyResponse response = wechatPayNotifyClient.parseRefundNotify(request);
-        // Business projects handle outRefundNo and refundStatus after parsing.
-        return response;
-    }
-}
-```
-
-## OSS Usage
-
-```java
-import com.lixin.capability.oss.client.LixinOssClient;
-import com.lixin.capability.oss.dto.DeleteObjectRequest;
-import com.lixin.capability.oss.dto.GenerateUrlRequest;
-import com.lixin.capability.oss.dto.GenerateUrlResponse;
-import com.lixin.capability.oss.dto.UploadBytesRequest;
-import com.lixin.capability.oss.dto.UploadObjectResponse;
-
-public class OssExample {
-    private final LixinOssClient lixinOssClient;
-
-    public OssExample(LixinOssClient lixinOssClient) {
-        this.lixinOssClient = lixinOssClient;
-    }
-
-    public UploadObjectResponse upload(byte[] bytes, String objectKey) {
-        UploadBytesRequest request = new UploadBytesRequest();
-        request.setObjectKey(objectKey);
-        request.setBytes(bytes);
-        request.setContentType("image/png");
-        return lixinOssClient.uploadBytes(request);
-    }
-
-    public GenerateUrlResponse generateUrl(String objectKey) {
-        GenerateUrlRequest request = new GenerateUrlRequest();
-        request.setObjectKey(objectKey);
-        request.setExpireSeconds(600L);
-        return lixinOssClient.generateUrl(request);
-    }
-
-    public void delete(String objectKey) {
-        DeleteObjectRequest request = new DeleteObjectRequest();
-        request.setObjectKey(objectKey);
-        lixinOssClient.deleteObject(request);
-    }
-}
-```
-
-`LixinOssClient.uploadInputStream` accepts an `InputStream`, required `objectKey`, positive `contentLength`, optional `contentType`, and optional `Map<String, String>` metadata. `uploadBytes` wraps bytes into an input stream internally. `generateUrl` creates an Aliyun OSS signed URL; it does not assemble a public URL from a base URL.
-
-## Netease IM Usage
-
-```java
-import com.lixin.capability.netease.im.callback.NeteaseImCallbackVerifier;
-import com.lixin.capability.netease.im.client.NeteaseImAccountClient;
-import com.lixin.capability.netease.im.dto.CreateImAccountRequest;
-import com.lixin.capability.netease.im.dto.CreateImAccountResponse;
-import com.lixin.capability.netease.im.dto.RefreshImTokenRequest;
-import com.lixin.capability.netease.im.dto.RefreshImTokenResponse;
-import com.lixin.capability.netease.im.dto.UpdateImAccountRequest;
-import com.lixin.capability.netease.im.dto.VerifyImCallbackRequest;
-import com.lixin.capability.netease.im.dto.VerifyImCallbackResponse;
-
-public class NeteaseImExample {
-    private final NeteaseImAccountClient accountClient;
-    private final NeteaseImCallbackVerifier callbackVerifier;
-
-    public NeteaseImExample(NeteaseImAccountClient accountClient,
-                            NeteaseImCallbackVerifier callbackVerifier) {
-        this.accountClient = accountClient;
-        this.callbackVerifier = callbackVerifier;
-    }
-
-    public CreateImAccountResponse create(String accountId) {
-        CreateImAccountRequest request = new CreateImAccountRequest();
-        request.setAccountId(accountId);
-        return accountClient.createAccount(request);
-    }
-
-    public void updateProfile(String accountId, String name, String avatar) {
-        UpdateImAccountRequest request = new UpdateImAccountRequest();
-        request.setAccountId(accountId);
-        request.setName(name);
-        request.setAvatar(avatar);
-        accountClient.updateAccountProfile(request);
-    }
-
-    public RefreshImTokenResponse refreshToken(String accountId) {
-        RefreshImTokenRequest request = new RefreshImTokenRequest();
-        request.setAccountId(accountId);
-        return accountClient.refreshToken(request);
-    }
-
-    public VerifyImCallbackResponse verify(String appKey, String curTime,
-                                           String bodyMd5, String checkSum, String body) {
-        VerifyImCallbackRequest request = new VerifyImCallbackRequest();
-        request.setAppKey(appKey);
-        request.setCurTime(curTime);
-        request.setBodyMd5(bodyMd5);
-        request.setCheckSum(checkSum);
-        request.setBody(body);
-        return callbackVerifier.verify(request);
-    }
-}
-```
-
-`accountId` is provided by the business project. The starter does not know whether it equals a business user ID, does not persist IM tokens, and does not create conversation, message, event, order, or user-binding records. `VerifyImCallbackResponse.verified=false` is the expected result for signature mismatch; missing callback parameters still throw an invalid request exception.
-
-## Weather Usage
-
-```java
-import com.lixin.capability.weather.dto.WeatherQuery;
-import com.lixin.capability.weather.dto.WeatherResult;
-import com.lixin.capability.weather.service.WeatherService;
-
-public class WeatherExample {
-    private final WeatherService weatherService;
-
-    public WeatherExample(WeatherService weatherService) {
-        this.weatherService = weatherService;
-    }
-
-    public WeatherResult currentWeather() {
-        WeatherQuery query = new WeatherQuery();
-        query.setCityCode("330100");
-        return weatherService.getCurrentWeather(query);
-    }
-}
-```
-
-`WeatherService.getCurrentWeather` returns a unified `WeatherResult` and does not expose the Amap raw JSON. Business projects decide how to map the result into their own Controller response, dashboard DTO, cache strategy, or error display. The starter does not return `AjaxResult`.
-
-## Error Handling Rules
-
-- Configuration errors throw `WechatCapabilityConfigException`.
-- Invalid input throws `WechatCapabilityInvalidRequestException`.
-- WeChat API or SDK call failures throw `WechatCapabilityApiException`.
-- Notify signature verification failures throw `WechatCapabilityNotifyVerifyException`.
-- Notify decryption failures throw `WechatCapabilityNotifyDecryptException`.
-- Protocol or response parsing failures throw `WechatCapabilityParseException`.
-- The starter does not silently fall back, swallow exceptions, or report fake success.
-- SDK `null` responses and missing required response fields are exposed as exceptions.
-- OSS configuration errors throw `OssCapabilityConfigException`.
-- OSS invalid input throws `OssCapabilityInvalidRequestException`.
-- Aliyun OSS SDK call failures throw `OssCapabilityApiException`.
-- OSS SDK `null` responses, empty signed URLs, missing ETag, or missing critical response fields throw `OssCapabilityParseException`.
-- Netease IM configuration errors throw `NeteaseImConfigException`.
-- Netease IM invalid input throws `NeteaseImInvalidRequestException`.
-- Netease IM HTTP failures or provider failure codes throw `NeteaseImApiException`.
-- Netease IM empty responses, missing `accountId`, missing required `token`, or parse failures throw `NeteaseImParseException`.
-- Netease IM callback algorithm failures throw `NeteaseImCallbackVerifyException`; signature mismatch returns `verified=false`.
-- Weather startup configuration errors throw `WeatherConfigException`.
-- Weather invalid input can throw `WeatherInvalidRequestException`.
-- Amap HTTP failures throw `WeatherApiException`.
-- Amap response parse or protocol failures throw `WeatherParseException`.
-- `WeatherService.getCurrentWeather` returns `success=false` for disabled capability, missing Amap key, unsupported provider, unavailable provider, or provider exceptions; it does not return fake success.
-
-## Raw Response Semantics
-
-- The WeChat Mini Program SDK subscribe message send API does not expose a response body on success, so `SubscribeMessageSendResponse.rawResponse` is `null`.
-- If the refund SDK does not expose a raw response body, `RefundResponse.rawResponse` is `null`.
-- The starter does not synthesize `OK`, `rawResponse`, or `rawPlaintext` values.
-- Notify `rawPlaintext` is the plaintext notification content, or its serialized representation, after SDK signature verification and decryption.
-- `rawPlaintext` is intended for troubleshooting and audit. Business decisions should use structured fields such as `outTradeNo`, `tradeState`, `outRefundNo`, and `refundStatus`.
-- OSS `UploadObjectResponse.rawResponse` is only populated from real Aliyun OSS SDK response information when the SDK exposes it. It is not synthesized.
-- Netease IM `rawResponse` stores the real HTTP response body returned by Netease IM server APIs. It is not synthesized. Callback verification responses do not fabricate raw payload fields.
-- Weather V1 does not expose Amap raw JSON through `WeatherResult`.
-
-## Auto Configuration
-
-- `miniapp.enabled=true` registers `WechatMiniappClient` and the default `WxMaService`.
-- `subscribe.enabled=true` registers `WechatSubscribeClient` and requires a `WxMaService`.
-- `pay.enabled=true` registers `WechatPayClient` and `WechatPayNotifyClient`.
-- Missing required configuration fails explicitly at startup or client invocation.
-- Spring Boot 3/4 `AutoConfiguration.imports` auto configuration is supported by every capability starter.
-- Spring Boot 2.x `spring.factories` auto configuration is retained for compatibility.
-- Default beans use `@ConditionalOnMissingBean`, so business projects can provide custom beans to override the defaults.
-- `lixin.capability.oss.enabled=true` registers `LixinOssClient` for Aliyun OSS.
-- `lixin.capability.oss.enabled=false` or missing does not register OSS beans.
-- OSS V1 rejects any provider other than `aliyun`.
-- `lixin.capability.netease.im.enabled=true` registers `NeteaseImAccountClient` and `NeteaseImCallbackVerifier`.
-- `lixin.capability.netease.im.enabled=false` or missing does not register Netease IM beans.
-- Missing Netease IM `app-key`, `app-secret`, blank `base-url`, or invalid `timeout-millis` fails explicitly at startup.
-- `lixin.capability.weather.enabled=true` registers `WeatherService`, `AmapWeatherProvider`, `AmapWeatherParser`, and local `WeatherCache`.
-- `lixin.capability.weather.enabled=false` or missing does not register Weather beans.
-- Weather V1 rejects any provider other than `amap` and any Amap extension other than `base`.
-- Missing Weather `amap.key`, blank `amap.city-code`, blank `base-url`, negative `cache-minutes`, or invalid `timeout-millis` fails explicitly at startup.
-
-## Business Boundary
-
-Business projects decide which openId to use, which trade or refund number to use, where the amount comes from, which OSS objectKey to use, which Netease IM `accountId` to use, where IM tokens are stored, which weather city code to query, which WxPusher UID or Topic to target, and how to handle business state after payment, refund, upload, deletion, URL generation, IM account operations, callback verification, weather query, or WxPusher sending. This starter only owns generic WeChat request building, OSS SDK calls, Netease IM HTTP API calls, Amap current weather API calls, official WxPusher SDK invocation, response mapping, notify or callback verification, signed URL generation, local weather cache, and exception boundaries.
-
-## Version Suggestion
-
-The recommended first WeChat V1 release tag is `v0.1.0-wechat`.
-
-## 鼎捷 E10 OAPI 通用 Client（Phase 1）
-
-`lixin-common-capability-digiwin-e10` 是 Java 8 独立 JAR，无 Spring 运行时依赖，不包含在 all-starter 中。仅提供 `serviceName + parameter` 通用 HTTP 底座，不实现工单、领料、入库等业务接口，也没有自动装配、配置前缀、Token、业务状态或数据库逻辑。
+E10 Phase 1 是 Java 8 独立 JAR，无 Spring 自动装配和配置前缀，不包含在 all-starter 中：
 
 ```xml
 <dependency>
@@ -706,80 +337,112 @@ The recommended first WeChat V1 release tag is `v0.1.0-wechat`.
 </dependency>
 ```
 
-以下方法片段可直接放入业务项目，身份和完整 endpoint 均由调用方传入。`serviceName` 必须由调用方按实际接口文档提供；不根据名称推断读写、不替换 namespace、不拼入 URL。
+调用方显式提供完整 endpoint、ERP 身份、serviceName 和 parameter。以下片段中的身份变量来自业务方已确认的配置，parameters 为按目标服务实际 schema 构造的 Object / Array JsonNode：
 
 ```java
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.lixin.capability.digiwin.e10.E10Exception;
 import com.lixin.capability.digiwin.e10.E10Host;
 import com.lixin.capability.digiwin.e10.E10OapiClient;
 import com.lixin.capability.digiwin.e10.E10Response;
 import com.lixin.capability.digiwin.e10.E10Service;
 
-public E10Response callE10(String endpoint, E10Host host, E10Service service,
-                          String serviceName) throws java.io.IOException {
-    ObjectMapper json = new ObjectMapper();
-    JsonNode parameters = json.readTree("{\"pageSize\":20,\"pageNo\":1}");
-    try (E10OapiClient client = E10OapiClient.builder()
-            .endpoint(endpoint) // 完整 HTTP(S) URL，例如本地 Mock 的 http://localhost:8080/External
-            .host(host)
-            .service(service)
-            .connectTimeoutMillis(3000)
-            .connectionRequestTimeoutMillis(3000)
-            .responseTimeoutMillis(10000)
-            .requestTimeoutMillis(30000)
-            .maxConnections(20)
-            .maxResponseBytes(4 * 1024 * 1024)
-            .build()) {
-        try {
-            return client.execute(serviceName, parameters);
-        } catch (E10Exception e) {
-            // 可安全记录 reason、outcome、correlationId、httpStatus；不记录请求和 rawResponse。
-            // EXECUTION / RESULT_ERROR，以及可解析的逐项结构错误，通过 getResponse() 保留完整结果。
-            // getExecutionStatus() 判断整体执行；getItemStatus() 独立识别逐项部分成功。
-            // HTTP_STATUS 的诊断正文失败保留在 cause；UNKNOWN 时交业务方核对，不得自动重发。
-            throw e;
-        }
-    }
+E10Host host = new E10Host(ver, callerProduct, timezoneOffset, callerIp,
+        callerId, language, erpAccount);
+E10Service service = new E10Service(serviceProduct, serviceIdentifier, finalServiceId);
+
+try (E10OapiClient client = E10OapiClient.builder()
+        .endpoint(endpoint)
+        .host(host)
+        .service(service)
+        .connectTimeoutMillis(3000)
+        .connectionRequestTimeoutMillis(3000)
+        .responseTimeoutMillis(10000)
+        .requestTimeoutMillis(30000)
+        .maxConnections(20)
+        .maxResponseBytes(4 * 1024 * 1024)
+        .build()) {
+    E10Response response = client.execute(serviceName, parameters);
+    JsonNode output = response.getParameter();
 }
 ```
 
-通常在应用生命周期内复用一个 Client，在应用关闭时调用 `close()`；上例 try-with-resources 演示资源所有权。多个 Client 独立持有连接池，线程安全，Builder 仅用于单线程初始化。关闭会中止进行中的调用、关闭连接池和超时调度器；再次关闭无副作用，关闭后新请求抛 `CLOSED`。
+上例展示资源所有权；应用中通常按生命周期复用线程安全 Client，退出时 close。Builder 仅用于单线程初始化。所有身份字段显式提供，仅 host.id 允许显式空字符串；timezone 使用 +8、+7 等 UTC offset，service.id 原样发送，不自动追加后缀。
 
-身份对象无真实默认值：
+### 通用 execute 的协议与结果处理
+
+- 固定 POST；自动包裹 `std_data.parameter`，execute 只接收内层参数。不接收顶层 null / 标量或已含 std_data 的对象，不改字段名、不补业务参数、不将 serviceName 拼入 URL。
+- 构造 digi-* Header；用实际发送的 host JSON + service JSON 的 UTF-8 字节计算大写 MD5。非 ASCII Header 值使用 JSON Unicode 转义，timestamp 按 host.timezone 生成 17 位时间字符串。该摘要不宣传为安全签名。
+- 默认连接池等待 / 建连 / 读取 / 整体网络时限分别为 3000 / 3000 / 10000 / 30000ms，最大连接数 20，响应上限 4MiB。
+- 响应保留 execution、parameter、HTTP 状态和完整解码原文。分别读取 `getExecutionStatus()` 与 `getItemStatus()`；只有 HTTP 2xx + execution SUCCESS + 逐项 ALL_SUCCESS / NOT_APPLICABLE 才正常返回。部分成功、整体失败、畸形结果均明确抛异常，适用时从异常 `getResponse()` 读取结构化结果。
+- `E10Exception` 按 Reason 分类：CONFIGURATION、INVALID_REQUEST、CLOSED、CONNECTION、TIMEOUT、HTTP_STATUS、JSON_PARSE、PROTOCOL、EXECUTION、RESULT_ERROR。已取得非 2xx 时以 HTTP_STATUS 为主，正文诊断失败保留在 cause。
+- Outcome 为 NOT_SENT / UNKNOWN / RESPONSE_RECEIVED。**超时或断连可能已在 ERP 产生副作用，UNKNOWN 必须交业务方核对；收到响应也不等于业务已落库。** 默认禁用自动重试、重定向和自动认证，不获取 / 刷新 Token，不得盲目重放请求。
+- rawResponse 仅为完整 UTF-8 解码原文；超限或编码无效时不提供原文，不用截断文本代替。原文、parameter、description、tokenId、cause 可能含敏感数据，不直接写日志或返回前端；不要启用 Apache wire/header 日志。
+
+**范围限制：** Gateway只做catalog路由与已知字段映射；不实现DCXML解析、MES Adapter、数据库、业务状态机、业务幂等或自动重试。
+
+完整状态映射、legacy API 兼容性和诊断约束：[E10 接入 Skill](skills/digiwin-e10-client-usage-skill.md)。
+
+### 按 OAPI 分组、服务类型、操作调用
+
+Gateway保留catalog的三级结构：`OAPI_MO → OAPI_MO_MO / OAPI_MO_MO_RECEIPT → Query / Read / …`。代码按 `gateway/mo/`、`gateway/im/` 等包组织，分组入口持有服务类型Gateway；这些对象共享调用方的Client，不创建或关闭连接池。
 
 ```java
-E10Host host = new E10Host(ver, callerProduct, timezoneOffset, callerIp,
-                          callerId, language, erpAccount);
-E10Service service = new E10Service(serviceProduct, serviceIdentifier, finalServiceId);
+import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
+import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
+import com.lixin.capability.digiwin.e10.response.E10GatewayResponse;
+
+// client为上文创建的共享Client；请求仅演示已知公共参数，不触发自动翻页。
+OapiMoGateway moGateway = new OapiMoGateway(client);
+E10QueryRequest request = new E10QueryRequest();
+request.setPageSize(5);
+request.setPageNo(1);
+request.setIsGetSchema(false);
+request.setIsGetCount(false);
+request.setConditions(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
+request.setOrders(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
+E10GatewayResponse response = moGateway.mo().query(request);
+if (response.isHttpSuccess()) {
+    com.lixin.capability.digiwin.e10.response.E10BusinessResponse business = response.requireBusinessResponse();
+    boolean businessSuccess = business.isSuccess();
+    // 结合business.getExecutionStatus()/getItemStatus()处理成功、失败、部分成功或未知码。
+    com.fasterxml.jackson.databind.JsonNode parameter = business.getParameter();
+} else {
+    com.lixin.capability.digiwin.e10.E10Exception diagnostic = response.getFailure().get();
+    // 已知HTTP失败；按diagnostic的Reason/Outcome处理，不能进入业务层或盲目重试。
+}
+// 入库单查询入口：moGateway.moReceipt().query(request)
+// 工单读取入口：moGateway.mo().read(keysRequest)，keysRequest为E10DataKeysRequest。
 ```
 
-- 所有身份字段显式传入；`host.id` 可显式为空字符串；`service.ip` 可为逻辑标识；service.id 原样发送，不追加 `_External`。
-- `host.timezone` 是 `+8`、`+7` 等 UTC offset；每次调用用 `clock.instant()` 转换到此 offset，生成 `yyyyMMddHHmmssSSS`。默认时钟为 `Clock.systemUTC()`，可用 `.clock(Clock)` 注入测试时钟。调用独立取时，不承诺同毫秒内字符串唯一，也不人为增加时间以伪造唯一性。
-- 每次 POST 固定发送 Content-Type、digi-type=sync、digi-data-exchange-protocol=1.0、digi-host、digi-service、digi-key。无新增业务关联 Header，日志关联 ID 仅在本地。
-- Header JSON 各序列化一次，用实际发送字符串 `H + S` 的 **UTF-8** 字节计算大写 MD5，不加 secret、Body 或 URL。非 ASCII Header 值使用 JSON `\uXXXX` 转义，避免 HTTP/1 Header 字符编码丢失；JSON 解析后的值保持原样。此算法来自历史源码证据，不宣传为安全签名。
-- Body 仅包裹 `std_data.parameter`；支持 Object/Array，不固化 datas/dataKeys/conditions。拒绝顶层已含 `std_data` 的参数，防止重复包装；不接受顶层 null 或标量。字段名、Null、空字符串、空数组和数值均保留。调用时不要并发修改传入的 JsonNode。
-- 响应以 UTF-8 解码，保留 HTTP Status、execution 的 code/sql_code/description/token_id、完整 parameter 和 rawResponse。缺少 parameter 用 MissingNode 表示；不要求 rows/cnt/result。响应 JSON 拒绝重复键和多根值；浮点数用 BigDecimal 保留精度。rawResponse 仅为完整解码原文，不伪造、不把截断文本冒充原文；超过大小上限或编码无效时不提供原文。超限立即 abort 当前请求、丢弃连接，不通过实体流 close 继续下载尾部；正常读到 EOF 的连接仍可复用。
-- `getExecutionStatus()` 与 `getItemStatus()` 是两个独立维度：execution.code=`"0"` 为 SUCCESS，已知失败 `"-1"` 为 FAILURE，其余非零/未知值为 UNKNOWN；FAILURE/UNKNOWN 都抛 EXECUTION。success/error 均非空为 PARTIAL_SUCCESS，仅 error 非空为 ALL_FAILED，仅 success 非空为 ALL_SUCCESS；无 result 为 NOT_APPLICABLE。逐项部分成功不因 execution 失败而丢失，也不能把整体失败提升为成功。
-- present result 必须是对象；success/error 若非 null 必须是数组，缺失/null 按无该类条目处理。result 为 null/标量/数组、条目类型错误，或 result 对象没有任何已分类条目（包括两个空数组），ItemStatus=UNKNOWN 并抛 PROTOCOL，保留可解析的 execution、parameter 和原文。只有 HTTP 2xx + ExecutionStatus.SUCCESS + ItemStatus.ALL_SUCCESS/NOT_APPLICABLE 才正常返回；缺必要外壳/code 和空204/205仍抛 PROTOCOL。
-- 兼容保留 `getStatus()`、`isSuccess()`、既有枚举值和异常 Reason；新增两个状态 getter 与枚举，legacy Status 新增 PROTOCOL_FAILURE，表示逐项未知/畸形。legacy 优先级为 PROTOCOL_FAILURE → EXECUTION_FAILURE → PARTIAL_SUCCESS/RESULT_ERROR → SUCCESS；旧调用方的 enum switch 应兼容新值。execution=-1 的混合结果仍保持旧 getStatus()=EXECUTION_FAILURE，但 getItemStatus()=PARTIAL_SUCCESS；这次不删除或重命名任何公开方法。
-- 一旦取得非 2xx HTTP 状态，主要 Reason 固定为 HTTP_STATUS，优先于诊断正文的 UTF-8/读取/超限问题，状态码始终保留。正文仅在限制内读取，不尝试 JSON 解析；完整解码时提供 rawResponse，失败时原文为 null，cause 保留 E10Exception（如 JSON_PARSE/PROTOCOL）或 IOException。诊断未读全时 Outcome=UNKNOWN，完整收到时为 RESPONSE_RECEIVED。HTTP 2xx 继续严格校验正文，非法 UTF-8 仍为 JSON_PARSE；无已知 HTTP 状态的网络/超时分类不变。
-- `E10Exception.Reason` 区分 CONFIGURATION、INVALID_REQUEST、CLOSED、CONNECTION、TIMEOUT、HTTP_STATUS、JSON_PARSE、PROTOCOL、EXECUTION、RESULT_ERROR；cause、状态、完整原文和结构化响应在适用时保留。异常 message 不包含请求、身份或远端业务消息。诊断 getter 可能含敏感数据，不要把异常附带诊断对象自动序列化给前端或日志。
-- Outcome=NOT_SENT 表示本地校验/关闭/确定的建连或连接池失败未投递；UNKNOWN 表示超时/断连等无法确认结果；RESPONSE_RECEIVED 仅表示收到完整响应，不承诺业务无副作用或已落库。解析失败、业务拒绝也不能据此盲目重放。
-- 显式禁用自动重试、重定向及自动认证；不根据401/403获取 Token。超时包括连接池等待、建连、Socket 读等待和请求整体网络阶段（从登记发送至响应读取），不包含调用前 JSON 构造及解析 CPU 时间；各阶段受整体网络时限约束。默认分别为3000/3000/10000/30000ms。
-- Client 仅输出 DEBUG 元数据（serviceName、耗时、状态、经过限制的 execution code、本地 UUID），不输出 Header/Body/账号/digi-key。应用不要开启 Apache HttpClient 的 wire/header 调试日志，否则第三方库会自行输出敏感报文。
+- 全部18个OAPI分组、211个服务类型、1022个操作已提供入口；OAPI_MO优先验证，共11个服务类型、68个操作。服务类型不平铺到分组根类。
+- 操作名按catalog转小写首字母：`Query → query`、`DisConfirm → disConfirm`；`Void`因Java关键字改为`voidOperation`。原始服务名和操作名保持不变，见函数注释及`@E10OapiOperation`。
+- `request.E10BaseRequest`收录公共参数。`E10QueryRequest`用于Query；`E10DataKeysRequest`增加`dataKeys`用于键值操作；`E10DataRequest`增加`datas`用于数据操作。具体方法签名决定请求形状。
+- Java使用驼峰及显式`@JsonProperty`：`pageSize → page_size`、`dataKeys → data_keys`、`queryProjectId → queryProjectID`、`dataExchangeProjectId → dataExchangeProjectID`。Base中不适用于当前操作的非空字段会在发送前抛`INVALID_REQUEST / NOT_SENT`。
+- 不自动填写catalog默认值或推定业务必填。Java null省略字段，JsonNode的NullNode显式发送null；未知的conditions/orders/datas/data_keys内部结构由调用方按证据提供。JsonNode传入/读出时防御性复制；Request可变，调用取快照时不得并发修改。
+- 未取得响应schema的操作返回外层`response.E10GatewayResponse`：`getHttpStatus()/isHttpSuccess()`只判断HTTP，`getBusinessResponse()`返回Optional业务层，HTTP成功后可用`requireBusinessResponse()`读取`E10BusinessResponse`。内层保留execution、完整parameter及两维状态，由调用方检查`isSuccess()`；业务失败与部分成功正常返回。**这些入口不代表已完成嵌套业务字段建模或真实ERP验收。**
+- 仅已取得成功样例的`OapiImGateway.item().query(request)`返回`E10ItemQueryResponse`，其内层`E10ItemBusinessResponse`在业务成功时包含只读`List<E10Item>`，使用`response.requireBusinessResponse().getRows()`。已见52个行字段按别名映射，日期/枚举保留字符串、整数使用BigInteger；保留`proudct_life_cycle_name`和`sys_MainId`原别名。完整未知行字段由`getSource()`保留，完整parameter仍可读。业务失败不要求成功rows，读取rows明确抛IllegalStateException，不能伪造空列表；成功响应中已知字段类型或rows结构错误抛`PROTOCOL / RESPONSE_RECEIVED`并保留原响应，不返回空成功列表。
+- Gateway收到HTTP非2xx时正常返回外层失败，`getBusinessResponse()`为空，不解析/伪造业务结果；`getFailure()`保留原HTTP_STATUS异常及HTTP、Outcome、cause，非法UTF-8/超限诊断不覆盖主要分类。`getRawResponse()`只保留完整解码原文。
+- 配置/请求/关闭、网络/超时、2xx JSON或协议畸形仍抛原E10Exception；没有HTTP响应时不伪造HTTP码。即使已知HTTP码，读取超时仍可能UNKNOWN；HTTP失败的诊断未读全时Outcome也可能UNKNOWN。禁止对失败或未知的写入自动重试。
+- **兼容性变化：** Gateway方法签名与旧平铺getter保留，`isSuccess()`仍表示HTTP与业务均成功，不能当HTTP成功使用。HTTP_STATUS/EXECUTION/RESULT_ERROR在Gateway改为正常响应中的`getFailure()`，旧的仅catch处理不再足够，必须逐层检查；需要旧抛错策略可显式抛`response.getFailure().get()`。HTTP失败调用旧业务getter或requireBusinessResponse仍抛原HTTP_STATUS，不能返回假空值。
+- 通用`E10OapiClient.execute`不改变：这些失败仍按原语义抛异常。Gateway只适配结果，不改变超时、超限abort、连接池、状态分类或无重试策略。分组名不充当service.id或service.ip；两者仍由调用方显式配置。
 
-离线验证：`mvn -q -pl lixin-common-capability-digiwin-e10 -am test`。新模块测试只使用 `127.0.0.1` 随机端口，默认不访问真实 ERP。详细实现与验证边界见 [实现报告](docs/reviews/digiwin-e10-oapi-foundation-implementation.md)，AI 接入契约见 [E10 Skill](skills/digiwin-e10-client-usage-skill.md)。UTF-8/JSON 转义/时区、目标网关字段要求与真实错误码仍需测试环境确认，Phase 1 未做 ERP 联调；Phase 2 的当前证据见下文。
+源码由根目录CSV/JSON离线映射，工具要求Python 3.9+。两个catalog必须完全一致才生成；可重复性检查不写文件、不发送HTTP：
 
+```bash
+python3 scripts/generate-e10-gateways.py --check
+# 只检查MO及公共模型：
+python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
+```
 
-### E10 Phase 2：显式启用的单次只读联调
+覆盖与证据边界见[Gateway实现报告](docs/reviews/digiwin-e10-oapi-gateway-implementation.md)。
 
-独立测试入口 `E10OapiLiveReadIT` 默认禁用，Surefire 默认命名规则也不选择 `*IT`；普通 `mvn test` 仍只运行离线测试。真实 ERP 验收状态见 [只读联调报告](docs/reviews/digiwin-e10-oapi-live-read-verification.md)。新增入口不代表联调已通过。
+### 联调证据与真实测试入口
 
-只接受本轮指定网关（完整 URL 必须与 IT 中 TARGET 一致），当前固定调用 `e10.oapi.item.list.data.query.get`，第一页5条；当前 parameter 为 `page_size=5, page_no=1, is_get_schema=false, is_get_count=false, conditions=[], orders=[]`，不包含queryProjectID。字段名/结构来自用户提供的官方工具成功报文，并已由本次Java只读调用验证；不是所有业务接口的统一schema；入口不提供其他 service 或 Body 覆盖参数，不实现业务 Client/DTO。
+已有报告记录了一次指定身份下的品号只读查询成功（HTTP 200、execution.code=0、5 条 rows）。这只证明当次查询，不证明其他接口、账套、写入或所有字段类型已通过验收；授权、失败历史、参数和验证边界见[只读联调报告](docs/reviews/digiwin-e10-oapi-live-read-verification.md)。
 
-唯一配置来源为进程环境变量，全部由操作者按已确认配置注入：
+`E10OapiLiveReadIT` 是显式选择的测试工具，不是业务 API，普通 `mvn test` 不运行它。新一次真实调用需要另行明确授权和完整配置，不沿用历史调用预算。它固定执行一次 `e10.oapi.item.list.data.query.get`，第一页 5 条，不自动重试或翻页。
+
+唯一配置来源为环境变量：
 
 ```text
 E10_IT_ENABLED=true
@@ -796,54 +459,68 @@ E10_IT_SERVICE_IP
 E10_IT_SERVICE_ID
 ```
 
-HOST_ID 允许显式空字符串，其余字段必须非空；不从截图、旧配置或环境推导身份，不追加 service.id 后缀。设置开关前须确认完整身份、最终账套和只读权限；不要把配置值写进命令历史或 Git。不要开启 Apache wire/header 日志。缺配置或 endpoint 不匹配时发送前失败，不静默跳过。
-
-仅在另行确认授权和配置后显式运行一次（Maven `-o` 禁止下载依赖，但**不阻止此 IT 的真实 HTTP**）：
+HOST_ID 必须存在但允许空字符串，其余必须非空，endpoint 必须匹配 IT 中的固定目标。不从旧配置、截图推导身份。仅在已获得当次授权并注入配置后显式运行：
 
 ```bash
-JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-8.jdk/Contents/Home \
-mvn -o -q -pl lixin-common-capability-digiwin-e10 \
-  -Dtest=E10OapiLiveReadIT test
+mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10OapiLiveReadIT test
 ```
 
-每次入口执行只有一次 `execute`，不重试、不重定向、不循环翻页；连接/借连接/读取/整体网络超时为3000/3000/10000/15000ms，响应上限1MiB，连接数1，try-with-resources关闭 Client。失败后先记录和定位，禁止自动重跑；本轮最多一次正式调用，仅证实本地配置错误并修复后才允许一次受控复验。
+`-o` 仅禁止 Maven 下载依赖，**不会阻止 IT 访问真实 ERP**。失败后停止定位，不能自动重跑。`E10_IT_DIAGNOSTICS=true` 单独不会触发 HTTP，仅控制受限诊断摘要；`E10OapiHeaderParityIT` 仅访问回环地址做 Header 对照，本地对照不能替代 ERP 验收。
 
-输出只含HTTP状态、耗时、稳定分类、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性、rows数量/对象数量和保留校验结果，不输出原始Header、digi-key、原始远端description、token_id值或业务正文。完整parameter与execution已知字段在内存中对照rawResponse验证，不保存真实报文；空rows允许通过，不要求cnt。真实样本未包含的中文/日期/Null等类型不能据此宣称实证兼容。未启用时显示跳过，不代表真实验收成功。
+## 错误处理与原始响应
 
+不同能力的失败契约不同，调用方必须同时考虑异常和结果字段：
 
-### E10 Phase 2.1：本地诊断（等待新的真实调用授权）
+| 能力 | 失败处理 |
+| --- | --- |
+| 微信 | `WechatCapabilityConfigException` / `InvalidRequestException` / `ApiException` / `NotifyVerifyException` / `NotifyDecryptException` / `ParseException`（后五者均带 WechatCapability 前缀） |
+| OSS | `OssCapabilityConfigException` / `InvalidRequestException` / `ApiException` / `ParseException`（后三者均带 OssCapability 前缀） |
+| 网易云信 IM | `NeteaseImConfigException` / `InvalidRequestException` / `ApiException` / `ParseException` / `CallbackVerifyException`（后四者均带 NeteaseIm 前缀）；签名不匹配返回 verified=false |
+| 天气 | 启动校验抛 `WeatherConfigException`，参数错误可能抛 `WeatherInvalidRequestException`；Service 将 Provider 调用失败表达为 success=false |
+| WxPusher | Service 将校验 / 发送失败表达为 success=false，不以“没有抛异常”判断发送成功 |
+| E10 | `E10Exception`，结合 Reason、Outcome、execution 与逐项状态处理 |
 
-Phase 2.1交付阶段仅完成离线重放和诊断增强；后续重新授权的真实成功实证见下文及报告第13节。`E10_IT_DIAGNOSTICS=true` **不能单独触发HTTP**：真实IT仍须被显式选择且 `E10_IT_ENABLED=true`；下一次真实请求须另获明确授权，之前的调用预算不续用。
+禁止吞异常、返回假成功或伪造原始报文。SDK 返回 null、缺少关键字段时不能包装为成功 DTO。
 
-该开关仅属于test源码，不是Library公开配置或API。不开启时错误description仍为WITHHELD。两个开关均精确为小写true时，仅输出受限的安全摘要；不回显远端自由文本：
+原始响应字段遵守以下语义：
 
-- 输入最多1024个UTF-16代码单元，超过则整段WITHHELD_OVERSIZE，不输出截断前缀。
-- 过滤控制/格式字符，移除已知环境身份、IP、URL和疑似凭据；只允许固定摘要输出（最长96字符）。未知人员/单据或混淆凭据无法靠正则保证删除，因此清理后仍不输出原文。
-- 参数、权限、签名、时间戳、服务不存在、内部执行错误的已知词组可输出 `SUMMARY_*_MENTION`；它仅表示文字命中，不是对服务端根因的判定。未知描述、JSON或HTTP报文继续隐藏；描述中没有可识别词组时诊断仍可能不足。
-- 输出HTTP状态、耗时、Reason、Outcome、受限execution.code/sql_code、脱敏description摘要、ExecutionStatus和ItemStatus。异常通过getResponse读取，不反向解析message；无结构化响应时状态UNAVAILABLE，不打印异常cause、堆栈或rawResponse。数值code若与已知身份完全相同也隐藏。
+- 微信订阅消息成功时 SDK 不暴露响应体，rawResponse 为 null；退款 SDK 未提供原文时也为 null。回调 rawPlaintext 来自验签解密后的明文或其序列化表示，业务判断使用 outTradeNo、tradeState、outRefundNo、refundStatus 等结构化字段。
+- OSS rawResponse 仅来自 SDK 实际提供的信息；网易云信 rawResponse 为真实 HTTP 响应体，不伪造回调原文。
+- 天气统一结果不暴露高德原始 JSON。
+- WxPusher 原始响应受官方 SDK 暴露信息限制；E10 只保留完整解码原文。
 
-仅使用现有环境身份配置脱敏，不加载第二套配置；不自动保存/上传报文，不改通用Client默认日志。15项新增离线用例只访问127.0.0.1随机端口，覆盖模拟参数/权限拒绝、敏感/超长描述、双开关、成功空rows与部分成功等。详细来源差异和未确认协议见[Phase 2.1报告](docs/reviews/digiwin-e10-oapi-live-read-verification.md#11-phase-21--失败归因与诊断增强)。
+原始响应和解密明文用于受控诊断 / 审计，可能包含敏感信息，不能直接当作业务接口返回或无差别记录日志。
 
+## 开发与验证
 
-### 后续授权复验与实际Header核对
+在仓库根目录执行：
 
-用户另行授权继续只读尝试后，IT目标已固定切换为 `e10.oapi.item.list.data.query.get`（catalog：OAPI_IM / OAPI_IM_ITEM / Query），早期曾在候选Body增加catalog记录的queryProjectID默认值但仍失败；用户提供成功报文后已删除它，改为snake_case参数。最终真实调用HTTP200/code=0、rows=5，已停止ERP调用。新一轮授权和历史调用预算、结果以联调报告第12节为准；SDK仍没有自动重试。
+```bash
+# 全量测试
+mvn -q test
 
-诊断新增 `indicators`：双开关下仅输出固定词典标签（SERVICE、RUNTIME等），无任意原文。标签是词语命中，不能作为根因判定。未开启时继续隐藏。
+# 单模块及其依赖测试（替换为需要验证的模块）
+mvn -q -pl lixin-common-capability-oss-spring-boot-starter -am test
 
-`E10OapiHeaderParityIT`是另一个显式选择的test入口，使用同一 `E10_IT_ENABLED` 和已确认身份环境变量，但**只向127.0.0.1随机端口发送**。它捕获真实Client生成的Header，校验字段、JSON原字符串、17位新timestamp和 `UPPER_HEX(MD5(UTF8(H+S)))`；输出只有布尔结果和服务名。普通Maven测试不选择此IT。不输出/保存身份Header、摘要或报文；本地校验通过不等于ERP验证签名通过，不复用截图旧timestamp/digi-key。
-
-
-用户原始Header文本已在内存验证：给出的digi-key精确等于原H+S的MD5大写值。样本timestamp为16位；Client生成17位新timestamp的最终请求已成功，不修改生成格式或复用旧timestamp。原始完整业务响应不落盘，当前只读成功的实证范围和限制见联调报告第13节。
-
-
-### 当前已验证的品号查询参数
-
-```json
-{"std_data":{"parameter":{"page_size":5,"page_no":1,"is_get_schema":false,"is_get_count":false,"conditions":[],"orders":[]}}}
+# E10 默认离线测试：仅回环 Mock HTTP Server
+mvn -q -pl lixin-common-capability-digiwin-e10 -am test
 ```
 
-这是显式IT中的一次有界只读查询示例，不是Library的具体业务接口；execute只接收内层parameter。相同截图身份下，camelCase候选失败，采用工具成功报文的snake_case后Java调用成功，说明调用方必须按目标接口的实际wire schema提供字段。SDK保持字段原值，不自动把camelCase改名，也不自动补queryProjectID。MD5、timestamp、公共信封和通用Client未修改；不能将这次成功推广到其他接口/账套或写入幂等。
+单元测试 / Mock 通过只证明对应测试范围，不代表第三方真实环境或生产验收通过。真实测试必须遵守各入口的授权和凭据约束。
 
+影响公共 API、DTO、配置、异常语义、支持范围或使用示例时，必须同步 README 与对应 `skills/*.md`。业务状态始终留在业务项目，未实现能力必须明确失败，不加入静默兜底。
 
-对本次已验证的Query，catalog中的 `alias` 对应HTTP JSON字段名：pageSize→page_size、pageNo→page_no、isGetSchema→is_get_schema、isGetCount→is_get_count。构造parameter应使用alias原值；通用Client不负责自动映射，default记录也不等于必填。
+发布前按 [AGENTS.md](AGENTS.md) 完成源码 / README / Skill 一致性检查、单模块与全量测试，确认工作区干净、tag 指向包含发布内容的 commit 后，才可打 tag 或发布。
+
+## 其他文档
+
+| 文档 | 用途 |
+| --- | --- |
+| [skills/](skills/) | 外部 AI / Codex 接入契约，包含完整方法、DTO、示例和禁止事项 |
+| [E10 实现报告](docs/reviews/digiwin-e10-oapi-foundation-implementation.md) | 底座实现与离线验证边界 |
+| [E10 协议审查](docs/reviews/digiwin-e10-oapi-protocol-audit.md) | 历史协议证据与假设 |
+| [大屏自动滚动](docs/big-screen-auto-scroll.md) | rAF、循环位移、固定高度虚拟列表规则 |
+| [大屏运行时 Skill](skills/big-screen-runtime-usage-skill.md) | `runtime/big-screen-runtime.mjs` 无界面辅助函数的使用约束 |
+| [工业产品扩图](docs/industrial-product-outpainting.md) | 产品主体锁定、展厅宽屏素材生产规则 |
+
+大屏运行时与素材文档属于独立的孵化内容，不是 Spring Boot Starter、Vue 组件包或业务看板实现。
