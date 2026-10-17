@@ -28,6 +28,6 @@ public final class E10QueryBusinessResponse<T> extends E10BusinessResponse {
     public JsonNode getCnt() { return getParameter().path("cnt"); }
     /** 直接读取类型化记录，无需再次检查协议状态。 */
     public List<T> getRows() {
-        return rows;
+        return recordsSnapshot(rows);
     }
 }

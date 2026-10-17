@@ -7,6 +7,7 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiOperation;
 import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.lixin.capability.digiwin.e10.response.mo.*;
 import com.lixin.capability.digiwin.e10.contract.mo.*;
 
@@ -17,7 +18,7 @@ public final class MaterialShiftGateway extends E10Gateway {
     public MaterialShiftGateway(E10OapiClient client) { super(client, "OAPI_MO"); }
 
     /** 查询挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Query。
-     * 字段依据IntegrationObjects DCXML全部查询列；未知wire类型保留JsonNode，运行字段作为补充。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Query",
             serviceName = "e10.oapi.material.shift.list.data.query.get", description = "查询挪料单")
@@ -26,7 +27,7 @@ public final class MaterialShiftGateway extends E10Gateway {
     }
 
     /** 读取挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Read。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Read",
             serviceName = "e10.oapi.material.shift.details.data.read.get", description = "读取挪料单")
@@ -35,7 +36,7 @@ public final class MaterialShiftGateway extends E10Gateway {
     }
 
     /** 删除挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Delete。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Delete",
             serviceName = "e10.oapi.material.shift.data.delete", description = "删除挪料单")
@@ -44,7 +45,7 @@ public final class MaterialShiftGateway extends E10Gateway {
     }
 
     /** 审核挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Confirm。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Confirm",
             serviceName = "e10.oapi.material.shift.data.approve", description = "审核挪料单")
@@ -53,7 +54,7 @@ public final class MaterialShiftGateway extends E10Gateway {
     }
 
     /** 撤销审核挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作DisConfirm。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "DisConfirm",
             serviceName = "e10.oapi.material.shift.data.disapprove", description = "撤销审核挪料单")
@@ -62,7 +63,7 @@ public final class MaterialShiftGateway extends E10Gateway {
     }
 
     /** 作废挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Void。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Void",
             serviceName = "e10.oapi.material.shift.data.invalid", description = "作废挪料单")

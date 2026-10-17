@@ -269,6 +269,8 @@ Java 8 / Maven 离线验证记录：
 
 ## 11. 2026-10-17 追加：SDK直接返回成功业务数据并清理旧分层
 
+> 后续已把具体DTO推广到全部有定义的分组，品号特殊包装也已移除；最新覆盖和兼容性见第12节。
+
 ### 11.1 用户要求与最终调用方式
 
 用户明确要求网络/业务检查都在SDK完成，业务开发只需：
@@ -321,3 +323,140 @@ GO范围为成功数据API、旧代码清理与离线合同。回滚需同时恢
 - `mvn -o -q -pl lixin-common-capability-digiwin-e10 package -Dsurefire.forkedProcessTimeoutInSeconds=120`：独立模块package通过，模块160项再次通过。
 - importer/generator `--check`及`git diff --check`通过；源码、target/classes、target/test-classes均无四种旧包装/两个旧测试类。JAR493个class全部major52，确认没有旧包装残留。
 - README、E10 Skill、AGENTS已同步；旧公共契约报告加当前契约提示，不删除历史验证事实。本次没有新增依赖，真实ERP请求0；未确认的真实协议边界见11.4。
+
+## 12. 2026-10-17 追加：全分组推广评估与实现
+
+### 12.1 评估结论
+
+**值得推广的是SDK调用契约与可重复的定义生成流程，已完成全部网关的本地实现；不是宣称全部真实ERP接口已验收。**
+
+依据：HTTP/业务失败在底座集中分类，所有Gateway正常返回前完成共同状态和已知结构检查；MO已经验证的成功数据入口、两维状态、部分成功保留、超限abort与无重试不需要按分组复制。原ZIP的18组/211类型/1022操作清单与CSV/JSON完全一致，208个独立类型的默认项目可对应1010服务，足以按同一流程推广。新增全包测试直接读取原ZIP进行独立比较，避免只用生成文件互相证明。
+
+推广也有实际成本：源码约30.6万行，最终JAR约5.44MB/3506个class；通过维护生成器与源定义替代手工逐份维护这些DTO。离线合同覆盖不替代真实版本、权限、数据表示、批量原子性和生产性能验证，调用方仍负责业务幂等与结果核对。
+
+### 12.2 全量覆盖
+
+- 全部18组/211类型/1022操作继续按group → type → operation组织；210个Query统一返回E10QueryBusinessResponse<T>，812个非Query统一返回E10OperationBusinessResponse<T>。
+- 208个有独立定义的类型生成207个Query行DTO、803个交换操作契约；另3类型含3个Query/9个非Query，返回相同成功数据容器但T为JsonNode，不猜业务字段。
+- Query包含15835个定义列与7个已观察扩展（MO六个sys_MainId、品号一个sys_MainId），含隐藏列；实际返回由服务器决定，不补齐缺失字段。
+- 803个操作Request，925个输入/定位节点，1127个响应/明细节点。183个有交换操作的类型生成Contract容器；25个只有Query的类型不生成空容器。默认项目按服务声明解析，常量不自动发送。
+
+| 分组 | 有独立定义的类型 | Query DTO | 已建模交换操作 |
+| --- | ---: | ---: | ---: |
+| OAPI_AM | 10 | 10 | 50 |
+| OAPI_AP | 13 | 13 | 68 |
+| OAPI_AR | 8 | 8 | 30 |
+| OAPI_BM | 4 | 4 | 19 |
+| OAPI_BPM | 1 | 1 | 0 |
+| OAPI_CMS | 38 | 38 | 62 |
+| OAPI_CNNM | 3 | 3 | 16 |
+| OAPI_CP | 2 | 2 | 6 |
+| OAPI_CST | 3 | 3 | 4 |
+| OAPI_EP | 2 | 2 | 10 |
+| OAPI_EQT | 7 | 7 | 35 |
+| OAPI_GL | 4 | 4 | 4 |
+| OAPI_IM | 38 | 38 | 142 |
+| OAPI_MO | 11 | 11 | 57 |
+| OAPI_PO | 25 | 25 | 130 |
+| OAPI_QM | 6 | 6 | 24 |
+| OAPI_SD | 25 | 25 | 121 |
+| OAPI_SF | 8 | 7 | 25 |
+
+所有网关的调用形式统一为：
+
+```java
+List<MoQueryRow> rows = gateway.mo().query(request).getRows();
+// 其他已确认类型同样直接getRows，数据操作直接getRecords。
+// 缺模型的类型仍可调用公共协议，但记录只能是JsonNode，不能伪造具体字段。
+```
+
+HTTP/业务失败、部分成功、未知执行码在调用处抛E10Exception，保留原始结果；没有新的自动重试、Token获取、数据落库或业务流程编排。未知结果不得视为ERP未处理。返回的列表只读，JsonNode型记录每次读取深拷贝，防止调用方修改后污染共享结果。
+
+### 12.3 明确保留的缺口
+
+缺独立目录的类型：
+
+| 类型 | Query数 | 其他操作数 | 当前契约 |
+| --- | ---: | ---: | --- |
+| OAPI_AP_EXP_PAYABLE_DOC | 1 | 5 | 通用参数，List<JsonNode>结果 |
+| OAPI_BPM_GP_SIGN_INFO | 1 | 1 | 通用参数，List<JsonNode>结果 |
+| OAPI_CP_MDS | 1 | 3 | 通用参数，List<JsonNode>结果 |
+
+以下13条项目路径没有父级外部Alias，生成清单标记COLLECTION_ALIAS_MISSING/unbound=true，不补猜集合名；原始节点保留，已明确的独立明细字段仍可从定义读取：
+
+- `OAPI_BM_ECN/Read_0001/ECN_ATTCHMENT`
+- `OAPI_BM_ECN/Read_0001/ECN_DOC`
+- `OAPI_BM_ECN/Read_0001/ECN_DRAW`
+- `OAPI_BM_ECN/Read_0001/ECN_ECR`
+- `OAPI_BM_ECN/Read_0001/ECN_TASK`
+- `OAPI_BM_ECN/Read_0001/ECN_D.ECN_AUTO_CONFIG`
+- `OAPI_BM_ECN/Read_0001/ECN_D.ECN_AUTO_CONFIG.ECN_AUTO_CONFIG_D`
+- `OAPI_BM_ECN/Read_0001/ECN_D.ECN_AUTO_CONFIG.ECN_AUTO_CONFIG_D.ECN_AUTO_CONFIG_SD`
+- `OAPI_CMS_BP_PROPERTY/Read_0001/BP_PROPERTY_D`
+- `OAPI_CMS_EMPLOYEE/Read_0001/EMPLOYEE_D.EMPLOYEE_SD`
+- `OAPI_MO_SF_DATA_COLLECT/Read_0001/SF_DATA_COLLECT_D.SF_DATA_COLLECT_SD`
+- `OAPI_MO_SF_DATA_COLLECT/Read_0001/SF_DATA_COLLECT_D.SHIFT_STAFFS_BY_OP_REPORT`
+- `OAPI_SD_CUSTOMER_SALES/Read_0001/CUSTOMER_CONTACT.CRM_CUSTOMER_CONTACT_SD`
+
+两项未解析PropertyMapping位于OAPI_QM_SALES_ISSUE_INSPECTION/Create_0001/request（ITEM_FEATURE_ID_ITEM_FEATURE_CODE、ITEM_SPECIFICATION）；该项目未被已导出服务选中，不机械生成错误字段。所有交换字段的JSON标量表示未证明时保留JsonNode；Query只在DataType明确或有运行表示证据时收窄。字段白名单不等于必填；内部定位属性名不自动等价于已验证的外部data_keys，复合键仍需联调。
+
+类型视图依据服务默认项目，不把自定义项目、公式/服务器程序集、缺失基类、业务枚举与默认规则猜成已支持。尾随空格Alias原样保留。原包版本6.0.0与部署是否一致、日期/数字/布尔表示、授权、成功/失败包装和写入行为，均未通过本轮真实环境验证。本轮没有新增ERP请求。
+
+### 12.4 清理与兼容性
+
+- 用scripts/e10_contracts.py替换并删除e10_mo_contracts.py；生成器对全部分组校验原包/索引哈希及CSV/JSON参数一致性，Java生成直接按类型读取ZIP，不默认展开另外197份规范化大JSON。
+- 删除E10ItemBusinessResponse及executeItemQuery特殊路径。品号也使用E10QueryBusinessResponse<E10Item>，直接getRows/getCnt；E10Item扩展为66定义列+1运行补充。
+- 品号lotWaitDays、lotReinspectionDays、lotEffectiveDays按Decimal改BigDecimal；此前整数样本不能证明这些字段永久为整数。三个getter为破坏性类型变更，需更新调用方。
+- 删除已无调用者的executeQuery/executeKeys/executeData旧通用执行分支；保留三种类型化执行入口与原始Client.execute。没有重新引入第11节已删除的四种外层包装或失败正常返回路径。
+- 不生成未提供Query方法的空QueryRow或只有Query的空Contract；只在选中分组的管理目录中清理带生成标记的过时文件，保留手工源码。
+- 其他分组原返回E10BusinessResponse的操作改为其类型化子类，旧赋值到基类的源码仍可适配，但JVM方法描述符变化必须重新编译。旧品号专用类型引用需改为统一Query结果。
+
+### 12.5 修改文件清单
+
+- scripts/generate-e10-gateways.py：全分组生成、类型化入口、完整manifest与过时生成文件检测/清理；新增scripts/e10_contracts.py，删除scripts/e10_mo_contracts.py。
+- 新增scripts/e10-generated-contracts.json（全量字段/路径/缺口清单），更新scripts/e10-mo-generated-contracts.json（专项子集仍有测试用途）；.gitignore给新工具与全量清单开窄例外。
+- gateway/{group}/*Gateway.java的211个类型：按定义选择具体DTO或明确JsonNode边界，不改变服务名/参数别名/HTTP Header。
+- 生成模型共207个Query DTO（response/{group}/*QueryRow.java及response/E10Item.java）、183个contract/{group}/*Contract.java；含既有MO文件，新增195个其他分组QueryRow与172个Contract文件。
+- E10Gateway.java：清理旧执行入口；E10BusinessResponse.java、E10QueryBusinessResponse.java、E10OperationBusinessResponse.java：通用JSON记录的防御性复制；删除response/E10ItemBusinessResponse.java。
+- 新增E10AllGatewayContractTest.java（7项）：原ZIP服务和默认项目/全部字段/嵌套Alias核对、所有请求与响应序列化、缺模型JsonNode与部分成功、结果防御性复制。
+- E10GatewayCatalogTest.java：全部1022条路由发送非空记录并检查实际映射对象与方法泛型一致；E10GatewayResultTest.java：品号67字段及Decimal类型；E10GatewaySuccessResultTest.java：统一品号返回类型，不保留旧专用路径测试。
+- README、skills/digiwin-e10-client-usage-skill.md同步全分组范围、调用方式、JSON边界、兼容性与生成指令；AGENTS第17节同步统一契约；docs/contracts/digiwin-e10/README.md追加全量生成与按需阅读规则；本报告第12节记录本轮证据。
+
+工作区开始干净，HEAD=bda9674；期间发现外部暂存动作，保留其暂存状态。本代理未执行git add/commit/reset/push/tag。不修改POM、ktg-mes、数据库、其他能力模块或部署配置。所有新增文件仍为本地工作区交付，发布另行执行。
+
+### 12.6 实际验证结果
+
+环境：Java8 Corretto1.8.0_504、Maven3.9.10，E10_IT_ENABLED=false、E10_MO_IT_ENABLED=false、WXPUSHER_REAL_TEST=false。全部请求只用回环HTTP Server；真实ERP请求0。
+
+| 命令/检查 | 结果 |
+| --- | --- |
+| `mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10AllGatewayContractTest,E10GatewayCatalogTest test` | 全包字段/序列化专项与1022请求合同通过；最终补充的JSON快照测试包含在下方完整回归 |
+| `mvn -o -q clean test -Dsurefire.forkedProcessTimeoutInSeconds=180` | E10模块167/167；reactor374/374，零失败/错误/跳过 |
+| `mvn -o -q -pl lixin-common-capability-digiwin-e10 package -Dsurefire.forkedProcessTimeoutInSeconds=180` | 独立模块package通过，167项再次通过 |
+| `mvn -o -pl lixin-common-capability-digiwin-e10 dependency:tree -Dscope=runtime` | 通过；仍为HttpClient4.5.14/HttpCore4.4.16、Jackson2.13.5、SLF4J1.7.36，无新增依赖 |
+| `python3 scripts/generate-e10-gateways.py --check` | 18组/1022操作及全部契约可重复生成 |
+| `python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check` | 已展开资料与原包一致；其他类型由全包ZIP合同直接核对 |
+| `git diff --check`与新增文本尾随空白检查 | 通过 |
+| JAR与clean残留检查 | 3506个class全部major52；JAR 5,442,677字节；旧五种包装/专用结果不在JAR中，旧MO帮助器与空模型已清理 |
+
+原ZIP直接核对18组/1022服务、207个Query默认项目的15835列，以及803个交换服务的方向白名单、定位器、13条未绑定路径。全部803个类型化请求和1127个响应节点用合成值做序列化/快照验证；所有Gateway路由用16工作线程、16处理线程、最多1022次/60秒预算验证并关闭资源；新增全包缺定义/快照用例共7次回环请求。既有MO链路、慢速大正文超限断开、HTTP错误优先级、部分成功与UNKNOWN回归仍通过。
+
+**GO：全网关离线实现与统一SDK使用契约。真实ERP全服务/写入验收尚未完成。** 下一阶段仅在用户明确授权下确认资料缺口与目标环境；不因本轮测试通过自动执行真实写入。回滚只撤销本节本轮增量并同步恢复生成器/生成结果/文档，不执行全仓reset。
+
+## 13. 2026-10-17 追加：E10 接入 Skill 完善
+
+### 13.1 修改文件与内容
+
+- `skills/digiwin-e10-client-usage-skill.md`：按接入入口、可编译MO查询模板、分组/DTO定位、参数构造、失败与部分结果、生命周期/协议、覆盖缺口、验证维护重组为8节。删除过时的`operationResponse.isHttpSuccess()`示例，把正常业务调用统一为`getRows()/getRecords()`；补齐不发送创建请求的类型化参数构造和部分成功提取示例。
+- 以上Skill明确Alias与内部Name、请求快照、Query/交换标量类型、HTTP错误优先级、ExecutionStatus/ItemStatus/Outcome、敏感诊断和无重试约束；保留3类型/12操作的JsonNode边界、13条未绑定路径、版本与自定义项目限制。历史阶段授权移出当前操作规则，历史真实调用仅链接证据，不作为新请求许可。
+- 本报告新增第13节，保留第12节及更早的实现/验证时间线。
+
+本次未修改业务代码、生成器、配置或依赖；未修改README：当前README已描述统一成功结果API、相同覆盖范围及协议限制，本次仅完善Skill的表达、可复制模板和证据导航。已同步更新`skills/digiwin-e10-client-usage-skill.md`，无新增公共API或兼容性变化。保留已有工作区与暂存内容，未提交或发布。
+
+### 13.2 本轮实际验证及边界
+
+- Java8 Corretto1.8.0_504：直接提取Skill的3段Java代码，用当前模块与Maven解析的依赖类路径编译；初始化/Query完整类、仅构造创建参数的片段、部分结果辅助方法全部通过。片段在临时目录包装编译，未执行调用方法，未请求ERP。
+- `mvn -o -q -pl lixin-common-capability-digiwin-e10 dependency:build-classpath -Dmdep.outputFile=/private/tmp/e10-skill-classpath.txt`：通过，仅输出临时编译类路径。
+- `mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10GatewaySuccessResultTest,E10GatewayRequestTest test`：18/18通过（12+6），零失败/错误/跳过。Java8；E10_IT_ENABLED=false、E10_MO_IT_ENABLED=false、WXPUSHER_REAL_TEST=false；只用本地回环测试。
+- Skill内相对文件链接及标题锚点检查、`git diff --check`通过。该文件是项目既有`skills/*.md`消费者契约，不改造为个人安装式SKILL.md包；按实际格式验证Markdown、示例及源码一致性。
+- 未重跑完整reactor/package：此次无Java或依赖变更，第12节167/374等结果仅为历史证据，不宣称本次全量回归。真实ERP请求0，所有真实全网关/写入、缺失定义/集合Alias、复合定位绑定及目标部署差异仍未验证。

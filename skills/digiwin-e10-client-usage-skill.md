@@ -1,8 +1,15 @@
 # 鼎捷 E10 Client 与业务结果 Gateway 接入契约
 
-## 范围与依赖
+适用于业务项目接入 `lixin-common-capability-digiwin-e10`，或 AI 为调用方编写接入代码。以当前源码及 [README](../README.md#鼎捷-e10) 为准；历史联调授权与阶段报告不构成新一轮 ERP 调用授权。
 
-以当前 [README 的“鼎捷 E10”章节](../README.md#鼎捷-e10)和源码为准。
+## 1. 先选择调用入口
+
+- 常规业务使用分组 Gateway：`gateway.mo().query(request).getRows()`；非 Query 操作使用 `getRecords()`。SDK 已完成 HTTP、OAPI 执行状态、逐项结果及已知结构校验，正常返回就是本次调用的成功结果。
+- 不要求业务代码拼 Header、信封或 serviceName，不再逐层调用 `isHttpSuccess()` / `requireBusinessResponse()`。失败、部分成功和结果未知统一处理 `E10Exception`，不得返回空集合掩盖异常。
+- 需要未建模的已确认项目时才使用底层 `E10OapiClient.execute(serviceName, parameter)`。它执行相同公共协议与状态检查，但不替代具体业务字段校验。
+- SDK 不负责业务落库、业务幂等、业务状态机或多接口编排。一次成功返回不代表跨系统事务提交或后续状态流转已完成。
+
+这是 Java 8 独立 JAR，无 Spring 自动装配、application.yml 配置前缀，也未加入 all-starter：
 
 ```xml
 <dependency>
@@ -12,259 +19,223 @@
 </dependency>
 ```
 
-这是 Java 8 独立 JAR；不依赖 Spring，不包含在 all-starter，不提供 AutoConfiguration 或 application.yml 配置前缀。
+## 2. 最小外部调用模板：查询工单
 
-已提供catalog分层Gateway及公共参数DTO；不得宣称所有业务字段、接口或写入已通过真实ERP验证。Java运行时没有DCXML解析、Token获取/刷新、数据库、FactoryContext、LOCAL/ERP路由、MES Adapter、业务幂等或状态机。业务方决定身份、调用时机、未知嵌套parameter与结果核对。
-
-## 对外 API
-
-包名 `com.lixin.capability.digiwin.e10`：
-
-- `E10OapiClient.builder()` → Builder；`build()` → 独立 Client；`execute(String serviceName, JsonNode parameter)` → E10Response；`close()` 关闭自有连接池与调度器，并中止进行中的请求。
-- `new E10Host(ver, prod, timezone, ip, id, lang, acct)`，不可变；全部身份显式提供，只有 id 允许显式空字符串；timezone 必须为合法 UTC offset，例如 `+8`。
-- `new E10Service(prod, ip, id)`，不可变；ip 允许逻辑标识，id 为最终值，不追加后缀。
-- Builder 必须设置 `endpoint(String)`、`host(E10Host)`、`service(E10Service)`；endpoint 为完整 HTTP(S) URL，不允许 URL userinfo 或 fragment，不拼接 serviceName 或更改 endpoint 路径。
-- Builder 可选 `clock(Clock)`、`connectTimeoutMillis(int)`、`connectionRequestTimeoutMillis(int)`、`responseTimeoutMillis(int)`、`requestTimeoutMillis(int)`、`maxConnections(int)`、`maxResponseBytes(int)`。默认 Clock.systemUTC，超时依次3000/3000/10000/30000ms，最大连接20，响应大小4MiB；数值必须大于0。
-- Builder 不承诺线程安全；构造后的 Client 可并发复用，多实例独立身份和资源。每次执行独立请求及 timestamp；同毫秒可能相同，不伪造时钟单调递增。
-
-使用形式：
+以下类可直接编译；初始化参数由调用方提供已确认配置。定义方法不会发送请求，调用 `queryMo` 才发送一次查询。客户端按应用生命周期复用并在退出时关闭，不要每次查询新建连接池。
 
 ```java
-try (E10OapiClient client = E10OapiClient.builder()
-        .endpoint(endpoint).host(host).service(service).build()) {
-    E10Response response = client.execute(serviceName, parameters);
-    JsonNode output = response.getParameter();
-}
-```
-
-生产应用通常按生命周期复用 Client，在退出时关闭。关闭后新调用抛 CLOSED，重复 close 无副作用。
-
-## 协议定义来源与当前核对状态
-
-接口定义以[IntegrationObjects资料入口](../docs/contracts/digiwin-e10/README.md)中的原始ZIP/DCXML为主来源；CSV/JSON是摘要，真实响应补充运行时字段和类型表示。已导入18组/1022服务索引，OAPI_MO的11类请求、响应、Query、映射及实体定义已完整展开到独立JSON，可按类型/操作读取。
-
-```bash
-# 只读工单Create的请求/响应配置，不生成Java、不请求ERP。
-python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show exchange --operation Create
-python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check
-```
-
-库运行时不解析DCXML。OAPI_MO现已按包生成11类Query DTO、57个交换操作的请求/响应契约与明细，5个工单数量字段已按Decimal修正为BigDecimal。生成覆盖不等于真实ERP验收；复合定位键、未定义的嵌套别名、wire类型及版本差异见下方约束。
-
-## 按 OAPI 分组、服务类型、操作调用
-
-Gateway保留catalog的三级结构：`OAPI_MO → OAPI_MO_MO / OAPI_MO_MO_RECEIPT → Query / Read / …`。代码按 `gateway/mo/`、`gateway/im/` 等包组织，分组入口持有服务类型Gateway；这些对象共享调用方的Client，不创建或关闭连接池。
-
-```java
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.lixin.capability.digiwin.e10.E10Host;
+import com.lixin.capability.digiwin.e10.E10OapiClient;
+import com.lixin.capability.digiwin.e10.E10Service;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
+import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
 import com.lixin.capability.digiwin.e10.response.mo.MoQueryRow;
+import java.util.List;
 
-// client由调用方按已确认endpoint/host/service配置创建，按应用生命周期复用。
-OapiMoGateway moGateway = new OapiMoGateway(client);
-E10QueryRequest request = new E10QueryRequest();
-request.setPageSize(20);
-request.setPageNo(1);
-request.setIsGetSchema(false);
-request.setIsGetCount(false);
-request.setConditions(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
-request.setOrders(new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode());
+public final class E10UsageExample {
+    public static E10OapiClient newClient(String endpoint, String ver,
+            String callerProduct, String timezoneOffset, String callerIp,
+            String callerId, String language, String erpAccount,
+            String serviceProduct, String serviceIdentifier, String finalServiceId) {
+        return E10OapiClient.builder()
+                .endpoint(endpoint)
+                .host(new E10Host(ver, callerProduct, timezoneOffset, callerIp,
+                        callerId, language, erpAccount))
+                .service(new E10Service(serviceProduct, serviceIdentifier, finalServiceId))
+                .connectTimeoutMillis(3000)
+                .connectionRequestTimeoutMillis(3000)
+                .responseTimeoutMillis(10000)
+                .requestTimeoutMillis(30000)
+                .maxConnections(20)
+                .maxResponseBytes(4 * 1024 * 1024)
+                .build();
+    }
 
-// 正常返回即通过HTTP、execution/逐项状态及已知rows结构校验。
-// HTTP失败、业务失败、部分成功、未知码或协议错误均抛E10Exception。
-java.util.List<MoQueryRow> rows = moGateway.mo().query(request).getRows();
-// 如需cnt，可保留query()的返回DTO读取getCnt()；不要为取总数重复发请求。
-for (MoQueryRow row : rows) {
-    String docNo = row.getDocNo();
-    java.math.BigDecimal planQty = row.getPlanQty();
-    // 由业务项目处理记录，避免默认记录完整业务数据。
+    public static List<MoQueryRow> queryMo(E10OapiClient client) {
+        OapiMoGateway gateway = new OapiMoGateway(client);
+        E10QueryRequest request = new E10QueryRequest();
+        request.setPageSize(20);
+        request.setPageNo(1);
+        request.setIsGetSchema(false);
+        request.setIsGetCount(false);
+        request.setConditions(JsonNodeFactory.instance.arrayNode());
+        request.setOrders(JsonNodeFactory.instance.arrayNode());
+        return gateway.mo().query(request).getRows();
+    }
+
+    public static E10QueryBusinessResponse<MoQueryRow> queryMoWithCount(
+            OapiMoGateway gateway, E10QueryRequest request) {
+        request.setIsGetCount(true);
+        return gateway.mo().query(request);
+        // 调用方在同一个结果上读取getRows()和getCnt()，无需重复请求。
+    }
 }
-// 不需要isHttpSuccess()/requireBusinessResponse()/isSuccess()分支。
-// 不自动翻页；Client在应用结束时close。
 ```
 
-- 全部18个OAPI分组、211个服务类型、1022个操作已提供入口；OAPI_MO优先验证，共11个服务类型、68个操作。服务类型不平铺到分组根类。
-- 操作名按catalog转小写首字母：`Query → query`、`DisConfirm → disConfirm`；`Void`因Java关键字改为`voidOperation`。原始服务名和操作名保持不变，见函数注释及`@E10OapiOperation`。
-- `request.E10BaseRequest`收录公共参数。`E10QueryRequest`用于Query；`E10DataKeysRequest`增加`dataKeys`用于键值操作；`E10DataRequest`增加`datas`用于数据操作。具体方法签名决定请求形状。
-- Java使用驼峰及显式`@JsonProperty`：`pageSize → page_size`、`dataKeys → data_keys`、`queryProjectId → queryProjectID`、`dataExchangeProjectId → dataExchangeProjectID`。Base中不适用于当前操作的非空字段会在发送前抛`INVALID_REQUEST / NOT_SENT`。
-- 不自动填写catalog默认值或推定业务必填。Java null省略字段，JsonNode的NullNode显式发送null；未知的conditions/orders/datas/data_keys内部结构由调用方按证据提供。JsonNode传入/读出时防御性复制；Request可变，调用取快照时不得并发修改。
-- 未取得响应schema的操作直接返回`E10BusinessResponse`，通过`getParameter()`读取完整业务数据；内部已经完成HTTP与execution/result状态检查，不猜未知字段。MO及品号Query另提供类型化DTO。入口覆盖不表示未知业务字段已全部建模或真实ERP验收。
-- 品号`OapiImGateway.item().query(request)`直接返回`E10ItemBusinessResponse`，正常返回后使用`getRows()`读取只读`List<E10Item>`。已见52字段按原别名映射；缺失或畸形rows/字段类型在返回前抛PROTOCOL并保留原始响应。
-- HTTP非2xx直接抛`HTTP_STATUS`，不解析/伪造业务结果；非法UTF-8或超限的诊断读取不覆盖主要分类。HTTP 2xx下的execution非成功、逐项错误或部分成功抛原`EXECUTION/RESULT_ERROR`；完整成功/失败项保留在异常`getResponse()`。
-- 配置/请求/关闭、网络/超时、2xx JSON或协议畸形仍抛原E10Exception；没有HTTP响应时不伪造HTTP码。即使已知HTTP码，读取超时仍可能UNKNOWN；HTTP失败的诊断未读全时Outcome也可能UNKNOWN。禁止对失败或未知的写入自动重试。
-- **兼容性变化：** 所有1022个Gateway操作现在直接返回业务DTO，并统一采用严格抛错策略。原`E10GatewayResponse`赋值及requireBusinessResponse调用需要迁移，旧源码/二进制都需重新编译。四种旧外层Response包装类型已删除，不保留过时分层调用通道。
-- 通用`E10OapiClient.execute`的严格抛错策略不变。Gateway不再捕获业务/HTTP失败并转成正常返回；超时、大小上限abort、连接池、状态分类、无重试策略继续复用底座。分组名不充当service.id/ip。
+- `mo()` 是 `OAPI_MO_MO`，`moReceipt()` 是 `OAPI_MO_MO_RECEIPT`；根类是 `OapiMoGateway`，不是一个平铺所有操作的 Gateway。
+- `getRows()` 是只读列表，合法空查询得到空列表。`getCnt()` 返回原始 JsonNode：缺失为 MissingNode，JSON null 为 NullNode，不补 0，不保证所有服务均返回相同数值类型。
+- 示例只查询第一页。SDK 不自动翻页，不定义过滤操作符；按对应服务证据构造 conditions/orders，禁止猜测条件结构。
+- `MoQueryRow.getDocNo()` 返回 String，`getPlanQty()` 返回 BigDecimal；缺失字段不补业务默认值。
 
-MO服务与DTO以IntegrationObjects DCXML的分组索引、逐项目定义为依据，并校验源包SHA-256及CSV/JSON摘要；其他分组继续按CSV/JSON生成入口。工具要求Python 3.9+，可重复性检查不写文件、不发送HTTP：
+## 3. 查找其他网关、请求与响应
+
+保留原目录三级结构：`OAPI 分组 → 服务类型 → 操作`。包根为 `com.lixin.capability.digiwin.e10`。
+
+| 需要查找 | 位置与规则 |
+| --- | --- |
+| 分组入口 | `gateway/Oapi*Gateway.java`；18组包为 am/ap/ar/bm/bpm/cms/cnnm/cp/cst/ep/eqt/gl/im/mo/po/qm/sd/sf |
+| 服务类型与方法 | `gateway/{group}/*Gateway.java`；查看函数注释、`@E10OapiType` 和 `@E10OapiOperation` 的真实服务名 |
+| Query 请求 | `request.E10QueryRequest`，公共字段来自 `E10BaseRequest` |
+| Query 行 | `response/{group}/*QueryRow`；品号使用 `response.E10Item` |
+| 交换请求、数据及响应 | `contract/{group}/XxxContract` 内的 `OperationRequest`、`OperationData/Key`、`OperationResponseData` 及明细类 |
+| Query 返回 | `E10QueryBusinessResponse<T>`：`getRows()` / `getCnt()` |
+| 非 Query 返回 | `E10OperationBusinessResponse<T>`：`getRecords()`，包括 Read |
+
+操作名首字母小写，如 `query`、`read`、`create`、`confirm`、`disConfirm`；`Void` 使用 `voidOperation`。实际方法签名决定使用 `E10QueryRequest`、`E10DataKeysRequest` 或 `E10DataRequest`；生成的操作请求是这些公共类的子类。
+
+**不要凭服务名猜参数或 DTO。** 先查现有方法和对应 Contract，再按需读取 [IntegrationObjects 资料入口](../docs/contracts/digiwin-e10/README.md)。ZIP/DCXML 是主来源，CSV/JSON 是索引摘要，真实样本补充运行表示；Alias 才是对外字段名，不能把内部 Name 直接当作外部字段，也不能统一机械转 snake_case。
+
+```bash
+# 在仓库根目录执行；只读定义，不生成Java、不发送HTTP。
+python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show exchange --operation Create
+python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show query
+```
+
+## 4. 请求字段与类型化构造
+
+| Java 字段 | 外部别名 | 规则 |
+| --- | --- | --- |
+| queryProjectId | queryProjectID | Query 方案；不自动注入默认方案 |
+| dataExchangeProjectId | dataExchangeProjectID | 交换方案；Contract 提供 `*_PROJECT_ID` 常量，需显式选择 |
+| pageSize / pageNo | page_size / page_no | Integer；无自动默认值 |
+| isGetSchema / isGetCount | is_get_schema / is_get_count | Boolean，未提供与 false 可区分 |
+| conditions / orders | conditions / orders | JsonNode，内部结构不推测 |
+| dataKeys | data_keys | E10DataKeysRequest，按目标操作的定位器提供 |
+| datas | datas | E10DataRequest，按目标项目交换 Alias 提供 |
+
+Java 字段用驼峰，DTO 通过显式 `@JsonProperty` 输出准确 Alias。Java null 省略；JsonNode 的 NullNode 显式发送 JSON null。Gateway 发送前拒绝当前操作不支持的非空公共参数，抛 `INVALID_REQUEST / NOT_SENT`。
+
+下面只构造创建参数，不发送写请求，也不是 ERP 必填字段清单：
+
+```java
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.lixin.capability.digiwin.e10.contract.mo.MoContract;
+import java.util.Collections;
+
+MoContract.CreateData data = new MoContract.CreateData();
+data.setOmSiteId(JsonNodeFactory.instance.textNode("<由调用方提供>"));
+data.setPlanQty(JsonNodeFactory.instance.textNode("1.25")); // 示例保留字符串表示。
+MoContract.CreateRequest request = new MoContract.CreateRequest();
+request.setRecords(Collections.singletonList(data));
+// 已确认使用该项目时才设置：
+// request.setDataExchangeProjectId(MoContract.CREATE_PROJECT_ID);
+// 本示例不调用create；实际写入需另行明确授权并核对业务必填。
+```
+
+- `setRecords` / `setKeys` 设置时生成独立 JSON 快照；之后修改数据 DTO 不会更改已设置正文。Request、Builder 可变，不承诺线程安全，执行取快照时不得并发修改。
+- 已定义的嵌套集合使用对应明细 DTO；交换标量保留 JsonNode，不擅自将字符串数字、`"False"`、日期转成 JSON 数值、布尔或 Java 日期。
+- Query 的明确 Decimal/Int32/Boolean 分别映射 BigDecimal/BigInteger/Boolean；无明确类型时仅在有观察证据后收窄，否则保留 JsonNode。
+- 字段白名单不是必填清单，default 不是必须发送标记。不补齐未返回列，不猜业务枚举或服务端默认行为。
+- 用户确认的简单审核/删除单据键为 `DOC_NO`。不得推广到所有服务；复合定位键使用对应 Contract，内部定位属性与真实 data_keys 绑定仍需目标环境确认。请求定位键与响应 doc_no 不能互相替代。
+
+## 5. 失败、部分成功与未知结果
+
+SDK 正常返回前已校验成功状态，调用方无需再次检查业务成功。失败按 `E10Exception.getReason()` 和 `getOutcome()` 分类，不能解析异常文本决定业务分支。
+
+| Reason | 调用方应理解的含义 |
+| --- | --- |
+| CONFIGURATION / INVALID_REQUEST / CLOSED | 配置、参数或客户端生命周期错误 |
+| CONNECTION / TIMEOUT | 连接或超时失败；结合 Outcome 判断是否可能已投递 |
+| HTTP_STATUS | 已取得非 2xx，包括 3xx、401、403、429、5xx；保留 HTTP 状态，正文诊断错误不能覆盖它 |
+| JSON_PARSE | 2xx 的非法 UTF-8、非法 JSON、重复键或多根值 |
+| PROTOCOL | 必要结构/类型错误、未知逐项结构、响应超限或具体 DTO 映射不符合已知结构 |
+| EXECUTION | execution.code 非成功，包括未知值 |
+| RESULT_ERROR | execution 成功但逐项有错误，包含部分成功 |
+
+`getHttpStatus()` 可能为 null；没有 HTTP 响应时不伪造状态码。`getResponse()` 也可能为 null；存在时保留原始 execution、完整 parameter 与成功/失败项。`getRawResponse()` 仅在受限范围内完整 UTF-8 解码后可用，不提供截断正文。
+
+| 状态维度 | 映射 |
+| --- | --- |
+| ExecutionStatus | 字符串 `"0"` → SUCCESS，已知 `"-1"` → FAILURE，其余非零码 → UNKNOWN；原始 code 保留 |
+| ItemStatus | success/error 均非空 → PARTIAL_SUCCESS；仅 error 非空 → ALL_FAILED；仅 success 非空 → ALL_SUCCESS；无 result → NOT_APPLICABLE；畸形或无法分类 → UNKNOWN |
+| Outcome | NOT_SENT：确定未发送；UNKNOWN：结果不明；RESPONSE_RECEIVED：收到完整响应，不代表数据库提交保证 |
+
+公共解析先拒绝逐项畸形（PROTOCOL），再检查整体执行（EXECUTION），最后检查逐项失败（RESULT_ERROR）。因此 execution=-1 且混合成功/失败时 Reason=EXECUTION，ItemStatus 仍是 PARTIAL_SUCCESS；不能因存在 success 提升整体状态。
+
+result 为 null/非对象、success/error 非 null 且非数组、两类均没有条目（包括两个空数组）都不能判成功。HTTP 204/205 空正文也不是合法 OAPI 成功。Query 还必须有合法 rows 数组；交换操作还必须符合已知 result/success 项结构。
+
+需要核对部分成功时，可在捕获异常的业务处理路径中读取公共提取器，**不重新发送 HTTP**：
+
+```java
+import com.lixin.capability.digiwin.e10.E10Exception;
+import com.lixin.capability.digiwin.e10.E10OperationResult;
+import com.lixin.capability.digiwin.e10.E10Response;
+
+// 辅助方法：调用方在catch(E10Exception failure)中有意选择部分结果核对时使用。
+static E10OperationResult partialResult(E10Exception failure) {
+    E10Response response = failure.getResponse();
+    if (response == null || response.getItemStatus() != E10Response.ItemStatus.PARTIAL_SUCCESS) {
+        throw failure;
+    }
+    return E10OperationResult.from(response);
+}
+```
+
+- `getSuccess()` / `getErrorNode()` 保留完整原始节点；`getErrors()` 是 Optional 只读列表，含每项原始 message/data/stack；字段缺失/null 不伪造为空数组。
+- `mapSuccess(Function)` 可显式映射已有成功项，不提升整体状态，也不触发补偿或重试。`error.data` 不保证与成功项同结构，不能直接套成功 DTO。
+- 提取器自身遇到畸形条目会抛 PROTOCOL；原始异常的 `getResponse().getParameter()` 仍保留全部数据。诊断提取失败不能覆盖正在处理的原始调用失败。
+- UNKNOWN、部分成功或失败的写操作禁止盲目重放；由业务方核对 ERP 实际结果、安排补偿。不得 catch 后返回 null、false、空列表或成功 DTO。
+- 建议普通日志只记录 Reason、Outcome、HTTP 状态、correlationId。rawResponse、parameter、远端 description、tokenId、cause 和 .NET stack 可能含敏感数据，不能直接写日志、返回前端或序列化异常；不要启用 Apache wire/header 日志。
+
+## 6. 生命周期、协议与诊断入口
+
+- 构造后的 Client 可并发复用，所有 Gateway 共享调用方 Client，不创建或关闭连接池。调用方退出时 `close()` 关闭自有连接池/调度器并中止进行中的请求；重复关闭无副作用，关闭后调用抛 CLOSED。
+- Builder 必填完整 endpoint、E10Host、E10Service；身份全部显式提供，仅 host.id 允许显式空字符串。timezone 为合法 UTC offset（如 +8）；service.ip 可以是逻辑标识，service.id 原样发送不加后缀。**OAPI_MO 等分组不是 service.id 或 service.ip。**
+- endpoint 为完整 HTTP(S) URL，不允许 userinfo/fragment，不拼接服务名。固定 POST、Content-Type=application/json、digi-type=sync、digi-data-exchange-protocol=1.0；digi-service.name 由 Gateway 方法决定。
+- Host Header 字段为 ver/prod/timezone/ip/id/lang/acct/timestamp；Service 为 prod/ip/name/id。对实际发送的两份 JSON 原字符串按 `UPPER_HEX(MD5(UTF8(hostJson + serviceJson)))` 计算 digi-key；不拼 secret/Body/URL，不宣称该摘要是安全签名。非 ASCII Header 字符使用 JSON Unicode 转义。
+- 默认 Clock.systemUTC；timestamp 按 host.timezone 生成 yyyyMMddHHmmssSSS（17位）。同毫秒可能相同，不承诺单调时间或 Nonce。
+- 自动包裹唯一 `std_data.parameter` 信封。底层 execute 只接收内层 Object/Array JsonNode；拒绝顶层 null/标量和已含 std_data 的对象，不自动改字段名或注入业务参数。本地 correlationId 不发给 ERP。
+- 默认建连/借连接/读取/整体网络超时为 3000/3000/10000/30000ms，最大连接20、响应上限4MiB；Builder 对应值均须大于0，可显式调整。
+- 响应超限先 abort 当前请求并废弃该连接，不依靠 InputStream.close 消费剩余正文；不保存截断原文。正常读完的连接可复用，异常不关闭整个 Client 或其他租用连接。
+- 非2xx始终以 HTTP_STATUS 为主；非法编码、空正文、超限、诊断读取失败不覆盖状态，cause 可保留辅助失败；诊断未读全时 Outcome 可为 UNKNOWN。2xx 保持严格 UTF-8/JSON/协议校验。
+- 禁用自动重试、重定向、Cookie 管理及自动认证，不提供 Token 获取/刷新。execution.token_id 只是响应字段，不能当登录 Token 使用。无数据库、Redis、FactoryContext、MES Adapter、运行时 DCXML 解析或业务状态机。
+- 响应 DTO 不可变，列表只读；JsonNode 读出防御性复制，未知字段及缺失/null 区别保留在原始对象。`getRawResponse()` / `getTransportResponse()` 是显式诊断能力并标 JsonIgnore，正常业务无需读取。
+
+高级调用仅按需使用：`E10QueryParameter.builder()` 是不可变公共查询参数（本地默认20/1/false/false/空条件排序，不代表官方默认）；与无自动默认值的 Gateway `E10QueryRequest` 不同。`E10QueryResult.from(E10Response)` 提取原始 rows/cnt；`E10OperationResult.from(E10Response)` 提取 result。它们不发送请求。legacy `E10Response.getStatus()/isSuccess()` 仍保留，但新诊断应分别读取 ExecutionStatus/ItemStatus，避免丢失部分成功维度。legacy Status 含 PROTOCOL_FAILURE；旧 enum switch 需覆盖新增值，execution=-1 的混合结果在该合并视图仍为 EXECUTION_FAILURE。
+
+## 7. 覆盖范围、缺口与兼容性
+
+- 18组、211类型、1022操作已有入口：210个 Query、812个非 Query。208个有独立定义的类型生成207个 Query 行 DTO、803个交换操作契约；一个已定义类型没有 Query，不生成空类。
+- `OAPI_AP_EXP_PAYABLE_DOC`、`OAPI_BPM_GP_SIGN_INFO`、`OAPI_CP_MDS` 缺少独立定义，共12操作仍使用公共请求与 List<JsonNode>，不能宣称业务字段已完整建模。例：`new OapiCpGateway(client).mds().query(request).getRows()`。
+- 13条明细路径缺父级外部 Alias，以 `COLLECTION_ALIAS_MISSING` / `unbound=true` 标记，不猜集合字段。完整清单见 [Gateway 报告第12节](../docs/reviews/digiwin-e10-oapi-gateway-implementation.md#12-2026-10-17-追加全分组推广评估与实现)及 `scripts/e10-generated-contracts.json`；按 group/type 筛选读取，勿默认加载整份大清单。
+- `MO_RECEIPT Read` 的 `is_generate_org_ledger_entry ` 尾随空格按源定义保留，目标部署拼写未确认。复合定位键绑定、其他项目、必填/枚举/默认规则、日期/数值/布尔表示和部署版本均不能凭生成通过确认。
+- 模型对应服务声明的默认项目。非默认自定义项目先核对字段及类型；未建模但已确认的项目可用底层 execute 保留原始 parameter。
+- 结果已统一为业务 DTO。旧 `E10GatewayResponse`、`E10QueryGatewayResponse`、`E10OperationGatewayResponse`、`E10ItemQueryResponse` 和品号专用 `E10ItemBusinessResponse` 已删除；更新返回类型与异常处理后重新编译，不恢复旧分层兼容通道。
+- 品号同样使用 `E10QueryBusinessResponse<E10Item>`，含66定义列与观察补充 sys_MainId。原别名 `proudct_life_cycle_name` 保留；Java 字段为 productLifeCycleName。品号三个天数字段与 MO 五个数量字段按 Decimal 改为 BigDecimal，旧调用方需适配。
+
+## 8. 验证与维护：按当前任务选择
+
+只写业务接入代码时无需运行生成器。修改 SDK 契约或生成模板时，同步 README、本 Skill 与测试；生成源码不要手工改字段。检查命令在仓库根目录运行，不请求 ERP：
 
 ```bash
 python3 scripts/generate-e10-gateways.py --check
-# 只检查MO及公共模型：
 python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
+python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check
+# 只有明确要求重新生成时，才使用不带--check的生成命令。
 ```
 
-覆盖与证据边界见[Gateway实现报告](../docs/reviews/digiwin-e10-oapi-gateway-implementation.md)。
-
-
-## OAPI_MO 生成契约与使用约束
-
-- 11类Query统一直接返回`E10QueryBusinessResponse<XxxQueryRow>`；外部直接`getRows()`及`getCnt()`。1040个DCXML列（含隐藏列）与6个已观察sys_MainId补充字段按原定义保留；不补齐未返回列。
-- 57个非Query操作直接返回`E10OperationBusinessResponse<XxxContract.OperationResponseData>`，外部直接`getRecords()`。网关返回前完成已知项目result与成功项/明细结构校验，缺失或畸形数据抛PROTOCOL；不把未知结果或部分成功当作正常成功数据。
-- 成功记录按实际result.success单项对象映射，不猜success[].data包装。操作DTO直接提供getRecords，已移除旧的getSuccessRecords/getOperationResult/getErrors分层提取接口。失败/部分成功从E10Exception.getResponse读取，再由独立E10OperationResult解析原success/error；缺失/null/空数组不混淆，不伪造空成功。
-- 请求位于`contract.mo.XxxContract`：例如`MoContract.CreateRequest/CreateData`、`MoContract.ReadRequest/ReadKey`；所有类按项目区分，明细按Path建立集合，Java驼峰与显式JsonProperty保持外部别名。Query继续用`E10QueryRequest`。每个交换操作有`*_PROJECT_ID`常量，调用方显式选择，不自动发送默认值。
-- 数据请求的标量使用交换Alias；Update额外收录其定位器声明的定位字段（如datas[].doc_no/明细seq），与data_keys内部键名分开，实际部署绑定仍待确认。
-- 类型化Request继承原`E10DataRequest/E10DataKeysRequest`，原通用JsonNode入口仍可用；`setRecords/setKeys`在设置时取独立JSON快照，DTO后续修改不影响已设置正文。公共Request仍可变，取快照/执行时不得并发修改同一个实例。
-- Query明确Decimal/Int32/Boolean分别用BigDecimal/BigInteger/Boolean；无明确类型时，只有已观察的表示才收窄。其余字段保留JsonNode。交换数据标量均保留JsonNode，避免把已知样本的字符串数字、布尔字符串或日期擅自改成JSON数值/布尔。字段白名单不是必填清单。
-- 业务DTO的getRawResponse/getTransportResponse仅用于显式诊断，并标JsonIgnore避免默认序列化完整诊断；正常调用不需要这两个getter。
-- 响应DTO不可变，getSource/toJson保留完整原始对象，含未知字段和缺失/null区别；集合只读，JsonNode读出复制。`error.data`保留原始任意JSON，不强制套用成功响应DTO；成功与错误数据未证明具有同一字段集。
-- 定位器键与交换Alias分开：单据键使用用户确认的`DOC_NO`；MO_CHANGE、MO_SPLIT、SF_DATA_COLLECT、MFG_QC_RESULT按DCXML内部定位属性生成复合Key，**复合键的真实data_keys拼写/绑定尚未联调**，不能把响应的doc_no直接当作全部请求键。其他项目、额外允许字段可用通用JsonNode入口，但不得猜测。
-- SF_DATA_COLLECT Read的两个明细路径没有外部Alias，不生成猜测的父集合字段；原始对象保留，见生成清单的`unbound=true`。MO_RECEIPT Read原定义Alias `is_generate_org_ledger_entry `末尾有空格，JsonProperty原样保留，不自动trim，真实部署拼写待确认。
-- **兼容性：** MO与其他分组均改为直接返回业务结果，需更新调用方返回类型并移除外层判断；失败统一catch E10Exception。五个数量getter由BigInteger改BigDecimal需适配；E10DataRequest/E10DataKeysRequest允许类型化子类。HTTP协议、身份配置和通用execute保持不变。
-
-```java
-// 离线构造示例，不代表该单据满足ERP必填条件；本示例不发送创建请求。
-com.fasterxml.jackson.databind.ObjectMapper json = new com.fasterxml.jackson.databind.ObjectMapper();
-com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateData data =
-        new com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateData();
-data.setOmSiteId(json.getNodeFactory().textNode("<由调用方提供>"));
-data.setPlanQty(json.getNodeFactory().textNode("1.25")); // 保留调用方确认的wire表示。
-com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest typedRequest =
-        new com.lixin.capability.digiwin.e10.contract.mo.MoContract.CreateRequest();
-typedRequest.setRecords(java.util.Collections.singletonList(data));
-// 如已确认采用该项目：typedRequest.setDataExchangeProjectId(MoContract.CREATE_PROJECT_ID);
-// 明确授权写操作后才调用 moGateway.mo().create(typedRequest)。
-```
-
-字段/项目/未绑定路径清单见`scripts/e10-mo-generated-contracts.json`；生成工具为`generate-e10-gateways.py`与`e10_mo_contracts.py`。只生成MO：
+离线 Java8 回归示例；JAVA_HOME 由当前机器提供，真实 IT 开关显式关闭：
 
 ```bash
-python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check
-python3 scripts/generate-e10-gateways.py --group OAPI_MO
-python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
+E10_IT_ENABLED=false E10_MO_IT_ENABLED=false WXPUSHER_REAL_TEST=false \
+  mvn -o -q -pl lixin-common-capability-digiwin-e10 -am test
+# 全量回归：同样关闭上述开关后运行 mvn -o -q test。
 ```
 
-## 公共 Query / Operation 契约
-
-公共模型位于`com.lixin.capability.digiwin.e10`，与具体业务DTO分离：
-
-```java
-E10QueryParameter query = E10QueryParameter.builder()
-        .pageSize(20).pageNo(1).isGetSchema(false).isGetCount(false).build();
-E10Response raw = client.execute(queryServiceName, query.toParameterNode());
-E10QueryResult result = E10QueryResult.from(raw);
-JsonNode rows = result.getRows();
-JsonNode cnt = result.getCnt(); // 缺失时为MissingNode，不补0。
-
-// 对已收到的操作类Gateway响应，只在HTTP成功后提取公共业务结果：
-if (operationResponse.isHttpSuccess()) {
-    E10OperationResult operation = E10OperationResult.from(operationResponse.getTransportResponse());
-    boolean businessSuccess = operation.isSuccess();
-    // getExecutionStatus()/getItemStatus()分别表示整体与逐项状态。
-    // getErrors()是Optional只读列表；E10ItemError的message/data/stack均保留为JsonNode。
-}
-```
-
-- `E10QueryParameter`不可变；Builder默认20条、第1页、两个false、空conditions/orders，是库的本地策略，不是官方默认/上限。pageSize/pageNo本地要求正数，可覆盖；不定义过滤操作符、不做业务过滤。条件/排序及`toParameterNode()`均防御性复制，输出六个已验证字段，不包std_data、不注入queryProjectID。原`E10QueryRequest`仍是无自动默认值的可变Gateway请求，两者用途及默认策略不同。
-- `E10QueryResult.from(E10Response)`显式要求parameter对象及rows数组。rows缺失、null、类型错误分别报告固定本地原因的PROTOCOL，并保留原响应，可从原节点结构区分；空rows合法。cnt保持原始JsonNode，缺失、null及原值可区分，不擅定所有接口的数量类型。
-- `E10OperationResult.from(E10Response)`只解析已收到的响应，不发送HTTP。要求result对象；success/error可缺失/null/数组，字段缺失不伪造成空数组。getSuccess/getErrorNode/getResult/getParameter/getResponse保留原始结构；getErrors仅error数组存在时返回Optional只读列表，包括合法空数组。两个空数组或无分类项保持UNKNOWN，不能判成功。
-- OperationResult沿用原ExecutionStatus/ItemStatus，只有整体SUCCESS且逐项ALL_SUCCESS时isSuccess为true。Client/Gateway的业务失败或部分成功均从exception.getResponse调用同一解析器，保留全部批量成功/失败项，不要求docNo，不覆盖原执行码。正常Gateway调用方不需要重复判断业务状态。
-- `E10OperationResult.requireSuccess(Function<JsonNode,T>)`要求明确success数组并返回只读列表；缺失/null抛PROTOCOL。`mapSuccess(Function<JsonNode,T>)`显式映射全部success项并返回Optional只读列表；不依赖整体成功状态，映射失败为PROTOCOL且保留原始响应。它不触发HTTP，不猜success项包装。
-- `E10ItemError`保留完整错误及未知字段。message/stack按已见字符串结构解析，可缺失/null；其他类型明确报错，完整原文仍在原响应中，不强制转换或只保留第一条错误。data保留任意JSON及其字符串数字/布尔字符串/嵌套结构，不把工单明细写进公共类。
-- stack/data/远端message可能敏感，只允许显式读取；默认toString不包含这些值，不把.NET堆栈转成Java异常。公共提取失败抛PROTOCOL并保留原始E10Response；原始调用能力、错误码及HTTP资源行为不变。
-
-真实响应衍生Fixture只用于离线验证，凭据、业务值及完整服务端堆栈已脱敏。范围与验收见[公共契约实现报告](../docs/reviews/digiwin-e10-oapi-common-contract-implementation.md)。
-
-## 请求协议
-
-- 固定 POST，Content-Type=application/json、digi-type=sync、digi-data-exchange-protocol=1.0。
-- Host 字段 ver/prod/timezone/ip/id/lang/acct/timestamp；Service 字段 prod/ip/name/id。name 为调用参数原值，当前只接受1–200个 ASCII 字母、数字、下划线、点或连字符。
-- timestamp 使用 clock.instant 转 host.timezone offset，格式 yyyyMMddHHmmssSSS；不可缓存可变 Host。
-- 两份 Header JSON 各序列化一次，同一原字符串发送并计算 `UPPER_HEX(MD5(UTF8(H + S)))`。非 ASCII Header 值转义为 JSON Unicode 转义；不额外拼 secret/Body/URL，不声称是已获官方证明的安全签名。
-- Body 仅增加 `std_data.parameter`。传入 Object/Array JsonNode；顶层 null/标量和已含 std_data 的对象被拒绝。保留字段名/类型/Null/空字符串/空数组，不固化业务操作结构。不要在调用取快照时并发修改输入。
-- 不增加未经验证的 ERP Header；本地 correlationId 不发送到 ERP。
-- 明确禁用重试、重定向和自动认证，无 Cookie 管理，无 Token 流程。
-
-## 通用 execute 的响应与错误处理（Gateway返回规则见上节）
-
-E10Response 的 getter：`getHttpStatus/getExecution/getParameter/getRawResponse/getCorrelationId/getStatus/isSuccess/getExecutionStatus/getItemStatus`。parameter 为防御性副本；缺失返回 MissingNode，未知结构原样保留；不强制 rows/cnt/result。浮点数按 BigDecimal 解析。
-
-E10Execution 的 getter：`getCode/getSqlCode/getDescription/getTokenId`；除 code 外可缺失/null。tokenId 只是响应字段，绝不能当登录 Token。
-
-两个状态维度必须分别读取，不得仅靠异常文本或 legacy getStatus 推断逐项结果：
-
-| 维度 | 映射 |
-| --- | --- |
-| ExecutionStatus | execution.code 字符串0 → SUCCESS；已知-1 → FAILURE；其余非零/未知码 → UNKNOWN。原始 code 仍完整保留 |
-| ItemStatus | success/error 均非空 → PARTIAL_SUCCESS；仅error非空 → ALL_FAILED；仅success非空 → ALL_SUCCESS；无result → NOT_APPLICABLE；畸形或无法确定条目 → UNKNOWN |
-
-present result 必须为对象；success/error 非null时必须是数组，缺失/null按无该类条目处理。result=null/数组/标量、success/error类型错误、result对象无任何分类条目（包括两空数组），均为ItemStatus.UNKNOWN并抛PROTOCOL。可解析的原始execution、完整parameter和原文保留在异常getResponse中。
-
-仅HTTP 2xx + ExecutionStatus.SUCCESS + ItemStatus.ALL_SUCCESS/NOT_APPLICABLE为成功。ExecutionStatus.FAILURE/UNKNOWN抛EXECUTION；execution成功但ItemStatus.PARTIAL_SUCCESS/ALL_FAILED抛RESULT_ERROR。逐项畸形PROTOCOL优先于execution失败；完整合法混合结果即使execution=-1也保留ItemStatus.PARTIAL_SUCCESS，绝不能把整体失败提升为成功。空204/205或缺std_data/execution/code仍不成功。
-
-兼容保留原getStatus、isSuccess、既有Status枚举值及异常Reason。新增两个getter及枚举；legacy Status增加PROTOCOL_FAILURE。legacy映射优先逐项UNKNOWN→PROTOCOL_FAILURE，再整体非SUCCESS→EXECUTION_FAILURE，之后映射PARTIAL_SUCCESS、RESULT_ERROR、SUCCESS。旧enum switch应覆盖新增值。execution=-1混合结果的legacy值仍为EXECUTION_FAILURE，独立ItemStatus才是PARTIAL_SUCCESS。
-
-一旦取得非2xx，主要Reason必须为HTTP_STATUS，优先于诊断正文失败并保留HTTP状态。可选正文仍受大小限制，不解析JSON；完整解码原文可通过getRawResponse读取，否则不伪造原文，cause保存E10Exception（如JSON_PARSE/PROTOCOL）或IOException。诊断未读全时Outcome=UNKNOWN，完整收到时RESPONSE_RECEIVED；已知HTTP失败不会被诊断超时覆盖成TIMEOUT。HTTP 2xx仍严格JSON/UTF-8校验；200非法UTF-8仍为JSON_PARSE。
-
-统一 E10Exception：
-
-| Reason | 含义 |
-| --- | --- |
-| CONFIGURATION / INVALID_REQUEST / CLOSED | 配置、参数、生命周期错误 |
-| CONNECTION / TIMEOUT | 网络失败、阶段或整体网络超时 |
-| HTTP_STATUS | 已知非2xx，包括3xx/401/403/429/5xx；正文错误仅作cause，不改变主要Reason |
-| JSON_PARSE | 无法解析 JSON、重复键/多根值或 UTF-8 无效 |
-| PROTOCOL | 缺必要结构/字段、code类型错误、result/条目类型错误或无法分类、2xx响应超过限制 |
-| EXECUTION | execution.code非0，含未知值 |
-| RESULT_ERROR | result.error非空，可能部分成功 |
-
-读取 `getReason/getOutcome/getHttpStatus/getCorrelationId/getCause` 处理分类。`getResponse` 在 execution/item 失败及可解析的逐项畸形时保留解析结果；HTTP/协议/JSON异常在适用时保留 `getRawResponse`，不会编造原文或以截断文本代替原文。原始响应仅按 UTF-8 完整解码；编码无效/超限时不返回原文。超限先abort当前请求并丢弃该连接，再退出读取；不依赖实体流close消费尾部。正常读取EOF的连接仍支持池复用；只丢弃本次异常连接，不关闭Client或其他租约。
-
-Outcome：NOT_SENT 是校验/关闭/确定未发送的连接失败；UNKNOWN 是投递结果不明；RESPONSE_RECEIVED 只是收到了完整响应，不是业务落库保证。任何写入可能已有副作用，不得对超时、断连、错误响应自动重试。
-
-## 安全与验证边界
-
-默认不输出报文；仅 DEBUG 元数据。rawResponse、parameter、description、tokenId 和 cause 可能含敏感诊断数据，不要直接写日志、返回前端或序列化异常。不要启用 Apache wire/header 日志。
-
-默认测试只用本地 Mock Server 验证。禁止运行 ktg-mes 真实创建测试，不读取业务库。测试命令 `mvn -q -pl lixin-common-capability-digiwin-e10 -am test`。
-
-UTF-8 摘要/Body/响应、Header Unicode 转义、timestamp offset、必填身份及官方错误码仍需目标网关联调；不能把离线测试表述为真实 ERP 验收。不得将历史源码架构作为新业务项目的标准。
-
-
-## Phase 2 只读联调入口（测试工具，不是业务 API）
-
-`E10OapiLiveReadIT` 默认禁用且不被普通 Surefire `mvn test` 选择。必须显式 `-Dtest=E10OapiLiveReadIT` 并设置精确的 `E10_IT_ENABLED=true` 才运行。不得将跳过当作验收通过，当前真实验证状态以 `docs/reviews/digiwin-e10-oapi-live-read-verification.md` 为准。
-
-只使用环境变量：`E10_IT_ENDPOINT`、`E10_IT_HOST_VER/PROD/TIMEZONE/IP/ID/LANG/ACCT`、`E10_IT_SERVICE_PROD/IP/ID`（斜杠代表分别展开前缀的多个变量）。无身份默认值；HOST_ID必须存在但可为空，其余非空。完整endpoint须匹配本轮指定TARGET；service.id原值传递，service.ip允许逻辑标识。操作者必须先确认身份、最终账套、权限，禁止用旧配置或截图补全缺失字段。
-
-入口当前固定 `e10.oapi.item.list.data.query.get`，只一次execute，parameter当前为page_size=5/page_no=1/is_get_schema=false/is_get_count=false/conditions=[]/orders=[]，不传queryProjectID；字段名来自用户提供的工具成功报文，并经本次Java只读调用成功验证，不能推广为所有接口schema。不扩页、不改其他接口、不创建业务DTO。连接/借连接/读取/整体网络超时3000/3000/10000/15000ms，1MiB响应上限、最大连接1，关闭自有资源；底座仍无重试/重定向。失败后停止，禁止循环运行；本轮一次正式请求，只有证实本地配置错误并修复后允许一次受控复验。
-
-显式命令见README；Maven的`-o`不代表IT不访问网络。常规模块/全量回归不选择任何真实IT。默认诊断输出不含身份/摘要/原始远端描述/token_id值/业务正文，仅稳定分类、状态、耗时、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性及结构统计；不保留真实raw文件。响应在内存中比较parameter树和execution已知字段，rows为空允许，cnt可缺。未观察到的字段类型、额外认证、时间/摘要兼容性不能因入口存在或离线通过就宣称真实验证完成。
-
-
-## Phase 2.1 测试诊断约束
-
-`E10_IT_DIAGNOSTICS=true`只属于真实IT/test辅助类，不能增加到Library API或通用日志配置。它单独不触发HTTP；必须另行明确授权真实请求、显式选择IT且 `E10_IT_ENABLED=true`。Phase 2.1阶段只有离线回环重放；后续真实调用另有用户明确授权，不能因诊断准备完成就自动重试旧调用。
-
-默认错误description仍隐藏。双开关均精确小写true才允许固定安全摘要：输入≤1024个UTF-16代码单元、输出≤96字符；超限整段隐藏，控制字符过滤，已知身份/IP/URL/疑似凭据清理后仍不回显任意远端文本。只输出固定 `SUMMARY_*_MENTION`（参数/权限/签名/时间戳/服务不存在/内部执行错误词组命中）；它不是根因判定。JSON/HTTP描述和无法安全识别的内容继续隐藏，禁止为提高可读性直接打印剩余字符串。
-
-结构化字段来自E10Exception.getResponse：HTTP、elapsedMs、Reason、Outcome、code/sql_code、description安全摘要、ExecutionStatus和ItemStatus。无response时状态UNAVAILABLE，缺HTTP仍可记录null；数值code与已知身份完全相同也隐藏。不解析异常message，不输出cause/堆栈、原始报文、Header、digi-key、Token值或人员/单据。不保存或上传诊断报文，不增加配置来源，不改变底座协议、异常、重试、认证或日志策略。离线重放中的模拟描述不得当作历史真实失败原因。
-
-本地catalog只提供name/alias/default，没有required/type证明；禁止因queryProjectID默认值或snake_case alias就自动改候选Body。后续用户已授权继续只读尝试，当前IT已切换为通用品号Query；具体授权与早期3次失败见联调报告第12节，随后成功实证见第13节。不得把历史“本阶段禁止调用”视作这次授权后的实证，也不得将新授权扩展到写入或其他账套猜测。
-
-
-## 授权后的Header对照入口
-
-`E10OapiHeaderParityIT`显式运行时复用E10_IT_ENABLED和完整身份环境变量，但目的地始终是127.0.0.1随机端口，完全不请求ERP。它使用真实Client验证截图参考服务/通用品号服务的Header字段、原JSON字符串和实际收到的H+S的UTF-8大写MD5。默认Maven不选择IT；输出仅固定服务名及布尔结果，不能打印断言的expected/actual身份字符串，不输出旧截图digest或timestamp。不得将本地摘要一致性标记为服务端签名验收。
-
-诊断现在还支持双开关下的固定indicators词典标签（如SERVICE、RUNTIME、PARAMETER、QUERY_PROJECT_ID），仅表明词语命中，不输出描述子串，不推断根因。正式Library无新API/协议变更，无自动重试。每次真实IT仅发一次；手工受控复验需符合当前明确授权和数据范围，已取得官方工具成功报文，并按其snake_case字段完成Java成功复验；当前已停止追加ERP调用。
-
-
-用户提供的原始Header文本向量已按H+S验算MD5匹配；实际身份/摘要不落盘。该向量timestamp为16位，Client当前仍生成17位新timestamp，不自动采用旧模板值，不将本地摘要一致性当作服务端成功。随后工具成功Body和Java成功响应已补齐：Java17位新timestamp可用于当前服务，不据此改为旧16位模板。
-
-
-## 当前成功实证的限制
-
-用户提供的工具成功Body使用snake_case，未传queryProjectID；Java IT缩为第一页5条后获得HTTP200、字符串code0及5条rows，execution/parameter保留校验通过。测试入口只修改wire参数，通用Client/摘要/17位新timestamp/公开API不变。禁止在SDK中自动改字段名或补业务参数；调用方必须提供目标服务已确认的wire schema。真实业务内容、token_id、人员、品号值不落盘，不把示例字段/业务接口加入Library。成功仅限本次OAPI_IM_ITEM只读查询和确认身份，不证明其他账套、接口或写入安全。
-
-
-本次Query已验证name/alias含义：name为元数据参数名，alias为当前服务对外JSON字段名；调用方构造JsonNode时按alias原值提供，不能只复制name或统一做snake_case转换。其他服务仍需对应schema/成功Body证据；default不是强制发送标记。
+- 本地 Mock/Fixture 只证明路由、序列化、响应映射、状态、并发与资源行为，不证明真实 ERP 的字段接受性或写入效果。历史离线167项/E10、374项/reactor的验收见 [实现报告](../docs/reviews/digiwin-e10-oapi-gateway-implementation.md)，不视作本次重新运行结果。
+- 已有真实品号 Query 成功证据见 [联调记录第13节](../docs/reviews/digiwin-e10-oapi-live-read-verification.md#13-官方成功body到java真实成功问题闭环)。Read 即使 HTTP 200、execution=0，若逐项失败也不能当成读取业务成功。全网关及写操作没有真实验收证明。
+- `E10OapiLiveReadIT` 与 `E10OapiMoReadProbeIT` 是显式测试工具，普通 mvn test 不选择；真实调用还需要本轮明确授权、确认目标与完整身份、显式选择 IT 及对应精确 true 开关。不得沿用历史授权、截图或擅自读取旧项目 dev 配置补齐身份，不因 Maven -o 就认为不会联网。没有授权时只做本地验证。
+- IT 身份变量为 `E10_IT_ENDPOINT`、`E10_IT_HOST_VER/PROD/TIMEZONE/IP/ID/LANG/ACCT`、`E10_IT_SERVICE_PROD/IP/ID`（斜杠表示分别展开变量）。HOST_ID 必须存在但可为空，不提供身份默认值；MO 工具另需 `E10_MO_IT_ENABLED=true`。具体预算与允许服务先读对应测试和历史报告，不扩大到写操作或自动循环重试。
+- `E10OapiHeaderParityIT` 目的地仅本地回环；摘要对照通过不等于 ERP 接受请求。`E10_IT_DIAGNOSTICS=true` 仅启用测试中的固定安全摘要，不触发 HTTP、不改变 SDK 日志/API，禁止输出身份、原文、token值或任意远端描述。

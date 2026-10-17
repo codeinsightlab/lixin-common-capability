@@ -64,7 +64,7 @@ class E10GatewaySuccessResultTest {
 
     @Test void typedItemSuccessDirectlyReturnsBusinessDataWithoutHttpBranches() throws Exception {
         local(200, bytes(envelope("0", "{\"rows\":[{\"item_no\":\"fixture\"}]}")), 4096, client -> {
-            com.lixin.capability.digiwin.e10.response.E10ItemBusinessResponse result =
+            com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse<com.lixin.capability.digiwin.e10.response.E10Item> result =
                     new OapiImGateway(client).item().query(new E10QueryRequest());
             assertEquals("fixture", result.getRows().get(0).getItemNo());
             assertTrue(result.isSuccess()); assertNotNull(result.getRawResponse());
@@ -115,7 +115,7 @@ class E10GatewaySuccessResultTest {
         });
     }
 
-    @Test void untypedOtherGroupGatewaysAlsoPropagateBusinessAndHttpFailures() throws Exception {
+    @Test void otherGroupGatewaysAlsoPropagateBusinessAndHttpFailures() throws Exception {
         local(200, bytes(envelope("-1", "{}")), 4096, client -> {
             E10Exception error = assertThrows(E10Exception.class,
                     () -> new OapiImGateway(client).item().create(new com.lixin.capability.digiwin.e10.request.E10DataRequest()));

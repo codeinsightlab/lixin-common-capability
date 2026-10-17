@@ -392,7 +392,7 @@ python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show excha
 python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check
 ```
 
-库运行时不解析DCXML。OAPI_MO现已按包生成11类Query DTO、57个交换操作的请求/响应契约与明细，5个工单数量字段已按Decimal修正为BigDecimal。生成覆盖不等于真实ERP验收；复合定位键、未定义的嵌套别名、wire类型及版本差异见下方约束。
+库运行时不解析DCXML。已推广到全部18组/1022个操作：208个有独立定义的类型生成207个Query行DTO及803个交换操作契约；另3类型/12操作仅保留JsonNode业务数据。MO五个数量字段和品号三个天数字段按Decimal修正为BigDecimal。生成覆盖不等于真实ERP验收，缺定义、缺Alias及wire/版本边界见下方约束。
 
 ### 按 OAPI 分组、服务类型、操作调用
 
@@ -426,19 +426,19 @@ for (MoQueryRow row : rows) {
 // 不自动翻页；Client在应用结束时close。
 ```
 
-- 全部18个OAPI分组、211个服务类型、1022个操作已提供入口；OAPI_MO优先验证，共11个服务类型、68个操作。服务类型不平铺到分组根类。
+- 全部18个OAPI分组、211个服务类型、1022个操作均有入口；210个Query直接getRows，812个非Query直接getRecords。类型不平铺到分组根类，208类型有字段定义，3类型/12操作是明确标记的通用JSON边界。
 - 操作名按catalog转小写首字母：`Query → query`、`DisConfirm → disConfirm`；`Void`因Java关键字改为`voidOperation`。原始服务名和操作名保持不变，见函数注释及`@E10OapiOperation`。
 - `request.E10BaseRequest`收录公共参数。`E10QueryRequest`用于Query；`E10DataKeysRequest`增加`dataKeys`用于键值操作；`E10DataRequest`增加`datas`用于数据操作。具体方法签名决定请求形状。
 - Java使用驼峰及显式`@JsonProperty`：`pageSize → page_size`、`dataKeys → data_keys`、`queryProjectId → queryProjectID`、`dataExchangeProjectId → dataExchangeProjectID`。Base中不适用于当前操作的非空字段会在发送前抛`INVALID_REQUEST / NOT_SENT`。
 - 不自动填写catalog默认值或推定业务必填。Java null省略字段，JsonNode的NullNode显式发送null；未知的conditions/orders/datas/data_keys内部结构由调用方按证据提供。JsonNode传入/读出时防御性复制；Request可变，调用取快照时不得并发修改。
-- 未取得响应schema的操作直接返回`E10BusinessResponse`，通过`getParameter()`读取完整业务数据；内部已经完成HTTP与execution/result状态检查，不猜未知字段。MO及品号Query另提供类型化DTO。入口覆盖不表示未知业务字段已全部建模或真实ERP验收。
-- 品号`OapiImGateway.item().query(request)`直接返回`E10ItemBusinessResponse`，正常返回后使用`getRows()`读取只读`List<E10Item>`。已见52字段按原别名映射；缺失或畸形rows/字段类型在返回前抛PROTOCOL并保留原始响应。
+- 全部Query返回`E10QueryBusinessResponse<T>`，非Query返回`E10OperationBusinessResponse<T>`；缺少独立定义时T为JsonNode，参数继续使用E10QueryRequest/E10DataKeysRequest/E10DataRequest，不生成猜测的业务字段。入口与定义覆盖不代表全部真实ERP接口已验收。
+- 品号`OapiImGateway.item().query(request)`统一返回`E10QueryBusinessResponse<E10Item>`，直接getRows/getCnt。E10Item含66个定义列与观察补充的sys_MainId；proudct_life_cycle_name等原别名保留。lotWaitDays/lotReinspectionDays/lotEffectiveDays按Decimal改为BigDecimal，调用方需适配；已删除旧E10ItemBusinessResponse特殊包装。
 - HTTP非2xx直接抛`HTTP_STATUS`，不解析/伪造业务结果；非法UTF-8或超限的诊断读取不覆盖主要分类。HTTP 2xx下的execution非成功、逐项错误或部分成功抛原`EXECUTION/RESULT_ERROR`；完整成功/失败项保留在异常`getResponse()`。
 - 配置/请求/关闭、网络/超时、2xx JSON或协议畸形仍抛原E10Exception；没有HTTP响应时不伪造HTTP码。即使已知HTTP码，读取超时仍可能UNKNOWN；HTTP失败的诊断未读全时Outcome也可能UNKNOWN。禁止对失败或未知的写入自动重试。
 - **兼容性变化：** 所有1022个Gateway操作现在直接返回业务DTO，并统一采用严格抛错策略。原`E10GatewayResponse`赋值及requireBusinessResponse调用需要迁移，旧源码/二进制都需重新编译。四种旧外层Response包装类型已删除，不保留过时分层调用通道。
 - 通用`E10OapiClient.execute`的严格抛错策略不变。Gateway不再捕获业务/HTTP失败并转成正常返回；超时、大小上限abort、连接池、状态分类、无重试策略继续复用底座。分组名不充当service.id/ip。
 
-MO服务与DTO以IntegrationObjects DCXML的分组索引、逐项目定义为依据，并校验源包SHA-256及CSV/JSON摘要；其他分组继续按CSV/JSON生成入口。工具要求Python 3.9+，可重复性检查不写文件、不发送HTTP：
+所有服务与DTO以IntegrationObjects DCXML的分组索引、默认项目定义为依据，并校验源包SHA-256及CSV/JSON摘要；Java生成直接读取ZIP，其余类型的规范化JSON仍可按需展开。工具要求Python 3.9+，可重复性检查不写文件、不发送HTTP：
 
 ```bash
 python3 scripts/generate-e10-gateways.py --check
@@ -448,6 +448,26 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 
 覆盖与证据边界见[Gateway实现报告](docs/reviews/digiwin-e10-oapi-gateway-implementation.md)。
 
+
+### 全分组推广范围与缺口
+
+- 分组与包：gateway/{am,ap,ar,bm,bpm,cms,cnnm,cp,cst,ep,eqt,gl,im,mo,po,qm,sd,sf}。有业务定义的请求/响应分别位于contract/{分组}、response/{分组}；品号沿用response.E10Item。
+- 208类型按已导出服务的默认项目生成字段、嵌套集合与显式Alias；207个Query DTO共15835定义列与7个观察补充字段。Query字段只在有明确DataType/观察表示时用Java标量，其他字段保留JsonNode；交换输入/输出标量不擅自转换日期、数字字符串或布尔字符串。
+- 803个有项目定义的交换操作生成803个Request、925个输入/定位节点和1127个响应/明细节点；字段白名单不是必填清单，项目常量不自动注入。仅有Query的类型不生成空的Contract容器。
+- OAPI_AP_EXP_PAYABLE_DOC、OAPI_BPM_GP_SIGN_INFO、OAPI_CP_MDS缺少独立定义，共3个Query/9个非Query仍完整执行公共HTTP/业务检查，但结果为List<JsonNode>，未知参数使用通用datas/data_keys。不得称这12操作已具有完整业务DTO。
+- 13条明细路径缺少外部集合Alias，清单以unbound=true与COLLECTION_ALIAS_MISSING标记，不补猜父级字段；源码和原始响应仍保留。复合定位键、尾随空格Alias、业务必填、目标版本及真实操作仍需联调。
+- 类型化视图对应服务声明的默认项目，其他自定义项目的字段/类型不保证相同；需要非默认项目时先核对定义，未建模结果可用通用execute保留原始parameter。库不擅定所有部署的默认值与可用项目。
+- 所有结果列表只读；JsonNode型结果每次读取深拷贝，调用方修改节点不污染后续读取或并发共享。强DTO记录保留未知字段且getSource防御性复制。
+- 原e10_mo_contracts.py和品号特殊执行路径已删除；所有分组统一使用e10_contracts.py与三种类型化执行入口，不保留旧的通用分层返回入口。HTTP协议、依赖和无重试/UNKNOWN规则不变。
+
+```java
+// 有定义的服务使用具体行DTO：
+List<MoQueryRow> rows = gateway.mo().query(request).getRows();
+// 缺少独立定义的服务只能保留原始字段，不补猜DTO：
+List<JsonNode> rawRows = new OapiCpGateway(client).mds().query(request).getRows();
+```
+
+全部生成或核对使用`python3 scripts/generate-e10-gateways.py` / `--check`；`--group OAPI_PO`可只处理指定分组，保留其他分组。生成器只清理其管理的选中分组目录中、带生成标记的过时文件，不删除手工源码。它不请求ERP，也不编排任何业务流程。
 
 ### OAPI_MO 生成契约与使用约束
 
@@ -478,7 +498,7 @@ typedRequest.setRecords(java.util.Collections.singletonList(data));
 // 明确授权写操作后才调用 moGateway.mo().create(typedRequest)。
 ```
 
-字段/项目/未绑定路径清单见`scripts/e10-mo-generated-contracts.json`；生成工具为`generate-e10-gateways.py`与`e10_mo_contracts.py`。只生成MO：
+全部分组的字段/项目/未绑定路径清单见`scripts/e10-generated-contracts.json`；MO专项仍使用`scripts/e10-mo-generated-contracts.json`；生成工具为`generate-e10-gateways.py`与`e10_contracts.py`。只生成MO：
 
 ```bash
 python3 scripts/import-e10-integration-objects.py --group OAPI_MO --check

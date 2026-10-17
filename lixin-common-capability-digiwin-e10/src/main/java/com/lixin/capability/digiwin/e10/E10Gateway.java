@@ -43,28 +43,6 @@ public abstract class E10Gateway {
     /** 返回鼎捷原始OAPI分组名。 */
     public final String getGroup() { return group; }
 
-    /** 公共Query：内部检查HTTP/业务状态，仅返回成功业务结果，不猜测未知项目字段。 */
-    protected final E10BusinessResponse executeQuery(String serviceName, E10QueryRequest request) {
-        return new E10BusinessResponse(execute(serviceName, request, QUERY_FIELDS));
-    }
-
-    /** 公共键值操作：HTTP/业务失败直接抛底座原异常。 */
-    protected final E10BusinessResponse executeKeys(String serviceName, E10DataKeysRequest request) {
-        return new E10BusinessResponse(execute(serviceName, request, KEY_FIELDS));
-    }
-
-    /** 公共数据操作：不吞部分成功、未知状态或网络错误。 */
-    protected final E10BusinessResponse executeData(String serviceName, E10DataRequest request) {
-        return new E10BusinessResponse(execute(serviceName, request, DATA_FIELDS));
-    }
-
-    /** 品号查询在返回前完成成功rows的类型校验，外部直接读取getRows。 */
-    protected final E10ItemBusinessResponse executeItemQuery(String serviceName, E10QueryRequest request) {
-        E10Response received = execute(serviceName, request, QUERY_FIELDS);
-        try { return new E10ItemBusinessResponse(received); }
-        catch (IllegalArgumentException cause) { throw protocol(received, cause); }
-    }
-
     /** 按DCXML/样本定义映射Query；返回前完成数据结构检查。 */
     protected final <T> E10QueryBusinessResponse<T> executeTypedQuery(
             String serviceName, E10QueryRequest request, Function<JsonNode, T> mapper) {

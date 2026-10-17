@@ -8,7 +8,7 @@ import com.lixin.capability.digiwin.e10.gateway.OapiImGateway;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10Item;
-import com.lixin.capability.digiwin.e10.response.E10ItemBusinessResponse;
+import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 
@@ -51,11 +51,12 @@ class E10GatewayResultTest {
                 declared.add(property.value());
             }
         }
-        assertEquals(aliases, declared);
+        assertTrue(declared.containsAll(aliases), "DCXML includes additional confirmed columns");
+        assertEquals(67, declared.size());
         assertEquals("fixture中文", item.getProductLifeCycleName());
         assertEquals("fixture中文", item.getSysMainId());
         assertEquals(Boolean.FALSE, item.getIsInventory());
-        assertEquals(new BigInteger("999999999999999999999999999"), item.getLotWaitDays());
+        assertEquals(new java.math.BigDecimal("999999999999999999999999999"), item.getLotWaitDays());
     }
 
     @Test void retainsUnknownFieldsExplicitNullDatesAndImmutableSnapshots() throws Exception {
@@ -70,7 +71,7 @@ class E10GatewayResultTest {
         assertTrue(item.getSource().path("extra").path("nested").get(1).isNull());
         assertEquals("2020-01-01 01:02:03", item.getApproveDate());
         local(200, envelope("0", "{\"rows\":[{\"item_no\":\"fixture\"}],\"unknown\":null}"), client -> {
-            E10ItemBusinessResponse response = new OapiImGateway(client).item().query(new E10QueryRequest());
+            E10QueryBusinessResponse<E10Item> response = new OapiImGateway(client).item().query(new E10QueryRequest());
             assertTrue(response.isSuccess());
             assertEquals(1, response.getRows().size());
             assertThrows(UnsupportedOperationException.class, () -> response.getRows().clear());
@@ -82,7 +83,7 @@ class E10GatewayResultTest {
     @Test void rejectsMalformedTypedRowsWithoutLosingReceivedResponse() {
         for (String parameter : new String[]{"{}", "{\"rows\":{}}", "{\"rows\":[1]}",
                 "{\"rows\":[{\"item_no\":12}]}", "{\"rows\":[{\"is_inventory\":\"false\"}]}",
-                "{\"rows\":[{\"lot_wait_days\":1.5}]}"}) {
+                "{\"rows\":[{\"lot_wait_days\":\"1.5\"}]}"}) {
             String raw = envelope("0", parameter);
             local(200, raw, client -> {
                 E10Exception e = assertThrows(E10Exception.class,

@@ -73,3 +73,11 @@ Python 3.9+标准库，无外部依赖。工具拒绝覆盖不同哈希的源包
 用户另行授权后已按本资料生成MO契约，运行时不读取ZIP。命令为`python3 scripts/generate-e10-gateways.py --group OAPI_MO`；加`--check`只核对，不写文件。MO定义帮助器`scripts/e10_mo_contracts.py`，覆盖清单`scripts/e10-mo-generated-contracts.json`。
 
 已保留两项原始定义边界：采集单Read的两条明细路径缺Alias；生产入库单Read有一个Alias末尾带空格。不能自行补猜或trim；复合定位键的JSON绑定、业务必填、目标部署版本和写操作仍未验收。具体API和限制见根README、E10 Skill及Gateway实现报告。
+
+## 2026-10-17：全分组Java契约推广
+
+当前Java契约已覆盖全部18组/1022入口：208个独立定义类型生成207个Query行DTO与803个交换操作契约，缺独立定义的3类型/12操作保留JsonNode。数据与Alias未知项不猜测，13条明细路径未绑定外部集合。
+
+统一生成器为scripts/generate-e10-gateways.py及scripts/e10_contracts.py，已移除旧MO专用帮助器。全量清单scripts/e10-generated-contracts.json，MO专项清单仍供专项测试使用。生成直接从保留的ZIP按类型读取，**没有默认展开其余197份大JSON**；本目录仍保持按需读取规范化资料，索引contractPath不表示已落盘。
+
+全量定义来源与原包哈希不变，未请求真实ERP。具体覆盖、测试与兼容性见Gateway实现报告第12节；源码生成不代表所有服务已通过真实环境验收。

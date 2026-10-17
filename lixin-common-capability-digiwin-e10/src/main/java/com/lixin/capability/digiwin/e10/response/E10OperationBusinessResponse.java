@@ -19,5 +19,5 @@ public final class E10OperationBusinessResponse<T> extends E10BusinessResponse {
     }
 
     /** 直接读取成功记录；结构已校验，列表不可修改。 */
-    public List<T> getRecords() { return records; }
+    public List<T> getRecords() { return recordsSnapshot(records); }
 }

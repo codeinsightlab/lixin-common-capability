@@ -416,6 +416,7 @@ WxPusher V1 当前不支持：
 - 保留 `E10OapiClient.execute(serviceName, parameter)` 通用 POST、公共信封、digi-* Header/MD5、execution/parameter 解析和错误分类。
 - 按用户本轮授权增加 catalog Gateway：必须按 `group → type → operation` 分层，例如 `OapiMoGateway.mo().query(request)`；不得把服务类型平铺为一个大类的方法。
 - `docs/contracts/digiwin-e10/source/IntegrationObjects.zip`及对应DCXML是接口定义主来源；先按索引读取目标分组/类型，根目录CSV/JSON只作为已核对的服务摘要，运行样本作为补充。定义冲突必须记录，不以单条样本覆盖完整契约。Java属性使用驼峰，外部字段用显式Jackson注解，不猜默认值、必填规则和嵌套字段。
+- 全分组Gateway统一成功数据契约：Query直接getRows，其他操作直接getRecords；以独立定义和服务默认项目生成DTO。缺少模型或外部Alias时保留JsonNode并记录缺口，不生成猜测字段，不保留MO/品号专用的旧执行分支或空Contract类。
 - 公共参数收录到Base；独立公共QueryParameter/QueryResult/OperationResult/ItemError只描述协议，未知业务字段保持JsonNode，提取器不能触发HTTP或替代原有两维状态。响应逐个依据官方schema或真实样例分析。无证据的嵌套请求/响应保留JsonNode，不宣称已有完整业务DTO或真实ERP验收。
 - 不依赖 Spring、MES、FactoryContext；所有 ERP 身份和完整 endpoint 由调用方显式提供。OAPI分组不是digi-service.id/ip的默认值。
 - 禁止自动重试、重定向和 Token 获取/刷新；超时或断连必须表达结果未知，不得假定 ERP 未处理。Gateway复用底座分类、部分成功和资源释放语义；内部完成HTTP与业务状态检查，正常返回成功业务DTO，调用方无需逐层判断。HTTP_STATUS/EXECUTION/RESULT_ERROR及网络/超时、JSON/协议错误均抛原E10Exception；部分成功不得伪装成全部成功，异常保留完整成功/失败项、原始响应及未知Outcome。已知类型的Query/操作数据在返回前完成结构映射校验，不能伪造成功或空业务结果。通用execute继续保持严格抛错策略。

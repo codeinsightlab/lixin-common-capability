@@ -7,6 +7,7 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiOperation;
 import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.lixin.capability.digiwin.e10.response.mo.*;
 import com.lixin.capability.digiwin.e10.contract.mo.*;
 
@@ -17,7 +18,7 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     public MoReceiptRequistionGateway(E10OapiClient client) { super(client, "OAPI_MO"); }
 
     /** 读取生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作Read。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "Read",
             serviceName = "e10.oapi.wo.receipt.requisition.details.data.read.get", description = "读取生产入库申请单")
@@ -26,7 +27,7 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     }
 
     /** 删除生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作Delete。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "Delete",
             serviceName = "e10.oapi.wo.receipt.requisition.data.delete", description = "删除生产入库申请单")
@@ -35,7 +36,7 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     }
 
     /** 审核生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作Confirm。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "Confirm",
             serviceName = "e10.oapi.wo.receipt.requisition.data.approve", description = "审核生产入库申请单")
@@ -44,7 +45,7 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     }
 
     /** 撤销审核生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作DisConfirm。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "DisConfirm",
             serviceName = "e10.oapi.wo.receipt.requisition.data.disapprove", description = "撤销审核生产入库申请单")
@@ -53,7 +54,7 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     }
 
     /** 作废生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作Void。
-     * 成功时直接读取项目业务数据；HTTP/业务失败或部分成功抛E10Exception并保留原始结果。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "Void",
             serviceName = "e10.oapi.wo.receipt.requisition.data.invalid", description = "作废生产入库申请单")
@@ -62,7 +63,7 @@ public final class MoReceiptRequistionGateway extends E10Gateway {
     }
 
     /** 查询生产入库申请单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_REQUISTION；操作Query。
-     * 字段依据IntegrationObjects DCXML全部查询列；未知wire类型保留JsonNode，运行字段作为补充。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_REQUISTION", operation = "Query",
             serviceName = "e10.oapi.wo.receipt.requistion.list.data.query.get", description = "查询生产入库申请单")

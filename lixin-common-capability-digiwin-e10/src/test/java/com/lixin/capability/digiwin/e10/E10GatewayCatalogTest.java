@@ -46,9 +46,9 @@ class E10GatewayCatalogTest {
                 ObjectNode parameter = std.putObject("parameter");
                 parameter.put("service_echo", service.path("name").asText());
                 parameter.set("request_echo", body);
-                parameter.putArray("rows");
+                parameter.putArray("rows").addObject().put("fixture_unknown", true);
                 JsonNode catalogRow = expected.get(service.path("name").asText());
-                if ("OAPI_MO".equals(catalogRow.path("group").asText()) && !"Query".equals(catalogRow.path("method").asText()))
+                if (!"Query".equals(catalogRow.path("method").asText()))
                     parameter.putObject("result").putArray("success").addObject();
                 byte[] bytes = JSON.writeValueAsBytes(response);
                 exchange.sendResponseHeaders(200, bytes.length);
@@ -101,6 +101,15 @@ class E10GatewayCatalogTest {
                             assertEquals(request.getClass(), method.getParameterTypes()[0]);
                             E10BusinessResponse response = (E10BusinessResponse) method.invoke(gateway, request);
                             assertTrue(response.isSuccess());
+                            Object record;
+                            if ("Query".equals(op.operation())) {
+                                record = ((com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse<?>) response).getRows().get(0);
+                            } else record = ((com.lixin.capability.digiwin.e10.response.E10OperationBusinessResponse<?>) response).getRecords().get(0);
+                            if (method.getGenericReturnType() instanceof java.lang.reflect.ParameterizedType) {
+                                Class<?> declared = (Class<?>) ((java.lang.reflect.ParameterizedType) method.getGenericReturnType()).getActualTypeArguments()[0];
+                                assertTrue(declared.isInstance(record), "Gateway must use its declared DTO mapper");
+                            }
+
                             assertEquals(row.path("api").asText(), response.getParameter().path("service_echo").asText());
                             JsonNode sent = response.getParameter().path("request_echo");
                             assertEquals(1, sent.size());
