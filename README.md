@@ -693,3 +693,119 @@ Business projects decide which openId to use, which trade or refund number to us
 ## Version Suggestion
 
 The recommended first WeChat V1 release tag is `v0.1.0-wechat`.
+
+## 鼎捷 E10 OAPI 通用 Client（Phase 1）
+
+`lixin-common-capability-digiwin-e10` 是 Java 8 独立 JAR，无 Spring 运行时依赖，不包含在 all-starter 中。仅提供 `serviceName + parameter` 通用 HTTP 底座，不实现工单、领料、入库等业务接口，也没有自动装配、配置前缀、Token、业务状态或数据库逻辑。
+
+```xml
+<dependency>
+    <groupId>com.lixin</groupId>
+    <artifactId>lixin-common-capability-digiwin-e10</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+</dependency>
+```
+
+以下方法片段可直接放入业务项目，身份和完整 endpoint 均由调用方传入。`serviceName` 必须由调用方按实际接口文档提供；不根据名称推断读写、不替换 namespace、不拼入 URL。
+
+```java
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.lixin.capability.digiwin.e10.E10Exception;
+import com.lixin.capability.digiwin.e10.E10Host;
+import com.lixin.capability.digiwin.e10.E10OapiClient;
+import com.lixin.capability.digiwin.e10.E10Response;
+import com.lixin.capability.digiwin.e10.E10Service;
+
+public E10Response callE10(String endpoint, E10Host host, E10Service service,
+                          String serviceName) throws java.io.IOException {
+    ObjectMapper json = new ObjectMapper();
+    JsonNode parameters = json.readTree("{\"pageSize\":20,\"pageNo\":1}");
+    try (E10OapiClient client = E10OapiClient.builder()
+            .endpoint(endpoint) // 完整 HTTP(S) URL，例如本地 Mock 的 http://localhost:8080/External
+            .host(host)
+            .service(service)
+            .connectTimeoutMillis(3000)
+            .connectionRequestTimeoutMillis(3000)
+            .responseTimeoutMillis(10000)
+            .requestTimeoutMillis(30000)
+            .maxConnections(20)
+            .maxResponseBytes(4 * 1024 * 1024)
+            .build()) {
+        try {
+            return client.execute(serviceName, parameters);
+        } catch (E10Exception e) {
+            // 可安全记录 reason、outcome、correlationId、httpStatus；不记录请求和 rawResponse。
+            // EXECUTION / RESULT_ERROR，以及可解析的逐项结构错误，通过 getResponse() 保留完整结果。
+            // getExecutionStatus() 判断整体执行；getItemStatus() 独立识别逐项部分成功。
+            // HTTP_STATUS 的诊断正文失败保留在 cause；UNKNOWN 时交业务方核对，不得自动重发。
+            throw e;
+        }
+    }
+}
+```
+
+通常在应用生命周期内复用一个 Client，在应用关闭时调用 `close()`；上例 try-with-resources 演示资源所有权。多个 Client 独立持有连接池，线程安全，Builder 仅用于单线程初始化。关闭会中止进行中的调用、关闭连接池和超时调度器；再次关闭无副作用，关闭后新请求抛 `CLOSED`。
+
+身份对象无真实默认值：
+
+```java
+E10Host host = new E10Host(ver, callerProduct, timezoneOffset, callerIp,
+                          callerId, language, erpAccount);
+E10Service service = new E10Service(serviceProduct, serviceIdentifier, finalServiceId);
+```
+
+- 所有身份字段显式传入；`host.id` 可显式为空字符串；`service.ip` 可为逻辑标识；service.id 原样发送，不追加 `_External`。
+- `host.timezone` 是 `+8`、`+7` 等 UTC offset；每次调用用 `clock.instant()` 转换到此 offset，生成 `yyyyMMddHHmmssSSS`。默认时钟为 `Clock.systemUTC()`，可用 `.clock(Clock)` 注入测试时钟。调用独立取时，不承诺同毫秒内字符串唯一，也不人为增加时间以伪造唯一性。
+- 每次 POST 固定发送 Content-Type、digi-type=sync、digi-data-exchange-protocol=1.0、digi-host、digi-service、digi-key。无新增业务关联 Header，日志关联 ID 仅在本地。
+- Header JSON 各序列化一次，用实际发送字符串 `H + S` 的 **UTF-8** 字节计算大写 MD5，不加 secret、Body 或 URL。非 ASCII Header 值使用 JSON `\uXXXX` 转义，避免 HTTP/1 Header 字符编码丢失；JSON 解析后的值保持原样。此算法来自历史源码证据，不宣传为安全签名。
+- Body 仅包裹 `std_data.parameter`；支持 Object/Array，不固化 datas/dataKeys/conditions。拒绝顶层已含 `std_data` 的参数，防止重复包装；不接受顶层 null 或标量。字段名、Null、空字符串、空数组和数值均保留。调用时不要并发修改传入的 JsonNode。
+- 响应以 UTF-8 解码，保留 HTTP Status、execution 的 code/sql_code/description/token_id、完整 parameter 和 rawResponse。缺少 parameter 用 MissingNode 表示；不要求 rows/cnt/result。响应 JSON 拒绝重复键和多根值；浮点数用 BigDecimal 保留精度。rawResponse 仅为完整解码原文，不伪造、不把截断文本冒充原文；超过大小上限或编码无效时不提供原文。超限立即 abort 当前请求、丢弃连接，不通过实体流 close 继续下载尾部；正常读到 EOF 的连接仍可复用。
+- `getExecutionStatus()` 与 `getItemStatus()` 是两个独立维度：execution.code=`"0"` 为 SUCCESS，已知失败 `"-1"` 为 FAILURE，其余非零/未知值为 UNKNOWN；FAILURE/UNKNOWN 都抛 EXECUTION。success/error 均非空为 PARTIAL_SUCCESS，仅 error 非空为 ALL_FAILED，仅 success 非空为 ALL_SUCCESS；无 result 为 NOT_APPLICABLE。逐项部分成功不因 execution 失败而丢失，也不能把整体失败提升为成功。
+- present result 必须是对象；success/error 若非 null 必须是数组，缺失/null 按无该类条目处理。result 为 null/标量/数组、条目类型错误，或 result 对象没有任何已分类条目（包括两个空数组），ItemStatus=UNKNOWN 并抛 PROTOCOL，保留可解析的 execution、parameter 和原文。只有 HTTP 2xx + ExecutionStatus.SUCCESS + ItemStatus.ALL_SUCCESS/NOT_APPLICABLE 才正常返回；缺必要外壳/code 和空204/205仍抛 PROTOCOL。
+- 兼容保留 `getStatus()`、`isSuccess()`、既有枚举值和异常 Reason；新增两个状态 getter 与枚举，legacy Status 新增 PROTOCOL_FAILURE，表示逐项未知/畸形。legacy 优先级为 PROTOCOL_FAILURE → EXECUTION_FAILURE → PARTIAL_SUCCESS/RESULT_ERROR → SUCCESS；旧调用方的 enum switch 应兼容新值。execution=-1 的混合结果仍保持旧 getStatus()=EXECUTION_FAILURE，但 getItemStatus()=PARTIAL_SUCCESS；这次不删除或重命名任何公开方法。
+- 一旦取得非 2xx HTTP 状态，主要 Reason 固定为 HTTP_STATUS，优先于诊断正文的 UTF-8/读取/超限问题，状态码始终保留。正文仅在限制内读取，不尝试 JSON 解析；完整解码时提供 rawResponse，失败时原文为 null，cause 保留 E10Exception（如 JSON_PARSE/PROTOCOL）或 IOException。诊断未读全时 Outcome=UNKNOWN，完整收到时为 RESPONSE_RECEIVED。HTTP 2xx 继续严格校验正文，非法 UTF-8 仍为 JSON_PARSE；无已知 HTTP 状态的网络/超时分类不变。
+- `E10Exception.Reason` 区分 CONFIGURATION、INVALID_REQUEST、CLOSED、CONNECTION、TIMEOUT、HTTP_STATUS、JSON_PARSE、PROTOCOL、EXECUTION、RESULT_ERROR；cause、状态、完整原文和结构化响应在适用时保留。异常 message 不包含请求、身份或远端业务消息。诊断 getter 可能含敏感数据，不要把异常附带诊断对象自动序列化给前端或日志。
+- Outcome=NOT_SENT 表示本地校验/关闭/确定的建连或连接池失败未投递；UNKNOWN 表示超时/断连等无法确认结果；RESPONSE_RECEIVED 仅表示收到完整响应，不承诺业务无副作用或已落库。解析失败、业务拒绝也不能据此盲目重放。
+- 显式禁用自动重试、重定向及自动认证；不根据401/403获取 Token。超时包括连接池等待、建连、Socket 读等待和请求整体网络阶段（从登记发送至响应读取），不包含调用前 JSON 构造及解析 CPU 时间；各阶段受整体网络时限约束。默认分别为3000/3000/10000/30000ms。
+- Client 仅输出 DEBUG 元数据（serviceName、耗时、状态、经过限制的 execution code、本地 UUID），不输出 Header/Body/账号/digi-key。应用不要开启 Apache HttpClient 的 wire/header 调试日志，否则第三方库会自行输出敏感报文。
+
+离线验证：`mvn -q -pl lixin-common-capability-digiwin-e10 -am test`。新模块测试只使用 `127.0.0.1` 随机端口，默认不访问真实 ERP。详细实现与验证边界见 [实现报告](docs/reviews/digiwin-e10-oapi-foundation-implementation.md)，AI 接入契约见 [E10 Skill](skills/digiwin-e10-client-usage-skill.md)。UTF-8/JSON 转义/时区、目标网关字段要求与真实错误码仍需测试环境确认，Phase 1 未做 ERP 联调；Phase 2 的当前证据见下文。
+
+
+### E10 Phase 2：显式启用的单次只读联调
+
+独立测试入口 `E10OapiLiveReadIT` 默认禁用，Surefire 默认命名规则也不选择 `*IT`；普通 `mvn test` 仍只运行离线测试。真实 ERP 验收状态见 [只读联调报告](docs/reviews/digiwin-e10-oapi-live-read-verification.md)。新增入口不代表联调已通过。
+
+只接受本轮指定网关（完整 URL 必须与 IT 中 TARGET 一致），固定调用 `e10.oapi.picking.return.list.data.query.get`，第一页5条；候选 parameter 为 `pageSize=5, pageNo=1, isGetSchema=false, isGetCount=false, conditions=[], orders=[]`。它来自本轮任务授权的候选结构，不是官方完整 schema；入口不提供其他 service 或 Body 覆盖参数，不实现业务 Client/DTO。
+
+唯一配置来源为进程环境变量，全部由操作者按已确认配置注入：
+
+```text
+E10_IT_ENABLED=true
+E10_IT_ENDPOINT
+E10_IT_HOST_VER
+E10_IT_HOST_PROD
+E10_IT_HOST_TIMEZONE
+E10_IT_HOST_IP
+E10_IT_HOST_ID
+E10_IT_HOST_LANG
+E10_IT_HOST_ACCT
+E10_IT_SERVICE_PROD
+E10_IT_SERVICE_IP
+E10_IT_SERVICE_ID
+```
+
+HOST_ID 允许显式空字符串，其余字段必须非空；不从截图、旧配置或环境推导身份，不追加 service.id 后缀。设置开关前须确认完整身份、最终账套和只读权限；不要把配置值写进命令历史或 Git。不要开启 Apache wire/header 日志。缺配置或 endpoint 不匹配时发送前失败，不静默跳过。
+
+仅在另行确认授权和配置后显式运行一次（Maven `-o` 禁止下载依赖，但**不阻止此 IT 的真实 HTTP**）：
+
+```bash
+JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-8.jdk/Contents/Home \
+mvn -o -q -pl lixin-common-capability-digiwin-e10 \
+  -Dtest=E10OapiLiveReadIT test
+```
+
+每次入口执行只有一次 `execute`，不重试、不重定向、不循环翻页；连接/借连接/读取/整体网络超时为3000/3000/10000/15000ms，响应上限1MiB，连接数1，try-with-resources关闭 Client。失败后先记录和定位，禁止自动重跑；本轮最多一次正式调用，仅证实本地配置错误并修复后才允许一次受控复验。
+
+输出只含HTTP状态、耗时、稳定分类、受限数字execution/sql_code（其他值隐藏）、固定成功描述分类、token_id存在性、rows数量/对象数量和保留校验结果，不输出原始Header、digi-key、远端description、token_id或业务正文。完整parameter与execution已知字段在内存中对照rawResponse验证，不保存真实报文；空rows允许通过，不要求cnt。真实样本未包含的中文/日期/Null等类型不能据此宣称实证兼容。未启用时显示跳过，不代表真实验收成功。

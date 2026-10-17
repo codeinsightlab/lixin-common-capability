@@ -38,6 +38,7 @@
 当前模块结构：
 
 - `lixin-common-capability-core`
+- `lixin-common-capability-digiwin-e10`（Phase 1 独立 Java JAR，无 Spring 自动装配）
 - `lixin-common-capability-wechat-spring-boot-starter`
 - `lixin-common-capability-oss-spring-boot-starter`
 - `lixin-common-capability-netease-im-spring-boot-starter`
@@ -47,7 +48,7 @@
 
 模块规则：
 
-- 一个能力域一个 starter。
+- 一个能力域一个 starter；鼎捷 E10 Phase 1 按用户明确范围先交付独立 Java JAR，不创建 Starter，也不加入 all-starter。
 - `all-starter` 只聚合依赖，不写具体能力代码。
 - `core` 只放真正跨能力复用的基础能力，不提前乱放代码。
 
@@ -407,3 +408,13 @@ WxPusher V1 当前不支持：
 修改 `AGENTS.md` 时必须保持规则强度不降低。
 
 如果后续源码、README、Skill 或发布流程发生变化，且影响本文档约束，必须同步更新 `AGENTS.md`。
+
+
+## 17. 鼎捷 E10 Phase 1 当前边界
+
+- `lixin-common-capability-digiwin-e10` 仅提供 `E10OapiClient.execute(serviceName, parameter)` 通用 POST、公共信封、digi-* Header/MD5、execution/parameter 解析和错误分类。
+- 不依赖 Spring、MES、FactoryContext；所有 ERP 身份和完整 endpoint 由调用方显式提供。
+- 默认禁止自动重试、重定向和 Token 获取/刷新；超时或断连必须表达结果未知，不得假定 ERP 未处理。
+- 不实现具体 OAPI 业务接口、DCXML 解析器、DTO 生成、Adapter、数据库、业务状态机或业务幂等。
+- 新模块测试仅使用回环地址 Mock HTTP Server，禁止访问真实 ERP；UTF-8/转义/时区等假设不得宣传为已联调确认。
+- README 与 `skills/digiwin-e10-client-usage-skill.md` 必须同步当前公共 API 和错误语义；通用错误处理和业务边界约束继续适用。
