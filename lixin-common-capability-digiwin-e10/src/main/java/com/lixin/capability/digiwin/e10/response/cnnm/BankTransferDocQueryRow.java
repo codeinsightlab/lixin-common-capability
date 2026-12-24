@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CNNM_BANK_TRANSFER_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CNNM_BANK_TRANSFER_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BankTransferDocQueryRow extends E10ObservedRecord {
@@ -22,9 +22,9 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 业务日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 期间；外部字段period。 */
     @JsonProperty("period") private final JsonNode period;
     /** 结算方式；外部字段settlement_method_name。 */
@@ -82,111 +82,25 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 费用金额(本币)；外部字段bank_transfer_doc_detail_local_curr_amount。 */
-    @JsonProperty("bank_transfer_doc_detail_local_curr_amount") private final BigDecimal bankTransferDocDetailLocalCurrAmount;
-    /** 费用金额(原币)；外部字段bank_transfer_doc_detail_trans_curr_amount。 */
-    @JsonProperty("bank_transfer_doc_detail_trans_curr_amount") private final BigDecimal bankTransferDocDetailTransCurrAmount;
-    /** 货币编号；外部字段bank_transfer_doc_detail_currency_no。 */
-    @JsonProperty("bank_transfer_doc_detail_currency_no") private final JsonNode bankTransferDocDetailCurrencyNo;
-    /** 货币名称；外部字段bank_transfer_doc_detail_currency_name。 */
-    @JsonProperty("bank_transfer_doc_detail_currency_name") private final JsonNode bankTransferDocDetailCurrencyName;
-    /** 行类型；外部字段bank_transfer_doc_detail_type。 */
-    @JsonProperty("bank_transfer_doc_detail_type") private final BigInteger bankTransferDocDetailType;
-    /** 备注；外部字段bank_transfer_doc_detail_remark。 */
-    @JsonProperty("bank_transfer_doc_detail_remark") private final JsonNode bankTransferDocDetailRemark;
-    /** 序号；外部字段bank_transfer_doc_detail_seq。 */
-    @JsonProperty("bank_transfer_doc_detail_seq") private final BigInteger bankTransferDocDetailSeq;
-    /** 结算号；外部字段bank_transfer_doc_detail_settlement_no。 */
-    @JsonProperty("bank_transfer_doc_detail_settlement_no") private final JsonNode bankTransferDocDetailSettlementNo;
-    /** 结算方式编号；外部字段bank_transfer_doc_detail_settlement_method_no。 */
-    @JsonProperty("bank_transfer_doc_detail_settlement_method_no") private final JsonNode bankTransferDocDetailSettlementMethodNo;
-    /** 结算方式名称；外部字段bank_transfer_doc_detail_settlement_method_name。 */
-    @JsonProperty("bank_transfer_doc_detail_settlement_method_name") private final JsonNode bankTransferDocDetailSettlementMethodName;
-    /** 户名；外部字段bank_transfer_doc_detail_bank_account_name。 */
-    @JsonProperty("bank_transfer_doc_detail_bank_account_name") private final JsonNode bankTransferDocDetailBankAccountName;
-    /** 银行账号；外部字段bank_transfer_doc_detail_bank_account_no。 */
-    @JsonProperty("bank_transfer_doc_detail_bank_account_no") private final JsonNode bankTransferDocDetailBankAccountNo;
-    /** 汇率；外部字段bank_transfer_doc_detail_exchange_rate。 */
-    @JsonProperty("bank_transfer_doc_detail_exchange_rate") private final BigDecimal bankTransferDocDetailExchangeRate;
-    /** 费用编号；外部字段bank_transfer_doc_detail_expense_project_no。 */
-    @JsonProperty("bank_transfer_doc_detail_expense_project_no") private final JsonNode bankTransferDocDetailExpenseProjectNo;
-    /** 费用名称；外部字段bank_transfer_doc_detail_expense_project_name。 */
-    @JsonProperty("bank_transfer_doc_detail_expense_project_name") private final JsonNode bankTransferDocDetailExpenseProjectName;
-    /** 自定义字段0；外部字段bank_transfer_doc_detail_udf001。 */
-    @JsonProperty("bank_transfer_doc_detail_udf001") private final BigDecimal bankTransferDocDetailUdf001;
-    /** 自定义字段1；外部字段bank_transfer_doc_detail_udf002。 */
-    @JsonProperty("bank_transfer_doc_detail_udf002") private final BigDecimal bankTransferDocDetailUdf002;
-    /** 自定义字段2；外部字段bank_transfer_doc_detail_udf003。 */
-    @JsonProperty("bank_transfer_doc_detail_udf003") private final BigDecimal bankTransferDocDetailUdf003;
-    /** 自定义字段3；外部字段bank_transfer_doc_detail_udf011。 */
-    @JsonProperty("bank_transfer_doc_detail_udf011") private final BigDecimal bankTransferDocDetailUdf011;
-    /** 自定义字段4；外部字段bank_transfer_doc_detail_udf012。 */
-    @JsonProperty("bank_transfer_doc_detail_udf012") private final BigDecimal bankTransferDocDetailUdf012;
-    /** 自定义字段5；外部字段bank_transfer_doc_detail_udf013。 */
-    @JsonProperty("bank_transfer_doc_detail_udf013") private final BigDecimal bankTransferDocDetailUdf013;
-    /** 自定义字段6；外部字段bank_transfer_doc_detail_udf021。 */
-    @JsonProperty("bank_transfer_doc_detail_udf021") private final JsonNode bankTransferDocDetailUdf021;
-    /** 自定义字段7；外部字段bank_transfer_doc_detail_udf022。 */
-    @JsonProperty("bank_transfer_doc_detail_udf022") private final JsonNode bankTransferDocDetailUdf022;
-    /** 自定义字段8；外部字段bank_transfer_doc_detail_udf023。 */
-    @JsonProperty("bank_transfer_doc_detail_udf023") private final JsonNode bankTransferDocDetailUdf023;
-    /** 自定义字段9；外部字段bank_transfer_doc_detail_udf024。 */
-    @JsonProperty("bank_transfer_doc_detail_udf024") private final JsonNode bankTransferDocDetailUdf024;
-    /** 自定义字段10；外部字段bank_transfer_doc_detail_udf025。 */
-    @JsonProperty("bank_transfer_doc_detail_udf025") private final JsonNode bankTransferDocDetailUdf025;
-    /** 自定义字段11；外部字段bank_transfer_doc_detail_udf026。 */
-    @JsonProperty("bank_transfer_doc_detail_udf026") private final JsonNode bankTransferDocDetailUdf026;
-    /** 自定义字段12；外部字段bank_transfer_doc_detail_udf041。 */
-    @JsonProperty("bank_transfer_doc_detail_udf041") private final JsonNode bankTransferDocDetailUdf041;
-    /** 自定义字段13；外部字段bank_transfer_doc_detail_udf042。 */
-    @JsonProperty("bank_transfer_doc_detail_udf042") private final JsonNode bankTransferDocDetailUdf042;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private BankTransferDocQueryRow(JsonNode node) {
         super(node);
@@ -195,8 +109,8 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        bookkeepingDate = value("bookkeeping_date");
+        docDate = text("doc_date");
+        bookkeepingDate = text("bookkeeping_date");
         period = value("period");
         settlementMethodName = value("settlement_method_name");
         approveStatus = value("approve_status");
@@ -225,59 +139,16 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
         transferInExchangeRate = decimal("transfer_in_exchange_rate");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        bankTransferDocDetailLocalCurrAmount = decimal("bank_transfer_doc_detail_local_curr_amount");
-        bankTransferDocDetailTransCurrAmount = decimal("bank_transfer_doc_detail_trans_curr_amount");
-        bankTransferDocDetailCurrencyNo = value("bank_transfer_doc_detail_currency_no");
-        bankTransferDocDetailCurrencyName = value("bank_transfer_doc_detail_currency_name");
-        bankTransferDocDetailType = integer("bank_transfer_doc_detail_type");
-        bankTransferDocDetailRemark = value("bank_transfer_doc_detail_remark");
-        bankTransferDocDetailSeq = integer("bank_transfer_doc_detail_seq");
-        bankTransferDocDetailSettlementNo = value("bank_transfer_doc_detail_settlement_no");
-        bankTransferDocDetailSettlementMethodNo = value("bank_transfer_doc_detail_settlement_method_no");
-        bankTransferDocDetailSettlementMethodName = value("bank_transfer_doc_detail_settlement_method_name");
-        bankTransferDocDetailBankAccountName = value("bank_transfer_doc_detail_bank_account_name");
-        bankTransferDocDetailBankAccountNo = value("bank_transfer_doc_detail_bank_account_no");
-        bankTransferDocDetailExchangeRate = decimal("bank_transfer_doc_detail_exchange_rate");
-        bankTransferDocDetailExpenseProjectNo = value("bank_transfer_doc_detail_expense_project_no");
-        bankTransferDocDetailExpenseProjectName = value("bank_transfer_doc_detail_expense_project_name");
-        bankTransferDocDetailUdf001 = decimal("bank_transfer_doc_detail_udf001");
-        bankTransferDocDetailUdf002 = decimal("bank_transfer_doc_detail_udf002");
-        bankTransferDocDetailUdf003 = decimal("bank_transfer_doc_detail_udf003");
-        bankTransferDocDetailUdf011 = decimal("bank_transfer_doc_detail_udf011");
-        bankTransferDocDetailUdf012 = decimal("bank_transfer_doc_detail_udf012");
-        bankTransferDocDetailUdf013 = decimal("bank_transfer_doc_detail_udf013");
-        bankTransferDocDetailUdf021 = value("bank_transfer_doc_detail_udf021");
-        bankTransferDocDetailUdf022 = value("bank_transfer_doc_detail_udf022");
-        bankTransferDocDetailUdf023 = value("bank_transfer_doc_detail_udf023");
-        bankTransferDocDetailUdf024 = value("bank_transfer_doc_detail_udf024");
-        bankTransferDocDetailUdf025 = value("bank_transfer_doc_detail_udf025");
-        bankTransferDocDetailUdf026 = value("bank_transfer_doc_detail_udf026");
-        bankTransferDocDetailUdf041 = value("bank_transfer_doc_detail_udf041");
-        bankTransferDocDetailUdf042 = value("bank_transfer_doc_detail_udf042");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -300,10 +171,10 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取期间（period）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPeriod() { return period.deepCopy(); }
@@ -390,7 +261,7 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -399,7 +270,7 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -408,7 +279,7 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -417,135 +288,6 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取费用金额(本币)（bank_transfer_doc_detail_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailLocalCurrAmount() { return bankTransferDocDetailLocalCurrAmount; }
-
-    /** 读取费用金额(原币)（bank_transfer_doc_detail_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailTransCurrAmount() { return bankTransferDocDetailTransCurrAmount; }
-
-    /** 读取货币编号（bank_transfer_doc_detail_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailCurrencyNo() { return bankTransferDocDetailCurrencyNo.deepCopy(); }
-
-    /** 读取货币名称（bank_transfer_doc_detail_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailCurrencyName() { return bankTransferDocDetailCurrencyName.deepCopy(); }
-
-    /** 读取行类型（bank_transfer_doc_detail_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBankTransferDocDetailType() { return bankTransferDocDetailType; }
-
-    /** 读取备注（bank_transfer_doc_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailRemark() { return bankTransferDocDetailRemark.deepCopy(); }
-
-    /** 读取序号（bank_transfer_doc_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBankTransferDocDetailSeq() { return bankTransferDocDetailSeq; }
-
-    /** 读取结算号（bank_transfer_doc_detail_settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailSettlementNo() { return bankTransferDocDetailSettlementNo.deepCopy(); }
-
-    /** 读取结算方式编号（bank_transfer_doc_detail_settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailSettlementMethodNo() { return bankTransferDocDetailSettlementMethodNo.deepCopy(); }
-
-    /** 读取结算方式名称（bank_transfer_doc_detail_settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailSettlementMethodName() { return bankTransferDocDetailSettlementMethodName.deepCopy(); }
-
-    /** 读取户名（bank_transfer_doc_detail_bank_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailBankAccountName() { return bankTransferDocDetailBankAccountName.deepCopy(); }
-
-    /** 读取银行账号（bank_transfer_doc_detail_bank_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailBankAccountNo() { return bankTransferDocDetailBankAccountNo.deepCopy(); }
-
-    /** 读取汇率（bank_transfer_doc_detail_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailExchangeRate() { return bankTransferDocDetailExchangeRate; }
-
-    /** 读取费用编号（bank_transfer_doc_detail_expense_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailExpenseProjectNo() { return bankTransferDocDetailExpenseProjectNo.deepCopy(); }
-
-    /** 读取费用名称（bank_transfer_doc_detail_expense_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailExpenseProjectName() { return bankTransferDocDetailExpenseProjectName.deepCopy(); }
-
-    /** 读取自定义字段0（bank_transfer_doc_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailUdf001() { return bankTransferDocDetailUdf001; }
-
-    /** 读取自定义字段1（bank_transfer_doc_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailUdf002() { return bankTransferDocDetailUdf002; }
-
-    /** 读取自定义字段2（bank_transfer_doc_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailUdf003() { return bankTransferDocDetailUdf003; }
-
-    /** 读取自定义字段3（bank_transfer_doc_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailUdf011() { return bankTransferDocDetailUdf011; }
-
-    /** 读取自定义字段4（bank_transfer_doc_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailUdf012() { return bankTransferDocDetailUdf012; }
-
-    /** 读取自定义字段5（bank_transfer_doc_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankTransferDocDetailUdf013() { return bankTransferDocDetailUdf013; }
-
-    /** 读取自定义字段6（bank_transfer_doc_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf021() { return bankTransferDocDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（bank_transfer_doc_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf022() { return bankTransferDocDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（bank_transfer_doc_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf023() { return bankTransferDocDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（bank_transfer_doc_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf024() { return bankTransferDocDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（bank_transfer_doc_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf025() { return bankTransferDocDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（bank_transfer_doc_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf026() { return bankTransferDocDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（bank_transfer_doc_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf041() { return bankTransferDocDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（bank_transfer_doc_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankTransferDocDetailUdf042() { return bankTransferDocDetailUdf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

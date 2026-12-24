@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_APPLY_SUPPLIER_FI Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_APPLY_SUPPLIER_FI Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
@@ -22,9 +22,9 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     /** 申请类型；外部字段application_type。 */
     @JsonProperty("application_type") private final JsonNode applicationType;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 变更日期；外部字段change_date。 */
-    @JsonProperty("change_date") private final JsonNode changeDate;
+    @JsonProperty("change_date") private final String changeDate;
     /** 供应商编号；外部字段supplier_no。 */
     @JsonProperty("supplier_no") private final JsonNode supplierNo;
     /** 供应商全称；外部字段supplier_full_name。 */
@@ -35,10 +35,6 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     @JsonProperty("supplier_group_no") private final JsonNode supplierGroupNo;
     /** 供应商群组名称；外部字段supplier_group_name。 */
     @JsonProperty("supplier_group_name") private final JsonNode supplierGroupName;
-    /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
-    /** 货币名称；外部字段currency_name。 */
-    @JsonProperty("currency_name") private final JsonNode currencyName;
     /** 营运公司编号；外部字段om_company_id。 */
     @JsonProperty("om_company_id") private final JsonNode omCompanyId;
     /** 公司名称；外部字段company_name。 */
@@ -47,150 +43,30 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 供应商状态；外部字段supplier_status。 */
     @JsonProperty("supplier_status") private final JsonNode supplierStatus;
-    /** 发票种类编号；外部字段invoice_type_no。 */
-    @JsonProperty("invoice_type_no") private final JsonNode invoiceTypeNo;
-    /** 发票种类名称；外部字段invoice_type_name。 */
-    @JsonProperty("invoice_type_name") private final JsonNode invoiceTypeName;
-    /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
-    /** 结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
-    /** 会计分类编号；外部字段accounting_classification_no。 */
-    @JsonProperty("accounting_classification_no") private final JsonNode accountingClassificationNo;
-    /** 会计分类名称；外部字段accounting_classification_name。 */
-    @JsonProperty("accounting_classification_name") private final JsonNode accountingClassificationName;
-    /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
-    /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
-    /** 付款业务员编号；外部字段payment_salesman_no。 */
-    @JsonProperty("payment_salesman_no") private final JsonNode paymentSalesmanNo;
-    /** 付款业务员姓名；外部字段payment_salesman_name。 */
-    @JsonProperty("payment_salesman_name") private final JsonNode paymentSalesmanName;
-    /** 买方开立折让单标识；外部字段buyer_issue_credit_note_flag。 */
-    @JsonProperty("buyer_issue_credit_note_flag") private final Boolean buyerIssueCreditNoteFlag;
-    /** 手续费负担方式；外部字段handle_fee_burden_mode。 */
-    @JsonProperty("handle_fee_burden_mode") private final BigInteger handleFeeBurdenMode;
-    /** 票据抬头全称；外部字段bill_title_full_name。 */
-    @JsonProperty("bill_title_full_name") private final JsonNode billTitleFullName;
-    /** 票据寄领方式；外部字段bill_withdraw_mode。 */
-    @JsonProperty("bill_withdraw_mode") private final BigInteger billWithdrawMode;
-    /** 外埠交换所；外部字段out_of_town_clearing_house。 */
-    @JsonProperty("out_of_town_clearing_house") private final Boolean outOfTownClearingHouse;
-    /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 加值中心寄送发票标识；外部字段value_added_center_send_invoice_flag。 */
-    @JsonProperty("value_added_center_send_invoice_flag") private final Boolean valueAddedCenterSendInvoiceFlag;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 账号；外部字段account_no。 */
-    @JsonProperty("account_no") private final JsonNode accountNo;
-    /** 户名；外部字段account_name。 */
-    @JsonProperty("account_name") private final JsonNode accountName;
-    /** 申请类型；外部字段bank_info_application_type。 */
-    @JsonProperty("bank_info_application_type") private final JsonNode bankInfoApplicationType;
-    /** 银行状态；外部字段bank_status。 */
-    @JsonProperty("bank_status") private final JsonNode bankStatus;
-    /** 金融机构编号；外部字段fin_institution_no。 */
-    @JsonProperty("fin_institution_no") private final JsonNode finInstitutionNo;
-    /** 金融机构全称；外部字段fin_institution_full_name。 */
-    @JsonProperty("fin_institution_full_name") private final JsonNode finInstitutionFullName;
-    /** 金融机构简称；外部字段fin_institution_name。 */
-    @JsonProperty("fin_institution_name") private final JsonNode finInstitutionName;
-    /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final Boolean isMain;
-    /** 备注；外部字段bank_info_remark。 */
-    @JsonProperty("bank_info_remark") private final JsonNode bankInfoRemark;
-    /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 汇款通知方式；外部字段remit_notice_mode。 */
-    @JsonProperty("remit_notice_mode") private final BigInteger remitNoticeMode;
-    /** 通知识别编号；外部字段notice_identify_no。 */
-    @JsonProperty("notice_identify_no") private final JsonNode noticeIdentifyNo;
-    /** 通知识别类型；外部字段notice_identify_type。 */
-    @JsonProperty("notice_identify_type") private final BigInteger noticeIdentifyType;
-    /** 通知电子邮件；外部字段email。 */
-    @JsonProperty("email") private final JsonNode email;
-    /** 通知传真号；外部字段fax_no。 */
-    @JsonProperty("fax_no") private final JsonNode faxNo;
-    /** 自定义字段0；外部字段bank_info_udf001。 */
-    @JsonProperty("bank_info_udf001") private final BigDecimal bankInfoUdf001;
-    /** 自定义字段1；外部字段bank_info_udf002。 */
-    @JsonProperty("bank_info_udf002") private final BigDecimal bankInfoUdf002;
-    /** 自定义字段2；外部字段bank_info_udf003。 */
-    @JsonProperty("bank_info_udf003") private final BigDecimal bankInfoUdf003;
-    /** 自定义字段3；外部字段bank_info_udf011。 */
-    @JsonProperty("bank_info_udf011") private final BigDecimal bankInfoUdf011;
-    /** 自定义字段4；外部字段bank_info_udf012。 */
-    @JsonProperty("bank_info_udf012") private final BigDecimal bankInfoUdf012;
-    /** 自定义字段5；外部字段bank_info_udf013。 */
-    @JsonProperty("bank_info_udf013") private final BigDecimal bankInfoUdf013;
-    /** 自定义字段6；外部字段bank_info_udf021。 */
-    @JsonProperty("bank_info_udf021") private final JsonNode bankInfoUdf021;
-    /** 自定义字段7；外部字段bank_info_udf022。 */
-    @JsonProperty("bank_info_udf022") private final JsonNode bankInfoUdf022;
-    /** 自定义字段8；外部字段bank_info_udf023。 */
-    @JsonProperty("bank_info_udf023") private final JsonNode bankInfoUdf023;
-    /** 自定义字段9；外部字段bank_info_udf024。 */
-    @JsonProperty("bank_info_udf024") private final JsonNode bankInfoUdf024;
-    /** 自定义字段10；外部字段bank_info_udf025。 */
-    @JsonProperty("bank_info_udf025") private final JsonNode bankInfoUdf025;
-    /** 自定义字段11；外部字段bank_info_udf026。 */
-    @JsonProperty("bank_info_udf026") private final JsonNode bankInfoUdf026;
-    /** 自定义字段12；外部字段bank_info_udf041。 */
-    @JsonProperty("bank_info_udf041") private final JsonNode bankInfoUdf041;
-    /** 自定义字段13；外部字段bank_info_udf042。 */
-    @JsonProperty("bank_info_udf042") private final JsonNode bankInfoUdf042;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private ApplySupplierFiQueryRow(JsonNode node) {
         super(node);
@@ -199,91 +75,29 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
         docNo = value("doc_no");
         applicationIllustrate = value("application_illustrate");
         applicationType = value("application_type");
-        docDate = value("doc_date");
-        changeDate = value("change_date");
+        docDate = text("doc_date");
+        changeDate = text("change_date");
         supplierNo = value("supplier_no");
         supplierFullName = value("supplier_full_name");
         supplierName = value("supplier_name");
         supplierGroupNo = value("supplier_group_no");
         supplierGroupName = value("supplier_group_name");
-        currencyNo = value("currency_no");
-        currencyName = value("currency_name");
         omCompanyId = value("om_company_id");
         companyName = value("company_name");
         approveStatus = value("approve_status");
         supplierStatus = value("supplier_status");
-        invoiceTypeNo = value("invoice_type_no");
-        invoiceTypeName = value("invoice_type_name");
-        settlementMethodNo = value("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
-        accountingClassificationNo = value("accounting_classification_no");
-        accountingClassificationName = value("accounting_classification_name");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        paymentSalesmanNo = value("payment_salesman_no");
-        paymentSalesmanName = value("payment_salesman_name");
-        buyerIssueCreditNoteFlag = bool("buyer_issue_credit_note_flag");
-        handleFeeBurdenMode = integer("handle_fee_burden_mode");
-        billTitleFullName = value("bill_title_full_name");
-        billWithdrawMode = integer("bill_withdraw_mode");
-        outOfTownClearingHouse = bool("out_of_town_clearing_house");
-        remark = value("remark");
-        valueAddedCenterSendInvoiceFlag = bool("value_added_center_send_invoice_flag");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        accountNo = value("account_no");
-        accountName = value("account_name");
-        bankInfoApplicationType = value("bank_info_application_type");
-        bankStatus = value("bank_status");
-        finInstitutionNo = value("fin_institution_no");
-        finInstitutionFullName = value("fin_institution_full_name");
-        finInstitutionName = value("fin_institution_name");
-        isMain = bool("is_main");
-        bankInfoRemark = value("bank_info_remark");
-        seq = integer("seq");
-        remitNoticeMode = integer("remit_notice_mode");
-        noticeIdentifyNo = value("notice_identify_no");
-        noticeIdentifyType = integer("notice_identify_type");
-        email = value("email");
-        faxNo = value("fax_no");
-        bankInfoUdf001 = decimal("bank_info_udf001");
-        bankInfoUdf002 = decimal("bank_info_udf002");
-        bankInfoUdf003 = decimal("bank_info_udf003");
-        bankInfoUdf011 = decimal("bank_info_udf011");
-        bankInfoUdf012 = decimal("bank_info_udf012");
-        bankInfoUdf013 = decimal("bank_info_udf013");
-        bankInfoUdf021 = value("bank_info_udf021");
-        bankInfoUdf022 = value("bank_info_udf022");
-        bankInfoUdf023 = value("bank_info_udf023");
-        bankInfoUdf024 = value("bank_info_udf024");
-        bankInfoUdf025 = value("bank_info_udf025");
-        bankInfoUdf026 = value("bank_info_udf026");
-        bankInfoUdf041 = value("bank_info_udf041");
-        bankInfoUdf042 = value("bank_info_udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -306,10 +120,10 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     public JsonNode getApplicationType() { return applicationType.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取变更日期（change_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeDate() { return changeDate.deepCopy(); }
+    public String getChangeDate() { return changeDate; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
@@ -326,12 +140,6 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     /** 读取供应商群组名称（supplier_group_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierGroupName() { return supplierGroupName.deepCopy(); }
 
-    /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
-
-    /** 读取货币名称（currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyName() { return currencyName.deepCopy(); }
-
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
@@ -344,186 +152,6 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     /** 读取供应商状态（supplier_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierStatus() { return supplierStatus.deepCopy(); }
 
-    /** 读取发票种类编号（invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceTypeNo() { return invoiceTypeNo.deepCopy(); }
-
-    /** 读取发票种类名称（invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceTypeName() { return invoiceTypeName.deepCopy(); }
-
-    /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
-
-    /** 读取结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
-
-    /** 读取会计分类编号（accounting_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingClassificationNo() { return accountingClassificationNo.deepCopy(); }
-
-    /** 读取会计分类名称（accounting_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingClassificationName() { return accountingClassificationName.deepCopy(); }
-
-    /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
-
-    /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
-
-    /** 读取付款业务员编号（payment_salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentSalesmanNo() { return paymentSalesmanNo.deepCopy(); }
-
-    /** 读取付款业务员姓名（payment_salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentSalesmanName() { return paymentSalesmanName.deepCopy(); }
-
-    /** 读取买方开立折让单标识（buyer_issue_credit_note_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getBuyerIssueCreditNoteFlag() { return buyerIssueCreditNoteFlag; }
-
-    /** 读取手续费负担方式（handle_fee_burden_mode）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getHandleFeeBurdenMode() { return handleFeeBurdenMode; }
-
-    /** 读取票据抬头全称（bill_title_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBillTitleFullName() { return billTitleFullName.deepCopy(); }
-
-    /** 读取票据寄领方式（bill_withdraw_mode）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBillWithdrawMode() { return billWithdrawMode; }
-
-    /** 读取外埠交换所（out_of_town_clearing_house）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getOutOfTownClearingHouse() { return outOfTownClearingHouse; }
-
-    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取加值中心寄送发票标识（value_added_center_send_invoice_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getValueAddedCenterSendInvoiceFlag() { return valueAddedCenterSendInvoiceFlag; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取账号（account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountNo() { return accountNo.deepCopy(); }
-
-    /** 读取户名（account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountName() { return accountName.deepCopy(); }
-
-    /** 读取申请类型（bank_info_application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoApplicationType() { return bankInfoApplicationType.deepCopy(); }
-
-    /** 读取银行状态（bank_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankStatus() { return bankStatus.deepCopy(); }
-
-    /** 读取金融机构编号（fin_institution_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinInstitutionNo() { return finInstitutionNo.deepCopy(); }
-
-    /** 读取金融机构全称（fin_institution_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinInstitutionFullName() { return finInstitutionFullName.deepCopy(); }
-
-    /** 读取金融机构简称（fin_institution_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinInstitutionName() { return finInstitutionName.deepCopy(); }
-
-    /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsMain() { return isMain; }
-
-    /** 读取备注（bank_info_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoRemark() { return bankInfoRemark.deepCopy(); }
-
-    /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取汇款通知方式（remit_notice_mode）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getRemitNoticeMode() { return remitNoticeMode; }
-
-    /** 读取通知识别编号（notice_identify_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoticeIdentifyNo() { return noticeIdentifyNo.deepCopy(); }
-
-    /** 读取通知识别类型（notice_identify_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getNoticeIdentifyType() { return noticeIdentifyType; }
-
-    /** 读取通知电子邮件（email）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmail() { return email.deepCopy(); }
-
-    /** 读取通知传真号（fax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFaxNo() { return faxNo.deepCopy(); }
-
-    /** 读取自定义字段0（bank_info_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankInfoUdf001() { return bankInfoUdf001; }
-
-    /** 读取自定义字段1（bank_info_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankInfoUdf002() { return bankInfoUdf002; }
-
-    /** 读取自定义字段2（bank_info_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankInfoUdf003() { return bankInfoUdf003; }
-
-    /** 读取自定义字段3（bank_info_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankInfoUdf011() { return bankInfoUdf011; }
-
-    /** 读取自定义字段4（bank_info_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankInfoUdf012() { return bankInfoUdf012; }
-
-    /** 读取自定义字段5（bank_info_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBankInfoUdf013() { return bankInfoUdf013; }
-
-    /** 读取自定义字段6（bank_info_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf021() { return bankInfoUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（bank_info_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf022() { return bankInfoUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（bank_info_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf023() { return bankInfoUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（bank_info_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf024() { return bankInfoUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（bank_info_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf025() { return bankInfoUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（bank_info_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf026() { return bankInfoUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（bank_info_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf041() { return bankInfoUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（bank_info_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankInfoUdf042() { return bankInfoUdf042.deepCopy(); }
-
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -531,7 +159,7 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -540,7 +168,7 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -549,7 +177,7 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -558,6 +186,6 @@ public final class ApplySupplierFiQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

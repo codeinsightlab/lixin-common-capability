@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_CONSIGN服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_CONSIGN")
@@ -18,21 +20,37 @@ public final class ConsignGateway extends E10Gateway {
     public ConsignGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 创建维护寄售关系。分组OAPI_SD；类型OAPI_SD_CONSIGN；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Create",
             serviceName = "e10.oapi.consign.data.create", description = "创建维护寄售关系")
-    public E10OperationBusinessResponse<ConsignContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.consign.data.create", request, ConsignContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ConsignCreateResponseData> create(ConsignCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建维护寄售关系。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Create",
+            serviceName = "e10.oapi.consign.data.create", description = "创建维护寄售关系")
+    public E10OperationBusinessResponse<ConsignCreateResponseData> create(List<ConsignCreateRequest> requests) {
+        return executeExchange("e10.oapi.consign.data.create", "Create_0001", "datas",
+                ConsignCreateRequest.class, requests, ConsignCreateResponseData::from);
     }
 
     /** 更新维护寄售关系。分组OAPI_SD；类型OAPI_SD_CONSIGN；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Update",
             serviceName = "e10.oapi.consign.data.update", description = "更新维护寄售关系")
-    public E10OperationBusinessResponse<ConsignContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.consign.data.update", request, ConsignContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<ConsignUpdateResponseData> update(ConsignUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新维护寄售关系。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Update",
+            serviceName = "e10.oapi.consign.data.update", description = "更新维护寄售关系")
+    public E10OperationBusinessResponse<ConsignUpdateResponseData> update(List<ConsignUpdateRequest> requests) {
+        return executeExchange("e10.oapi.consign.data.update", "Update_0001", "datas",
+                ConsignUpdateRequest.class, requests, ConsignUpdateResponseData::from);
     }
 
     /** 查询维护寄售关系。分组OAPI_SD；类型OAPI_SD_CONSIGN；操作Query。
@@ -45,30 +63,54 @@ public final class ConsignGateway extends E10Gateway {
     }
 
     /** 失效维护寄售关系。分组OAPI_SD；类型OAPI_SD_CONSIGN；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "UnAvailable",
             serviceName = "e10.oapi.consign.data.unavailable", description = "失效维护寄售关系")
-    public E10OperationBusinessResponse<ConsignContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.data.unavailable", request, ConsignContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ConsignUnAvailableResponseData> unAvailable(ConsignUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效维护寄售关系。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "UnAvailable",
+            serviceName = "e10.oapi.consign.data.unavailable", description = "失效维护寄售关系")
+    public E10OperationBusinessResponse<ConsignUnAvailableResponseData> unAvailable(List<ConsignUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.consign.data.unavailable", "UnAvailable_0001", "data_keys",
+                ConsignUnAvailableRequest.class, requests, ConsignUnAvailableResponseData::from);
     }
 
     /** 生效维护寄售关系。分组OAPI_SD；类型OAPI_SD_CONSIGN；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Available",
             serviceName = "e10.oapi.consign.data.available", description = "生效维护寄售关系")
-    public E10OperationBusinessResponse<ConsignContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.data.available", request, ConsignContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ConsignAvailableResponseData> available(ConsignAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效维护寄售关系。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Available",
+            serviceName = "e10.oapi.consign.data.available", description = "生效维护寄售关系")
+    public E10OperationBusinessResponse<ConsignAvailableResponseData> available(List<ConsignAvailableRequest> requests) {
+        return executeExchange("e10.oapi.consign.data.available", "Available_0001", "data_keys",
+                ConsignAvailableRequest.class, requests, ConsignAvailableResponseData::from);
     }
 
     /** 删除维护寄售关系。分组OAPI_SD；类型OAPI_SD_CONSIGN；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Delete",
             serviceName = "e10.oapi.consign.data.delete", description = "删除维护寄售关系")
-    public E10OperationBusinessResponse<ConsignContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.data.delete", request, ConsignContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ConsignDeleteResponseData> delete(ConsignDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除维护寄售关系。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN", operation = "Delete",
+            serviceName = "e10.oapi.consign.data.delete", description = "删除维护寄售关系")
+    public E10OperationBusinessResponse<ConsignDeleteResponseData> delete(List<ConsignDeleteRequest> requests) {
+        return executeExchange("e10.oapi.consign.data.delete", "Delete_0001", "data_keys",
+                ConsignDeleteRequest.class, requests, ConsignDeleteResponseData::from);
     }
 
 }

@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_MO_MO_CHANGE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_MO_MO_CHANGE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoChangeQueryRow extends E10ObservedRecord {
@@ -71,70 +71,6 @@ public final class MoChangeQueryRow extends E10ObservedRecord {
     @JsonProperty("approve_status") private final String approveStatus;
     /** 特征码规格；外部字段item_feature_spec。 */
     @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
-    /** 工单变更明细_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 工单变更明细_变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private final JsonNode changeType;
-    /** 工单变更明细_变更序号；外部字段change_seq。 */
-    @JsonProperty("change_seq") private final BigInteger changeSeq;
-    /** 工单变更明细_材料品号；外部字段wo_change_detail_item_no。 */
-    @JsonProperty("wo_change_detail_item_no") private final JsonNode woChangeDetailItemNo;
-    /** 工单变更明细_材料品名；外部字段wo_change_detail_item_name。 */
-    @JsonProperty("wo_change_detail_item_name") private final JsonNode woChangeDetailItemName;
-    /** 工单变更明细_材料规格；外部字段wo_change_detail_item_spec。 */
-    @JsonProperty("wo_change_detail_item_spec") private final JsonNode woChangeDetailItemSpec;
-    /** 工单变更明细_特征码；外部字段wo_change_detail_item_feature_no。 */
-    @JsonProperty("wo_change_detail_item_feature_no") private final JsonNode woChangeDetailItemFeatureNo;
-    /** 工单变更明细_特征码规格；外部字段wo_change_detail_item_feature_spec。 */
-    @JsonProperty("wo_change_detail_item_feature_spec") private final JsonNode woChangeDetailItemFeatureSpec;
-    /** 工单变更明细_预计用量；外部字段wo_change_detail_plan_qty。 */
-    @JsonProperty("wo_change_detail_plan_qty") private final BigDecimal woChangeDetailPlanQty;
-    /** 工单变更明细_单位编号；外部字段wo_change_detail_unit_no。 */
-    @JsonProperty("wo_change_detail_unit_no") private final JsonNode woChangeDetailUnitNo;
-    /** 工单变更明细_单位名称；外部字段wo_change_detail_unit_name。 */
-    @JsonProperty("wo_change_detail_unit_name") private final JsonNode woChangeDetailUnitName;
-    /** 工单变更明细_预计用量第二数量；外部字段plan_second_qty。 */
-    @JsonProperty("plan_second_qty") private final BigDecimal planSecondQty;
-    /** 工单变更明细_预计领料日；外部字段plan_picking_date。 */
-    @JsonProperty("plan_picking_date") private final JsonNode planPickingDate;
-    /** 工单变更明细_工艺编号；外部字段operation_no。 */
-    @JsonProperty("operation_no") private final JsonNode operationNo;
-    /** 工单变更明细_工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
-    /** 工单变更明细_仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
-    /** 工单变更明细_仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
-    /** 工单变更明细_库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
-    /** 工单变更明细_库位名称；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
-    /** 工单变更明细_批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
-    /** 工单变更明细_批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
-    /** 工单变更明细_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 工单变更明细_有效截止日期；外部字段effective_deadline。 */
-    @JsonProperty("effective_deadline") private final JsonNode effectiveDeadline;
-    /** 工单变更明细_被取替代数量；外部字段replaced_qty。 */
-    @JsonProperty("replaced_qty") private final BigDecimal replacedQty;
-    /** 工单变更明细_取替代料；外部字段replaced_data。 */
-    @JsonProperty("replaced_data") private final JsonNode replacedData;
-    /** 工单变更明细_供料方式；外部字段feeding_mode。 */
-    @JsonProperty("feeding_mode") private final JsonNode feedingMode;
-    /** 工单变更明细_超领率；外部字段over_picking_rate。 */
-    @JsonProperty("over_picking_rate") private final BigDecimal overPickingRate;
-    /** 工单变更明细_缺领率；外部字段lack_picking_rate。 */
-    @JsonProperty("lack_picking_rate") private final BigDecimal lackPickingRate;
-    /** 工单变更明细_项目编号；外部字段wo_change_detail_project_no。 */
-    @JsonProperty("wo_change_detail_project_no") private final JsonNode woChangeDetailProjectNo;
-    /** 工单变更明细_项目名称；外部字段wo_change_detail_project_name。 */
-    @JsonProperty("wo_change_detail_project_name") private final JsonNode woChangeDetailProjectName;
-    /** 工单变更明细_上阶主件品号；外部字段upper_level_item_no。 */
-    @JsonProperty("upper_level_item_no") private final JsonNode upperLevelItemNo;
-    /** 工单变更明细_备注；外部字段wo_change_detail_remark。 */
-    @JsonProperty("wo_change_detail_remark") private final JsonNode woChangeDetailRemark;
     /** 项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
@@ -155,78 +91,6 @@ public final class MoChangeQueryRow extends E10ObservedRecord {
     @JsonProperty("production_control_department_no") private final String productionControlDepartmentNo;
     /** 生管部门名称；外部字段production_control_department_name。 */
     @JsonProperty("production_control_department_name") private final String productionControlDepartmentName;
-    /** 入库申请；外部字段stock_in_application。 */
-    @JsonProperty("stock_in_application") private final Boolean stockInApplication;
-    /** 依工序领料；外部字段picking_by_op_seq。 */
-    @JsonProperty("picking_by_op_seq") private final Boolean pickingByOpSeq;
-    /** 批号；外部字段plot_no。 */
-    @JsonProperty("plot_no") private final JsonNode plotNo;
-    /** 预计产量第二数量；外部字段plan_output_second_qty。 */
-    @JsonProperty("plan_output_second_qty") private final BigDecimal planOutputSecondQty;
-    /** 工单变更明细_需领用量；外部字段required_qty。 */
-    @JsonProperty("required_qty") private final BigDecimal requiredQty;
-    /** 工单变更明细_最低用量；外部字段least_required_qty。 */
-    @JsonProperty("least_required_qty") private final BigDecimal leastRequiredQty;
-    /** 工单变更明细_工序；外部字段subop_no。 */
-    @JsonProperty("subop_no") private final JsonNode subopNo;
-    /** 工单变更明细_插件位置；外部字段plug_position。 */
-    @JsonProperty("plug_position") private final JsonNode plugPosition;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 自定义字段0；外部字段wo_change_detail_udf001。 */
-    @JsonProperty("wo_change_detail_udf001") private final BigDecimal woChangeDetailUdf001;
-    /** 自定义字段1；外部字段wo_change_detail_udf002。 */
-    @JsonProperty("wo_change_detail_udf002") private final BigDecimal woChangeDetailUdf002;
-    /** 自定义字段2；外部字段wo_change_detail_udf003。 */
-    @JsonProperty("wo_change_detail_udf003") private final BigDecimal woChangeDetailUdf003;
-    /** 自定义字段3；外部字段wo_change_detail_udf011。 */
-    @JsonProperty("wo_change_detail_udf011") private final BigDecimal woChangeDetailUdf011;
-    /** 自定义字段4；外部字段wo_change_detail_udf012。 */
-    @JsonProperty("wo_change_detail_udf012") private final BigDecimal woChangeDetailUdf012;
-    /** 自定义字段5；外部字段wo_change_detail_udf013。 */
-    @JsonProperty("wo_change_detail_udf013") private final BigDecimal woChangeDetailUdf013;
-    /** 自定义字段6；外部字段wo_change_detail_udf021。 */
-    @JsonProperty("wo_change_detail_udf021") private final JsonNode woChangeDetailUdf021;
-    /** 自定义字段7；外部字段wo_change_detail_udf022。 */
-    @JsonProperty("wo_change_detail_udf022") private final JsonNode woChangeDetailUdf022;
-    /** 自定义字段8；外部字段wo_change_detail_udf023。 */
-    @JsonProperty("wo_change_detail_udf023") private final JsonNode woChangeDetailUdf023;
-    /** 自定义字段9；外部字段wo_change_detail_udf024。 */
-    @JsonProperty("wo_change_detail_udf024") private final JsonNode woChangeDetailUdf024;
-    /** 自定义字段10；外部字段wo_change_detail_udf025。 */
-    @JsonProperty("wo_change_detail_udf025") private final JsonNode woChangeDetailUdf025;
-    /** 自定义字段11；外部字段wo_change_detail_udf026。 */
-    @JsonProperty("wo_change_detail_udf026") private final JsonNode woChangeDetailUdf026;
-    /** 自定义字段12；外部字段wo_change_detail_udf041。 */
-    @JsonProperty("wo_change_detail_udf041") private final JsonNode woChangeDetailUdf041;
-    /** 自定义字段13；外部字段wo_change_detail_udf042。 */
-    @JsonProperty("wo_change_detail_udf042") private final JsonNode woChangeDetailUdf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
@@ -286,38 +150,6 @@ public final class MoChangeQueryRow extends E10ObservedRecord {
         motherWoNo = text("mother_wo_no");
         approveStatus = text("approve_status");
         itemFeatureSpec = text("item_feature_spec");
-        seq = integer("seq");
-        changeType = value("change_type");
-        changeSeq = integer("change_seq");
-        woChangeDetailItemNo = value("wo_change_detail_item_no");
-        woChangeDetailItemName = value("wo_change_detail_item_name");
-        woChangeDetailItemSpec = value("wo_change_detail_item_spec");
-        woChangeDetailItemFeatureNo = value("wo_change_detail_item_feature_no");
-        woChangeDetailItemFeatureSpec = value("wo_change_detail_item_feature_spec");
-        woChangeDetailPlanQty = decimal("wo_change_detail_plan_qty");
-        woChangeDetailUnitNo = value("wo_change_detail_unit_no");
-        woChangeDetailUnitName = value("wo_change_detail_unit_name");
-        planSecondQty = decimal("plan_second_qty");
-        planPickingDate = value("plan_picking_date");
-        operationNo = value("operation_no");
-        operationName = value("operation_name");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
-        effectiveDate = value("effective_date");
-        effectiveDeadline = value("effective_deadline");
-        replacedQty = decimal("replaced_qty");
-        replacedData = value("replaced_data");
-        feedingMode = value("feeding_mode");
-        overPickingRate = decimal("over_picking_rate");
-        lackPickingRate = decimal("lack_picking_rate");
-        woChangeDetailProjectNo = value("wo_change_detail_project_no");
-        woChangeDetailProjectName = value("wo_change_detail_project_name");
-        upperLevelItemNo = value("upper_level_item_no");
-        woChangeDetailRemark = value("wo_change_detail_remark");
         projectNo = text("project_no");
         projectName = text("project_name");
         processNo = text("process_no");
@@ -328,42 +160,6 @@ public final class MoChangeQueryRow extends E10ObservedRecord {
         productionControlName = text("production_control_name");
         productionControlDepartmentNo = text("production_control_department_no");
         productionControlDepartmentName = text("production_control_department_name");
-        stockInApplication = bool("stock_in_application");
-        pickingByOpSeq = bool("picking_by_op_seq");
-        plotNo = value("plot_no");
-        planOutputSecondQty = decimal("plan_output_second_qty");
-        requiredQty = decimal("required_qty");
-        leastRequiredQty = decimal("least_required_qty");
-        subopNo = value("subop_no");
-        plugPosition = value("plug_position");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        woChangeDetailUdf001 = decimal("wo_change_detail_udf001");
-        woChangeDetailUdf002 = decimal("wo_change_detail_udf002");
-        woChangeDetailUdf003 = decimal("wo_change_detail_udf003");
-        woChangeDetailUdf011 = decimal("wo_change_detail_udf011");
-        woChangeDetailUdf012 = decimal("wo_change_detail_udf012");
-        woChangeDetailUdf013 = decimal("wo_change_detail_udf013");
-        woChangeDetailUdf021 = value("wo_change_detail_udf021");
-        woChangeDetailUdf022 = value("wo_change_detail_udf022");
-        woChangeDetailUdf023 = value("wo_change_detail_udf023");
-        woChangeDetailUdf024 = value("wo_change_detail_udf024");
-        woChangeDetailUdf025 = value("wo_change_detail_udf025");
-        woChangeDetailUdf026 = value("wo_change_detail_udf026");
-        woChangeDetailUdf041 = value("wo_change_detail_udf041");
-        woChangeDetailUdf042 = value("wo_change_detail_udf042");
         approverNo = text("approver_no");
         approverName = text("approver_name");
         approveDate = text("approve_date");
@@ -473,102 +269,6 @@ public final class MoChangeQueryRow extends E10ObservedRecord {
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
     public String getItemFeatureSpec() { return itemFeatureSpec; }
 
-    /** 读取工单变更明细_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取工单变更明细_变更类型（change_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeType() { return changeType.deepCopy(); }
-
-    /** 读取工单变更明细_变更序号（change_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getChangeSeq() { return changeSeq; }
-
-    /** 读取工单变更明细_材料品号（wo_change_detail_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailItemNo() { return woChangeDetailItemNo.deepCopy(); }
-
-    /** 读取工单变更明细_材料品名（wo_change_detail_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailItemName() { return woChangeDetailItemName.deepCopy(); }
-
-    /** 读取工单变更明细_材料规格（wo_change_detail_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailItemSpec() { return woChangeDetailItemSpec.deepCopy(); }
-
-    /** 读取工单变更明细_特征码（wo_change_detail_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailItemFeatureNo() { return woChangeDetailItemFeatureNo.deepCopy(); }
-
-    /** 读取工单变更明细_特征码规格（wo_change_detail_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailItemFeatureSpec() { return woChangeDetailItemFeatureSpec.deepCopy(); }
-
-    /** 读取工单变更明细_预计用量（wo_change_detail_plan_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailPlanQty() { return woChangeDetailPlanQty; }
-
-    /** 读取工单变更明细_单位编号（wo_change_detail_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUnitNo() { return woChangeDetailUnitNo.deepCopy(); }
-
-    /** 读取工单变更明细_单位名称（wo_change_detail_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUnitName() { return woChangeDetailUnitName.deepCopy(); }
-
-    /** 读取工单变更明细_预计用量第二数量（plan_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanSecondQty() { return planSecondQty; }
-
-    /** 读取工单变更明细_预计领料日（plan_picking_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanPickingDate() { return planPickingDate.deepCopy(); }
-
-    /** 读取工单变更明细_工艺编号（operation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationNo() { return operationNo.deepCopy(); }
-
-    /** 读取工单变更明细_工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
-
-    /** 读取工单变更明细_仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
-
-    /** 读取工单变更明细_仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
-
-    /** 读取工单变更明细_库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
-
-    /** 读取工单变更明细_库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
-
-    /** 读取工单变更明细_批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
-
-    /** 读取工单变更明细_批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
-
-    /** 读取工单变更明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取工单变更明细_有效截止日期（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
-
-    /** 读取工单变更明细_被取替代数量（replaced_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReplacedQty() { return replacedQty; }
-
-    /** 读取工单变更明细_取替代料（replaced_data）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReplacedData() { return replacedData.deepCopy(); }
-
-    /** 读取工单变更明细_供料方式（feeding_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeedingMode() { return feedingMode.deepCopy(); }
-
-    /** 读取工单变更明细_超领率（over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOverPickingRate() { return overPickingRate; }
-
-    /** 读取工单变更明细_缺领率（lack_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLackPickingRate() { return lackPickingRate; }
-
-    /** 读取工单变更明细_项目编号（wo_change_detail_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailProjectNo() { return woChangeDetailProjectNo.deepCopy(); }
-
-    /** 读取工单变更明细_项目名称（wo_change_detail_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailProjectName() { return woChangeDetailProjectName.deepCopy(); }
-
-    /** 读取工单变更明细_上阶主件品号（upper_level_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUpperLevelItemNo() { return upperLevelItemNo.deepCopy(); }
-
-    /** 读取工单变更明细_备注（wo_change_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailRemark() { return woChangeDetailRemark.deepCopy(); }
-
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProjectNo() { return projectNo; }
 
@@ -598,114 +298,6 @@ public final class MoChangeQueryRow extends E10ObservedRecord {
 
     /** 读取生管部门名称（production_control_department_name）；缺失/null和未知字段可由getSource区分。 */
     public String getProductionControlDepartmentName() { return productionControlDepartmentName; }
-
-    /** 读取入库申请（stock_in_application）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getStockInApplication() { return stockInApplication; }
-
-    /** 读取依工序领料（picking_by_op_seq）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getPickingByOpSeq() { return pickingByOpSeq; }
-
-    /** 读取批号（plot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlotNo() { return plotNo.deepCopy(); }
-
-    /** 读取预计产量第二数量（plan_output_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanOutputSecondQty() { return planOutputSecondQty; }
-
-    /** 读取工单变更明细_需领用量（required_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequiredQty() { return requiredQty; }
-
-    /** 读取工单变更明细_最低用量（least_required_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLeastRequiredQty() { return leastRequiredQty; }
-
-    /** 读取工单变更明细_工序（subop_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubopNo() { return subopNo.deepCopy(); }
-
-    /** 读取工单变更明细_插件位置（plug_position）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlugPosition() { return plugPosition.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取自定义字段0（wo_change_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailUdf001() { return woChangeDetailUdf001; }
-
-    /** 读取自定义字段1（wo_change_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailUdf002() { return woChangeDetailUdf002; }
-
-    /** 读取自定义字段2（wo_change_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailUdf003() { return woChangeDetailUdf003; }
-
-    /** 读取自定义字段3（wo_change_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailUdf011() { return woChangeDetailUdf011; }
-
-    /** 读取自定义字段4（wo_change_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailUdf012() { return woChangeDetailUdf012; }
-
-    /** 读取自定义字段5（wo_change_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoChangeDetailUdf013() { return woChangeDetailUdf013; }
-
-    /** 读取自定义字段6（wo_change_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf021() { return woChangeDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（wo_change_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf022() { return woChangeDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（wo_change_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf023() { return woChangeDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（wo_change_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf024() { return woChangeDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（wo_change_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf025() { return woChangeDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（wo_change_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf026() { return woChangeDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（wo_change_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf041() { return woChangeDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（wo_change_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoChangeDetailUdf042() { return woChangeDetailUdf042.deepCopy(); }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverNo() { return approverNo; }

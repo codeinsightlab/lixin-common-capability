@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_SUPPLY_SYNERGY服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY")
@@ -18,12 +20,20 @@ public final class SupplySynergyGateway extends E10Gateway {
     public SupplySynergyGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 读取供应协同关系信息。分组OAPI_PO；类型OAPI_PO_SUPPLY_SYNERGY；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "Read",
             serviceName = "e10.oapi.po.supply.synergy.data.read.get", description = "读取供应协同关系信息")
-    public E10OperationBusinessResponse<SupplySynergyContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.supply.synergy.data.read.get", request, SupplySynergyContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SupplySynergyReadResponseData> read(SupplySynergyReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取供应协同关系信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "Read",
+            serviceName = "e10.oapi.po.supply.synergy.data.read.get", description = "读取供应协同关系信息")
+    public E10OperationBusinessResponse<SupplySynergyReadResponseData> read(List<SupplySynergyReadRequest> requests) {
+        return executeExchange("e10.oapi.po.supply.synergy.data.read.get", "Read_0001", "data_keys",
+                SupplySynergyReadRequest.class, requests, SupplySynergyReadResponseData::from);
     }
 
     /** 查询供应协同关系信息。分组OAPI_PO；类型OAPI_PO_SUPPLY_SYNERGY；操作Query。
@@ -36,30 +46,54 @@ public final class SupplySynergyGateway extends E10Gateway {
     }
 
     /** 删除供应协同关系信息。分组OAPI_PO；类型OAPI_PO_SUPPLY_SYNERGY；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "Delete",
             serviceName = "e10.oapi.po.supply.synergy.data.delete", description = "删除供应协同关系信息")
-    public E10OperationBusinessResponse<SupplySynergyContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.supply.synergy.data.delete", request, SupplySynergyContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SupplySynergyDeleteResponseData> delete(SupplySynergyDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除供应协同关系信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "Delete",
+            serviceName = "e10.oapi.po.supply.synergy.data.delete", description = "删除供应协同关系信息")
+    public E10OperationBusinessResponse<SupplySynergyDeleteResponseData> delete(List<SupplySynergyDeleteRequest> requests) {
+        return executeExchange("e10.oapi.po.supply.synergy.data.delete", "Delete_0001", "data_keys",
+                SupplySynergyDeleteRequest.class, requests, SupplySynergyDeleteResponseData::from);
     }
 
     /** 生效供应协同关系信息。分组OAPI_PO；类型OAPI_PO_SUPPLY_SYNERGY；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "Available",
             serviceName = "e10.oapi.po.supply.synergy.data.available", description = "生效供应协同关系信息")
-    public E10OperationBusinessResponse<SupplySynergyContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.supply.synergy.data.available", request, SupplySynergyContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<SupplySynergyAvailableResponseData> available(SupplySynergyAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效供应协同关系信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "Available",
+            serviceName = "e10.oapi.po.supply.synergy.data.available", description = "生效供应协同关系信息")
+    public E10OperationBusinessResponse<SupplySynergyAvailableResponseData> available(List<SupplySynergyAvailableRequest> requests) {
+        return executeExchange("e10.oapi.po.supply.synergy.data.available", "Available_0001", "data_keys",
+                SupplySynergyAvailableRequest.class, requests, SupplySynergyAvailableResponseData::from);
     }
 
     /** 失效供应协同关系信息。分组OAPI_PO；类型OAPI_PO_SUPPLY_SYNERGY；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "UnAvailable",
             serviceName = "e10.oapi.po.supply.synergy.data.unavailable", description = "失效供应协同关系信息")
-    public E10OperationBusinessResponse<SupplySynergyContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.supply.synergy.data.unavailable", request, SupplySynergyContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<SupplySynergyUnAvailableResponseData> unAvailable(SupplySynergyUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效供应协同关系信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLY_SYNERGY", operation = "UnAvailable",
+            serviceName = "e10.oapi.po.supply.synergy.data.unavailable", description = "失效供应协同关系信息")
+    public E10OperationBusinessResponse<SupplySynergyUnAvailableResponseData> unAvailable(List<SupplySynergyUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.po.supply.synergy.data.unavailable", "UnAvailable_0001", "data_keys",
+                SupplySynergyUnAvailableRequest.class, requests, SupplySynergyUnAvailableResponseData::from);
     }
 
 }

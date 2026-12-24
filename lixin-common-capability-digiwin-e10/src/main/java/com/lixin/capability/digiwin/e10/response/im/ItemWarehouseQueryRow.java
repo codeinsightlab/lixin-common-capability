@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM_WAREHOUSE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM_WAREHOUSE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemWarehouseQueryRow extends E10ObservedRecord {
@@ -32,11 +32,11 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     /** 库存数量；外部字段inventory_qty。 */
     @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
     /** 最后出库日；外部字段last_stock_out_date。 */
-    @JsonProperty("last_stock_out_date") private final JsonNode lastStockOutDate;
+    @JsonProperty("last_stock_out_date") private final String lastStockOutDate;
     /** 最后入库日；外部字段last_stock_in_date。 */
-    @JsonProperty("last_stock_in_date") private final JsonNode lastStockInDate;
+    @JsonProperty("last_stock_in_date") private final String lastStockInDate;
     /** 首次入库日；外部字段first_storage_date。 */
-    @JsonProperty("first_storage_date") private final JsonNode firstStorageDate;
+    @JsonProperty("first_storage_date") private final String firstStorageDate;
     /** 补货点；外部字段replenish_point。 */
     @JsonProperty("replenish_point") private final BigDecimal replenishPoint;
     /** 安全存量；外部字段safety_inventory_qty。 */
@@ -61,40 +61,12 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     @JsonProperty("om_company_id") private final JsonNode omCompanyId;
     /** 公司名称；外部字段company_name。 */
     @JsonProperty("company_name") private final JsonNode companyName;
-    /** 自定义字段0；外部字段UDF001。 */
-    @JsonProperty("UDF001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段UDF002。 */
-    @JsonProperty("UDF002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段UDF003。 */
-    @JsonProperty("UDF003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段UDF011。 */
-    @JsonProperty("UDF011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段UDF012。 */
-    @JsonProperty("UDF012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段UDF013。 */
-    @JsonProperty("UDF013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段UDF021。 */
-    @JsonProperty("UDF021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段UDF022。 */
-    @JsonProperty("UDF022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段UDF023。 */
-    @JsonProperty("UDF023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段UDF024。 */
-    @JsonProperty("UDF024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段UDF025。 */
-    @JsonProperty("UDF025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段UDF026。 */
-    @JsonProperty("UDF026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段UDF041。 */
-    @JsonProperty("UDF041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段UDF042。 */
-    @JsonProperty("UDF042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 创建者编号；外部字段create_user_no。 */
@@ -102,19 +74,19 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 库存数量单位名称；外部字段inventory_qty_unit_name。 */
     @JsonProperty("inventory_qty_unit_name") private final JsonNode inventoryQtyUnitName;
     /** 库存数量单位编号；外部字段inventory_qty_unit_no。 */
@@ -156,9 +128,9 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
         latelyStockInStorageSpacesName = value("lately_stock_in_storage_spaces_name");
         economyBatchQty = decimal("economy_batch_qty");
         inventoryQty = decimal("inventory_qty");
-        lastStockOutDate = value("last_stock_out_date");
-        lastStockInDate = value("last_stock_in_date");
-        firstStorageDate = value("first_storage_date");
+        lastStockOutDate = text("last_stock_out_date");
+        lastStockInDate = text("last_stock_in_date");
+        firstStorageDate = text("first_storage_date");
         replenishPoint = decimal("replenish_point");
         safetyInventoryQty = decimal("safety_inventory_qty");
         secondQty = decimal("second_qty");
@@ -171,33 +143,19 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
         highestInventoryQty = decimal("highest_inventory_qty");
         omCompanyId = value("om_company_id");
         companyName = value("company_name");
-        udf001 = decimal("UDF001");
-        udf002 = decimal("UDF002");
-        udf003 = decimal("UDF003");
-        udf011 = decimal("UDF011");
-        udf012 = decimal("UDF012");
-        udf013 = decimal("UDF013");
-        udf021 = value("UDF021");
-        udf022 = value("UDF022");
-        udf023 = value("UDF023");
-        udf024 = value("UDF024");
-        udf025 = value("UDF025");
-        udf026 = value("UDF026");
-        udf041 = value("UDF041");
-        udf042 = value("UDF042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         approveStatus = value("approve_status");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         inventoryQtyUnitName = value("inventory_qty_unit_name");
         inventoryQtyUnitNo = value("inventory_qty_unit_no");
         secondQtyUnitNo = value("second_qty_unit_no");
@@ -249,13 +207,13 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public BigDecimal getInventoryQty() { return inventoryQty; }
 
     /** 读取最后出库日（last_stock_out_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastStockOutDate() { return lastStockOutDate.deepCopy(); }
+    public String getLastStockOutDate() { return lastStockOutDate; }
 
     /** 读取最后入库日（last_stock_in_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastStockInDate() { return lastStockInDate.deepCopy(); }
+    public String getLastStockInDate() { return lastStockInDate; }
 
     /** 读取首次入库日（first_storage_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFirstStorageDate() { return firstStorageDate.deepCopy(); }
+    public String getFirstStorageDate() { return firstStorageDate; }
 
     /** 读取补货点（replenish_point）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getReplenishPoint() { return replenishPoint; }
@@ -293,48 +251,6 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCompanyName() { return companyName.deepCopy(); }
 
-    /** 读取自定义字段0（UDF001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（UDF002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（UDF003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（UDF011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（UDF012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（UDF013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（UDF021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（UDF022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（UDF023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（UDF024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（UDF025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（UDF026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（UDF041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（UDF042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -342,7 +258,7 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
@@ -354,7 +270,7 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -363,7 +279,7 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -372,7 +288,7 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取库存数量单位名称（inventory_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getInventoryQtyUnitName() { return inventoryQtyUnitName.deepCopy(); }

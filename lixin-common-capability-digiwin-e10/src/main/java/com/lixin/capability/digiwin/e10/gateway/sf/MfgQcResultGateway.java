@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sf.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sf.*;
-import com.lixin.capability.digiwin.e10.contract.sf.*;
 
 /** OAPI_SF_MFG_QC_RESULT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SF", type = "OAPI_SF_MFG_QC_RESULT")
@@ -18,21 +20,37 @@ public final class MfgQcResultGateway extends E10Gateway {
     public MfgQcResultGateway(E10OapiClient client) { super(client, "OAPI_SF"); }
 
     /** 审核维护质检业务。分组OAPI_SF；类型OAPI_SF_MFG_QC_RESULT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MFG_QC_RESULT", operation = "Confirm",
             serviceName = "e10.oapi.mfg.qc.result.data.approve", description = "审核维护质检业务")
-    public E10OperationBusinessResponse<MfgQcResultContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.mfg.qc.result.data.approve", request, MfgQcResultContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<MfgQcResultConfirmResponseData> confirm(MfgQcResultConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核维护质检业务。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MFG_QC_RESULT", operation = "Confirm",
+            serviceName = "e10.oapi.mfg.qc.result.data.approve", description = "审核维护质检业务")
+    public E10OperationBusinessResponse<MfgQcResultConfirmResponseData> confirm(List<MfgQcResultConfirmRequest> requests) {
+        return executeExchange("e10.oapi.mfg.qc.result.data.approve", "Confirm_0001", "data_keys",
+                MfgQcResultConfirmRequest.class, requests, MfgQcResultConfirmResponseData::from);
     }
 
     /** 撤销审核维护质检业务。分组OAPI_SF；类型OAPI_SF_MFG_QC_RESULT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MFG_QC_RESULT", operation = "DisConfirm",
             serviceName = "e10.oapi.mfg.qc.result.data.disapprove", description = "撤销审核维护质检业务")
-    public E10OperationBusinessResponse<MfgQcResultContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.mfg.qc.result.data.disapprove", request, MfgQcResultContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<MfgQcResultDisConfirmResponseData> disConfirm(MfgQcResultDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核维护质检业务。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MFG_QC_RESULT", operation = "DisConfirm",
+            serviceName = "e10.oapi.mfg.qc.result.data.disapprove", description = "撤销审核维护质检业务")
+    public E10OperationBusinessResponse<MfgQcResultDisConfirmResponseData> disConfirm(List<MfgQcResultDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.mfg.qc.result.data.disapprove", "DisConfirm_0001", "data_keys",
+                MfgQcResultDisConfirmRequest.class, requests, MfgQcResultDisConfirmResponseData::from);
     }
 
 }

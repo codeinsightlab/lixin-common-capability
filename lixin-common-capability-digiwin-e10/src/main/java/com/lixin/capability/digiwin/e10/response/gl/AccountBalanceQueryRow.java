@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_GL_ACCOUNT_BALANCE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_GL_ACCOUNT_BALANCE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AccountBalanceQueryRow extends E10ObservedRecord {
@@ -56,55 +56,19 @@ public final class AccountBalanceQueryRow extends E10ObservedRecord {
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
-    /** 自定义字段0；外部字段user_defined。 */
-    @JsonProperty("user_defined") private final BigDecimal userDefined;
-    /** 自定义字段1；外部字段user_defined01。 */
-    @JsonProperty("user_defined01") private final BigDecimal userDefined01;
-    /** 自定义字段2；外部字段user_defined02。 */
-    @JsonProperty("user_defined02") private final BigDecimal userDefined02;
-    /** 自定义字段3；外部字段user_defined03。 */
-    @JsonProperty("user_defined03") private final BigDecimal userDefined03;
-    /** 自定义字段4；外部字段user_defined04。 */
-    @JsonProperty("user_defined04") private final BigDecimal userDefined04;
-    /** 自定义字段5；外部字段user_defined05。 */
-    @JsonProperty("user_defined05") private final BigDecimal userDefined05;
-    /** 自定义字段6；外部字段user_defined06。 */
-    @JsonProperty("user_defined06") private final JsonNode userDefined06;
-    /** 自定义字段7；外部字段user_defined07。 */
-    @JsonProperty("user_defined07") private final JsonNode userDefined07;
-    /** 自定义字段8；外部字段user_defined08。 */
-    @JsonProperty("user_defined08") private final JsonNode userDefined08;
-    /** 自定义字段9；外部字段user_defined09。 */
-    @JsonProperty("user_defined09") private final JsonNode userDefined09;
-    /** 自定义字段10；外部字段user_defined10。 */
-    @JsonProperty("user_defined10") private final JsonNode userDefined10;
-    /** 自定义字段11；外部字段user_defined11。 */
-    @JsonProperty("user_defined11") private final JsonNode userDefined11;
-    /** 自定义字段12；外部字段user_defined12。 */
-    @JsonProperty("user_defined12") private final JsonNode userDefined12;
-    /** 自定义字段13；外部字段user_defined13。 */
-    @JsonProperty("user_defined13") private final JsonNode userDefined13;
-    /** 自定义字段14；外部字段user_defined14。 */
-    @JsonProperty("user_defined14") private final JsonNode userDefined14;
-    /** 自定义字段15；外部字段user_defined15。 */
-    @JsonProperty("user_defined15") private final JsonNode userDefined15;
-    /** 自定义字段16；外部字段user_defined16。 */
-    @JsonProperty("user_defined16") private final JsonNode userDefined16;
-    /** 自定义字段17；外部字段user_defined17。 */
-    @JsonProperty("user_defined17") private final JsonNode userDefined17;
+    @JsonProperty("create_date") private final String createDate;
     /** 账簿；外部字段ledger。 */
     @JsonProperty("ledger") private final BigInteger ledger;
 
@@ -132,31 +96,13 @@ public final class AccountBalanceQueryRow extends E10ObservedRecord {
         freeCalculationItem2No = value("free_calculation_item2_no");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
-        userDefined = decimal("user_defined");
-        userDefined01 = decimal("user_defined01");
-        userDefined02 = decimal("user_defined02");
-        userDefined03 = decimal("user_defined03");
-        userDefined04 = decimal("user_defined04");
-        userDefined05 = decimal("user_defined05");
-        userDefined06 = value("user_defined06");
-        userDefined07 = value("user_defined07");
-        userDefined08 = value("user_defined08");
-        userDefined09 = value("user_defined09");
-        userDefined10 = value("user_defined10");
-        userDefined11 = value("user_defined11");
-        userDefined12 = value("user_defined12");
-        userDefined13 = value("user_defined13");
-        userDefined14 = value("user_defined14");
-        userDefined15 = value("user_defined15");
-        userDefined16 = value("user_defined16");
-        userDefined17 = value("user_defined17");
+        createDate = text("create_date");
         ledger = integer("ledger");
     }
 
@@ -231,7 +177,7 @@ public final class AccountBalanceQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -240,7 +186,7 @@ public final class AccountBalanceQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -249,61 +195,7 @@ public final class AccountBalanceQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
-
-    /** 读取自定义字段0（user_defined）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUserDefined() { return userDefined; }
-
-    /** 读取自定义字段1（user_defined01）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUserDefined01() { return userDefined01; }
-
-    /** 读取自定义字段2（user_defined02）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUserDefined02() { return userDefined02; }
-
-    /** 读取自定义字段3（user_defined03）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUserDefined03() { return userDefined03; }
-
-    /** 读取自定义字段4（user_defined04）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUserDefined04() { return userDefined04; }
-
-    /** 读取自定义字段5（user_defined05）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUserDefined05() { return userDefined05; }
-
-    /** 读取自定义字段6（user_defined06）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined06() { return userDefined06.deepCopy(); }
-
-    /** 读取自定义字段7（user_defined07）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined07() { return userDefined07.deepCopy(); }
-
-    /** 读取自定义字段8（user_defined08）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined08() { return userDefined08.deepCopy(); }
-
-    /** 读取自定义字段9（user_defined09）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined09() { return userDefined09.deepCopy(); }
-
-    /** 读取自定义字段10（user_defined10）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined10() { return userDefined10.deepCopy(); }
-
-    /** 读取自定义字段11（user_defined11）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined11() { return userDefined11.deepCopy(); }
-
-    /** 读取自定义字段12（user_defined12）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined12() { return userDefined12.deepCopy(); }
-
-    /** 读取自定义字段13（user_defined13）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined13() { return userDefined13.deepCopy(); }
-
-    /** 读取自定义字段14（user_defined14）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined14() { return userDefined14.deepCopy(); }
-
-    /** 读取自定义字段15（user_defined15）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined15() { return userDefined15.deepCopy(); }
-
-    /** 读取自定义字段16（user_defined16）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined16() { return userDefined16.deepCopy(); }
-
-    /** 读取自定义字段17（user_defined17）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefined17() { return userDefined17.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取账簿（ledger）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getLedger() { return ledger; }

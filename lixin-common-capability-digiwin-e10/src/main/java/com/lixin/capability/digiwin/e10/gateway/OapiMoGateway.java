@@ -7,76 +7,43 @@ import com.lixin.capability.digiwin.e10.gateway.mo.*;
 
 /** OAPI_MO分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiMoGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_MO_ISSUE_RECEIPT。 */
-    private final IssueReceiptGateway issueReceipt;
-    /** Catalog服务类型OAPI_MO_ISSUE_RECEIPT_REQ。 */
-    private final IssueReceiptReqGateway issueReceiptReq;
-    /** Catalog服务类型OAPI_MO_MATERIAL_SHIFT。 */
-    private final MaterialShiftGateway materialShift;
-    /** Catalog服务类型OAPI_MO_MFG_QC_RESULT。 */
-    private final MfgQcResultGateway mfgQcResult;
-    /** Catalog服务类型OAPI_MO_MO。 */
-    private final MoGateway mo;
-    /** Catalog服务类型OAPI_MO_MO_CHANGE。 */
-    private final MoChangeGateway moChange;
-    /** Catalog服务类型OAPI_MO_MO_RECEIPT。 */
-    private final MoReceiptGateway moReceipt;
-    /** Catalog服务类型OAPI_MO_MO_RECEIPT_REQUISTION。 */
-    private final MoReceiptRequistionGateway moReceiptRequistion;
-    /** Catalog服务类型OAPI_MO_MO_RECEIPT_TO_ISSUE。 */
-    private final MoReceiptToIssueGateway moReceiptToIssue;
-    /** Catalog服务类型OAPI_MO_MO_SPLIT。 */
-    private final MoSplitGateway moSplit;
-    /** Catalog服务类型OAPI_MO_SF_DATA_COLLECT。 */
-    private final SfDataCollectGateway sfDataCollect;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiMoGateway(E10OapiClient client) {
         super(client, "OAPI_MO");
-        issueReceipt = new IssueReceiptGateway(client);
-        issueReceiptReq = new IssueReceiptReqGateway(client);
-        materialShift = new MaterialShiftGateway(client);
-        mfgQcResult = new MfgQcResultGateway(client);
-        mo = new MoGateway(client);
-        moChange = new MoChangeGateway(client);
-        moReceipt = new MoReceiptGateway(client);
-        moReceiptRequistion = new MoReceiptRequistionGateway(client);
-        moReceiptToIssue = new MoReceiptToIssueGateway(client);
-        moSplit = new MoSplitGateway(client);
-        sfDataCollect = new SfDataCollectGateway(client);
     }
 
     /** 选择OAPI_MO_ISSUE_RECEIPT，其下按catalog操作组织。 */
-    public IssueReceiptGateway issueReceipt() { return issueReceipt; }
+    public IssueReceiptGateway issueReceipt() { return gateway(IssueReceiptGateway.class); }
 
     /** 选择OAPI_MO_ISSUE_RECEIPT_REQ，其下按catalog操作组织。 */
-    public IssueReceiptReqGateway issueReceiptReq() { return issueReceiptReq; }
+    public IssueReceiptReqGateway issueReceiptReq() { return gateway(IssueReceiptReqGateway.class); }
 
     /** 选择OAPI_MO_MATERIAL_SHIFT，其下按catalog操作组织。 */
-    public MaterialShiftGateway materialShift() { return materialShift; }
+    public MaterialShiftGateway materialShift() { return gateway(MaterialShiftGateway.class); }
 
     /** 选择OAPI_MO_MFG_QC_RESULT，其下按catalog操作组织。 */
-    public MfgQcResultGateway mfgQcResult() { return mfgQcResult; }
+    public MfgQcResultGateway mfgQcResult() { return gateway(MfgQcResultGateway.class); }
 
     /** 选择OAPI_MO_MO，其下按catalog操作组织。 */
-    public MoGateway mo() { return mo; }
+    public MoGateway mo() { return gateway(MoGateway.class); }
 
     /** 选择OAPI_MO_MO_CHANGE，其下按catalog操作组织。 */
-    public MoChangeGateway moChange() { return moChange; }
+    public MoChangeGateway moChange() { return gateway(MoChangeGateway.class); }
 
     /** 选择OAPI_MO_MO_RECEIPT，其下按catalog操作组织。 */
-    public MoReceiptGateway moReceipt() { return moReceipt; }
+    public MoReceiptGateway moReceipt() { return gateway(MoReceiptGateway.class); }
 
     /** 选择OAPI_MO_MO_RECEIPT_REQUISTION，其下按catalog操作组织。 */
-    public MoReceiptRequistionGateway moReceiptRequistion() { return moReceiptRequistion; }
+    public MoReceiptRequistionGateway moReceiptRequistion() { return gateway(MoReceiptRequistionGateway.class); }
 
     /** 选择OAPI_MO_MO_RECEIPT_TO_ISSUE，其下按catalog操作组织。 */
-    public MoReceiptToIssueGateway moReceiptToIssue() { return moReceiptToIssue; }
+    public MoReceiptToIssueGateway moReceiptToIssue() { return gateway(MoReceiptToIssueGateway.class); }
 
     /** 选择OAPI_MO_MO_SPLIT，其下按catalog操作组织。 */
-    public MoSplitGateway moSplit() { return moSplit; }
+    public MoSplitGateway moSplit() { return gateway(MoSplitGateway.class); }
 
     /** 选择OAPI_MO_SF_DATA_COLLECT，其下按catalog操作组织。 */
-    public SfDataCollectGateway sfDataCollect() { return sfDataCollect; }
+    public SfDataCollectGateway sfDataCollect() { return gateway(SfDataCollectGateway.class); }
 
 }

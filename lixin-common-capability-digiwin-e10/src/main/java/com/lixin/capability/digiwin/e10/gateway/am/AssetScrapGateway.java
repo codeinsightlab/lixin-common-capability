@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.am.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.am.*;
-import com.lixin.capability.digiwin.e10.contract.am.*;
 
 /** OAPI_AM_ASSET_SCRAP服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP")
@@ -27,48 +29,88 @@ public final class AssetScrapGateway extends E10Gateway {
     }
 
     /** 读取资产报废单。分组OAPI_AM；类型OAPI_AM_ASSET_SCRAP；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Read",
             serviceName = "e10.oapi.asset.scrap.details.data.read.get", description = "读取资产报废单")
-    public E10OperationBusinessResponse<AssetScrapContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.scrap.details.data.read.get", request, AssetScrapContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<AssetScrapReadResponseData> read(AssetScrapReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取资产报废单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Read",
+            serviceName = "e10.oapi.asset.scrap.details.data.read.get", description = "读取资产报废单")
+    public E10OperationBusinessResponse<AssetScrapReadResponseData> read(List<AssetScrapReadRequest> requests) {
+        return executeExchange("e10.oapi.asset.scrap.details.data.read.get", "Read_0001", "data_keys",
+                AssetScrapReadRequest.class, requests, AssetScrapReadResponseData::from);
     }
 
     /** 删除资产报废单。分组OAPI_AM；类型OAPI_AM_ASSET_SCRAP；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Delete",
             serviceName = "e10.oapi.asset.scrap.data.delete", description = "删除资产报废单")
-    public E10OperationBusinessResponse<AssetScrapContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.scrap.data.delete", request, AssetScrapContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<AssetScrapDeleteResponseData> delete(AssetScrapDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除资产报废单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Delete",
+            serviceName = "e10.oapi.asset.scrap.data.delete", description = "删除资产报废单")
+    public E10OperationBusinessResponse<AssetScrapDeleteResponseData> delete(List<AssetScrapDeleteRequest> requests) {
+        return executeExchange("e10.oapi.asset.scrap.data.delete", "Delete_0001", "data_keys",
+                AssetScrapDeleteRequest.class, requests, AssetScrapDeleteResponseData::from);
     }
 
     /** 审核资产报废单。分组OAPI_AM；类型OAPI_AM_ASSET_SCRAP；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Confirm",
             serviceName = "e10.oapi.asset.scrap.data.approve", description = "审核资产报废单")
-    public E10OperationBusinessResponse<AssetScrapContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.scrap.data.approve", request, AssetScrapContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetScrapConfirmResponseData> confirm(AssetScrapConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核资产报废单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Confirm",
+            serviceName = "e10.oapi.asset.scrap.data.approve", description = "审核资产报废单")
+    public E10OperationBusinessResponse<AssetScrapConfirmResponseData> confirm(List<AssetScrapConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.scrap.data.approve", "Confirm_0001", "data_keys",
+                AssetScrapConfirmRequest.class, requests, AssetScrapConfirmResponseData::from);
     }
 
     /** 撤销审核资产报废单。分组OAPI_AM；类型OAPI_AM_ASSET_SCRAP；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "DisConfirm",
             serviceName = "e10.oapi.asset.scrap.data.disapprove", description = "撤销审核资产报废单")
-    public E10OperationBusinessResponse<AssetScrapContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.scrap.data.disapprove", request, AssetScrapContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetScrapDisConfirmResponseData> disConfirm(AssetScrapDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核资产报废单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "DisConfirm",
+            serviceName = "e10.oapi.asset.scrap.data.disapprove", description = "撤销审核资产报废单")
+    public E10OperationBusinessResponse<AssetScrapDisConfirmResponseData> disConfirm(List<AssetScrapDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.scrap.data.disapprove", "DisConfirm_0001", "data_keys",
+                AssetScrapDisConfirmRequest.class, requests, AssetScrapDisConfirmResponseData::from);
     }
 
     /** 作废资产报废单。分组OAPI_AM；类型OAPI_AM_ASSET_SCRAP；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Void",
             serviceName = "e10.oapi.asset.scrap.data.invalid", description = "作废资产报废单")
-    public E10OperationBusinessResponse<AssetScrapContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.scrap.data.invalid", request, AssetScrapContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<AssetScrapVoidResponseData> voidOperation(AssetScrapVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废资产报废单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SCRAP", operation = "Void",
+            serviceName = "e10.oapi.asset.scrap.data.invalid", description = "作废资产报废单")
+    public E10OperationBusinessResponse<AssetScrapVoidResponseData> voidOperation(List<AssetScrapVoidRequest> requests) {
+        return executeExchange("e10.oapi.asset.scrap.data.invalid", "Void_0001", "data_keys",
+                AssetScrapVoidRequest.class, requests, AssetScrapVoidResponseData::from);
     }
 
 }

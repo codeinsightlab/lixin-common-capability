@@ -51,8 +51,8 @@ class E10GatewayResultTest {
                 declared.add(property.value());
             }
         }
-        assertTrue(declared.containsAll(aliases), "DCXML includes additional confirmed columns");
-        assertEquals(67, declared.size());
+        assertEquals(52, aliases.size());
+        assertEquals(aliases, declared);
         assertEquals("fixture中文", item.getProductLifeCycleName());
         assertEquals("fixture中文", item.getSysMainId());
         assertEquals(Boolean.FALSE, item.getIsInventory());
@@ -71,12 +71,12 @@ class E10GatewayResultTest {
         assertTrue(item.getSource().path("extra").path("nested").get(1).isNull());
         assertEquals("2020-01-01 01:02:03", item.getApproveDate());
         local(200, envelope("0", "{\"rows\":[{\"item_no\":\"fixture\"}],\"unknown\":null}"), client -> {
-            E10QueryBusinessResponse<E10Item> response = new OapiImGateway(client).item().query(new E10QueryRequest());
-            assertTrue(response.isSuccess());
+            E10QueryBusinessResponse<E10Item> response = new OapiImGateway(client).item().query(E10QueryRequest.builder().build());
+            assertEquals("0", response.getExecution().getCode());
             assertEquals(1, response.getRows().size());
             assertThrows(UnsupportedOperationException.class, () -> response.getRows().clear());
-            assertTrue(response.getParameter().path("unknown").isNull());
-            assertEquals(response.getTransportResponse().getRawResponse(), response.getRawResponse());
+            assertTrue(response.getMetadata().path("unknown").isNull());
+            assertEquals(200, response.getHttpStatus());
         });
     }
 
@@ -87,7 +87,7 @@ class E10GatewayResultTest {
             String raw = envelope("0", parameter);
             local(200, raw, client -> {
                 E10Exception e = assertThrows(E10Exception.class,
-                        () -> new OapiImGateway(client).item().query(new E10QueryRequest()));
+                        () -> new OapiImGateway(client).item().query(E10QueryRequest.builder().build()));
                 assertEquals(E10Exception.Reason.PROTOCOL, e.getReason());
                 assertEquals(E10Exception.Outcome.RESPONSE_RECEIVED, e.getOutcome());
                 assertEquals(Integer.valueOf(200), e.getHttpStatus());
@@ -105,7 +105,7 @@ class E10GatewayResultTest {
             String raw = envelope(code, parameter);
             local(200, raw, client -> {
                 E10Exception e = assertThrows(E10Exception.class,
-                        () -> new OapiMoGateway(client).mo().query(new E10QueryRequest()));
+                        () -> new OapiMoGateway(client).mo().query(E10QueryRequest.builder().build()));
                 assertEquals("0".equals(code) ? E10Exception.Reason.RESULT_ERROR : E10Exception.Reason.EXECUTION, e.getReason());
                 assertEquals(E10Response.ItemStatus.PARTIAL_SUCCESS, e.getResponse().getItemStatus());
                 assertEquals("0".equals(code) ? E10Response.ExecutionStatus.SUCCESS : E10Response.ExecutionStatus.FAILURE,
@@ -121,7 +121,7 @@ class E10GatewayResultTest {
     @Test void moGatewayPreservesHttpErrorPriority() {
         local(503, "not json", client -> {
             E10Exception e = assertThrows(E10Exception.class,
-                    () -> new OapiMoGateway(client).moReceipt().query(new E10QueryRequest()));
+                    () -> new OapiMoGateway(client).moReceipt().query(E10QueryRequest.builder().build()));
             assertEquals(E10Exception.Reason.HTTP_STATUS, e.getReason());
             assertEquals(Integer.valueOf(503), e.getHttpStatus());
             assertEquals("not json", e.getRawResponse());

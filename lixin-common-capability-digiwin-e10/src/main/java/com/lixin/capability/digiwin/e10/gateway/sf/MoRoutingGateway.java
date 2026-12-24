@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sf.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sf.*;
-import com.lixin.capability.digiwin.e10.contract.sf.*;
 
 /** OAPI_SF_MO_ROUTING服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SF", type = "OAPI_SF_MO_ROUTING")
@@ -27,21 +29,37 @@ public final class MoRoutingGateway extends E10Gateway {
     }
 
     /** 读取工单工艺信息。分组OAPI_SF；类型OAPI_SF_MO_ROUTING；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MO_ROUTING", operation = "Read",
             serviceName = "e10.oapi.wo.routing.details.data.read.get", description = "读取工单工艺信息")
-    public E10OperationBusinessResponse<MoRoutingContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.routing.details.data.read.get", request, MoRoutingContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MoRoutingReadResponseData> read(MoRoutingReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工单工艺信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MO_ROUTING", operation = "Read",
+            serviceName = "e10.oapi.wo.routing.details.data.read.get", description = "读取工单工艺信息")
+    public E10OperationBusinessResponse<MoRoutingReadResponseData> read(List<MoRoutingReadRequest> requests) {
+        return executeExchange("e10.oapi.wo.routing.details.data.read.get", "Read_0001", "data_keys",
+                MoRoutingReadRequest.class, requests, MoRoutingReadResponseData::from);
     }
 
     /** 更新工单工艺信息。分组OAPI_SF；类型OAPI_SF_MO_ROUTING；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MO_ROUTING", operation = "Update",
             serviceName = "e10.oapi.wo.routing.data.update", description = "更新工单工艺信息")
-    public E10OperationBusinessResponse<MoRoutingContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.wo.routing.data.update", request, MoRoutingContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<MoRoutingUpdateResponseData> update(MoRoutingUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新工单工艺信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_MO_ROUTING", operation = "Update",
+            serviceName = "e10.oapi.wo.routing.data.update", description = "更新工单工艺信息")
+    public E10OperationBusinessResponse<MoRoutingUpdateResponseData> update(List<MoRoutingUpdateRequest> requests) {
+        return executeExchange("e10.oapi.wo.routing.data.update", "Update_0001", "datas",
+                MoRoutingUpdateRequest.class, requests, MoRoutingUpdateResponseData::from);
     }
 
 }

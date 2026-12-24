@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_REQUISITION Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_REQUISITION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class RequisitionQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 请购日期；外部字段requisition_date。 */
-    @JsonProperty("requisition_date") private final JsonNode requisitionDate;
+    @JsonProperty("requisition_date") private final String requisitionDate;
     /** 申请人；外部字段employee_name。 */
     @JsonProperty("employee_name") private final JsonNode employeeName;
     /** 部门；外部字段department_name。 */
@@ -41,298 +41,30 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     @JsonProperty("department_no") private final JsonNode departmentNo;
     /** 申请人编号；外部字段employee_no。 */
     @JsonProperty("employee_no") private final JsonNode employeeNo;
-    /** 请购明细_序号；外部字段requisition_detail_seq_no。 */
-    @JsonProperty("requisition_detail_seq_no") private final BigInteger requisitionDetailSeqNo;
-    /** 请购明细_品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 请购明细_品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 请购明细_规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
-    /** 请购明细_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 请购明细_特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 请购明细_请购数量；外部字段requisition_qty。 */
-    @JsonProperty("requisition_qty") private final BigDecimal requisitionQty;
-    /** 请购明细_请购单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
-    /** 请购明细_请购单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 请购明细_需求日期；外部字段requisitions_detail_demand_date。 */
-    @JsonProperty("requisitions_detail_demand_date") private final JsonNode requisitionsDetailDemandDate;
-    /** 请购明细_紧急；外部字段urgency。 */
-    @JsonProperty("urgency") private final Boolean urgency;
-    /** 请购明细_采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
-    /** 请购明细_采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
-    /** 请购明细_已采购数量；外部字段purchased_qty。 */
-    @JsonProperty("purchased_qty") private final BigDecimal purchasedQty;
-    /** 请购明细_已分配数量；外部字段dispatched_qty。 */
-    @JsonProperty("dispatched_qty") private final BigDecimal dispatchedQty;
-    /** 请购明细_分配状态；外部字段dispatch_status。 */
-    @JsonProperty("dispatch_status") private final JsonNode dispatchStatus;
-    /** 请购明细_参考供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
-    /** 请购明细_参考供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
-    /** 请购明细_认可文号；外部字段requisition_detail_certificate_no。 */
-    @JsonProperty("requisition_detail_certificate_no") private final JsonNode requisitionDetailCertificateNo;
-    /** 请购明细_品牌信息；外部字段requisition_detail_manufacturer_data。 */
-    @JsonProperty("requisition_detail_manufacturer_data") private final JsonNode requisitionDetailManufacturerData;
-    /** 请购明细_仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
-    /** 请购明细_仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
-    /** 请购明细_第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 请购明细_第二单位编号；外部字段second_unit_no。 */
-    @JsonProperty("second_unit_no") private final JsonNode secondUnitNo;
-    /** 请购明细_第二单位名称；外部字段second_unit_name。 */
-    @JsonProperty("second_unit_name") private final JsonNode secondUnitName;
-    /** 请购明细_备注；外部字段requisitions_detail_remark。 */
-    @JsonProperty("requisitions_detail_remark") private final JsonNode requisitionsDetailRemark;
-    /** 分配信息_次序号；外部字段requisitions_dispatch_info_seq_no。 */
-    @JsonProperty("requisitions_dispatch_info_seq_no") private final BigInteger requisitionsDispatchInfoSeqNo;
-    /** 分配信息_供应商编号；外部字段requisitions_dispatch_info_supplier_no。 */
-    @JsonProperty("requisitions_dispatch_info_supplier_no") private final JsonNode requisitionsDispatchInfoSupplierNo;
-    /** 分配信息_供应商名称；外部字段requisitions_dispatch_info_supplier_name。 */
-    @JsonProperty("requisitions_dispatch_info_supplier_name") private final JsonNode requisitionsDispatchInfoSupplierName;
-    /** 分配信息_结算公司编号；外部字段company_no。 */
-    @JsonProperty("company_no") private final JsonNode companyNo;
-    /** 分配信息_结算公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
-    /** 分配信息_协同关系编号；外部字段teamwork_no。 */
-    @JsonProperty("teamwork_no") private final JsonNode teamworkNo;
-    /** 分配信息_协同关系名称；外部字段teamwork_name。 */
-    @JsonProperty("teamwork_name") private final JsonNode teamworkName;
-    /** 分配信息_币种编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
-    /** 分配信息_含税；外部字段tax_included。 */
-    @JsonProperty("tax_included") private final Boolean taxIncluded;
-    /** 分配信息_分配数量；外部字段dispatched_apply_qty。 */
-    @JsonProperty("dispatched_apply_qty") private final BigDecimal dispatchedApplyQty;
-    /** 分配信息_采购单位编号；外部字段dispatched_business_unit_no。 */
-    @JsonProperty("dispatched_business_unit_no") private final JsonNode dispatchedBusinessUnitNo;
-    /** 分配信息_采购单位名称；外部字段dispatched_business_unit_name。 */
-    @JsonProperty("dispatched_business_unit_name") private final JsonNode dispatchedBusinessUnitName;
-    /** 分配信息_计价数量；外部字段price_qty。 */
-    @JsonProperty("price_qty") private final BigDecimal priceQty;
-    /** 分配信息_计价单位编号；外部字段dispatched_price_unit_no。 */
-    @JsonProperty("dispatched_price_unit_no") private final JsonNode dispatchedPriceUnitNo;
-    /** 分配信息_计价单位名称；外部字段dispatched_price_unit_name。 */
-    @JsonProperty("dispatched_price_unit_name") private final JsonNode dispatchedPriceUnitName;
-    /** 分配信息_采购单价；外部字段price。 */
-    @JsonProperty("price") private final BigDecimal price;
-    /** 分配信息_税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
-    /** 分配信息_税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
-    /** 分配信息_税率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final BigDecimal taxRate;
-    /** 分配信息_已采数量；外部字段dispatched_purchased_qty。 */
-    @JsonProperty("dispatched_purchased_qty") private final BigDecimal dispatchedPurchasedQty;
-    /** 分配信息_预到货日；外部字段plan_delivery_date。 */
-    @JsonProperty("plan_delivery_date") private final JsonNode planDeliveryDate;
-    /** 分配信息_采购状态；外部字段purchase_status。 */
-    @JsonProperty("purchase_status") private final JsonNode purchaseStatus;
-    /** 分配信息_备注；外部字段requisitions_dispatch_info_remark。 */
-    @JsonProperty("requisitions_dispatch_info_remark") private final JsonNode requisitionsDispatchInfoRemark;
-    /** 需求信息_序号；外部字段demand_detail_seq_no。 */
-    @JsonProperty("demand_detail_seq_no") private final BigInteger demandDetailSeqNo;
-    /** 需求信息_供给量；外部字段demand_qty。 */
-    @JsonProperty("demand_qty") private final BigDecimal demandQty;
-    /** 需求信息_请购单位编号；外部字段demand_detail_unit_no。 */
-    @JsonProperty("demand_detail_unit_no") private final JsonNode demandDetailUnitNo;
-    /** 需求信息_请购单位名称；外部字段demand_detail_unit_name。 */
-    @JsonProperty("demand_detail_unit_name") private final JsonNode demandDetailUnitName;
-    /** 需求信息_需求日期；外部字段demand_detail_demand_date。 */
-    @JsonProperty("demand_detail_demand_date") private final JsonNode demandDetailDemandDate;
-    /** 需求信息_供需关连锁定；外部字段is_lock。 */
-    @JsonProperty("is_lock") private final Boolean isLock;
-    /** 需求信息_销售订单预发货日；外部字段plan_shipping_date。 */
-    @JsonProperty("plan_shipping_date") private final JsonNode planShippingDate;
-    /** 需求信息_采购核销顺序；外部字段purchase_verification_order。 */
-    @JsonProperty("purchase_verification_order") private final BigInteger purchaseVerificationOrder;
-    /** 需求信息_已采数量；外部字段demand_detail_purchased_qty。 */
-    @JsonProperty("demand_detail_purchased_qty") private final BigDecimal demandDetailPurchasedQty;
-    /** 需求信息_备注；外部字段demand_detail_remark。 */
-    @JsonProperty("demand_detail_remark") private final JsonNode demandDetailRemark;
-    /** 需求信息_单身需求日期；外部字段body_demand_date。 */
-    @JsonProperty("body_demand_date") private final JsonNode bodyDemandDate;
-    /** 请购明细_项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
-    /** 请购明细_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
-    /** 请购明细_APS单号；外部字段aps_doc_no。 */
-    @JsonProperty("aps_doc_no") private final JsonNode apsDocNo;
-    /** 需求信息_APS单号；外部字段demand_detail_aps_doc_no。 */
-    @JsonProperty("demand_detail_aps_doc_no") private final JsonNode demandDetailApsDocNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 自定义字段0；外部字段requisitions_detail_udf001。 */
-    @JsonProperty("requisitions_detail_udf001") private final BigDecimal requisitionsDetailUdf001;
-    /** 自定义字段1；外部字段requisitions_detail_udf002。 */
-    @JsonProperty("requisitions_detail_udf002") private final BigDecimal requisitionsDetailUdf002;
-    /** 自定义字段2；外部字段requisitions_detail_udf003。 */
-    @JsonProperty("requisitions_detail_udf003") private final BigDecimal requisitionsDetailUdf003;
-    /** 自定义字段3；外部字段requisitions_detail_udf011。 */
-    @JsonProperty("requisitions_detail_udf011") private final BigDecimal requisitionsDetailUdf011;
-    /** 自定义字段4；外部字段requisitions_detail_udf012。 */
-    @JsonProperty("requisitions_detail_udf012") private final BigDecimal requisitionsDetailUdf012;
-    /** 自定义字段5；外部字段requisitions_detail_udf013。 */
-    @JsonProperty("requisitions_detail_udf013") private final BigDecimal requisitionsDetailUdf013;
-    /** 自定义字段6；外部字段requisitions_detail_udf021。 */
-    @JsonProperty("requisitions_detail_udf021") private final JsonNode requisitionsDetailUdf021;
-    /** 自定义字段7；外部字段requisitions_detail_udf022。 */
-    @JsonProperty("requisitions_detail_udf022") private final JsonNode requisitionsDetailUdf022;
-    /** 自定义字段8；外部字段requisitions_detail_udf023。 */
-    @JsonProperty("requisitions_detail_udf023") private final JsonNode requisitionsDetailUdf023;
-    /** 自定义字段9；外部字段requisitions_detail_udf024。 */
-    @JsonProperty("requisitions_detail_udf024") private final JsonNode requisitionsDetailUdf024;
-    /** 自定义字段10；外部字段requisitions_detail_udf025。 */
-    @JsonProperty("requisitions_detail_udf025") private final JsonNode requisitionsDetailUdf025;
-    /** 自定义字段11；外部字段requisitions_detail_udf026。 */
-    @JsonProperty("requisitions_detail_udf026") private final JsonNode requisitionsDetailUdf026;
-    /** 自定义字段12；外部字段requisitions_detail_udf041。 */
-    @JsonProperty("requisitions_detail_udf041") private final JsonNode requisitionsDetailUdf041;
-    /** 自定义字段13；外部字段requisitions_detail_udf042。 */
-    @JsonProperty("requisitions_detail_udf042") private final JsonNode requisitionsDetailUdf042;
-    /** 自定义字段0；外部字段requisitions_dispatch_info_udf001。 */
-    @JsonProperty("requisitions_dispatch_info_udf001") private final BigDecimal requisitionsDispatchInfoUdf001;
-    /** 自定义字段1；外部字段requisitions_dispatch_info_udf002。 */
-    @JsonProperty("requisitions_dispatch_info_udf002") private final BigDecimal requisitionsDispatchInfoUdf002;
-    /** 自定义字段2；外部字段requisitions_dispatch_info_udf003。 */
-    @JsonProperty("requisitions_dispatch_info_udf003") private final BigDecimal requisitionsDispatchInfoUdf003;
-    /** 自定义字段3；外部字段requisitions_dispatch_info_udf011。 */
-    @JsonProperty("requisitions_dispatch_info_udf011") private final BigDecimal requisitionsDispatchInfoUdf011;
-    /** 自定义字段4；外部字段requisitions_dispatch_info_udf012。 */
-    @JsonProperty("requisitions_dispatch_info_udf012") private final BigDecimal requisitionsDispatchInfoUdf012;
-    /** 自定义字段5；外部字段requisitions_dispatch_info_udf013。 */
-    @JsonProperty("requisitions_dispatch_info_udf013") private final BigDecimal requisitionsDispatchInfoUdf013;
-    /** 自定义字段6；外部字段requisitions_dispatch_info_udf021。 */
-    @JsonProperty("requisitions_dispatch_info_udf021") private final JsonNode requisitionsDispatchInfoUdf021;
-    /** 自定义字段7；外部字段requisitions_dispatch_info_udf022。 */
-    @JsonProperty("requisitions_dispatch_info_udf022") private final JsonNode requisitionsDispatchInfoUdf022;
-    /** 自定义字段8；外部字段requisitions_dispatch_info_udf023。 */
-    @JsonProperty("requisitions_dispatch_info_udf023") private final JsonNode requisitionsDispatchInfoUdf023;
-    /** 自定义字段9；外部字段requisitions_dispatch_info_udf024。 */
-    @JsonProperty("requisitions_dispatch_info_udf024") private final JsonNode requisitionsDispatchInfoUdf024;
-    /** 自定义字段10；外部字段requisitions_dispatch_info_udf025。 */
-    @JsonProperty("requisitions_dispatch_info_udf025") private final JsonNode requisitionsDispatchInfoUdf025;
-    /** 自定义字段11；外部字段requisitions_dispatch_info_udf026。 */
-    @JsonProperty("requisitions_dispatch_info_udf026") private final JsonNode requisitionsDispatchInfoUdf026;
-    /** 自定义字段12；外部字段requisitions_dispatch_info_udf041。 */
-    @JsonProperty("requisitions_dispatch_info_udf041") private final JsonNode requisitionsDispatchInfoUdf041;
-    /** 自定义字段13；外部字段requisitions_dispatch_info_udf042。 */
-    @JsonProperty("requisitions_dispatch_info_udf042") private final JsonNode requisitionsDispatchInfoUdf042;
-    /** 自定义字段0；外部字段demand_detail_udf001。 */
-    @JsonProperty("demand_detail_udf001") private final BigDecimal demandDetailUdf001;
-    /** 自定义字段1；外部字段demand_detail_udf002。 */
-    @JsonProperty("demand_detail_udf002") private final BigDecimal demandDetailUdf002;
-    /** 自定义字段2；外部字段demand_detail_udf003。 */
-    @JsonProperty("demand_detail_udf003") private final BigDecimal demandDetailUdf003;
-    /** 自定义字段3；外部字段demand_detail_udf011。 */
-    @JsonProperty("demand_detail_udf011") private final BigDecimal demandDetailUdf011;
-    /** 自定义字段4；外部字段demand_detail_udf012。 */
-    @JsonProperty("demand_detail_udf012") private final BigDecimal demandDetailUdf012;
-    /** 自定义字段5；外部字段demand_detail_udf013。 */
-    @JsonProperty("demand_detail_udf013") private final BigDecimal demandDetailUdf013;
-    /** 自定义字段6；外部字段demand_detail_udf021。 */
-    @JsonProperty("demand_detail_udf021") private final JsonNode demandDetailUdf021;
-    /** 自定义字段7；外部字段demand_detail_udf022。 */
-    @JsonProperty("demand_detail_udf022") private final JsonNode demandDetailUdf022;
-    /** 自定义字段8；外部字段demand_detail_udf023。 */
-    @JsonProperty("demand_detail_udf023") private final JsonNode demandDetailUdf023;
-    /** 自定义字段9；外部字段demand_detail_udf024。 */
-    @JsonProperty("demand_detail_udf024") private final JsonNode demandDetailUdf024;
-    /** 自定义字段10；外部字段demand_detail_udf025。 */
-    @JsonProperty("demand_detail_udf025") private final JsonNode demandDetailUdf025;
-    /** 自定义字段11；外部字段demand_detail_udf026。 */
-    @JsonProperty("demand_detail_udf026") private final JsonNode demandDetailUdf026;
-    /** 自定义字段12；外部字段demand_detail_udf041。 */
-    @JsonProperty("demand_detail_udf041") private final JsonNode demandDetailUdf041;
-    /** 自定义字段13；外部字段demand_detail_udf042。 */
-    @JsonProperty("demand_detail_udf042") private final JsonNode demandDetailUdf042;
-    /** 请购明细_来源单据；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
-    /** 请购明细_来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
-    /** 请购明细_来源序号；外部字段source_doc_seq。 */
-    @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
-    /** 请购明细_来源次序号；外部字段source_doc_sub_seq。 */
-    @JsonProperty("source_doc_sub_seq") private final BigInteger sourceDocSubSeq;
-    /** 请购明细_参考单据；外部字段requisitions_detail_reference_source_type_key。 */
-    @JsonProperty("requisitions_detail_reference_source_type_key") private final JsonNode requisitionsDetailReferenceSourceTypeKey;
-    /** 请购明细_参考单号；外部字段requisitions_detail_reference_doc_no。 */
-    @JsonProperty("requisitions_detail_reference_doc_no") private final JsonNode requisitionsDetailReferenceDocNo;
-    /** 需求信息_来源单据；外部字段demand_detail_source_type_key。 */
-    @JsonProperty("demand_detail_source_type_key") private final JsonNode demandDetailSourceTypeKey;
-    /** 需求信息_来源单号；外部字段demand_detail_source_doc_no。 */
-    @JsonProperty("demand_detail_source_doc_no") private final JsonNode demandDetailSourceDocNo;
-    /** 需求信息_来源序号；外部字段demand_detail_source_doc_seq。 */
-    @JsonProperty("demand_detail_source_doc_seq") private final BigInteger demandDetailSourceDocSeq;
-    /** 需求信息_来源次序号；外部字段demand_detail_source_doc_sub_seq。 */
-    @JsonProperty("demand_detail_source_doc_sub_seq") private final BigInteger demandDetailSourceDocSubSeq;
-    /** 需求信息_参考单据；外部字段demand_detail_reference_source_type_key。 */
-    @JsonProperty("demand_detail_reference_source_type_key") private final JsonNode demandDetailReferenceSourceTypeKey;
-    /** 需求信息_参考单号；外部字段demand_detail_reference_doc_no。 */
-    @JsonProperty("demand_detail_reference_doc_no") private final JsonNode demandDetailReferenceDocNo;
-    /** 分配信息_认可文号；外部字段requisitions_dispatch_info_certificate_no。 */
-    @JsonProperty("requisitions_dispatch_info_certificate_no") private final JsonNode requisitionsDispatchInfoCertificateNo;
-    /** 分配信息_品牌信息；外部字段requisitions_dispatch_info_manufacturer_data。 */
-    @JsonProperty("requisitions_dispatch_info_manufacturer_data") private final JsonNode requisitionsDispatchInfoManufacturerData;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private RequisitionQueryRow(JsonNode node) {
         super(node);
@@ -340,8 +72,8 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
         plantName = value("plant_name");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        requisitionDate = value("requisition_date");
+        docDate = text("doc_date");
+        requisitionDate = text("requisition_date");
         employeeName = value("employee_name");
         departmentName = value("department_name");
         requisitions = value("requisitions");
@@ -351,152 +83,18 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
         docTypeNo = value("doc_type_no");
         departmentNo = value("department_no");
         employeeNo = value("employee_no");
-        requisitionDetailSeqNo = integer("requisition_detail_seq_no");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        requisitionQty = decimal("requisition_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        requisitionsDetailDemandDate = value("requisitions_detail_demand_date");
-        urgency = bool("urgency");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
-        purchasedQty = decimal("purchased_qty");
-        dispatchedQty = decimal("dispatched_qty");
-        dispatchStatus = value("dispatch_status");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        requisitionDetailCertificateNo = value("requisition_detail_certificate_no");
-        requisitionDetailManufacturerData = value("requisition_detail_manufacturer_data");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        secondQty = decimal("second_qty");
-        secondUnitNo = value("second_unit_no");
-        secondUnitName = value("second_unit_name");
-        requisitionsDetailRemark = value("requisitions_detail_remark");
-        requisitionsDispatchInfoSeqNo = integer("requisitions_dispatch_info_seq_no");
-        requisitionsDispatchInfoSupplierNo = value("requisitions_dispatch_info_supplier_no");
-        requisitionsDispatchInfoSupplierName = value("requisitions_dispatch_info_supplier_name");
-        companyNo = value("company_no");
-        companyName = value("company_name");
-        teamworkNo = value("teamwork_no");
-        teamworkName = value("teamwork_name");
-        currencyNo = value("currency_no");
-        taxIncluded = bool("tax_included");
-        dispatchedApplyQty = decimal("dispatched_apply_qty");
-        dispatchedBusinessUnitNo = value("dispatched_business_unit_no");
-        dispatchedBusinessUnitName = value("dispatched_business_unit_name");
-        priceQty = decimal("price_qty");
-        dispatchedPriceUnitNo = value("dispatched_price_unit_no");
-        dispatchedPriceUnitName = value("dispatched_price_unit_name");
-        price = decimal("price");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
-        taxRate = decimal("tax_rate");
-        dispatchedPurchasedQty = decimal("dispatched_purchased_qty");
-        planDeliveryDate = value("plan_delivery_date");
-        purchaseStatus = value("purchase_status");
-        requisitionsDispatchInfoRemark = value("requisitions_dispatch_info_remark");
-        demandDetailSeqNo = integer("demand_detail_seq_no");
-        demandQty = decimal("demand_qty");
-        demandDetailUnitNo = value("demand_detail_unit_no");
-        demandDetailUnitName = value("demand_detail_unit_name");
-        demandDetailDemandDate = value("demand_detail_demand_date");
-        isLock = bool("is_lock");
-        planShippingDate = value("plan_shipping_date");
-        purchaseVerificationOrder = integer("purchase_verification_order");
-        demandDetailPurchasedQty = decimal("demand_detail_purchased_qty");
-        demandDetailRemark = value("demand_detail_remark");
-        bodyDemandDate = value("body_demand_date");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        apsDocNo = value("aps_doc_no");
-        demandDetailApsDocNo = value("demand_detail_aps_doc_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        requisitionsDetailUdf001 = decimal("requisitions_detail_udf001");
-        requisitionsDetailUdf002 = decimal("requisitions_detail_udf002");
-        requisitionsDetailUdf003 = decimal("requisitions_detail_udf003");
-        requisitionsDetailUdf011 = decimal("requisitions_detail_udf011");
-        requisitionsDetailUdf012 = decimal("requisitions_detail_udf012");
-        requisitionsDetailUdf013 = decimal("requisitions_detail_udf013");
-        requisitionsDetailUdf021 = value("requisitions_detail_udf021");
-        requisitionsDetailUdf022 = value("requisitions_detail_udf022");
-        requisitionsDetailUdf023 = value("requisitions_detail_udf023");
-        requisitionsDetailUdf024 = value("requisitions_detail_udf024");
-        requisitionsDetailUdf025 = value("requisitions_detail_udf025");
-        requisitionsDetailUdf026 = value("requisitions_detail_udf026");
-        requisitionsDetailUdf041 = value("requisitions_detail_udf041");
-        requisitionsDetailUdf042 = value("requisitions_detail_udf042");
-        requisitionsDispatchInfoUdf001 = decimal("requisitions_dispatch_info_udf001");
-        requisitionsDispatchInfoUdf002 = decimal("requisitions_dispatch_info_udf002");
-        requisitionsDispatchInfoUdf003 = decimal("requisitions_dispatch_info_udf003");
-        requisitionsDispatchInfoUdf011 = decimal("requisitions_dispatch_info_udf011");
-        requisitionsDispatchInfoUdf012 = decimal("requisitions_dispatch_info_udf012");
-        requisitionsDispatchInfoUdf013 = decimal("requisitions_dispatch_info_udf013");
-        requisitionsDispatchInfoUdf021 = value("requisitions_dispatch_info_udf021");
-        requisitionsDispatchInfoUdf022 = value("requisitions_dispatch_info_udf022");
-        requisitionsDispatchInfoUdf023 = value("requisitions_dispatch_info_udf023");
-        requisitionsDispatchInfoUdf024 = value("requisitions_dispatch_info_udf024");
-        requisitionsDispatchInfoUdf025 = value("requisitions_dispatch_info_udf025");
-        requisitionsDispatchInfoUdf026 = value("requisitions_dispatch_info_udf026");
-        requisitionsDispatchInfoUdf041 = value("requisitions_dispatch_info_udf041");
-        requisitionsDispatchInfoUdf042 = value("requisitions_dispatch_info_udf042");
-        demandDetailUdf001 = decimal("demand_detail_udf001");
-        demandDetailUdf002 = decimal("demand_detail_udf002");
-        demandDetailUdf003 = decimal("demand_detail_udf003");
-        demandDetailUdf011 = decimal("demand_detail_udf011");
-        demandDetailUdf012 = decimal("demand_detail_udf012");
-        demandDetailUdf013 = decimal("demand_detail_udf013");
-        demandDetailUdf021 = value("demand_detail_udf021");
-        demandDetailUdf022 = value("demand_detail_udf022");
-        demandDetailUdf023 = value("demand_detail_udf023");
-        demandDetailUdf024 = value("demand_detail_udf024");
-        demandDetailUdf025 = value("demand_detail_udf025");
-        demandDetailUdf026 = value("demand_detail_udf026");
-        demandDetailUdf041 = value("demand_detail_udf041");
-        demandDetailUdf042 = value("demand_detail_udf042");
-        sourceTypeKey = value("source_type_key");
-        sourceDocNo = value("source_doc_no");
-        sourceDocSeq = integer("source_doc_seq");
-        sourceDocSubSeq = integer("source_doc_sub_seq");
-        requisitionsDetailReferenceSourceTypeKey = value("requisitions_detail_reference_source_type_key");
-        requisitionsDetailReferenceDocNo = value("requisitions_detail_reference_doc_no");
-        demandDetailSourceTypeKey = value("demand_detail_source_type_key");
-        demandDetailSourceDocNo = value("demand_detail_source_doc_no");
-        demandDetailSourceDocSeq = integer("demand_detail_source_doc_seq");
-        demandDetailSourceDocSubSeq = integer("demand_detail_source_doc_sub_seq");
-        demandDetailReferenceSourceTypeKey = value("demand_detail_reference_source_type_key");
-        demandDetailReferenceDocNo = value("demand_detail_reference_doc_no");
-        requisitionsDispatchInfoCertificateNo = value("requisitions_dispatch_info_certificate_no");
-        requisitionsDispatchInfoManufacturerData = value("requisitions_dispatch_info_manufacturer_data");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -516,10 +114,10 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取请购日期（requisition_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionDate() { return requisitionDate.deepCopy(); }
+    public String getRequisitionDate() { return requisitionDate; }
 
     /** 读取申请人（employee_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
@@ -548,408 +146,6 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     /** 读取申请人编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
 
-    /** 读取请购明细_序号（requisition_detail_seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getRequisitionDetailSeqNo() { return requisitionDetailSeqNo; }
-
-    /** 读取请购明细_品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取请购明细_品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取请购明细_规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
-
-    /** 读取请购明细_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取请购明细_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
-
-    /** 读取请购明细_请购数量（requisition_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionQty() { return requisitionQty; }
-
-    /** 读取请购明细_请购单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
-
-    /** 读取请购明细_请购单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取请购明细_需求日期（requisitions_detail_demand_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailDemandDate() { return requisitionsDetailDemandDate.deepCopy(); }
-
-    /** 读取请购明细_紧急（urgency）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getUrgency() { return urgency; }
-
-    /** 读取请购明细_采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
-
-    /** 读取请购明细_采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
-
-    /** 读取请购明细_已采购数量（purchased_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPurchasedQty() { return purchasedQty; }
-
-    /** 读取请购明细_已分配数量（dispatched_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDispatchedQty() { return dispatchedQty; }
-
-    /** 读取请购明细_分配状态（dispatch_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchStatus() { return dispatchStatus.deepCopy(); }
-
-    /** 读取请购明细_参考供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
-
-    /** 读取请购明细_参考供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
-
-    /** 读取请购明细_认可文号（requisition_detail_certificate_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionDetailCertificateNo() { return requisitionDetailCertificateNo.deepCopy(); }
-
-    /** 读取请购明细_品牌信息（requisition_detail_manufacturer_data）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionDetailManufacturerData() { return requisitionDetailManufacturerData.deepCopy(); }
-
-    /** 读取请购明细_仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
-
-    /** 读取请购明细_仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
-
-    /** 读取请购明细_第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取请购明细_第二单位编号（second_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitNo() { return secondUnitNo.deepCopy(); }
-
-    /** 读取请购明细_第二单位名称（second_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitName() { return secondUnitName.deepCopy(); }
-
-    /** 读取请购明细_备注（requisitions_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailRemark() { return requisitionsDetailRemark.deepCopy(); }
-
-    /** 读取分配信息_次序号（requisitions_dispatch_info_seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getRequisitionsDispatchInfoSeqNo() { return requisitionsDispatchInfoSeqNo; }
-
-    /** 读取分配信息_供应商编号（requisitions_dispatch_info_supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoSupplierNo() { return requisitionsDispatchInfoSupplierNo.deepCopy(); }
-
-    /** 读取分配信息_供应商名称（requisitions_dispatch_info_supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoSupplierName() { return requisitionsDispatchInfoSupplierName.deepCopy(); }
-
-    /** 读取分配信息_结算公司编号（company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyNo() { return companyNo.deepCopy(); }
-
-    /** 读取分配信息_结算公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
-
-    /** 读取分配信息_协同关系编号（teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamworkNo() { return teamworkNo.deepCopy(); }
-
-    /** 读取分配信息_协同关系名称（teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamworkName() { return teamworkName.deepCopy(); }
-
-    /** 读取分配信息_币种编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
-
-    /** 读取分配信息_含税（tax_included）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getTaxIncluded() { return taxIncluded; }
-
-    /** 读取分配信息_分配数量（dispatched_apply_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDispatchedApplyQty() { return dispatchedApplyQty; }
-
-    /** 读取分配信息_采购单位编号（dispatched_business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchedBusinessUnitNo() { return dispatchedBusinessUnitNo.deepCopy(); }
-
-    /** 读取分配信息_采购单位名称（dispatched_business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchedBusinessUnitName() { return dispatchedBusinessUnitName.deepCopy(); }
-
-    /** 读取分配信息_计价数量（price_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPriceQty() { return priceQty; }
-
-    /** 读取分配信息_计价单位编号（dispatched_price_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchedPriceUnitNo() { return dispatchedPriceUnitNo.deepCopy(); }
-
-    /** 读取分配信息_计价单位名称（dispatched_price_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchedPriceUnitName() { return dispatchedPriceUnitName.deepCopy(); }
-
-    /** 读取分配信息_采购单价（price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPrice() { return price; }
-
-    /** 读取分配信息_税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
-
-    /** 读取分配信息_税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
-
-    /** 读取分配信息_税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxRate() { return taxRate; }
-
-    /** 读取分配信息_已采数量（dispatched_purchased_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDispatchedPurchasedQty() { return dispatchedPurchasedQty; }
-
-    /** 读取分配信息_预到货日（plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanDeliveryDate() { return planDeliveryDate.deepCopy(); }
-
-    /** 读取分配信息_采购状态（purchase_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseStatus() { return purchaseStatus.deepCopy(); }
-
-    /** 读取分配信息_备注（requisitions_dispatch_info_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoRemark() { return requisitionsDispatchInfoRemark.deepCopy(); }
-
-    /** 读取需求信息_序号（demand_detail_seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDemandDetailSeqNo() { return demandDetailSeqNo; }
-
-    /** 读取需求信息_供给量（demand_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandQty() { return demandQty; }
-
-    /** 读取需求信息_请购单位编号（demand_detail_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUnitNo() { return demandDetailUnitNo.deepCopy(); }
-
-    /** 读取需求信息_请购单位名称（demand_detail_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUnitName() { return demandDetailUnitName.deepCopy(); }
-
-    /** 读取需求信息_需求日期（demand_detail_demand_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailDemandDate() { return demandDetailDemandDate.deepCopy(); }
-
-    /** 读取需求信息_供需关连锁定（is_lock）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsLock() { return isLock; }
-
-    /** 读取需求信息_销售订单预发货日（plan_shipping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanShippingDate() { return planShippingDate.deepCopy(); }
-
-    /** 读取需求信息_采购核销顺序（purchase_verification_order）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPurchaseVerificationOrder() { return purchaseVerificationOrder; }
-
-    /** 读取需求信息_已采数量（demand_detail_purchased_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailPurchasedQty() { return demandDetailPurchasedQty; }
-
-    /** 读取需求信息_备注（demand_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailRemark() { return demandDetailRemark.deepCopy(); }
-
-    /** 读取需求信息_单身需求日期（body_demand_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBodyDemandDate() { return bodyDemandDate.deepCopy(); }
-
-    /** 读取请购明细_项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
-
-    /** 读取请购明细_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
-    /** 读取请购明细_APS单号（aps_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApsDocNo() { return apsDocNo.deepCopy(); }
-
-    /** 读取需求信息_APS单号（demand_detail_aps_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailApsDocNo() { return demandDetailApsDocNo.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取自定义字段0（requisitions_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDetailUdf001() { return requisitionsDetailUdf001; }
-
-    /** 读取自定义字段1（requisitions_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDetailUdf002() { return requisitionsDetailUdf002; }
-
-    /** 读取自定义字段2（requisitions_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDetailUdf003() { return requisitionsDetailUdf003; }
-
-    /** 读取自定义字段3（requisitions_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDetailUdf011() { return requisitionsDetailUdf011; }
-
-    /** 读取自定义字段4（requisitions_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDetailUdf012() { return requisitionsDetailUdf012; }
-
-    /** 读取自定义字段5（requisitions_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDetailUdf013() { return requisitionsDetailUdf013; }
-
-    /** 读取自定义字段6（requisitions_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf021() { return requisitionsDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（requisitions_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf022() { return requisitionsDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（requisitions_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf023() { return requisitionsDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（requisitions_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf024() { return requisitionsDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（requisitions_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf025() { return requisitionsDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（requisitions_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf026() { return requisitionsDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（requisitions_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf041() { return requisitionsDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（requisitions_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailUdf042() { return requisitionsDetailUdf042.deepCopy(); }
-
-    /** 读取自定义字段0（requisitions_dispatch_info_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDispatchInfoUdf001() { return requisitionsDispatchInfoUdf001; }
-
-    /** 读取自定义字段1（requisitions_dispatch_info_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDispatchInfoUdf002() { return requisitionsDispatchInfoUdf002; }
-
-    /** 读取自定义字段2（requisitions_dispatch_info_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDispatchInfoUdf003() { return requisitionsDispatchInfoUdf003; }
-
-    /** 读取自定义字段3（requisitions_dispatch_info_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDispatchInfoUdf011() { return requisitionsDispatchInfoUdf011; }
-
-    /** 读取自定义字段4（requisitions_dispatch_info_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDispatchInfoUdf012() { return requisitionsDispatchInfoUdf012; }
-
-    /** 读取自定义字段5（requisitions_dispatch_info_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequisitionsDispatchInfoUdf013() { return requisitionsDispatchInfoUdf013; }
-
-    /** 读取自定义字段6（requisitions_dispatch_info_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf021() { return requisitionsDispatchInfoUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（requisitions_dispatch_info_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf022() { return requisitionsDispatchInfoUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（requisitions_dispatch_info_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf023() { return requisitionsDispatchInfoUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（requisitions_dispatch_info_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf024() { return requisitionsDispatchInfoUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（requisitions_dispatch_info_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf025() { return requisitionsDispatchInfoUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（requisitions_dispatch_info_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf026() { return requisitionsDispatchInfoUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（requisitions_dispatch_info_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf041() { return requisitionsDispatchInfoUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（requisitions_dispatch_info_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoUdf042() { return requisitionsDispatchInfoUdf042.deepCopy(); }
-
-    /** 读取自定义字段0（demand_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailUdf001() { return demandDetailUdf001; }
-
-    /** 读取自定义字段1（demand_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailUdf002() { return demandDetailUdf002; }
-
-    /** 读取自定义字段2（demand_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailUdf003() { return demandDetailUdf003; }
-
-    /** 读取自定义字段3（demand_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailUdf011() { return demandDetailUdf011; }
-
-    /** 读取自定义字段4（demand_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailUdf012() { return demandDetailUdf012; }
-
-    /** 读取自定义字段5（demand_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandDetailUdf013() { return demandDetailUdf013; }
-
-    /** 读取自定义字段6（demand_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf021() { return demandDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（demand_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf022() { return demandDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（demand_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf023() { return demandDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（demand_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf024() { return demandDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（demand_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf025() { return demandDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（demand_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf026() { return demandDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（demand_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf041() { return demandDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（demand_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailUdf042() { return demandDetailUdf042.deepCopy(); }
-
-    /** 读取请购明细_来源单据（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
-
-    /** 读取请购明细_来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
-
-    /** 读取请购明细_来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSourceDocSeq() { return sourceDocSeq; }
-
-    /** 读取请购明细_来源次序号（source_doc_sub_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSourceDocSubSeq() { return sourceDocSubSeq; }
-
-    /** 读取请购明细_参考单据（requisitions_detail_reference_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailReferenceSourceTypeKey() { return requisitionsDetailReferenceSourceTypeKey.deepCopy(); }
-
-    /** 读取请购明细_参考单号（requisitions_detail_reference_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDetailReferenceDocNo() { return requisitionsDetailReferenceDocNo.deepCopy(); }
-
-    /** 读取需求信息_来源单据（demand_detail_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailSourceTypeKey() { return demandDetailSourceTypeKey.deepCopy(); }
-
-    /** 读取需求信息_来源单号（demand_detail_source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailSourceDocNo() { return demandDetailSourceDocNo.deepCopy(); }
-
-    /** 读取需求信息_来源序号（demand_detail_source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDemandDetailSourceDocSeq() { return demandDetailSourceDocSeq; }
-
-    /** 读取需求信息_来源次序号（demand_detail_source_doc_sub_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDemandDetailSourceDocSubSeq() { return demandDetailSourceDocSubSeq; }
-
-    /** 读取需求信息_参考单据（demand_detail_reference_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailReferenceSourceTypeKey() { return demandDetailReferenceSourceTypeKey.deepCopy(); }
-
-    /** 读取需求信息_参考单号（demand_detail_reference_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDetailReferenceDocNo() { return demandDetailReferenceDocNo.deepCopy(); }
-
-    /** 读取分配信息_认可文号（requisitions_dispatch_info_certificate_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoCertificateNo() { return requisitionsDispatchInfoCertificateNo.deepCopy(); }
-
-    /** 读取分配信息_品牌信息（requisitions_dispatch_info_manufacturer_data）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsDispatchInfoManufacturerData() { return requisitionsDispatchInfoManufacturerData.deepCopy(); }
-
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -957,7 +153,7 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -966,7 +162,7 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -975,7 +171,7 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -984,6 +180,6 @@ public final class RequisitionQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

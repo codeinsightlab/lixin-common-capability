@@ -42,7 +42,7 @@ class E10AllGatewayContractTest {
         return Class.forName(PKG + "response." + ("E10Item".equals(type.path("queryClass").asText()) ? "" : suffix(group) + ".") + type.path("queryClass").asText());
     }
     private static String suffix(JsonNode group) { return group.path("group").asText().substring("OAPI_".length()).toLowerCase(Locale.ROOT); }
-    private static String prefix(JsonNode group, JsonNode type) { return PKG + "contract." + suffix(group) + "." + type.path("contractClass").asText() + "$"; }
+    private static String prefix(JsonNode group, String direction) { return PKG + direction + "." + suffix(group) + "."; }
 
     @Test void sourceArchiveMatchesAll1022ServicesAndExactlyThreeExplicitMissingModels() throws Exception {
         Set<String> services = new HashSet<>(), missing = new HashSet<>(); int models = 0;
@@ -65,7 +65,7 @@ class E10AllGatewayContractTest {
     }
 
     @Test void everyDefaultQueryColumnMatchesOriginalXmlAndRoundTripsAllDeclaredTypes() throws Exception {
-        int models = 0, columns = 0;
+        int models = 0, columns = 0, hiddenCount = 0, generated = 0;
         try (ZipFile zip = new ZipFile(archive().toFile())) {
             for (JsonNode group : Data.MANIFEST.path("groups")) {
                 Map<String, Map<String, String>> defaults = defaults(xml(zip, group.path("group").asText(), "StdRestfulInfoContainer.dcxml"));
@@ -74,11 +74,19 @@ class E10AllGatewayContractTest {
                     String projectId = defaults.get(type.path("type").asText()).get("Query");
                     Document doc = xml(zip, type.path("type").asText(), "QueryProjectContainer.dcxml");
                     Class<?> cls = queryClass(group, type); Map<String, Field> fields = fields(cls); Set<String> aliases = new HashSet<>();
+                    Set<String> hidden = new HashSet<>();
                     for (Element project : all(doc.getDocumentElement(), "QueryProject")) if (projectId.equals(text(project, "Id"))) {
                         for (Element column : all(project, "QueryViewColumn")) {
                             String alias = text(column, "Alias"); assertTrue(aliases.add(alias)); columns++;
+                            if ("False".equals(text(column, "Visible"))) {
+                                hidden.add(alias);
+                                assertFalse(fields.containsKey(alias), alias);
+                                continue;
+                            }
                             Field field = fields.get(alias); assertNotNull(field, type.path("type").asText() + "/" + alias);
                             switch (text(column, "DataType")) {
+                                case "string": case "Text": case "DateTime": case "Date": case "Guid":
+                                    assertEquals(String.class, field.getType()); break;
                                 case "Decimal": assertEquals(BigDecimal.class, field.getType()); break;
                                 case "Int32": assertEquals(BigInteger.class, field.getType()); break;
                                 case "Boolean": assertEquals(Boolean.class, field.getType()); break;
@@ -86,8 +94,22 @@ class E10AllGatewayContractTest {
                             }
                         }
                     }
-                    Map<String, Field> declared = new HashMap<>(fields); declared.remove("sys_MainId"); assertEquals(aliases, declared.keySet());
+                    Set<String> indexed = new HashSet<>();
+                    for (JsonNode entry : type.path("queryFields")) {
+                        String alias = entry.path("alias").asText();
+                        assertTrue(indexed.add(alias));
+                        assertEquals(hidden.contains(alias), "False".equals(entry.path("visibleRaw").asText()));
+                    }
+                    if (indexed.remove("sys_MainId")) assertTrue(fields.containsKey("sys_MainId"));
+                    assertEquals(aliases, indexed);
+                    aliases.removeAll(hidden);
+                    Set<String> declared = new HashSet<>(fields.keySet());
+                    declared.remove("sys_MainId");
+                    assertEquals(aliases, declared);
+                    hiddenCount += hidden.size();
+                    generated += fields.size();
                     ObjectNode fixture = JSON.createObjectNode(); fixture.putObject("fixture_unknown").putNull("value");
+                    for (String alias : hidden) fixture.putObject(alias).putArray("raw").add(1).addNull();
                     for (Map.Entry<String, Field> field : fields.entrySet()) {
                         Class<?> kind = field.getValue().getType(); String alias = field.getKey();
                         if (kind == String.class) fixture.put(alias, "fixture中文");
@@ -103,6 +125,7 @@ class E10AllGatewayContractTest {
             }
         }
         assertEquals(207, models); assertEquals(15835, columns);
+        assertEquals(8934, hiddenCount); assertEquals(6908, generated);
     }
 
     @Test void all803ExchangeServicesMatchOriginalProjectFieldsLocatorsAndNestedAliases() throws Exception {
@@ -148,7 +171,7 @@ class E10AllGatewayContractTest {
                                     if (alias != null) expected.add(alias);
                                     else { assertTrue(other.path("unbound").asBoolean()); unbound++; }
                                 }
-                                assertEquals(expected, fields(Class.forName(prefix(group, type) + node.path("className").asText())).keySet(),
+                                assertEquals(expected, fields(Class.forName(prefix(group, direction) + node.path("className").asText())).keySet(),
                                         type.path("type").asText() + "/" + op + "/" + direction + "/" + path);
                             }
                         }
@@ -220,11 +243,8 @@ class E10AllGatewayContractTest {
                         }
                         Map<String, JsonNode> nodes = new HashMap<>();
                         for (JsonNode node : operation.path("request")) nodes.put(node.path("path").asText(), node);
-                        Object key = input(prefix(group, type), nodes.get(""), nodes);
-                        Object request = Class.forName(prefix(group, type) + operation.path("operation").asText() + "Request").newInstance();
-                        request.getClass().getMethod("setKeys", List.class).invoke(request, Collections.singletonList(key));
-                        ObjectNode expected = JSON.createObjectNode(); expected.putArray("data_keys").add(JSON.valueToTree(key));
-                        assertEquals(expected, JSON.valueToTree(request)); // Exact public container; no extra datas/top-level fields.
+                        Object key = input(prefix(group, "request"), nodes.get(""), nodes);
+                        assertEquals(fields(key.getClass()).size(), JSON.valueToTree(key).size());
                     }
                 }
             }
@@ -245,27 +265,24 @@ class E10AllGatewayContractTest {
     @Test void allTypedRequestsAndResponseNodesSerializeSnapshotsWithExactAliases() throws Exception {
         int requests = 0, responses = 0;
         for (JsonNode group : Data.MANIFEST.path("groups")) for (JsonNode type : group.path("types")) {
-            String prefix = prefix(group, type);
+            String prefix = prefix(group, "request");
             for (JsonNode operation : type.path("operations")) {
                 Map<String, JsonNode> nodes = new HashMap<>();
                 for (JsonNode node : operation.path("request")) nodes.put(node.path("path").asText(), node);
                 Object data = input(prefix, nodes.get(""), nodes);
                 JsonNode expected = JSON.valueToTree(data);
-                Object request = Class.forName(prefix + operation.path("operation").asText() + "Request").newInstance();
-                boolean keys = operation.path("keyMode").asBoolean();
-                request.getClass().getMethod(keys ? "setKeys" : "setRecords", List.class).invoke(request, Collections.singletonList(data));
-                JsonNode snapshot = keys ? ((E10DataKeysRequest) request).getDataKeys() : ((E10DataRequest) request).getDatas();
-                assertEquals(expected, snapshot.get(0));
-                assertFalse(JSON.valueToTree(request).has("dataExchangeProjectID"));
-                ((ObjectNode) snapshot.get(0)).removeAll();
-                JsonNode again = keys ? ((E10DataKeysRequest) request).getDataKeys() : ((E10DataRequest) request).getDatas();
-                assertEquals(expected, again.get(0)); requests++;
+                assertFalse(expected.has("dataExchangeProjectID"));
+                assertEquals(fields(data.getClass()).size(), expected.size());
+                ObjectNode snapshot = JSON.valueToTree(data);
+                snapshot.removeAll();
+                assertEquals(expected, JSON.valueToTree(data));
+                requests++;
                 for (JsonNode node : operation.path("response")) {
-                    Class<?> cls = Class.forName(prefix + node.path("className").asText());
+                    Class<?> cls = Class.forName(prefix(group, "response") + node.path("className").asText());
                     ObjectNode fixture = JSON.createObjectNode().put("fixture_unknown", true);
                     for (Map.Entry<String, Field> field : fields(cls).entrySet()) {
                         if (List.class.isAssignableFrom(field.getValue().getType())) fixture.putArray(field.getKey());
-                        else fixture.put(field.getKey(), "fixture中文"); // Scalar wire representations remain JsonNode.
+                        else fixture.set(field.getKey(), JSON.valueToTree(scalar(field.getValue().getType())));
                     }
                     E10ObservedRecord record = (E10ObservedRecord) cls.getMethod("from", JsonNode.class).invoke(null, fixture);
                     assertEquals(fixture, JSON.valueToTree(record)); responses++;
@@ -277,11 +294,11 @@ class E10AllGatewayContractTest {
 
     @Test void missingDefinitionQueriesReturnRawRowsWithoutInventingBusinessFields() throws Exception {
         local("0", "{\"rows\":[{\"fixture_unknown\":null}]}", client -> {
-            E10QueryBusinessResponse<JsonNode> result = new OapiApGateway(client).expPayableDoc().query(new E10QueryRequest());
+            E10QueryBusinessResponse<JsonNode> result = new OapiApGateway(client).expPayableDoc().query(E10QueryRequest.builder().build());
             assertTrue(result.getRows().get(0).path("fixture_unknown").isNull());
         });
-        local("0", "{\"rows\":[]}", client -> assertTrue(new OapiBpmGateway(client).gpSignInfo().query(new E10QueryRequest()).getRows().isEmpty()));
-        local("0", "{\"rows\":[]}", client -> assertTrue(new OapiCpGateway(client).mds().query(new E10QueryRequest()).getRows().isEmpty()));
+        local("0", "{\"rows\":[]}", client -> assertTrue(new OapiBpmGateway(client).gpSignInfo().query(E10QueryRequest.builder().build()).getRows().isEmpty()));
+        local("0", "{\"rows\":[]}", client -> assertTrue(new OapiCpGateway(client).mds().query(E10QueryRequest.builder().build()).getRows().isEmpty()));
     }
 
     @Test void missingDefinitionOperationsKeepRawSuccessAndThrowWithFullPartialResults() throws Exception {
@@ -299,7 +316,7 @@ class E10AllGatewayContractTest {
 
     @Test void rawResultNodesAreDefensiveAcrossRepeatedReadsAndListsAreReadOnly() throws Exception {
         local("0", "{\"rows\":[{\"fixture_unknown\":true}]}", client -> {
-            E10QueryBusinessResponse<JsonNode> result = new OapiCpGateway(client).mds().query(new E10QueryRequest());
+            E10QueryBusinessResponse<JsonNode> result = new OapiCpGateway(client).mds().query(E10QueryRequest.builder().build());
             ((ObjectNode) result.getRows().get(0)).removeAll();
             assertTrue(result.getRows().get(0).path("fixture_unknown").booleanValue());
             assertThrows(UnsupportedOperationException.class, () -> result.getRows().clear());
@@ -312,12 +329,28 @@ class E10AllGatewayContractTest {
         });
     }
 
-    private static Object input(String prefix, JsonNode node, Map<String, JsonNode> nodes) throws Exception {
+    private static Object scalar(Class<?> type) {
+        if (type == String.class) return "fixture中文";
+        if (type == JsonNode.class) return JSON.createObjectNode().putArray("future").addNull().add(true);
+        if (type == Boolean.class) return Boolean.FALSE;
+        if (type == BigDecimal.class) return new BigDecimal("1234567890123456789.125");
+        if (type == BigInteger.class) return new BigInteger("123456789012345678901");
+        throw new AssertionError("Unexpected field type " + type);
+    }
+
+    static Object input(String prefix, JsonNode node, Map<String, JsonNode> nodes) throws Exception {
         Object value = Class.forName(prefix + node.path("className").asText()).newInstance();
         for (JsonNode field : node.path("fields")) {
             String name = field.path("name").asText(), setter = "set" + Character.toUpperCase(name.charAt(0)) + name.substring(1);
             if (field.has("childPath")) value.getClass().getMethod(setter, List.class).invoke(value, Collections.singletonList(input(prefix, nodes.get(field.path("childPath").asText()), nodes)));
-            else value.getClass().getMethod(setter, JsonNode.class).invoke(value, JSON.getNodeFactory().textNode("fixture中文"));
+            else {
+                Class<?> type = value.getClass().getDeclaredField(name).getType();
+                assertEquals(field.path("kind").asText(), type.getSimpleName());
+                assertFalse(field.path("typeSource").asText().isEmpty());
+                Object sample = scalar(type);
+                value.getClass().getMethod(setter, type).invoke(value, sample);
+                assertEquals(sample, value.getClass().getMethod("get" + setter.substring(3)).invoke(value));
+            }
         }
         return value;
     }

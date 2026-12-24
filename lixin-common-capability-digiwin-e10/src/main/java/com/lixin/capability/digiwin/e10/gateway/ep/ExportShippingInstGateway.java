@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ep.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ep.*;
-import com.lixin.capability.digiwin.e10.contract.ep.*;
 
 /** OAPI_EP_EXPORT_SHIPPING_INST服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST")
@@ -27,48 +29,88 @@ public final class ExportShippingInstGateway extends E10Gateway {
     }
 
     /** 读取出口货运通知单。分组OAPI_EP；类型OAPI_EP_EXPORT_SHIPPING_INST；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Read",
             serviceName = "e10.oapi.export.shipping.inst.details.data.read.get", description = "读取出口货运通知单")
-    public E10OperationBusinessResponse<ExportShippingInstContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.shipping.inst.details.data.read.get", request, ExportShippingInstContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ExportShippingInstReadResponseData> read(ExportShippingInstReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取出口货运通知单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Read",
+            serviceName = "e10.oapi.export.shipping.inst.details.data.read.get", description = "读取出口货运通知单")
+    public E10OperationBusinessResponse<ExportShippingInstReadResponseData> read(List<ExportShippingInstReadRequest> requests) {
+        return executeExchange("e10.oapi.export.shipping.inst.details.data.read.get", "Read_0001", "data_keys",
+                ExportShippingInstReadRequest.class, requests, ExportShippingInstReadResponseData::from);
     }
 
     /** 删除出口货运通知单。分组OAPI_EP；类型OAPI_EP_EXPORT_SHIPPING_INST；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Delete",
             serviceName = "e10.oapi.export.shipping.inst.data.delete", description = "删除出口货运通知单")
-    public E10OperationBusinessResponse<ExportShippingInstContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.shipping.inst.data.delete", request, ExportShippingInstContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ExportShippingInstDeleteResponseData> delete(ExportShippingInstDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除出口货运通知单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Delete",
+            serviceName = "e10.oapi.export.shipping.inst.data.delete", description = "删除出口货运通知单")
+    public E10OperationBusinessResponse<ExportShippingInstDeleteResponseData> delete(List<ExportShippingInstDeleteRequest> requests) {
+        return executeExchange("e10.oapi.export.shipping.inst.data.delete", "Delete_0001", "data_keys",
+                ExportShippingInstDeleteRequest.class, requests, ExportShippingInstDeleteResponseData::from);
     }
 
     /** 审核出口货运通知单。分组OAPI_EP；类型OAPI_EP_EXPORT_SHIPPING_INST；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Confirm",
             serviceName = "e10.oapi.export.shipping.inst.data.approve", description = "审核出口货运通知单")
-    public E10OperationBusinessResponse<ExportShippingInstContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.shipping.inst.data.approve", request, ExportShippingInstContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ExportShippingInstConfirmResponseData> confirm(ExportShippingInstConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核出口货运通知单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Confirm",
+            serviceName = "e10.oapi.export.shipping.inst.data.approve", description = "审核出口货运通知单")
+    public E10OperationBusinessResponse<ExportShippingInstConfirmResponseData> confirm(List<ExportShippingInstConfirmRequest> requests) {
+        return executeExchange("e10.oapi.export.shipping.inst.data.approve", "Confirm_0001", "data_keys",
+                ExportShippingInstConfirmRequest.class, requests, ExportShippingInstConfirmResponseData::from);
     }
 
     /** 撤销审核出口货运通知单。分组OAPI_EP；类型OAPI_EP_EXPORT_SHIPPING_INST；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "DisConfirm",
             serviceName = "e10.oapi.export.shipping.inst.data.disapprove", description = "撤销审核出口货运通知单")
-    public E10OperationBusinessResponse<ExportShippingInstContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.shipping.inst.data.disapprove", request, ExportShippingInstContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ExportShippingInstDisConfirmResponseData> disConfirm(ExportShippingInstDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核出口货运通知单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "DisConfirm",
+            serviceName = "e10.oapi.export.shipping.inst.data.disapprove", description = "撤销审核出口货运通知单")
+    public E10OperationBusinessResponse<ExportShippingInstDisConfirmResponseData> disConfirm(List<ExportShippingInstDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.export.shipping.inst.data.disapprove", "DisConfirm_0001", "data_keys",
+                ExportShippingInstDisConfirmRequest.class, requests, ExportShippingInstDisConfirmResponseData::from);
     }
 
     /** 作废出口货运通知单。分组OAPI_EP；类型OAPI_EP_EXPORT_SHIPPING_INST；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Void",
             serviceName = "e10.oapi.export.shipping.inst.data.invalid", description = "作废出口货运通知单")
-    public E10OperationBusinessResponse<ExportShippingInstContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.shipping.inst.data.invalid", request, ExportShippingInstContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ExportShippingInstVoidResponseData> voidOperation(ExportShippingInstVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废出口货运通知单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_SHIPPING_INST", operation = "Void",
+            serviceName = "e10.oapi.export.shipping.inst.data.invalid", description = "作废出口货运通知单")
+    public E10OperationBusinessResponse<ExportShippingInstVoidResponseData> voidOperation(List<ExportShippingInstVoidRequest> requests) {
+        return executeExchange("e10.oapi.export.shipping.inst.data.invalid", "Void_0001", "data_keys",
+                ExportShippingInstVoidRequest.class, requests, ExportShippingInstVoidResponseData::from);
     }
 
 }

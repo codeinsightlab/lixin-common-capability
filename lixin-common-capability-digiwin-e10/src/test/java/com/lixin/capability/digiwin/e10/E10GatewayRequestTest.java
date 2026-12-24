@@ -14,14 +14,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class E10GatewayRequestTest {
     private final ObjectMapper json = new ObjectMapper();
 
-    @Test void baseUsesExplicitAliasesAndDoesNotAutofillProjects() {
-        E10QueryRequest request = new E10QueryRequest();
-        request.setPageSize(5);
-        request.setPageNo(1);
-        request.setIsGetSchema(false);
-        request.setIsGetCount(false);
-        request.setConditions(json.createArrayNode());
-        request.setOrders(json.createArrayNode());
+    @Test void queryUsesExplicitAliasesAndDoesNotAutofillProjects() {
+        E10QueryRequest request = E10QueryRequest.builder().pageSize(5).build();
         JsonNode node = json.valueToTree(request);
         assertEquals(6, node.size());
         assertTrue(node.path("page_size").isInt());
@@ -36,12 +30,11 @@ class E10GatewayRequestTest {
     }
 
     @Test void projectIdAliasesPreserveCapitalIDUnderExternalNamingStrategies() {
-        E10QueryRequest query = new E10QueryRequest();
-        query.setQueryProjectId("fixture-query");
+        E10QueryRequest query = E10QueryRequest.builder().queryProjectId("fixture-query").build();
         ObjectMapper external = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
         JsonNode q = external.valueToTree(query);
         assertEquals("fixture-query", q.path("queryProjectID").asText());
-        assertEquals(1, q.size());
+        assertEquals(7, q.size());
         E10DataKeysRequest keys = new E10DataKeysRequest();
         keys.setDataExchangeProjectId("fixture-exchange");
         assertEquals("fixture-exchange", external.valueToTree(keys).path("dataExchangeProjectID").asText());
@@ -69,25 +62,29 @@ class E10GatewayRequestTest {
     @Test void deserializesAliasesToCamelCaseProperties() throws Exception {
         E10QueryRequest request = json.readValue("{\"queryProjectID\":\"fixture\",\"page_size\":5,"
                 + "\"is_get_count\":false,\"conditions\":[]}", E10QueryRequest.class);
-        assertEquals("fixture", request.getQueryProjectId());
-        assertEquals(Integer.valueOf(5), request.getPageSize());
-        assertEquals(Boolean.FALSE, request.getIsGetCount());
-        assertTrue(request.getConditions().isArray());
+        JsonNode body = request.toParameterNode();
+        assertEquals("fixture", body.path("queryProjectID").textValue());
+        assertEquals(5, body.path("page_size").intValue());
+        assertTrue(body.path("is_get_count").isBoolean());
+        assertFalse(body.path("is_get_count").booleanValue());
+        assertTrue(body.path("conditions").isArray());
+        assertEquals(body, json.readValue(body.toString(), E10QueryRequest.class).toParameterNode());
     }
 
-    @Test void rejectsNullAndCrossOperationFieldsBeforeAnyNetwork() {
+    @Test void rejectsNullAndCrossOperationFieldsBeforeAnyNetwork() throws Exception {
         try (E10OapiClient client = fixtureClient()) {
             OapiMoGateway gateway = new OapiMoGateway(client);
-            E10Exception missing = assertThrows(E10Exception.class, () -> gateway.mo().query(null));
-            assertInvalid(missing);
-            E10QueryRequest query = new E10QueryRequest();
-            query.setDataExchangeProjectId("fixture-private");
-            E10Exception wrongQuery = assertThrows(E10Exception.class, () -> gateway.mo().query(query));
-            assertInvalid(wrongQuery);
-            assertFalse(wrongQuery.getMessage().contains("fixture-private"));
-            E10DataKeysRequest keys = new E10DataKeysRequest();
-            keys.setPageSize(5);
-            assertInvalid(assertThrows(E10Exception.class, () -> gateway.mo().read(keys)));
+            assertInvalid(assertThrows(E10Exception.class, () -> gateway.mo().query(null)));
+            assertThrows(NoSuchMethodException.class, () -> E10QueryRequest.Builder.class
+                    .getMethod("dataExchangeProjectId", String.class));
+            assertThrows(NoSuchMethodException.class, () -> E10DataKeysRequest.class.getMethod("setPageSize", Integer.class));
+            assertThrows(com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException.class,
+                    () -> json.readValue("{\"dataExchangeProjectID\":\"unexpected\"}", E10QueryRequest.class));
+            assertInvalid(assertThrows(E10Exception.class, () -> gateway.mo().read(java.util.Collections.singletonList(null))));
+            E10DataKeysRequest keys = new E10DataKeysRequest() {
+                @com.fasterxml.jackson.annotation.JsonProperty("page_size") public int pageSize() { return 5; }
+            };
+            assertInvalid(assertThrows(E10Exception.class, () -> new com.lixin.capability.digiwin.e10.gateway.OapiCpGateway(client).mds().read(keys)));
         }
     }
 
@@ -100,7 +97,7 @@ class E10GatewayRequestTest {
             assertEquals("OAPI_MO", first.getGroup());
             assertEquals("OAPI_MO", second.getGroup());
             client.close();
-            E10Exception closed = assertThrows(E10Exception.class, () -> first.mo().query(new E10QueryRequest()));
+            E10Exception closed = assertThrows(E10Exception.class, () -> first.mo().query(E10QueryRequest.builder().build()));
             assertEquals(E10Exception.Reason.CLOSED, closed.getReason());
         }
     }

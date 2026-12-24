@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.am.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.am.*;
-import com.lixin.capability.digiwin.e10.contract.am.*;
 
 /** OAPI_AM_ASSET_REVALUE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE")
@@ -27,48 +29,88 @@ public final class AssetRevalueGateway extends E10Gateway {
     }
 
     /** 读取资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Read",
             serviceName = "e10.oapi.asset.revalue.details.data.read.get", description = "读取资产重估单")
-    public E10OperationBusinessResponse<AssetRevalueContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.revalue.details.data.read.get", request, AssetRevalueContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<AssetRevalueReadResponseData> read(AssetRevalueReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取资产重估单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Read",
+            serviceName = "e10.oapi.asset.revalue.details.data.read.get", description = "读取资产重估单")
+    public E10OperationBusinessResponse<AssetRevalueReadResponseData> read(List<AssetRevalueReadRequest> requests) {
+        return executeExchange("e10.oapi.asset.revalue.details.data.read.get", "Read_0001", "data_keys",
+                AssetRevalueReadRequest.class, requests, AssetRevalueReadResponseData::from);
     }
 
     /** 删除资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Delete",
             serviceName = "e10.oapi.asset.revalue.data.delete", description = "删除资产重估单")
-    public E10OperationBusinessResponse<AssetRevalueContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.revalue.data.delete", request, AssetRevalueContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<AssetRevalueDeleteResponseData> delete(AssetRevalueDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除资产重估单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Delete",
+            serviceName = "e10.oapi.asset.revalue.data.delete", description = "删除资产重估单")
+    public E10OperationBusinessResponse<AssetRevalueDeleteResponseData> delete(List<AssetRevalueDeleteRequest> requests) {
+        return executeExchange("e10.oapi.asset.revalue.data.delete", "Delete_0001", "data_keys",
+                AssetRevalueDeleteRequest.class, requests, AssetRevalueDeleteResponseData::from);
     }
 
     /** 审核资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Confirm",
             serviceName = "e10.oapi.asset.revalue.data.approve", description = "审核资产重估单")
-    public E10OperationBusinessResponse<AssetRevalueContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.revalue.data.approve", request, AssetRevalueContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetRevalueConfirmResponseData> confirm(AssetRevalueConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核资产重估单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Confirm",
+            serviceName = "e10.oapi.asset.revalue.data.approve", description = "审核资产重估单")
+    public E10OperationBusinessResponse<AssetRevalueConfirmResponseData> confirm(List<AssetRevalueConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.revalue.data.approve", "Confirm_0001", "data_keys",
+                AssetRevalueConfirmRequest.class, requests, AssetRevalueConfirmResponseData::from);
     }
 
     /** 撤销审核资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "DisConfirm",
             serviceName = "e10.oapi.asset.revalue.data.disapprove", description = "撤销审核资产重估单")
-    public E10OperationBusinessResponse<AssetRevalueContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.revalue.data.disapprove", request, AssetRevalueContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetRevalueDisConfirmResponseData> disConfirm(AssetRevalueDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核资产重估单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "DisConfirm",
+            serviceName = "e10.oapi.asset.revalue.data.disapprove", description = "撤销审核资产重估单")
+    public E10OperationBusinessResponse<AssetRevalueDisConfirmResponseData> disConfirm(List<AssetRevalueDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.revalue.data.disapprove", "DisConfirm_0001", "data_keys",
+                AssetRevalueDisConfirmRequest.class, requests, AssetRevalueDisConfirmResponseData::from);
     }
 
     /** 作废资产重估单。分组OAPI_AM；类型OAPI_AM_ASSET_REVALUE；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Void",
             serviceName = "e10.oapi.asset.revalue.data.invalid", description = "作废资产重估单")
-    public E10OperationBusinessResponse<AssetRevalueContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.revalue.data.invalid", request, AssetRevalueContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<AssetRevalueVoidResponseData> voidOperation(AssetRevalueVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废资产重估单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_REVALUE", operation = "Void",
+            serviceName = "e10.oapi.asset.revalue.data.invalid", description = "作废资产重估单")
+    public E10OperationBusinessResponse<AssetRevalueVoidResponseData> voidOperation(List<AssetRevalueVoidRequest> requests) {
+        return executeExchange("e10.oapi.asset.revalue.data.invalid", "Void_0001", "data_keys",
+                AssetRevalueVoidRequest.class, requests, AssetRevalueVoidResponseData::from);
     }
 
 }

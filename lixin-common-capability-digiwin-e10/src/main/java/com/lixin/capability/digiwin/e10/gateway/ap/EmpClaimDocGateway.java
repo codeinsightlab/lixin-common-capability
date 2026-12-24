@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_EMP_CLAIM_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC")
@@ -18,30 +20,54 @@ public final class EmpClaimDocGateway extends E10Gateway {
     public EmpClaimDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Confirm",
             serviceName = "e10.oapi.employee.claim.doc.data.approve", description = "审核员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.data.approve", request, EmpClaimDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocConfirmResponseData> confirm(EmpClaimDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核员工报销单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.employee.claim.doc.data.approve", description = "审核员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocConfirmResponseData> confirm(List<EmpClaimDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.approve", "Confirm_0001", "data_keys",
+                EmpClaimDocConfirmRequest.class, requests, EmpClaimDocConfirmResponseData::from);
     }
 
     /** 撤销审核员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.employee.claim.doc.data.disapprove", description = "撤销审核员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.data.disapprove", request, EmpClaimDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocDisConfirmResponseData> disConfirm(EmpClaimDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核员工报销单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.employee.claim.doc.data.disapprove", description = "撤销审核员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocDisConfirmResponseData> disConfirm(List<EmpClaimDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                EmpClaimDocDisConfirmRequest.class, requests, EmpClaimDocDisConfirmResponseData::from);
     }
 
     /** 删除员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Delete",
             serviceName = "e10.oapi.employee.claim.doc.data.delete", description = "删除员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.data.delete", request, EmpClaimDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocDeleteResponseData> delete(EmpClaimDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除员工报销单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Delete",
+            serviceName = "e10.oapi.employee.claim.doc.data.delete", description = "删除员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocDeleteResponseData> delete(List<EmpClaimDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.delete", "Delete_0001", "data_keys",
+                EmpClaimDocDeleteRequest.class, requests, EmpClaimDocDeleteResponseData::from);
     }
 
     /** 查询员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作Query。
@@ -54,48 +80,88 @@ public final class EmpClaimDocGateway extends E10Gateway {
     }
 
     /** 读取员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Read",
             serviceName = "e10.oapi.employee.claim.doc.details.data.read.get", description = "读取员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.details.data.read.get", request, EmpClaimDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocReadResponseData> read(EmpClaimDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取员工报销单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Read",
+            serviceName = "e10.oapi.employee.claim.doc.details.data.read.get", description = "读取员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocReadResponseData> read(List<EmpClaimDocReadRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.details.data.read.get", "Read_0001", "data_keys",
+                EmpClaimDocReadRequest.class, requests, EmpClaimDocReadResponseData::from);
     }
 
     /** 作废员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Void",
             serviceName = "e10.oapi.employee.claim.doc.data.invalid", description = "作废员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.data.invalid", request, EmpClaimDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocVoidResponseData> voidOperation(EmpClaimDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废员工报销单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Void",
+            serviceName = "e10.oapi.employee.claim.doc.data.invalid", description = "作废员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocVoidResponseData> voidOperation(List<EmpClaimDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.invalid", "Void_0001", "data_keys",
+                EmpClaimDocVoidRequest.class, requests, EmpClaimDocVoidResponseData::from);
     }
 
     /** 创建员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Create",
             serviceName = "e10.oapi.employee.claim.doc.data.create", description = "创建员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.employee.claim.doc.data.create", request, EmpClaimDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocCreateResponseData> create(EmpClaimDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建员工报销单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "Create",
+            serviceName = "e10.oapi.employee.claim.doc.data.create", description = "创建员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocCreateResponseData> create(List<EmpClaimDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.create", "Create_0001", "datas",
+                EmpClaimDocCreateRequest.class, requests, EmpClaimDocCreateResponseData::from);
     }
 
     /** 确认申请员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作ReqConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。 项目 ReqConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "ReqConfirm",
             serviceName = "e10.oapi.employee.claim.doc.data.reqconfirm", description = "确认申请员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.ReqConfirmResponseData> reqConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.data.reqconfirm", request, EmpClaimDocContract.ReqConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocReqConfirmResponseData> reqConfirm(EmpClaimDocReqConfirmRequest request) {
+        return reqConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量确认申请员工报销单。项目 ReqConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "ReqConfirm",
+            serviceName = "e10.oapi.employee.claim.doc.data.reqconfirm", description = "确认申请员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocReqConfirmResponseData> reqConfirm(List<EmpClaimDocReqConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.reqconfirm", "ReqConfirm_0001", "data_keys",
+                EmpClaimDocReqConfirmRequest.class, requests, EmpClaimDocReqConfirmResponseData::from);
     }
 
     /** 取消申请员工报销单。分组OAPI_AP；类型OAPI_AP_EMP_CLAIM_DOC；操作ReqDisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 ReqDisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "ReqDisConfirm",
             serviceName = "e10.oapi.employee.claim.doc.data.reqdisconfirm", description = "取消申请员工报销单")
-    public E10OperationBusinessResponse<EmpClaimDocContract.ReqDisConfirmResponseData> reqDisConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.claim.doc.data.reqdisconfirm", request, EmpClaimDocContract.ReqDisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpClaimDocReqDisConfirmResponseData> reqDisConfirm(EmpClaimDocReqDisConfirmRequest request) {
+        return reqDisConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量取消申请员工报销单。项目 ReqDisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_CLAIM_DOC", operation = "ReqDisConfirm",
+            serviceName = "e10.oapi.employee.claim.doc.data.reqdisconfirm", description = "取消申请员工报销单")
+    public E10OperationBusinessResponse<EmpClaimDocReqDisConfirmResponseData> reqDisConfirm(List<EmpClaimDocReqDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.claim.doc.data.reqdisconfirm", "ReqDisConfirm_0001", "data_keys",
+                EmpClaimDocReqDisConfirmRequest.class, requests, EmpClaimDocReqDisConfirmResponseData::from);
     }
 
 }

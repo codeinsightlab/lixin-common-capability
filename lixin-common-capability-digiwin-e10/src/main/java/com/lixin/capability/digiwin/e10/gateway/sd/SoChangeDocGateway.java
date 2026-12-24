@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_SO_CHANGE_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC")
@@ -18,12 +20,20 @@ public final class SoChangeDocGateway extends E10Gateway {
     public SoChangeDocGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 创建销售订单变更单。分组OAPI_SD；类型OAPI_SD_SO_CHANGE_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Create",
             serviceName = "e10.oapi.so.change.data.create", description = "创建销售订单变更单")
-    public E10OperationBusinessResponse<SoChangeDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.so.change.data.create", request, SoChangeDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<SoChangeDocCreateResponseData> create(SoChangeDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建销售订单变更单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Create",
+            serviceName = "e10.oapi.so.change.data.create", description = "创建销售订单变更单")
+    public E10OperationBusinessResponse<SoChangeDocCreateResponseData> create(List<SoChangeDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.so.change.data.create", "Create_0001", "datas",
+                SoChangeDocCreateRequest.class, requests, SoChangeDocCreateResponseData::from);
     }
 
     /** 查询销售订单变更单。分组OAPI_SD；类型OAPI_SD_SO_CHANGE_DOC；操作Query。
@@ -36,39 +46,71 @@ public final class SoChangeDocGateway extends E10Gateway {
     }
 
     /** 读取销售订单变更单。分组OAPI_SD；类型OAPI_SD_SO_CHANGE_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Read",
             serviceName = "e10.oapi.so.change.details.data.read.get", description = "读取销售订单变更单")
-    public E10OperationBusinessResponse<SoChangeDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.so.change.details.data.read.get", request, SoChangeDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SoChangeDocReadResponseData> read(SoChangeDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取销售订单变更单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Read",
+            serviceName = "e10.oapi.so.change.details.data.read.get", description = "读取销售订单变更单")
+    public E10OperationBusinessResponse<SoChangeDocReadResponseData> read(List<SoChangeDocReadRequest> requests) {
+        return executeExchange("e10.oapi.so.change.details.data.read.get", "Read_0001", "data_keys",
+                SoChangeDocReadRequest.class, requests, SoChangeDocReadResponseData::from);
     }
 
     /** 审核销售订单变更单。分组OAPI_SD；类型OAPI_SD_SO_CHANGE_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Confirm",
             serviceName = "e10.oapi.so.change.data.approve", description = "审核销售订单变更单")
-    public E10OperationBusinessResponse<SoChangeDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.so.change.data.approve", request, SoChangeDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<SoChangeDocConfirmResponseData> confirm(SoChangeDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核销售订单变更单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.so.change.data.approve", description = "审核销售订单变更单")
+    public E10OperationBusinessResponse<SoChangeDocConfirmResponseData> confirm(List<SoChangeDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.so.change.data.approve", "Confirm_0001", "data_keys",
+                SoChangeDocConfirmRequest.class, requests, SoChangeDocConfirmResponseData::from);
     }
 
     /** 删除销售订单变更单。分组OAPI_SD；类型OAPI_SD_SO_CHANGE_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Delete",
             serviceName = "e10.oapi.so.change.data.delete", description = "删除销售订单变更单")
-    public E10OperationBusinessResponse<SoChangeDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.so.change.data.delete", request, SoChangeDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SoChangeDocDeleteResponseData> delete(SoChangeDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除销售订单变更单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Delete",
+            serviceName = "e10.oapi.so.change.data.delete", description = "删除销售订单变更单")
+    public E10OperationBusinessResponse<SoChangeDocDeleteResponseData> delete(List<SoChangeDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.so.change.data.delete", "Delete_0001", "data_keys",
+                SoChangeDocDeleteRequest.class, requests, SoChangeDocDeleteResponseData::from);
     }
 
     /** 作废销售订单变更单。分组OAPI_SD；类型OAPI_SD_SO_CHANGE_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Void",
             serviceName = "e10.oapi.so.change.data.invalid", description = "作废销售订单变更单")
-    public E10OperationBusinessResponse<SoChangeDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.so.change.data.invalid", request, SoChangeDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<SoChangeDocVoidResponseData> voidOperation(SoChangeDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废销售订单变更单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SO_CHANGE_DOC", operation = "Void",
+            serviceName = "e10.oapi.so.change.data.invalid", description = "作废销售订单变更单")
+    public E10OperationBusinessResponse<SoChangeDocVoidResponseData> voidOperation(List<SoChangeDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.so.change.data.invalid", "Void_0001", "data_keys",
+                SoChangeDocVoidRequest.class, requests, SoChangeDocVoidResponseData::from);
     }
 
 }

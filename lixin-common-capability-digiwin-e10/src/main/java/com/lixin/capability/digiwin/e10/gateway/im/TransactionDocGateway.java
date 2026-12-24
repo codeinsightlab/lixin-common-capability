@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_TRANSACTION_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC")
@@ -18,39 +20,71 @@ public final class TransactionDocGateway extends E10Gateway {
     public TransactionDocGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 审核库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Confirm",
             serviceName = "e10.oapi.transaction.doc.data.approve", description = "审核库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.transaction.doc.data.approve", request, TransactionDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocConfirmResponseData> confirm(TransactionDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核库存交易单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.transaction.doc.data.approve", description = "审核库存交易单")
+    public E10OperationBusinessResponse<TransactionDocConfirmResponseData> confirm(List<TransactionDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.data.approve", "Confirm_0001", "data_keys",
+                TransactionDocConfirmRequest.class, requests, TransactionDocConfirmResponseData::from);
     }
 
     /** 撤销审核库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.transaction.doc.data.disapprove", description = "撤销审核库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.transaction.doc.data.disapprove", request, TransactionDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocDisConfirmResponseData> disConfirm(TransactionDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核库存交易单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.transaction.doc.data.disapprove", description = "撤销审核库存交易单")
+    public E10OperationBusinessResponse<TransactionDocDisConfirmResponseData> disConfirm(List<TransactionDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                TransactionDocDisConfirmRequest.class, requests, TransactionDocDisConfirmResponseData::from);
     }
 
     /** 删除库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Delete",
             serviceName = "e10.oapi.transaction.doc.data.delete", description = "删除库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.transaction.doc.data.delete", request, TransactionDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocDeleteResponseData> delete(TransactionDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除库存交易单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Delete",
+            serviceName = "e10.oapi.transaction.doc.data.delete", description = "删除库存交易单")
+    public E10OperationBusinessResponse<TransactionDocDeleteResponseData> delete(List<TransactionDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.data.delete", "Delete_0001", "data_keys",
+                TransactionDocDeleteRequest.class, requests, TransactionDocDeleteResponseData::from);
     }
 
     /** 作废库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Void",
             serviceName = "e10.oapi.transaction.doc.data.invalid", description = "作废库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.transaction.doc.data.invalid", request, TransactionDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocVoidResponseData> voidOperation(TransactionDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废库存交易单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Void",
+            serviceName = "e10.oapi.transaction.doc.data.invalid", description = "作废库存交易单")
+    public E10OperationBusinessResponse<TransactionDocVoidResponseData> voidOperation(List<TransactionDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.data.invalid", "Void_0001", "data_keys",
+                TransactionDocVoidRequest.class, requests, TransactionDocVoidResponseData::from);
     }
 
     /** 查询库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Query。
@@ -63,30 +97,54 @@ public final class TransactionDocGateway extends E10Gateway {
     }
 
     /** 读取库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Read",
             serviceName = "e10.oapi.transaction.doc.details.data.read.get", description = "读取库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.transaction.doc.details.data.read.get", request, TransactionDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocReadResponseData> read(TransactionDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取库存交易单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Read",
+            serviceName = "e10.oapi.transaction.doc.details.data.read.get", description = "读取库存交易单")
+    public E10OperationBusinessResponse<TransactionDocReadResponseData> read(List<TransactionDocReadRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.details.data.read.get", "Read_0001", "data_keys",
+                TransactionDocReadRequest.class, requests, TransactionDocReadResponseData::from);
     }
 
     /** 创建库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Create",
             serviceName = "e10.oapi.transaction.doc.data.create", description = "创建库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.transaction.doc.data.create", request, TransactionDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocCreateResponseData> create(TransactionDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建库存交易单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Create",
+            serviceName = "e10.oapi.transaction.doc.data.create", description = "创建库存交易单")
+    public E10OperationBusinessResponse<TransactionDocCreateResponseData> create(List<TransactionDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.data.create", "Create_0001", "datas",
+                TransactionDocCreateRequest.class, requests, TransactionDocCreateResponseData::from);
     }
 
     /** 更新库存交易单。分组OAPI_IM；类型OAPI_IM_TRANSACTION_DOC；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Update",
             serviceName = "e10.oapi.transaction.doc.data.update", description = "更新库存交易单")
-    public E10OperationBusinessResponse<TransactionDocContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.transaction.doc.data.update", request, TransactionDocContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<TransactionDocUpdateResponseData> update(TransactionDocUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新库存交易单。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_TRANSACTION_DOC", operation = "Update",
+            serviceName = "e10.oapi.transaction.doc.data.update", description = "更新库存交易单")
+    public E10OperationBusinessResponse<TransactionDocUpdateResponseData> update(List<TransactionDocUpdateRequest> requests) {
+        return executeExchange("e10.oapi.transaction.doc.data.update", "Update_0001", "datas",
+                TransactionDocUpdateRequest.class, requests, TransactionDocUpdateResponseData::from);
     }
 
 }

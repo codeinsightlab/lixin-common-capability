@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM_PURCHASE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM_PURCHASE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemPurchaseQueryRow extends E10ObservedRecord {
@@ -65,120 +65,6 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     @JsonProperty("purchase_valuation_unit_no") private final JsonNode purchaseValuationUnitNo;
     /** 采购员；外部字段purchaser_no。 */
     @JsonProperty("purchaser_no") private final JsonNode purchaserNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 自定义字段0；外部字段udf0011。 */
-    @JsonProperty("udf0011") private final BigDecimal udf0011;
-    /** 自定义字段1；外部字段udf0021。 */
-    @JsonProperty("udf0021") private final BigDecimal udf0021;
-    /** 自定义字段2；外部字段udf0031。 */
-    @JsonProperty("udf0031") private final BigDecimal udf0031;
-    /** 自定义字段3；外部字段udf0111。 */
-    @JsonProperty("udf0111") private final BigDecimal udf0111;
-    /** 自定义字段4；外部字段udf0121。 */
-    @JsonProperty("udf0121") private final BigDecimal udf0121;
-    /** 自定义字段5；外部字段udf0131。 */
-    @JsonProperty("udf0131") private final BigDecimal udf0131;
-    /** 自定义字段6；外部字段udf0211。 */
-    @JsonProperty("udf0211") private final JsonNode udf0211;
-    /** 自定义字段7；外部字段udf0221。 */
-    @JsonProperty("udf0221") private final JsonNode udf0221;
-    /** 自定义字段8；外部字段udf0231。 */
-    @JsonProperty("udf0231") private final JsonNode udf0231;
-    /** 自定义字段9；外部字段udf0241。 */
-    @JsonProperty("udf0241") private final JsonNode udf0241;
-    /** 自定义字段10；外部字段udf0251。 */
-    @JsonProperty("udf0251") private final JsonNode udf0251;
-    /** 自定义字段11；外部字段udf0261。 */
-    @JsonProperty("udf0261") private final JsonNode udf0261;
-    /** 自定义字段12；外部字段udf0411。 */
-    @JsonProperty("udf0411") private final JsonNode udf0411;
-    /** 自定义字段13；外部字段udf0421。 */
-    @JsonProperty("udf0421") private final JsonNode udf0421;
-    /** 自定义字段0；外部字段udf0012。 */
-    @JsonProperty("udf0012") private final BigDecimal udf0012;
-    /** 自定义字段1；外部字段udf0022。 */
-    @JsonProperty("udf0022") private final BigDecimal udf0022;
-    /** 自定义字段2；外部字段udf0032。 */
-    @JsonProperty("udf0032") private final BigDecimal udf0032;
-    /** 自定义字段3；外部字段udf0112。 */
-    @JsonProperty("udf0112") private final BigDecimal udf0112;
-    /** 自定义字段4；外部字段udf0122。 */
-    @JsonProperty("udf0122") private final BigDecimal udf0122;
-    /** 自定义字段5；外部字段udf0132。 */
-    @JsonProperty("udf0132") private final BigDecimal udf0132;
-    /** 自定义字段6；外部字段udf0212。 */
-    @JsonProperty("udf0212") private final JsonNode udf0212;
-    /** 自定义字段7；外部字段udf0222。 */
-    @JsonProperty("udf0222") private final JsonNode udf0222;
-    /** 自定义字段8；外部字段udf0232。 */
-    @JsonProperty("udf0232") private final JsonNode udf0232;
-    /** 自定义字段9；外部字段udf0242。 */
-    @JsonProperty("udf0242") private final JsonNode udf0242;
-    /** 自定义字段10；外部字段udf0252。 */
-    @JsonProperty("udf0252") private final JsonNode udf0252;
-    /** 自定义字段11；外部字段udf0262。 */
-    @JsonProperty("udf0262") private final JsonNode udf0262;
-    /** 自定义字段12；外部字段udf0412。 */
-    @JsonProperty("udf0412") private final JsonNode udf0412;
-    /** 自定义字段13；外部字段udf0422。 */
-    @JsonProperty("udf0422") private final JsonNode udf0422;
-    /** 品号供应商信息_供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
-    /** 品号供应商信息_供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
-    /** 品号供应商信息_主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final Boolean isMain;
-    /** 品号供应商信息_优先级；外部字段priority。 */
-    @JsonProperty("priority") private final BigInteger priority;
-    /** 品号供应商信息_单笔最大采购量；外部字段single_max_purchase_qty。 */
-    @JsonProperty("single_max_purchase_qty") private final BigDecimal singleMaxPurchaseQty;
-    /** 品号供应商信息_采购比例；外部字段purchase_proportion。 */
-    @JsonProperty("purchase_proportion") private final BigDecimal purchaseProportion;
-    /** 品号供应商信息_最近询价日；外部字段last_inquiry_date。 */
-    @JsonProperty("last_inquiry_date") private final JsonNode lastInquiryDate;
-    /** 品号供应商信息_备注；外部字段item_supplier_remark。 */
-    @JsonProperty("item_supplier_remark") private final JsonNode itemSupplierRemark;
-    /** 品号采购属性值信息_属性编号；外部字段attribute_no。 */
-    @JsonProperty("attribute_no") private final JsonNode attributeNo;
-    /** 品号采购属性值信息_属性名称；外部字段attribute_name。 */
-    @JsonProperty("attribute_name") private final JsonNode attributeName;
-    /** 品号采购属性值信息_属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private final JsonNode attributeValue;
-    /** 品号采购属性值信息_属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private final JsonNode attributeValueDescription;
-    /** 品号采购属性值信息_类别；外部字段category。 */
-    @JsonProperty("category") private final JsonNode category;
-    /** 品号采购属性值信息_备注；外部字段item_pur_feature_value_remark。 */
-    @JsonProperty("item_pur_feature_value_remark") private final JsonNode itemPurFeatureValueRemark;
-    /** 品号供应商信息_供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 审核人编号；外部字段approver_no。 */
@@ -186,25 +72,25 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 请转采考虑补货机制；外部字段requisitions_transfer_po_use_replenish_mechanism。 */
     @JsonProperty("requisitions_transfer_po_use_replenish_mechanism") private final Boolean requisitionsTransferPoUseReplenishMechanism;
     /** 采购倍量；外部字段purchase_multiple_qty。 */
@@ -245,76 +131,19 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
         purchaseUnitNo = value("purchase_unit_no");
         purchaseValuationUnitNo = value("purchase_valuation_unit_no");
         purchaserNo = value("purchaser_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        udf0011 = decimal("udf0011");
-        udf0021 = decimal("udf0021");
-        udf0031 = decimal("udf0031");
-        udf0111 = decimal("udf0111");
-        udf0121 = decimal("udf0121");
-        udf0131 = decimal("udf0131");
-        udf0211 = value("udf0211");
-        udf0221 = value("udf0221");
-        udf0231 = value("udf0231");
-        udf0241 = value("udf0241");
-        udf0251 = value("udf0251");
-        udf0261 = value("udf0261");
-        udf0411 = value("udf0411");
-        udf0421 = value("udf0421");
-        udf0012 = decimal("udf0012");
-        udf0022 = decimal("udf0022");
-        udf0032 = decimal("udf0032");
-        udf0112 = decimal("udf0112");
-        udf0122 = decimal("udf0122");
-        udf0132 = decimal("udf0132");
-        udf0212 = value("udf0212");
-        udf0222 = value("udf0222");
-        udf0232 = value("udf0232");
-        udf0242 = value("udf0242");
-        udf0252 = value("udf0252");
-        udf0262 = value("udf0262");
-        udf0412 = value("udf0412");
-        udf0422 = value("udf0422");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        isMain = bool("is_main");
-        priority = integer("priority");
-        singleMaxPurchaseQty = decimal("single_max_purchase_qty");
-        purchaseProportion = decimal("purchase_proportion");
-        lastInquiryDate = value("last_inquiry_date");
-        itemSupplierRemark = value("item_supplier_remark");
-        attributeNo = value("attribute_no");
-        attributeName = value("attribute_name");
-        attributeValue = value("attribute_value");
-        attributeValueDescription = value("attribute_value_description");
-        category = value("category");
-        itemPurFeatureValueRemark = value("item_pur_feature_value_remark");
-        supplierFullName = value("supplier_full_name");
         approveStatus = value("approve_status");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         requisitionsTransferPoUseReplenishMechanism = bool("requisitions_transfer_po_use_replenish_mechanism");
         purchaseMultipleQty = decimal("purchase_multiple_qty");
         lowestAddQty = decimal("lowest_add_qty");
@@ -407,177 +236,6 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     /** 读取采购员（purchaser_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPurchaserNo() { return purchaserNo.deepCopy(); }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取自定义字段0（udf0011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0011() { return udf0011; }
-
-    /** 读取自定义字段1（udf0021）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0021() { return udf0021; }
-
-    /** 读取自定义字段2（udf0031）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0031() { return udf0031; }
-
-    /** 读取自定义字段3（udf0111）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0111() { return udf0111; }
-
-    /** 读取自定义字段4（udf0121）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0121() { return udf0121; }
-
-    /** 读取自定义字段5（udf0131）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0131() { return udf0131; }
-
-    /** 读取自定义字段6（udf0211）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0211() { return udf0211.deepCopy(); }
-
-    /** 读取自定义字段7（udf0221）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0221() { return udf0221.deepCopy(); }
-
-    /** 读取自定义字段8（udf0231）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0231() { return udf0231.deepCopy(); }
-
-    /** 读取自定义字段9（udf0241）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0241() { return udf0241.deepCopy(); }
-
-    /** 读取自定义字段10（udf0251）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0251() { return udf0251.deepCopy(); }
-
-    /** 读取自定义字段11（udf0261）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0261() { return udf0261.deepCopy(); }
-
-    /** 读取自定义字段12（udf0411）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0411() { return udf0411.deepCopy(); }
-
-    /** 读取自定义字段13（udf0421）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0421() { return udf0421.deepCopy(); }
-
-    /** 读取自定义字段0（udf0012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0012() { return udf0012; }
-
-    /** 读取自定义字段1（udf0022）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0022() { return udf0022; }
-
-    /** 读取自定义字段2（udf0032）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0032() { return udf0032; }
-
-    /** 读取自定义字段3（udf0112）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0112() { return udf0112; }
-
-    /** 读取自定义字段4（udf0122）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0122() { return udf0122; }
-
-    /** 读取自定义字段5（udf0132）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf0132() { return udf0132; }
-
-    /** 读取自定义字段6（udf0212）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0212() { return udf0212.deepCopy(); }
-
-    /** 读取自定义字段7（udf0222）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0222() { return udf0222.deepCopy(); }
-
-    /** 读取自定义字段8（udf0232）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0232() { return udf0232.deepCopy(); }
-
-    /** 读取自定义字段9（udf0242）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0242() { return udf0242.deepCopy(); }
-
-    /** 读取自定义字段10（udf0252）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0252() { return udf0252.deepCopy(); }
-
-    /** 读取自定义字段11（udf0262）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0262() { return udf0262.deepCopy(); }
-
-    /** 读取自定义字段12（udf0412）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0412() { return udf0412.deepCopy(); }
-
-    /** 读取自定义字段13（udf0422）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf0422() { return udf0422.deepCopy(); }
-
-    /** 读取品号供应商信息_供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
-
-    /** 读取品号供应商信息_供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
-
-    /** 读取品号供应商信息_主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsMain() { return isMain; }
-
-    /** 读取品号供应商信息_优先级（priority）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPriority() { return priority; }
-
-    /** 读取品号供应商信息_单笔最大采购量（single_max_purchase_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSingleMaxPurchaseQty() { return singleMaxPurchaseQty; }
-
-    /** 读取品号供应商信息_采购比例（purchase_proportion）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPurchaseProportion() { return purchaseProportion; }
-
-    /** 读取品号供应商信息_最近询价日（last_inquiry_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastInquiryDate() { return lastInquiryDate.deepCopy(); }
-
-    /** 读取品号供应商信息_备注（item_supplier_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSupplierRemark() { return itemSupplierRemark.deepCopy(); }
-
-    /** 读取品号采购属性值信息_属性编号（attribute_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeNo() { return attributeNo.deepCopy(); }
-
-    /** 读取品号采购属性值信息_属性名称（attribute_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeName() { return attributeName.deepCopy(); }
-
-    /** 读取品号采购属性值信息_属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
-
-    /** 读取品号采购属性值信息_属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
-
-    /** 读取品号采购属性值信息_类别（category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCategory() { return category.deepCopy(); }
-
-    /** 读取品号采购属性值信息_备注（item_pur_feature_value_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemPurFeatureValueRemark() { return itemPurFeatureValueRemark.deepCopy(); }
-
-    /** 读取品号供应商信息_供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
-
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
@@ -588,7 +246,7 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -597,7 +255,7 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -606,7 +264,7 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -615,7 +273,7 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取请转采考虑补货机制（requisitions_transfer_po_use_replenish_mechanism）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getRequisitionsTransferPoUseReplenishMechanism() { return requisitionsTransferPoUseReplenishMechanism; }

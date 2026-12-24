@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_SALES_RETURN_RECEIPT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT")
@@ -27,57 +29,105 @@ public final class SalesReturnReceiptGateway extends E10Gateway {
     }
 
     /** 读取销退入库单。分组OAPI_SD；类型OAPI_SD_SALES_RETURN_RECEIPT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Read",
             serviceName = "e10.oapi.sales.return.receipt.details.data.read.get", description = "读取销退入库单")
-    public E10OperationBusinessResponse<SalesReturnReceiptContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.return.receipt.details.data.read.get", request, SalesReturnReceiptContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SalesReturnReceiptReadResponseData> read(SalesReturnReceiptReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取销退入库单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Read",
+            serviceName = "e10.oapi.sales.return.receipt.details.data.read.get", description = "读取销退入库单")
+    public E10OperationBusinessResponse<SalesReturnReceiptReadResponseData> read(List<SalesReturnReceiptReadRequest> requests) {
+        return executeExchange("e10.oapi.sales.return.receipt.details.data.read.get", "Read_0001", "data_keys",
+                SalesReturnReceiptReadRequest.class, requests, SalesReturnReceiptReadResponseData::from);
     }
 
     /** 删除销退入库单。分组OAPI_SD；类型OAPI_SD_SALES_RETURN_RECEIPT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Delete",
             serviceName = "e10.oapi.sales.return.receipt.data.delete", description = "删除销退入库单")
-    public E10OperationBusinessResponse<SalesReturnReceiptContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.return.receipt.data.delete", request, SalesReturnReceiptContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SalesReturnReceiptDeleteResponseData> delete(SalesReturnReceiptDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除销退入库单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Delete",
+            serviceName = "e10.oapi.sales.return.receipt.data.delete", description = "删除销退入库单")
+    public E10OperationBusinessResponse<SalesReturnReceiptDeleteResponseData> delete(List<SalesReturnReceiptDeleteRequest> requests) {
+        return executeExchange("e10.oapi.sales.return.receipt.data.delete", "Delete_0001", "data_keys",
+                SalesReturnReceiptDeleteRequest.class, requests, SalesReturnReceiptDeleteResponseData::from);
     }
 
     /** 审核销退入库单。分组OAPI_SD；类型OAPI_SD_SALES_RETURN_RECEIPT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Confirm",
             serviceName = "e10.oapi.sales.return.receipt.data.approve", description = "审核销退入库单")
-    public E10OperationBusinessResponse<SalesReturnReceiptContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.return.receipt.data.approve", request, SalesReturnReceiptContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<SalesReturnReceiptConfirmResponseData> confirm(SalesReturnReceiptConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核销退入库单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Confirm",
+            serviceName = "e10.oapi.sales.return.receipt.data.approve", description = "审核销退入库单")
+    public E10OperationBusinessResponse<SalesReturnReceiptConfirmResponseData> confirm(List<SalesReturnReceiptConfirmRequest> requests) {
+        return executeExchange("e10.oapi.sales.return.receipt.data.approve", "Confirm_0001", "data_keys",
+                SalesReturnReceiptConfirmRequest.class, requests, SalesReturnReceiptConfirmResponseData::from);
     }
 
     /** 撤销审核销退入库单。分组OAPI_SD；类型OAPI_SD_SALES_RETURN_RECEIPT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "DisConfirm",
             serviceName = "e10.oapi.sales.return.receipt.data.disapprove", description = "撤销审核销退入库单")
-    public E10OperationBusinessResponse<SalesReturnReceiptContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.return.receipt.data.disapprove", request, SalesReturnReceiptContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<SalesReturnReceiptDisConfirmResponseData> disConfirm(SalesReturnReceiptDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核销退入库单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "DisConfirm",
+            serviceName = "e10.oapi.sales.return.receipt.data.disapprove", description = "撤销审核销退入库单")
+    public E10OperationBusinessResponse<SalesReturnReceiptDisConfirmResponseData> disConfirm(List<SalesReturnReceiptDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.sales.return.receipt.data.disapprove", "DisConfirm_0001", "data_keys",
+                SalesReturnReceiptDisConfirmRequest.class, requests, SalesReturnReceiptDisConfirmResponseData::from);
     }
 
     /** 作废销退入库单。分组OAPI_SD；类型OAPI_SD_SALES_RETURN_RECEIPT；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Void",
             serviceName = "e10.oapi.sales.return.receipt.data.invalid", description = "作废销退入库单")
-    public E10OperationBusinessResponse<SalesReturnReceiptContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.return.receipt.data.invalid", request, SalesReturnReceiptContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<SalesReturnReceiptVoidResponseData> voidOperation(SalesReturnReceiptVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废销退入库单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Void",
+            serviceName = "e10.oapi.sales.return.receipt.data.invalid", description = "作废销退入库单")
+    public E10OperationBusinessResponse<SalesReturnReceiptVoidResponseData> voidOperation(List<SalesReturnReceiptVoidRequest> requests) {
+        return executeExchange("e10.oapi.sales.return.receipt.data.invalid", "Void_0001", "data_keys",
+                SalesReturnReceiptVoidRequest.class, requests, SalesReturnReceiptVoidResponseData::from);
     }
 
     /** 创建销退入库单。分组OAPI_SD；类型OAPI_SD_SALES_RETURN_RECEIPT；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Create",
             serviceName = "e10.oapi.sales.return.receipt.data.create", description = "创建销退入库单")
-    public E10OperationBusinessResponse<SalesReturnReceiptContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.sales.return.receipt.data.create", request, SalesReturnReceiptContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<SalesReturnReceiptCreateResponseData> create(SalesReturnReceiptCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建销退入库单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_RETURN_RECEIPT", operation = "Create",
+            serviceName = "e10.oapi.sales.return.receipt.data.create", description = "创建销退入库单")
+    public E10OperationBusinessResponse<SalesReturnReceiptCreateResponseData> create(List<SalesReturnReceiptCreateRequest> requests) {
+        return executeExchange("e10.oapi.sales.return.receipt.data.create", "Create_0001", "datas",
+                SalesReturnReceiptCreateRequest.class, requests, SalesReturnReceiptCreateResponseData::from);
     }
 
 }

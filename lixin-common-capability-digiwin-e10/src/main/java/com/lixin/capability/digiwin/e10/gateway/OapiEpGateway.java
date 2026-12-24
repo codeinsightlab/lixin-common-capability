@@ -7,22 +7,16 @@ import com.lixin.capability.digiwin.e10.gateway.ep.*;
 
 /** OAPI_EP分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiEpGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_EP_EXPORT_COST_DOC。 */
-    private final ExportCostDocGateway exportCostDoc;
-    /** Catalog服务类型OAPI_EP_EXPORT_SHIPPING_INST。 */
-    private final ExportShippingInstGateway exportShippingInst;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiEpGateway(E10OapiClient client) {
         super(client, "OAPI_EP");
-        exportCostDoc = new ExportCostDocGateway(client);
-        exportShippingInst = new ExportShippingInstGateway(client);
     }
 
     /** 选择OAPI_EP_EXPORT_COST_DOC，其下按catalog操作组织。 */
-    public ExportCostDocGateway exportCostDoc() { return exportCostDoc; }
+    public ExportCostDocGateway exportCostDoc() { return gateway(ExportCostDocGateway.class); }
 
     /** 选择OAPI_EP_EXPORT_SHIPPING_INST，其下按catalog操作组织。 */
-    public ExportShippingInstGateway exportShippingInst() { return exportShippingInst; }
+    public ExportShippingInstGateway exportShippingInst() { return gateway(ExportShippingInstGateway.class); }
 
 }

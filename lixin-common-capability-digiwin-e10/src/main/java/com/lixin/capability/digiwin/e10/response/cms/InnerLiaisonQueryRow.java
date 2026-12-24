@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_INNER_LIAISON Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_INNER_LIAISON Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class InnerLiaisonQueryRow extends E10ObservedRecord {
@@ -32,57 +32,21 @@ public final class InnerLiaisonQueryRow extends E10ObservedRecord {
     /** 发文部门名称；外部字段department_name。 */
     @JsonProperty("department_name") private final JsonNode departmentName;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 审核日期；外部字段confirm_date。 */
-    @JsonProperty("confirm_date") private final JsonNode confirmDate;
+    @JsonProperty("confirm_date") private final String confirmDate;
     /** 发文事由；外部字段subject。 */
     @JsonProperty("subject") private final JsonNode subject;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 抄送部门；外部字段cc_department。 */
-    @JsonProperty("cc_department") private final JsonNode ccDepartment;
-    /** 内容；外部字段content。 */
-    @JsonProperty("content") private final JsonNode content;
-    /** 受文人员；外部字段receiver。 */
-    @JsonProperty("receiver") private final JsonNode receiver;
-    /** 受文部门；外部字段receiver_department。 */
-    @JsonProperty("receiver_department") private final JsonNode receiverDepartment;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
@@ -112,32 +76,14 @@ public final class InnerLiaisonQueryRow extends E10ObservedRecord {
         employeeName = value("employee_name");
         departmentNo = value("department_no");
         departmentName = value("department_name");
-        docDate = value("doc_date");
-        confirmDate = value("confirm_date");
+        docDate = text("doc_date");
+        confirmDate = text("confirm_date");
         subject = value("subject");
         approveStatus = value("approve_status");
-        ccDepartment = value("cc_department");
-        content = value("content");
-        receiver = value("receiver");
-        receiverDepartment = value("receiver_department");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        approveDate = value("approve_date");
-        createDate = value("create_date");
-        lastModifyDate = value("last_modify_date");
-        modifyDate = value("modify_date");
+        approveDate = text("approve_date");
+        createDate = text("create_date");
+        lastModifyDate = text("last_modify_date");
+        modifyDate = text("modify_date");
         approverNo = value("approver_no");
         approverName = value("approver_name");
         createUserNo = value("create_user_no");
@@ -183,10 +129,10 @@ public final class InnerLiaisonQueryRow extends E10ObservedRecord {
     public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取审核日期（confirm_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConfirmDate() { return confirmDate.deepCopy(); }
+    public String getConfirmDate() { return confirmDate; }
 
     /** 读取发文事由（subject）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSubject() { return subject.deepCopy(); }
@@ -194,71 +140,17 @@ public final class InnerLiaisonQueryRow extends E10ObservedRecord {
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取抄送部门（cc_department）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCcDepartment() { return ccDepartment.deepCopy(); }
-
-    /** 读取内容（content）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getContent() { return content.deepCopy(); }
-
-    /** 读取受文人员（receiver）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiver() { return receiver.deepCopy(); }
-
-    /** 读取受文部门（receiver_department）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiverDepartment() { return receiverDepartment.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }

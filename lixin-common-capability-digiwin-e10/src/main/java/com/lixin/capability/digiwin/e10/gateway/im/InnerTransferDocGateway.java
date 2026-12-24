@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_INNER_TRANSFER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC")
@@ -18,39 +20,71 @@ public final class InnerTransferDocGateway extends E10Gateway {
     public InnerTransferDocGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 审核内部调拨单。分组OAPI_IM；类型OAPI_IM_INNER_TRANSFER_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.inner.transfer.doc.data.approve", description = "审核内部调拨单")
-    public E10OperationBusinessResponse<InnerTransferDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.transfer.doc.data.approve", request, InnerTransferDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<InnerTransferDocConfirmResponseData> confirm(InnerTransferDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核内部调拨单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.inner.transfer.doc.data.approve", description = "审核内部调拨单")
+    public E10OperationBusinessResponse<InnerTransferDocConfirmResponseData> confirm(List<InnerTransferDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.inner.transfer.doc.data.approve", "Confirm_0001", "data_keys",
+                InnerTransferDocConfirmRequest.class, requests, InnerTransferDocConfirmResponseData::from);
     }
 
     /** 撤销审核内部调拨单。分组OAPI_IM；类型OAPI_IM_INNER_TRANSFER_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.inner.transfer.doc.data.disapprove", description = "撤销审核内部调拨单")
-    public E10OperationBusinessResponse<InnerTransferDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.transfer.doc.data.disapprove", request, InnerTransferDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<InnerTransferDocDisConfirmResponseData> disConfirm(InnerTransferDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核内部调拨单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.inner.transfer.doc.data.disapprove", description = "撤销审核内部调拨单")
+    public E10OperationBusinessResponse<InnerTransferDocDisConfirmResponseData> disConfirm(List<InnerTransferDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.inner.transfer.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                InnerTransferDocDisConfirmRequest.class, requests, InnerTransferDocDisConfirmResponseData::from);
     }
 
     /** 删除内部调拨单。分组OAPI_IM；类型OAPI_IM_INNER_TRANSFER_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Delete",
             serviceName = "e10.oapi.inner.transfer.doc.data.delete", description = "删除内部调拨单")
-    public E10OperationBusinessResponse<InnerTransferDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.transfer.doc.data.delete", request, InnerTransferDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<InnerTransferDocDeleteResponseData> delete(InnerTransferDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除内部调拨单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Delete",
+            serviceName = "e10.oapi.inner.transfer.doc.data.delete", description = "删除内部调拨单")
+    public E10OperationBusinessResponse<InnerTransferDocDeleteResponseData> delete(List<InnerTransferDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.inner.transfer.doc.data.delete", "Delete_0001", "data_keys",
+                InnerTransferDocDeleteRequest.class, requests, InnerTransferDocDeleteResponseData::from);
     }
 
     /** 作废内部调拨单。分组OAPI_IM；类型OAPI_IM_INNER_TRANSFER_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Void",
             serviceName = "e10.oapi.inner.transfer.doc.data.invalid", description = "作废内部调拨单")
-    public E10OperationBusinessResponse<InnerTransferDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.transfer.doc.data.invalid", request, InnerTransferDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<InnerTransferDocVoidResponseData> voidOperation(InnerTransferDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废内部调拨单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Void",
+            serviceName = "e10.oapi.inner.transfer.doc.data.invalid", description = "作废内部调拨单")
+    public E10OperationBusinessResponse<InnerTransferDocVoidResponseData> voidOperation(List<InnerTransferDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.inner.transfer.doc.data.invalid", "Void_0001", "data_keys",
+                InnerTransferDocVoidRequest.class, requests, InnerTransferDocVoidResponseData::from);
     }
 
     /** 查询内部调拨单。分组OAPI_IM；类型OAPI_IM_INNER_TRANSFER_DOC；操作Query。
@@ -63,12 +97,20 @@ public final class InnerTransferDocGateway extends E10Gateway {
     }
 
     /** 读取内部调拨单。分组OAPI_IM；类型OAPI_IM_INNER_TRANSFER_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Read",
             serviceName = "e10.oapi.inner.transfer.doc.details.data.read.get", description = "读取内部调拨单")
-    public E10OperationBusinessResponse<InnerTransferDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.transfer.doc.details.data.read.get", request, InnerTransferDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<InnerTransferDocReadResponseData> read(InnerTransferDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取内部调拨单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_INNER_TRANSFER_DOC", operation = "Read",
+            serviceName = "e10.oapi.inner.transfer.doc.details.data.read.get", description = "读取内部调拨单")
+    public E10OperationBusinessResponse<InnerTransferDocReadResponseData> read(List<InnerTransferDocReadRequest> requests) {
+        return executeExchange("e10.oapi.inner.transfer.doc.details.data.read.get", "Read_0001", "data_keys",
+                InnerTransferDocReadRequest.class, requests, InnerTransferDocReadResponseData::from);
     }
 
 }

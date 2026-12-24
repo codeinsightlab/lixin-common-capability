@@ -7,28 +7,19 @@ import com.lixin.capability.digiwin.e10.gateway.cst.*;
 
 /** OAPI_CST分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiCstGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_CST_ADMIN_UNIT_STDRATE。 */
-    private final AdminUnitStdrateGateway adminUnitStdrate;
-    /** Catalog服务类型OAPI_CST_COST_DOC。 */
-    private final CostDocGateway costDoc;
-    /** Catalog服务类型OAPI_CST_ITEM_STDCST。 */
-    private final ItemStdcstGateway itemStdcst;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiCstGateway(E10OapiClient client) {
         super(client, "OAPI_CST");
-        adminUnitStdrate = new AdminUnitStdrateGateway(client);
-        costDoc = new CostDocGateway(client);
-        itemStdcst = new ItemStdcstGateway(client);
     }
 
     /** 选择OAPI_CST_ADMIN_UNIT_STDRATE，其下按catalog操作组织。 */
-    public AdminUnitStdrateGateway adminUnitStdrate() { return adminUnitStdrate; }
+    public AdminUnitStdrateGateway adminUnitStdrate() { return gateway(AdminUnitStdrateGateway.class); }
 
     /** 选择OAPI_CST_COST_DOC，其下按catalog操作组织。 */
-    public CostDocGateway costDoc() { return costDoc; }
+    public CostDocGateway costDoc() { return gateway(CostDocGateway.class); }
 
     /** 选择OAPI_CST_ITEM_STDCST，其下按catalog操作组织。 */
-    public ItemStdcstGateway itemStdcst() { return itemStdcst; }
+    public ItemStdcstGateway itemStdcst() { return gateway(ItemStdcstGateway.class); }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sf.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sf.*;
-import com.lixin.capability.digiwin.e10.contract.sf.*;
 
 /** OAPI_SF_WIP_TRANSFER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC")
@@ -27,57 +29,105 @@ public final class WipTransferDocGateway extends E10Gateway {
     }
 
     /** 读取转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Read",
             serviceName = "e10.oapi.wip.transfer.details.data.read.get", description = "读取转移单信息")
-    public E10OperationBusinessResponse<WipTransferDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wip.transfer.details.data.read.get", request, WipTransferDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<WipTransferDocReadResponseData> read(WipTransferDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取转移单信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Read",
+            serviceName = "e10.oapi.wip.transfer.details.data.read.get", description = "读取转移单信息")
+    public E10OperationBusinessResponse<WipTransferDocReadResponseData> read(List<WipTransferDocReadRequest> requests) {
+        return executeExchange("e10.oapi.wip.transfer.details.data.read.get", "Read_0001", "data_keys",
+                WipTransferDocReadRequest.class, requests, WipTransferDocReadResponseData::from);
     }
 
     /** 删除转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Delete",
             serviceName = "e10.oapi.wip.transfer.data.delete", description = "删除转移单信息")
-    public E10OperationBusinessResponse<WipTransferDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wip.transfer.data.delete", request, WipTransferDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<WipTransferDocDeleteResponseData> delete(WipTransferDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除转移单信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Delete",
+            serviceName = "e10.oapi.wip.transfer.data.delete", description = "删除转移单信息")
+    public E10OperationBusinessResponse<WipTransferDocDeleteResponseData> delete(List<WipTransferDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.wip.transfer.data.delete", "Delete_0001", "data_keys",
+                WipTransferDocDeleteRequest.class, requests, WipTransferDocDeleteResponseData::from);
     }
 
     /** 审核转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.wip.transfer.data.approve", description = "审核转移单信息")
-    public E10OperationBusinessResponse<WipTransferDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wip.transfer.data.approve", request, WipTransferDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<WipTransferDocConfirmResponseData> confirm(WipTransferDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核转移单信息。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.wip.transfer.data.approve", description = "审核转移单信息")
+    public E10OperationBusinessResponse<WipTransferDocConfirmResponseData> confirm(List<WipTransferDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.wip.transfer.data.approve", "Confirm_0001", "data_keys",
+                WipTransferDocConfirmRequest.class, requests, WipTransferDocConfirmResponseData::from);
     }
 
     /** 撤销审核转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.wip.transfer.data.disapprove", description = "撤销审核转移单信息")
-    public E10OperationBusinessResponse<WipTransferDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wip.transfer.data.disapprove", request, WipTransferDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<WipTransferDocDisConfirmResponseData> disConfirm(WipTransferDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核转移单信息。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.wip.transfer.data.disapprove", description = "撤销审核转移单信息")
+    public E10OperationBusinessResponse<WipTransferDocDisConfirmResponseData> disConfirm(List<WipTransferDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.wip.transfer.data.disapprove", "DisConfirm_0001", "data_keys",
+                WipTransferDocDisConfirmRequest.class, requests, WipTransferDocDisConfirmResponseData::from);
     }
 
     /** 作废转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Void",
             serviceName = "e10.oapi.wip.transfer.data.invalid", description = "作废转移单信息")
-    public E10OperationBusinessResponse<WipTransferDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wip.transfer.data.invalid", request, WipTransferDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<WipTransferDocVoidResponseData> voidOperation(WipTransferDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废转移单信息。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Void",
+            serviceName = "e10.oapi.wip.transfer.data.invalid", description = "作废转移单信息")
+    public E10OperationBusinessResponse<WipTransferDocVoidResponseData> voidOperation(List<WipTransferDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.wip.transfer.data.invalid", "Void_0001", "data_keys",
+                WipTransferDocVoidRequest.class, requests, WipTransferDocVoidResponseData::from);
     }
 
     /** 创建转移单信息。分组OAPI_SF；类型OAPI_SF_WIP_TRANSFER_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Create",
             serviceName = "e10.oapi.wip.transfer.data.create", description = "创建转移单信息")
-    public E10OperationBusinessResponse<WipTransferDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.wip.transfer.data.create", request, WipTransferDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<WipTransferDocCreateResponseData> create(WipTransferDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建转移单信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_WIP_TRANSFER_DOC", operation = "Create",
+            serviceName = "e10.oapi.wip.transfer.data.create", description = "创建转移单信息")
+    public E10OperationBusinessResponse<WipTransferDocCreateResponseData> create(List<WipTransferDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.wip.transfer.data.create", "Create_0001", "datas",
+                WipTransferDocCreateRequest.class, requests, WipTransferDocCreateResponseData::from);
     }
 
 }

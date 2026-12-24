@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.mo.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.mo.*;
-import com.lixin.capability.digiwin.e10.contract.mo.*;
 
 /** OAPI_MO_MO_SPLIT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_MO_SPLIT")
@@ -27,12 +29,20 @@ public final class MoSplitGateway extends E10Gateway {
     }
 
     /** 读取工单拆分。分组OAPI_MO；类型OAPI_MO_MO_SPLIT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_SPLIT", operation = "Read",
             serviceName = "e10.oapi.wo.split.data.read.get", description = "读取工单拆分")
-    public E10OperationBusinessResponse<MoSplitContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.split.data.read.get", request, MoSplitContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MoSplitReadResponseData> read(MoSplitReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工单拆分。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_SPLIT", operation = "Read",
+            serviceName = "e10.oapi.wo.split.data.read.get", description = "读取工单拆分")
+    public E10OperationBusinessResponse<MoSplitReadResponseData> read(List<MoSplitReadRequest> requests) {
+        return executeExchange("e10.oapi.wo.split.data.read.get", "Read_0001", "data_keys",
+                MoSplitReadRequest.class, requests, MoSplitReadResponseData::from);
     }
 
 }

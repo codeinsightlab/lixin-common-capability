@@ -7,160 +7,85 @@ import com.lixin.capability.digiwin.e10.gateway.sd.*;
 
 /** OAPI_SD分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiSdGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_SD_APPLY_CUSTOMER。 */
-    private final ApplyCustomerGateway applyCustomer;
-    /** Catalog服务类型OAPI_SD_APPLY_CUSTOMER_FI。 */
-    private final ApplyCustomerFiGateway applyCustomerFi;
-    /** Catalog服务类型OAPI_SD_APPLY_CUSTOMER_SALES。 */
-    private final ApplyCustomerSalesGateway applyCustomerSales;
-    /** Catalog服务类型OAPI_SD_CONSIGN。 */
-    private final ConsignGateway consign;
-    /** Catalog服务类型OAPI_SD_CONSIGN_TRANSFER_IN。 */
-    private final ConsignTransferInGateway consignTransferIn;
-    /** Catalog服务类型OAPI_SD_CONSIGN_TRANSFER_OUT。 */
-    private final ConsignTransferOutGateway consignTransferOut;
-    /** Catalog服务类型OAPI_SD_CONTRACT。 */
-    private final ContractGateway contract;
-    /** Catalog服务类型OAPI_SD_CUSTOMER。 */
-    private final CustomerGateway customer;
-    /** Catalog服务类型OAPI_SD_CUSTOMER_CREDIT。 */
-    private final CustomerCreditGateway customerCredit;
-    /** Catalog服务类型OAPI_SD_CUSTOMER_FI。 */
-    private final CustomerFiGateway customerFi;
-    /** Catalog服务类型OAPI_SD_CUSTOMER_ITEM。 */
-    private final CustomerItemGateway customerItem;
-    /** Catalog服务类型OAPI_SD_CUSTOMER_SALES。 */
-    private final CustomerSalesGateway customerSales;
-    /** Catalog服务类型OAPI_SD_DISCOUNT_TABLE。 */
-    private final DiscountTableGateway discountTable;
-    /** Catalog服务类型OAPI_SD_ITEM_CLASS_FORECAST_DOC。 */
-    private final ItemClassForecastDocGateway itemClassForecastDoc;
-    /** Catalog服务类型OAPI_SD_KIT_DISTRIBUTION。 */
-    private final KitDistributionGateway kitDistribution;
-    /** Catalog服务类型OAPI_SD_PRICE_TABLE。 */
-    private final PriceTableGateway priceTable;
-    /** Catalog服务类型OAPI_SD_QUOTATION。 */
-    private final QuotationGateway quotation;
-    /** Catalog服务类型OAPI_SD_SALES_DELIVERY。 */
-    private final SalesDeliveryGateway salesDelivery;
-    /** Catalog服务类型OAPI_SD_SALES_FORECAST_DOC。 */
-    private final SalesForecastDocGateway salesForecastDoc;
-    /** Catalog服务类型OAPI_SD_SALES_ISSUE。 */
-    private final SalesIssueGateway salesIssue;
-    /** Catalog服务类型OAPI_SD_SALES_ORDER_DOC。 */
-    private final SalesOrderDocGateway salesOrderDoc;
-    /** Catalog服务类型OAPI_SD_SALES_RETURN。 */
-    private final SalesReturnGateway salesReturn;
-    /** Catalog服务类型OAPI_SD_SALES_RETURN_RECEIPT。 */
-    private final SalesReturnReceiptGateway salesReturnReceipt;
-    /** Catalog服务类型OAPI_SD_SALES_SYNERGY。 */
-    private final SalesSynergyGateway salesSynergy;
-    /** Catalog服务类型OAPI_SD_SO_CHANGE_DOC。 */
-    private final SoChangeDocGateway soChangeDoc;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiSdGateway(E10OapiClient client) {
         super(client, "OAPI_SD");
-        applyCustomer = new ApplyCustomerGateway(client);
-        applyCustomerFi = new ApplyCustomerFiGateway(client);
-        applyCustomerSales = new ApplyCustomerSalesGateway(client);
-        consign = new ConsignGateway(client);
-        consignTransferIn = new ConsignTransferInGateway(client);
-        consignTransferOut = new ConsignTransferOutGateway(client);
-        contract = new ContractGateway(client);
-        customer = new CustomerGateway(client);
-        customerCredit = new CustomerCreditGateway(client);
-        customerFi = new CustomerFiGateway(client);
-        customerItem = new CustomerItemGateway(client);
-        customerSales = new CustomerSalesGateway(client);
-        discountTable = new DiscountTableGateway(client);
-        itemClassForecastDoc = new ItemClassForecastDocGateway(client);
-        kitDistribution = new KitDistributionGateway(client);
-        priceTable = new PriceTableGateway(client);
-        quotation = new QuotationGateway(client);
-        salesDelivery = new SalesDeliveryGateway(client);
-        salesForecastDoc = new SalesForecastDocGateway(client);
-        salesIssue = new SalesIssueGateway(client);
-        salesOrderDoc = new SalesOrderDocGateway(client);
-        salesReturn = new SalesReturnGateway(client);
-        salesReturnReceipt = new SalesReturnReceiptGateway(client);
-        salesSynergy = new SalesSynergyGateway(client);
-        soChangeDoc = new SoChangeDocGateway(client);
     }
 
     /** 选择OAPI_SD_APPLY_CUSTOMER，其下按catalog操作组织。 */
-    public ApplyCustomerGateway applyCustomer() { return applyCustomer; }
+    public ApplyCustomerGateway applyCustomer() { return gateway(ApplyCustomerGateway.class); }
 
     /** 选择OAPI_SD_APPLY_CUSTOMER_FI，其下按catalog操作组织。 */
-    public ApplyCustomerFiGateway applyCustomerFi() { return applyCustomerFi; }
+    public ApplyCustomerFiGateway applyCustomerFi() { return gateway(ApplyCustomerFiGateway.class); }
 
     /** 选择OAPI_SD_APPLY_CUSTOMER_SALES，其下按catalog操作组织。 */
-    public ApplyCustomerSalesGateway applyCustomerSales() { return applyCustomerSales; }
+    public ApplyCustomerSalesGateway applyCustomerSales() { return gateway(ApplyCustomerSalesGateway.class); }
 
     /** 选择OAPI_SD_CONSIGN，其下按catalog操作组织。 */
-    public ConsignGateway consign() { return consign; }
+    public ConsignGateway consign() { return gateway(ConsignGateway.class); }
 
     /** 选择OAPI_SD_CONSIGN_TRANSFER_IN，其下按catalog操作组织。 */
-    public ConsignTransferInGateway consignTransferIn() { return consignTransferIn; }
+    public ConsignTransferInGateway consignTransferIn() { return gateway(ConsignTransferInGateway.class); }
 
     /** 选择OAPI_SD_CONSIGN_TRANSFER_OUT，其下按catalog操作组织。 */
-    public ConsignTransferOutGateway consignTransferOut() { return consignTransferOut; }
+    public ConsignTransferOutGateway consignTransferOut() { return gateway(ConsignTransferOutGateway.class); }
 
     /** 选择OAPI_SD_CONTRACT，其下按catalog操作组织。 */
-    public ContractGateway contract() { return contract; }
+    public ContractGateway contract() { return gateway(ContractGateway.class); }
 
     /** 选择OAPI_SD_CUSTOMER，其下按catalog操作组织。 */
-    public CustomerGateway customer() { return customer; }
+    public CustomerGateway customer() { return gateway(CustomerGateway.class); }
 
     /** 选择OAPI_SD_CUSTOMER_CREDIT，其下按catalog操作组织。 */
-    public CustomerCreditGateway customerCredit() { return customerCredit; }
+    public CustomerCreditGateway customerCredit() { return gateway(CustomerCreditGateway.class); }
 
     /** 选择OAPI_SD_CUSTOMER_FI，其下按catalog操作组织。 */
-    public CustomerFiGateway customerFi() { return customerFi; }
+    public CustomerFiGateway customerFi() { return gateway(CustomerFiGateway.class); }
 
     /** 选择OAPI_SD_CUSTOMER_ITEM，其下按catalog操作组织。 */
-    public CustomerItemGateway customerItem() { return customerItem; }
+    public CustomerItemGateway customerItem() { return gateway(CustomerItemGateway.class); }
 
     /** 选择OAPI_SD_CUSTOMER_SALES，其下按catalog操作组织。 */
-    public CustomerSalesGateway customerSales() { return customerSales; }
+    public CustomerSalesGateway customerSales() { return gateway(CustomerSalesGateway.class); }
 
     /** 选择OAPI_SD_DISCOUNT_TABLE，其下按catalog操作组织。 */
-    public DiscountTableGateway discountTable() { return discountTable; }
+    public DiscountTableGateway discountTable() { return gateway(DiscountTableGateway.class); }
 
     /** 选择OAPI_SD_ITEM_CLASS_FORECAST_DOC，其下按catalog操作组织。 */
-    public ItemClassForecastDocGateway itemClassForecastDoc() { return itemClassForecastDoc; }
+    public ItemClassForecastDocGateway itemClassForecastDoc() { return gateway(ItemClassForecastDocGateway.class); }
 
     /** 选择OAPI_SD_KIT_DISTRIBUTION，其下按catalog操作组织。 */
-    public KitDistributionGateway kitDistribution() { return kitDistribution; }
+    public KitDistributionGateway kitDistribution() { return gateway(KitDistributionGateway.class); }
 
     /** 选择OAPI_SD_PRICE_TABLE，其下按catalog操作组织。 */
-    public PriceTableGateway priceTable() { return priceTable; }
+    public PriceTableGateway priceTable() { return gateway(PriceTableGateway.class); }
 
     /** 选择OAPI_SD_QUOTATION，其下按catalog操作组织。 */
-    public QuotationGateway quotation() { return quotation; }
+    public QuotationGateway quotation() { return gateway(QuotationGateway.class); }
 
     /** 选择OAPI_SD_SALES_DELIVERY，其下按catalog操作组织。 */
-    public SalesDeliveryGateway salesDelivery() { return salesDelivery; }
+    public SalesDeliveryGateway salesDelivery() { return gateway(SalesDeliveryGateway.class); }
 
     /** 选择OAPI_SD_SALES_FORECAST_DOC，其下按catalog操作组织。 */
-    public SalesForecastDocGateway salesForecastDoc() { return salesForecastDoc; }
+    public SalesForecastDocGateway salesForecastDoc() { return gateway(SalesForecastDocGateway.class); }
 
     /** 选择OAPI_SD_SALES_ISSUE，其下按catalog操作组织。 */
-    public SalesIssueGateway salesIssue() { return salesIssue; }
+    public SalesIssueGateway salesIssue() { return gateway(SalesIssueGateway.class); }
 
     /** 选择OAPI_SD_SALES_ORDER_DOC，其下按catalog操作组织。 */
-    public SalesOrderDocGateway salesOrderDoc() { return salesOrderDoc; }
+    public SalesOrderDocGateway salesOrderDoc() { return gateway(SalesOrderDocGateway.class); }
 
     /** 选择OAPI_SD_SALES_RETURN，其下按catalog操作组织。 */
-    public SalesReturnGateway salesReturn() { return salesReturn; }
+    public SalesReturnGateway salesReturn() { return gateway(SalesReturnGateway.class); }
 
     /** 选择OAPI_SD_SALES_RETURN_RECEIPT，其下按catalog操作组织。 */
-    public SalesReturnReceiptGateway salesReturnReceipt() { return salesReturnReceipt; }
+    public SalesReturnReceiptGateway salesReturnReceipt() { return gateway(SalesReturnReceiptGateway.class); }
 
     /** 选择OAPI_SD_SALES_SYNERGY，其下按catalog操作组织。 */
-    public SalesSynergyGateway salesSynergy() { return salesSynergy; }
+    public SalesSynergyGateway salesSynergy() { return gateway(SalesSynergyGateway.class); }
 
     /** 选择OAPI_SD_SO_CHANGE_DOC，其下按catalog操作组织。 */
-    public SoChangeDocGateway soChangeDoc() { return soChangeDoc; }
+    public SoChangeDocGateway soChangeDoc() { return gateway(SoChangeDocGateway.class); }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_SUPPLIER_FI服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI")
@@ -18,21 +20,37 @@ public final class SupplierFiGateway extends E10Gateway {
     public SupplierFiGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 创建供应商财务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_FI；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "Create",
             serviceName = "e10.oapi.supplier.fi.data.create", description = "创建供应商财务信息")
-    public E10OperationBusinessResponse<SupplierFiContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.supplier.fi.data.create", request, SupplierFiContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<SupplierFiCreateResponseData> create(SupplierFiCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建供应商财务信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "Create",
+            serviceName = "e10.oapi.supplier.fi.data.create", description = "创建供应商财务信息")
+    public E10OperationBusinessResponse<SupplierFiCreateResponseData> create(List<SupplierFiCreateRequest> requests) {
+        return executeExchange("e10.oapi.supplier.fi.data.create", "Create_0001", "datas",
+                SupplierFiCreateRequest.class, requests, SupplierFiCreateResponseData::from);
     }
 
     /** 更新供应商财务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_FI；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "Update",
             serviceName = "e10.oapi.supplier.fi.data.update", description = "更新供应商财务信息")
-    public E10OperationBusinessResponse<SupplierFiContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.supplier.fi.data.update", request, SupplierFiContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<SupplierFiUpdateResponseData> update(SupplierFiUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新供应商财务信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "Update",
+            serviceName = "e10.oapi.supplier.fi.data.update", description = "更新供应商财务信息")
+    public E10OperationBusinessResponse<SupplierFiUpdateResponseData> update(List<SupplierFiUpdateRequest> requests) {
+        return executeExchange("e10.oapi.supplier.fi.data.update", "Update_0001", "datas",
+                SupplierFiUpdateRequest.class, requests, SupplierFiUpdateResponseData::from);
     }
 
     /** 查询供应商财务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_FI；操作Query。
@@ -45,21 +63,37 @@ public final class SupplierFiGateway extends E10Gateway {
     }
 
     /** 读取供应商财务信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER_FI；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "Read",
             serviceName = "e10.oapi.supplier.fi.details.data.read.get", description = "读取供应商财务信息")
-    public E10OperationBusinessResponse<SupplierFiContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.fi.details.data.read.get", request, SupplierFiContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SupplierFiReadResponseData> read(SupplierFiReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取供应商财务信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "Read",
+            serviceName = "e10.oapi.supplier.fi.details.data.read.get", description = "读取供应商财务信息")
+    public E10OperationBusinessResponse<SupplierFiReadResponseData> read(List<SupplierFiReadRequest> requests) {
+        return executeExchange("e10.oapi.supplier.fi.details.data.read.get", "Read_0001", "data_keys",
+                SupplierFiReadRequest.class, requests, SupplierFiReadResponseData::from);
     }
 
     /** 变更供应商财务信息状态。分组OAPI_PO；类型OAPI_PO_SUPPLIER_FI；操作ReqConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。 项目 ReqConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "ReqConfirm",
             serviceName = "e10.oapi.supplier.fi.data.status.change", description = "变更供应商财务信息状态")
-    public E10OperationBusinessResponse<SupplierFiContract.ReqConfirmResponseData> reqConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.fi.data.status.change", request, SupplierFiContract.ReqConfirmResponseData::from);
+    public E10OperationBusinessResponse<SupplierFiReqConfirmResponseData> reqConfirm(SupplierFiReqConfirmRequest request) {
+        return reqConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量变更供应商财务信息状态。项目 ReqConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER_FI", operation = "ReqConfirm",
+            serviceName = "e10.oapi.supplier.fi.data.status.change", description = "变更供应商财务信息状态")
+    public E10OperationBusinessResponse<SupplierFiReqConfirmResponseData> reqConfirm(List<SupplierFiReqConfirmRequest> requests) {
+        return executeExchange("e10.oapi.supplier.fi.data.status.change", "ReqConfirm_0001", "data_keys",
+                SupplierFiReqConfirmRequest.class, requests, SupplierFiReqConfirmResponseData::from);
     }
 
 }

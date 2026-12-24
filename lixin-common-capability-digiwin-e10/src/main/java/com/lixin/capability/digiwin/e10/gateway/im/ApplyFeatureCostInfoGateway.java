@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_APPLY_FEATURE_COST_INFO服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO")
@@ -18,39 +20,71 @@ public final class ApplyFeatureCostInfoGateway extends E10Gateway {
     public ApplyFeatureCostInfoGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 读取特征码成本分配因子申请单。分组OAPI_IM；类型OAPI_IM_APPLY_FEATURE_COST_INFO；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Read",
             serviceName = "e10.oapi.apply.feature.cost.info.details.data.read.get", description = "读取特征码成本分配因子申请单")
-    public E10OperationBusinessResponse<ApplyFeatureCostInfoContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.feature.cost.info.details.data.read.get", request, ApplyFeatureCostInfoContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoReadResponseData> read(ApplyFeatureCostInfoReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取特征码成本分配因子申请单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Read",
+            serviceName = "e10.oapi.apply.feature.cost.info.details.data.read.get", description = "读取特征码成本分配因子申请单")
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoReadResponseData> read(List<ApplyFeatureCostInfoReadRequest> requests) {
+        return executeExchange("e10.oapi.apply.feature.cost.info.details.data.read.get", "Read_0001", "data_keys",
+                ApplyFeatureCostInfoReadRequest.class, requests, ApplyFeatureCostInfoReadResponseData::from);
     }
 
     /** 删除特征码成本分配因子申请单。分组OAPI_IM；类型OAPI_IM_APPLY_FEATURE_COST_INFO；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Delete",
             serviceName = "e10.oapi.apply.feature.cost.info.data.delete", description = "删除特征码成本分配因子申请单")
-    public E10OperationBusinessResponse<ApplyFeatureCostInfoContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.feature.cost.info.data.delete", request, ApplyFeatureCostInfoContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoDeleteResponseData> delete(ApplyFeatureCostInfoDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除特征码成本分配因子申请单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Delete",
+            serviceName = "e10.oapi.apply.feature.cost.info.data.delete", description = "删除特征码成本分配因子申请单")
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoDeleteResponseData> delete(List<ApplyFeatureCostInfoDeleteRequest> requests) {
+        return executeExchange("e10.oapi.apply.feature.cost.info.data.delete", "Delete_0001", "data_keys",
+                ApplyFeatureCostInfoDeleteRequest.class, requests, ApplyFeatureCostInfoDeleteResponseData::from);
     }
 
     /** 审核特征码成本分配因子申请单。分组OAPI_IM；类型OAPI_IM_APPLY_FEATURE_COST_INFO；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Confirm",
             serviceName = "e10.oapi.apply.feature.cost.info.data.approve", description = "审核特征码成本分配因子申请单")
-    public E10OperationBusinessResponse<ApplyFeatureCostInfoContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.feature.cost.info.data.approve", request, ApplyFeatureCostInfoContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoConfirmResponseData> confirm(ApplyFeatureCostInfoConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核特征码成本分配因子申请单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Confirm",
+            serviceName = "e10.oapi.apply.feature.cost.info.data.approve", description = "审核特征码成本分配因子申请单")
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoConfirmResponseData> confirm(List<ApplyFeatureCostInfoConfirmRequest> requests) {
+        return executeExchange("e10.oapi.apply.feature.cost.info.data.approve", "Confirm_0001", "data_keys",
+                ApplyFeatureCostInfoConfirmRequest.class, requests, ApplyFeatureCostInfoConfirmResponseData::from);
     }
 
     /** 作废特征码成本分配因子申请单。分组OAPI_IM；类型OAPI_IM_APPLY_FEATURE_COST_INFO；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Void",
             serviceName = "e10.oapi.apply.feature.cost.info.data.invalid", description = "作废特征码成本分配因子申请单")
-    public E10OperationBusinessResponse<ApplyFeatureCostInfoContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.feature.cost.info.data.invalid", request, ApplyFeatureCostInfoContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoVoidResponseData> voidOperation(ApplyFeatureCostInfoVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废特征码成本分配因子申请单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_FEATURE_COST_INFO", operation = "Void",
+            serviceName = "e10.oapi.apply.feature.cost.info.data.invalid", description = "作废特征码成本分配因子申请单")
+    public E10OperationBusinessResponse<ApplyFeatureCostInfoVoidResponseData> voidOperation(List<ApplyFeatureCostInfoVoidRequest> requests) {
+        return executeExchange("e10.oapi.apply.feature.cost.info.data.invalid", "Void_0001", "data_keys",
+                ApplyFeatureCostInfoVoidRequest.class, requests, ApplyFeatureCostInfoVoidResponseData::from);
     }
 
     /** 查询特征码成本分配因子申请单。分组OAPI_IM；类型OAPI_IM_APPLY_FEATURE_COST_INFO；操作Query。

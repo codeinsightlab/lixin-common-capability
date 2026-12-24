@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.eqt.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.eqt.*;
-import com.lixin.capability.digiwin.e10.contract.eqt.*;
 
 /** OAPI_EQT_EQT_CHANGE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE")
@@ -18,30 +20,54 @@ public final class EqtChangeGateway extends E10Gateway {
     public EqtChangeGateway(E10OapiClient client) { super(client, "OAPI_EQT"); }
 
     /** 删除设备变更。分组OAPI_EQT；类型OAPI_EQT_EQT_CHANGE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Delete",
             serviceName = "e10.oapi.eqt.change.data.delete", description = "删除设备变更")
-    public E10OperationBusinessResponse<EqtChangeContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.change.data.delete", request, EqtChangeContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EqtChangeDeleteResponseData> delete(EqtChangeDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除设备变更。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Delete",
+            serviceName = "e10.oapi.eqt.change.data.delete", description = "删除设备变更")
+    public E10OperationBusinessResponse<EqtChangeDeleteResponseData> delete(List<EqtChangeDeleteRequest> requests) {
+        return executeExchange("e10.oapi.eqt.change.data.delete", "Delete_0001", "data_keys",
+                EqtChangeDeleteRequest.class, requests, EqtChangeDeleteResponseData::from);
     }
 
     /** 撤销审核设备变更。分组OAPI_EQT；类型OAPI_EQT_EQT_CHANGE；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "DisConfirm",
             serviceName = "e10.oapi.eqt.change.data.disapprove", description = "撤销审核设备变更")
-    public E10OperationBusinessResponse<EqtChangeContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.change.data.disapprove", request, EqtChangeContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EqtChangeDisConfirmResponseData> disConfirm(EqtChangeDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核设备变更。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "DisConfirm",
+            serviceName = "e10.oapi.eqt.change.data.disapprove", description = "撤销审核设备变更")
+    public E10OperationBusinessResponse<EqtChangeDisConfirmResponseData> disConfirm(List<EqtChangeDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.eqt.change.data.disapprove", "DisConfirm_0001", "data_keys",
+                EqtChangeDisConfirmRequest.class, requests, EqtChangeDisConfirmResponseData::from);
     }
 
     /** 审核设备变更。分组OAPI_EQT；类型OAPI_EQT_EQT_CHANGE；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Confirm",
             serviceName = "e10.oapi.eqt.change.data.approve", description = "审核设备变更")
-    public E10OperationBusinessResponse<EqtChangeContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.change.data.approve", request, EqtChangeContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EqtChangeConfirmResponseData> confirm(EqtChangeConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核设备变更。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Confirm",
+            serviceName = "e10.oapi.eqt.change.data.approve", description = "审核设备变更")
+    public E10OperationBusinessResponse<EqtChangeConfirmResponseData> confirm(List<EqtChangeConfirmRequest> requests) {
+        return executeExchange("e10.oapi.eqt.change.data.approve", "Confirm_0001", "data_keys",
+                EqtChangeConfirmRequest.class, requests, EqtChangeConfirmResponseData::from);
     }
 
     /** 查询设备变更。分组OAPI_EQT；类型OAPI_EQT_EQT_CHANGE；操作Query。
@@ -54,21 +80,37 @@ public final class EqtChangeGateway extends E10Gateway {
     }
 
     /** 读取设备变更。分组OAPI_EQT；类型OAPI_EQT_EQT_CHANGE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Read",
             serviceName = "e10.oapi.eqt.change.details.data.read.get", description = "读取设备变更")
-    public E10OperationBusinessResponse<EqtChangeContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.change.details.data.read.get", request, EqtChangeContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EqtChangeReadResponseData> read(EqtChangeReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取设备变更。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Read",
+            serviceName = "e10.oapi.eqt.change.details.data.read.get", description = "读取设备变更")
+    public E10OperationBusinessResponse<EqtChangeReadResponseData> read(List<EqtChangeReadRequest> requests) {
+        return executeExchange("e10.oapi.eqt.change.details.data.read.get", "Read_0001", "data_keys",
+                EqtChangeReadRequest.class, requests, EqtChangeReadResponseData::from);
     }
 
     /** 作废设备变更。分组OAPI_EQT；类型OAPI_EQT_EQT_CHANGE；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Void",
             serviceName = "e10.oapi.eqt.change.data.invalid", description = "作废设备变更")
-    public E10OperationBusinessResponse<EqtChangeContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.change.data.invalid", request, EqtChangeContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EqtChangeVoidResponseData> voidOperation(EqtChangeVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废设备变更。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_CHANGE", operation = "Void",
+            serviceName = "e10.oapi.eqt.change.data.invalid", description = "作废设备变更")
+    public E10OperationBusinessResponse<EqtChangeVoidResponseData> voidOperation(List<EqtChangeVoidRequest> requests) {
+        return executeExchange("e10.oapi.eqt.change.data.invalid", "Void_0001", "data_keys",
+                EqtChangeVoidRequest.class, requests, EqtChangeVoidResponseData::from);
     }
 
 }

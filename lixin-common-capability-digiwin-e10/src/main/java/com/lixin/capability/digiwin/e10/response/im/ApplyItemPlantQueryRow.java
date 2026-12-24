@@ -7,12 +7,12 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_APPLY_ITEM_PLANT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_APPLY_ITEM_PLANT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
@@ -24,7 +24,7 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     /** 申请类型；外部字段application_type。 */
     @JsonProperty("application_type") private final JsonNode applicationType;
     /** 变更日期；外部字段change_date。 */
-    @JsonProperty("change_date") private final JsonNode changeDate;
+    @JsonProperty("change_date") private final String changeDate;
     /** 品号；外部字段item_no。 */
     @JsonProperty("item_no") private final JsonNode itemNo;
     /** 品名；外部字段item_name。 */
@@ -62,275 +62,23 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final JsonNode remark;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 附件；外部字段attachment。 */
-    @JsonProperty("attachment") private final JsonNode attachment;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 最后修改者；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 修改者；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
-    /** 表单所在的流程实例的编号；外部字段process_instance_id。 */
-    @JsonProperty("process_instance_id") private final JsonNode processInstanceId;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
-    /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
-    /** 采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
-    /** 采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
-    /** 储存限制编号；外部字段storage_limit_code。 */
-    @JsonProperty("storage_limit_code") private final JsonNode storageLimitCode;
-    /** 储存限制名称；外部字段storage_limit_name。 */
-    @JsonProperty("storage_limit_name") private final JsonNode storageLimitName;
-    /** 默认入库库位编号；外部字段default_stock_in_storage_spaces_no。 */
-    @JsonProperty("default_stock_in_storage_spaces_no") private final JsonNode defaultStockInStorageSpacesNo;
-    /** 默认入库库位名称；外部字段default_stock_in_storage_spaces_name。 */
-    @JsonProperty("default_stock_in_storage_spaces_name") private final JsonNode defaultStockInStorageSpacesName;
-    /** 默认入库仓库编号；外部字段default_stock_in_warehouse_no。 */
-    @JsonProperty("default_stock_in_warehouse_no") private final JsonNode defaultStockInWarehouseNo;
-    /** 默认入库仓库名称；外部字段default_stock_in_warehouse_name。 */
-    @JsonProperty("default_stock_in_warehouse_name") private final JsonNode defaultStockInWarehouseName;
-    /** 默认出库库位编号；外部字段default_stock_out_storage_spaces_no。 */
-    @JsonProperty("default_stock_out_storage_spaces_no") private final JsonNode defaultStockOutStorageSpacesNo;
-    /** 默认出库库位名称；外部字段default_stock_out_storage_spaces_name。 */
-    @JsonProperty("default_stock_out_storage_spaces_name") private final JsonNode defaultStockOutStorageSpacesName;
-    /** 默认出库仓库编号；外部字段default_stock_out_warehouse_no。 */
-    @JsonProperty("default_stock_out_warehouse_no") private final JsonNode defaultStockOutWarehouseNo;
-    /** 默认出库仓库名称；外部字段default_stock_out_warehouse_name。 */
-    @JsonProperty("default_stock_out_warehouse_name") private final JsonNode defaultStockOutWarehouseName;
-    /** 保留控制；外部字段reserve_control。 */
-    @JsonProperty("reserve_control") private final Boolean reserveControl;
-    /** 保留原则；外部字段reserve_rule。 */
-    @JsonProperty("reserve_rule") private final JsonNode reserveRule;
-    /** 保留有效天数；外部字段reserve_valid_days。 */
-    @JsonProperty("reserve_valid_days") private final BigDecimal reserveValidDays;
-    /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
-    /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
-    /** 领用单位编号；外部字段picking_unit_no。 */
-    @JsonProperty("picking_unit_no") private final JsonNode pickingUnitNo;
-    /** 领用单位名称；外部字段picking_unit_name。 */
-    @JsonProperty("picking_unit_name") private final JsonNode pickingUnitName;
-    /** 前置天数计算批量；外部字段lead_days_calc_batch_qty。 */
-    @JsonProperty("lead_days_calc_batch_qty") private final BigDecimal leadDaysCalcBatchQty;
-    /** 制造变动前置天数；外部字段manufacture_var_lead_days。 */
-    @JsonProperty("manufacture_var_lead_days") private final BigDecimal manufactureVarLeadDays;
-    /** 制造固定前置天数；外部字段manufacture_fix_lead_days。 */
-    @JsonProperty("manufacture_fix_lead_days") private final BigDecimal manufactureFixLeadDays;
-    /** 检验前置天数；外部字段qc_lead_days。 */
-    @JsonProperty("qc_lead_days") private final BigDecimal qcLeadDays;
-    /** 领用倍量；外部字段picking_multiple_qty。 */
-    @JsonProperty("picking_multiple_qty") private final BigDecimal pickingMultipleQty;
-    /** 领料模式；外部字段picking_mode。 */
-    @JsonProperty("picking_mode") private final JsonNode pickingMode;
-    /** 标准工艺路线编号；外部字段standard_process_no。 */
-    @JsonProperty("standard_process_no") private final JsonNode standardProcessNo;
-    /** 标准工艺路线名称；外部字段standard_process_name。 */
-    @JsonProperty("standard_process_name") private final JsonNode standardProcessName;
-    /** 超领率；外部字段over_picking_rate。 */
-    @JsonProperty("over_picking_rate") private final BigDecimal overPickingRate;
-    /** 缺领率；外部字段lack_picking_rate。 */
-    @JsonProperty("lack_picking_rate") private final BigDecimal lackPickingRate;
-    /** 移转批量所需天数；外部字段transfer_batch_qty_need_days。 */
-    @JsonProperty("transfer_batch_qty_need_days") private final BigDecimal transferBatchQtyNeedDays;
-    /** 批工单数量；外部字段wo_qty。 */
-    @JsonProperty("wo_qty") private final BigDecimal woQty;
-    /** 超入率；外部字段over_stock_in_rate。 */
-    @JsonProperty("over_stock_in_rate") private final BigDecimal overStockInRate;
-    /** 工单单据类型编号；外部字段wo_type_no。 */
-    @JsonProperty("wo_type_no") private final JsonNode woTypeNo;
-    /** 工单单据类型名称；外部字段wo_type_name。 */
-    @JsonProperty("wo_type_name") private final JsonNode woTypeName;
-    /** 请购单单据类型编号；外部字段requisitions_type_no。 */
-    @JsonProperty("requisitions_type_no") private final JsonNode requisitionsTypeNo;
-    /** 请购单单据类型名称；外部字段requisitions_type_name。 */
-    @JsonProperty("requisitions_type_name") private final JsonNode requisitionsTypeName;
-    /** MRP时距编号；外部字段mrp_time_distance_no。 */
-    @JsonProperty("mrp_time_distance_no") private final JsonNode mrpTimeDistanceNo;
-    /** MRP时距名称；外部字段mrp_time_distance_name。 */
-    @JsonProperty("mrp_time_distance_name") private final JsonNode mrpTimeDistanceName;
-    /** 关键料；外部字段is_key_material。 */
-    @JsonProperty("is_key_material") private final Boolean isKeyMaterial;
-    /** 整数规划；外部字段whole_qty_planning。 */
-    @JsonProperty("whole_qty_planning") private final Boolean wholeQtyPlanning;
-    /** 最小补量；外部字段lowest_add_qty。 */
-    @JsonProperty("lowest_add_qty") private final BigDecimal lowestAddQty;
-    /** 补货倍量；外部字段add_multiple_qty。 */
-    @JsonProperty("add_multiple_qty") private final BigDecimal addMultipleQty;
-    /** 补货政策；外部字段replenish_policy。 */
-    @JsonProperty("replenish_policy") private final JsonNode replenishPolicy;
-    /** 计划人员编号；外部字段planner_no。 */
-    @JsonProperty("planner_no") private final JsonNode plannerNo;
-    /** 计划人员姓名；外部字段planner_name。 */
-    @JsonProperty("planner_name") private final JsonNode plannerName;
-    /** 属性信息_申请类型；外部字段application_item_factory_attribute_value_detail_application_type。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_application_type") private final JsonNode applicationItemFactoryAttributeValueDetailApplicationType;
-    /** 属性信息_类别；外部字段attribute_category。 */
-    @JsonProperty("attribute_category") private final JsonNode attributeCategory;
-    /** 属性信息_属性编号；外部字段attribute_no。 */
-    @JsonProperty("attribute_no") private final JsonNode attributeNo;
-    /** 属性信息_属性名称；外部字段attribute_name。 */
-    @JsonProperty("attribute_name") private final JsonNode attributeName;
-    /** 属性信息_属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private final JsonNode attributeValue;
-    /** 属性信息_属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private final JsonNode attributeValueDescription;
-    /** 属性信息_备注；外部字段application_item_factory_attribute_value_detail_remark。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_remark") private final JsonNode applicationItemFactoryAttributeValueDetailRemark;
-    /** 属性信息_序号；外部字段application_item_factory_attribute_value_detail_seq。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_seq") private final BigInteger applicationItemFactoryAttributeValueDetailSeq;
-    /** 属性信息_自定义字段0；外部字段application_item_factory_attribute_value_detail_udf001。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf001") private final BigDecimal applicationItemFactoryAttributeValueDetailUdf001;
-    /** 属性信息_自定义字段1；外部字段application_item_factory_attribute_value_detail_udf002。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf002") private final BigDecimal applicationItemFactoryAttributeValueDetailUdf002;
-    /** 属性信息_自定义字段2；外部字段application_item_factory_attribute_value_detail_udf003。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf003") private final BigDecimal applicationItemFactoryAttributeValueDetailUdf003;
-    /** 属性信息_自定义字段3；外部字段application_item_factory_attribute_value_detail_udf011。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf011") private final BigDecimal applicationItemFactoryAttributeValueDetailUdf011;
-    /** 属性信息_自定义字段4；外部字段application_item_factory_attribute_value_detail_udf012。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf012") private final BigDecimal applicationItemFactoryAttributeValueDetailUdf012;
-    /** 属性信息_自定义字段5；外部字段application_item_factory_attribute_value_detail_udf013。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf013") private final BigDecimal applicationItemFactoryAttributeValueDetailUdf013;
-    /** 属性信息_自定义字段6；外部字段application_item_factory_attribute_value_detail_udf021。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf021") private final JsonNode applicationItemFactoryAttributeValueDetailUdf021;
-    /** 属性信息_自定义字段7；外部字段application_item_factory_attribute_value_detail_udf022。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf022") private final JsonNode applicationItemFactoryAttributeValueDetailUdf022;
-    /** 属性信息_自定义字段8；外部字段application_item_factory_attribute_value_detail_udf023。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf023") private final JsonNode applicationItemFactoryAttributeValueDetailUdf023;
-    /** 属性信息_自定义字段9；外部字段application_item_factory_attribute_value_detail_udf024。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf024") private final JsonNode applicationItemFactoryAttributeValueDetailUdf024;
-    /** 属性信息_自定义字段10；外部字段application_item_factory_attribute_value_detail_udf025。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf025") private final JsonNode applicationItemFactoryAttributeValueDetailUdf025;
-    /** 属性信息_自定义字段11；外部字段application_item_factory_attribute_value_detail_udf026。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf026") private final JsonNode applicationItemFactoryAttributeValueDetailUdf026;
-    /** 属性信息_自定义字段12；外部字段application_item_factory_attribute_value_detail_udf041。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf041") private final JsonNode applicationItemFactoryAttributeValueDetailUdf041;
-    /** 属性信息_自定义字段13；外部字段application_item_factory_attribute_value_detail_udf042。 */
-    @JsonProperty("application_item_factory_attribute_value_detail_udf042") private final JsonNode applicationItemFactoryAttributeValueDetailUdf042;
-    /** 特征码工厂信息_申请类型；外部字段application_feature_no_factory_info_application_type。 */
-    @JsonProperty("application_feature_no_factory_info_application_type") private final JsonNode applicationFeatureNoFactoryInfoApplicationType;
-    /** 特征码工厂信息_客户BOM版次；外部字段bom_version。 */
-    @JsonProperty("bom_version") private final JsonNode bomVersion;
-    /** 特征码工厂信息_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 特征码工厂信息_备注；外部字段application_feature_no_factory_info_remark。 */
-    @JsonProperty("application_feature_no_factory_info_remark") private final JsonNode applicationFeatureNoFactoryInfoRemark;
-    /** 特征码工厂信息_序号；外部字段application_feature_no_factory_info_seq。 */
-    @JsonProperty("application_feature_no_factory_info_seq") private final BigInteger applicationFeatureNoFactoryInfoSeq;
-    /** 特征码工厂信息_标准工艺路线编号；外部字段application_feature_no_factory_info_standard_process_no。 */
-    @JsonProperty("application_feature_no_factory_info_standard_process_no") private final JsonNode applicationFeatureNoFactoryInfoStandardProcessNo;
-    /** 特征码工厂信息_标准工艺路线名称；外部字段application_feature_no_factory_info_standard_process_name。 */
-    @JsonProperty("application_feature_no_factory_info_standard_process_name") private final JsonNode applicationFeatureNoFactoryInfoStandardProcessName;
-    /** 特征码工厂信息_自定义字段0；外部字段application_feature_no_factory_info_udf001。 */
-    @JsonProperty("application_feature_no_factory_info_udf001") private final BigDecimal applicationFeatureNoFactoryInfoUdf001;
-    /** 特征码工厂信息_自定义字段1；外部字段application_feature_no_factory_info_udf002。 */
-    @JsonProperty("application_feature_no_factory_info_udf002") private final BigDecimal applicationFeatureNoFactoryInfoUdf002;
-    /** 特征码工厂信息_自定义字段2；外部字段application_feature_no_factory_info_udf003。 */
-    @JsonProperty("application_feature_no_factory_info_udf003") private final BigDecimal applicationFeatureNoFactoryInfoUdf003;
-    /** 特征码工厂信息_自定义字段3；外部字段application_feature_no_factory_info_udf011。 */
-    @JsonProperty("application_feature_no_factory_info_udf011") private final BigDecimal applicationFeatureNoFactoryInfoUdf011;
-    /** 特征码工厂信息_自定义字段4；外部字段application_feature_no_factory_info_udf012。 */
-    @JsonProperty("application_feature_no_factory_info_udf012") private final BigDecimal applicationFeatureNoFactoryInfoUdf012;
-    /** 特征码工厂信息_自定义字段5；外部字段application_feature_no_factory_info_udf013。 */
-    @JsonProperty("application_feature_no_factory_info_udf013") private final BigDecimal applicationFeatureNoFactoryInfoUdf013;
-    /** 特征码工厂信息_自定义字段6；外部字段application_feature_no_factory_info_udf021。 */
-    @JsonProperty("application_feature_no_factory_info_udf021") private final JsonNode applicationFeatureNoFactoryInfoUdf021;
-    /** 特征码工厂信息_自定义字段7；外部字段application_feature_no_factory_info_udf022。 */
-    @JsonProperty("application_feature_no_factory_info_udf022") private final JsonNode applicationFeatureNoFactoryInfoUdf022;
-    /** 特征码工厂信息_自定义字段8；外部字段application_feature_no_factory_info_udf023。 */
-    @JsonProperty("application_feature_no_factory_info_udf023") private final JsonNode applicationFeatureNoFactoryInfoUdf023;
-    /** 特征码工厂信息_自定义字段9；外部字段application_feature_no_factory_info_udf024。 */
-    @JsonProperty("application_feature_no_factory_info_udf024") private final JsonNode applicationFeatureNoFactoryInfoUdf024;
-    /** 特征码工厂信息_自定义字段10；外部字段application_feature_no_factory_info_udf025。 */
-    @JsonProperty("application_feature_no_factory_info_udf025") private final JsonNode applicationFeatureNoFactoryInfoUdf025;
-    /** 特征码工厂信息_自定义字段11；外部字段application_feature_no_factory_info_udf026。 */
-    @JsonProperty("application_feature_no_factory_info_udf026") private final JsonNode applicationFeatureNoFactoryInfoUdf026;
-    /** 特征码工厂信息_自定义字段12；外部字段application_feature_no_factory_info_udf041。 */
-    @JsonProperty("application_feature_no_factory_info_udf041") private final JsonNode applicationFeatureNoFactoryInfoUdf041;
-    /** 特征码工厂信息_自定义字段13；外部字段application_feature_no_factory_info_udf042。 */
-    @JsonProperty("application_feature_no_factory_info_udf042") private final JsonNode applicationFeatureNoFactoryInfoUdf042;
-    /** 单身_申请类型；外部字段application_item_cost_distribute_factor_application_type。 */
-    @JsonProperty("application_item_cost_distribute_factor_application_type") private final JsonNode applicationItemCostDistributeFactorApplicationType;
-    /** 单身_备注；外部字段application_item_cost_distribute_factor_remark。 */
-    @JsonProperty("application_item_cost_distribute_factor_remark") private final JsonNode applicationItemCostDistributeFactorRemark;
-    /** 单身_序号；外部字段application_item_cost_distribute_factor_seq。 */
-    @JsonProperty("application_item_cost_distribute_factor_seq") private final BigInteger applicationItemCostDistributeFactorSeq;
-    /** 单身_生产报工项目编号；外部字段production_report_item_no。 */
-    @JsonProperty("production_report_item_no") private final JsonNode productionReportItemNo;
-    /** 单身_生产报工项目名称；外部字段production_report_item_name。 */
-    @JsonProperty("production_report_item_name") private final JsonNode productionReportItemName;
-    /** 单身_标准值；外部字段standard_value。 */
-    @JsonProperty("standard_value") private final BigDecimal standardValue;
-    /** 单身_自定义字段0；外部字段application_item_cost_distribute_factor_UDF001。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF001") private final BigDecimal applicationItemCostDistributeFactorUdf001;
-    /** 单身_自定义字段1；外部字段application_item_cost_distribute_factor_UDF002。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF002") private final BigDecimal applicationItemCostDistributeFactorUdf002;
-    /** 单身_自定义字段2；外部字段application_item_cost_distribute_factor_UDF003。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF003") private final BigDecimal applicationItemCostDistributeFactorUdf003;
-    /** 单身_自定义字段3；外部字段application_item_cost_distribute_factor_UDF011。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF011") private final BigDecimal applicationItemCostDistributeFactorUdf011;
-    /** 单身_自定义字段4；外部字段application_item_cost_distribute_factor_UDF012。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF012") private final BigDecimal applicationItemCostDistributeFactorUdf012;
-    /** 单身_自定义字段5；外部字段application_item_cost_distribute_factor_UDF013。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF013") private final BigDecimal applicationItemCostDistributeFactorUdf013;
-    /** 单身_自定义字段6；外部字段application_item_cost_distribute_factor_UDF021。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF021") private final JsonNode applicationItemCostDistributeFactorUdf021;
-    /** 单身_自定义字段7；外部字段application_item_cost_distribute_factor_UDF022。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF022") private final JsonNode applicationItemCostDistributeFactorUdf022;
-    /** 单身_自定义字段8；外部字段application_item_cost_distribute_factor_UDF023。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF023") private final JsonNode applicationItemCostDistributeFactorUdf023;
-    /** 单身_自定义字段9；外部字段application_item_cost_distribute_factor_UDF024。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF024") private final JsonNode applicationItemCostDistributeFactorUdf024;
-    /** 单身_自定义字段10；外部字段application_item_cost_distribute_factor_UDF025。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF025") private final JsonNode applicationItemCostDistributeFactorUdf025;
-    /** 单身_自定义字段11；外部字段application_item_cost_distribute_factor_UDF026。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF026") private final JsonNode applicationItemCostDistributeFactorUdf026;
-    /** 单身_自定义字段12；外部字段application_item_cost_distribute_factor_UDF041。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF041") private final JsonNode applicationItemCostDistributeFactorUdf041;
-    /** 单身_自定义字段13；外部字段application_item_cost_distribute_factor_UDF042。 */
-    @JsonProperty("application_item_cost_distribute_factor_UDF042") private final JsonNode applicationItemCostDistributeFactorUdf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
@@ -340,13 +88,13 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
 
     private ApplyItemPlantQueryRow(JsonNode node) {
         super(node);
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
         applicationIllustrate = value("application_illustrate");
         applicationType = value("application_type");
-        changeDate = value("change_date");
+        changeDate = text("change_date");
         itemNo = value("item_no");
         itemName = value("item_name");
         itemSpec = value("item_spec");
@@ -365,141 +113,15 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
         approveStatus = value("approve_status");
         itemStatus = value("item_status");
         remark = value("remark");
-        createDate = value("create_date");
-        lastModifyDate = value("last_modify_date");
-        modifyDate = value("modify_date");
-        attachment = value("attachment");
+        createDate = text("create_date");
+        lastModifyDate = text("last_modify_date");
+        modifyDate = text("modify_date");
         createUserName = value("create_user_name");
         lastModifyUserName = value("last_modify_user_name");
         modifyUserName = value("modify_user_name");
-        processInstanceId = value("process_instance_id");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        salesCenterNo = value("sales_center_no");
-        salesCenterName = value("sales_center_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
-        storageLimitCode = value("storage_limit_code");
-        storageLimitName = value("storage_limit_name");
-        defaultStockInStorageSpacesNo = value("default_stock_in_storage_spaces_no");
-        defaultStockInStorageSpacesName = value("default_stock_in_storage_spaces_name");
-        defaultStockInWarehouseNo = value("default_stock_in_warehouse_no");
-        defaultStockInWarehouseName = value("default_stock_in_warehouse_name");
-        defaultStockOutStorageSpacesNo = value("default_stock_out_storage_spaces_no");
-        defaultStockOutStorageSpacesName = value("default_stock_out_storage_spaces_name");
-        defaultStockOutWarehouseNo = value("default_stock_out_warehouse_no");
-        defaultStockOutWarehouseName = value("default_stock_out_warehouse_name");
-        reserveControl = bool("reserve_control");
-        reserveRule = value("reserve_rule");
-        reserveValidDays = decimal("reserve_valid_days");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
-        pickingUnitNo = value("picking_unit_no");
-        pickingUnitName = value("picking_unit_name");
-        leadDaysCalcBatchQty = decimal("lead_days_calc_batch_qty");
-        manufactureVarLeadDays = decimal("manufacture_var_lead_days");
-        manufactureFixLeadDays = decimal("manufacture_fix_lead_days");
-        qcLeadDays = decimal("qc_lead_days");
-        pickingMultipleQty = decimal("picking_multiple_qty");
-        pickingMode = value("picking_mode");
-        standardProcessNo = value("standard_process_no");
-        standardProcessName = value("standard_process_name");
-        overPickingRate = decimal("over_picking_rate");
-        lackPickingRate = decimal("lack_picking_rate");
-        transferBatchQtyNeedDays = decimal("transfer_batch_qty_need_days");
-        woQty = decimal("wo_qty");
-        overStockInRate = decimal("over_stock_in_rate");
-        woTypeNo = value("wo_type_no");
-        woTypeName = value("wo_type_name");
-        requisitionsTypeNo = value("requisitions_type_no");
-        requisitionsTypeName = value("requisitions_type_name");
-        mrpTimeDistanceNo = value("mrp_time_distance_no");
-        mrpTimeDistanceName = value("mrp_time_distance_name");
-        isKeyMaterial = bool("is_key_material");
-        wholeQtyPlanning = bool("whole_qty_planning");
-        lowestAddQty = decimal("lowest_add_qty");
-        addMultipleQty = decimal("add_multiple_qty");
-        replenishPolicy = value("replenish_policy");
-        plannerNo = value("planner_no");
-        plannerName = value("planner_name");
-        applicationItemFactoryAttributeValueDetailApplicationType = value("application_item_factory_attribute_value_detail_application_type");
-        attributeCategory = value("attribute_category");
-        attributeNo = value("attribute_no");
-        attributeName = value("attribute_name");
-        attributeValue = value("attribute_value");
-        attributeValueDescription = value("attribute_value_description");
-        applicationItemFactoryAttributeValueDetailRemark = value("application_item_factory_attribute_value_detail_remark");
-        applicationItemFactoryAttributeValueDetailSeq = integer("application_item_factory_attribute_value_detail_seq");
-        applicationItemFactoryAttributeValueDetailUdf001 = decimal("application_item_factory_attribute_value_detail_udf001");
-        applicationItemFactoryAttributeValueDetailUdf002 = decimal("application_item_factory_attribute_value_detail_udf002");
-        applicationItemFactoryAttributeValueDetailUdf003 = decimal("application_item_factory_attribute_value_detail_udf003");
-        applicationItemFactoryAttributeValueDetailUdf011 = decimal("application_item_factory_attribute_value_detail_udf011");
-        applicationItemFactoryAttributeValueDetailUdf012 = decimal("application_item_factory_attribute_value_detail_udf012");
-        applicationItemFactoryAttributeValueDetailUdf013 = decimal("application_item_factory_attribute_value_detail_udf013");
-        applicationItemFactoryAttributeValueDetailUdf021 = value("application_item_factory_attribute_value_detail_udf021");
-        applicationItemFactoryAttributeValueDetailUdf022 = value("application_item_factory_attribute_value_detail_udf022");
-        applicationItemFactoryAttributeValueDetailUdf023 = value("application_item_factory_attribute_value_detail_udf023");
-        applicationItemFactoryAttributeValueDetailUdf024 = value("application_item_factory_attribute_value_detail_udf024");
-        applicationItemFactoryAttributeValueDetailUdf025 = value("application_item_factory_attribute_value_detail_udf025");
-        applicationItemFactoryAttributeValueDetailUdf026 = value("application_item_factory_attribute_value_detail_udf026");
-        applicationItemFactoryAttributeValueDetailUdf041 = value("application_item_factory_attribute_value_detail_udf041");
-        applicationItemFactoryAttributeValueDetailUdf042 = value("application_item_factory_attribute_value_detail_udf042");
-        applicationFeatureNoFactoryInfoApplicationType = value("application_feature_no_factory_info_application_type");
-        bomVersion = value("bom_version");
-        itemFeatureNo = value("item_feature_no");
-        applicationFeatureNoFactoryInfoRemark = value("application_feature_no_factory_info_remark");
-        applicationFeatureNoFactoryInfoSeq = integer("application_feature_no_factory_info_seq");
-        applicationFeatureNoFactoryInfoStandardProcessNo = value("application_feature_no_factory_info_standard_process_no");
-        applicationFeatureNoFactoryInfoStandardProcessName = value("application_feature_no_factory_info_standard_process_name");
-        applicationFeatureNoFactoryInfoUdf001 = decimal("application_feature_no_factory_info_udf001");
-        applicationFeatureNoFactoryInfoUdf002 = decimal("application_feature_no_factory_info_udf002");
-        applicationFeatureNoFactoryInfoUdf003 = decimal("application_feature_no_factory_info_udf003");
-        applicationFeatureNoFactoryInfoUdf011 = decimal("application_feature_no_factory_info_udf011");
-        applicationFeatureNoFactoryInfoUdf012 = decimal("application_feature_no_factory_info_udf012");
-        applicationFeatureNoFactoryInfoUdf013 = decimal("application_feature_no_factory_info_udf013");
-        applicationFeatureNoFactoryInfoUdf021 = value("application_feature_no_factory_info_udf021");
-        applicationFeatureNoFactoryInfoUdf022 = value("application_feature_no_factory_info_udf022");
-        applicationFeatureNoFactoryInfoUdf023 = value("application_feature_no_factory_info_udf023");
-        applicationFeatureNoFactoryInfoUdf024 = value("application_feature_no_factory_info_udf024");
-        applicationFeatureNoFactoryInfoUdf025 = value("application_feature_no_factory_info_udf025");
-        applicationFeatureNoFactoryInfoUdf026 = value("application_feature_no_factory_info_udf026");
-        applicationFeatureNoFactoryInfoUdf041 = value("application_feature_no_factory_info_udf041");
-        applicationFeatureNoFactoryInfoUdf042 = value("application_feature_no_factory_info_udf042");
-        applicationItemCostDistributeFactorApplicationType = value("application_item_cost_distribute_factor_application_type");
-        applicationItemCostDistributeFactorRemark = value("application_item_cost_distribute_factor_remark");
-        applicationItemCostDistributeFactorSeq = integer("application_item_cost_distribute_factor_seq");
-        productionReportItemNo = value("production_report_item_no");
-        productionReportItemName = value("production_report_item_name");
-        standardValue = decimal("standard_value");
-        applicationItemCostDistributeFactorUdf001 = decimal("application_item_cost_distribute_factor_UDF001");
-        applicationItemCostDistributeFactorUdf002 = decimal("application_item_cost_distribute_factor_UDF002");
-        applicationItemCostDistributeFactorUdf003 = decimal("application_item_cost_distribute_factor_UDF003");
-        applicationItemCostDistributeFactorUdf011 = decimal("application_item_cost_distribute_factor_UDF011");
-        applicationItemCostDistributeFactorUdf012 = decimal("application_item_cost_distribute_factor_UDF012");
-        applicationItemCostDistributeFactorUdf013 = decimal("application_item_cost_distribute_factor_UDF013");
-        applicationItemCostDistributeFactorUdf021 = value("application_item_cost_distribute_factor_UDF021");
-        applicationItemCostDistributeFactorUdf022 = value("application_item_cost_distribute_factor_UDF022");
-        applicationItemCostDistributeFactorUdf023 = value("application_item_cost_distribute_factor_UDF023");
-        applicationItemCostDistributeFactorUdf024 = value("application_item_cost_distribute_factor_UDF024");
-        applicationItemCostDistributeFactorUdf025 = value("application_item_cost_distribute_factor_UDF025");
-        applicationItemCostDistributeFactorUdf026 = value("application_item_cost_distribute_factor_UDF026");
-        applicationItemCostDistributeFactorUdf041 = value("application_item_cost_distribute_factor_UDF041");
-        applicationItemCostDistributeFactorUdf042 = value("application_item_cost_distribute_factor_UDF042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         lastModifyUserNo = value("last_modify_user_no");
         modifyUserNo = value("modify_user_no");
@@ -510,7 +132,7 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     public static ApplyItemPlantQueryRow from(JsonNode node) { return new ApplyItemPlantQueryRow(node); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
@@ -528,7 +150,7 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     public JsonNode getApplicationType() { return applicationType.deepCopy(); }
 
     /** 读取变更日期（change_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeDate() { return changeDate.deepCopy(); }
+    public String getChangeDate() { return changeDate; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
@@ -585,16 +207,13 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     public JsonNode getRemark() { return remark.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取附件（attachment）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttachment() { return attachment.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
@@ -605,381 +224,6 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     /** 读取修改者（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
-    /** 读取表单所在的流程实例的编号（process_instance_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessInstanceId() { return processInstanceId.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }
-
-    /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
-
-    /** 读取采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
-
-    /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
-
-    /** 读取储存限制编号（storage_limit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageLimitCode() { return storageLimitCode.deepCopy(); }
-
-    /** 读取储存限制名称（storage_limit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageLimitName() { return storageLimitName.deepCopy(); }
-
-    /** 读取默认入库库位编号（default_stock_in_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockInStorageSpacesNo() { return defaultStockInStorageSpacesNo.deepCopy(); }
-
-    /** 读取默认入库库位名称（default_stock_in_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockInStorageSpacesName() { return defaultStockInStorageSpacesName.deepCopy(); }
-
-    /** 读取默认入库仓库编号（default_stock_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockInWarehouseNo() { return defaultStockInWarehouseNo.deepCopy(); }
-
-    /** 读取默认入库仓库名称（default_stock_in_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockInWarehouseName() { return defaultStockInWarehouseName.deepCopy(); }
-
-    /** 读取默认出库库位编号（default_stock_out_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockOutStorageSpacesNo() { return defaultStockOutStorageSpacesNo.deepCopy(); }
-
-    /** 读取默认出库库位名称（default_stock_out_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockOutStorageSpacesName() { return defaultStockOutStorageSpacesName.deepCopy(); }
-
-    /** 读取默认出库仓库编号（default_stock_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockOutWarehouseNo() { return defaultStockOutWarehouseNo.deepCopy(); }
-
-    /** 读取默认出库仓库名称（default_stock_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultStockOutWarehouseName() { return defaultStockOutWarehouseName.deepCopy(); }
-
-    /** 读取保留控制（reserve_control）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getReserveControl() { return reserveControl; }
-
-    /** 读取保留原则（reserve_rule）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReserveRule() { return reserveRule.deepCopy(); }
-
-    /** 读取保留有效天数（reserve_valid_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReserveValidDays() { return reserveValidDays; }
-
-    /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
-
-    /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
-
-    /** 读取领用单位编号（picking_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingUnitNo() { return pickingUnitNo.deepCopy(); }
-
-    /** 读取领用单位名称（picking_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingUnitName() { return pickingUnitName.deepCopy(); }
-
-    /** 读取前置天数计算批量（lead_days_calc_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLeadDaysCalcBatchQty() { return leadDaysCalcBatchQty; }
-
-    /** 读取制造变动前置天数（manufacture_var_lead_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getManufactureVarLeadDays() { return manufactureVarLeadDays; }
-
-    /** 读取制造固定前置天数（manufacture_fix_lead_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getManufactureFixLeadDays() { return manufactureFixLeadDays; }
-
-    /** 读取检验前置天数（qc_lead_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQcLeadDays() { return qcLeadDays; }
-
-    /** 读取领用倍量（picking_multiple_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPickingMultipleQty() { return pickingMultipleQty; }
-
-    /** 读取领料模式（picking_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingMode() { return pickingMode.deepCopy(); }
-
-    /** 读取标准工艺路线编号（standard_process_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardProcessNo() { return standardProcessNo.deepCopy(); }
-
-    /** 读取标准工艺路线名称（standard_process_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardProcessName() { return standardProcessName.deepCopy(); }
-
-    /** 读取超领率（over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOverPickingRate() { return overPickingRate; }
-
-    /** 读取缺领率（lack_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLackPickingRate() { return lackPickingRate; }
-
-    /** 读取移转批量所需天数（transfer_batch_qty_need_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferBatchQtyNeedDays() { return transferBatchQtyNeedDays; }
-
-    /** 读取批工单数量（wo_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoQty() { return woQty; }
-
-    /** 读取超入率（over_stock_in_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOverStockInRate() { return overStockInRate; }
-
-    /** 读取工单单据类型编号（wo_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoTypeNo() { return woTypeNo.deepCopy(); }
-
-    /** 读取工单单据类型名称（wo_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoTypeName() { return woTypeName.deepCopy(); }
-
-    /** 读取请购单单据类型编号（requisitions_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsTypeNo() { return requisitionsTypeNo.deepCopy(); }
-
-    /** 读取请购单单据类型名称（requisitions_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRequisitionsTypeName() { return requisitionsTypeName.deepCopy(); }
-
-    /** 读取MRP时距编号（mrp_time_distance_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMrpTimeDistanceNo() { return mrpTimeDistanceNo.deepCopy(); }
-
-    /** 读取MRP时距名称（mrp_time_distance_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMrpTimeDistanceName() { return mrpTimeDistanceName.deepCopy(); }
-
-    /** 读取关键料（is_key_material）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsKeyMaterial() { return isKeyMaterial; }
-
-    /** 读取整数规划（whole_qty_planning）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getWholeQtyPlanning() { return wholeQtyPlanning; }
-
-    /** 读取最小补量（lowest_add_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLowestAddQty() { return lowestAddQty; }
-
-    /** 读取补货倍量（add_multiple_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAddMultipleQty() { return addMultipleQty; }
-
-    /** 读取补货政策（replenish_policy）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReplenishPolicy() { return replenishPolicy.deepCopy(); }
-
-    /** 读取计划人员编号（planner_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlannerNo() { return plannerNo.deepCopy(); }
-
-    /** 读取计划人员姓名（planner_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlannerName() { return plannerName.deepCopy(); }
-
-    /** 读取属性信息_申请类型（application_item_factory_attribute_value_detail_application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailApplicationType() { return applicationItemFactoryAttributeValueDetailApplicationType.deepCopy(); }
-
-    /** 读取属性信息_类别（attribute_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeCategory() { return attributeCategory.deepCopy(); }
-
-    /** 读取属性信息_属性编号（attribute_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeNo() { return attributeNo.deepCopy(); }
-
-    /** 读取属性信息_属性名称（attribute_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeName() { return attributeName.deepCopy(); }
-
-    /** 读取属性信息_属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
-
-    /** 读取属性信息_属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
-
-    /** 读取属性信息_备注（application_item_factory_attribute_value_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailRemark() { return applicationItemFactoryAttributeValueDetailRemark.deepCopy(); }
-
-    /** 读取属性信息_序号（application_item_factory_attribute_value_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getApplicationItemFactoryAttributeValueDetailSeq() { return applicationItemFactoryAttributeValueDetailSeq; }
-
-    /** 读取属性信息_自定义字段0（application_item_factory_attribute_value_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemFactoryAttributeValueDetailUdf001() { return applicationItemFactoryAttributeValueDetailUdf001; }
-
-    /** 读取属性信息_自定义字段1（application_item_factory_attribute_value_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemFactoryAttributeValueDetailUdf002() { return applicationItemFactoryAttributeValueDetailUdf002; }
-
-    /** 读取属性信息_自定义字段2（application_item_factory_attribute_value_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemFactoryAttributeValueDetailUdf003() { return applicationItemFactoryAttributeValueDetailUdf003; }
-
-    /** 读取属性信息_自定义字段3（application_item_factory_attribute_value_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemFactoryAttributeValueDetailUdf011() { return applicationItemFactoryAttributeValueDetailUdf011; }
-
-    /** 读取属性信息_自定义字段4（application_item_factory_attribute_value_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemFactoryAttributeValueDetailUdf012() { return applicationItemFactoryAttributeValueDetailUdf012; }
-
-    /** 读取属性信息_自定义字段5（application_item_factory_attribute_value_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemFactoryAttributeValueDetailUdf013() { return applicationItemFactoryAttributeValueDetailUdf013; }
-
-    /** 读取属性信息_自定义字段6（application_item_factory_attribute_value_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf021() { return applicationItemFactoryAttributeValueDetailUdf021.deepCopy(); }
-
-    /** 读取属性信息_自定义字段7（application_item_factory_attribute_value_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf022() { return applicationItemFactoryAttributeValueDetailUdf022.deepCopy(); }
-
-    /** 读取属性信息_自定义字段8（application_item_factory_attribute_value_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf023() { return applicationItemFactoryAttributeValueDetailUdf023.deepCopy(); }
-
-    /** 读取属性信息_自定义字段9（application_item_factory_attribute_value_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf024() { return applicationItemFactoryAttributeValueDetailUdf024.deepCopy(); }
-
-    /** 读取属性信息_自定义字段10（application_item_factory_attribute_value_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf025() { return applicationItemFactoryAttributeValueDetailUdf025.deepCopy(); }
-
-    /** 读取属性信息_自定义字段11（application_item_factory_attribute_value_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf026() { return applicationItemFactoryAttributeValueDetailUdf026.deepCopy(); }
-
-    /** 读取属性信息_自定义字段12（application_item_factory_attribute_value_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf041() { return applicationItemFactoryAttributeValueDetailUdf041.deepCopy(); }
-
-    /** 读取属性信息_自定义字段13（application_item_factory_attribute_value_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemFactoryAttributeValueDetailUdf042() { return applicationItemFactoryAttributeValueDetailUdf042.deepCopy(); }
-
-    /** 读取特征码工厂信息_申请类型（application_feature_no_factory_info_application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoApplicationType() { return applicationFeatureNoFactoryInfoApplicationType.deepCopy(); }
-
-    /** 读取特征码工厂信息_客户BOM版次（bom_version）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBomVersion() { return bomVersion.deepCopy(); }
-
-    /** 读取特征码工厂信息_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取特征码工厂信息_备注（application_feature_no_factory_info_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoRemark() { return applicationFeatureNoFactoryInfoRemark.deepCopy(); }
-
-    /** 读取特征码工厂信息_序号（application_feature_no_factory_info_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getApplicationFeatureNoFactoryInfoSeq() { return applicationFeatureNoFactoryInfoSeq; }
-
-    /** 读取特征码工厂信息_标准工艺路线编号（application_feature_no_factory_info_standard_process_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoStandardProcessNo() { return applicationFeatureNoFactoryInfoStandardProcessNo.deepCopy(); }
-
-    /** 读取特征码工厂信息_标准工艺路线名称（application_feature_no_factory_info_standard_process_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoStandardProcessName() { return applicationFeatureNoFactoryInfoStandardProcessName.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段0（application_feature_no_factory_info_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationFeatureNoFactoryInfoUdf001() { return applicationFeatureNoFactoryInfoUdf001; }
-
-    /** 读取特征码工厂信息_自定义字段1（application_feature_no_factory_info_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationFeatureNoFactoryInfoUdf002() { return applicationFeatureNoFactoryInfoUdf002; }
-
-    /** 读取特征码工厂信息_自定义字段2（application_feature_no_factory_info_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationFeatureNoFactoryInfoUdf003() { return applicationFeatureNoFactoryInfoUdf003; }
-
-    /** 读取特征码工厂信息_自定义字段3（application_feature_no_factory_info_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationFeatureNoFactoryInfoUdf011() { return applicationFeatureNoFactoryInfoUdf011; }
-
-    /** 读取特征码工厂信息_自定义字段4（application_feature_no_factory_info_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationFeatureNoFactoryInfoUdf012() { return applicationFeatureNoFactoryInfoUdf012; }
-
-    /** 读取特征码工厂信息_自定义字段5（application_feature_no_factory_info_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationFeatureNoFactoryInfoUdf013() { return applicationFeatureNoFactoryInfoUdf013; }
-
-    /** 读取特征码工厂信息_自定义字段6（application_feature_no_factory_info_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf021() { return applicationFeatureNoFactoryInfoUdf021.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段7（application_feature_no_factory_info_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf022() { return applicationFeatureNoFactoryInfoUdf022.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段8（application_feature_no_factory_info_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf023() { return applicationFeatureNoFactoryInfoUdf023.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段9（application_feature_no_factory_info_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf024() { return applicationFeatureNoFactoryInfoUdf024.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段10（application_feature_no_factory_info_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf025() { return applicationFeatureNoFactoryInfoUdf025.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段11（application_feature_no_factory_info_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf026() { return applicationFeatureNoFactoryInfoUdf026.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段12（application_feature_no_factory_info_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf041() { return applicationFeatureNoFactoryInfoUdf041.deepCopy(); }
-
-    /** 读取特征码工厂信息_自定义字段13（application_feature_no_factory_info_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationFeatureNoFactoryInfoUdf042() { return applicationFeatureNoFactoryInfoUdf042.deepCopy(); }
-
-    /** 读取单身_申请类型（application_item_cost_distribute_factor_application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorApplicationType() { return applicationItemCostDistributeFactorApplicationType.deepCopy(); }
-
-    /** 读取单身_备注（application_item_cost_distribute_factor_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorRemark() { return applicationItemCostDistributeFactorRemark.deepCopy(); }
-
-    /** 读取单身_序号（application_item_cost_distribute_factor_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getApplicationItemCostDistributeFactorSeq() { return applicationItemCostDistributeFactorSeq; }
-
-    /** 读取单身_生产报工项目编号（production_report_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionReportItemNo() { return productionReportItemNo.deepCopy(); }
-
-    /** 读取单身_生产报工项目名称（production_report_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionReportItemName() { return productionReportItemName.deepCopy(); }
-
-    /** 读取单身_标准值（standard_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getStandardValue() { return standardValue; }
-
-    /** 读取单身_自定义字段0（application_item_cost_distribute_factor_UDF001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemCostDistributeFactorUdf001() { return applicationItemCostDistributeFactorUdf001; }
-
-    /** 读取单身_自定义字段1（application_item_cost_distribute_factor_UDF002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemCostDistributeFactorUdf002() { return applicationItemCostDistributeFactorUdf002; }
-
-    /** 读取单身_自定义字段2（application_item_cost_distribute_factor_UDF003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemCostDistributeFactorUdf003() { return applicationItemCostDistributeFactorUdf003; }
-
-    /** 读取单身_自定义字段3（application_item_cost_distribute_factor_UDF011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemCostDistributeFactorUdf011() { return applicationItemCostDistributeFactorUdf011; }
-
-    /** 读取单身_自定义字段4（application_item_cost_distribute_factor_UDF012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemCostDistributeFactorUdf012() { return applicationItemCostDistributeFactorUdf012; }
-
-    /** 读取单身_自定义字段5（application_item_cost_distribute_factor_UDF013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationItemCostDistributeFactorUdf013() { return applicationItemCostDistributeFactorUdf013; }
-
-    /** 读取单身_自定义字段6（application_item_cost_distribute_factor_UDF021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf021() { return applicationItemCostDistributeFactorUdf021.deepCopy(); }
-
-    /** 读取单身_自定义字段7（application_item_cost_distribute_factor_UDF022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf022() { return applicationItemCostDistributeFactorUdf022.deepCopy(); }
-
-    /** 读取单身_自定义字段8（application_item_cost_distribute_factor_UDF023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf023() { return applicationItemCostDistributeFactorUdf023.deepCopy(); }
-
-    /** 读取单身_自定义字段9（application_item_cost_distribute_factor_UDF024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf024() { return applicationItemCostDistributeFactorUdf024.deepCopy(); }
-
-    /** 读取单身_自定义字段10（application_item_cost_distribute_factor_UDF025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf025() { return applicationItemCostDistributeFactorUdf025.deepCopy(); }
-
-    /** 读取单身_自定义字段11（application_item_cost_distribute_factor_UDF026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf026() { return applicationItemCostDistributeFactorUdf026.deepCopy(); }
-
-    /** 读取单身_自定义字段12（application_item_cost_distribute_factor_UDF041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf041() { return applicationItemCostDistributeFactorUdf041.deepCopy(); }
-
-    /** 读取单身_自定义字段13（application_item_cost_distribute_factor_UDF042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationItemCostDistributeFactorUdf042() { return applicationItemCostDistributeFactorUdf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -987,7 +231,7 @@ public final class ApplyItemPlantQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }

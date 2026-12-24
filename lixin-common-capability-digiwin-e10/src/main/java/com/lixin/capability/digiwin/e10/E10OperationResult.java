@@ -1,6 +1,7 @@
 package com.lixin.capability.digiwin.e10;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,7 +21,7 @@ public final class E10OperationResult {
     /** 显式提取result，结构错误抛PROTOCOL保留原响应；不重新执行HTTP。 */
     public static E10OperationResult from(E10Response response) {
         E10ContractSupport.required(response);
-        JsonNode parameter = response.getParameter(), result = parameter.path("result");
+        JsonNode parameter = response.parameterView(), result = parameter.path("result");
         if (!parameter.isObject()) throw E10ContractSupport.malformed(response, "operation parameter must be an object");
         if (result.isMissingNode()) throw E10ContractSupport.malformed(response, "operation result is missing");
         if (result.isNull()) throw E10ContractSupport.malformed(response, "operation result is null");
@@ -41,19 +42,19 @@ public final class E10OperationResult {
         return new E10OperationResult(response, values);
     }
     /** 不把缺失/null替换为空数组，也不推定success项含docNo。 */
-    public JsonNode getSuccess() { return response.getParameter().path("result").path("success"); }
+    public JsonNode getSuccess() { return response.parameterView().path("result").path("success").deepCopy(); }
     /**
      * 显式映射success数组，执行失败/部分成功不丢弃已有成功项。
      * 缺失/null返回Optional.empty；结构/映射错误抛PROTOCOL保留原始响应。
      */
     public <T> Optional<List<T>> mapSuccess(Function<JsonNode, T> mapper) {
         if (mapper == null) throw new IllegalArgumentException("success mapper is required");
-        JsonNode success = getSuccess();
+        JsonNode success = response.parameterView().path("result").path("success");
         if (success.isMissingNode() || success.isNull()) return Optional.empty();
-        List<T> records = new ArrayList<>();
+        List<T> records = new ArrayList<>(success.size());
         try {
             for (JsonNode item : success) {
-                T record = mapper.apply(item);
+                T record = mapper.apply(item.deepCopy());
                 if (record == null) throw new IllegalArgumentException("success mapper cannot return null");
                 records.add(record);
             }
@@ -69,11 +70,18 @@ public final class E10OperationResult {
         return records.get();
     }
     /** error原始节点；可区分缺失/null/数组。 */
-    public JsonNode getErrorNode() { return response.getParameter().path("result").path("error"); }
+    public JsonNode getErrorNode() { return response.parameterView().path("result").path("error").deepCopy(); }
     /** error数组存在时返回只读完整列表，包括合法空数组；缺失/null时Optional.empty。 */
     public Optional<List<E10ItemError>> getErrors() { return Optional.ofNullable(errors); }
+    /** 仅省略 result.success 数组，保留 result 内外的其他字段。 */
+    public JsonNode getMetadata() {
+        JsonNode parameter = response.parameterView();
+        ObjectNode metadata = E10ContractSupport.without(parameter, "result");
+        metadata.set("result", E10ContractSupport.without(parameter.get("result"), "success"));
+        return metadata;
+    }
     /** result完整防御性副本，保留额外字段。 */
-    public JsonNode getResult() { return response.getParameter().path("result"); }
+    public JsonNode getResult() { return response.parameterView().path("result").deepCopy(); }
     /** 完整parameter防御性副本。 */
     public JsonNode getParameter() { return response.getParameter(); }
     /** 底座原始HTTP/execution/parameter/原文及诊断。 */

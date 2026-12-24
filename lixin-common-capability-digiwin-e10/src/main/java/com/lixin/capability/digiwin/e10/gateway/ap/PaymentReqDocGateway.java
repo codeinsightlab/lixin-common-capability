@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_PAYMENT_REQ_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC")
@@ -18,48 +20,88 @@ public final class PaymentReqDocGateway extends E10Gateway {
     public PaymentReqDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Confirm",
             serviceName = "e10.oapi.payment.req.doc.data.approve", description = "审核付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.data.approve", request, PaymentReqDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocConfirmResponseData> confirm(PaymentReqDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核付款申请单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.payment.req.doc.data.approve", description = "审核付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocConfirmResponseData> confirm(List<PaymentReqDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.data.approve", "Confirm_0001", "data_keys",
+                PaymentReqDocConfirmRequest.class, requests, PaymentReqDocConfirmResponseData::from);
     }
 
     /** 撤销审核付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.payment.req.doc.data.disapprove", description = "撤销审核付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.data.disapprove", request, PaymentReqDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocDisConfirmResponseData> disConfirm(PaymentReqDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核付款申请单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.payment.req.doc.data.disapprove", description = "撤销审核付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocDisConfirmResponseData> disConfirm(List<PaymentReqDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                PaymentReqDocDisConfirmRequest.class, requests, PaymentReqDocDisConfirmResponseData::from);
     }
 
     /** 删除付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Delete",
             serviceName = "e10.oapi.payment.req.doc.data.delete", description = "删除付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.data.delete", request, PaymentReqDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocDeleteResponseData> delete(PaymentReqDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除付款申请单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Delete",
+            serviceName = "e10.oapi.payment.req.doc.data.delete", description = "删除付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocDeleteResponseData> delete(List<PaymentReqDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.data.delete", "Delete_0001", "data_keys",
+                PaymentReqDocDeleteRequest.class, requests, PaymentReqDocDeleteResponseData::from);
     }
 
     /** 读取付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Read",
             serviceName = "e10.oapi.payment.req.doc.details.data.read.get", description = "读取付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.details.data.read.get", request, PaymentReqDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocReadResponseData> read(PaymentReqDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取付款申请单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Read",
+            serviceName = "e10.oapi.payment.req.doc.details.data.read.get", description = "读取付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocReadResponseData> read(List<PaymentReqDocReadRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.details.data.read.get", "Read_0001", "data_keys",
+                PaymentReqDocReadRequest.class, requests, PaymentReqDocReadResponseData::from);
     }
 
     /** 作废付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Void",
             serviceName = "e10.oapi.payment.req.doc.data.invalid", description = "作废付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.data.invalid", request, PaymentReqDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocVoidResponseData> voidOperation(PaymentReqDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废付款申请单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "Void",
+            serviceName = "e10.oapi.payment.req.doc.data.invalid", description = "作废付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocVoidResponseData> voidOperation(List<PaymentReqDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.data.invalid", "Void_0001", "data_keys",
+                PaymentReqDocVoidRequest.class, requests, PaymentReqDocVoidResponseData::from);
     }
 
     /** 查询付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作Query。
@@ -72,21 +114,37 @@ public final class PaymentReqDocGateway extends E10Gateway {
     }
 
     /** 确认申请付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作ReqConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 ReqConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "ReqConfirm",
             serviceName = "e10.oapi.payment.req.doc.data.reqconfirm", description = "确认申请付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.ReqConfirmResponseData> reqConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.data.reqconfirm", request, PaymentReqDocContract.ReqConfirmResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocReqConfirmResponseData> reqConfirm(PaymentReqDocReqConfirmRequest request) {
+        return reqConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量确认申请付款申请单。项目 ReqConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "ReqConfirm",
+            serviceName = "e10.oapi.payment.req.doc.data.reqconfirm", description = "确认申请付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocReqConfirmResponseData> reqConfirm(List<PaymentReqDocReqConfirmRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.data.reqconfirm", "ReqConfirm_0001", "data_keys",
+                PaymentReqDocReqConfirmRequest.class, requests, PaymentReqDocReqConfirmResponseData::from);
     }
 
     /** 取消申请付款申请单。分组OAPI_AP；类型OAPI_AP_PAYMENT_REQ_DOC；操作ReqDisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 ReqDisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "ReqDisConfirm",
             serviceName = "e10.oapi.payment.req.doc.data.reqdisconfirm", description = "取消申请付款申请单")
-    public E10OperationBusinessResponse<PaymentReqDocContract.ReqDisConfirmResponseData> reqDisConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.payment.req.doc.data.reqdisconfirm", request, PaymentReqDocContract.ReqDisConfirmResponseData::from);
+    public E10OperationBusinessResponse<PaymentReqDocReqDisConfirmResponseData> reqDisConfirm(PaymentReqDocReqDisConfirmRequest request) {
+        return reqDisConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量取消申请付款申请单。项目 ReqDisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_PAYMENT_REQ_DOC", operation = "ReqDisConfirm",
+            serviceName = "e10.oapi.payment.req.doc.data.reqdisconfirm", description = "取消申请付款申请单")
+    public E10OperationBusinessResponse<PaymentReqDocReqDisConfirmResponseData> reqDisConfirm(List<PaymentReqDocReqDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.payment.req.doc.data.reqdisconfirm", "ReqDisConfirm_0001", "data_keys",
+                PaymentReqDocReqDisConfirmRequest.class, requests, PaymentReqDocReqDisConfirmResponseData::from);
     }
 
 }

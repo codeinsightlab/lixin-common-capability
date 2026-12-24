@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_TAX服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_TAX")
@@ -27,21 +29,37 @@ public final class TaxGateway extends E10Gateway {
     }
 
     /** 创建税种税率。分组OAPI_CMS；类型OAPI_CMS_TAX；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX", operation = "Create",
             serviceName = "e10.oapi.tax.list.data.create", description = "创建税种税率")
-    public E10OperationBusinessResponse<TaxContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.tax.list.data.create", request, TaxContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<TaxCreateResponseData> create(TaxCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建税种税率。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX", operation = "Create",
+            serviceName = "e10.oapi.tax.list.data.create", description = "创建税种税率")
+    public E10OperationBusinessResponse<TaxCreateResponseData> create(List<TaxCreateRequest> requests) {
+        return executeExchange("e10.oapi.tax.list.data.create", "Create_0001", "datas",
+                TaxCreateRequest.class, requests, TaxCreateResponseData::from);
     }
 
     /** 更新税种税率。分组OAPI_CMS；类型OAPI_CMS_TAX；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX", operation = "Update",
             serviceName = "e10.oapi.tax.list.data.update", description = "更新税种税率")
-    public E10OperationBusinessResponse<TaxContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.tax.list.data.update", request, TaxContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<TaxUpdateResponseData> update(TaxUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新税种税率。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX", operation = "Update",
+            serviceName = "e10.oapi.tax.list.data.update", description = "更新税种税率")
+    public E10OperationBusinessResponse<TaxUpdateResponseData> update(List<TaxUpdateRequest> requests) {
+        return executeExchange("e10.oapi.tax.list.data.update", "Update_0001", "datas",
+                TaxUpdateRequest.class, requests, TaxUpdateResponseData::from);
     }
 
 }

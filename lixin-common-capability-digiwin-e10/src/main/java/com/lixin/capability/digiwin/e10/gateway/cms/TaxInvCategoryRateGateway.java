@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_TAX_INV_CATEGORY_RATE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_TAX_INV_CATEGORY_RATE")
@@ -27,12 +29,20 @@ public final class TaxInvCategoryRateGateway extends E10Gateway {
     }
 
     /** 读取税务发票种类税率。分组OAPI_CMS；类型OAPI_CMS_TAX_INV_CATEGORY_RATE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_INV_CATEGORY_RATE", operation = "Read",
             serviceName = "e10.oapi.tax.inv.category.rate.details.data.read.get", description = "读取税务发票种类税率")
-    public E10OperationBusinessResponse<TaxInvCategoryRateContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.tax.inv.category.rate.details.data.read.get", request, TaxInvCategoryRateContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<TaxInvCategoryRateReadResponseData> read(TaxInvCategoryRateReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取税务发票种类税率。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_INV_CATEGORY_RATE", operation = "Read",
+            serviceName = "e10.oapi.tax.inv.category.rate.details.data.read.get", description = "读取税务发票种类税率")
+    public E10OperationBusinessResponse<TaxInvCategoryRateReadResponseData> read(List<TaxInvCategoryRateReadRequest> requests) {
+        return executeExchange("e10.oapi.tax.inv.category.rate.details.data.read.get", "Read_0001", "data_keys",
+                TaxInvCategoryRateReadRequest.class, requests, TaxInvCategoryRateReadResponseData::from);
     }
 
 }

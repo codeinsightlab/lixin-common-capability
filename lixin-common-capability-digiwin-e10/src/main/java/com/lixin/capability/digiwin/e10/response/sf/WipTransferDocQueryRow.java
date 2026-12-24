@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SF_WIP_TRANSFER_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SF_WIP_TRANSFER_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WipTransferDocQueryRow extends E10ObservedRecord {
@@ -18,9 +18,9 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 转移日期；外部字段transfer_date。 */
-    @JsonProperty("transfer_date") private final JsonNode transferDate;
+    @JsonProperty("transfer_date") private final String transferDate;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 移出部门名称；外部字段transfer_out_department_name。 */
     @JsonProperty("transfer_out_department_name") private final JsonNode transferOutDepartmentName;
     /** 移出类别；外部字段transfer_out_type。 */
@@ -35,68 +35,6 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     @JsonProperty("plant_name") private final JsonNode plantName;
     /** 采购入库单；外部字段purchase_stock_in_no。 */
     @JsonProperty("purchase_stock_in_no") private final JsonNode purchaseStockInNo;
-    /** 工艺转移明细_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 工艺转移明细_产出类型；外部字段output_type。 */
-    @JsonProperty("output_type") private final JsonNode outputType;
-    /** 工艺转移明细_类型；外部字段type。 */
-    @JsonProperty("type") private final JsonNode type;
-    /** 工艺转移明细_工单单号；外部字段wo_no。 */
-    @JsonProperty("wo_no") private final JsonNode woNo;
-    /** 工艺转移明细_产品品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 工艺转移明细_产品规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
-    /** 工艺转移明细_产品品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 工艺转移明细_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 工艺转移明细_特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 工艺转移明细_移出工序；外部字段move_out_op_seq。 */
-    @JsonProperty("move_out_op_seq") private final JsonNode moveOutOpSeq;
-    /** 工艺转移明细_移出工艺编号；外部字段move_out_op_no。 */
-    @JsonProperty("move_out_op_no") private final JsonNode moveOutOpNo;
-    /** 工艺转移明细_移出工艺名称；外部字段move_out_op_name。 */
-    @JsonProperty("move_out_op_name") private final JsonNode moveOutOpName;
-    /** 工艺转移明细_移入工序；外部字段move_in_op_seq。 */
-    @JsonProperty("move_in_op_seq") private final JsonNode moveInOpSeq;
-    /** 工艺转移明细_移入工艺编号；外部字段move_in_op_no。 */
-    @JsonProperty("move_in_op_no") private final JsonNode moveInOpNo;
-    /** 工艺转移明细_移入工艺名称；外部字段move_in_op_name。 */
-    @JsonProperty("move_in_op_name") private final JsonNode moveInOpName;
-    /** 工艺转移明细_移入类别；外部字段inventory_transfer_detail_transfer_in_type。 */
-    @JsonProperty("inventory_transfer_detail_transfer_in_type") private final JsonNode inventoryTransferDetailTransferInType;
-    /** 工艺转移明细_移入地编号；外部字段transfer_in_target_address_no。 */
-    @JsonProperty("transfer_in_target_address_no") private final JsonNode transferInTargetAddressNo;
-    /** 工艺转移明细_移入地名称；外部字段transfer_in_target_address_name。 */
-    @JsonProperty("transfer_in_target_address_name") private final JsonNode transferInTargetAddressName;
-    /** 工艺转移明细_移入部门编号；外部字段transfer_in_department_no。 */
-    @JsonProperty("transfer_in_department_no") private final JsonNode transferInDepartmentNo;
-    /** 工艺转移明细_移入部门名称；外部字段transfer_in_department_name。 */
-    @JsonProperty("transfer_in_department_name") private final JsonNode transferInDepartmentName;
-    /** 工艺转移明细_超入量；外部字段over_stock_in_qty。 */
-    @JsonProperty("over_stock_in_qty") private final BigDecimal overStockInQty;
-    /** 工艺转移明细_破坏数量；外部字段damage_qty。 */
-    @JsonProperty("damage_qty") private final BigDecimal damageQty;
-    /** 工艺转移明细_数量；外部字段qty。 */
-    @JsonProperty("qty") private final BigDecimal qty;
-    /** 工艺转移明细_报废数量；外部字段scrap_qty。 */
-    @JsonProperty("scrap_qty") private final BigDecimal scrapQty;
-    /** 工艺转移明细_单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
-    /** 工艺转移明细_单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 工艺转移明细_采购单别编号；外部字段purchase_type_no。 */
-    @JsonProperty("purchase_type_no") private final JsonNode purchaseTypeNo;
-    /** 工艺转移明细_采购单别名称；外部字段purchase_type_name。 */
-    @JsonProperty("purchase_type_name") private final JsonNode purchaseTypeName;
-    /** 工艺转移明细_采购单号；外部字段purchase_no。 */
-    @JsonProperty("purchase_no") private final JsonNode purchaseNo;
-    /** 工艺转移明细_备注；外部字段inventory_transfer_detail_remark。 */
-    @JsonProperty("inventory_transfer_detail_remark") private final JsonNode inventoryTransferDetailRemark;
-    /** 自动扣料更新码；外部字段auto_fasteners_update。 */
-    @JsonProperty("auto_fasteners_update") private final Boolean autoFastenersUpdate;
     /** 转移部门名称；外部字段transfer_department_name。 */
     @JsonProperty("transfer_department_name") private final JsonNode transferDepartmentName;
     /** 转移人员名称；外部字段transfer_personnel_name。 */
@@ -111,94 +49,38 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     @JsonProperty("transfer_department_no") private final JsonNode transferDepartmentNo;
     /** 转移人员编号；外部字段transfer_personnel_no。 */
     @JsonProperty("transfer_personnel_no") private final JsonNode transferPersonnelNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 工艺转移明细_自定义字段0；外部字段inventory_transfer_detail_udf001。 */
-    @JsonProperty("inventory_transfer_detail_udf001") private final BigDecimal inventoryTransferDetailUdf001;
-    /** 工艺转移明细_自定义字段1；外部字段inventory_transfer_detail_udf002。 */
-    @JsonProperty("inventory_transfer_detail_udf002") private final BigDecimal inventoryTransferDetailUdf002;
-    /** 工艺转移明细_自定义字段2；外部字段inventory_transfer_detail_udf003。 */
-    @JsonProperty("inventory_transfer_detail_udf003") private final BigDecimal inventoryTransferDetailUdf003;
-    /** 工艺转移明细_自定义字段3；外部字段inventory_transfer_detail_udf011。 */
-    @JsonProperty("inventory_transfer_detail_udf011") private final BigDecimal inventoryTransferDetailUdf011;
-    /** 工艺转移明细_自定义字段4；外部字段inventory_transfer_detail_udf012。 */
-    @JsonProperty("inventory_transfer_detail_udf012") private final BigDecimal inventoryTransferDetailUdf012;
-    /** 工艺转移明细_自定义字段5；外部字段inventory_transfer_detail_udf013。 */
-    @JsonProperty("inventory_transfer_detail_udf013") private final BigDecimal inventoryTransferDetailUdf013;
-    /** 工艺转移明细_自定义字段6；外部字段inventory_transfer_detail_udf021。 */
-    @JsonProperty("inventory_transfer_detail_udf021") private final JsonNode inventoryTransferDetailUdf021;
-    /** 工艺转移明细_自定义字段7；外部字段inventory_transfer_detail_udf022。 */
-    @JsonProperty("inventory_transfer_detail_udf022") private final JsonNode inventoryTransferDetailUdf022;
-    /** 工艺转移明细_自定义字段8；外部字段inventory_transfer_detail_udf023。 */
-    @JsonProperty("inventory_transfer_detail_udf023") private final JsonNode inventoryTransferDetailUdf023;
-    /** 工艺转移明细_自定义字段9；外部字段inventory_transfer_detail_udf024。 */
-    @JsonProperty("inventory_transfer_detail_udf024") private final JsonNode inventoryTransferDetailUdf024;
-    /** 工艺转移明细_自定义字段10；外部字段inventory_transfer_detail_udf025。 */
-    @JsonProperty("inventory_transfer_detail_udf025") private final JsonNode inventoryTransferDetailUdf025;
-    /** 工艺转移明细_自定义字段11；外部字段inventory_transfer_detail_udf026。 */
-    @JsonProperty("inventory_transfer_detail_udf026") private final JsonNode inventoryTransferDetailUdf026;
-    /** 工艺转移明细_自定义字段12；外部字段inventory_transfer_detail_udf041。 */
-    @JsonProperty("inventory_transfer_detail_udf041") private final JsonNode inventoryTransferDetailUdf041;
-    /** 工艺转移明细_自定义字段13；外部字段inventory_transfer_detail_udf042。 */
-    @JsonProperty("inventory_transfer_detail_udf042") private final JsonNode inventoryTransferDetailUdf042;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private WipTransferDocQueryRow(JsonNode node) {
         super(node);
         omSiteId = value("om_site_id");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        transferDate = value("transfer_date");
-        docDate = value("doc_date");
+        transferDate = text("transfer_date");
+        docDate = text("doc_date");
         transferOutDepartmentName = value("transfer_out_department_name");
         transferOutType = value("transfer_out_type");
         transferOutTargetAddressNo = value("transfer_out_target_address_no");
@@ -206,37 +88,6 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
         approveStatus = value("approve_status");
         plantName = value("plant_name");
         purchaseStockInNo = value("purchase_stock_in_no");
-        seq = integer("seq");
-        outputType = value("output_type");
-        type = value("type");
-        woNo = value("wo_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemNo = value("item_no");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        moveOutOpSeq = value("move_out_op_seq");
-        moveOutOpNo = value("move_out_op_no");
-        moveOutOpName = value("move_out_op_name");
-        moveInOpSeq = value("move_in_op_seq");
-        moveInOpNo = value("move_in_op_no");
-        moveInOpName = value("move_in_op_name");
-        inventoryTransferDetailTransferInType = value("inventory_transfer_detail_transfer_in_type");
-        transferInTargetAddressNo = value("transfer_in_target_address_no");
-        transferInTargetAddressName = value("transfer_in_target_address_name");
-        transferInDepartmentNo = value("transfer_in_department_no");
-        transferInDepartmentName = value("transfer_in_department_name");
-        overStockInQty = decimal("over_stock_in_qty");
-        damageQty = decimal("damage_qty");
-        qty = decimal("qty");
-        scrapQty = decimal("scrap_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        purchaseTypeNo = value("purchase_type_no");
-        purchaseTypeName = value("purchase_type_name");
-        purchaseNo = value("purchase_no");
-        inventoryTransferDetailRemark = value("inventory_transfer_detail_remark");
-        autoFastenersUpdate = bool("auto_fasteners_update");
         transferDepartmentName = value("transfer_department_name");
         transferPersonnelName = value("transfer_personnel_name");
         docTypeNo = value("doc_type_no");
@@ -244,46 +95,18 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
         transferOutDepartmentNo = value("transfer_out_department_no");
         transferDepartmentNo = value("transfer_department_no");
         transferPersonnelNo = value("transfer_personnel_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        inventoryTransferDetailUdf001 = decimal("inventory_transfer_detail_udf001");
-        inventoryTransferDetailUdf002 = decimal("inventory_transfer_detail_udf002");
-        inventoryTransferDetailUdf003 = decimal("inventory_transfer_detail_udf003");
-        inventoryTransferDetailUdf011 = decimal("inventory_transfer_detail_udf011");
-        inventoryTransferDetailUdf012 = decimal("inventory_transfer_detail_udf012");
-        inventoryTransferDetailUdf013 = decimal("inventory_transfer_detail_udf013");
-        inventoryTransferDetailUdf021 = value("inventory_transfer_detail_udf021");
-        inventoryTransferDetailUdf022 = value("inventory_transfer_detail_udf022");
-        inventoryTransferDetailUdf023 = value("inventory_transfer_detail_udf023");
-        inventoryTransferDetailUdf024 = value("inventory_transfer_detail_udf024");
-        inventoryTransferDetailUdf025 = value("inventory_transfer_detail_udf025");
-        inventoryTransferDetailUdf026 = value("inventory_transfer_detail_udf026");
-        inventoryTransferDetailUdf041 = value("inventory_transfer_detail_udf041");
-        inventoryTransferDetailUdf042 = value("inventory_transfer_detail_udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -300,10 +123,10 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取转移日期（transfer_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferDate() { return transferDate.deepCopy(); }
+    public String getTransferDate() { return transferDate; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取移出部门名称（transfer_out_department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTransferOutDepartmentName() { return transferOutDepartmentName.deepCopy(); }
@@ -326,99 +149,6 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     /** 读取采购入库单（purchase_stock_in_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPurchaseStockInNo() { return purchaseStockInNo.deepCopy(); }
 
-    /** 读取工艺转移明细_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取工艺转移明细_产出类型（output_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputType() { return outputType.deepCopy(); }
-
-    /** 读取工艺转移明细_类型（type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getType() { return type.deepCopy(); }
-
-    /** 读取工艺转移明细_工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoNo() { return woNo.deepCopy(); }
-
-    /** 读取工艺转移明细_产品品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取工艺转移明细_产品规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
-
-    /** 读取工艺转移明细_产品品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取工艺转移明细_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取工艺转移明细_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
-
-    /** 读取工艺转移明细_移出工序（move_out_op_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpSeq() { return moveOutOpSeq.deepCopy(); }
-
-    /** 读取工艺转移明细_移出工艺编号（move_out_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpNo() { return moveOutOpNo.deepCopy(); }
-
-    /** 读取工艺转移明细_移出工艺名称（move_out_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpName() { return moveOutOpName.deepCopy(); }
-
-    /** 读取工艺转移明细_移入工序（move_in_op_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpSeq() { return moveInOpSeq.deepCopy(); }
-
-    /** 读取工艺转移明细_移入工艺编号（move_in_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpNo() { return moveInOpNo.deepCopy(); }
-
-    /** 读取工艺转移明细_移入工艺名称（move_in_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpName() { return moveInOpName.deepCopy(); }
-
-    /** 读取工艺转移明细_移入类别（inventory_transfer_detail_transfer_in_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailTransferInType() { return inventoryTransferDetailTransferInType.deepCopy(); }
-
-    /** 读取工艺转移明细_移入地编号（transfer_in_target_address_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInTargetAddressNo() { return transferInTargetAddressNo.deepCopy(); }
-
-    /** 读取工艺转移明细_移入地名称（transfer_in_target_address_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInTargetAddressName() { return transferInTargetAddressName.deepCopy(); }
-
-    /** 读取工艺转移明细_移入部门编号（transfer_in_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInDepartmentNo() { return transferInDepartmentNo.deepCopy(); }
-
-    /** 读取工艺转移明细_移入部门名称（transfer_in_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInDepartmentName() { return transferInDepartmentName.deepCopy(); }
-
-    /** 读取工艺转移明细_超入量（over_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOverStockInQty() { return overStockInQty; }
-
-    /** 读取工艺转移明细_破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDamageQty() { return damageQty; }
-
-    /** 读取工艺转移明细_数量（qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQty() { return qty; }
-
-    /** 读取工艺转移明细_报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getScrapQty() { return scrapQty; }
-
-    /** 读取工艺转移明细_单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
-
-    /** 读取工艺转移明细_单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取工艺转移明细_采购单别编号（purchase_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseTypeNo() { return purchaseTypeNo.deepCopy(); }
-
-    /** 读取工艺转移明细_采购单别名称（purchase_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseTypeName() { return purchaseTypeName.deepCopy(); }
-
-    /** 读取工艺转移明细_采购单号（purchase_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseNo() { return purchaseNo.deepCopy(); }
-
-    /** 读取工艺转移明细_备注（inventory_transfer_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailRemark() { return inventoryTransferDetailRemark.deepCopy(); }
-
-    /** 读取自动扣料更新码（auto_fasteners_update）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getAutoFastenersUpdate() { return autoFastenersUpdate; }
-
     /** 读取转移部门名称（transfer_department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTransferDepartmentName() { return transferDepartmentName.deepCopy(); }
 
@@ -440,90 +170,6 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     /** 读取转移人员编号（transfer_personnel_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTransferPersonnelNo() { return transferPersonnelNo.deepCopy(); }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段0（inventory_transfer_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryTransferDetailUdf001() { return inventoryTransferDetailUdf001; }
-
-    /** 读取工艺转移明细_自定义字段1（inventory_transfer_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryTransferDetailUdf002() { return inventoryTransferDetailUdf002; }
-
-    /** 读取工艺转移明细_自定义字段2（inventory_transfer_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryTransferDetailUdf003() { return inventoryTransferDetailUdf003; }
-
-    /** 读取工艺转移明细_自定义字段3（inventory_transfer_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryTransferDetailUdf011() { return inventoryTransferDetailUdf011; }
-
-    /** 读取工艺转移明细_自定义字段4（inventory_transfer_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryTransferDetailUdf012() { return inventoryTransferDetailUdf012; }
-
-    /** 读取工艺转移明细_自定义字段5（inventory_transfer_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryTransferDetailUdf013() { return inventoryTransferDetailUdf013; }
-
-    /** 读取工艺转移明细_自定义字段6（inventory_transfer_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf021() { return inventoryTransferDetailUdf021.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段7（inventory_transfer_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf022() { return inventoryTransferDetailUdf022.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段8（inventory_transfer_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf023() { return inventoryTransferDetailUdf023.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段9（inventory_transfer_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf024() { return inventoryTransferDetailUdf024.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段10（inventory_transfer_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf025() { return inventoryTransferDetailUdf025.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段11（inventory_transfer_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf026() { return inventoryTransferDetailUdf026.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段12（inventory_transfer_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf041() { return inventoryTransferDetailUdf041.deepCopy(); }
-
-    /** 读取工艺转移明细_自定义字段13（inventory_transfer_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryTransferDetailUdf042() { return inventoryTransferDetailUdf042.deepCopy(); }
-
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -531,7 +177,7 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -540,7 +186,7 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -549,7 +195,7 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -558,6 +204,6 @@ public final class WipTransferDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

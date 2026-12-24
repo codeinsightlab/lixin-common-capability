@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_MO_MO_RECEIPT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_MO_MO_RECEIPT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoReceiptQueryRow extends E10ObservedRecord {
@@ -39,100 +39,10 @@ public final class MoReceiptQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final String approveStatus;
-    /** 单据类型；外部字段doc_id。 */
-    @JsonProperty("doc_id") private final JsonNode docId;
     /** 工作中心类型；外部字段workstation_type。 */
     @JsonProperty("workstation_type") private final String workstationType;
-    /** 生产入库明细_序号；外部字段production_stock_in_detail_seq。 */
-    @JsonProperty("production_stock_in_detail_seq") private final BigInteger productionStockInDetailSeq;
-    /** 生产入库明细_工单单号；外部字段production_stock_in_detail_wo_no。 */
-    @JsonProperty("production_stock_in_detail_wo_no") private final JsonNode productionStockInDetailWoNo;
-    /** 生产入库明细_产出类型；外部字段production_stock_in_detail_product_type。 */
-    @JsonProperty("production_stock_in_detail_product_type") private final JsonNode productionStockInDetailProductType;
-    /** 生产入库明细_产品品号；外部字段production_stock_in_detail_item_no。 */
-    @JsonProperty("production_stock_in_detail_item_no") private final JsonNode productionStockInDetailItemNo;
-    /** 生产入库明细_项次；外部字段production_stock_in_detail_item_seq。 */
-    @JsonProperty("production_stock_in_detail_item_seq") private final BigInteger productionStockInDetailItemSeq;
-    /** 生产入库明细_品名；外部字段production_stock_in_detail_item_desc。 */
-    @JsonProperty("production_stock_in_detail_item_desc") private final JsonNode productionStockInDetailItemDesc;
-    /** 生产入库明细_规格；外部字段production_stock_in_detail_item_spec。 */
-    @JsonProperty("production_stock_in_detail_item_spec") private final JsonNode productionStockInDetailItemSpec;
-    /** 生产入库明细_特征码；外部字段production_stock_in_detail_item_feature_no。 */
-    @JsonProperty("production_stock_in_detail_item_feature_no") private final JsonNode productionStockInDetailItemFeatureNo;
-    /** 生产入库明细_允收数量；外部字段production_stock_in_detail_accepted_qty。 */
-    @JsonProperty("production_stock_in_detail_accepted_qty") private final BigDecimal productionStockInDetailAcceptedQty;
-    /** 生产入库明细_破坏数量；外部字段production_stock_in_detail_destroyed_qty。 */
-    @JsonProperty("production_stock_in_detail_destroyed_qty") private final BigDecimal productionStockInDetailDestroyedQty;
-    /** 生产入库明细_报废数量；外部字段production_stock_in_detail_scrap_qty。 */
-    @JsonProperty("production_stock_in_detail_scrap_qty") private final BigDecimal productionStockInDetailScrapQty;
-    /** 生产入库明细_单位编号；外部字段production_stock_in_detail_unit_no。 */
-    @JsonProperty("production_stock_in_detail_unit_no") private final JsonNode productionStockInDetailUnitNo;
-    /** 生产入库明细_单位名称；外部字段production_stock_in_detail_unit_name。 */
-    @JsonProperty("production_stock_in_detail_unit_name") private final JsonNode productionStockInDetailUnitName;
-    /** 生产入库明细_允收库存数量；外部字段production_stock_in_detail_accepted_inventory_qty。 */
-    @JsonProperty("production_stock_in_detail_accepted_inventory_qty") private final BigDecimal productionStockInDetailAcceptedInventoryQty;
-    /** 生产入库明细_破坏第二数量；外部字段production_stock_in_detail_destroyed_second_qty。 */
-    @JsonProperty("production_stock_in_detail_destroyed_second_qty") private final BigDecimal productionStockInDetailDestroyedSecondQty;
-    /** 生产入库明细_报废第二数量；外部字段production_stock_in_detail_scrap_second_qty。 */
-    @JsonProperty("production_stock_in_detail_scrap_second_qty") private final BigDecimal productionStockInDetailScrapSecondQty;
-    /** 生产入库明细_允收第二数量；外部字段production_stock_in_detail_second_qty。 */
-    @JsonProperty("production_stock_in_detail_second_qty") private final BigDecimal productionStockInDetailSecondQty;
-    /** 生产入库明细_已报废数量；外部字段production_stock_in_detail_scraped_qty。 */
-    @JsonProperty("production_stock_in_detail_scraped_qty") private final BigDecimal productionStockInDetailScrapedQty;
-    /** 生产入库明细_仓库编号；外部字段production_stock_in_detail_warehouse_no。 */
-    @JsonProperty("production_stock_in_detail_warehouse_no") private final JsonNode productionStockInDetailWarehouseNo;
-    /** 生产入库明细_仓库名称；外部字段production_stock_in_detail_warehouse_name。 */
-    @JsonProperty("production_stock_in_detail_warehouse_name") private final JsonNode productionStockInDetailWarehouseName;
-    /** 生产入库明细_库位编号；外部字段production_stock_in_detail_storage_spaces_no。 */
-    @JsonProperty("production_stock_in_detail_storage_spaces_no") private final JsonNode productionStockInDetailStorageSpacesNo;
-    /** 生产入库明细_库位名称；外部字段production_stock_in_detail_storage_spaces_name。 */
-    @JsonProperty("production_stock_in_detail_storage_spaces_name") private final JsonNode productionStockInDetailStorageSpacesName;
-    /** 生产入库明细_批号；外部字段production_stock_in_detail_lot_no。 */
-    @JsonProperty("production_stock_in_detail_lot_no") private final JsonNode productionStockInDetailLotNo;
-    /** 生产入库明细_批号说明；外部字段production_stock_in_detail_lot_description。 */
-    @JsonProperty("production_stock_in_detail_lot_description") private final JsonNode productionStockInDetailLotDescription;
-    /** 生产入库明细_生效日期；外部字段production_stock_in_detail_lot_effective_date。 */
-    @JsonProperty("production_stock_in_detail_lot_effective_date") private final JsonNode productionStockInDetailLotEffectiveDate;
-    /** 生产入库明细_有效截止日期；外部字段production_stock_in_detail_lot_expiration_date。 */
-    @JsonProperty("production_stock_in_detail_lot_expiration_date") private final JsonNode productionStockInDetailLotExpirationDate;
-    /** 生产入库明细_有效日期；外部字段production_stock_in_detail_effective_date1。 */
-    @JsonProperty("production_stock_in_detail_effective_date1") private final JsonNode productionStockInDetailEffectiveDate1;
-    /** 生产入库明细_生产日期；外部字段production_stock_in_detail_production_date。 */
-    @JsonProperty("production_stock_in_detail_production_date") private final JsonNode productionStockInDetailProductionDate;
-    /** 生产入库明细_备注；外部字段production_stock_in_detail_remark。 */
-    @JsonProperty("production_stock_in_detail_remark") private final JsonNode productionStockInDetailRemark;
-    /** 主键；外部字段mo_receipt_id。 */
-    @JsonProperty("mo_receipt_id") private final JsonNode moReceiptId;
     /** 单据类型；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final String docTypeNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
@@ -176,53 +86,8 @@ public final class MoReceiptQueryRow extends E10ObservedRecord {
         sourceDocNo = text("source_doc_no");
         remark = text("remark");
         approveStatus = text("approve_status");
-        docId = value("doc_id");
         workstationType = text("workstation_type");
-        productionStockInDetailSeq = integer("production_stock_in_detail_seq");
-        productionStockInDetailWoNo = value("production_stock_in_detail_wo_no");
-        productionStockInDetailProductType = value("production_stock_in_detail_product_type");
-        productionStockInDetailItemNo = value("production_stock_in_detail_item_no");
-        productionStockInDetailItemSeq = integer("production_stock_in_detail_item_seq");
-        productionStockInDetailItemDesc = value("production_stock_in_detail_item_desc");
-        productionStockInDetailItemSpec = value("production_stock_in_detail_item_spec");
-        productionStockInDetailItemFeatureNo = value("production_stock_in_detail_item_feature_no");
-        productionStockInDetailAcceptedQty = decimal("production_stock_in_detail_accepted_qty");
-        productionStockInDetailDestroyedQty = decimal("production_stock_in_detail_destroyed_qty");
-        productionStockInDetailScrapQty = decimal("production_stock_in_detail_scrap_qty");
-        productionStockInDetailUnitNo = value("production_stock_in_detail_unit_no");
-        productionStockInDetailUnitName = value("production_stock_in_detail_unit_name");
-        productionStockInDetailAcceptedInventoryQty = decimal("production_stock_in_detail_accepted_inventory_qty");
-        productionStockInDetailDestroyedSecondQty = decimal("production_stock_in_detail_destroyed_second_qty");
-        productionStockInDetailScrapSecondQty = decimal("production_stock_in_detail_scrap_second_qty");
-        productionStockInDetailSecondQty = decimal("production_stock_in_detail_second_qty");
-        productionStockInDetailScrapedQty = decimal("production_stock_in_detail_scraped_qty");
-        productionStockInDetailWarehouseNo = value("production_stock_in_detail_warehouse_no");
-        productionStockInDetailWarehouseName = value("production_stock_in_detail_warehouse_name");
-        productionStockInDetailStorageSpacesNo = value("production_stock_in_detail_storage_spaces_no");
-        productionStockInDetailStorageSpacesName = value("production_stock_in_detail_storage_spaces_name");
-        productionStockInDetailLotNo = value("production_stock_in_detail_lot_no");
-        productionStockInDetailLotDescription = value("production_stock_in_detail_lot_description");
-        productionStockInDetailLotEffectiveDate = value("production_stock_in_detail_lot_effective_date");
-        productionStockInDetailLotExpirationDate = value("production_stock_in_detail_lot_expiration_date");
-        productionStockInDetailEffectiveDate1 = value("production_stock_in_detail_effective_date1");
-        productionStockInDetailProductionDate = value("production_stock_in_detail_production_date");
-        productionStockInDetailRemark = value("production_stock_in_detail_remark");
-        moReceiptId = value("mo_receipt_id");
         docTypeNo = text("doc_type_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = text("approver_no");
         approverName = text("approver_name");
         approveDate = text("approve_date");
@@ -284,146 +149,11 @@ public final class MoReceiptQueryRow extends E10ObservedRecord {
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveStatus() { return approveStatus; }
 
-    /** 读取单据类型（doc_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocId() { return docId.deepCopy(); }
-
     /** 读取工作中心类型（workstation_type）；缺失/null和未知字段可由getSource区分。 */
     public String getWorkstationType() { return workstationType; }
 
-    /** 读取生产入库明细_序号（production_stock_in_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getProductionStockInDetailSeq() { return productionStockInDetailSeq; }
-
-    /** 读取生产入库明细_工单单号（production_stock_in_detail_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailWoNo() { return productionStockInDetailWoNo.deepCopy(); }
-
-    /** 读取生产入库明细_产出类型（production_stock_in_detail_product_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailProductType() { return productionStockInDetailProductType.deepCopy(); }
-
-    /** 读取生产入库明细_产品品号（production_stock_in_detail_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailItemNo() { return productionStockInDetailItemNo.deepCopy(); }
-
-    /** 读取生产入库明细_项次（production_stock_in_detail_item_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getProductionStockInDetailItemSeq() { return productionStockInDetailItemSeq; }
-
-    /** 读取生产入库明细_品名（production_stock_in_detail_item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailItemDesc() { return productionStockInDetailItemDesc.deepCopy(); }
-
-    /** 读取生产入库明细_规格（production_stock_in_detail_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailItemSpec() { return productionStockInDetailItemSpec.deepCopy(); }
-
-    /** 读取生产入库明细_特征码（production_stock_in_detail_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailItemFeatureNo() { return productionStockInDetailItemFeatureNo.deepCopy(); }
-
-    /** 读取生产入库明细_允收数量（production_stock_in_detail_accepted_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailAcceptedQty() { return productionStockInDetailAcceptedQty; }
-
-    /** 读取生产入库明细_破坏数量（production_stock_in_detail_destroyed_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailDestroyedQty() { return productionStockInDetailDestroyedQty; }
-
-    /** 读取生产入库明细_报废数量（production_stock_in_detail_scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailScrapQty() { return productionStockInDetailScrapQty; }
-
-    /** 读取生产入库明细_单位编号（production_stock_in_detail_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailUnitNo() { return productionStockInDetailUnitNo.deepCopy(); }
-
-    /** 读取生产入库明细_单位名称（production_stock_in_detail_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailUnitName() { return productionStockInDetailUnitName.deepCopy(); }
-
-    /** 读取生产入库明细_允收库存数量（production_stock_in_detail_accepted_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailAcceptedInventoryQty() { return productionStockInDetailAcceptedInventoryQty; }
-
-    /** 读取生产入库明细_破坏第二数量（production_stock_in_detail_destroyed_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailDestroyedSecondQty() { return productionStockInDetailDestroyedSecondQty; }
-
-    /** 读取生产入库明细_报废第二数量（production_stock_in_detail_scrap_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailScrapSecondQty() { return productionStockInDetailScrapSecondQty; }
-
-    /** 读取生产入库明细_允收第二数量（production_stock_in_detail_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailSecondQty() { return productionStockInDetailSecondQty; }
-
-    /** 读取生产入库明细_已报废数量（production_stock_in_detail_scraped_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getProductionStockInDetailScrapedQty() { return productionStockInDetailScrapedQty; }
-
-    /** 读取生产入库明细_仓库编号（production_stock_in_detail_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailWarehouseNo() { return productionStockInDetailWarehouseNo.deepCopy(); }
-
-    /** 读取生产入库明细_仓库名称（production_stock_in_detail_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailWarehouseName() { return productionStockInDetailWarehouseName.deepCopy(); }
-
-    /** 读取生产入库明细_库位编号（production_stock_in_detail_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailStorageSpacesNo() { return productionStockInDetailStorageSpacesNo.deepCopy(); }
-
-    /** 读取生产入库明细_库位名称（production_stock_in_detail_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailStorageSpacesName() { return productionStockInDetailStorageSpacesName.deepCopy(); }
-
-    /** 读取生产入库明细_批号（production_stock_in_detail_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailLotNo() { return productionStockInDetailLotNo.deepCopy(); }
-
-    /** 读取生产入库明细_批号说明（production_stock_in_detail_lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailLotDescription() { return productionStockInDetailLotDescription.deepCopy(); }
-
-    /** 读取生产入库明细_生效日期（production_stock_in_detail_lot_effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailLotEffectiveDate() { return productionStockInDetailLotEffectiveDate.deepCopy(); }
-
-    /** 读取生产入库明细_有效截止日期（production_stock_in_detail_lot_expiration_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailLotExpirationDate() { return productionStockInDetailLotExpirationDate.deepCopy(); }
-
-    /** 读取生产入库明细_有效日期（production_stock_in_detail_effective_date1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailEffectiveDate1() { return productionStockInDetailEffectiveDate1.deepCopy(); }
-
-    /** 读取生产入库明细_生产日期（production_stock_in_detail_production_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailProductionDate() { return productionStockInDetailProductionDate.deepCopy(); }
-
-    /** 读取生产入库明细_备注（production_stock_in_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInDetailRemark() { return productionStockInDetailRemark.deepCopy(); }
-
-    /** 读取主键（mo_receipt_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoReceiptId() { return moReceiptId.deepCopy(); }
-
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocTypeNo() { return docTypeNo; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverNo() { return approverNo; }

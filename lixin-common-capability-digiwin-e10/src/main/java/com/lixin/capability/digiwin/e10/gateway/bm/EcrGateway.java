@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.bm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.bm.*;
-import com.lixin.capability.digiwin.e10.contract.bm.*;
 
 /** OAPI_BM_ECR服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_BM", type = "OAPI_BM_ECR")
@@ -18,48 +20,88 @@ public final class EcrGateway extends E10Gateway {
     public EcrGateway(E10OapiClient client) { super(client, "OAPI_BM"); }
 
     /** 审核工程变更需求。分组OAPI_BM；类型OAPI_BM_ECR；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Confirm",
             serviceName = "e10.oapi.ecr.data.approve", description = "审核工程变更需求")
-    public E10OperationBusinessResponse<EcrContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecr.data.approve", request, EcrContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EcrConfirmResponseData> confirm(EcrConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核工程变更需求。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Confirm",
+            serviceName = "e10.oapi.ecr.data.approve", description = "审核工程变更需求")
+    public E10OperationBusinessResponse<EcrConfirmResponseData> confirm(List<EcrConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ecr.data.approve", "Confirm_0001", "data_keys",
+                EcrConfirmRequest.class, requests, EcrConfirmResponseData::from);
     }
 
     /** 撤销审核工程变更需求。分组OAPI_BM；类型OAPI_BM_ECR；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "DisConfirm",
             serviceName = "e10.oapi.ecr.data.disapprove", description = "撤销审核工程变更需求")
-    public E10OperationBusinessResponse<EcrContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecr.data.disapprove", request, EcrContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EcrDisConfirmResponseData> disConfirm(EcrDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核工程变更需求。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "DisConfirm",
+            serviceName = "e10.oapi.ecr.data.disapprove", description = "撤销审核工程变更需求")
+    public E10OperationBusinessResponse<EcrDisConfirmResponseData> disConfirm(List<EcrDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ecr.data.disapprove", "DisConfirm_0001", "data_keys",
+                EcrDisConfirmRequest.class, requests, EcrDisConfirmResponseData::from);
     }
 
     /** 删除工程变更需求。分组OAPI_BM；类型OAPI_BM_ECR；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Delete",
             serviceName = "e10.oapi.ecr.data.delete", description = "删除工程变更需求")
-    public E10OperationBusinessResponse<EcrContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecr.data.delete", request, EcrContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EcrDeleteResponseData> delete(EcrDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除工程变更需求。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Delete",
+            serviceName = "e10.oapi.ecr.data.delete", description = "删除工程变更需求")
+    public E10OperationBusinessResponse<EcrDeleteResponseData> delete(List<EcrDeleteRequest> requests) {
+        return executeExchange("e10.oapi.ecr.data.delete", "Delete_0001", "data_keys",
+                EcrDeleteRequest.class, requests, EcrDeleteResponseData::from);
     }
 
     /** 读取工程变更需求。分组OAPI_BM；类型OAPI_BM_ECR；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Read",
             serviceName = "e10.oapi.ecr.details.data.read.get", description = "读取工程变更需求")
-    public E10OperationBusinessResponse<EcrContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecr.details.data.read.get", request, EcrContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EcrReadResponseData> read(EcrReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工程变更需求。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Read",
+            serviceName = "e10.oapi.ecr.details.data.read.get", description = "读取工程变更需求")
+    public E10OperationBusinessResponse<EcrReadResponseData> read(List<EcrReadRequest> requests) {
+        return executeExchange("e10.oapi.ecr.details.data.read.get", "Read_0001", "data_keys",
+                EcrReadRequest.class, requests, EcrReadResponseData::from);
     }
 
     /** 作废工程变更需求。分组OAPI_BM；类型OAPI_BM_ECR；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Void",
             serviceName = "e10.oapi.ecr.data.invalid", description = "作废工程变更需求")
-    public E10OperationBusinessResponse<EcrContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecr.data.invalid", request, EcrContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EcrVoidResponseData> voidOperation(EcrVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废工程变更需求。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECR", operation = "Void",
+            serviceName = "e10.oapi.ecr.data.invalid", description = "作废工程变更需求")
+    public E10OperationBusinessResponse<EcrVoidResponseData> voidOperation(List<EcrVoidRequest> requests) {
+        return executeExchange("e10.oapi.ecr.data.invalid", "Void_0001", "data_keys",
+                EcrVoidRequest.class, requests, EcrVoidResponseData::from);
     }
 
     /** 查询工程变更需求。分组OAPI_BM；类型OAPI_BM_ECR；操作Query。

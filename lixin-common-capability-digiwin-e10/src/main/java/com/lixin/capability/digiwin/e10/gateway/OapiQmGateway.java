@@ -7,46 +7,28 @@ import com.lixin.capability.digiwin.e10.gateway.qm.*;
 
 /** OAPI_QM分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiQmGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_QM_MO_INSPECTION。 */
-    private final MoInspectionGateway moInspection;
-    /** Catalog服务类型OAPI_QM_MO_R_INSPECTION。 */
-    private final MoRInspectionGateway moRInspection;
-    /** Catalog服务类型OAPI_QM_PO_ARRIVAL_INSPECTION。 */
-    private final PoArrivalInspectionGateway poArrivalInspection;
-    /** Catalog服务类型OAPI_QM_SALES_ISSUE_INSPECTION。 */
-    private final SalesIssueInspectionGateway salesIssueInspection;
-    /** Catalog服务类型OAPI_QM_SALE_INSPECTION。 */
-    private final SaleInspectionGateway saleInspection;
-    /** Catalog服务类型OAPI_QM_STOCK_QC_INSPECTION。 */
-    private final StockQcInspectionGateway stockQcInspection;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiQmGateway(E10OapiClient client) {
         super(client, "OAPI_QM");
-        moInspection = new MoInspectionGateway(client);
-        moRInspection = new MoRInspectionGateway(client);
-        poArrivalInspection = new PoArrivalInspectionGateway(client);
-        salesIssueInspection = new SalesIssueInspectionGateway(client);
-        saleInspection = new SaleInspectionGateway(client);
-        stockQcInspection = new StockQcInspectionGateway(client);
     }
 
     /** 选择OAPI_QM_MO_INSPECTION，其下按catalog操作组织。 */
-    public MoInspectionGateway moInspection() { return moInspection; }
+    public MoInspectionGateway moInspection() { return gateway(MoInspectionGateway.class); }
 
     /** 选择OAPI_QM_MO_R_INSPECTION，其下按catalog操作组织。 */
-    public MoRInspectionGateway moRInspection() { return moRInspection; }
+    public MoRInspectionGateway moRInspection() { return gateway(MoRInspectionGateway.class); }
 
     /** 选择OAPI_QM_PO_ARRIVAL_INSPECTION，其下按catalog操作组织。 */
-    public PoArrivalInspectionGateway poArrivalInspection() { return poArrivalInspection; }
+    public PoArrivalInspectionGateway poArrivalInspection() { return gateway(PoArrivalInspectionGateway.class); }
 
     /** 选择OAPI_QM_SALES_ISSUE_INSPECTION，其下按catalog操作组织。 */
-    public SalesIssueInspectionGateway salesIssueInspection() { return salesIssueInspection; }
+    public SalesIssueInspectionGateway salesIssueInspection() { return gateway(SalesIssueInspectionGateway.class); }
 
     /** 选择OAPI_QM_SALE_INSPECTION，其下按catalog操作组织。 */
-    public SaleInspectionGateway saleInspection() { return saleInspection; }
+    public SaleInspectionGateway saleInspection() { return gateway(SaleInspectionGateway.class); }
 
     /** 选择OAPI_QM_STOCK_QC_INSPECTION，其下按catalog操作组织。 */
-    public StockQcInspectionGateway stockQcInspection() { return stockQcInspection; }
+    public StockQcInspectionGateway stockQcInspection() { return gateway(StockQcInspectionGateway.class); }
 
 }

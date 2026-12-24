@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_FEATURE_GROUP服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP")
@@ -27,30 +29,54 @@ public final class FeatureGroupGateway extends E10Gateway {
     }
 
     /** 读取品号群组。分组OAPI_IM；类型OAPI_IM_FEATURE_GROUP；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP", operation = "Read",
             serviceName = "e10.oapi.feature.group.details.data.read.get", description = "读取品号群组")
-    public E10OperationBusinessResponse<FeatureGroupContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.feature.group.details.data.read.get", request, FeatureGroupContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<FeatureGroupReadResponseData> read(FeatureGroupReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号群组。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP", operation = "Read",
+            serviceName = "e10.oapi.feature.group.details.data.read.get", description = "读取品号群组")
+    public E10OperationBusinessResponse<FeatureGroupReadResponseData> read(List<FeatureGroupReadRequest> requests) {
+        return executeExchange("e10.oapi.feature.group.details.data.read.get", "Read_0001", "data_keys",
+                FeatureGroupReadRequest.class, requests, FeatureGroupReadResponseData::from);
     }
 
     /** 生效品号群组。分组OAPI_IM；类型OAPI_IM_FEATURE_GROUP；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP", operation = "Available",
             serviceName = "e10.oapi.feature.group.data.available", description = "生效品号群组")
-    public E10OperationBusinessResponse<FeatureGroupContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.feature.group.data.available", request, FeatureGroupContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<FeatureGroupAvailableResponseData> available(FeatureGroupAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效品号群组。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP", operation = "Available",
+            serviceName = "e10.oapi.feature.group.data.available", description = "生效品号群组")
+    public E10OperationBusinessResponse<FeatureGroupAvailableResponseData> available(List<FeatureGroupAvailableRequest> requests) {
+        return executeExchange("e10.oapi.feature.group.data.available", "Available_0001", "data_keys",
+                FeatureGroupAvailableRequest.class, requests, FeatureGroupAvailableResponseData::from);
     }
 
     /** 失效品号群组。分组OAPI_IM；类型OAPI_IM_FEATURE_GROUP；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP", operation = "UnAvailable",
             serviceName = "e10.oapi.feature.group.data.unavailable", description = "失效品号群组")
-    public E10OperationBusinessResponse<FeatureGroupContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.feature.group.data.unavailable", request, FeatureGroupContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<FeatureGroupUnAvailableResponseData> unAvailable(FeatureGroupUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效品号群组。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE_GROUP", operation = "UnAvailable",
+            serviceName = "e10.oapi.feature.group.data.unavailable", description = "失效品号群组")
+    public E10OperationBusinessResponse<FeatureGroupUnAvailableResponseData> unAvailable(List<FeatureGroupUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.feature.group.data.unavailable", "UnAvailable_0001", "data_keys",
+                FeatureGroupUnAvailableRequest.class, requests, FeatureGroupUnAvailableResponseData::from);
     }
 
 }

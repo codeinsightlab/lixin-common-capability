@@ -7,14 +7,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_BM_ECN Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_BM_ECN Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EcnQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 变更范围；外部字段change_content。 */
     @JsonProperty("change_content") private final JsonNode changeContent;
     /** 变更原因；外部字段change_reason。 */
@@ -29,175 +29,43 @@ public final class EcnQueryRow extends E10ObservedRecord {
     @JsonProperty("project_leader_name") private final JsonNode projectLeaderName;
     /** 审核；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 单身_新PLM传输批次号；外部字段new_plm_datakey。 */
-    @JsonProperty("new_plm_datakey") private final JsonNode newPlmDatakey;
     /** 工厂编号；外部字段om_site_id。 */
     @JsonProperty("om_site_id") private final JsonNode omSiteId;
     /** 工厂名称；外部字段plant_name。 */
     @JsonProperty("plant_name") private final JsonNode plantName;
     /** 单据类型名称；外部字段doc_type_name。 */
     @JsonProperty("doc_type_name") private final JsonNode docTypeName;
-    /** BOM变更_变更序号；外部字段sequencenumber。 */
-    @JsonProperty("sequencenumber") private final BigInteger sequencenumber;
-    /** BOM变更_变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private final JsonNode changeType;
-    /** BOM变更_BOM变更主件特征码；外部字段item_feature_code。 */
-    @JsonProperty("item_feature_code") private final JsonNode itemFeatureCode;
-    /** BOM变更_BOM变更主件品号；外部字段item_code。 */
-    @JsonProperty("item_code") private final JsonNode itemCode;
-    /** BOM变更_BOM变更主件品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** BOM变更_规格；外部字段item_specification。 */
-    @JsonProperty("item_specification") private final JsonNode itemSpecification;
-    /** BOM变更_单位编号；外部字段unit_code。 */
-    @JsonProperty("unit_code") private final JsonNode unitCode;
-    /** BOM变更_单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** BOM变更_工厂编号；外部字段ecn_d_plant_id_plant_code。 */
-    @JsonProperty("ecn_d_plant_id_plant_code") private final JsonNode ecnDPlantIdPlantCode;
-    /** BOM变更_工厂名称；外部字段ecn_d_plant_id_plant_name。 */
-    @JsonProperty("ecn_d_plant_id_plant_name") private final JsonNode ecnDPlantIdPlantName;
-    /** BOM变更_原引用工厂编号；外部字段ecn_d_original_reference_plant_id_plant_code。 */
-    @JsonProperty("ecn_d_original_reference_plant_id_plant_code") private final JsonNode ecnDOriginalReferencePlantIdPlantCode;
-    /** BOM变更_原引用工厂名称；外部字段ecn_d_original_reference_plant_id_plant_name。 */
-    @JsonProperty("ecn_d_original_reference_plant_id_plant_name") private final JsonNode ecnDOriginalReferencePlantIdPlantName;
-    /** BOM变更_引用工厂编号；外部字段ecn_d_reference_plant_id_plant_code。 */
-    @JsonProperty("ecn_d_reference_plant_id_plant_code") private final JsonNode ecnDReferencePlantIdPlantCode;
-    /** BOM变更_引用工厂名称；外部字段ecn_d_reference_plant_id_plant_name。 */
-    @JsonProperty("ecn_d_reference_plant_id_plant_name") private final JsonNode ecnDReferencePlantIdPlantName;
-    /** BOM变更_原版次；外部字段original_version_times。 */
-    @JsonProperty("original_version_times") private final JsonNode originalVersionTimes;
-    /** BOM变更_版次；外部字段version_times。 */
-    @JsonProperty("version_times") private final JsonNode versionTimes;
-    /** BOM变更_原标准批量；外部字段original_standard_batch_qty。 */
-    @JsonProperty("original_standard_batch_qty") private final BigDecimal originalStandardBatchQty;
-    /** BOM变更_标准批量；外部字段standard_batch_qty。 */
-    @JsonProperty("standard_batch_qty") private final BigDecimal standardBatchQty;
-    /** BOM变更_变更原因编号；外部字段coding_code。 */
-    @JsonProperty("coding_code") private final JsonNode codingCode;
-    /** BOM变更_变更原因；外部字段description。 */
-    @JsonProperty("description") private final JsonNode description;
-    /** BOM变更_保密主件；外部字段secret_item。 */
-    @JsonProperty("secret_item") private final Boolean secretItem;
-    /** BOM变更_保密等级；外部字段secret_level。 */
-    @JsonProperty("secret_level") private final JsonNode secretLevel;
-    /** BOM变更_备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** BOM变更明细_变更类型；外部字段ecn_d_ecn_sd_change_type。 */
-    @JsonProperty("ecn_d_ecn_sd_change_type") private final JsonNode ecnDEcnSdChangeType;
-    /** BOM变更明细_变更序号；外部字段ecn_d_ecn_sd_sequencenumber。 */
-    @JsonProperty("ecn_d_ecn_sd_sequencenumber") private final BigInteger ecnDEcnSdSequencenumber;
-    /** 单身_BOM变更明细序号；外部字段bom_seq_number。 */
-    @JsonProperty("bom_seq_number") private final BigInteger bomSeqNumber;
-    /** BOM变更明细_类别；外部字段item_category。 */
-    @JsonProperty("item_category") private final JsonNode itemCategory;
-    /** BOM变更明细元件品号；外部字段source_id_item_code。 */
-    @JsonProperty("source_id_item_code") private final JsonNode sourceIdItemCode;
-    /** BOM变更明细品名；外部字段source_id_item_name。 */
-    @JsonProperty("source_id_item_name") private final JsonNode sourceIdItemName;
-    /** BOM变更明细规格；外部字段source_id_remark。 */
-    @JsonProperty("source_id_remark") private final JsonNode sourceIdRemark;
-    /** BOM变更明细_BOM变更明细元件特征码；外部字段ecn_d_ecn_sd_sub_item_feature_id_item_feature_code。 */
-    @JsonProperty("ecn_d_ecn_sd_sub_item_feature_id_item_feature_code") private final JsonNode ecnDEcnSdSubItemFeatureIdItemFeatureCode;
-    /** BOM变更明细_BOM变更明细特征码规格；外部字段ecn_d_ecn_sd_sub_item_feature_id_item_specification。 */
-    @JsonProperty("ecn_d_ecn_sd_sub_item_feature_id_item_specification") private final JsonNode ecnDEcnSdSubItemFeatureIdItemSpecification;
-    /** BOM变更明细单位编号；外部字段source_id_unit_code。 */
-    @JsonProperty("source_id_unit_code") private final JsonNode sourceIdUnitCode;
-    /** BOM变更明细单位名称；外部字段source_id_unit_name。 */
-    @JsonProperty("source_id_unit_name") private final JsonNode sourceIdUnitName;
-    /** BOM变更明细_插件位置；外部字段component_location。 */
-    @JsonProperty("component_location") private final JsonNode componentLocation;
-    /** BOM变更明细_底数；外部字段denominator。 */
-    @JsonProperty("denominator") private final BigInteger denominator;
-    /** BOM变更明细_组成用量；外部字段qty_per。 */
-    @JsonProperty("qty_per") private final BigDecimal qtyPer;
-    /** BOM变更明细_变动损耗；外部字段dynamic_loss_rate。 */
-    @JsonProperty("dynamic_loss_rate") private final JsonNode dynamicLossRate;
-    /** BOM变更明细_固定损耗量；外部字段fixed_loss_rate。 */
-    @JsonProperty("fixed_loss_rate") private final BigDecimal fixedLossRate;
-    /** BOM变更明细_处置；外部字段handle。 */
-    @JsonProperty("handle") private final JsonNode handle;
-    /** BOM变更明细_超领率；外部字段issue_overrun_rate。 */
-    @JsonProperty("issue_overrun_rate") private final BigDecimal issueOverrunRate;
-    /** BOM变更明细_缺领率；外部字段issue_shortage_rate。 */
-    @JsonProperty("issue_shortage_rate") private final BigDecimal issueShortageRate;
-    /** BOM变更明细_工艺编号；外部字段operation_code。 */
-    @JsonProperty("operation_code") private final JsonNode operationCode;
-    /** BOM变更明细_工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
-    /** BOM变更明细_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** BOM变更明细_失效日期；外部字段expiry_date。 */
-    @JsonProperty("expiry_date") private final JsonNode expiryDate;
-    /** BOM变更明细_投料间距；外部字段issue_material_period。 */
-    @JsonProperty("issue_material_period") private final BigInteger issueMaterialPeriod;
-    /** BOM变更明细_供料方式；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
-    /** BOM变更明细_变更原因；外部字段reason。 */
-    @JsonProperty("reason") private final JsonNode reason;
-    /** BOM变更明细_备注；外部字段ecn_d_ecn_sd_remark。 */
-    @JsonProperty("ecn_d_ecn_sd_remark") private final JsonNode ecnDEcnSdRemark;
-    /** BOM变更明细_成本计算；外部字段standard_cost_item。 */
-    @JsonProperty("standard_cost_item") private final Boolean standardCostItem;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
 
     private EcnQueryRow(JsonNode node) {
         super(node);
         docNo = value("doc_no");
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         changeContent = value("change_content");
         changeReason = value("change_reason");
         changeDepartmentName = value("change_department_name");
@@ -205,87 +73,21 @@ public final class EcnQueryRow extends E10ObservedRecord {
         urgency = value("urgency");
         projectLeaderName = value("project_leader_name");
         approveStatus = value("approve_status");
-        newPlmDatakey = value("new_plm_datakey");
         omSiteId = value("om_site_id");
         plantName = value("plant_name");
         docTypeName = value("doc_type_name");
-        sequencenumber = integer("sequencenumber");
-        changeType = value("change_type");
-        itemFeatureCode = value("item_feature_code");
-        itemCode = value("item_code");
-        itemName = value("item_name");
-        itemSpecification = value("item_specification");
-        unitCode = value("unit_code");
-        unitName = value("unit_name");
-        ecnDPlantIdPlantCode = value("ecn_d_plant_id_plant_code");
-        ecnDPlantIdPlantName = value("ecn_d_plant_id_plant_name");
-        ecnDOriginalReferencePlantIdPlantCode = value("ecn_d_original_reference_plant_id_plant_code");
-        ecnDOriginalReferencePlantIdPlantName = value("ecn_d_original_reference_plant_id_plant_name");
-        ecnDReferencePlantIdPlantCode = value("ecn_d_reference_plant_id_plant_code");
-        ecnDReferencePlantIdPlantName = value("ecn_d_reference_plant_id_plant_name");
-        originalVersionTimes = value("original_version_times");
-        versionTimes = value("version_times");
-        originalStandardBatchQty = decimal("original_standard_batch_qty");
-        standardBatchQty = decimal("standard_batch_qty");
-        codingCode = value("coding_code");
-        description = value("description");
-        secretItem = bool("secret_item");
-        secretLevel = value("secret_level");
-        remark = value("remark");
-        ecnDEcnSdChangeType = value("ecn_d_ecn_sd_change_type");
-        ecnDEcnSdSequencenumber = integer("ecn_d_ecn_sd_sequencenumber");
-        bomSeqNumber = integer("bom_seq_number");
-        itemCategory = value("item_category");
-        sourceIdItemCode = value("source_id_item_code");
-        sourceIdItemName = value("source_id_item_name");
-        sourceIdRemark = value("source_id_remark");
-        ecnDEcnSdSubItemFeatureIdItemFeatureCode = value("ecn_d_ecn_sd_sub_item_feature_id_item_feature_code");
-        ecnDEcnSdSubItemFeatureIdItemSpecification = value("ecn_d_ecn_sd_sub_item_feature_id_item_specification");
-        sourceIdUnitCode = value("source_id_unit_code");
-        sourceIdUnitName = value("source_id_unit_name");
-        componentLocation = value("component_location");
-        denominator = integer("denominator");
-        qtyPer = decimal("qty_per");
-        dynamicLossRate = value("dynamic_loss_rate");
-        fixedLossRate = decimal("fixed_loss_rate");
-        handle = value("handle");
-        issueOverrunRate = decimal("issue_overrun_rate");
-        issueShortageRate = decimal("issue_shortage_rate");
-        operationCode = value("operation_code");
-        operationName = value("operation_name");
-        effectiveDate = value("effective_date");
-        expiryDate = value("expiry_date");
-        issueMaterialPeriod = integer("issue_material_period");
-        itemType = value("item_type");
-        reason = value("reason");
-        ecnDEcnSdRemark = value("ecn_d_ecn_sd_remark");
-        standardCostItem = bool("standard_cost_item");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         docTypeNo = value("doc_type_no");
     }
 
@@ -297,7 +99,7 @@ public final class EcnQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取变更范围（change_content）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getChangeContent() { return changeContent.deepCopy(); }
@@ -320,9 +122,6 @@ public final class EcnQueryRow extends E10ObservedRecord {
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取单身_新PLM传输批次号（new_plm_datakey）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewPlmDatakey() { return newPlmDatakey.deepCopy(); }
-
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
 
@@ -332,201 +131,6 @@ public final class EcnQueryRow extends E10ObservedRecord {
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
-    /** 读取BOM变更_变更序号（sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber() { return sequencenumber; }
-
-    /** 读取BOM变更_变更类型（change_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeType() { return changeType.deepCopy(); }
-
-    /** 读取BOM变更_BOM变更主件特征码（item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureCode() { return itemFeatureCode.deepCopy(); }
-
-    /** 读取BOM变更_BOM变更主件品号（item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemCode() { return itemCode.deepCopy(); }
-
-    /** 读取BOM变更_BOM变更主件品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取BOM变更_规格（item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecification() { return itemSpecification.deepCopy(); }
-
-    /** 读取BOM变更_单位编号（unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode() { return unitCode.deepCopy(); }
-
-    /** 读取BOM变更_单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取BOM变更_工厂编号（ecn_d_plant_id_plant_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDPlantIdPlantCode() { return ecnDPlantIdPlantCode.deepCopy(); }
-
-    /** 读取BOM变更_工厂名称（ecn_d_plant_id_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDPlantIdPlantName() { return ecnDPlantIdPlantName.deepCopy(); }
-
-    /** 读取BOM变更_原引用工厂编号（ecn_d_original_reference_plant_id_plant_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDOriginalReferencePlantIdPlantCode() { return ecnDOriginalReferencePlantIdPlantCode.deepCopy(); }
-
-    /** 读取BOM变更_原引用工厂名称（ecn_d_original_reference_plant_id_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDOriginalReferencePlantIdPlantName() { return ecnDOriginalReferencePlantIdPlantName.deepCopy(); }
-
-    /** 读取BOM变更_引用工厂编号（ecn_d_reference_plant_id_plant_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDReferencePlantIdPlantCode() { return ecnDReferencePlantIdPlantCode.deepCopy(); }
-
-    /** 读取BOM变更_引用工厂名称（ecn_d_reference_plant_id_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDReferencePlantIdPlantName() { return ecnDReferencePlantIdPlantName.deepCopy(); }
-
-    /** 读取BOM变更_原版次（original_version_times）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalVersionTimes() { return originalVersionTimes.deepCopy(); }
-
-    /** 读取BOM变更_版次（version_times）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVersionTimes() { return versionTimes.deepCopy(); }
-
-    /** 读取BOM变更_原标准批量（original_standard_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOriginalStandardBatchQty() { return originalStandardBatchQty; }
-
-    /** 读取BOM变更_标准批量（standard_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getStandardBatchQty() { return standardBatchQty; }
-
-    /** 读取BOM变更_变更原因编号（coding_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCodingCode() { return codingCode.deepCopy(); }
-
-    /** 读取BOM变更_变更原因（description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDescription() { return description.deepCopy(); }
-
-    /** 读取BOM变更_保密主件（secret_item）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getSecretItem() { return secretItem; }
-
-    /** 读取BOM变更_保密等级（secret_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecretLevel() { return secretLevel.deepCopy(); }
-
-    /** 读取BOM变更_备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取BOM变更明细_变更类型（ecn_d_ecn_sd_change_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDEcnSdChangeType() { return ecnDEcnSdChangeType.deepCopy(); }
-
-    /** 读取BOM变更明细_变更序号（ecn_d_ecn_sd_sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEcnDEcnSdSequencenumber() { return ecnDEcnSdSequencenumber; }
-
-    /** 读取单身_BOM变更明细序号（bom_seq_number）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBomSeqNumber() { return bomSeqNumber; }
-
-    /** 读取BOM变更明细_类别（item_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemCategory() { return itemCategory.deepCopy(); }
-
-    /** 读取BOM变更明细元件品号（source_id_item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdItemCode() { return sourceIdItemCode.deepCopy(); }
-
-    /** 读取BOM变更明细品名（source_id_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdItemName() { return sourceIdItemName.deepCopy(); }
-
-    /** 读取BOM变更明细规格（source_id_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdRemark() { return sourceIdRemark.deepCopy(); }
-
-    /** 读取BOM变更明细_BOM变更明细元件特征码（ecn_d_ecn_sd_sub_item_feature_id_item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDEcnSdSubItemFeatureIdItemFeatureCode() { return ecnDEcnSdSubItemFeatureIdItemFeatureCode.deepCopy(); }
-
-    /** 读取BOM变更明细_BOM变更明细特征码规格（ecn_d_ecn_sd_sub_item_feature_id_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDEcnSdSubItemFeatureIdItemSpecification() { return ecnDEcnSdSubItemFeatureIdItemSpecification.deepCopy(); }
-
-    /** 读取BOM变更明细单位编号（source_id_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdUnitCode() { return sourceIdUnitCode.deepCopy(); }
-
-    /** 读取BOM变更明细单位名称（source_id_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdUnitName() { return sourceIdUnitName.deepCopy(); }
-
-    /** 读取BOM变更明细_插件位置（component_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentLocation() { return componentLocation.deepCopy(); }
-
-    /** 读取BOM变更明细_底数（denominator）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDenominator() { return denominator; }
-
-    /** 读取BOM变更明细_组成用量（qty_per）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQtyPer() { return qtyPer; }
-
-    /** 读取BOM变更明细_变动损耗（dynamic_loss_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDynamicLossRate() { return dynamicLossRate.deepCopy(); }
-
-    /** 读取BOM变更明细_固定损耗量（fixed_loss_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getFixedLossRate() { return fixedLossRate; }
-
-    /** 读取BOM变更明细_处置（handle）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHandle() { return handle.deepCopy(); }
-
-    /** 读取BOM变更明细_超领率（issue_overrun_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIssueOverrunRate() { return issueOverrunRate; }
-
-    /** 读取BOM变更明细_缺领率（issue_shortage_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIssueShortageRate() { return issueShortageRate; }
-
-    /** 读取BOM变更明细_工艺编号（operation_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationCode() { return operationCode.deepCopy(); }
-
-    /** 读取BOM变更明细_工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
-
-    /** 读取BOM变更明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取BOM变更明细_失效日期（expiry_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpiryDate() { return expiryDate.deepCopy(); }
-
-    /** 读取BOM变更明细_投料间距（issue_material_period）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getIssueMaterialPeriod() { return issueMaterialPeriod; }
-
-    /** 读取BOM变更明细_供料方式（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
-
-    /** 读取BOM变更明细_变更原因（reason）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReason() { return reason.deepCopy(); }
-
-    /** 读取BOM变更明细_备注（ecn_d_ecn_sd_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcnDEcnSdRemark() { return ecnDEcnSdRemark.deepCopy(); }
-
-    /** 读取BOM变更明细_成本计算（standard_cost_item）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getStandardCostItem() { return standardCostItem; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -534,7 +138,7 @@ public final class EcnQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -543,7 +147,7 @@ public final class EcnQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -552,7 +156,7 @@ public final class EcnQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -561,7 +165,7 @@ public final class EcnQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }

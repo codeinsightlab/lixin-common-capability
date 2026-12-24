@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_APPLY_SUPPLIER_FI服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI")
@@ -27,39 +29,71 @@ public final class ApplySupplierFiGateway extends E10Gateway {
     }
 
     /** 读取供应商财务信息申请单。分组OAPI_PO；类型OAPI_PO_APPLY_SUPPLIER_FI；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Read",
             serviceName = "e10.oapi.apply.supplier.fi.details.data.read.get", description = "读取供应商财务信息申请单")
-    public E10OperationBusinessResponse<ApplySupplierFiContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.supplier.fi.details.data.read.get", request, ApplySupplierFiContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ApplySupplierFiReadResponseData> read(ApplySupplierFiReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取供应商财务信息申请单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Read",
+            serviceName = "e10.oapi.apply.supplier.fi.details.data.read.get", description = "读取供应商财务信息申请单")
+    public E10OperationBusinessResponse<ApplySupplierFiReadResponseData> read(List<ApplySupplierFiReadRequest> requests) {
+        return executeExchange("e10.oapi.apply.supplier.fi.details.data.read.get", "Read_0001", "data_keys",
+                ApplySupplierFiReadRequest.class, requests, ApplySupplierFiReadResponseData::from);
     }
 
     /** 审核供应商财务信息申请单。分组OAPI_PO；类型OAPI_PO_APPLY_SUPPLIER_FI；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Confirm",
             serviceName = "e10.oapi.apply.supplier.fi.data.approve", description = "审核供应商财务信息申请单")
-    public E10OperationBusinessResponse<ApplySupplierFiContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.supplier.fi.data.approve", request, ApplySupplierFiContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ApplySupplierFiConfirmResponseData> confirm(ApplySupplierFiConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核供应商财务信息申请单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Confirm",
+            serviceName = "e10.oapi.apply.supplier.fi.data.approve", description = "审核供应商财务信息申请单")
+    public E10OperationBusinessResponse<ApplySupplierFiConfirmResponseData> confirm(List<ApplySupplierFiConfirmRequest> requests) {
+        return executeExchange("e10.oapi.apply.supplier.fi.data.approve", "Confirm_0001", "data_keys",
+                ApplySupplierFiConfirmRequest.class, requests, ApplySupplierFiConfirmResponseData::from);
     }
 
     /** 删除供应商财务信息申请单。分组OAPI_PO；类型OAPI_PO_APPLY_SUPPLIER_FI；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Delete",
             serviceName = "e10.oapi.apply.supplier.fi.data.delete", description = "删除供应商财务信息申请单")
-    public E10OperationBusinessResponse<ApplySupplierFiContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.supplier.fi.data.delete", request, ApplySupplierFiContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ApplySupplierFiDeleteResponseData> delete(ApplySupplierFiDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除供应商财务信息申请单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Delete",
+            serviceName = "e10.oapi.apply.supplier.fi.data.delete", description = "删除供应商财务信息申请单")
+    public E10OperationBusinessResponse<ApplySupplierFiDeleteResponseData> delete(List<ApplySupplierFiDeleteRequest> requests) {
+        return executeExchange("e10.oapi.apply.supplier.fi.data.delete", "Delete_0001", "data_keys",
+                ApplySupplierFiDeleteRequest.class, requests, ApplySupplierFiDeleteResponseData::from);
     }
 
     /** 作废供应商财务信息申请单。分组OAPI_PO；类型OAPI_PO_APPLY_SUPPLIER_FI；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Void",
             serviceName = "e10.oapi.apply.supplier.fi.data.invalid", description = "作废供应商财务信息申请单")
-    public E10OperationBusinessResponse<ApplySupplierFiContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.supplier.fi.data.invalid", request, ApplySupplierFiContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ApplySupplierFiVoidResponseData> voidOperation(ApplySupplierFiVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废供应商财务信息申请单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_APPLY_SUPPLIER_FI", operation = "Void",
+            serviceName = "e10.oapi.apply.supplier.fi.data.invalid", description = "作废供应商财务信息申请单")
+    public E10OperationBusinessResponse<ApplySupplierFiVoidResponseData> voidOperation(List<ApplySupplierFiVoidRequest> requests) {
+        return executeExchange("e10.oapi.apply.supplier.fi.data.invalid", "Void_0001", "data_keys",
+                ApplySupplierFiVoidRequest.class, requests, ApplySupplierFiVoidResponseData::from);
     }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_SCRAP_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC")
@@ -18,39 +20,71 @@ public final class ScrapDocGateway extends E10Gateway {
     public ScrapDocGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 审核报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Confirm",
             serviceName = "e10.oapi.scrap.doc.data.approve", description = "审核报废单")
-    public E10OperationBusinessResponse<ScrapDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.scrap.doc.data.approve", request, ScrapDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ScrapDocConfirmResponseData> confirm(ScrapDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核报废单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.scrap.doc.data.approve", description = "审核报废单")
+    public E10OperationBusinessResponse<ScrapDocConfirmResponseData> confirm(List<ScrapDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.scrap.doc.data.approve", "Confirm_0001", "data_keys",
+                ScrapDocConfirmRequest.class, requests, ScrapDocConfirmResponseData::from);
     }
 
     /** 撤销审核报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.scrap.doc.data.disapprove", description = "撤销审核报废单")
-    public E10OperationBusinessResponse<ScrapDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.scrap.doc.data.disapprove", request, ScrapDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ScrapDocDisConfirmResponseData> disConfirm(ScrapDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核报废单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.scrap.doc.data.disapprove", description = "撤销审核报废单")
+    public E10OperationBusinessResponse<ScrapDocDisConfirmResponseData> disConfirm(List<ScrapDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.scrap.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                ScrapDocDisConfirmRequest.class, requests, ScrapDocDisConfirmResponseData::from);
     }
 
     /** 创建报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Create",
             serviceName = "e10.oapi.scrap.doc.data.create", description = "创建报废单")
-    public E10OperationBusinessResponse<ScrapDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.scrap.doc.data.create", request, ScrapDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ScrapDocCreateResponseData> create(ScrapDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建报废单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Create",
+            serviceName = "e10.oapi.scrap.doc.data.create", description = "创建报废单")
+    public E10OperationBusinessResponse<ScrapDocCreateResponseData> create(List<ScrapDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.scrap.doc.data.create", "Create_0001", "datas",
+                ScrapDocCreateRequest.class, requests, ScrapDocCreateResponseData::from);
     }
 
     /** 删除报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Delete",
             serviceName = "e10.oapi.scrap.doc.data.delete", description = "删除报废单")
-    public E10OperationBusinessResponse<ScrapDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.scrap.doc.data.delete", request, ScrapDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ScrapDocDeleteResponseData> delete(ScrapDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除报废单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Delete",
+            serviceName = "e10.oapi.scrap.doc.data.delete", description = "删除报废单")
+    public E10OperationBusinessResponse<ScrapDocDeleteResponseData> delete(List<ScrapDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.scrap.doc.data.delete", "Delete_0001", "data_keys",
+                ScrapDocDeleteRequest.class, requests, ScrapDocDeleteResponseData::from);
     }
 
     /** 查询报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作Query。
@@ -63,21 +97,37 @@ public final class ScrapDocGateway extends E10Gateway {
     }
 
     /** 读取报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Read",
             serviceName = "e10.oapi.scrap.doc.details.data.read.get", description = "读取报废单")
-    public E10OperationBusinessResponse<ScrapDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.scrap.doc.details.data.read.get", request, ScrapDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ScrapDocReadResponseData> read(ScrapDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取报废单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Read",
+            serviceName = "e10.oapi.scrap.doc.details.data.read.get", description = "读取报废单")
+    public E10OperationBusinessResponse<ScrapDocReadResponseData> read(List<ScrapDocReadRequest> requests) {
+        return executeExchange("e10.oapi.scrap.doc.details.data.read.get", "Read_0001", "data_keys",
+                ScrapDocReadRequest.class, requests, ScrapDocReadResponseData::from);
     }
 
     /** 作废报废单。分组OAPI_IM；类型OAPI_IM_SCRAP_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Void",
             serviceName = "e10.oapi.scrap.doc.data.invalid", description = "作废报废单")
-    public E10OperationBusinessResponse<ScrapDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.scrap.doc.data.invalid", request, ScrapDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ScrapDocVoidResponseData> voidOperation(ScrapDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废报废单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_SCRAP_DOC", operation = "Void",
+            serviceName = "e10.oapi.scrap.doc.data.invalid", description = "作废报废单")
+    public E10OperationBusinessResponse<ScrapDocVoidResponseData> voidOperation(List<ScrapDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.scrap.doc.data.invalid", "Void_0001", "data_keys",
+                ScrapDocVoidRequest.class, requests, ScrapDocVoidResponseData::from);
     }
 
 }

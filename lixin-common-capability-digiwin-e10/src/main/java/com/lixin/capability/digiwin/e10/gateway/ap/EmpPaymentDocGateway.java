@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_EMP_PAYMENT_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC")
@@ -18,30 +20,54 @@ public final class EmpPaymentDocGateway extends E10Gateway {
     public EmpPaymentDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核员工付款单。分组OAPI_AP；类型OAPI_AP_EMP_PAYMENT_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Confirm",
             serviceName = "e10.oapi.employee.payment.doc.data.approve", description = "审核员工付款单")
-    public E10OperationBusinessResponse<EmpPaymentDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.payment.doc.data.approve", request, EmpPaymentDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpPaymentDocConfirmResponseData> confirm(EmpPaymentDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核员工付款单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.employee.payment.doc.data.approve", description = "审核员工付款单")
+    public E10OperationBusinessResponse<EmpPaymentDocConfirmResponseData> confirm(List<EmpPaymentDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.payment.doc.data.approve", "Confirm_0001", "data_keys",
+                EmpPaymentDocConfirmRequest.class, requests, EmpPaymentDocConfirmResponseData::from);
     }
 
     /** 撤销审核员工付款单。分组OAPI_AP；类型OAPI_AP_EMP_PAYMENT_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.employee.payment.doc.data.disapprove", description = "撤销审核员工付款单")
-    public E10OperationBusinessResponse<EmpPaymentDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.payment.doc.data.disapprove", request, EmpPaymentDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpPaymentDocDisConfirmResponseData> disConfirm(EmpPaymentDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核员工付款单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.employee.payment.doc.data.disapprove", description = "撤销审核员工付款单")
+    public E10OperationBusinessResponse<EmpPaymentDocDisConfirmResponseData> disConfirm(List<EmpPaymentDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.payment.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                EmpPaymentDocDisConfirmRequest.class, requests, EmpPaymentDocDisConfirmResponseData::from);
     }
 
     /** 删除员工付款单。分组OAPI_AP；类型OAPI_AP_EMP_PAYMENT_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Delete",
             serviceName = "e10.oapi.employee.payment.doc.data.delete", description = "删除员工付款单")
-    public E10OperationBusinessResponse<EmpPaymentDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.payment.doc.data.delete", request, EmpPaymentDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EmpPaymentDocDeleteResponseData> delete(EmpPaymentDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除员工付款单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Delete",
+            serviceName = "e10.oapi.employee.payment.doc.data.delete", description = "删除员工付款单")
+    public E10OperationBusinessResponse<EmpPaymentDocDeleteResponseData> delete(List<EmpPaymentDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.employee.payment.doc.data.delete", "Delete_0001", "data_keys",
+                EmpPaymentDocDeleteRequest.class, requests, EmpPaymentDocDeleteResponseData::from);
     }
 
     /** 查询员工付款单。分组OAPI_AP；类型OAPI_AP_EMP_PAYMENT_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class EmpPaymentDocGateway extends E10Gateway {
     }
 
     /** 读取员工付款单。分组OAPI_AP；类型OAPI_AP_EMP_PAYMENT_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Read",
             serviceName = "e10.oapi.employee.payment.doc.details.data.read.get", description = "读取员工付款单")
-    public E10OperationBusinessResponse<EmpPaymentDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.payment.doc.details.data.read.get", request, EmpPaymentDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EmpPaymentDocReadResponseData> read(EmpPaymentDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取员工付款单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Read",
+            serviceName = "e10.oapi.employee.payment.doc.details.data.read.get", description = "读取员工付款单")
+    public E10OperationBusinessResponse<EmpPaymentDocReadResponseData> read(List<EmpPaymentDocReadRequest> requests) {
+        return executeExchange("e10.oapi.employee.payment.doc.details.data.read.get", "Read_0001", "data_keys",
+                EmpPaymentDocReadRequest.class, requests, EmpPaymentDocReadResponseData::from);
     }
 
     /** 作废员工付款单。分组OAPI_AP；类型OAPI_AP_EMP_PAYMENT_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Void",
             serviceName = "e10.oapi.employee.payment.doc.data.invalid", description = "作废员工付款单")
-    public E10OperationBusinessResponse<EmpPaymentDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.payment.doc.data.invalid", request, EmpPaymentDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EmpPaymentDocVoidResponseData> voidOperation(EmpPaymentDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废员工付款单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_PAYMENT_DOC", operation = "Void",
+            serviceName = "e10.oapi.employee.payment.doc.data.invalid", description = "作废员工付款单")
+    public E10OperationBusinessResponse<EmpPaymentDocVoidResponseData> voidOperation(List<EmpPaymentDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.employee.payment.doc.data.invalid", "Void_0001", "data_keys",
+                EmpPaymentDocVoidRequest.class, requests, EmpPaymentDocVoidResponseData::from);
     }
 
 }

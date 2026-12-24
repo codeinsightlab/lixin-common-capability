@@ -7,34 +7,22 @@ import com.lixin.capability.digiwin.e10.gateway.gl.*;
 
 /** OAPI_GL分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiGlGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_GL_ACCOUNT_BALANCE。 */
-    private final AccountBalanceGateway accountBalance;
-    /** Catalog服务类型OAPI_GL_CASHFLOW_DATASET。 */
-    private final CashflowDatasetGateway cashflowDataset;
-    /** Catalog服务类型OAPI_GL_COMPANY_ACCPERIOD_INFO。 */
-    private final CompanyAccperiodInfoGateway companyAccperiodInfo;
-    /** Catalog服务类型OAPI_GL_VOUCHER。 */
-    private final VoucherGateway voucher;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiGlGateway(E10OapiClient client) {
         super(client, "OAPI_GL");
-        accountBalance = new AccountBalanceGateway(client);
-        cashflowDataset = new CashflowDatasetGateway(client);
-        companyAccperiodInfo = new CompanyAccperiodInfoGateway(client);
-        voucher = new VoucherGateway(client);
     }
 
     /** 选择OAPI_GL_ACCOUNT_BALANCE，其下按catalog操作组织。 */
-    public AccountBalanceGateway accountBalance() { return accountBalance; }
+    public AccountBalanceGateway accountBalance() { return gateway(AccountBalanceGateway.class); }
 
     /** 选择OAPI_GL_CASHFLOW_DATASET，其下按catalog操作组织。 */
-    public CashflowDatasetGateway cashflowDataset() { return cashflowDataset; }
+    public CashflowDatasetGateway cashflowDataset() { return gateway(CashflowDatasetGateway.class); }
 
     /** 选择OAPI_GL_COMPANY_ACCPERIOD_INFO，其下按catalog操作组织。 */
-    public CompanyAccperiodInfoGateway companyAccperiodInfo() { return companyAccperiodInfo; }
+    public CompanyAccperiodInfoGateway companyAccperiodInfo() { return gateway(CompanyAccperiodInfoGateway.class); }
 
     /** 选择OAPI_GL_VOUCHER，其下按catalog操作组织。 */
-    public VoucherGateway voucher() { return voucher; }
+    public VoucherGateway voucher() { return gateway(VoucherGateway.class); }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_APPLY_CUSTOMER_SALES服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES")
@@ -27,39 +29,71 @@ public final class ApplyCustomerSalesGateway extends E10Gateway {
     }
 
     /** 读取客户业务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_SALES；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Read",
             serviceName = "e10.oapi.apply.customer.sales.details.data.read.get", description = "读取客户业务信息申请单")
-    public E10OperationBusinessResponse<ApplyCustomerSalesContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.customer.sales.details.data.read.get", request, ApplyCustomerSalesContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ApplyCustomerSalesReadResponseData> read(ApplyCustomerSalesReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取客户业务信息申请单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Read",
+            serviceName = "e10.oapi.apply.customer.sales.details.data.read.get", description = "读取客户业务信息申请单")
+    public E10OperationBusinessResponse<ApplyCustomerSalesReadResponseData> read(List<ApplyCustomerSalesReadRequest> requests) {
+        return executeExchange("e10.oapi.apply.customer.sales.details.data.read.get", "Read_0001", "data_keys",
+                ApplyCustomerSalesReadRequest.class, requests, ApplyCustomerSalesReadResponseData::from);
     }
 
     /** 删除客户业务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_SALES；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Delete",
             serviceName = "e10.oapi.apply.customer.sales.data.delete", description = "删除客户业务信息申请单")
-    public E10OperationBusinessResponse<ApplyCustomerSalesContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.customer.sales.data.delete", request, ApplyCustomerSalesContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ApplyCustomerSalesDeleteResponseData> delete(ApplyCustomerSalesDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除客户业务信息申请单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Delete",
+            serviceName = "e10.oapi.apply.customer.sales.data.delete", description = "删除客户业务信息申请单")
+    public E10OperationBusinessResponse<ApplyCustomerSalesDeleteResponseData> delete(List<ApplyCustomerSalesDeleteRequest> requests) {
+        return executeExchange("e10.oapi.apply.customer.sales.data.delete", "Delete_0001", "data_keys",
+                ApplyCustomerSalesDeleteRequest.class, requests, ApplyCustomerSalesDeleteResponseData::from);
     }
 
     /** 审核客户业务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_SALES；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Confirm",
             serviceName = "e10.oapi.apply.customer.sales.data.approve", description = "审核客户业务信息申请单")
-    public E10OperationBusinessResponse<ApplyCustomerSalesContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.customer.sales.data.approve", request, ApplyCustomerSalesContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ApplyCustomerSalesConfirmResponseData> confirm(ApplyCustomerSalesConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核客户业务信息申请单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Confirm",
+            serviceName = "e10.oapi.apply.customer.sales.data.approve", description = "审核客户业务信息申请单")
+    public E10OperationBusinessResponse<ApplyCustomerSalesConfirmResponseData> confirm(List<ApplyCustomerSalesConfirmRequest> requests) {
+        return executeExchange("e10.oapi.apply.customer.sales.data.approve", "Confirm_0001", "data_keys",
+                ApplyCustomerSalesConfirmRequest.class, requests, ApplyCustomerSalesConfirmResponseData::from);
     }
 
     /** 作废客户业务信息申请单。分组OAPI_SD；类型OAPI_SD_APPLY_CUSTOMER_SALES；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Void",
             serviceName = "e10.oapi.apply.customer.sales.data.invalid", description = "作废客户业务信息申请单")
-    public E10OperationBusinessResponse<ApplyCustomerSalesContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.customer.sales.data.invalid", request, ApplyCustomerSalesContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ApplyCustomerSalesVoidResponseData> voidOperation(ApplyCustomerSalesVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废客户业务信息申请单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_APPLY_CUSTOMER_SALES", operation = "Void",
+            serviceName = "e10.oapi.apply.customer.sales.data.invalid", description = "作废客户业务信息申请单")
+    public E10OperationBusinessResponse<ApplyCustomerSalesVoidResponseData> voidOperation(List<ApplyCustomerSalesVoidRequest> requests) {
+        return executeExchange("e10.oapi.apply.customer.sales.data.invalid", "Void_0001", "data_keys",
+                ApplyCustomerSalesVoidRequest.class, requests, ApplyCustomerSalesVoidResponseData::from);
     }
 
 }

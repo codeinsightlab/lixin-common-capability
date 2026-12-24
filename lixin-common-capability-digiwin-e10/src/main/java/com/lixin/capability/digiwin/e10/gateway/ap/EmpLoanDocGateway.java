@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_EMP_LOAN_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC")
@@ -18,30 +20,54 @@ public final class EmpLoanDocGateway extends E10Gateway {
     public EmpLoanDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核维护员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Confirm",
             serviceName = "e10.oapi.employee.loan.doc.data.approve", description = "审核维护员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.data.approve", request, EmpLoanDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocConfirmResponseData> confirm(EmpLoanDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核维护员工借款单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.employee.loan.doc.data.approve", description = "审核维护员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocConfirmResponseData> confirm(List<EmpLoanDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.data.approve", "Confirm_0001", "data_keys",
+                EmpLoanDocConfirmRequest.class, requests, EmpLoanDocConfirmResponseData::from);
     }
 
     /** 撤销审核维护员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.employee.loan.doc.data.disapprove", description = "撤销审核维护员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.data.disapprove", request, EmpLoanDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocDisConfirmResponseData> disConfirm(EmpLoanDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核维护员工借款单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.employee.loan.doc.data.disapprove", description = "撤销审核维护员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocDisConfirmResponseData> disConfirm(List<EmpLoanDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                EmpLoanDocDisConfirmRequest.class, requests, EmpLoanDocDisConfirmResponseData::from);
     }
 
     /** 删除维护员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Delete",
             serviceName = "e10.oapi.employee.loan.doc.data.delete", description = "删除维护员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.data.delete", request, EmpLoanDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocDeleteResponseData> delete(EmpLoanDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除维护员工借款单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Delete",
+            serviceName = "e10.oapi.employee.loan.doc.data.delete", description = "删除维护员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocDeleteResponseData> delete(List<EmpLoanDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.data.delete", "Delete_0001", "data_keys",
+                EmpLoanDocDeleteRequest.class, requests, EmpLoanDocDeleteResponseData::from);
     }
 
     /** 查询维护员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作Query。
@@ -54,39 +80,71 @@ public final class EmpLoanDocGateway extends E10Gateway {
     }
 
     /** 读取维护员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Read",
             serviceName = "e10.oapi.employee.loan.doc.details.data.read.get", description = "读取维护员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.details.data.read.get", request, EmpLoanDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocReadResponseData> read(EmpLoanDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取维护员工借款单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Read",
+            serviceName = "e10.oapi.employee.loan.doc.details.data.read.get", description = "读取维护员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocReadResponseData> read(List<EmpLoanDocReadRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.details.data.read.get", "Read_0001", "data_keys",
+                EmpLoanDocReadRequest.class, requests, EmpLoanDocReadResponseData::from);
     }
 
     /** 作废维护员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Void",
             serviceName = "e10.oapi.employee.loan.doc.data.invalid", description = "作废维护员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.data.invalid", request, EmpLoanDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocVoidResponseData> voidOperation(EmpLoanDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废维护员工借款单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "Void",
+            serviceName = "e10.oapi.employee.loan.doc.data.invalid", description = "作废维护员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocVoidResponseData> voidOperation(List<EmpLoanDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.data.invalid", "Void_0001", "data_keys",
+                EmpLoanDocVoidRequest.class, requests, EmpLoanDocVoidResponseData::from);
     }
 
     /** 确认申请员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作ReqConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。 项目 ReqConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "ReqConfirm",
             serviceName = "e10.oapi.employee.loan.doc.data.reqconfirm", description = "确认申请员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.ReqConfirmResponseData> reqConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.data.reqconfirm", request, EmpLoanDocContract.ReqConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocReqConfirmResponseData> reqConfirm(EmpLoanDocReqConfirmRequest request) {
+        return reqConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量确认申请员工借款单。项目 ReqConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "ReqConfirm",
+            serviceName = "e10.oapi.employee.loan.doc.data.reqconfirm", description = "确认申请员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocReqConfirmResponseData> reqConfirm(List<EmpLoanDocReqConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.data.reqconfirm", "ReqConfirm_0001", "data_keys",
+                EmpLoanDocReqConfirmRequest.class, requests, EmpLoanDocReqConfirmResponseData::from);
     }
 
     /** 取消申请员工借款单。分组OAPI_AP；类型OAPI_AP_EMP_LOAN_DOC；操作ReqDisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 ReqDisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "ReqDisConfirm",
             serviceName = "e10.oapi.employee.loan.doc.data.reqdisconfirm", description = "取消申请员工借款单")
-    public E10OperationBusinessResponse<EmpLoanDocContract.ReqDisConfirmResponseData> reqDisConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.loan.doc.data.reqdisconfirm", request, EmpLoanDocContract.ReqDisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpLoanDocReqDisConfirmResponseData> reqDisConfirm(EmpLoanDocReqDisConfirmRequest request) {
+        return reqDisConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量取消申请员工借款单。项目 ReqDisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_LOAN_DOC", operation = "ReqDisConfirm",
+            serviceName = "e10.oapi.employee.loan.doc.data.reqdisconfirm", description = "取消申请员工借款单")
+    public E10OperationBusinessResponse<EmpLoanDocReqDisConfirmResponseData> reqDisConfirm(List<EmpLoanDocReqDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.loan.doc.data.reqdisconfirm", "ReqDisConfirm_0001", "data_keys",
+                EmpLoanDocReqDisConfirmRequest.class, requests, EmpLoanDocReqDisConfirmResponseData::from);
     }
 
 }

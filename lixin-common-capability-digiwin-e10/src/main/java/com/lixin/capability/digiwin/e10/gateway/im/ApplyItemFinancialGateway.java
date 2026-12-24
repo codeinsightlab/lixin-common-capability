@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_APPLY_ITEM_FINANCIAL服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL")
@@ -18,39 +20,71 @@ public final class ApplyItemFinancialGateway extends E10Gateway {
     public ApplyItemFinancialGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 审核品号财务信息申请。分组OAPI_IM；类型OAPI_IM_APPLY_ITEM_FINANCIAL；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Confirm",
             serviceName = "e10.oapi.apply.item.financial.data.approve", description = "审核品号财务信息申请")
-    public E10OperationBusinessResponse<ApplyItemFinancialContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.item.financial.data.approve", request, ApplyItemFinancialContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ApplyItemFinancialConfirmResponseData> confirm(ApplyItemFinancialConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核品号财务信息申请。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Confirm",
+            serviceName = "e10.oapi.apply.item.financial.data.approve", description = "审核品号财务信息申请")
+    public E10OperationBusinessResponse<ApplyItemFinancialConfirmResponseData> confirm(List<ApplyItemFinancialConfirmRequest> requests) {
+        return executeExchange("e10.oapi.apply.item.financial.data.approve", "Confirm_0001", "data_keys",
+                ApplyItemFinancialConfirmRequest.class, requests, ApplyItemFinancialConfirmResponseData::from);
     }
 
     /** 删除品号财务信息申请。分组OAPI_IM；类型OAPI_IM_APPLY_ITEM_FINANCIAL；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Delete",
             serviceName = "e10.oapi.apply.item.financial.data.delete", description = "删除品号财务信息申请")
-    public E10OperationBusinessResponse<ApplyItemFinancialContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.item.financial.data.delete", request, ApplyItemFinancialContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ApplyItemFinancialDeleteResponseData> delete(ApplyItemFinancialDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除品号财务信息申请。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Delete",
+            serviceName = "e10.oapi.apply.item.financial.data.delete", description = "删除品号财务信息申请")
+    public E10OperationBusinessResponse<ApplyItemFinancialDeleteResponseData> delete(List<ApplyItemFinancialDeleteRequest> requests) {
+        return executeExchange("e10.oapi.apply.item.financial.data.delete", "Delete_0001", "data_keys",
+                ApplyItemFinancialDeleteRequest.class, requests, ApplyItemFinancialDeleteResponseData::from);
     }
 
     /** 读取品号财务信息申请。分组OAPI_IM；类型OAPI_IM_APPLY_ITEM_FINANCIAL；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Read",
             serviceName = "e10.oapi.apply.item.financial.details.data.read.get", description = "读取品号财务信息申请")
-    public E10OperationBusinessResponse<ApplyItemFinancialContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.item.financial.details.data.read.get", request, ApplyItemFinancialContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ApplyItemFinancialReadResponseData> read(ApplyItemFinancialReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号财务信息申请。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Read",
+            serviceName = "e10.oapi.apply.item.financial.details.data.read.get", description = "读取品号财务信息申请")
+    public E10OperationBusinessResponse<ApplyItemFinancialReadResponseData> read(List<ApplyItemFinancialReadRequest> requests) {
+        return executeExchange("e10.oapi.apply.item.financial.details.data.read.get", "Read_0001", "data_keys",
+                ApplyItemFinancialReadRequest.class, requests, ApplyItemFinancialReadResponseData::from);
     }
 
     /** 作废品号财务信息申请。分组OAPI_IM；类型OAPI_IM_APPLY_ITEM_FINANCIAL；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Void",
             serviceName = "e10.oapi.apply.item.financial.data.invalid", description = "作废品号财务信息申请")
-    public E10OperationBusinessResponse<ApplyItemFinancialContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.apply.item.financial.data.invalid", request, ApplyItemFinancialContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ApplyItemFinancialVoidResponseData> voidOperation(ApplyItemFinancialVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废品号财务信息申请。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_APPLY_ITEM_FINANCIAL", operation = "Void",
+            serviceName = "e10.oapi.apply.item.financial.data.invalid", description = "作废品号财务信息申请")
+    public E10OperationBusinessResponse<ApplyItemFinancialVoidResponseData> voidOperation(List<ApplyItemFinancialVoidRequest> requests) {
+        return executeExchange("e10.oapi.apply.item.financial.data.invalid", "Void_0001", "data_keys",
+                ApplyItemFinancialVoidRequest.class, requests, ApplyItemFinancialVoidResponseData::from);
     }
 
     /** 查询品号财务信息申请。分组OAPI_IM；类型OAPI_IM_APPLY_ITEM_FINANCIAL；操作Query。

@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_MO_MO Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_MO_MO Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoQueryRow extends E10ObservedRecord {
@@ -85,124 +85,12 @@ public final class MoQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final String approveStatus;
-    /** 产出信息_序号；外部字段wo_product_info_seq。 */
-    @JsonProperty("wo_product_info_seq") private final BigInteger woProductInfoSeq;
-    /** 产出信息_产出类型；外部字段output_type。 */
-    @JsonProperty("output_type") private final JsonNode outputType;
-    /** 产出信息_产出品号；外部字段wo_product_info_item_no。 */
-    @JsonProperty("wo_product_info_item_no") private final JsonNode woProductInfoItemNo;
-    /** 产出信息_品名；外部字段wo_product_info_item_name。 */
-    @JsonProperty("wo_product_info_item_name") private final JsonNode woProductInfoItemName;
-    /** 产出信息_规格；外部字段wo_product_info_item_spec。 */
-    @JsonProperty("wo_product_info_item_spec") private final JsonNode woProductInfoItemSpec;
-    /** 产出信息_产出特征码；外部字段wo_product_info_item_feature_no。 */
-    @JsonProperty("wo_product_info_item_feature_no") private final JsonNode woProductInfoItemFeatureNo;
-    /** 产出信息_产出特征码规格；外部字段wo_product_info_item_feature_spec。 */
-    @JsonProperty("wo_product_info_item_feature_spec") private final JsonNode woProductInfoItemFeatureSpec;
-    /** 产出信息_预计产量；外部字段wo_product_info_plan_qty。 */
-    @JsonProperty("wo_product_info_plan_qty") private final BigDecimal woProductInfoPlanQty;
-    /** 产出信息_入库申请数量；外部字段wo_product_info_stock_in_application_qty。 */
-    @JsonProperty("wo_product_info_stock_in_application_qty") private final BigDecimal woProductInfoStockInApplicationQty;
-    /** 产出信息_入库数量；外部字段wo_product_info_stock_in_qty。 */
-    @JsonProperty("wo_product_info_stock_in_qty") private final BigDecimal woProductInfoStockInQty;
-    /** 产出信息_报废数量；外部字段wo_product_info_scrap_qty。 */
-    @JsonProperty("wo_product_info_scrap_qty") private final BigDecimal woProductInfoScrapQty;
-    /** 产出信息_破坏数量；外部字段wo_product_info_damage_qty。 */
-    @JsonProperty("wo_product_info_damage_qty") private final BigDecimal woProductInfoDamageQty;
-    /** 产出信息_单位编号；外部字段wo_product_info_unit_no。 */
-    @JsonProperty("wo_product_info_unit_no") private final JsonNode woProductInfoUnitNo;
-    /** 产出信息_单位名称；外部字段wo_product_info_unit_name。 */
-    @JsonProperty("wo_product_info_unit_name") private final JsonNode woProductInfoUnitName;
-    /** 产出信息_预计产量第二数量；外部字段plan_second_qty。 */
-    @JsonProperty("plan_second_qty") private final BigDecimal planSecondQty;
-    /** 产出信息_入库申请第二数量；外部字段stock_in_application_second_qty。 */
-    @JsonProperty("stock_in_application_second_qty") private final BigDecimal stockInApplicationSecondQty;
-    /** 产出信息_入库第二数量；外部字段stock_in_second_qty。 */
-    @JsonProperty("stock_in_second_qty") private final BigDecimal stockInSecondQty;
-    /** 产出信息_破坏第二数量；外部字段damage_second_qty。 */
-    @JsonProperty("damage_second_qty") private final BigDecimal damageSecondQty;
-    /** 产出报废第二数量；外部字段scrap_second_qty。 */
-    @JsonProperty("scrap_second_qty") private final BigDecimal scrapSecondQty;
-    /** 产出信息_备注；外部字段wo_product_info_remark。 */
-    @JsonProperty("wo_product_info_remark") private final JsonNode woProductInfoRemark;
-    /** 需求信息_序号；外部字段wo_demand_info_seq。 */
-    @JsonProperty("wo_demand_info_seq") private final BigInteger woDemandInfoSeq;
-    /** 需求信息_需求来源；外部字段demand_source。 */
-    @JsonProperty("demand_source") private final JsonNode demandSource;
-    /** 需求信息_需求数量；外部字段demand_qty。 */
-    @JsonProperty("demand_qty") private final BigDecimal demandQty;
-    /** 需求信息_供需关连锁定；外部字段is_lock。 */
-    @JsonProperty("is_lock") private final Boolean isLock;
-    /** 需求信息_备注；外部字段wo_demand_info_remark。 */
-    @JsonProperty("wo_demand_info_remark") private final JsonNode woDemandInfoRemark;
-    /** 工单明细_序号；外部字段wo_detail_seq。 */
-    @JsonProperty("wo_detail_seq") private final BigInteger woDetailSeq;
-    /** 工单明细_材料品号；外部字段wo_detail_item_no。 */
-    @JsonProperty("wo_detail_item_no") private final JsonNode woDetailItemNo;
-    /** 工单明细_材料品名；外部字段wo_detail_item_name。 */
-    @JsonProperty("wo_detail_item_name") private final JsonNode woDetailItemName;
-    /** 工单明细_材料规格；外部字段wo_detail_item_spec。 */
-    @JsonProperty("wo_detail_item_spec") private final JsonNode woDetailItemSpec;
-    /** 工单明细_特征码规格；外部字段wo_detail_item_feature_spec。 */
-    @JsonProperty("wo_detail_item_feature_spec") private final JsonNode woDetailItemFeatureSpec;
-    /** 工单明细_预计用量；外部字段wo_detail_plan_qty。 */
-    @JsonProperty("wo_detail_plan_qty") private final BigDecimal woDetailPlanQty;
-    /** 工单明细_已申请量；外部字段application_qty。 */
-    @JsonProperty("application_qty") private final BigDecimal applicationQty;
-    /** 工单明细_特征码；外部字段wo_detail_item_feature_no。 */
-    @JsonProperty("wo_detail_item_feature_no") private final JsonNode woDetailItemFeatureNo;
-    /** 工单明细_已领用量；外部字段picking_qty。 */
-    @JsonProperty("picking_qty") private final BigDecimal pickingQty;
-    /** 工单明细_单位编号；外部字段wo_detail_unit_no。 */
-    @JsonProperty("wo_detail_unit_no") private final JsonNode woDetailUnitNo;
-    /** 工单明细_单位名称；外部字段wo_detail_unit_name。 */
-    @JsonProperty("wo_detail_unit_name") private final JsonNode woDetailUnitName;
-    /** 工单明细_需领用量第二数量；外部字段required_second_qty。 */
-    @JsonProperty("required_second_qty") private final BigDecimal requiredSecondQty;
-    /** 工单明细_已申请量第二数量；外部字段application_second_qty。 */
-    @JsonProperty("application_second_qty") private final BigDecimal applicationSecondQty;
-    /** 工单明细_已领用量第二数量；外部字段picking_second_qty。 */
-    @JsonProperty("picking_second_qty") private final BigDecimal pickingSecondQty;
-    /** 工单明细_预计领料日期；外部字段plan_picking_date。 */
-    @JsonProperty("plan_picking_date") private final JsonNode planPickingDate;
-    /** 工单明细_工艺编号；外部字段operation_no。 */
-    @JsonProperty("operation_no") private final JsonNode operationNo;
-    /** 工单明细_工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
-    /** 工单明细_仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
-    /** 工单明细_仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
-    /** 工单明细_库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
-    /** 工单明细_库位名称；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
-    /** 工单明细_批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
-    /** 工单明细_批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
-    /** 工单明细_取替代方式；外部字段replaced_mode。 */
-    @JsonProperty("replaced_mode") private final JsonNode replacedMode;
-    /** 工单明细_被取替代数量；外部字段replaced_qty。 */
-    @JsonProperty("replaced_qty") private final BigDecimal replacedQty;
-    /** 工单明细_供料方式；外部字段feeding_mode。 */
-    @JsonProperty("feeding_mode") private final JsonNode feedingMode;
-    /** 工单明细_超领率；外部字段over_picking_rate。 */
-    @JsonProperty("over_picking_rate") private final BigDecimal overPickingRate;
-    /** 工单明细_缺领率；外部字段lack_picking_rate。 */
-    @JsonProperty("lack_picking_rate") private final BigDecimal lackPickingRate;
-    /** 工单明细_备注；外部字段wo_detail_remark。 */
-    @JsonProperty("wo_detail_remark") private final JsonNode woDetailRemark;
-    /** 需求单号；外部字段demand_no。 */
-    @JsonProperty("demand_no") private final JsonNode demandNo;
     /** 依工序领料；外部字段picking_by_op_seq。 */
     @JsonProperty("picking_by_op_seq") private final Boolean pickingByOpSeq;
     /** 项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
     @JsonProperty("project_name") private final String projectName;
-    /** 需求信息_APS单号；外部字段aps_doc_no。 */
-    @JsonProperty("aps_doc_no") private final JsonNode apsDocNo;
     /** 工厂编号；外部字段om_site_id。 */
     @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
@@ -223,10 +111,6 @@ public final class MoQueryRow extends E10ObservedRecord {
     @JsonProperty("production_control_department_no") private final String productionControlDepartmentNo;
     /** 生产部门编码；外部字段production_department_no。 */
     @JsonProperty("production_department_no") private final String productionDepartmentNo;
-    /** 工单明细_需领用量；外部字段required_qty。 */
-    @JsonProperty("required_qty") private final BigDecimal requiredQty;
-    /** 工单明细_最低用量；外部字段least_required_qty。 */
-    @JsonProperty("least_required_qty") private final BigDecimal leastRequiredQty;
     /** 仓库编号；外部字段stock_in_warehouse_no。 */
     @JsonProperty("stock_in_warehouse_no") private final String stockInWarehouseNo;
     /** 仓库名称；外部字段stock_in_warehouse_name。 */
@@ -249,8 +133,6 @@ public final class MoQueryRow extends E10ObservedRecord {
     @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 修改者；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final String modifyUserName;
-    /** 表单所在的流程实例的编号；外部字段process_instance_id。 */
-    @JsonProperty("process_instance_id") private final JsonNode processInstanceId;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
@@ -267,10 +149,6 @@ public final class MoQueryRow extends E10ObservedRecord {
     @JsonProperty("plan_lot_no") private final String planLotNo;
     /** 工艺路线品号；外部字段process_item_no。 */
     @JsonProperty("process_item_no") private final String processItemNo;
-    /** 需求信息_来源次序号；外部字段demand_sub_seq。 */
-    @JsonProperty("demand_sub_seq") private final BigInteger demandSubSeq;
-    /** 需求信息_来源序号；外部字段demand_seq。 */
-    @JsonProperty("demand_seq") private final BigInteger demandSeq;
     /** 运行样本补充字段，不在DCXML查询列中；外部字段sys_MainId。 */
     @JsonProperty("sys_MainId") private final String sysMainId;
 
@@ -313,65 +191,9 @@ public final class MoQueryRow extends E10ObservedRecord {
         productionControlName = text("production_control_name");
         remark = text("remark");
         approveStatus = text("approve_status");
-        woProductInfoSeq = integer("wo_product_info_seq");
-        outputType = value("output_type");
-        woProductInfoItemNo = value("wo_product_info_item_no");
-        woProductInfoItemName = value("wo_product_info_item_name");
-        woProductInfoItemSpec = value("wo_product_info_item_spec");
-        woProductInfoItemFeatureNo = value("wo_product_info_item_feature_no");
-        woProductInfoItemFeatureSpec = value("wo_product_info_item_feature_spec");
-        woProductInfoPlanQty = decimal("wo_product_info_plan_qty");
-        woProductInfoStockInApplicationQty = decimal("wo_product_info_stock_in_application_qty");
-        woProductInfoStockInQty = decimal("wo_product_info_stock_in_qty");
-        woProductInfoScrapQty = decimal("wo_product_info_scrap_qty");
-        woProductInfoDamageQty = decimal("wo_product_info_damage_qty");
-        woProductInfoUnitNo = value("wo_product_info_unit_no");
-        woProductInfoUnitName = value("wo_product_info_unit_name");
-        planSecondQty = decimal("plan_second_qty");
-        stockInApplicationSecondQty = decimal("stock_in_application_second_qty");
-        stockInSecondQty = decimal("stock_in_second_qty");
-        damageSecondQty = decimal("damage_second_qty");
-        scrapSecondQty = decimal("scrap_second_qty");
-        woProductInfoRemark = value("wo_product_info_remark");
-        woDemandInfoSeq = integer("wo_demand_info_seq");
-        demandSource = value("demand_source");
-        demandQty = decimal("demand_qty");
-        isLock = bool("is_lock");
-        woDemandInfoRemark = value("wo_demand_info_remark");
-        woDetailSeq = integer("wo_detail_seq");
-        woDetailItemNo = value("wo_detail_item_no");
-        woDetailItemName = value("wo_detail_item_name");
-        woDetailItemSpec = value("wo_detail_item_spec");
-        woDetailItemFeatureSpec = value("wo_detail_item_feature_spec");
-        woDetailPlanQty = decimal("wo_detail_plan_qty");
-        applicationQty = decimal("application_qty");
-        woDetailItemFeatureNo = value("wo_detail_item_feature_no");
-        pickingQty = decimal("picking_qty");
-        woDetailUnitNo = value("wo_detail_unit_no");
-        woDetailUnitName = value("wo_detail_unit_name");
-        requiredSecondQty = decimal("required_second_qty");
-        applicationSecondQty = decimal("application_second_qty");
-        pickingSecondQty = decimal("picking_second_qty");
-        planPickingDate = value("plan_picking_date");
-        operationNo = value("operation_no");
-        operationName = value("operation_name");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
-        replacedMode = value("replaced_mode");
-        replacedQty = decimal("replaced_qty");
-        feedingMode = value("feeding_mode");
-        overPickingRate = decimal("over_picking_rate");
-        lackPickingRate = decimal("lack_picking_rate");
-        woDetailRemark = value("wo_detail_remark");
-        demandNo = value("demand_no");
         pickingByOpSeq = bool("picking_by_op_seq");
         projectNo = text("project_no");
         projectName = text("project_name");
-        apsDocNo = value("aps_doc_no");
         omSiteId = text("om_site_id");
         plantName = text("plant_name");
         workstationNo = text("workstation_no");
@@ -382,8 +204,6 @@ public final class MoQueryRow extends E10ObservedRecord {
         processNo = text("process_no");
         productionControlDepartmentNo = text("production_control_department_no");
         productionDepartmentNo = text("production_department_no");
-        requiredQty = decimal("required_qty");
-        leastRequiredQty = decimal("least_required_qty");
         stockInWarehouseNo = text("stock_in_warehouse_no");
         stockInWarehouseName = text("stock_in_warehouse_name");
         plotNo = text("plot_no");
@@ -395,7 +215,6 @@ public final class MoQueryRow extends E10ObservedRecord {
         createUserName = text("create_user_name");
         lastModifyUserName = text("last_modify_user_name");
         modifyUserName = text("modify_user_name");
-        processInstanceId = value("process_instance_id");
         approverNo = text("approver_no");
         approverName = text("approver_name");
         approveDate = text("approve_date");
@@ -404,8 +223,6 @@ public final class MoQueryRow extends E10ObservedRecord {
         modifyUserNo = text("modify_user_no");
         planLotNo = text("plan_lot_no");
         processItemNo = text("process_item_no");
-        demandSubSeq = integer("demand_sub_seq");
-        demandSeq = integer("demand_seq");
         sysMainId = text("sys_MainId");
     }
 
@@ -524,171 +341,6 @@ public final class MoQueryRow extends E10ObservedRecord {
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveStatus() { return approveStatus; }
 
-    /** 读取产出信息_序号（wo_product_info_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getWoProductInfoSeq() { return woProductInfoSeq; }
-
-    /** 读取产出信息_产出类型（output_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputType() { return outputType.deepCopy(); }
-
-    /** 读取产出信息_产出品号（wo_product_info_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoItemNo() { return woProductInfoItemNo.deepCopy(); }
-
-    /** 读取产出信息_品名（wo_product_info_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoItemName() { return woProductInfoItemName.deepCopy(); }
-
-    /** 读取产出信息_规格（wo_product_info_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoItemSpec() { return woProductInfoItemSpec.deepCopy(); }
-
-    /** 读取产出信息_产出特征码（wo_product_info_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoItemFeatureNo() { return woProductInfoItemFeatureNo.deepCopy(); }
-
-    /** 读取产出信息_产出特征码规格（wo_product_info_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoItemFeatureSpec() { return woProductInfoItemFeatureSpec.deepCopy(); }
-
-    /** 读取产出信息_预计产量（wo_product_info_plan_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoProductInfoPlanQty() { return woProductInfoPlanQty; }
-
-    /** 读取产出信息_入库申请数量（wo_product_info_stock_in_application_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoProductInfoStockInApplicationQty() { return woProductInfoStockInApplicationQty; }
-
-    /** 读取产出信息_入库数量（wo_product_info_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoProductInfoStockInQty() { return woProductInfoStockInQty; }
-
-    /** 读取产出信息_报废数量（wo_product_info_scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoProductInfoScrapQty() { return woProductInfoScrapQty; }
-
-    /** 读取产出信息_破坏数量（wo_product_info_damage_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoProductInfoDamageQty() { return woProductInfoDamageQty; }
-
-    /** 读取产出信息_单位编号（wo_product_info_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoUnitNo() { return woProductInfoUnitNo.deepCopy(); }
-
-    /** 读取产出信息_单位名称（wo_product_info_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoUnitName() { return woProductInfoUnitName.deepCopy(); }
-
-    /** 读取产出信息_预计产量第二数量（plan_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanSecondQty() { return planSecondQty; }
-
-    /** 读取产出信息_入库申请第二数量（stock_in_application_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getStockInApplicationSecondQty() { return stockInApplicationSecondQty; }
-
-    /** 读取产出信息_入库第二数量（stock_in_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getStockInSecondQty() { return stockInSecondQty; }
-
-    /** 读取产出信息_破坏第二数量（damage_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDamageSecondQty() { return damageSecondQty; }
-
-    /** 读取产出报废第二数量（scrap_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getScrapSecondQty() { return scrapSecondQty; }
-
-    /** 读取产出信息_备注（wo_product_info_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoProductInfoRemark() { return woProductInfoRemark.deepCopy(); }
-
-    /** 读取需求信息_序号（wo_demand_info_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getWoDemandInfoSeq() { return woDemandInfoSeq; }
-
-    /** 读取需求信息_需求来源（demand_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandSource() { return demandSource.deepCopy(); }
-
-    /** 读取需求信息_需求数量（demand_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDemandQty() { return demandQty; }
-
-    /** 读取需求信息_供需关连锁定（is_lock）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsLock() { return isLock; }
-
-    /** 读取需求信息_备注（wo_demand_info_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDemandInfoRemark() { return woDemandInfoRemark.deepCopy(); }
-
-    /** 读取工单明细_序号（wo_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getWoDetailSeq() { return woDetailSeq; }
-
-    /** 读取工单明细_材料品号（wo_detail_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailItemNo() { return woDetailItemNo.deepCopy(); }
-
-    /** 读取工单明细_材料品名（wo_detail_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailItemName() { return woDetailItemName.deepCopy(); }
-
-    /** 读取工单明细_材料规格（wo_detail_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailItemSpec() { return woDetailItemSpec.deepCopy(); }
-
-    /** 读取工单明细_特征码规格（wo_detail_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailItemFeatureSpec() { return woDetailItemFeatureSpec.deepCopy(); }
-
-    /** 读取工单明细_预计用量（wo_detail_plan_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWoDetailPlanQty() { return woDetailPlanQty; }
-
-    /** 读取工单明细_已申请量（application_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationQty() { return applicationQty; }
-
-    /** 读取工单明细_特征码（wo_detail_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailItemFeatureNo() { return woDetailItemFeatureNo.deepCopy(); }
-
-    /** 读取工单明细_已领用量（picking_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPickingQty() { return pickingQty; }
-
-    /** 读取工单明细_单位编号（wo_detail_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailUnitNo() { return woDetailUnitNo.deepCopy(); }
-
-    /** 读取工单明细_单位名称（wo_detail_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailUnitName() { return woDetailUnitName.deepCopy(); }
-
-    /** 读取工单明细_需领用量第二数量（required_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequiredSecondQty() { return requiredSecondQty; }
-
-    /** 读取工单明细_已申请量第二数量（application_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getApplicationSecondQty() { return applicationSecondQty; }
-
-    /** 读取工单明细_已领用量第二数量（picking_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPickingSecondQty() { return pickingSecondQty; }
-
-    /** 读取工单明细_预计领料日期（plan_picking_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanPickingDate() { return planPickingDate.deepCopy(); }
-
-    /** 读取工单明细_工艺编号（operation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationNo() { return operationNo.deepCopy(); }
-
-    /** 读取工单明细_工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
-
-    /** 读取工单明细_仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
-
-    /** 读取工单明细_仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
-
-    /** 读取工单明细_库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
-
-    /** 读取工单明细_库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
-
-    /** 读取工单明细_批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
-
-    /** 读取工单明细_批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
-
-    /** 读取工单明细_取替代方式（replaced_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReplacedMode() { return replacedMode.deepCopy(); }
-
-    /** 读取工单明细_被取替代数量（replaced_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReplacedQty() { return replacedQty; }
-
-    /** 读取工单明细_供料方式（feeding_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeedingMode() { return feedingMode.deepCopy(); }
-
-    /** 读取工单明细_超领率（over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOverPickingRate() { return overPickingRate; }
-
-    /** 读取工单明细_缺领率（lack_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLackPickingRate() { return lackPickingRate; }
-
-    /** 读取工单明细_备注（wo_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDetailRemark() { return woDetailRemark.deepCopy(); }
-
-    /** 读取需求单号（demand_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandNo() { return demandNo.deepCopy(); }
-
     /** 读取依工序领料（picking_by_op_seq）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getPickingByOpSeq() { return pickingByOpSeq; }
 
@@ -697,9 +349,6 @@ public final class MoQueryRow extends E10ObservedRecord {
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
     public String getProjectName() { return projectName; }
-
-    /** 读取需求信息_APS单号（aps_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApsDocNo() { return apsDocNo.deepCopy(); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
     public String getOmSiteId() { return omSiteId; }
@@ -730,12 +379,6 @@ public final class MoQueryRow extends E10ObservedRecord {
 
     /** 读取生产部门编码（production_department_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProductionDepartmentNo() { return productionDepartmentNo; }
-
-    /** 读取工单明细_需领用量（required_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequiredQty() { return requiredQty; }
-
-    /** 读取工单明细_最低用量（least_required_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLeastRequiredQty() { return leastRequiredQty; }
 
     /** 读取仓库编号（stock_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
     public String getStockInWarehouseNo() { return stockInWarehouseNo; }
@@ -770,9 +413,6 @@ public final class MoQueryRow extends E10ObservedRecord {
     /** 读取修改者（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyUserName() { return modifyUserName; }
 
-    /** 读取表单所在的流程实例的编号（process_instance_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessInstanceId() { return processInstanceId.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverNo() { return approverNo; }
 
@@ -796,12 +436,6 @@ public final class MoQueryRow extends E10ObservedRecord {
 
     /** 读取工艺路线品号（process_item_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProcessItemNo() { return processItemNo; }
-
-    /** 读取需求信息_来源次序号（demand_sub_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDemandSubSeq() { return demandSubSeq; }
-
-    /** 读取需求信息_来源序号（demand_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDemandSeq() { return demandSeq; }
 
     /** 读取运行样本补充字段，不在DCXML查询列中（sys_MainId）；缺失/null和未知字段可由getSource区分。 */
     public String getSysMainId() { return sysMainId; }

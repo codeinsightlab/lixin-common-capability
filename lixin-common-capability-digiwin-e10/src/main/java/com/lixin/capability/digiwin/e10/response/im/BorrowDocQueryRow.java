@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_BORROW_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_BORROW_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BorrowDocQueryRow extends E10ObservedRecord {
@@ -22,9 +22,9 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     /** 单据名称；外部字段doc_type_name。 */
     @JsonProperty("doc_type_name") private final JsonNode docTypeName;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 交易日期；外部字段trade_date。 */
-    @JsonProperty("trade_date") private final JsonNode tradeDate;
+    @JsonProperty("trade_date") private final String tradeDate;
     /** 限用转出仓库编号；外部字段limit_transfer_out_warehouse_no。 */
     @JsonProperty("limit_transfer_out_warehouse_no") private final JsonNode limitTransferOutWarehouseNo;
     /** 限用转出仓库名称；外部字段limit_transfer_out_warehouse_name。 */
@@ -51,150 +51,30 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final JsonNode remark;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 借出明细_品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 借出明细_规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
-    /** 借出明细_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 借出明细_特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 借出明细_品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 借出明细_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 借出明细_转出仓库编号；外部字段transfer_out_warehouse_no。 */
-    @JsonProperty("transfer_out_warehouse_no") private final JsonNode transferOutWarehouseNo;
-    /** 借出明细_转出仓库名称；外部字段transfer_out_warehouse_name。 */
-    @JsonProperty("transfer_out_warehouse_name") private final JsonNode transferOutWarehouseName;
-    /** 借出明细_转入仓库编号；外部字段transfer_in_warehouse_no。 */
-    @JsonProperty("transfer_in_warehouse_no") private final JsonNode transferInWarehouseNo;
-    /** 借出明细_转入仓库名称；外部字段transfer_in_warehouse_name。 */
-    @JsonProperty("transfer_in_warehouse_name") private final JsonNode transferInWarehouseName;
-    /** 借出明细_转出库位编号；外部字段transfer_out_storage_spaces_no。 */
-    @JsonProperty("transfer_out_storage_spaces_no") private final JsonNode transferOutStorageSpacesNo;
-    /** 借出明细_转出库位名称；外部字段transfer_out_storage_spaces_name。 */
-    @JsonProperty("transfer_out_storage_spaces_name") private final JsonNode transferOutStorageSpacesName;
-    /** 借出明细_转入库位编号；外部字段transfer_in_storage_spaces_no。 */
-    @JsonProperty("transfer_in_storage_spaces_no") private final JsonNode transferInStorageSpacesNo;
-    /** 借出明细_转入库位名称；外部字段transfer_in_storage_spaces_name。 */
-    @JsonProperty("transfer_in_storage_spaces_name") private final JsonNode transferInStorageSpacesName;
-    /** 借出明细_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 借出明细_有效截止日期；外部字段effective_deadline。 */
-    @JsonProperty("effective_deadline") private final JsonNode effectiveDeadline;
-    /** 借出明细_批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
-    /** 借出明细_批号说明；外部字段lot_name。 */
-    @JsonProperty("lot_name") private final JsonNode lotName;
-    /** 借出明细_业务数量；外部字段business_qty。 */
-    @JsonProperty("business_qty") private final BigDecimal businessQty;
-    /** 借出明细_业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
-    /** 借出明细_业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
-    /** 借出明细_库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
-    /** 借出明细_第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 借出明细_归还业务数量；外部字段return_business_qty。 */
-    @JsonProperty("return_business_qty") private final BigDecimal returnBusinessQty;
-    /** 借出明细_结束；外部字段close_code。 */
-    @JsonProperty("close_code") private final JsonNode closeCode;
-    /** 借出明细_件数；外部字段borrow_detail_number_of_pieces。 */
-    @JsonProperty("borrow_detail_number_of_pieces") private final BigInteger borrowDetailNumberOfPieces;
-    /** 借出明细_预计归还日；外部字段plan_return_date。 */
-    @JsonProperty("plan_return_date") private final JsonNode planReturnDate;
-    /** 借出明细_项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
-    /** 借出明细_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
-    /** 借出明细_备注；外部字段borrow_detail_remark。 */
-    @JsonProperty("borrow_detail_remark") private final JsonNode borrowDetailRemark;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 借出明细_自定义字段0；外部字段borrow_detail_udf001。 */
-    @JsonProperty("borrow_detail_udf001") private final BigDecimal borrowDetailUdf001;
-    /** 借出明细_自定义字段1；外部字段borrow_detail_udf002。 */
-    @JsonProperty("borrow_detail_udf002") private final BigDecimal borrowDetailUdf002;
-    /** 借出明细_自定义字段2；外部字段borrow_detail_udf003。 */
-    @JsonProperty("borrow_detail_udf003") private final BigDecimal borrowDetailUdf003;
-    /** 借出明细_自定义字段3；外部字段borrow_detail_udf011。 */
-    @JsonProperty("borrow_detail_udf011") private final BigDecimal borrowDetailUdf011;
-    /** 借出明细_自定义字段4；外部字段borrow_detail_udf012。 */
-    @JsonProperty("borrow_detail_udf012") private final BigDecimal borrowDetailUdf012;
-    /** 借出明细_自定义字段5；外部字段borrow_detail_udf013。 */
-    @JsonProperty("borrow_detail_udf013") private final BigDecimal borrowDetailUdf013;
-    /** 借出明细_自定义字段6；外部字段borrow_detail_udf021。 */
-    @JsonProperty("borrow_detail_udf021") private final JsonNode borrowDetailUdf021;
-    /** 借出明细_自定义字段7；外部字段borrow_detail_udf022。 */
-    @JsonProperty("borrow_detail_udf022") private final JsonNode borrowDetailUdf022;
-    /** 借出明细_自定义字段8；外部字段borrow_detail_udf023。 */
-    @JsonProperty("borrow_detail_udf023") private final JsonNode borrowDetailUdf023;
-    /** 借出明细_自定义字段9；外部字段borrow_detail_udf024。 */
-    @JsonProperty("borrow_detail_udf024") private final JsonNode borrowDetailUdf024;
-    /** 借出明细_自定义字段10；外部字段borrow_detail_udf025。 */
-    @JsonProperty("borrow_detail_udf025") private final JsonNode borrowDetailUdf025;
-    /** 借出明细_自定义字段11；外部字段borrow_detail_udf026。 */
-    @JsonProperty("borrow_detail_udf026") private final JsonNode borrowDetailUdf026;
-    /** 借出明细_自定义字段12；外部字段borrow_detail_udf041。 */
-    @JsonProperty("borrow_detail_udf041") private final JsonNode borrowDetailUdf041;
-    /** 借出明细_自定义字段13；外部字段borrow_detail_udf042。 */
-    @JsonProperty("borrow_detail_udf042") private final JsonNode borrowDetailUdf042;
-    /** 借出明细_序列号已采集数量；外部字段sn_collect_qty。 */
-    @JsonProperty("sn_collect_qty") private final BigDecimal snCollectQty;
-    /** 借出明细_序列号检核码；外部字段sn_collect_status。 */
-    @JsonProperty("sn_collect_status") private final JsonNode snCollectStatus;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private BorrowDocQueryRow(JsonNode node) {
         super(node);
@@ -203,8 +83,8 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
         docNo = value("doc_no");
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
-        docDate = value("doc_date");
-        tradeDate = value("trade_date");
+        docDate = text("doc_date");
+        tradeDate = text("trade_date");
         limitTransferOutWarehouseNo = value("limit_transfer_out_warehouse_no");
         limitTransferOutWarehouseName = value("limit_transfer_out_warehouse_name");
         limitTransferInWarehouseNo = value("limit_transfer_in_warehouse_no");
@@ -218,78 +98,18 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
         numberOfPieces = integer("number_of_pieces");
         remark = value("remark");
         approveStatus = value("approve_status");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        itemNo = value("item_no");
-        seq = integer("seq");
-        transferOutWarehouseNo = value("transfer_out_warehouse_no");
-        transferOutWarehouseName = value("transfer_out_warehouse_name");
-        transferInWarehouseNo = value("transfer_in_warehouse_no");
-        transferInWarehouseName = value("transfer_in_warehouse_name");
-        transferOutStorageSpacesNo = value("transfer_out_storage_spaces_no");
-        transferOutStorageSpacesName = value("transfer_out_storage_spaces_name");
-        transferInStorageSpacesNo = value("transfer_in_storage_spaces_no");
-        transferInStorageSpacesName = value("transfer_in_storage_spaces_name");
-        effectiveDate = value("effective_date");
-        effectiveDeadline = value("effective_deadline");
-        lotNo = value("lot_no");
-        lotName = value("lot_name");
-        businessQty = decimal("business_qty");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        inventoryQty = decimal("inventory_qty");
-        secondQty = decimal("second_qty");
-        returnBusinessQty = decimal("return_business_qty");
-        closeCode = value("close_code");
-        borrowDetailNumberOfPieces = integer("borrow_detail_number_of_pieces");
-        planReturnDate = value("plan_return_date");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        borrowDetailRemark = value("borrow_detail_remark");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        borrowDetailUdf001 = decimal("borrow_detail_udf001");
-        borrowDetailUdf002 = decimal("borrow_detail_udf002");
-        borrowDetailUdf003 = decimal("borrow_detail_udf003");
-        borrowDetailUdf011 = decimal("borrow_detail_udf011");
-        borrowDetailUdf012 = decimal("borrow_detail_udf012");
-        borrowDetailUdf013 = decimal("borrow_detail_udf013");
-        borrowDetailUdf021 = value("borrow_detail_udf021");
-        borrowDetailUdf022 = value("borrow_detail_udf022");
-        borrowDetailUdf023 = value("borrow_detail_udf023");
-        borrowDetailUdf024 = value("borrow_detail_udf024");
-        borrowDetailUdf025 = value("borrow_detail_udf025");
-        borrowDetailUdf026 = value("borrow_detail_udf026");
-        borrowDetailUdf041 = value("borrow_detail_udf041");
-        borrowDetailUdf042 = value("borrow_detail_udf042");
-        snCollectQty = decimal("sn_collect_qty");
-        snCollectStatus = value("sn_collect_status");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -312,10 +132,10 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取交易日期（trade_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTradeDate() { return tradeDate.deepCopy(); }
+    public String getTradeDate() { return tradeDate; }
 
     /** 读取限用转出仓库编号（limit_transfer_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLimitTransferOutWarehouseNo() { return limitTransferOutWarehouseNo.deepCopy(); }
@@ -356,186 +176,6 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取借出明细_品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取借出明细_规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
-
-    /** 读取借出明细_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取借出明细_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
-
-    /** 读取借出明细_品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取借出明细_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取借出明细_转出仓库编号（transfer_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutWarehouseNo() { return transferOutWarehouseNo.deepCopy(); }
-
-    /** 读取借出明细_转出仓库名称（transfer_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutWarehouseName() { return transferOutWarehouseName.deepCopy(); }
-
-    /** 读取借出明细_转入仓库编号（transfer_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInWarehouseNo() { return transferInWarehouseNo.deepCopy(); }
-
-    /** 读取借出明细_转入仓库名称（transfer_in_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInWarehouseName() { return transferInWarehouseName.deepCopy(); }
-
-    /** 读取借出明细_转出库位编号（transfer_out_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutStorageSpacesNo() { return transferOutStorageSpacesNo.deepCopy(); }
-
-    /** 读取借出明细_转出库位名称（transfer_out_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutStorageSpacesName() { return transferOutStorageSpacesName.deepCopy(); }
-
-    /** 读取借出明细_转入库位编号（transfer_in_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInStorageSpacesNo() { return transferInStorageSpacesNo.deepCopy(); }
-
-    /** 读取借出明细_转入库位名称（transfer_in_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInStorageSpacesName() { return transferInStorageSpacesName.deepCopy(); }
-
-    /** 读取借出明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取借出明细_有效截止日期（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
-
-    /** 读取借出明细_批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
-
-    /** 读取借出明细_批号说明（lot_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotName() { return lotName.deepCopy(); }
-
-    /** 读取借出明细_业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBusinessQty() { return businessQty; }
-
-    /** 读取借出明细_业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
-
-    /** 读取借出明细_业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
-
-    /** 读取借出明细_库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryQty() { return inventoryQty; }
-
-    /** 读取借出明细_第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取借出明细_归还业务数量（return_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReturnBusinessQty() { return returnBusinessQty; }
-
-    /** 读取借出明细_结束（close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCloseCode() { return closeCode.deepCopy(); }
-
-    /** 读取借出明细_件数（borrow_detail_number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBorrowDetailNumberOfPieces() { return borrowDetailNumberOfPieces; }
-
-    /** 读取借出明细_预计归还日（plan_return_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanReturnDate() { return planReturnDate.deepCopy(); }
-
-    /** 读取借出明细_项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
-
-    /** 读取借出明细_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
-    /** 读取借出明细_备注（borrow_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailRemark() { return borrowDetailRemark.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取借出明细_自定义字段0（borrow_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBorrowDetailUdf001() { return borrowDetailUdf001; }
-
-    /** 读取借出明细_自定义字段1（borrow_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBorrowDetailUdf002() { return borrowDetailUdf002; }
-
-    /** 读取借出明细_自定义字段2（borrow_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBorrowDetailUdf003() { return borrowDetailUdf003; }
-
-    /** 读取借出明细_自定义字段3（borrow_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBorrowDetailUdf011() { return borrowDetailUdf011; }
-
-    /** 读取借出明细_自定义字段4（borrow_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBorrowDetailUdf012() { return borrowDetailUdf012; }
-
-    /** 读取借出明细_自定义字段5（borrow_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBorrowDetailUdf013() { return borrowDetailUdf013; }
-
-    /** 读取借出明细_自定义字段6（borrow_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf021() { return borrowDetailUdf021.deepCopy(); }
-
-    /** 读取借出明细_自定义字段7（borrow_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf022() { return borrowDetailUdf022.deepCopy(); }
-
-    /** 读取借出明细_自定义字段8（borrow_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf023() { return borrowDetailUdf023.deepCopy(); }
-
-    /** 读取借出明细_自定义字段9（borrow_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf024() { return borrowDetailUdf024.deepCopy(); }
-
-    /** 读取借出明细_自定义字段10（borrow_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf025() { return borrowDetailUdf025.deepCopy(); }
-
-    /** 读取借出明细_自定义字段11（borrow_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf026() { return borrowDetailUdf026.deepCopy(); }
-
-    /** 读取借出明细_自定义字段12（borrow_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf041() { return borrowDetailUdf041.deepCopy(); }
-
-    /** 读取借出明细_自定义字段13（borrow_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowDetailUdf042() { return borrowDetailUdf042.deepCopy(); }
-
-    /** 读取借出明细_序列号已采集数量（sn_collect_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSnCollectQty() { return snCollectQty; }
-
-    /** 读取借出明细_序列号检核码（sn_collect_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSnCollectStatus() { return snCollectStatus.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -543,7 +183,7 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -552,7 +192,7 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -561,7 +201,7 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -570,6 +210,6 @@ public final class BorrowDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_ITEM_GROUP_SALES服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES")
@@ -18,21 +20,37 @@ public final class ItemGroupSalesGateway extends E10Gateway {
     public ItemGroupSalesGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 生效品号群组销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_SALES；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "Available",
             serviceName = "e10.oapi.item.group.sales.data.available", description = "生效品号群组销售信息")
-    public E10OperationBusinessResponse<ItemGroupSalesContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.sales.data.available", request, ItemGroupSalesContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupSalesAvailableResponseData> available(ItemGroupSalesAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效品号群组销售信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "Available",
+            serviceName = "e10.oapi.item.group.sales.data.available", description = "生效品号群组销售信息")
+    public E10OperationBusinessResponse<ItemGroupSalesAvailableResponseData> available(List<ItemGroupSalesAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.group.sales.data.available", "Available_0001", "data_keys",
+                ItemGroupSalesAvailableRequest.class, requests, ItemGroupSalesAvailableResponseData::from);
     }
 
     /** 失效品号群组销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_SALES；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "UnAvailable",
             serviceName = "e10.oapi.item.group.sales.data.unavailable", description = "失效品号群组销售信息")
-    public E10OperationBusinessResponse<ItemGroupSalesContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.sales.data.unavailable", request, ItemGroupSalesContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupSalesUnAvailableResponseData> unAvailable(ItemGroupSalesUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效品号群组销售信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.group.sales.data.unavailable", description = "失效品号群组销售信息")
+    public E10OperationBusinessResponse<ItemGroupSalesUnAvailableResponseData> unAvailable(List<ItemGroupSalesUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.group.sales.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemGroupSalesUnAvailableRequest.class, requests, ItemGroupSalesUnAvailableResponseData::from);
     }
 
     /** 查询品号群组销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_SALES；操作Query。
@@ -45,21 +63,37 @@ public final class ItemGroupSalesGateway extends E10Gateway {
     }
 
     /** 读取品号群组销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_SALES；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "Read",
             serviceName = "e10.oapi.item.group.sales.details.data.read.get", description = "读取品号群组销售信息")
-    public E10OperationBusinessResponse<ItemGroupSalesContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.sales.details.data.read.get", request, ItemGroupSalesContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupSalesReadResponseData> read(ItemGroupSalesReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号群组销售信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "Read",
+            serviceName = "e10.oapi.item.group.sales.details.data.read.get", description = "读取品号群组销售信息")
+    public E10OperationBusinessResponse<ItemGroupSalesReadResponseData> read(List<ItemGroupSalesReadRequest> requests) {
+        return executeExchange("e10.oapi.item.group.sales.details.data.read.get", "Read_0001", "data_keys",
+                ItemGroupSalesReadRequest.class, requests, ItemGroupSalesReadResponseData::from);
     }
 
     /** 删除品号群组销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_SALES；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "Delete",
             serviceName = "e10.oapi.item.group.sales.data.delete", description = "删除品号群组销售信息")
-    public E10OperationBusinessResponse<ItemGroupSalesContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.sales.data.delete", request, ItemGroupSalesContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupSalesDeleteResponseData> delete(ItemGroupSalesDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除品号群组销售信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_SALES", operation = "Delete",
+            serviceName = "e10.oapi.item.group.sales.data.delete", description = "删除品号群组销售信息")
+    public E10OperationBusinessResponse<ItemGroupSalesDeleteResponseData> delete(List<ItemGroupSalesDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.group.sales.data.delete", "Delete_0001", "data_keys",
+                ItemGroupSalesDeleteRequest.class, requests, ItemGroupSalesDeleteResponseData::from);
     }
 
 }

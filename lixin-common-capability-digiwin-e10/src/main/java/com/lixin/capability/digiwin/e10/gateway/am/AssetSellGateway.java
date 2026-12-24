@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.am.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.am.*;
-import com.lixin.capability.digiwin.e10.contract.am.*;
 
 /** OAPI_AM_ASSET_SELL服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL")
@@ -27,48 +29,88 @@ public final class AssetSellGateway extends E10Gateway {
     }
 
     /** 读取资产出售单。分组OAPI_AM；类型OAPI_AM_ASSET_SELL；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Read",
             serviceName = "e10.oapi.asset.sell.details.data.read.get", description = "读取资产出售单")
-    public E10OperationBusinessResponse<AssetSellContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.sell.details.data.read.get", request, AssetSellContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<AssetSellReadResponseData> read(AssetSellReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取资产出售单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Read",
+            serviceName = "e10.oapi.asset.sell.details.data.read.get", description = "读取资产出售单")
+    public E10OperationBusinessResponse<AssetSellReadResponseData> read(List<AssetSellReadRequest> requests) {
+        return executeExchange("e10.oapi.asset.sell.details.data.read.get", "Read_0001", "data_keys",
+                AssetSellReadRequest.class, requests, AssetSellReadResponseData::from);
     }
 
     /** 删除资产出售单。分组OAPI_AM；类型OAPI_AM_ASSET_SELL；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Delete",
             serviceName = "e10.oapi.asset.sell.data.delete", description = "删除资产出售单")
-    public E10OperationBusinessResponse<AssetSellContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.sell.data.delete", request, AssetSellContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<AssetSellDeleteResponseData> delete(AssetSellDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除资产出售单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Delete",
+            serviceName = "e10.oapi.asset.sell.data.delete", description = "删除资产出售单")
+    public E10OperationBusinessResponse<AssetSellDeleteResponseData> delete(List<AssetSellDeleteRequest> requests) {
+        return executeExchange("e10.oapi.asset.sell.data.delete", "Delete_0001", "data_keys",
+                AssetSellDeleteRequest.class, requests, AssetSellDeleteResponseData::from);
     }
 
     /** 审核资产出售单。分组OAPI_AM；类型OAPI_AM_ASSET_SELL；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Confirm",
             serviceName = "e10.oapi.asset.sell.data.approve", description = "审核资产出售单")
-    public E10OperationBusinessResponse<AssetSellContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.sell.data.approve", request, AssetSellContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetSellConfirmResponseData> confirm(AssetSellConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核资产出售单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Confirm",
+            serviceName = "e10.oapi.asset.sell.data.approve", description = "审核资产出售单")
+    public E10OperationBusinessResponse<AssetSellConfirmResponseData> confirm(List<AssetSellConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.sell.data.approve", "Confirm_0001", "data_keys",
+                AssetSellConfirmRequest.class, requests, AssetSellConfirmResponseData::from);
     }
 
     /** 撤销审核资产出售单。分组OAPI_AM；类型OAPI_AM_ASSET_SELL；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "DisConfirm",
             serviceName = "e10.oapi.asset.sell.data.disapprove", description = "撤销审核资产出售单")
-    public E10OperationBusinessResponse<AssetSellContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.sell.data.disapprove", request, AssetSellContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetSellDisConfirmResponseData> disConfirm(AssetSellDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核资产出售单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "DisConfirm",
+            serviceName = "e10.oapi.asset.sell.data.disapprove", description = "撤销审核资产出售单")
+    public E10OperationBusinessResponse<AssetSellDisConfirmResponseData> disConfirm(List<AssetSellDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.sell.data.disapprove", "DisConfirm_0001", "data_keys",
+                AssetSellDisConfirmRequest.class, requests, AssetSellDisConfirmResponseData::from);
     }
 
     /** 作废资产出售单。分组OAPI_AM；类型OAPI_AM_ASSET_SELL；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Void",
             serviceName = "e10.oapi.asset.sell.data.invalid", description = "作废资产出售单")
-    public E10OperationBusinessResponse<AssetSellContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.sell.data.invalid", request, AssetSellContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<AssetSellVoidResponseData> voidOperation(AssetSellVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废资产出售单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_SELL", operation = "Void",
+            serviceName = "e10.oapi.asset.sell.data.invalid", description = "作废资产出售单")
+    public E10OperationBusinessResponse<AssetSellVoidResponseData> voidOperation(List<AssetSellVoidRequest> requests) {
+        return executeExchange("e10.oapi.asset.sell.data.invalid", "Void_0001", "data_keys",
+                AssetSellVoidRequest.class, requests, AssetSellVoidResponseData::from);
     }
 
 }

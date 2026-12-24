@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.eqt.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.eqt.*;
-import com.lixin.capability.digiwin.e10.contract.eqt.*;
 
 /** OAPI_EQT_REPAIR_REQUESTION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION")
@@ -27,48 +29,88 @@ public final class RepairRequestionGateway extends E10Gateway {
     }
 
     /** 读取报修单。分组OAPI_EQT；类型OAPI_EQT_REPAIR_REQUESTION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Read",
             serviceName = "e10.oapi.repair.requestion.details.data.read.get", description = "读取报修单")
-    public E10OperationBusinessResponse<RepairRequestionContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.repair.requestion.details.data.read.get", request, RepairRequestionContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<RepairRequestionReadResponseData> read(RepairRequestionReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取报修单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Read",
+            serviceName = "e10.oapi.repair.requestion.details.data.read.get", description = "读取报修单")
+    public E10OperationBusinessResponse<RepairRequestionReadResponseData> read(List<RepairRequestionReadRequest> requests) {
+        return executeExchange("e10.oapi.repair.requestion.details.data.read.get", "Read_0001", "data_keys",
+                RepairRequestionReadRequest.class, requests, RepairRequestionReadResponseData::from);
     }
 
     /** 删除报修单。分组OAPI_EQT；类型OAPI_EQT_REPAIR_REQUESTION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Delete",
             serviceName = "e10.oapi.repair.requestion.data.delete", description = "删除报修单")
-    public E10OperationBusinessResponse<RepairRequestionContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.repair.requestion.data.delete", request, RepairRequestionContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<RepairRequestionDeleteResponseData> delete(RepairRequestionDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除报修单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Delete",
+            serviceName = "e10.oapi.repair.requestion.data.delete", description = "删除报修单")
+    public E10OperationBusinessResponse<RepairRequestionDeleteResponseData> delete(List<RepairRequestionDeleteRequest> requests) {
+        return executeExchange("e10.oapi.repair.requestion.data.delete", "Delete_0001", "data_keys",
+                RepairRequestionDeleteRequest.class, requests, RepairRequestionDeleteResponseData::from);
     }
 
     /** 审核报修单。分组OAPI_EQT；类型OAPI_EQT_REPAIR_REQUESTION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Confirm",
             serviceName = "e10.oapi.repair.requestion.data.approve", description = "审核报修单")
-    public E10OperationBusinessResponse<RepairRequestionContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.repair.requestion.data.approve", request, RepairRequestionContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<RepairRequestionConfirmResponseData> confirm(RepairRequestionConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核报修单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Confirm",
+            serviceName = "e10.oapi.repair.requestion.data.approve", description = "审核报修单")
+    public E10OperationBusinessResponse<RepairRequestionConfirmResponseData> confirm(List<RepairRequestionConfirmRequest> requests) {
+        return executeExchange("e10.oapi.repair.requestion.data.approve", "Confirm_0001", "data_keys",
+                RepairRequestionConfirmRequest.class, requests, RepairRequestionConfirmResponseData::from);
     }
 
     /** 撤销审核报修单。分组OAPI_EQT；类型OAPI_EQT_REPAIR_REQUESTION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "DisConfirm",
             serviceName = "e10.oapi.repair.requestion.data.disapprove", description = "撤销审核报修单")
-    public E10OperationBusinessResponse<RepairRequestionContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.repair.requestion.data.disapprove", request, RepairRequestionContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<RepairRequestionDisConfirmResponseData> disConfirm(RepairRequestionDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核报修单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "DisConfirm",
+            serviceName = "e10.oapi.repair.requestion.data.disapprove", description = "撤销审核报修单")
+    public E10OperationBusinessResponse<RepairRequestionDisConfirmResponseData> disConfirm(List<RepairRequestionDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.repair.requestion.data.disapprove", "DisConfirm_0001", "data_keys",
+                RepairRequestionDisConfirmRequest.class, requests, RepairRequestionDisConfirmResponseData::from);
     }
 
     /** 作废报修单。分组OAPI_EQT；类型OAPI_EQT_REPAIR_REQUESTION；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Void",
             serviceName = "e10.oapi.repair.requestion.data.invalid", description = "作废报修单")
-    public E10OperationBusinessResponse<RepairRequestionContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.repair.requestion.data.invalid", request, RepairRequestionContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<RepairRequestionVoidResponseData> voidOperation(RepairRequestionVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废报修单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_REPAIR_REQUESTION", operation = "Void",
+            serviceName = "e10.oapi.repair.requestion.data.invalid", description = "作废报修单")
+    public E10OperationBusinessResponse<RepairRequestionVoidResponseData> voidOperation(List<RepairRequestionVoidRequest> requests) {
+        return executeExchange("e10.oapi.repair.requestion.data.invalid", "Void_0001", "data_keys",
+                RepairRequestionVoidRequest.class, requests, RepairRequestionVoidResponseData::from);
     }
 
 }

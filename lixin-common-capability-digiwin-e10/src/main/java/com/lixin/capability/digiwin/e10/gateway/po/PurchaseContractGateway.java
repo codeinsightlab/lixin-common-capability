@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_PURCHASE_CONTRACT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT")
@@ -18,30 +20,54 @@ public final class PurchaseContractGateway extends E10Gateway {
     public PurchaseContractGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Confirm",
             serviceName = "e10.oapi.purchase.contract.data.approve", description = "审核采购合同")
-    public E10OperationBusinessResponse<PurchaseContractContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.contract.data.approve", request, PurchaseContractContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<PurchaseContractConfirmResponseData> confirm(PurchaseContractConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核采购合同。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Confirm",
+            serviceName = "e10.oapi.purchase.contract.data.approve", description = "审核采购合同")
+    public E10OperationBusinessResponse<PurchaseContractConfirmResponseData> confirm(List<PurchaseContractConfirmRequest> requests) {
+        return executeExchange("e10.oapi.purchase.contract.data.approve", "Confirm_0001", "data_keys",
+                PurchaseContractConfirmRequest.class, requests, PurchaseContractConfirmResponseData::from);
     }
 
     /** 撤销审核采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "DisConfirm",
             serviceName = "e10.oapi.purchase.contract.data.disapprove", description = "撤销审核采购合同")
-    public E10OperationBusinessResponse<PurchaseContractContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.contract.data.disapprove", request, PurchaseContractContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<PurchaseContractDisConfirmResponseData> disConfirm(PurchaseContractDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核采购合同。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "DisConfirm",
+            serviceName = "e10.oapi.purchase.contract.data.disapprove", description = "撤销审核采购合同")
+    public E10OperationBusinessResponse<PurchaseContractDisConfirmResponseData> disConfirm(List<PurchaseContractDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.purchase.contract.data.disapprove", "DisConfirm_0001", "data_keys",
+                PurchaseContractDisConfirmRequest.class, requests, PurchaseContractDisConfirmResponseData::from);
     }
 
     /** 删除采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Delete",
             serviceName = "e10.oapi.purchase.contract.data..delete", description = "删除采购合同")
-    public E10OperationBusinessResponse<PurchaseContractContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.contract.data..delete", request, PurchaseContractContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<PurchaseContractDeleteResponseData> delete(PurchaseContractDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除采购合同。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Delete",
+            serviceName = "e10.oapi.purchase.contract.data..delete", description = "删除采购合同")
+    public E10OperationBusinessResponse<PurchaseContractDeleteResponseData> delete(List<PurchaseContractDeleteRequest> requests) {
+        return executeExchange("e10.oapi.purchase.contract.data..delete", "Delete_0001", "data_keys",
+                PurchaseContractDeleteRequest.class, requests, PurchaseContractDeleteResponseData::from);
     }
 
     /** 查询采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Query。
@@ -54,21 +80,37 @@ public final class PurchaseContractGateway extends E10Gateway {
     }
 
     /** 读取采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Read",
             serviceName = "e10.oapi.purchase.contract.details.data.read.get", description = "读取采购合同")
-    public E10OperationBusinessResponse<PurchaseContractContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.contract.details.data.read.get", request, PurchaseContractContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PurchaseContractReadResponseData> read(PurchaseContractReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取采购合同。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Read",
+            serviceName = "e10.oapi.purchase.contract.details.data.read.get", description = "读取采购合同")
+    public E10OperationBusinessResponse<PurchaseContractReadResponseData> read(List<PurchaseContractReadRequest> requests) {
+        return executeExchange("e10.oapi.purchase.contract.details.data.read.get", "Read_0001", "data_keys",
+                PurchaseContractReadRequest.class, requests, PurchaseContractReadResponseData::from);
     }
 
     /** 作废采购合同。分组OAPI_PO；类型OAPI_PO_PURCHASE_CONTRACT；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Void",
             serviceName = "e10.oapi.purchase.contract.data.invalid", description = "作废采购合同")
-    public E10OperationBusinessResponse<PurchaseContractContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.contract.data.invalid", request, PurchaseContractContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<PurchaseContractVoidResponseData> voidOperation(PurchaseContractVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废采购合同。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_CONTRACT", operation = "Void",
+            serviceName = "e10.oapi.purchase.contract.data.invalid", description = "作废采购合同")
+    public E10OperationBusinessResponse<PurchaseContractVoidResponseData> voidOperation(List<PurchaseContractVoidRequest> requests) {
+        return executeExchange("e10.oapi.purchase.contract.data.invalid", "Void_0001", "data_keys",
+                PurchaseContractVoidRequest.class, requests, PurchaseContractVoidResponseData::from);
     }
 
 }

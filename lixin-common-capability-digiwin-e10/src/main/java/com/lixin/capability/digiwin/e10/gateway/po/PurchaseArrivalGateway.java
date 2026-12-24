@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_PURCHASE_ARRIVAL服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL")
@@ -27,75 +29,139 @@ public final class PurchaseArrivalGateway extends E10Gateway {
     }
 
     /** 读取到货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Read",
             serviceName = "e10.oapi.purchase.arrival.details.data.read.get", description = "读取到货单")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.details.data.read.get", request, PurchaseArrivalContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalReadResponseData> read(PurchaseArrivalReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取到货单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Read",
+            serviceName = "e10.oapi.purchase.arrival.details.data.read.get", description = "读取到货单")
+    public E10OperationBusinessResponse<PurchaseArrivalReadResponseData> read(List<PurchaseArrivalReadRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.details.data.read.get", "Read_0001", "data_keys",
+                PurchaseArrivalReadRequest.class, requests, PurchaseArrivalReadResponseData::from);
     }
 
     /** 删除到货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Delete",
             serviceName = "e10.oapi.purchase.arrival.data.delete", description = "删除到货单")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.data.delete", request, PurchaseArrivalContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalDeleteResponseData> delete(PurchaseArrivalDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除到货单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Delete",
+            serviceName = "e10.oapi.purchase.arrival.data.delete", description = "删除到货单")
+    public E10OperationBusinessResponse<PurchaseArrivalDeleteResponseData> delete(List<PurchaseArrivalDeleteRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.delete", "Delete_0001", "data_keys",
+                PurchaseArrivalDeleteRequest.class, requests, PurchaseArrivalDeleteResponseData::from);
     }
 
     /** 审核到货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Confirm",
             serviceName = "e10.oapi.purchase.arrival.data.approve", description = "审核到货单")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.data.approve", request, PurchaseArrivalContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalConfirmResponseData> confirm(PurchaseArrivalConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核到货单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Confirm",
+            serviceName = "e10.oapi.purchase.arrival.data.approve", description = "审核到货单")
+    public E10OperationBusinessResponse<PurchaseArrivalConfirmResponseData> confirm(List<PurchaseArrivalConfirmRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.approve", "Confirm_0001", "data_keys",
+                PurchaseArrivalConfirmRequest.class, requests, PurchaseArrivalConfirmResponseData::from);
     }
 
     /** 撤销审核到货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "DisConfirm",
             serviceName = "e10.oapi.purchase.arrival.data.disapprove", description = "撤销审核到货单")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.data.disapprove", request, PurchaseArrivalContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalDisConfirmResponseData> disConfirm(PurchaseArrivalDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核到货单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "DisConfirm",
+            serviceName = "e10.oapi.purchase.arrival.data.disapprove", description = "撤销审核到货单")
+    public E10OperationBusinessResponse<PurchaseArrivalDisConfirmResponseData> disConfirm(List<PurchaseArrivalDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.disapprove", "DisConfirm_0001", "data_keys",
+                PurchaseArrivalDisConfirmRequest.class, requests, PurchaseArrivalDisConfirmResponseData::from);
     }
 
     /** 作废到货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Void",
             serviceName = "e10.oapi.purchase.arrival.data.invalid", description = "作废到货单")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.data.invalid", request, PurchaseArrivalContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalVoidResponseData> voidOperation(PurchaseArrivalVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废到货单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Void",
+            serviceName = "e10.oapi.purchase.arrival.data.invalid", description = "作废到货单")
+    public E10OperationBusinessResponse<PurchaseArrivalVoidResponseData> voidOperation(List<PurchaseArrivalVoidRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.invalid", "Void_0001", "data_keys",
+                PurchaseArrivalVoidRequest.class, requests, PurchaseArrivalVoidResponseData::from);
     }
 
     /** 创建到货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Create",
             serviceName = "e10.oapi.purchase.arrival.data.create", description = "创建到货单")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.purchase.arrival.data.create", request, PurchaseArrivalContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalCreateResponseData> create(PurchaseArrivalCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建到货单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Create",
+            serviceName = "e10.oapi.purchase.arrival.data.create", description = "创建到货单")
+    public E10OperationBusinessResponse<PurchaseArrivalCreateResponseData> create(List<PurchaseArrivalCreateRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.create", "Create_0001", "datas",
+                PurchaseArrivalCreateRequest.class, requests, PurchaseArrivalCreateResponseData::from);
     }
 
     /** 到货单指定结束。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作Terminate。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Terminate_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Terminate",
             serviceName = "e10.oapi.purchase.arrival.data.terminate", description = "到货单指定结束")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.TerminateResponseData> terminate(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.data.terminate", request, PurchaseArrivalContract.TerminateResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalTerminateResponseData> terminate(PurchaseArrivalTerminateRequest request) {
+        return terminate(Collections.singletonList(request));
+    }
+
+    /** 批量到货单指定结束。项目 Terminate_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "Terminate",
+            serviceName = "e10.oapi.purchase.arrival.data.terminate", description = "到货单指定结束")
+    public E10OperationBusinessResponse<PurchaseArrivalTerminateResponseData> terminate(List<PurchaseArrivalTerminateRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.terminate", "Terminate_0001", "data_keys",
+                PurchaseArrivalTerminateRequest.class, requests, PurchaseArrivalTerminateResponseData::from);
     }
 
     /** 到货单取消指定结束。分组OAPI_PO；类型OAPI_PO_PURCHASE_ARRIVAL；操作DisTerminate。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisTerminate_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "DisTerminate",
             serviceName = "e10.oapi.purchase.arrival.data.disterminate", description = "到货单取消指定结束")
-    public E10OperationBusinessResponse<PurchaseArrivalContract.DisTerminateResponseData> disTerminate(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.arrival.data.disterminate", request, PurchaseArrivalContract.DisTerminateResponseData::from);
+    public E10OperationBusinessResponse<PurchaseArrivalDisTerminateResponseData> disTerminate(PurchaseArrivalDisTerminateRequest request) {
+        return disTerminate(Collections.singletonList(request));
+    }
+
+    /** 批量到货单取消指定结束。项目 DisTerminate_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_ARRIVAL", operation = "DisTerminate",
+            serviceName = "e10.oapi.purchase.arrival.data.disterminate", description = "到货单取消指定结束")
+    public E10OperationBusinessResponse<PurchaseArrivalDisTerminateResponseData> disTerminate(List<PurchaseArrivalDisTerminateRequest> requests) {
+        return executeExchange("e10.oapi.purchase.arrival.data.disterminate", "DisTerminate_0001", "data_keys",
+                PurchaseArrivalDisTerminateRequest.class, requests, PurchaseArrivalDisTerminateResponseData::from);
     }
 
 }

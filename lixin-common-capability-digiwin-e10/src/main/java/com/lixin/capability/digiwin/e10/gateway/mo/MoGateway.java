@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.mo.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.mo.*;
-import com.lixin.capability.digiwin.e10.contract.mo.*;
 
 /** OAPI_MO_MO服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_MO")
@@ -27,66 +29,122 @@ public final class MoGateway extends E10Gateway {
     }
 
     /** 读取工单。分组OAPI_MO；类型OAPI_MO_MO；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Read",
             serviceName = "e10.oapi.wo.details.data.read.get", description = "读取工单")
-    public E10OperationBusinessResponse<MoContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.details.data.read.get", request, MoContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MoReadResponseData> read(MoReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Read",
+            serviceName = "e10.oapi.wo.details.data.read.get", description = "读取工单")
+    public E10OperationBusinessResponse<MoReadResponseData> read(List<MoReadRequest> requests) {
+        return executeExchange("e10.oapi.wo.details.data.read.get", "Read_0001", "data_keys",
+                MoReadRequest.class, requests, MoReadResponseData::from);
     }
 
     /** 删除工单。分组OAPI_MO；类型OAPI_MO_MO；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Delete",
             serviceName = "e10.oapi.wo.data.delete", description = "删除工单")
-    public E10OperationBusinessResponse<MoContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.data.delete", request, MoContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<MoDeleteResponseData> delete(MoDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除工单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Delete",
+            serviceName = "e10.oapi.wo.data.delete", description = "删除工单")
+    public E10OperationBusinessResponse<MoDeleteResponseData> delete(List<MoDeleteRequest> requests) {
+        return executeExchange("e10.oapi.wo.data.delete", "Delete_0001", "data_keys",
+                MoDeleteRequest.class, requests, MoDeleteResponseData::from);
     }
 
     /** 审核工单。分组OAPI_MO；类型OAPI_MO_MO；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Confirm",
             serviceName = "e10.oapi.wo.data.approve", description = "审核工单")
-    public E10OperationBusinessResponse<MoContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.data.approve", request, MoContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<MoConfirmResponseData> confirm(MoConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核工单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Confirm",
+            serviceName = "e10.oapi.wo.data.approve", description = "审核工单")
+    public E10OperationBusinessResponse<MoConfirmResponseData> confirm(List<MoConfirmRequest> requests) {
+        return executeExchange("e10.oapi.wo.data.approve", "Confirm_0001", "data_keys",
+                MoConfirmRequest.class, requests, MoConfirmResponseData::from);
     }
 
     /** 撤销审核工单。分组OAPI_MO；类型OAPI_MO_MO；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "DisConfirm",
             serviceName = "e10.oapi.wo.data.disapprove", description = "撤销审核工单")
-    public E10OperationBusinessResponse<MoContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.data.disapprove", request, MoContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<MoDisConfirmResponseData> disConfirm(MoDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核工单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "DisConfirm",
+            serviceName = "e10.oapi.wo.data.disapprove", description = "撤销审核工单")
+    public E10OperationBusinessResponse<MoDisConfirmResponseData> disConfirm(List<MoDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.wo.data.disapprove", "DisConfirm_0001", "data_keys",
+                MoDisConfirmRequest.class, requests, MoDisConfirmResponseData::from);
     }
 
     /** 作废工单。分组OAPI_MO；类型OAPI_MO_MO；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Void",
             serviceName = "e10.oapi.wo.data.invalid", description = "作废工单")
-    public E10OperationBusinessResponse<MoContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.data.invalid", request, MoContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<MoVoidResponseData> voidOperation(MoVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废工单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Void",
+            serviceName = "e10.oapi.wo.data.invalid", description = "作废工单")
+    public E10OperationBusinessResponse<MoVoidResponseData> voidOperation(List<MoVoidRequest> requests) {
+        return executeExchange("e10.oapi.wo.data.invalid", "Void_0001", "data_keys",
+                MoVoidRequest.class, requests, MoVoidResponseData::from);
     }
 
     /** 创建工单。分组OAPI_MO；类型OAPI_MO_MO；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Create",
             serviceName = "e10.oapi.wo.data.create", description = "创建工单")
-    public E10OperationBusinessResponse<MoContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.wo.data.create", request, MoContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<MoCreateResponseData> create(MoCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建工单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Create",
+            serviceName = "e10.oapi.wo.data.create", description = "创建工单")
+    public E10OperationBusinessResponse<MoCreateResponseData> create(List<MoCreateRequest> requests) {
+        return executeExchange("e10.oapi.wo.data.create", "Create_0001", "datas",
+                MoCreateRequest.class, requests, MoCreateResponseData::from);
     }
 
     /** 更新工单。分组OAPI_MO；类型OAPI_MO_MO；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Update",
             serviceName = "e10.oapi.wo.data.update", description = "更新工单")
-    public E10OperationBusinessResponse<MoContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.wo.data.update", request, MoContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<MoUpdateResponseData> update(MoUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新工单。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO", operation = "Update",
+            serviceName = "e10.oapi.wo.data.update", description = "更新工单")
+    public E10OperationBusinessResponse<MoUpdateResponseData> update(List<MoUpdateRequest> requests) {
+        return executeExchange("e10.oapi.wo.data.update", "Update_0001", "datas",
+                MoUpdateRequest.class, requests, MoUpdateResponseData::from);
     }
 
 }

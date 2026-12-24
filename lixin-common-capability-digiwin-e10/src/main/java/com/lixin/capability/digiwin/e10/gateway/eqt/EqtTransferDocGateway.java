@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.eqt.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.eqt.*;
-import com.lixin.capability.digiwin.e10.contract.eqt.*;
 
 /** OAPI_EQT_EQT_TRANSFER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC")
@@ -27,48 +29,88 @@ public final class EqtTransferDocGateway extends E10Gateway {
     }
 
     /** 读取设备收发单。分组OAPI_EQT；类型OAPI_EQT_EQT_TRANSFER_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Read",
             serviceName = "e10.oapi.eqt.transfer.doc.details.data.read.get", description = "读取设备收发单")
-    public E10OperationBusinessResponse<EqtTransferDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.transfer.doc.details.data.read.get", request, EqtTransferDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EqtTransferDocReadResponseData> read(EqtTransferDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取设备收发单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Read",
+            serviceName = "e10.oapi.eqt.transfer.doc.details.data.read.get", description = "读取设备收发单")
+    public E10OperationBusinessResponse<EqtTransferDocReadResponseData> read(List<EqtTransferDocReadRequest> requests) {
+        return executeExchange("e10.oapi.eqt.transfer.doc.details.data.read.get", "Read_0001", "data_keys",
+                EqtTransferDocReadRequest.class, requests, EqtTransferDocReadResponseData::from);
     }
 
     /** 删除设备收发单。分组OAPI_EQT；类型OAPI_EQT_EQT_TRANSFER_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Delete",
             serviceName = "e10.oapi.eqt.transfer.doc.data.delete", description = "删除设备收发单")
-    public E10OperationBusinessResponse<EqtTransferDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.transfer.doc.data.delete", request, EqtTransferDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EqtTransferDocDeleteResponseData> delete(EqtTransferDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除设备收发单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Delete",
+            serviceName = "e10.oapi.eqt.transfer.doc.data.delete", description = "删除设备收发单")
+    public E10OperationBusinessResponse<EqtTransferDocDeleteResponseData> delete(List<EqtTransferDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.eqt.transfer.doc.data.delete", "Delete_0001", "data_keys",
+                EqtTransferDocDeleteRequest.class, requests, EqtTransferDocDeleteResponseData::from);
     }
 
     /** 审核设备收发单。分组OAPI_EQT；类型OAPI_EQT_EQT_TRANSFER_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.eqt.transfer.doc.data.approve", description = "审核设备收发单")
-    public E10OperationBusinessResponse<EqtTransferDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.transfer.doc.data.approve", request, EqtTransferDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EqtTransferDocConfirmResponseData> confirm(EqtTransferDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核设备收发单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.eqt.transfer.doc.data.approve", description = "审核设备收发单")
+    public E10OperationBusinessResponse<EqtTransferDocConfirmResponseData> confirm(List<EqtTransferDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.eqt.transfer.doc.data.approve", "Confirm_0001", "data_keys",
+                EqtTransferDocConfirmRequest.class, requests, EqtTransferDocConfirmResponseData::from);
     }
 
     /** 撤销审核设备收发单。分组OAPI_EQT；类型OAPI_EQT_EQT_TRANSFER_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.eqt.transfer.doc.data.disapprove", description = "撤销审核设备收发单")
-    public E10OperationBusinessResponse<EqtTransferDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.transfer.doc.data.disapprove", request, EqtTransferDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EqtTransferDocDisConfirmResponseData> disConfirm(EqtTransferDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核设备收发单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.eqt.transfer.doc.data.disapprove", description = "撤销审核设备收发单")
+    public E10OperationBusinessResponse<EqtTransferDocDisConfirmResponseData> disConfirm(List<EqtTransferDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.eqt.transfer.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                EqtTransferDocDisConfirmRequest.class, requests, EqtTransferDocDisConfirmResponseData::from);
     }
 
     /** 作废设备收发单。分组OAPI_EQT；类型OAPI_EQT_EQT_TRANSFER_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Void",
             serviceName = "e10.oapi.eqt.transfer.doc.data.invalid", description = "作废设备收发单")
-    public E10OperationBusinessResponse<EqtTransferDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.eqt.transfer.doc.data.invalid", request, EqtTransferDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EqtTransferDocVoidResponseData> voidOperation(EqtTransferDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废设备收发单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_EQT_TRANSFER_DOC", operation = "Void",
+            serviceName = "e10.oapi.eqt.transfer.doc.data.invalid", description = "作废设备收发单")
+    public E10OperationBusinessResponse<EqtTransferDocVoidResponseData> voidOperation(List<EqtTransferDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.eqt.transfer.doc.data.invalid", "Void_0001", "data_keys",
+                EqtTransferDocVoidRequest.class, requests, EqtTransferDocVoidResponseData::from);
     }
 
 }

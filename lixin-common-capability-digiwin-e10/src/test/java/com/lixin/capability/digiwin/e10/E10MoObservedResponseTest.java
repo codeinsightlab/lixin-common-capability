@@ -61,7 +61,7 @@ class E10MoObservedResponseTest {
                 assertTrue(field.getName().matches("[a-z][A-Za-z0-9]*"));
                 declared.add(annotation.value());
             }
-            assertTrue(declared.containsAll(aliases), "DCXML may define additional columns beyond the observed row");
+            assertEquals(aliases, declared, rowClass.getSimpleName());
             ((ObjectNode) ((E10ObservedRecord) record).getSource()).removeAll();
             assertEquals(fixture, ((E10ObservedRecord) record).getSource());
             models++;
@@ -82,8 +82,8 @@ class E10MoObservedResponseTest {
 
     @Test void typedMoQueryRetainsUnknownFieldsAndIndependentSnapshots() throws Exception {
         local(200, envelope("{\"rows\":[{\"doc_no\":\"fixture\",\"unknown\":null}]}"), client -> {
-            E10QueryBusinessResponse<MoQueryRow> response = new OapiMoGateway(client).mo().query(new E10QueryRequest());
-            assertTrue(response.isSuccess());
+            E10QueryBusinessResponse<MoQueryRow> response = new OapiMoGateway(client).mo().query(E10QueryRequest.builder().build());
+            assertEquals("0", response.getExecution().getCode());
             MoQueryRow row = response.getRows().get(0);
             assertEquals("fixture", row.getDocNo());
             assertTrue(row.getSource().path("unknown").isNull());
@@ -91,10 +91,26 @@ class E10MoObservedResponseTest {
         });
     }
 
+    @Test void hiddenQueryColumnsRemainAccessibleOnlyThroughTheOriginalRow() throws Exception {
+        assertThrows(NoSuchMethodException.class, () -> MoQueryRow.class.getMethod("getWarehouseNo"));
+        assertThrows(NoSuchMethodException.class, () -> MoQueryRow.class.getMethod("getRequiredQty"));
+        String body = "{\"rows\":[{\"warehouse_no\":\"fixture\",\"required_qty\":12.5,\"lot_no\":null},{}]}";
+        local(200, envelope(body), client -> {
+            E10QueryBusinessResponse<MoQueryRow> result = new OapiMoGateway(client).mo().query(E10QueryRequest.builder().build());
+            MoQueryRow first = result.getRows().get(0);
+            JsonNode source = first.getSource();
+            assertEquals("fixture", source.get("warehouse_no").textValue());
+            assertEquals(new BigDecimal("12.5"), source.get("required_qty").decimalValue());
+            assertTrue(source.get("lot_no").isNull());
+            assertNull(result.getRows().get(1).getSource().get("lot_no"));
+            assertEquals(source, JSON.valueToTree(first));
+        });
+    }
+
     @Test void typedMoBusinessFailureDoesNotRequireSuccessfulRows() throws Exception {
         local(200, envelope("{\"result\":{\"error\":[{\"message\":\"fixture\"}]}}"), client -> {
             E10Exception error = assertThrows(E10Exception.class,
-                    () -> new OapiMoGateway(client).mo().query(new E10QueryRequest()));
+                    () -> new OapiMoGateway(client).mo().query(E10QueryRequest.builder().build()));
             assertEquals(E10Exception.Reason.RESULT_ERROR, error.getReason());
             assertEquals(E10Response.ItemStatus.ALL_FAILED, error.getResponse().getItemStatus());
             assertFalse(error.getResponse().getParameter().has("rows"));
@@ -105,7 +121,7 @@ class E10MoObservedResponseTest {
         String raw = envelope("{\"rows\":[{\"doc_no\":12}]}" );
         local(200, raw, client -> {
             E10Exception failure = assertThrows(E10Exception.class,
-                    () -> new OapiMoGateway(client).mo().query(new E10QueryRequest()));
+                    () -> new OapiMoGateway(client).mo().query(E10QueryRequest.builder().build()));
             assertEquals(E10Exception.Reason.PROTOCOL, failure.getReason());
             assertEquals(Integer.valueOf(200), failure.getHttpStatus());
             assertEquals(raw, failure.getRawResponse()); assertNotNull(failure.getResponse());
@@ -115,7 +131,7 @@ class E10MoObservedResponseTest {
     @Test void typedMoHttpFailureHasNoBusinessLayer() throws Exception {
         local(503, "fixture failure", client -> {
             E10Exception error = assertThrows(E10Exception.class,
-                    () -> new OapiMoGateway(client).mo().query(new E10QueryRequest()));
+                    () -> new OapiMoGateway(client).mo().query(E10QueryRequest.builder().build()));
             assertEquals(E10Exception.Reason.HTTP_STATUS, error.getReason());
             assertEquals(503, error.getHttpStatus().intValue());
         });

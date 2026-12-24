@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_FEATURE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_FEATURE")
@@ -27,12 +29,20 @@ public final class FeatureGateway extends E10Gateway {
     }
 
     /** 读取属性信息。分组OAPI_IM；类型OAPI_IM_FEATURE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE", operation = "Read",
             serviceName = "e10.oapi.feature.details.data.read.get", description = "读取属性信息")
-    public E10OperationBusinessResponse<FeatureContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.feature.details.data.read.get", request, FeatureContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<FeatureReadResponseData> read(FeatureReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取属性信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_FEATURE", operation = "Read",
+            serviceName = "e10.oapi.feature.details.data.read.get", description = "读取属性信息")
+    public E10OperationBusinessResponse<FeatureReadResponseData> read(List<FeatureReadRequest> requests) {
+        return executeExchange("e10.oapi.feature.details.data.read.get", "Read_0001", "data_keys",
+                FeatureReadRequest.class, requests, FeatureReadResponseData::from);
     }
 
 }

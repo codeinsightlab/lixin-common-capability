@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_ITEM_CLASS_FORECAST_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC")
@@ -27,48 +29,88 @@ public final class ItemClassForecastDocGateway extends E10Gateway {
     }
 
     /** 读取品号分类预测单。分组OAPI_SD；类型OAPI_SD_ITEM_CLASS_FORECAST_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Read",
             serviceName = "e10.oapi.item.class.forecast.doc.details.data.read.get", description = "读取品号分类预测单")
-    public E10OperationBusinessResponse<ItemClassForecastDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.class.forecast.doc.details.data.read.get", request, ItemClassForecastDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemClassForecastDocReadResponseData> read(ItemClassForecastDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号分类预测单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Read",
+            serviceName = "e10.oapi.item.class.forecast.doc.details.data.read.get", description = "读取品号分类预测单")
+    public E10OperationBusinessResponse<ItemClassForecastDocReadResponseData> read(List<ItemClassForecastDocReadRequest> requests) {
+        return executeExchange("e10.oapi.item.class.forecast.doc.details.data.read.get", "Read_0001", "data_keys",
+                ItemClassForecastDocReadRequest.class, requests, ItemClassForecastDocReadResponseData::from);
     }
 
     /** 删除品号分类预测单。分组OAPI_SD；类型OAPI_SD_ITEM_CLASS_FORECAST_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Delete",
             serviceName = "e10.oapi.item.class.forecast.doc.data.delete", description = "删除品号分类预测单")
-    public E10OperationBusinessResponse<ItemClassForecastDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.class.forecast.doc.data.delete", request, ItemClassForecastDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemClassForecastDocDeleteResponseData> delete(ItemClassForecastDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除品号分类预测单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Delete",
+            serviceName = "e10.oapi.item.class.forecast.doc.data.delete", description = "删除品号分类预测单")
+    public E10OperationBusinessResponse<ItemClassForecastDocDeleteResponseData> delete(List<ItemClassForecastDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.class.forecast.doc.data.delete", "Delete_0001", "data_keys",
+                ItemClassForecastDocDeleteRequest.class, requests, ItemClassForecastDocDeleteResponseData::from);
     }
 
     /** 审核品号分类预测单。分组OAPI_SD；类型OAPI_SD_ITEM_CLASS_FORECAST_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Confirm",
             serviceName = "e10.oapi.item.class.forecast.doc.data.approve", description = "审核品号分类预测单")
-    public E10OperationBusinessResponse<ItemClassForecastDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.class.forecast.doc.data.approve", request, ItemClassForecastDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ItemClassForecastDocConfirmResponseData> confirm(ItemClassForecastDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核品号分类预测单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.item.class.forecast.doc.data.approve", description = "审核品号分类预测单")
+    public E10OperationBusinessResponse<ItemClassForecastDocConfirmResponseData> confirm(List<ItemClassForecastDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.item.class.forecast.doc.data.approve", "Confirm_0001", "data_keys",
+                ItemClassForecastDocConfirmRequest.class, requests, ItemClassForecastDocConfirmResponseData::from);
     }
 
     /** 撤销审核品号分类预测单。分组OAPI_SD；类型OAPI_SD_ITEM_CLASS_FORECAST_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.item.class.forecast.doc.data.disapprove", description = "撤销审核品号分类预测单")
-    public E10OperationBusinessResponse<ItemClassForecastDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.class.forecast.doc.data.disapprove", request, ItemClassForecastDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ItemClassForecastDocDisConfirmResponseData> disConfirm(ItemClassForecastDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核品号分类预测单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.item.class.forecast.doc.data.disapprove", description = "撤销审核品号分类预测单")
+    public E10OperationBusinessResponse<ItemClassForecastDocDisConfirmResponseData> disConfirm(List<ItemClassForecastDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.item.class.forecast.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                ItemClassForecastDocDisConfirmRequest.class, requests, ItemClassForecastDocDisConfirmResponseData::from);
     }
 
     /** 作废品号分类预测单。分组OAPI_SD；类型OAPI_SD_ITEM_CLASS_FORECAST_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Void",
             serviceName = "e10.oapi.item.class.forecast.doc.data.invalid", description = "作废品号分类预测单")
-    public E10OperationBusinessResponse<ItemClassForecastDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.class.forecast.doc.data.invalid", request, ItemClassForecastDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ItemClassForecastDocVoidResponseData> voidOperation(ItemClassForecastDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废品号分类预测单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_ITEM_CLASS_FORECAST_DOC", operation = "Void",
+            serviceName = "e10.oapi.item.class.forecast.doc.data.invalid", description = "作废品号分类预测单")
+    public E10OperationBusinessResponse<ItemClassForecastDocVoidResponseData> voidOperation(List<ItemClassForecastDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.item.class.forecast.doc.data.invalid", "Void_0001", "data_keys",
+                ItemClassForecastDocVoidRequest.class, requests, ItemClassForecastDocVoidResponseData::from);
     }
 
 }

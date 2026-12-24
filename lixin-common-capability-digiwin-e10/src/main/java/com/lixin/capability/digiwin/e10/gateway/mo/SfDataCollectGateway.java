@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.mo.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.mo.*;
-import com.lixin.capability.digiwin.e10.contract.mo.*;
 
 /** OAPI_MO_SF_DATA_COLLECT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT")
@@ -18,21 +20,37 @@ public final class SfDataCollectGateway extends E10Gateway {
     public SfDataCollectGateway(E10OapiClient client) { super(client, "OAPI_MO"); }
 
     /** 删除生产资料收集单。分组OAPI_MO；类型OAPI_MO_SF_DATA_COLLECT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Delete",
             serviceName = "e10.oapi.production.data.collect.data.delete", description = "删除生产资料收集单")
-    public E10OperationBusinessResponse<SfDataCollectContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.production.data.collect.data.delete", request, SfDataCollectContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SfDataCollectDeleteResponseData> delete(SfDataCollectDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除生产资料收集单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Delete",
+            serviceName = "e10.oapi.production.data.collect.data.delete", description = "删除生产资料收集单")
+    public E10OperationBusinessResponse<SfDataCollectDeleteResponseData> delete(List<SfDataCollectDeleteRequest> requests) {
+        return executeExchange("e10.oapi.production.data.collect.data.delete", "Delete_0001", "data_keys",
+                SfDataCollectDeleteRequest.class, requests, SfDataCollectDeleteResponseData::from);
     }
 
     /** 读取生产资料收集单。分组OAPI_MO；类型OAPI_MO_SF_DATA_COLLECT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Read",
             serviceName = "e10.oapi.production.data.collect.details.data.read.get", description = "读取生产资料收集单")
-    public E10OperationBusinessResponse<SfDataCollectContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.production.data.collect.details.data.read.get", request, SfDataCollectContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SfDataCollectReadResponseData> read(SfDataCollectReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取生产资料收集单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Read",
+            serviceName = "e10.oapi.production.data.collect.details.data.read.get", description = "读取生产资料收集单")
+    public E10OperationBusinessResponse<SfDataCollectReadResponseData> read(List<SfDataCollectReadRequest> requests) {
+        return executeExchange("e10.oapi.production.data.collect.details.data.read.get", "Read_0001", "data_keys",
+                SfDataCollectReadRequest.class, requests, SfDataCollectReadResponseData::from);
     }
 
     /** 查询生产资料收集单。分组OAPI_MO；类型OAPI_MO_SF_DATA_COLLECT；操作Query。
@@ -45,30 +63,54 @@ public final class SfDataCollectGateway extends E10Gateway {
     }
 
     /** 撤销审核生产资料收集单。分组OAPI_MO；类型OAPI_MO_SF_DATA_COLLECT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "DisConfirm",
             serviceName = "e10.oapi.production.data.collect.data.disapprove", description = "撤销审核生产资料收集单")
-    public E10OperationBusinessResponse<SfDataCollectContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.production.data.collect.data.disapprove", request, SfDataCollectContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<SfDataCollectDisConfirmResponseData> disConfirm(SfDataCollectDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核生产资料收集单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "DisConfirm",
+            serviceName = "e10.oapi.production.data.collect.data.disapprove", description = "撤销审核生产资料收集单")
+    public E10OperationBusinessResponse<SfDataCollectDisConfirmResponseData> disConfirm(List<SfDataCollectDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.production.data.collect.data.disapprove", "DisConfirm_0001", "data_keys",
+                SfDataCollectDisConfirmRequest.class, requests, SfDataCollectDisConfirmResponseData::from);
     }
 
     /** 审核生产资料收集单。分组OAPI_MO；类型OAPI_MO_SF_DATA_COLLECT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Confirm",
             serviceName = "e10.oapi.production.data.collect.data.approve", description = "审核生产资料收集单")
-    public E10OperationBusinessResponse<SfDataCollectContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.production.data.collect.data.approve", request, SfDataCollectContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<SfDataCollectConfirmResponseData> confirm(SfDataCollectConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核生产资料收集单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Confirm",
+            serviceName = "e10.oapi.production.data.collect.data.approve", description = "审核生产资料收集单")
+    public E10OperationBusinessResponse<SfDataCollectConfirmResponseData> confirm(List<SfDataCollectConfirmRequest> requests) {
+        return executeExchange("e10.oapi.production.data.collect.data.approve", "Confirm_0001", "data_keys",
+                SfDataCollectConfirmRequest.class, requests, SfDataCollectConfirmResponseData::from);
     }
 
     /** 创建生产资料收集单。分组OAPI_MO；类型OAPI_MO_SF_DATA_COLLECT；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Create",
             serviceName = "e10.oapi.production.data.collect.data.create", description = "创建生产资料收集单")
-    public E10OperationBusinessResponse<SfDataCollectContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.production.data.collect.data.create", request, SfDataCollectContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<SfDataCollectCreateResponseData> create(SfDataCollectCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建生产资料收集单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_SF_DATA_COLLECT", operation = "Create",
+            serviceName = "e10.oapi.production.data.collect.data.create", description = "创建生产资料收集单")
+    public E10OperationBusinessResponse<SfDataCollectCreateResponseData> create(List<SfDataCollectCreateRequest> requests) {
+        return executeExchange("e10.oapi.production.data.collect.data.create", "Create_0001", "datas",
+                SfDataCollectCreateRequest.class, requests, SfDataCollectCreateResponseData::from);
     }
 
 }

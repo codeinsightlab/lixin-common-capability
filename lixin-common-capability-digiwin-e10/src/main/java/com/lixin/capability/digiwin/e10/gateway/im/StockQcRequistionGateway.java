@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_STOCK_QC_REQUISTION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION")
@@ -27,48 +29,88 @@ public final class StockQcRequistionGateway extends E10Gateway {
     }
 
     /** 读取维护在库检验申请单。分组OAPI_IM；类型OAPI_IM_STOCK_QC_REQUISTION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Read",
             serviceName = "e10.oapi.stock.qc.requisition.details.data.read.get", description = "读取维护在库检验申请单")
-    public E10OperationBusinessResponse<StockQcRequistionContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.qc.requisition.details.data.read.get", request, StockQcRequistionContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<StockQcRequistionReadResponseData> read(StockQcRequistionReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取维护在库检验申请单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Read",
+            serviceName = "e10.oapi.stock.qc.requisition.details.data.read.get", description = "读取维护在库检验申请单")
+    public E10OperationBusinessResponse<StockQcRequistionReadResponseData> read(List<StockQcRequistionReadRequest> requests) {
+        return executeExchange("e10.oapi.stock.qc.requisition.details.data.read.get", "Read_0001", "data_keys",
+                StockQcRequistionReadRequest.class, requests, StockQcRequistionReadResponseData::from);
     }
 
     /** 删除维护在库检验申请单。分组OAPI_IM；类型OAPI_IM_STOCK_QC_REQUISTION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Delete",
             serviceName = "e10.oapi.stock.qc.requisition.data.delete", description = "删除维护在库检验申请单")
-    public E10OperationBusinessResponse<StockQcRequistionContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.qc.requisition.data.delete", request, StockQcRequistionContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<StockQcRequistionDeleteResponseData> delete(StockQcRequistionDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除维护在库检验申请单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Delete",
+            serviceName = "e10.oapi.stock.qc.requisition.data.delete", description = "删除维护在库检验申请单")
+    public E10OperationBusinessResponse<StockQcRequistionDeleteResponseData> delete(List<StockQcRequistionDeleteRequest> requests) {
+        return executeExchange("e10.oapi.stock.qc.requisition.data.delete", "Delete_0001", "data_keys",
+                StockQcRequistionDeleteRequest.class, requests, StockQcRequistionDeleteResponseData::from);
     }
 
     /** 审核维护在库检验申请单。分组OAPI_IM；类型OAPI_IM_STOCK_QC_REQUISTION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Confirm",
             serviceName = "e10.oapi.stock.qc.requisition.data.approve", description = "审核维护在库检验申请单")
-    public E10OperationBusinessResponse<StockQcRequistionContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.qc.requisition.data.approve", request, StockQcRequistionContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<StockQcRequistionConfirmResponseData> confirm(StockQcRequistionConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核维护在库检验申请单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Confirm",
+            serviceName = "e10.oapi.stock.qc.requisition.data.approve", description = "审核维护在库检验申请单")
+    public E10OperationBusinessResponse<StockQcRequistionConfirmResponseData> confirm(List<StockQcRequistionConfirmRequest> requests) {
+        return executeExchange("e10.oapi.stock.qc.requisition.data.approve", "Confirm_0001", "data_keys",
+                StockQcRequistionConfirmRequest.class, requests, StockQcRequistionConfirmResponseData::from);
     }
 
     /** 撤销审核维护在库检验申请单。分组OAPI_IM；类型OAPI_IM_STOCK_QC_REQUISTION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "DisConfirm",
             serviceName = "e10.oapi.stock.qc.requisition.data.disapprove", description = "撤销审核维护在库检验申请单")
-    public E10OperationBusinessResponse<StockQcRequistionContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.qc.requisition.data.disapprove", request, StockQcRequistionContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<StockQcRequistionDisConfirmResponseData> disConfirm(StockQcRequistionDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核维护在库检验申请单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "DisConfirm",
+            serviceName = "e10.oapi.stock.qc.requisition.data.disapprove", description = "撤销审核维护在库检验申请单")
+    public E10OperationBusinessResponse<StockQcRequistionDisConfirmResponseData> disConfirm(List<StockQcRequistionDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.stock.qc.requisition.data.disapprove", "DisConfirm_0001", "data_keys",
+                StockQcRequistionDisConfirmRequest.class, requests, StockQcRequistionDisConfirmResponseData::from);
     }
 
     /** 作废维护在库检验申请单。分组OAPI_IM；类型OAPI_IM_STOCK_QC_REQUISTION；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Void",
             serviceName = "e10.oapi.stock.qc.requisition.data.invalid", description = "作废维护在库检验申请单")
-    public E10OperationBusinessResponse<StockQcRequistionContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.qc.requisition.data.invalid", request, StockQcRequistionContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<StockQcRequistionVoidResponseData> voidOperation(StockQcRequistionVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废维护在库检验申请单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_QC_REQUISTION", operation = "Void",
+            serviceName = "e10.oapi.stock.qc.requisition.data.invalid", description = "作废维护在库检验申请单")
+    public E10OperationBusinessResponse<StockQcRequistionVoidResponseData> voidOperation(List<StockQcRequistionVoidRequest> requests) {
+        return executeExchange("e10.oapi.stock.qc.requisition.data.invalid", "Void_0001", "data_keys",
+                StockQcRequistionVoidRequest.class, requests, StockQcRequistionVoidResponseData::from);
     }
 
 }

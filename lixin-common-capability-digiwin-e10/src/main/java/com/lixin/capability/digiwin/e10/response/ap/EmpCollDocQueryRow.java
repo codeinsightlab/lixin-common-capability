@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AP_EMP_COLL_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AP_EMP_COLL_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmpCollDocQueryRow extends E10ObservedRecord {
@@ -24,9 +24,9 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     /** 会计期间；外部字段accounting_period。 */
     @JsonProperty("accounting_period") private final JsonNode accountingPeriod;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 账款人员编号；外部字段account_person_no。 */
     @JsonProperty("account_person_no") private final JsonNode accountPersonNo;
     /** 账款人员姓名；外部字段account_person_name。 */
@@ -43,12 +43,6 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final JsonNode remark;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 公司ID；外部字段roid。 */
-    @JsonProperty("roid") private final JsonNode roid;
-    /** 主键；外部字段emp_coll_doc_id。 */
-    @JsonProperty("emp_coll_doc_id") private final JsonNode empCollDocId;
-    /** 货币；外部字段currency_id。 */
-    @JsonProperty("currency_id") private final JsonNode currencyId;
     /** 实收原币金额合计；外部字段actual_receive_total_trans_curr_amount。 */
     @JsonProperty("actual_receive_total_trans_curr_amount") private final BigDecimal actualReceiveTotalTransCurrAmount;
     /** 实收本币金额合计；外部字段actual_receive_total_local_curr_amount。 */
@@ -57,140 +51,32 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     @JsonProperty("settlement_expense_total_trans_curr_amount") private final BigDecimal settlementExpenseTotalTransCurrAmount;
     /** 结算费用本币合计；外部字段settlement_expense_total_local_curr_amount。 */
     @JsonProperty("settlement_expense_total_local_curr_amount") private final BigDecimal settlementExpenseTotalLocalCurrAmount;
-    /** 业务部门编号；外部字段admin_unit_code。 */
-    @JsonProperty("admin_unit_code") private final JsonNode adminUnitCode;
     /** 业务部门名称；外部字段sales_department_name。 */
     @JsonProperty("sales_department_name") private final JsonNode salesDepartmentName;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人名称；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人名称；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 行政单元编码；外部字段employee_collection_doc_detail_admin_unit_code。 */
-    @JsonProperty("employee_collection_doc_detail_admin_unit_code") private final JsonNode employeeCollectionDocDetailAdminUnitCode;
-    /** 行政单元名称；外部字段employee_collection_doc_detail_admin_unit_name。 */
-    @JsonProperty("employee_collection_doc_detail_admin_unit_name") private final JsonNode employeeCollectionDocDetailAdminUnitName;
-    /** 汇率；外部字段employee_collection_doc_detail_。 */
-    @JsonProperty("employee_collection_doc_detail_") private final BigDecimal employeeCollectionDocDetail;
-    /** 来源单据类型；外部字段employee_collection_doc_detail_source_doc_type。 */
-    @JsonProperty("employee_collection_doc_detail_source_doc_type") private final BigInteger employeeCollectionDocDetailSourceDocType;
-    /** 单号；外部字段employee_collection_doc_detail_doc_no。 */
-    @JsonProperty("employee_collection_doc_detail_doc_no") private final JsonNode employeeCollectionDocDetailDocNo;
-    /** 金额(本币)；外部字段employee_collection_doc_detail_amt_fc。 */
-    @JsonProperty("employee_collection_doc_detail_amt_fc") private final BigDecimal employeeCollectionDocDetailAmtFc;
-    /** 金额(原币)；外部字段employee_collection_doc_detail_amt_tc。 */
-    @JsonProperty("employee_collection_doc_detail_amt_tc") private final BigDecimal employeeCollectionDocDetailAmtTc;
-    /** 费用编号；外部字段employee_collection_doc_detail_exp_code。 */
-    @JsonProperty("employee_collection_doc_detail_exp_code") private final JsonNode employeeCollectionDocDetailExpCode;
-    /** 费用名称；外部字段employee_collection_doc_detail_exp_name。 */
-    @JsonProperty("employee_collection_doc_detail_exp_name") private final JsonNode employeeCollectionDocDetailExpName;
-    /** 行类型；外部字段employee_collection_doc_detail_line_type。 */
-    @JsonProperty("employee_collection_doc_detail_line_type") private final BigInteger employeeCollectionDocDetailLineType;
-    /** 备注；外部字段employee_collection_doc_detail_remark。 */
-    @JsonProperty("employee_collection_doc_detail_remark") private final JsonNode employeeCollectionDocDetailRemark;
-    /** 结算日期；外部字段employee_collection_doc_detail_settlement_date。 */
-    @JsonProperty("employee_collection_doc_detail_settlement_date") private final JsonNode employeeCollectionDocDetailSettlementDate;
-    /** 结算号；外部字段employee_collection_doc_detail_settlement_no。 */
-    @JsonProperty("employee_collection_doc_detail_settlement_no") private final JsonNode employeeCollectionDocDetailSettlementNo;
-    /** 账款类型；外部字段employee_collection_doc_transfer_account_accounts_type。 */
-    @JsonProperty("employee_collection_doc_transfer_account_accounts_type") private final BigInteger employeeCollectionDocTransferAccountAccountsType;
-    /** 金额(本币)；外部字段employee_collection_doc_transfer_account_amt_fc。 */
-    @JsonProperty("employee_collection_doc_transfer_account_amt_fc") private final BigDecimal employeeCollectionDocTransferAccountAmtFc;
-    /** 金额(原币)；外部字段employee_collection_doc_transfer_account_amt_tc。 */
-    @JsonProperty("employee_collection_doc_transfer_account_amt_tc") private final BigDecimal employeeCollectionDocTransferAccountAmtTc;
-    /** 其他收付项目编号；外部字段employee_collection_doc_transfer_account_other_arap_item_code。 */
-    @JsonProperty("employee_collection_doc_transfer_account_other_arap_item_code") private final JsonNode employeeCollectionDocTransferAccountOtherArapItemCode;
-    /** 其他收付项目名称；外部字段employee_collection_doc_transfer_account_other_arap_item_name。 */
-    @JsonProperty("employee_collection_doc_transfer_account_other_arap_item_name") private final JsonNode employeeCollectionDocTransferAccountOtherArapItemName;
-    /** 付款日；外部字段employee_collection_doc_transfer_account_payment_date。 */
-    @JsonProperty("employee_collection_doc_transfer_account_payment_date") private final JsonNode employeeCollectionDocTransferAccountPaymentDate;
-    /** 项目编号；外部字段employee_collection_doc_transfer_account_project_code。 */
-    @JsonProperty("employee_collection_doc_transfer_account_project_code") private final JsonNode employeeCollectionDocTransferAccountProjectCode;
-    /** 项目名称；外部字段employee_collection_doc_transfer_account_project_name。 */
-    @JsonProperty("employee_collection_doc_transfer_account_project_name") private final JsonNode employeeCollectionDocTransferAccountProjectName;
-    /** 备注；外部字段employee_collection_doc_transfer_account_remark。 */
-    @JsonProperty("employee_collection_doc_transfer_account_remark") private final JsonNode employeeCollectionDocTransferAccountRemark;
-    /** 责任域类型；外部字段employee_collection_doc_transfer_account_responsibility_org_type。 */
-    @JsonProperty("employee_collection_doc_transfer_account_responsibility_org_type") private final BigInteger employeeCollectionDocTransferAccountResponsibilityOrgType;
-    /** 序号；外部字段employee_collection_doc_transfer_account_sequencenumber。 */
-    @JsonProperty("employee_collection_doc_transfer_account_sequencenumber") private final BigInteger employeeCollectionDocTransferAccountSequencenumber;
-    /** 销售域编号；外部字段employee_collection_doc_transfer_account_sales_center_code。 */
-    @JsonProperty("employee_collection_doc_transfer_account_sales_center_code") private final JsonNode employeeCollectionDocTransferAccountSalesCenterCode;
-    /** 账款类型；外部字段employee_collection_doc_verification_accounts_type。 */
-    @JsonProperty("employee_collection_doc_verification_accounts_type") private final BigInteger employeeCollectionDocVerificationAccountsType;
-    /** 余额(本币)；外部字段employee_collection_doc_verification_balance_amt_fc。 */
-    @JsonProperty("employee_collection_doc_verification_balance_amt_fc") private final BigDecimal employeeCollectionDocVerificationBalanceAmtFc;
-    /** 余额(原币)；外部字段employee_collection_doc_verification_balance_amt_tc。 */
-    @JsonProperty("employee_collection_doc_verification_balance_amt_tc") private final BigDecimal employeeCollectionDocVerificationBalanceAmtTc;
-    /** 现行汇率；外部字段employee_collection_doc_verification_curr_exchange_rate。 */
-    @JsonProperty("employee_collection_doc_verification_curr_exchange_rate") private final BigDecimal employeeCollectionDocVerificationCurrExchangeRate;
-    /** 交易单据单号；外部字段employee_collection_doc_verification_trans_doc_no。 */
-    @JsonProperty("employee_collection_doc_verification_trans_doc_no") private final JsonNode employeeCollectionDocVerificationTransDocNo;
-    /** 汇兑损失；外部字段employee_collection_doc_verification_exchange_loss_amt。 */
-    @JsonProperty("employee_collection_doc_verification_exchange_loss_amt") private final BigDecimal employeeCollectionDocVerificationExchangeLossAmt;
-    /** 冻结金额(原币)；外部字段employee_collection_doc_verification_frozen_amt_tc。 */
-    @JsonProperty("employee_collection_doc_verification_frozen_amt_tc") private final BigDecimal employeeCollectionDocVerificationFrozenAmtTc;
-    /** 历史汇率；外部字段employee_collection_doc_verification_his_exchange_rate。 */
-    @JsonProperty("employee_collection_doc_verification_his_exchange_rate") private final BigDecimal employeeCollectionDocVerificationHisExchangeRate;
-    /** 备注；外部字段employee_collection_doc_verification_remark。 */
-    @JsonProperty("employee_collection_doc_verification_remark") private final JsonNode employeeCollectionDocVerificationRemark;
-    /** 序号；外部字段employee_collection_doc_verification_sequencenumber1。 */
-    @JsonProperty("employee_collection_doc_verification_sequencenumber1") private final BigInteger employeeCollectionDocVerificationSequencenumber1;
-    /** 核销金额(本币)；外部字段employee_collection_doc_verification_verification_amt_fc。 */
-    @JsonProperty("employee_collection_doc_verification_verification_amt_fc") private final BigDecimal employeeCollectionDocVerificationVerificationAmtFc;
-    /** 核销金额(原币)；外部字段employee_collection_doc_verification_verification_amt_tc。 */
-    @JsonProperty("employee_collection_doc_verification_verification_amt_tc") private final BigDecimal employeeCollectionDocVerificationVerificationAmtTc;
-    /** 核销金额合计(本币)；外部字段employee_collection_doc_verification_verification_total_amt_fc。 */
-    @JsonProperty("employee_collection_doc_verification_verification_total_amt_fc") private final BigDecimal employeeCollectionDocVerificationVerificationTotalAmtFc;
-    /** 核销金额合计(原币)；外部字段employee_collection_doc_verification_verification_total_amt_tc。 */
-    @JsonProperty("employee_collection_doc_verification_verification_total_amt_tc") private final BigDecimal employeeCollectionDocVerificationVerificationTotalAmtTc;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private EmpCollDocQueryRow(JsonNode node) {
         super(node);
@@ -200,8 +86,8 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
         docNo = value("doc_no");
         accountingYear = value("accounting_year");
         accountingPeriod = value("accounting_period");
-        docDate = value("doc_date");
-        bookkeepingDate = value("bookkeeping_date");
+        docDate = text("doc_date");
+        bookkeepingDate = text("bookkeeping_date");
         accountPersonNo = value("account_person_no");
         accountPersonName = value("account_person_name");
         currencyNo = value("currency_no");
@@ -210,80 +96,23 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
         attachSettlementExpenseTotalLocalCurrAmount = decimal("attach_settlement_expense_total_local_curr_amount");
         remark = value("remark");
         approveStatus = value("approve_status");
-        roid = value("roid");
-        empCollDocId = value("emp_coll_doc_id");
-        currencyId = value("currency_id");
         actualReceiveTotalTransCurrAmount = decimal("actual_receive_total_trans_curr_amount");
         actualReceiveTotalLocalCurrAmount = decimal("actual_receive_total_local_curr_amount");
         settlementExpenseTotalTransCurrAmount = decimal("settlement_expense_total_trans_curr_amount");
         settlementExpenseTotalLocalCurrAmount = decimal("settlement_expense_total_local_curr_amount");
-        adminUnitCode = value("admin_unit_code");
         salesDepartmentName = value("sales_department_name");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        employeeCollectionDocDetailAdminUnitCode = value("employee_collection_doc_detail_admin_unit_code");
-        employeeCollectionDocDetailAdminUnitName = value("employee_collection_doc_detail_admin_unit_name");
-        employeeCollectionDocDetail = decimal("employee_collection_doc_detail_");
-        employeeCollectionDocDetailSourceDocType = integer("employee_collection_doc_detail_source_doc_type");
-        employeeCollectionDocDetailDocNo = value("employee_collection_doc_detail_doc_no");
-        employeeCollectionDocDetailAmtFc = decimal("employee_collection_doc_detail_amt_fc");
-        employeeCollectionDocDetailAmtTc = decimal("employee_collection_doc_detail_amt_tc");
-        employeeCollectionDocDetailExpCode = value("employee_collection_doc_detail_exp_code");
-        employeeCollectionDocDetailExpName = value("employee_collection_doc_detail_exp_name");
-        employeeCollectionDocDetailLineType = integer("employee_collection_doc_detail_line_type");
-        employeeCollectionDocDetailRemark = value("employee_collection_doc_detail_remark");
-        employeeCollectionDocDetailSettlementDate = value("employee_collection_doc_detail_settlement_date");
-        employeeCollectionDocDetailSettlementNo = value("employee_collection_doc_detail_settlement_no");
-        employeeCollectionDocTransferAccountAccountsType = integer("employee_collection_doc_transfer_account_accounts_type");
-        employeeCollectionDocTransferAccountAmtFc = decimal("employee_collection_doc_transfer_account_amt_fc");
-        employeeCollectionDocTransferAccountAmtTc = decimal("employee_collection_doc_transfer_account_amt_tc");
-        employeeCollectionDocTransferAccountOtherArapItemCode = value("employee_collection_doc_transfer_account_other_arap_item_code");
-        employeeCollectionDocTransferAccountOtherArapItemName = value("employee_collection_doc_transfer_account_other_arap_item_name");
-        employeeCollectionDocTransferAccountPaymentDate = value("employee_collection_doc_transfer_account_payment_date");
-        employeeCollectionDocTransferAccountProjectCode = value("employee_collection_doc_transfer_account_project_code");
-        employeeCollectionDocTransferAccountProjectName = value("employee_collection_doc_transfer_account_project_name");
-        employeeCollectionDocTransferAccountRemark = value("employee_collection_doc_transfer_account_remark");
-        employeeCollectionDocTransferAccountResponsibilityOrgType = integer("employee_collection_doc_transfer_account_responsibility_org_type");
-        employeeCollectionDocTransferAccountSequencenumber = integer("employee_collection_doc_transfer_account_sequencenumber");
-        employeeCollectionDocTransferAccountSalesCenterCode = value("employee_collection_doc_transfer_account_sales_center_code");
-        employeeCollectionDocVerificationAccountsType = integer("employee_collection_doc_verification_accounts_type");
-        employeeCollectionDocVerificationBalanceAmtFc = decimal("employee_collection_doc_verification_balance_amt_fc");
-        employeeCollectionDocVerificationBalanceAmtTc = decimal("employee_collection_doc_verification_balance_amt_tc");
-        employeeCollectionDocVerificationCurrExchangeRate = decimal("employee_collection_doc_verification_curr_exchange_rate");
-        employeeCollectionDocVerificationTransDocNo = value("employee_collection_doc_verification_trans_doc_no");
-        employeeCollectionDocVerificationExchangeLossAmt = decimal("employee_collection_doc_verification_exchange_loss_amt");
-        employeeCollectionDocVerificationFrozenAmtTc = decimal("employee_collection_doc_verification_frozen_amt_tc");
-        employeeCollectionDocVerificationHisExchangeRate = decimal("employee_collection_doc_verification_his_exchange_rate");
-        employeeCollectionDocVerificationRemark = value("employee_collection_doc_verification_remark");
-        employeeCollectionDocVerificationSequencenumber1 = integer("employee_collection_doc_verification_sequencenumber1");
-        employeeCollectionDocVerificationVerificationAmtFc = decimal("employee_collection_doc_verification_verification_amt_fc");
-        employeeCollectionDocVerificationVerificationAmtTc = decimal("employee_collection_doc_verification_verification_amt_tc");
-        employeeCollectionDocVerificationVerificationTotalAmtFc = decimal("employee_collection_doc_verification_verification_total_amt_fc");
-        employeeCollectionDocVerificationVerificationTotalAmtTc = decimal("employee_collection_doc_verification_verification_total_amt_tc");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -309,10 +138,10 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     public JsonNode getAccountingPeriod() { return accountingPeriod.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取账款人员编号（account_person_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAccountPersonNo() { return accountPersonNo.deepCopy(); }
@@ -338,15 +167,6 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取公司ID（roid）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRoid() { return roid.deepCopy(); }
-
-    /** 读取主键（emp_coll_doc_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmpCollDocId() { return empCollDocId.deepCopy(); }
-
-    /** 读取货币（currency_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyId() { return currencyId.deepCopy(); }
-
     /** 读取实收原币金额合计（actual_receive_total_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getActualReceiveTotalTransCurrAmount() { return actualReceiveTotalTransCurrAmount; }
 
@@ -359,53 +179,8 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     /** 读取结算费用本币合计（settlement_expense_total_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSettlementExpenseTotalLocalCurrAmount() { return settlementExpenseTotalLocalCurrAmount; }
 
-    /** 读取业务部门编号（admin_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdminUnitCode() { return adminUnitCode.deepCopy(); }
-
     /** 读取业务部门名称（sales_department_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSalesDepartmentName() { return salesDepartmentName.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -414,7 +189,7 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -423,7 +198,7 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -432,7 +207,7 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -441,123 +216,6 @@ public final class EmpCollDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取行政单元编码（employee_collection_doc_detail_admin_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailAdminUnitCode() { return employeeCollectionDocDetailAdminUnitCode.deepCopy(); }
-
-    /** 读取行政单元名称（employee_collection_doc_detail_admin_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailAdminUnitName() { return employeeCollectionDocDetailAdminUnitName.deepCopy(); }
-
-    /** 读取汇率（employee_collection_doc_detail_）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocDetail() { return employeeCollectionDocDetail; }
-
-    /** 读取来源单据类型（employee_collection_doc_detail_source_doc_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocDetailSourceDocType() { return employeeCollectionDocDetailSourceDocType; }
-
-    /** 读取单号（employee_collection_doc_detail_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailDocNo() { return employeeCollectionDocDetailDocNo.deepCopy(); }
-
-    /** 读取金额(本币)（employee_collection_doc_detail_amt_fc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocDetailAmtFc() { return employeeCollectionDocDetailAmtFc; }
-
-    /** 读取金额(原币)（employee_collection_doc_detail_amt_tc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocDetailAmtTc() { return employeeCollectionDocDetailAmtTc; }
-
-    /** 读取费用编号（employee_collection_doc_detail_exp_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailExpCode() { return employeeCollectionDocDetailExpCode.deepCopy(); }
-
-    /** 读取费用名称（employee_collection_doc_detail_exp_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailExpName() { return employeeCollectionDocDetailExpName.deepCopy(); }
-
-    /** 读取行类型（employee_collection_doc_detail_line_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocDetailLineType() { return employeeCollectionDocDetailLineType; }
-
-    /** 读取备注（employee_collection_doc_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailRemark() { return employeeCollectionDocDetailRemark.deepCopy(); }
-
-    /** 读取结算日期（employee_collection_doc_detail_settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailSettlementDate() { return employeeCollectionDocDetailSettlementDate.deepCopy(); }
-
-    /** 读取结算号（employee_collection_doc_detail_settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocDetailSettlementNo() { return employeeCollectionDocDetailSettlementNo.deepCopy(); }
-
-    /** 读取账款类型（employee_collection_doc_transfer_account_accounts_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocTransferAccountAccountsType() { return employeeCollectionDocTransferAccountAccountsType; }
-
-    /** 读取金额(本币)（employee_collection_doc_transfer_account_amt_fc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocTransferAccountAmtFc() { return employeeCollectionDocTransferAccountAmtFc; }
-
-    /** 读取金额(原币)（employee_collection_doc_transfer_account_amt_tc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocTransferAccountAmtTc() { return employeeCollectionDocTransferAccountAmtTc; }
-
-    /** 读取其他收付项目编号（employee_collection_doc_transfer_account_other_arap_item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountOtherArapItemCode() { return employeeCollectionDocTransferAccountOtherArapItemCode.deepCopy(); }
-
-    /** 读取其他收付项目名称（employee_collection_doc_transfer_account_other_arap_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountOtherArapItemName() { return employeeCollectionDocTransferAccountOtherArapItemName.deepCopy(); }
-
-    /** 读取付款日（employee_collection_doc_transfer_account_payment_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountPaymentDate() { return employeeCollectionDocTransferAccountPaymentDate.deepCopy(); }
-
-    /** 读取项目编号（employee_collection_doc_transfer_account_project_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountProjectCode() { return employeeCollectionDocTransferAccountProjectCode.deepCopy(); }
-
-    /** 读取项目名称（employee_collection_doc_transfer_account_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountProjectName() { return employeeCollectionDocTransferAccountProjectName.deepCopy(); }
-
-    /** 读取备注（employee_collection_doc_transfer_account_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountRemark() { return employeeCollectionDocTransferAccountRemark.deepCopy(); }
-
-    /** 读取责任域类型（employee_collection_doc_transfer_account_responsibility_org_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocTransferAccountResponsibilityOrgType() { return employeeCollectionDocTransferAccountResponsibilityOrgType; }
-
-    /** 读取序号（employee_collection_doc_transfer_account_sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocTransferAccountSequencenumber() { return employeeCollectionDocTransferAccountSequencenumber; }
-
-    /** 读取销售域编号（employee_collection_doc_transfer_account_sales_center_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocTransferAccountSalesCenterCode() { return employeeCollectionDocTransferAccountSalesCenterCode.deepCopy(); }
-
-    /** 读取账款类型（employee_collection_doc_verification_accounts_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocVerificationAccountsType() { return employeeCollectionDocVerificationAccountsType; }
-
-    /** 读取余额(本币)（employee_collection_doc_verification_balance_amt_fc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationBalanceAmtFc() { return employeeCollectionDocVerificationBalanceAmtFc; }
-
-    /** 读取余额(原币)（employee_collection_doc_verification_balance_amt_tc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationBalanceAmtTc() { return employeeCollectionDocVerificationBalanceAmtTc; }
-
-    /** 读取现行汇率（employee_collection_doc_verification_curr_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationCurrExchangeRate() { return employeeCollectionDocVerificationCurrExchangeRate; }
-
-    /** 读取交易单据单号（employee_collection_doc_verification_trans_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocVerificationTransDocNo() { return employeeCollectionDocVerificationTransDocNo.deepCopy(); }
-
-    /** 读取汇兑损失（employee_collection_doc_verification_exchange_loss_amt）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationExchangeLossAmt() { return employeeCollectionDocVerificationExchangeLossAmt; }
-
-    /** 读取冻结金额(原币)（employee_collection_doc_verification_frozen_amt_tc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationFrozenAmtTc() { return employeeCollectionDocVerificationFrozenAmtTc; }
-
-    /** 读取历史汇率（employee_collection_doc_verification_his_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationHisExchangeRate() { return employeeCollectionDocVerificationHisExchangeRate; }
-
-    /** 读取备注（employee_collection_doc_verification_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeCollectionDocVerificationRemark() { return employeeCollectionDocVerificationRemark.deepCopy(); }
-
-    /** 读取序号（employee_collection_doc_verification_sequencenumber1）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEmployeeCollectionDocVerificationSequencenumber1() { return employeeCollectionDocVerificationSequencenumber1; }
-
-    /** 读取核销金额(本币)（employee_collection_doc_verification_verification_amt_fc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationVerificationAmtFc() { return employeeCollectionDocVerificationVerificationAmtFc; }
-
-    /** 读取核销金额(原币)（employee_collection_doc_verification_verification_amt_tc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationVerificationAmtTc() { return employeeCollectionDocVerificationVerificationAmtTc; }
-
-    /** 读取核销金额合计(本币)（employee_collection_doc_verification_verification_total_amt_fc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationVerificationTotalAmtFc() { return employeeCollectionDocVerificationVerificationTotalAmtFc; }
-
-    /** 读取核销金额合计(原币)（employee_collection_doc_verification_verification_total_amt_tc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEmployeeCollectionDocVerificationVerificationTotalAmtTc() { return employeeCollectionDocVerificationVerificationTotalAmtTc; }
+    public String getModifyDate() { return modifyDate; }
 
 }

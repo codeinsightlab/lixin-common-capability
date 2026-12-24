@@ -7,28 +7,19 @@ import com.lixin.capability.digiwin.e10.gateway.cp.*;
 
 /** OAPI_CP分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiCpGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_CP_FORECAST。 */
-    private final ForecastGateway forecast;
-    /** Catalog服务类型OAPI_CP_MDS。 */
-    private final MdsGateway mds;
-    /** Catalog服务类型OAPI_CP_PLAN_STRATEGY。 */
-    private final PlanStrategyGateway planStrategy;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiCpGateway(E10OapiClient client) {
         super(client, "OAPI_CP");
-        forecast = new ForecastGateway(client);
-        mds = new MdsGateway(client);
-        planStrategy = new PlanStrategyGateway(client);
     }
 
     /** 选择OAPI_CP_FORECAST，其下按catalog操作组织。 */
-    public ForecastGateway forecast() { return forecast; }
+    public ForecastGateway forecast() { return gateway(ForecastGateway.class); }
 
     /** 选择OAPI_CP_MDS，其下按catalog操作组织。 */
-    public MdsGateway mds() { return mds; }
+    public MdsGateway mds() { return gateway(MdsGateway.class); }
 
     /** 选择OAPI_CP_PLAN_STRATEGY，其下按catalog操作组织。 */
-    public PlanStrategyGateway planStrategy() { return planStrategy; }
+    public PlanStrategyGateway planStrategy() { return gateway(PlanStrategyGateway.class); }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_SETTLEMENT_METHOD服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_SETTLEMENT_METHOD")
@@ -18,12 +20,20 @@ public final class SettlementMethodGateway extends E10Gateway {
     public SettlementMethodGateway(E10OapiClient client) { super(client, "OAPI_CMS"); }
 
     /** 删除结算方式信息。分组OAPI_CMS；类型OAPI_CMS_SETTLEMENT_METHOD；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_SETTLEMENT_METHOD", operation = "Delete",
             serviceName = "e10.oapi.settlement.method.data.delete", description = "删除结算方式信息")
-    public E10OperationBusinessResponse<SettlementMethodContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.settlement.method.data.delete", request, SettlementMethodContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SettlementMethodDeleteResponseData> delete(SettlementMethodDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除结算方式信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_SETTLEMENT_METHOD", operation = "Delete",
+            serviceName = "e10.oapi.settlement.method.data.delete", description = "删除结算方式信息")
+    public E10OperationBusinessResponse<SettlementMethodDeleteResponseData> delete(List<SettlementMethodDeleteRequest> requests) {
+        return executeExchange("e10.oapi.settlement.method.data.delete", "Delete_0001", "data_keys",
+                SettlementMethodDeleteRequest.class, requests, SettlementMethodDeleteResponseData::from);
     }
 
     /** 查询结算方式信息。分组OAPI_CMS；类型OAPI_CMS_SETTLEMENT_METHOD；操作Query。

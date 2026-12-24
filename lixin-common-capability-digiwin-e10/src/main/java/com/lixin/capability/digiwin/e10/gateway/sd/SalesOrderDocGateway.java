@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_SALES_ORDER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC")
@@ -27,57 +29,105 @@ public final class SalesOrderDocGateway extends E10Gateway {
     }
 
     /** 读取销售订单。分组OAPI_SD；类型OAPI_SD_SALES_ORDER_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Read",
             serviceName = "e10.oapi.sales.order.details.data.read.get", description = "读取销售订单")
-    public E10OperationBusinessResponse<SalesOrderDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.order.details.data.read.get", request, SalesOrderDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SalesOrderDocReadResponseData> read(SalesOrderDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取销售订单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Read",
+            serviceName = "e10.oapi.sales.order.details.data.read.get", description = "读取销售订单")
+    public E10OperationBusinessResponse<SalesOrderDocReadResponseData> read(List<SalesOrderDocReadRequest> requests) {
+        return executeExchange("e10.oapi.sales.order.details.data.read.get", "Read_0001", "data_keys",
+                SalesOrderDocReadRequest.class, requests, SalesOrderDocReadResponseData::from);
     }
 
     /** 审核销售订单。分组OAPI_SD；类型OAPI_SD_SALES_ORDER_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.sales.order.data.approve", description = "审核销售订单")
-    public E10OperationBusinessResponse<SalesOrderDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.order.data.approve", request, SalesOrderDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<SalesOrderDocConfirmResponseData> confirm(SalesOrderDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核销售订单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.sales.order.data.approve", description = "审核销售订单")
+    public E10OperationBusinessResponse<SalesOrderDocConfirmResponseData> confirm(List<SalesOrderDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.sales.order.data.approve", "Confirm_0001", "data_keys",
+                SalesOrderDocConfirmRequest.class, requests, SalesOrderDocConfirmResponseData::from);
     }
 
     /** 撤销审核销售订单。分组OAPI_SD；类型OAPI_SD_SALES_ORDER_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.sales.order.data.disapprove", description = "撤销审核销售订单")
-    public E10OperationBusinessResponse<SalesOrderDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.order.data.disapprove", request, SalesOrderDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<SalesOrderDocDisConfirmResponseData> disConfirm(SalesOrderDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核销售订单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.sales.order.data.disapprove", description = "撤销审核销售订单")
+    public E10OperationBusinessResponse<SalesOrderDocDisConfirmResponseData> disConfirm(List<SalesOrderDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.sales.order.data.disapprove", "DisConfirm_0001", "data_keys",
+                SalesOrderDocDisConfirmRequest.class, requests, SalesOrderDocDisConfirmResponseData::from);
     }
 
     /** 删除销售订单。分组OAPI_SD；类型OAPI_SD_SALES_ORDER_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Delete",
             serviceName = "e10.oapi.sales.order.data.delete", description = "删除销售订单")
-    public E10OperationBusinessResponse<SalesOrderDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.order.data.delete", request, SalesOrderDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SalesOrderDocDeleteResponseData> delete(SalesOrderDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除销售订单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Delete",
+            serviceName = "e10.oapi.sales.order.data.delete", description = "删除销售订单")
+    public E10OperationBusinessResponse<SalesOrderDocDeleteResponseData> delete(List<SalesOrderDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.sales.order.data.delete", "Delete_0001", "data_keys",
+                SalesOrderDocDeleteRequest.class, requests, SalesOrderDocDeleteResponseData::from);
     }
 
     /** 作废销售订单。分组OAPI_SD；类型OAPI_SD_SALES_ORDER_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Void",
             serviceName = "e10.oapi.sales.order.data.invalid", description = "作废销售订单")
-    public E10OperationBusinessResponse<SalesOrderDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.order.data.invalid", request, SalesOrderDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<SalesOrderDocVoidResponseData> voidOperation(SalesOrderDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废销售订单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Void",
+            serviceName = "e10.oapi.sales.order.data.invalid", description = "作废销售订单")
+    public E10OperationBusinessResponse<SalesOrderDocVoidResponseData> voidOperation(List<SalesOrderDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.sales.order.data.invalid", "Void_0001", "data_keys",
+                SalesOrderDocVoidRequest.class, requests, SalesOrderDocVoidResponseData::from);
     }
 
     /** 创建销售订单。分组OAPI_SD；类型OAPI_SD_SALES_ORDER_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Create",
             serviceName = "e10.oapi.sales.order.data.create", description = "创建销售订单")
-    public E10OperationBusinessResponse<SalesOrderDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.sales.order.data.create", request, SalesOrderDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<SalesOrderDocCreateResponseData> create(SalesOrderDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建销售订单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_ORDER_DOC", operation = "Create",
+            serviceName = "e10.oapi.sales.order.data.create", description = "创建销售订单")
+    public E10OperationBusinessResponse<SalesOrderDocCreateResponseData> create(List<SalesOrderDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.sales.order.data.create", "Create_0001", "datas",
+                SalesOrderDocCreateRequest.class, requests, SalesOrderDocCreateResponseData::from);
     }
 
 }

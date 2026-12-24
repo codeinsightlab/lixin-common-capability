@@ -7,34 +7,22 @@ import com.lixin.capability.digiwin.e10.gateway.bm.*;
 
 /** OAPI_BM分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiBmGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_BM_BOM。 */
-    private final BomGateway bom;
-    /** Catalog服务类型OAPI_BM_ECN。 */
-    private final EcnGateway ecn;
-    /** Catalog服务类型OAPI_BM_ECR。 */
-    private final EcrGateway ecr;
-    /** Catalog服务类型OAPI_BM_REPLACE_ITEM。 */
-    private final ReplaceItemGateway replaceItem;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiBmGateway(E10OapiClient client) {
         super(client, "OAPI_BM");
-        bom = new BomGateway(client);
-        ecn = new EcnGateway(client);
-        ecr = new EcrGateway(client);
-        replaceItem = new ReplaceItemGateway(client);
     }
 
     /** 选择OAPI_BM_BOM，其下按catalog操作组织。 */
-    public BomGateway bom() { return bom; }
+    public BomGateway bom() { return gateway(BomGateway.class); }
 
     /** 选择OAPI_BM_ECN，其下按catalog操作组织。 */
-    public EcnGateway ecn() { return ecn; }
+    public EcnGateway ecn() { return gateway(EcnGateway.class); }
 
     /** 选择OAPI_BM_ECR，其下按catalog操作组织。 */
-    public EcrGateway ecr() { return ecr; }
+    public EcrGateway ecr() { return gateway(EcrGateway.class); }
 
     /** 选择OAPI_BM_REPLACE_ITEM，其下按catalog操作组织。 */
-    public ReplaceItemGateway replaceItem() { return replaceItem; }
+    public ReplaceItemGateway replaceItem() { return gateway(ReplaceItemGateway.class); }
 
 }

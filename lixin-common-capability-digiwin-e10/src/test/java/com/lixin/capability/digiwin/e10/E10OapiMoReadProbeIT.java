@@ -5,9 +5,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
-import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
+import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
+import com.lixin.capability.digiwin.e10.response.E10OperationBusinessResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
@@ -43,8 +44,10 @@ class E10OapiMoReadProbeIT {
                 E10BusinessResponse query = invoke(leaf, "query", queryParameter(), entries);
                 String key = documentKey(query);
                 if (key != null) {
-                    E10DataKeysRequest read = new E10DataKeysRequest();
-                    read.setDataKeys(JSON.createArrayNode().add(JSON.createObjectNode().put("DOC_NO", key)));
+                    Class<?> input = java.util.Arrays.stream(leaf.getClass().getDeclaredMethods())
+                            .filter(m -> m.getName().equals("read") && m.getParameterTypes()[0] != java.util.List.class)
+                            .findFirst().get().getParameterTypes()[0];
+                    Object read = JSON.treeToValue(JSON.createObjectNode().put("DOC_NO", key), input);
                     invoke(leaf, "read", read, entries);
                 } else {
                     ObjectNode skipped = entries.addObject();
@@ -65,17 +68,13 @@ class E10OapiMoReadProbeIT {
     }
 
     static E10QueryRequest queryParameter() {
-        E10QueryRequest request = new E10QueryRequest();
-        request.setPageSize(1); request.setPageNo(1);
-        request.setIsGetSchema(false); request.setIsGetCount(false);
-        request.setConditions(JSON.createArrayNode()); request.setOrders(JSON.createArrayNode());
-        return request;
+        return E10QueryRequest.builder().pageSize(1).build();
     }
 
     private E10BusinessResponse invoke(Object leaf, String operation, Object request, ArrayNode entries) throws Exception {
         if (!"query".equals(operation) && !"read".equals(operation)) throw new AssertionError("Read-only operation required");
         if (++calls > MAX_CALLS) throw new AssertionError("Read budget exceeded");
-        Class<?> requestType = "query".equals(operation) ? E10QueryRequest.class : E10DataKeysRequest.class;
+        Class<?> requestType = request.getClass();
         java.lang.reflect.Method method = leaf.getClass().getMethod(operation, requestType);
         com.lixin.capability.digiwin.e10.gateway.E10OapiOperation op = method.getAnnotation(
                 com.lixin.capability.digiwin.e10.gateway.E10OapiOperation.class);
@@ -96,11 +95,16 @@ class E10OapiMoReadProbeIT {
                     + " reason=" + e.getReason() + " outcome=" + e.getOutcome());
             return null;
         }
-        item.put("http", result.getTransportResponse().getHttpStatus()); item.put("httpSuccess", true);
+        item.put("http", result.getHttpStatus()); item.put("httpSuccess", true);
         item.put("reason", "NONE"); item.put("outcome", "RESPONSE_RECEIVED");
-        snapshot(item, result.getTransportResponse());
+        item.put("businessAvailable", true);
+        item.put("executionCode", E10OapiLiveReadIT.safeCode(result.getExecution().getCode()));
+        item.put("executionStatus", E10Response.ExecutionStatus.SUCCESS.name());
+        item.put("itemStatus", result.getItemStatus().name());
+        item.put("businessSuccess", true);
+        snapshotParameter(item, successParameter(result));
         System.out.println("E10_MO_PROBE type=" + op.type() + " operation=" + op.operation()
-                + " http=" + result.getTransportResponse().getHttpStatus() + " businessSuccess=" + result.isSuccess());
+                + " http=" + result.getHttpStatus() + " businessSuccess=true");
         return result;
     }
 
@@ -110,7 +114,22 @@ class E10OapiMoReadProbeIT {
         item.put("executionStatus", response.getExecutionStatus().name());
         item.put("itemStatus", response.getItemStatus().name());
         item.put("businessSuccess", response.isSuccess());
-        JsonNode parameter = response.getParameter();
+        snapshotParameter(item, response.getParameter());
+    }
+
+    // Test-only schema input from the actual row snapshots. Never used as a raw HTTP response.
+    private static ObjectNode successParameter(E10BusinessResponse result) {
+        ObjectNode parameter = (ObjectNode) result.getMetadata();
+        if (result instanceof E10QueryBusinessResponse) {
+            parameter.set("rows", JSON.valueToTree(((E10QueryBusinessResponse<?>) result).getRows()));
+        } else {
+            ((ObjectNode) parameter.get("result")).set("success",
+                    JSON.valueToTree(((E10OperationBusinessResponse<?>) result).getRecords()));
+        }
+        return parameter;
+    }
+
+    private static void snapshotParameter(ObjectNode item, JsonNode parameter) {
         if (parameter.path("rows").isArray()) item.put("rows", parameter.path("rows").size());
         if (parameter.path("result").path("success").isArray()) item.put("successItems", parameter.path("result").path("success").size());
         if (parameter.path("result").path("error").isArray()) item.put("errorItems", parameter.path("result").path("error").size());
@@ -121,8 +140,8 @@ class E10OapiMoReadProbeIT {
 
     /** Exact key values exist in memory only. DOC_NO is a read candidate based on ktg-mes serialization. */
     private static String documentKey(E10BusinessResponse result) {
-        if (result == null || !result.isSuccess()) return null;
-        JsonNode rows = result.getParameter().path("rows");
+        if (!(result instanceof E10QueryBusinessResponse)) return null;
+        JsonNode rows = successParameter(result).path("rows");
         if (!rows.isArray() || rows.size() != 1 || !rows.get(0).isObject()) return null;
         for (String alias : new String[]{"DOC_NO", "doc_no", "docNo"}) {
             JsonNode key = rows.get(0).path(alias);

@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_INNER_ORDER_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_INNER_ORDER_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class InnerOrderDocQueryRow extends E10ObservedRecord {
@@ -20,283 +20,39 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 订单日期；外部字段order_date。 */
-    @JsonProperty("order_date") private final JsonNode orderDate;
+    @JsonProperty("order_date") private final String orderDate;
     /** 协同关系名称；外部字段synergy_relation_name。 */
     @JsonProperty("synergy_relation_name") private final JsonNode synergyRelationName;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 金额；外部字段amount。 */
     @JsonProperty("amount") private final BigDecimal amount;
-    /** 单据性质；外部字段doc_category。 */
-    @JsonProperty("doc_category") private final JsonNode docCategory;
-    /** 发货地址；外部字段shipping_address。 */
-    @JsonProperty("shipping_address") private final JsonNode shippingAddress;
-    /** 订金；外部字段deposit。 */
-    @JsonProperty("deposit") private final BigDecimal deposit;
-    /** 订金比例；外部字段deposit_rate。 */
-    @JsonProperty("deposit_rate") private final BigDecimal depositRate;
-    /** 调出方汇率；外部字段transferor_exchange_rate。 */
-    @JsonProperty("transferor_exchange_rate") private final BigDecimal transferorExchangeRate;
-    /** 件数；外部字段number_of_pieces。 */
-    @JsonProperty("number_of_pieces") private final BigInteger numberOfPieces;
-    /** 收货地址；外部字段receipt_address。 */
-    @JsonProperty("receipt_address") private final JsonNode receiptAddress;
-    /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 调出方备注；外部字段transferor_remark。 */
-    @JsonProperty("transferor_remark") private final JsonNode transferorRemark;
-    /** 调入方备注；外部字段transferee_remark。 */
-    @JsonProperty("transferee_remark") private final JsonNode transfereeRemark;
-    /** 结算发起方；外部字段settlement_initiator。 */
-    @JsonProperty("settlement_initiator") private final JsonNode settlementInitiator;
-    /** 含税否；外部字段is_tax_included。 */
-    @JsonProperty("is_tax_included") private final Boolean isTaxIncluded;
-    /** 调入方汇率；外部字段transferee_exchange_rate。 */
-    @JsonProperty("transferee_exchange_rate") private final BigDecimal transfereeExchangeRate;
-    /** 调入方业务员编号；外部字段transferee_salesman_no。 */
-    @JsonProperty("transferee_salesman_no") private final JsonNode transfereeSalesmanNo;
-    /** 调入方业务员名称；外部字段transferee_salesman_name。 */
-    @JsonProperty("transferee_salesman_name") private final JsonNode transfereeSalesmanName;
-    /** 交易原币；外部字段trans_currency。 */
-    @JsonProperty("trans_currency") private final JsonNode transCurrency;
-    /** 调出方客户编号；外部字段transferor_customer_no。 */
-    @JsonProperty("transferor_customer_no") private final JsonNode transferorCustomerNo;
-    /** 调出方客户名称；外部字段transferor_customer_name。 */
-    @JsonProperty("transferor_customer_name") private final JsonNode transferorCustomerName;
-    /** 运输方式编号；外部字段transport_mode_no。 */
-    @JsonProperty("transport_mode_no") private final JsonNode transportModeNo;
-    /** 运输方式描述；外部字段transport_mode_name。 */
-    @JsonProperty("transport_mode_name") private final JsonNode transportModeName;
-    /** 调出方营运公司编号；外部字段transferor_om_company_id。 */
-    @JsonProperty("transferor_om_company_id") private final JsonNode transferorOmCompanyId;
-    /** 调出方公司名称；外部字段transferor_company_name。 */
-    @JsonProperty("transferor_company_name") private final JsonNode transferorCompanyName;
-    /** 调出方本币；外部字段transferor_local_curr。 */
-    @JsonProperty("transferor_local_curr") private final JsonNode transferorLocalCurr;
-    /** 调出方营运据点编号；外部字段transferor_om_site_id。 */
-    @JsonProperty("transferor_om_site_id") private final JsonNode transferorOmSiteId;
-    /** 调出方工厂名称；外部字段transferor_plant_name。 */
-    @JsonProperty("transferor_plant_name") private final JsonNode transferorPlantName;
-    /** 调出方发票种类编号；外部字段transferor_invoice_type_no。 */
-    @JsonProperty("transferor_invoice_type_no") private final JsonNode transferorInvoiceTypeNo;
-    /** 调出方发票种类名称；外部字段transferor_invoice_type_name。 */
-    @JsonProperty("transferor_invoice_type_name") private final JsonNode transferorInvoiceTypeName;
-    /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
-    /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
-    /** 调入方部门编号；外部字段transferee_department_no。 */
-    @JsonProperty("transferee_department_no") private final JsonNode transfereeDepartmentNo;
-    /** 调入方部门名称；外部字段transferee_department_name。 */
-    @JsonProperty("transferee_department_name") private final JsonNode transfereeDepartmentName;
-    /** 调出方营运域编号；外部字段transferor_om_region_id。 */
-    @JsonProperty("transferor_om_region_id") private final JsonNode transferorOmRegionId;
-    /** 调出方销售域名称；外部字段transferor_sales_center_name。 */
-    @JsonProperty("transferor_sales_center_name") private final JsonNode transferorSalesCenterName;
-    /** 调出方部门编号；外部字段transferor_department_no。 */
-    @JsonProperty("transferor_department_no") private final JsonNode transferorDepartmentNo;
-    /** 调出方部门名称；外部字段transferor_department_name。 */
-    @JsonProperty("transferor_department_name") private final JsonNode transferorDepartmentName;
-    /** 调出方员工编号；外部字段transferor_salesman_no。 */
-    @JsonProperty("transferor_salesman_no") private final JsonNode transferorSalesmanNo;
-    /** 调出方员工姓名；外部字段transferor_salesman_name。 */
-    @JsonProperty("transferor_salesman_name") private final JsonNode transferorSalesmanName;
-    /** 调入方供应商编号；外部字段transferee_supplier_no。 */
-    @JsonProperty("transferee_supplier_no") private final JsonNode transfereeSupplierNo;
-    /** 调入方供应商简称；外部字段transferee_supplier_shortname。 */
-    @JsonProperty("transferee_supplier_shortname") private final JsonNode transfereeSupplierShortname;
-    /** 调入方营运公司编号；外部字段transferee_om_company_id。 */
-    @JsonProperty("transferee_om_company_id") private final JsonNode transfereeOmCompanyId;
-    /** 调入方公司名称；外部字段transferee_company_name。 */
-    @JsonProperty("transferee_company_name") private final JsonNode transfereeCompanyName;
-    /** 调入方本币；外部字段transferee_local_curr。 */
-    @JsonProperty("transferee_local_curr") private final JsonNode transfereeLocalCurr;
-    /** 调入方营运据点编号；外部字段transferee_om_site_id。 */
-    @JsonProperty("transferee_om_site_id") private final JsonNode transfereeOmSiteId;
-    /** 调入方工厂名称；外部字段transferee_plant_name。 */
-    @JsonProperty("transferee_plant_name") private final JsonNode transfereePlantName;
-    /** 调入方发票种类编号；外部字段transferee_invoice_type_no。 */
-    @JsonProperty("transferee_invoice_type_no") private final JsonNode transfereeInvoiceTypeNo;
-    /** 调入方发票种类名称；外部字段transferee_invoice_type_name。 */
-    @JsonProperty("transferee_invoice_type_name") private final JsonNode transfereeInvoiceTypeName;
-    /** 内部订单单据明细_序号；外部字段internal_order_doc_detail_detail_seq。 */
-    @JsonProperty("internal_order_doc_detail_detail_seq") private final BigInteger internalOrderDocDetailDetailSeq;
-    /** 内部订单单据明细_商品类型；外部字段internal_order_doc_detail_detail_goods_type。 */
-    @JsonProperty("internal_order_doc_detail_detail_goods_type") private final JsonNode internalOrderDocDetailDetailGoodsType;
-    /** 内部订单单据明细_品号；外部字段internal_order_doc_detail_detail_item_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_item_no") private final JsonNode internalOrderDocDetailDetailItemNo;
-    /** 内部订单单据明细_品名；外部字段internal_order_doc_detail_detail_item_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_item_name") private final JsonNode internalOrderDocDetailDetailItemName;
-    /** 内部订单单据明细_规格；外部字段internal_order_doc_detail_detail_item_spec。 */
-    @JsonProperty("internal_order_doc_detail_detail_item_spec") private final JsonNode internalOrderDocDetailDetailItemSpec;
-    /** 内部订单单据明细_特征码；外部字段internal_order_doc_detail_detail_item_feature_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_item_feature_no") private final JsonNode internalOrderDocDetailDetailItemFeatureNo;
-    /** 内部订单单据明细_业务数量；外部字段internal_order_doc_detail_detail_business_qty。 */
-    @JsonProperty("internal_order_doc_detail_detail_business_qty") private final BigDecimal internalOrderDocDetailDetailBusinessQty;
-    /** 内部订单单据明细_单位编号；外部字段internal_order_doc_detail_detail_unit_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_unit_no") private final JsonNode internalOrderDocDetailDetailUnitNo;
-    /** 内部订单单据明细_单位名称；外部字段internal_order_doc_detail_detail_unit_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_unit_name") private final JsonNode internalOrderDocDetailDetailUnitName;
-    /** 内部订单单据明细_取价方式；外部字段internal_order_doc_detail_detail_valuation_method。 */
-    @JsonProperty("internal_order_doc_detail_detail_valuation_method") private final JsonNode internalOrderDocDetailDetailValuationMethod;
-    /** 内部订单单据明细_比例；外部字段internal_order_doc_detail_detail_proportion。 */
-    @JsonProperty("internal_order_doc_detail_detail_proportion") private final BigDecimal internalOrderDocDetailDetailProportion;
-    /** 内部订单单据明细_计价数量；外部字段internal_order_doc_detail_detail_valuation_qty。 */
-    @JsonProperty("internal_order_doc_detail_detail_valuation_qty") private final BigDecimal internalOrderDocDetailDetailValuationQty;
-    /** 内部订单单据明细_计价单位编号；外部字段internal_order_doc_detail_detail_valuation_unit_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_valuation_unit_no") private final JsonNode internalOrderDocDetailDetailValuationUnitNo;
-    /** 内部订单单据明细_计价单位名称；外部字段internal_order_doc_detail_detail_valuation_unit_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_valuation_unit_name") private final JsonNode internalOrderDocDetailDetailValuationUnitName;
-    /** 内部订单单据明细_单价；外部字段internal_order_doc_detail_detail_valuation_price。 */
-    @JsonProperty("internal_order_doc_detail_detail_valuation_price") private final BigDecimal internalOrderDocDetailDetailValuationPrice;
-    /** 内部订单单据明细_折扣率；外部字段internal_order_doc_detail_detail_discount_rate。 */
-    @JsonProperty("internal_order_doc_detail_detail_discount_rate") private final BigDecimal internalOrderDocDetailDetailDiscountRate;
-    /** 内部订单单据明细_折扣后单价；外部字段internal_order_doc_detail_detail_after_discount_price。 */
-    @JsonProperty("internal_order_doc_detail_detail_after_discount_price") private final BigDecimal internalOrderDocDetailDetailAfterDiscountPrice;
-    /** 内部订单单据明细_金额；外部字段internal_order_doc_detail_detail_amount。 */
-    @JsonProperty("internal_order_doc_detail_detail_amount") private final BigDecimal internalOrderDocDetailDetailAmount;
-    /** 内部订单单据明细_折扣额；外部字段internal_order_doc_detail_detail_discount_amount。 */
-    @JsonProperty("internal_order_doc_detail_detail_discount_amount") private final BigDecimal internalOrderDocDetailDetailDiscountAmount;
-    /** 内部订单单据明细_调出方税种名称；外部字段internal_order_doc_detail_detail_transferor_tax_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferor_tax_name") private final JsonNode internalOrderDocDetailDetailTransferorTaxName;
-    /** 内部订单单据明细_调出方税率；外部字段internal_order_doc_detail_detail_transferor_tax_rate。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferor_tax_rate") private final BigDecimal internalOrderDocDetailDetailTransferorTaxRate;
-    /** 内部订单单据明细_调出方本币未税金额；外部字段internal_order_doc_detail_detail_transferor_local_curr_not_tax_amount。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferor_local_curr_not_tax_amount") private final BigDecimal internalOrderDocDetailDetailTransferorLocalCurrNotTaxAmount;
-    /** 内部订单单据明细_调出方原币未税金额；外部字段internal_order_doc_detail_detail_transferor_trans_curr_not_tax_amount。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferor_trans_curr_not_tax_amount") private final BigDecimal internalOrderDocDetailDetailTransferorTransCurrNotTaxAmount;
-    /** 内部订单单据明细_调出方本币税额；外部字段internal_order_doc_detail_detail_transferor_local_curr_tax。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferor_local_curr_tax") private final BigDecimal internalOrderDocDetailDetailTransferorLocalCurrTax;
-    /** 内部订单单据明细_调出方原币税额；外部字段internal_order_doc_detail_detail_transferor_trans_curr_tax。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferor_trans_curr_tax") private final BigDecimal internalOrderDocDetailDetailTransferorTransCurrTax;
-    /** 内部订单单据明细_调入方税种名称；外部字段internal_order_doc_detail_detail_transferee_tax_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_tax_name") private final JsonNode internalOrderDocDetailDetailTransfereeTaxName;
-    /** 内部订单单据明细_调入方税率；外部字段internal_order_doc_detail_detail_transferee_tax_rate。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_tax_rate") private final BigDecimal internalOrderDocDetailDetailTransfereeTaxRate;
-    /** 内部订单单据明细_调入方本币未税金额；外部字段internal_order_doc_detail_detail_transferee_local_curr_not_tax_amount。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_local_curr_not_tax_amount") private final BigDecimal internalOrderDocDetailDetailTransfereeLocalCurrNotTaxAmount;
-    /** 内部订单单据明细_调入方原币未税金额；外部字段internal_order_doc_detail_detail_transferee_trans_curr_not_tax_amount。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_trans_curr_not_tax_amount") private final BigDecimal internalOrderDocDetailDetailTransfereeTransCurrNotTaxAmount;
-    /** 内部订单单据明细_调入方本币税额；外部字段internal_order_doc_detail_detail_transferee_local_curr_tax。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_local_curr_tax") private final BigDecimal internalOrderDocDetailDetailTransfereeLocalCurrTax;
-    /** 内部订单单据明细_调入方原币税额；外部字段internal_order_doc_detail_detail_transferee_trans_curr_tax。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_trans_curr_tax") private final BigDecimal internalOrderDocDetailDetailTransfereeTransCurrTax;
-    /** 内部订单单据明细_来源单据；外部字段internal_order_doc_detail_detail_source_doc_type。 */
-    @JsonProperty("internal_order_doc_detail_detail_source_doc_type") private final JsonNode internalOrderDocDetailDetailSourceDocType;
-    /** 内部订单单据明细_来源单号；外部字段internal_order_doc_detail_detail_source_doc_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_source_doc_no") private final JsonNode internalOrderDocDetailDetailSourceDocNo;
-    /** 内部订单单据明细_件数；外部字段internal_order_doc_detail_detail_number_of_pieces。 */
-    @JsonProperty("internal_order_doc_detail_detail_number_of_pieces") private final BigInteger internalOrderDocDetailDetailNumberOfPieces;
-    /** 内部订单单据明细_备注；外部字段internal_order_doc_detail_detail_remark。 */
-    @JsonProperty("internal_order_doc_detail_detail_remark") private final JsonNode internalOrderDocDetailDetailRemark;
-    /** 内部订单单据明细_调入方项目编号；外部字段internal_order_doc_detail_detail_transferee_project_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_project_no") private final JsonNode internalOrderDocDetailDetailTransfereeProjectNo;
-    /** 内部订单单据明细_调入方项目名称；外部字段internal_order_doc_detail_detail_transferee_project_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_transferee_project_name") private final JsonNode internalOrderDocDetailDetailTransfereeProjectName;
-    /** 内部订单单据子明细_序号；外部字段internal_order_doc_sub_detail_seq。 */
-    @JsonProperty("internal_order_doc_sub_detail_seq") private final BigInteger internalOrderDocSubDetailSeq;
-    /** 内部订单单据子明细_业务数量；外部字段internal_order_doc_sub_detail_business_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_business_qty") private final BigDecimal internalOrderDocSubDetailBusinessQty;
-    /** 内部订单单据子明细_计价数量；外部字段internal_order_doc_sub_detail_valuation_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_valuation_qty") private final BigDecimal internalOrderDocSubDetailValuationQty;
-    /** 内部订单单据子明细_预计到货日；外部字段internal_order_doc_sub_detail_plan_delivery_date。 */
-    @JsonProperty("internal_order_doc_sub_detail_plan_delivery_date") private final JsonNode internalOrderDocSubDetailPlanDeliveryDate;
-    /** 内部订单单据子明细_预发货日；外部字段internal_order_doc_sub_detail_plan_ship_date。 */
-    @JsonProperty("internal_order_doc_sub_detail_plan_ship_date") private final JsonNode internalOrderDocSubDetailPlanShipDate;
-    /** 内部订单单据子明细_收货仓库编号；外部字段internal_order_doc_sub_detail_receipt_warehouse_no。 */
-    @JsonProperty("internal_order_doc_sub_detail_receipt_warehouse_no") private final JsonNode internalOrderDocSubDetailReceiptWarehouseNo;
-    /** 内部订单单据子明细_收货仓库名称；外部字段internal_order_doc_sub_detail_receipt_warehouse_name。 */
-    @JsonProperty("internal_order_doc_sub_detail_receipt_warehouse_name") private final JsonNode internalOrderDocSubDetailReceiptWarehouseName;
-    /** 内部订单单据子明细_供货类型；外部字段internal_order_doc_sub_detail_supply_goods_type。 */
-    @JsonProperty("internal_order_doc_sub_detail_supply_goods_type") private final JsonNode internalOrderDocSubDetailSupplyGoodsType;
-    /** 内部订单单据子明细_发货营运据点编号；外部字段internal_order_doc_sub_detail_shipping_om_site_id。 */
-    @JsonProperty("internal_order_doc_sub_detail_shipping_om_site_id") private final JsonNode internalOrderDocSubDetailShippingOmSiteId;
-    /** 内部订单单据子明细_发货工厂名称；外部字段internal_order_doc_sub_detail_shipping_factory_name。 */
-    @JsonProperty("internal_order_doc_sub_detail_shipping_factory_name") private final JsonNode internalOrderDocSubDetailShippingFactoryName;
-    /** 内部订单单据子明细_发货仓库编号；外部字段internal_order_doc_sub_detail_shipping_warehouse_no。 */
-    @JsonProperty("internal_order_doc_sub_detail_shipping_warehouse_no") private final JsonNode internalOrderDocSubDetailShippingWarehouseNo;
-    /** 内部订单单据子明细_发货仓库名称；外部字段internal_order_doc_sub_detail_shipping_warehouse_name。 */
-    @JsonProperty("internal_order_doc_sub_detail_shipping_warehouse_name") private final JsonNode internalOrderDocSubDetailShippingWarehouseName;
-    /** 内部订单单据子明细_协同关系名称；外部字段internal_order_doc_sub_detail_synergy_relation_name。 */
-    @JsonProperty("internal_order_doc_sub_detail_synergy_relation_name") private final JsonNode internalOrderDocSubDetailSynergyRelationName;
-    /** 内部订单单据子明细_库存单位数量；外部字段internal_order_doc_sub_detail_inventory_unit_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_inventory_unit_qty") private final BigDecimal internalOrderDocSubDetailInventoryUnitQty;
-    /** 内部订单单据子明细_第二数量；外部字段internal_order_doc_sub_detail_second_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_second_qty") private final BigDecimal internalOrderDocSubDetailSecondQty;
-    /** 内部订单单据子明细_已调出业务数量；外部字段internal_order_doc_sub_detail_transfer_out_business_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_transfer_out_business_qty") private final BigDecimal internalOrderDocSubDetailTransferOutBusinessQty;
-    /** 内部订单单据子明细_已调入业务数量；外部字段internal_order_doc_sub_detail_transfer_in_business_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_transfer_in_business_qty") private final BigDecimal internalOrderDocSubDetailTransferInBusinessQty;
-    /** 内部订单单据子明细_结束状态；外部字段internal_order_doc_sub_detail_finish_status。 */
-    @JsonProperty("internal_order_doc_sub_detail_finish_status") private final JsonNode internalOrderDocSubDetailFinishStatus;
-    /** 内部订单单据子明细_订单转采购业务数量；外部字段internal_order_doc_sub_detail_order_transfer_purchase_business_qty。 */
-    @JsonProperty("internal_order_doc_sub_detail_order_transfer_purchase_business_qty") private final BigDecimal internalOrderDocSubDetailOrderTransferPurchaseBusinessQty;
-    /** 内部订单单据子明细_转采购结束状态；外部字段internal_order_doc_sub_detail_transfer_purchase_finish_status。 */
-    @JsonProperty("internal_order_doc_sub_detail_transfer_purchase_finish_status") private final JsonNode internalOrderDocSubDetailTransferPurchaseFinishStatus;
-    /** 内部订单单据子明细_件数；外部字段internal_order_doc_sub_detail_number_of_pieces。 */
-    @JsonProperty("internal_order_doc_sub_detail_number_of_pieces") private final BigInteger internalOrderDocSubDetailNumberOfPieces;
-    /** 内部订单单据子明细_备注；外部字段internal_order_doc_sub_detail_remark。 */
-    @JsonProperty("internal_order_doc_sub_detail_remark") private final JsonNode internalOrderDocSubDetailRemark;
-    /** 交易原币；外部字段currency_id。 */
-    @JsonProperty("currency_id") private final JsonNode currencyId;
-    /** 内部订单单据明细_预测分类编号；外部字段internal_order_doc_detail_detail_forecast_classification_no。 */
-    @JsonProperty("internal_order_doc_detail_detail_forecast_classification_no") private final JsonNode internalOrderDocDetailDetailForecastClassificationNo;
-    /** 内部订单单据明细_预测分类名称；外部字段internal_order_doc_detail_detail_forecast_classification_name。 */
-    @JsonProperty("internal_order_doc_detail_detail_forecast_classification_name") private final JsonNode internalOrderDocDetailDetailForecastClassificationName;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private InnerOrderDocQueryRow(JsonNode node) {
         super(node);
@@ -304,145 +60,23 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
         supplyCenterName = value("supply_center_name");
         docName = value("doc_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        orderDate = value("order_date");
+        docDate = text("doc_date");
+        orderDate = text("order_date");
         synergyRelationName = value("synergy_relation_name");
         approveStatus = value("approve_status");
         amount = decimal("amount");
-        docCategory = value("doc_category");
-        shippingAddress = value("shipping_address");
-        deposit = decimal("deposit");
-        depositRate = decimal("deposit_rate");
-        transferorExchangeRate = decimal("transferor_exchange_rate");
-        numberOfPieces = integer("number_of_pieces");
-        receiptAddress = value("receipt_address");
-        remark = value("remark");
-        transferorRemark = value("transferor_remark");
-        transfereeRemark = value("transferee_remark");
-        settlementInitiator = value("settlement_initiator");
-        isTaxIncluded = bool("is_tax_included");
-        transfereeExchangeRate = decimal("transferee_exchange_rate");
-        transfereeSalesmanNo = value("transferee_salesman_no");
-        transfereeSalesmanName = value("transferee_salesman_name");
-        transCurrency = value("trans_currency");
-        transferorCustomerNo = value("transferor_customer_no");
-        transferorCustomerName = value("transferor_customer_name");
-        transportModeNo = value("transport_mode_no");
-        transportModeName = value("transport_mode_name");
-        transferorOmCompanyId = value("transferor_om_company_id");
-        transferorCompanyName = value("transferor_company_name");
-        transferorLocalCurr = value("transferor_local_curr");
-        transferorOmSiteId = value("transferor_om_site_id");
-        transferorPlantName = value("transferor_plant_name");
-        transferorInvoiceTypeNo = value("transferor_invoice_type_no");
-        transferorInvoiceTypeName = value("transferor_invoice_type_name");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        transfereeDepartmentNo = value("transferee_department_no");
-        transfereeDepartmentName = value("transferee_department_name");
-        transferorOmRegionId = value("transferor_om_region_id");
-        transferorSalesCenterName = value("transferor_sales_center_name");
-        transferorDepartmentNo = value("transferor_department_no");
-        transferorDepartmentName = value("transferor_department_name");
-        transferorSalesmanNo = value("transferor_salesman_no");
-        transferorSalesmanName = value("transferor_salesman_name");
-        transfereeSupplierNo = value("transferee_supplier_no");
-        transfereeSupplierShortname = value("transferee_supplier_shortname");
-        transfereeOmCompanyId = value("transferee_om_company_id");
-        transfereeCompanyName = value("transferee_company_name");
-        transfereeLocalCurr = value("transferee_local_curr");
-        transfereeOmSiteId = value("transferee_om_site_id");
-        transfereePlantName = value("transferee_plant_name");
-        transfereeInvoiceTypeNo = value("transferee_invoice_type_no");
-        transfereeInvoiceTypeName = value("transferee_invoice_type_name");
-        internalOrderDocDetailDetailSeq = integer("internal_order_doc_detail_detail_seq");
-        internalOrderDocDetailDetailGoodsType = value("internal_order_doc_detail_detail_goods_type");
-        internalOrderDocDetailDetailItemNo = value("internal_order_doc_detail_detail_item_no");
-        internalOrderDocDetailDetailItemName = value("internal_order_doc_detail_detail_item_name");
-        internalOrderDocDetailDetailItemSpec = value("internal_order_doc_detail_detail_item_spec");
-        internalOrderDocDetailDetailItemFeatureNo = value("internal_order_doc_detail_detail_item_feature_no");
-        internalOrderDocDetailDetailBusinessQty = decimal("internal_order_doc_detail_detail_business_qty");
-        internalOrderDocDetailDetailUnitNo = value("internal_order_doc_detail_detail_unit_no");
-        internalOrderDocDetailDetailUnitName = value("internal_order_doc_detail_detail_unit_name");
-        internalOrderDocDetailDetailValuationMethod = value("internal_order_doc_detail_detail_valuation_method");
-        internalOrderDocDetailDetailProportion = decimal("internal_order_doc_detail_detail_proportion");
-        internalOrderDocDetailDetailValuationQty = decimal("internal_order_doc_detail_detail_valuation_qty");
-        internalOrderDocDetailDetailValuationUnitNo = value("internal_order_doc_detail_detail_valuation_unit_no");
-        internalOrderDocDetailDetailValuationUnitName = value("internal_order_doc_detail_detail_valuation_unit_name");
-        internalOrderDocDetailDetailValuationPrice = decimal("internal_order_doc_detail_detail_valuation_price");
-        internalOrderDocDetailDetailDiscountRate = decimal("internal_order_doc_detail_detail_discount_rate");
-        internalOrderDocDetailDetailAfterDiscountPrice = decimal("internal_order_doc_detail_detail_after_discount_price");
-        internalOrderDocDetailDetailAmount = decimal("internal_order_doc_detail_detail_amount");
-        internalOrderDocDetailDetailDiscountAmount = decimal("internal_order_doc_detail_detail_discount_amount");
-        internalOrderDocDetailDetailTransferorTaxName = value("internal_order_doc_detail_detail_transferor_tax_name");
-        internalOrderDocDetailDetailTransferorTaxRate = decimal("internal_order_doc_detail_detail_transferor_tax_rate");
-        internalOrderDocDetailDetailTransferorLocalCurrNotTaxAmount = decimal("internal_order_doc_detail_detail_transferor_local_curr_not_tax_amount");
-        internalOrderDocDetailDetailTransferorTransCurrNotTaxAmount = decimal("internal_order_doc_detail_detail_transferor_trans_curr_not_tax_amount");
-        internalOrderDocDetailDetailTransferorLocalCurrTax = decimal("internal_order_doc_detail_detail_transferor_local_curr_tax");
-        internalOrderDocDetailDetailTransferorTransCurrTax = decimal("internal_order_doc_detail_detail_transferor_trans_curr_tax");
-        internalOrderDocDetailDetailTransfereeTaxName = value("internal_order_doc_detail_detail_transferee_tax_name");
-        internalOrderDocDetailDetailTransfereeTaxRate = decimal("internal_order_doc_detail_detail_transferee_tax_rate");
-        internalOrderDocDetailDetailTransfereeLocalCurrNotTaxAmount = decimal("internal_order_doc_detail_detail_transferee_local_curr_not_tax_amount");
-        internalOrderDocDetailDetailTransfereeTransCurrNotTaxAmount = decimal("internal_order_doc_detail_detail_transferee_trans_curr_not_tax_amount");
-        internalOrderDocDetailDetailTransfereeLocalCurrTax = decimal("internal_order_doc_detail_detail_transferee_local_curr_tax");
-        internalOrderDocDetailDetailTransfereeTransCurrTax = decimal("internal_order_doc_detail_detail_transferee_trans_curr_tax");
-        internalOrderDocDetailDetailSourceDocType = value("internal_order_doc_detail_detail_source_doc_type");
-        internalOrderDocDetailDetailSourceDocNo = value("internal_order_doc_detail_detail_source_doc_no");
-        internalOrderDocDetailDetailNumberOfPieces = integer("internal_order_doc_detail_detail_number_of_pieces");
-        internalOrderDocDetailDetailRemark = value("internal_order_doc_detail_detail_remark");
-        internalOrderDocDetailDetailTransfereeProjectNo = value("internal_order_doc_detail_detail_transferee_project_no");
-        internalOrderDocDetailDetailTransfereeProjectName = value("internal_order_doc_detail_detail_transferee_project_name");
-        internalOrderDocSubDetailSeq = integer("internal_order_doc_sub_detail_seq");
-        internalOrderDocSubDetailBusinessQty = decimal("internal_order_doc_sub_detail_business_qty");
-        internalOrderDocSubDetailValuationQty = decimal("internal_order_doc_sub_detail_valuation_qty");
-        internalOrderDocSubDetailPlanDeliveryDate = value("internal_order_doc_sub_detail_plan_delivery_date");
-        internalOrderDocSubDetailPlanShipDate = value("internal_order_doc_sub_detail_plan_ship_date");
-        internalOrderDocSubDetailReceiptWarehouseNo = value("internal_order_doc_sub_detail_receipt_warehouse_no");
-        internalOrderDocSubDetailReceiptWarehouseName = value("internal_order_doc_sub_detail_receipt_warehouse_name");
-        internalOrderDocSubDetailSupplyGoodsType = value("internal_order_doc_sub_detail_supply_goods_type");
-        internalOrderDocSubDetailShippingOmSiteId = value("internal_order_doc_sub_detail_shipping_om_site_id");
-        internalOrderDocSubDetailShippingFactoryName = value("internal_order_doc_sub_detail_shipping_factory_name");
-        internalOrderDocSubDetailShippingWarehouseNo = value("internal_order_doc_sub_detail_shipping_warehouse_no");
-        internalOrderDocSubDetailShippingWarehouseName = value("internal_order_doc_sub_detail_shipping_warehouse_name");
-        internalOrderDocSubDetailSynergyRelationName = value("internal_order_doc_sub_detail_synergy_relation_name");
-        internalOrderDocSubDetailInventoryUnitQty = decimal("internal_order_doc_sub_detail_inventory_unit_qty");
-        internalOrderDocSubDetailSecondQty = decimal("internal_order_doc_sub_detail_second_qty");
-        internalOrderDocSubDetailTransferOutBusinessQty = decimal("internal_order_doc_sub_detail_transfer_out_business_qty");
-        internalOrderDocSubDetailTransferInBusinessQty = decimal("internal_order_doc_sub_detail_transfer_in_business_qty");
-        internalOrderDocSubDetailFinishStatus = value("internal_order_doc_sub_detail_finish_status");
-        internalOrderDocSubDetailOrderTransferPurchaseBusinessQty = decimal("internal_order_doc_sub_detail_order_transfer_purchase_business_qty");
-        internalOrderDocSubDetailTransferPurchaseFinishStatus = value("internal_order_doc_sub_detail_transfer_purchase_finish_status");
-        internalOrderDocSubDetailNumberOfPieces = integer("internal_order_doc_sub_detail_number_of_pieces");
-        internalOrderDocSubDetailRemark = value("internal_order_doc_sub_detail_remark");
-        currencyId = value("currency_id");
-        internalOrderDocDetailDetailForecastClassificationNo = value("internal_order_doc_detail_detail_forecast_classification_no");
-        internalOrderDocDetailDetailForecastClassificationName = value("internal_order_doc_detail_detail_forecast_classification_name");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -462,10 +96,10 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取订单日期（order_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrderDate() { return orderDate.deepCopy(); }
+    public String getOrderDate() { return orderDate; }
 
     /** 读取协同关系名称（synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSynergyRelationName() { return synergyRelationName.deepCopy(); }
@@ -476,372 +110,6 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     /** 读取金额（amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAmount() { return amount; }
 
-    /** 读取单据性质（doc_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocCategory() { return docCategory.deepCopy(); }
-
-    /** 读取发货地址（shipping_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShippingAddress() { return shippingAddress.deepCopy(); }
-
-    /** 读取订金（deposit）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDeposit() { return deposit; }
-
-    /** 读取订金比例（deposit_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDepositRate() { return depositRate; }
-
-    /** 读取调出方汇率（transferor_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferorExchangeRate() { return transferorExchangeRate; }
-
-    /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getNumberOfPieces() { return numberOfPieces; }
-
-    /** 读取收货地址（receipt_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptAddress() { return receiptAddress.deepCopy(); }
-
-    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取调出方备注（transferor_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorRemark() { return transferorRemark.deepCopy(); }
-
-    /** 读取调入方备注（transferee_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeRemark() { return transfereeRemark.deepCopy(); }
-
-    /** 读取结算发起方（settlement_initiator）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementInitiator() { return settlementInitiator.deepCopy(); }
-
-    /** 读取含税否（is_tax_included）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsTaxIncluded() { return isTaxIncluded; }
-
-    /** 读取调入方汇率（transferee_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransfereeExchangeRate() { return transfereeExchangeRate; }
-
-    /** 读取调入方业务员编号（transferee_salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSalesmanNo() { return transfereeSalesmanNo.deepCopy(); }
-
-    /** 读取调入方业务员名称（transferee_salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSalesmanName() { return transfereeSalesmanName.deepCopy(); }
-
-    /** 读取交易原币（trans_currency）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransCurrency() { return transCurrency.deepCopy(); }
-
-    /** 读取调出方客户编号（transferor_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCustomerNo() { return transferorCustomerNo.deepCopy(); }
-
-    /** 读取调出方客户名称（transferor_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCustomerName() { return transferorCustomerName.deepCopy(); }
-
-    /** 读取运输方式编号（transport_mode_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeNo() { return transportModeNo.deepCopy(); }
-
-    /** 读取运输方式描述（transport_mode_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeName() { return transportModeName.deepCopy(); }
-
-    /** 读取调出方营运公司编号（transferor_om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorOmCompanyId() { return transferorOmCompanyId.deepCopy(); }
-
-    /** 读取调出方公司名称（transferor_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCompanyName() { return transferorCompanyName.deepCopy(); }
-
-    /** 读取调出方本币（transferor_local_curr）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorLocalCurr() { return transferorLocalCurr.deepCopy(); }
-
-    /** 读取调出方营运据点编号（transferor_om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorOmSiteId() { return transferorOmSiteId.deepCopy(); }
-
-    /** 读取调出方工厂名称（transferor_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorPlantName() { return transferorPlantName.deepCopy(); }
-
-    /** 读取调出方发票种类编号（transferor_invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorInvoiceTypeNo() { return transferorInvoiceTypeNo.deepCopy(); }
-
-    /** 读取调出方发票种类名称（transferor_invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorInvoiceTypeName() { return transferorInvoiceTypeName.deepCopy(); }
-
-    /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
-
-    /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
-
-    /** 读取调入方部门编号（transferee_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeDepartmentNo() { return transfereeDepartmentNo.deepCopy(); }
-
-    /** 读取调入方部门名称（transferee_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeDepartmentName() { return transfereeDepartmentName.deepCopy(); }
-
-    /** 读取调出方营运域编号（transferor_om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorOmRegionId() { return transferorOmRegionId.deepCopy(); }
-
-    /** 读取调出方销售域名称（transferor_sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSalesCenterName() { return transferorSalesCenterName.deepCopy(); }
-
-    /** 读取调出方部门编号（transferor_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorDepartmentNo() { return transferorDepartmentNo.deepCopy(); }
-
-    /** 读取调出方部门名称（transferor_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorDepartmentName() { return transferorDepartmentName.deepCopy(); }
-
-    /** 读取调出方员工编号（transferor_salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSalesmanNo() { return transferorSalesmanNo.deepCopy(); }
-
-    /** 读取调出方员工姓名（transferor_salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSalesmanName() { return transferorSalesmanName.deepCopy(); }
-
-    /** 读取调入方供应商编号（transferee_supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSupplierNo() { return transfereeSupplierNo.deepCopy(); }
-
-    /** 读取调入方供应商简称（transferee_supplier_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSupplierShortname() { return transfereeSupplierShortname.deepCopy(); }
-
-    /** 读取调入方营运公司编号（transferee_om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeOmCompanyId() { return transfereeOmCompanyId.deepCopy(); }
-
-    /** 读取调入方公司名称（transferee_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeCompanyName() { return transfereeCompanyName.deepCopy(); }
-
-    /** 读取调入方本币（transferee_local_curr）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeLocalCurr() { return transfereeLocalCurr.deepCopy(); }
-
-    /** 读取调入方营运据点编号（transferee_om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeOmSiteId() { return transfereeOmSiteId.deepCopy(); }
-
-    /** 读取调入方工厂名称（transferee_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereePlantName() { return transfereePlantName.deepCopy(); }
-
-    /** 读取调入方发票种类编号（transferee_invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeInvoiceTypeNo() { return transfereeInvoiceTypeNo.deepCopy(); }
-
-    /** 读取调入方发票种类名称（transferee_invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeInvoiceTypeName() { return transfereeInvoiceTypeName.deepCopy(); }
-
-    /** 读取内部订单单据明细_序号（internal_order_doc_detail_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInternalOrderDocDetailDetailSeq() { return internalOrderDocDetailDetailSeq; }
-
-    /** 读取内部订单单据明细_商品类型（internal_order_doc_detail_detail_goods_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailGoodsType() { return internalOrderDocDetailDetailGoodsType.deepCopy(); }
-
-    /** 读取内部订单单据明细_品号（internal_order_doc_detail_detail_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailItemNo() { return internalOrderDocDetailDetailItemNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_品名（internal_order_doc_detail_detail_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailItemName() { return internalOrderDocDetailDetailItemName.deepCopy(); }
-
-    /** 读取内部订单单据明细_规格（internal_order_doc_detail_detail_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailItemSpec() { return internalOrderDocDetailDetailItemSpec.deepCopy(); }
-
-    /** 读取内部订单单据明细_特征码（internal_order_doc_detail_detail_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailItemFeatureNo() { return internalOrderDocDetailDetailItemFeatureNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_业务数量（internal_order_doc_detail_detail_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailBusinessQty() { return internalOrderDocDetailDetailBusinessQty; }
-
-    /** 读取内部订单单据明细_单位编号（internal_order_doc_detail_detail_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailUnitNo() { return internalOrderDocDetailDetailUnitNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_单位名称（internal_order_doc_detail_detail_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailUnitName() { return internalOrderDocDetailDetailUnitName.deepCopy(); }
-
-    /** 读取内部订单单据明细_取价方式（internal_order_doc_detail_detail_valuation_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailValuationMethod() { return internalOrderDocDetailDetailValuationMethod.deepCopy(); }
-
-    /** 读取内部订单单据明细_比例（internal_order_doc_detail_detail_proportion）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailProportion() { return internalOrderDocDetailDetailProportion; }
-
-    /** 读取内部订单单据明细_计价数量（internal_order_doc_detail_detail_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailValuationQty() { return internalOrderDocDetailDetailValuationQty; }
-
-    /** 读取内部订单单据明细_计价单位编号（internal_order_doc_detail_detail_valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailValuationUnitNo() { return internalOrderDocDetailDetailValuationUnitNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_计价单位名称（internal_order_doc_detail_detail_valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailValuationUnitName() { return internalOrderDocDetailDetailValuationUnitName.deepCopy(); }
-
-    /** 读取内部订单单据明细_单价（internal_order_doc_detail_detail_valuation_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailValuationPrice() { return internalOrderDocDetailDetailValuationPrice; }
-
-    /** 读取内部订单单据明细_折扣率（internal_order_doc_detail_detail_discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailDiscountRate() { return internalOrderDocDetailDetailDiscountRate; }
-
-    /** 读取内部订单单据明细_折扣后单价（internal_order_doc_detail_detail_after_discount_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailAfterDiscountPrice() { return internalOrderDocDetailDetailAfterDiscountPrice; }
-
-    /** 读取内部订单单据明细_金额（internal_order_doc_detail_detail_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailAmount() { return internalOrderDocDetailDetailAmount; }
-
-    /** 读取内部订单单据明细_折扣额（internal_order_doc_detail_detail_discount_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailDiscountAmount() { return internalOrderDocDetailDetailDiscountAmount; }
-
-    /** 读取内部订单单据明细_调出方税种名称（internal_order_doc_detail_detail_transferor_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailTransferorTaxName() { return internalOrderDocDetailDetailTransferorTaxName.deepCopy(); }
-
-    /** 读取内部订单单据明细_调出方税率（internal_order_doc_detail_detail_transferor_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransferorTaxRate() { return internalOrderDocDetailDetailTransferorTaxRate; }
-
-    /** 读取内部订单单据明细_调出方本币未税金额（internal_order_doc_detail_detail_transferor_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransferorLocalCurrNotTaxAmount() { return internalOrderDocDetailDetailTransferorLocalCurrNotTaxAmount; }
-
-    /** 读取内部订单单据明细_调出方原币未税金额（internal_order_doc_detail_detail_transferor_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransferorTransCurrNotTaxAmount() { return internalOrderDocDetailDetailTransferorTransCurrNotTaxAmount; }
-
-    /** 读取内部订单单据明细_调出方本币税额（internal_order_doc_detail_detail_transferor_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransferorLocalCurrTax() { return internalOrderDocDetailDetailTransferorLocalCurrTax; }
-
-    /** 读取内部订单单据明细_调出方原币税额（internal_order_doc_detail_detail_transferor_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransferorTransCurrTax() { return internalOrderDocDetailDetailTransferorTransCurrTax; }
-
-    /** 读取内部订单单据明细_调入方税种名称（internal_order_doc_detail_detail_transferee_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailTransfereeTaxName() { return internalOrderDocDetailDetailTransfereeTaxName.deepCopy(); }
-
-    /** 读取内部订单单据明细_调入方税率（internal_order_doc_detail_detail_transferee_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransfereeTaxRate() { return internalOrderDocDetailDetailTransfereeTaxRate; }
-
-    /** 读取内部订单单据明细_调入方本币未税金额（internal_order_doc_detail_detail_transferee_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransfereeLocalCurrNotTaxAmount() { return internalOrderDocDetailDetailTransfereeLocalCurrNotTaxAmount; }
-
-    /** 读取内部订单单据明细_调入方原币未税金额（internal_order_doc_detail_detail_transferee_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransfereeTransCurrNotTaxAmount() { return internalOrderDocDetailDetailTransfereeTransCurrNotTaxAmount; }
-
-    /** 读取内部订单单据明细_调入方本币税额（internal_order_doc_detail_detail_transferee_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransfereeLocalCurrTax() { return internalOrderDocDetailDetailTransfereeLocalCurrTax; }
-
-    /** 读取内部订单单据明细_调入方原币税额（internal_order_doc_detail_detail_transferee_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocDetailDetailTransfereeTransCurrTax() { return internalOrderDocDetailDetailTransfereeTransCurrTax; }
-
-    /** 读取内部订单单据明细_来源单据（internal_order_doc_detail_detail_source_doc_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailSourceDocType() { return internalOrderDocDetailDetailSourceDocType.deepCopy(); }
-
-    /** 读取内部订单单据明细_来源单号（internal_order_doc_detail_detail_source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailSourceDocNo() { return internalOrderDocDetailDetailSourceDocNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_件数（internal_order_doc_detail_detail_number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInternalOrderDocDetailDetailNumberOfPieces() { return internalOrderDocDetailDetailNumberOfPieces; }
-
-    /** 读取内部订单单据明细_备注（internal_order_doc_detail_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailRemark() { return internalOrderDocDetailDetailRemark.deepCopy(); }
-
-    /** 读取内部订单单据明细_调入方项目编号（internal_order_doc_detail_detail_transferee_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailTransfereeProjectNo() { return internalOrderDocDetailDetailTransfereeProjectNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_调入方项目名称（internal_order_doc_detail_detail_transferee_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailTransfereeProjectName() { return internalOrderDocDetailDetailTransfereeProjectName.deepCopy(); }
-
-    /** 读取内部订单单据子明细_序号（internal_order_doc_sub_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInternalOrderDocSubDetailSeq() { return internalOrderDocSubDetailSeq; }
-
-    /** 读取内部订单单据子明细_业务数量（internal_order_doc_sub_detail_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailBusinessQty() { return internalOrderDocSubDetailBusinessQty; }
-
-    /** 读取内部订单单据子明细_计价数量（internal_order_doc_sub_detail_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailValuationQty() { return internalOrderDocSubDetailValuationQty; }
-
-    /** 读取内部订单单据子明细_预计到货日（internal_order_doc_sub_detail_plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailPlanDeliveryDate() { return internalOrderDocSubDetailPlanDeliveryDate.deepCopy(); }
-
-    /** 读取内部订单单据子明细_预发货日（internal_order_doc_sub_detail_plan_ship_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailPlanShipDate() { return internalOrderDocSubDetailPlanShipDate.deepCopy(); }
-
-    /** 读取内部订单单据子明细_收货仓库编号（internal_order_doc_sub_detail_receipt_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailReceiptWarehouseNo() { return internalOrderDocSubDetailReceiptWarehouseNo.deepCopy(); }
-
-    /** 读取内部订单单据子明细_收货仓库名称（internal_order_doc_sub_detail_receipt_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailReceiptWarehouseName() { return internalOrderDocSubDetailReceiptWarehouseName.deepCopy(); }
-
-    /** 读取内部订单单据子明细_供货类型（internal_order_doc_sub_detail_supply_goods_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailSupplyGoodsType() { return internalOrderDocSubDetailSupplyGoodsType.deepCopy(); }
-
-    /** 读取内部订单单据子明细_发货营运据点编号（internal_order_doc_sub_detail_shipping_om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailShippingOmSiteId() { return internalOrderDocSubDetailShippingOmSiteId.deepCopy(); }
-
-    /** 读取内部订单单据子明细_发货工厂名称（internal_order_doc_sub_detail_shipping_factory_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailShippingFactoryName() { return internalOrderDocSubDetailShippingFactoryName.deepCopy(); }
-
-    /** 读取内部订单单据子明细_发货仓库编号（internal_order_doc_sub_detail_shipping_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailShippingWarehouseNo() { return internalOrderDocSubDetailShippingWarehouseNo.deepCopy(); }
-
-    /** 读取内部订单单据子明细_发货仓库名称（internal_order_doc_sub_detail_shipping_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailShippingWarehouseName() { return internalOrderDocSubDetailShippingWarehouseName.deepCopy(); }
-
-    /** 读取内部订单单据子明细_协同关系名称（internal_order_doc_sub_detail_synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailSynergyRelationName() { return internalOrderDocSubDetailSynergyRelationName.deepCopy(); }
-
-    /** 读取内部订单单据子明细_库存单位数量（internal_order_doc_sub_detail_inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailInventoryUnitQty() { return internalOrderDocSubDetailInventoryUnitQty; }
-
-    /** 读取内部订单单据子明细_第二数量（internal_order_doc_sub_detail_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailSecondQty() { return internalOrderDocSubDetailSecondQty; }
-
-    /** 读取内部订单单据子明细_已调出业务数量（internal_order_doc_sub_detail_transfer_out_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailTransferOutBusinessQty() { return internalOrderDocSubDetailTransferOutBusinessQty; }
-
-    /** 读取内部订单单据子明细_已调入业务数量（internal_order_doc_sub_detail_transfer_in_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailTransferInBusinessQty() { return internalOrderDocSubDetailTransferInBusinessQty; }
-
-    /** 读取内部订单单据子明细_结束状态（internal_order_doc_sub_detail_finish_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailFinishStatus() { return internalOrderDocSubDetailFinishStatus.deepCopy(); }
-
-    /** 读取内部订单单据子明细_订单转采购业务数量（internal_order_doc_sub_detail_order_transfer_purchase_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalOrderDocSubDetailOrderTransferPurchaseBusinessQty() { return internalOrderDocSubDetailOrderTransferPurchaseBusinessQty; }
-
-    /** 读取内部订单单据子明细_转采购结束状态（internal_order_doc_sub_detail_transfer_purchase_finish_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailTransferPurchaseFinishStatus() { return internalOrderDocSubDetailTransferPurchaseFinishStatus.deepCopy(); }
-
-    /** 读取内部订单单据子明细_件数（internal_order_doc_sub_detail_number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInternalOrderDocSubDetailNumberOfPieces() { return internalOrderDocSubDetailNumberOfPieces; }
-
-    /** 读取内部订单单据子明细_备注（internal_order_doc_sub_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocSubDetailRemark() { return internalOrderDocSubDetailRemark.deepCopy(); }
-
-    /** 读取交易原币（currency_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyId() { return currencyId.deepCopy(); }
-
-    /** 读取内部订单单据明细_预测分类编号（internal_order_doc_detail_detail_forecast_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailForecastClassificationNo() { return internalOrderDocDetailDetailForecastClassificationNo.deepCopy(); }
-
-    /** 读取内部订单单据明细_预测分类名称（internal_order_doc_detail_detail_forecast_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocDetailDetailForecastClassificationName() { return internalOrderDocDetailDetailForecastClassificationName.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -849,7 +117,7 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -858,7 +126,7 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -867,7 +135,7 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -876,6 +144,6 @@ public final class InnerOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

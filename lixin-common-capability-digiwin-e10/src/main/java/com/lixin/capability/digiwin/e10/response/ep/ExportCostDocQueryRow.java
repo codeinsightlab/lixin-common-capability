@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_EP_EXPORT_COST_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_EP_EXPORT_COST_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ExportCostDocQueryRow extends E10ObservedRecord {
@@ -24,9 +24,9 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 费用日期；外部字段transfer_date。 */
-    @JsonProperty("transfer_date") private final JsonNode transferDate;
+    @JsonProperty("transfer_date") private final String transferDate;
     /** 结算公司编号；外部字段settlement_company_no。 */
     @JsonProperty("settlement_company_no") private final JsonNode settlementCompanyNo;
     /** 结算公司名称；外部字段settlement_company_name。 */
@@ -49,34 +49,6 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     @JsonProperty("employee_name") private final JsonNode employeeName;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final JsonNode remark;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 币种编号；外部字段currency_no。 */
     @JsonProperty("currency_no") private final JsonNode currencyNo;
     /** 工厂/储运编号；外部字段plant_no。 */
@@ -95,116 +67,30 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
     /** 结算方式名称；外部字段settlement_method_name。 */
     @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
-    /** 出口费用明细_本币未税金额；外部字段local_curr_not_tax_amount。 */
-    @JsonProperty("local_curr_not_tax_amount") private final BigDecimal localCurrNotTaxAmount;
-    /** 出口费用明细_原币未税金额；外部字段trans_curr_not_tax_amount。 */
-    @JsonProperty("trans_curr_not_tax_amount") private final BigDecimal transCurrNotTaxAmount;
-    /** 出口费用明细_可抵扣VAT标识；外部字段vat_flag。 */
-    @JsonProperty("vat_flag") private final Boolean vatFlag;
-    /** 出口费用明细_暂估冲回方式；外部字段estimate_reverse_mode。 */
-    @JsonProperty("estimate_reverse_mode") private final JsonNode estimateReverseMode;
-    /** 出口费用明细_费用金额；外部字段expense_amount。 */
-    @JsonProperty("expense_amount") private final BigDecimal expenseAmount;
-    /** 出口费用明细_费用项目编号；外部字段expense_project_no。 */
-    @JsonProperty("expense_project_no") private final JsonNode expenseProjectNo;
-    /** 出口费用明细_费用项目名称；外部字段expense_project_name。 */
-    @JsonProperty("expense_project_name") private final JsonNode expenseProjectName;
-    /** 出口费用明细_小提单单号；外部字段house_bl_no。 */
-    @JsonProperty("house_bl_no") private final JsonNode houseBlNo;
-    /** 出口费用明细_INVOCIE单号；外部字段invoice_no。 */
-    @JsonProperty("invoice_no") private final JsonNode invoiceNo;
-    /** 出口费用明细_大提单单号；外部字段master_bl_no。 */
-    @JsonProperty("master_bl_no") private final JsonNode masterBlNo;
-    /** 出口费用明细_备注；外部字段export_cost_detail_remark。 */
-    @JsonProperty("export_cost_detail_remark") private final JsonNode exportCostDetailRemark;
-    /** 出口费用明细_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 出口费用明细_已结算本币未税金额；外部字段settled_local_curr_not_tax_amount。 */
-    @JsonProperty("settled_local_curr_not_tax_amount") private final BigDecimal settledLocalCurrNotTaxAmount;
-    /** 出口费用明细_已结算原币未税金额；外部字段settled_trans_curr_not_tax_amount。 */
-    @JsonProperty("settled_trans_curr_not_tax_amount") private final BigDecimal settledTransCurrNotTaxAmount;
-    /** 出口费用明细_结算状态；外部字段settlement_status。 */
-    @JsonProperty("settlement_status") private final JsonNode settlementStatus;
-    /** 出口费用明细_已结算本币金额；外部字段settled_local_curr_amount。 */
-    @JsonProperty("settled_local_curr_amount") private final BigDecimal settledLocalCurrAmount;
-    /** 出口费用明细_已结算原币税额；外部字段settled_trans_curr_tax。 */
-    @JsonProperty("settled_trans_curr_tax") private final BigDecimal settledTransCurrTax;
-    /** 出口费用明细_本币税额；外部字段local_curr_tax。 */
-    @JsonProperty("local_curr_tax") private final BigDecimal localCurrTax;
-    /** 出口费用明细_税务发票号码；外部字段tax_invoice_no。 */
-    @JsonProperty("tax_invoice_no") private final JsonNode taxInvoiceNo;
-    /** 出口费用明细_原币税额；外部字段trans_curr_tax。 */
-    @JsonProperty("trans_curr_tax") private final BigDecimal transCurrTax;
-    /** 出口费用明细_稅率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final BigDecimal taxRate;
-    /** 出口费用明细_自定义字段0；外部字段export_cost_detail_udf001。 */
-    @JsonProperty("export_cost_detail_udf001") private final BigDecimal exportCostDetailUdf001;
-    /** 出口费用明细_自定义字段1；外部字段export_cost_detail_udf002。 */
-    @JsonProperty("export_cost_detail_udf002") private final BigDecimal exportCostDetailUdf002;
-    /** 出口费用明细_自定义字段2；外部字段export_cost_detail_udf003。 */
-    @JsonProperty("export_cost_detail_udf003") private final BigDecimal exportCostDetailUdf003;
-    /** 出口费用明细_自定义字段3；外部字段export_cost_detail_udf011。 */
-    @JsonProperty("export_cost_detail_udf011") private final BigDecimal exportCostDetailUdf011;
-    /** 出口费用明细_自定义字段4；外部字段export_cost_detail_udf012。 */
-    @JsonProperty("export_cost_detail_udf012") private final BigDecimal exportCostDetailUdf012;
-    /** 出口费用明细_自定义字段5；外部字段export_cost_detail_udf013。 */
-    @JsonProperty("export_cost_detail_udf013") private final BigDecimal exportCostDetailUdf013;
-    /** 出口费用明细_自定义字段6；外部字段export_cost_detail_udf021。 */
-    @JsonProperty("export_cost_detail_udf021") private final JsonNode exportCostDetailUdf021;
-    /** 出口费用明细_自定义字段7；外部字段export_cost_detail_udf022。 */
-    @JsonProperty("export_cost_detail_udf022") private final JsonNode exportCostDetailUdf022;
-    /** 出口费用明细_自定义字段8；外部字段export_cost_detail_udf023。 */
-    @JsonProperty("export_cost_detail_udf023") private final JsonNode exportCostDetailUdf023;
-    /** 出口费用明细_自定义字段9；外部字段export_cost_detail_udf024。 */
-    @JsonProperty("export_cost_detail_udf024") private final JsonNode exportCostDetailUdf024;
-    /** 出口费用明细_自定义字段10；外部字段export_cost_detail_udf025。 */
-    @JsonProperty("export_cost_detail_udf025") private final JsonNode exportCostDetailUdf025;
-    /** 出口费用明细_自定义字段11；外部字段export_cost_detail_udf026。 */
-    @JsonProperty("export_cost_detail_udf026") private final JsonNode exportCostDetailUdf026;
-    /** 出口费用明细_自定义字段12；外部字段export_cost_detail_udf041。 */
-    @JsonProperty("export_cost_detail_udf041") private final JsonNode exportCostDetailUdf041;
-    /** 出口费用明细_自定义字段13；外部字段export_cost_detail_udf042。 */
-    @JsonProperty("export_cost_detail_udf042") private final JsonNode exportCostDetailUdf042;
-    /** 出口费用明细_税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
-    /** 出口费用明细_税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
-    /** 出口费用明细_税务发票种类编号；外部字段tax_invoice_category_no。 */
-    @JsonProperty("tax_invoice_category_no") private final JsonNode taxInvoiceCategoryNo;
-    /** 出口费用明细_税务发票种类名称；外部字段tax_invoice_category_name。 */
-    @JsonProperty("tax_invoice_category_name") private final JsonNode taxInvoiceCategoryName;
-    /** 出口费用明细_税务发票日期；外部字段tax_invoice_date。 */
-    @JsonProperty("tax_invoice_date") private final JsonNode taxInvoiceDate;
-    /** 出口费用明细_预计结算日；外部字段plan_settlement_date。 */
-    @JsonProperty("plan_settlement_date") private final JsonNode planSettlementDate;
-    /** 出口费用明细_项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
-    /** 出口费用明细_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private ExportCostDocQueryRow(JsonNode node) {
         super(node);
@@ -214,8 +100,8 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
         supplyCenterName = value("supply_center_name");
         docTypeNo = value("doc_type_no");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        transferDate = value("transfer_date");
+        docDate = text("doc_date");
+        transferDate = text("transfer_date");
         settlementCompanyNo = value("settlement_company_no");
         settlementCompanyName = value("settlement_company_name");
         supplierName = value("supplier_name");
@@ -227,20 +113,6 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
         employeeNo = value("employee_no");
         employeeName = value("employee_name");
         remark = value("remark");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         currencyNo = value("currency_no");
         plantNo = value("plant_no");
         plantName = value("plant_name");
@@ -250,61 +122,18 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
         paymentConditionName = value("payment_condition_name");
         settlementMethodNo = value("settlement_method_no");
         settlementMethodName = value("settlement_method_name");
-        localCurrNotTaxAmount = decimal("local_curr_not_tax_amount");
-        transCurrNotTaxAmount = decimal("trans_curr_not_tax_amount");
-        vatFlag = bool("vat_flag");
-        estimateReverseMode = value("estimate_reverse_mode");
-        expenseAmount = decimal("expense_amount");
-        expenseProjectNo = value("expense_project_no");
-        expenseProjectName = value("expense_project_name");
-        houseBlNo = value("house_bl_no");
-        invoiceNo = value("invoice_no");
-        masterBlNo = value("master_bl_no");
-        exportCostDetailRemark = value("export_cost_detail_remark");
-        seq = integer("seq");
-        settledLocalCurrNotTaxAmount = decimal("settled_local_curr_not_tax_amount");
-        settledTransCurrNotTaxAmount = decimal("settled_trans_curr_not_tax_amount");
-        settlementStatus = value("settlement_status");
-        settledLocalCurrAmount = decimal("settled_local_curr_amount");
-        settledTransCurrTax = decimal("settled_trans_curr_tax");
-        localCurrTax = decimal("local_curr_tax");
-        taxInvoiceNo = value("tax_invoice_no");
-        transCurrTax = decimal("trans_curr_tax");
-        taxRate = decimal("tax_rate");
-        exportCostDetailUdf001 = decimal("export_cost_detail_udf001");
-        exportCostDetailUdf002 = decimal("export_cost_detail_udf002");
-        exportCostDetailUdf003 = decimal("export_cost_detail_udf003");
-        exportCostDetailUdf011 = decimal("export_cost_detail_udf011");
-        exportCostDetailUdf012 = decimal("export_cost_detail_udf012");
-        exportCostDetailUdf013 = decimal("export_cost_detail_udf013");
-        exportCostDetailUdf021 = value("export_cost_detail_udf021");
-        exportCostDetailUdf022 = value("export_cost_detail_udf022");
-        exportCostDetailUdf023 = value("export_cost_detail_udf023");
-        exportCostDetailUdf024 = value("export_cost_detail_udf024");
-        exportCostDetailUdf025 = value("export_cost_detail_udf025");
-        exportCostDetailUdf026 = value("export_cost_detail_udf026");
-        exportCostDetailUdf041 = value("export_cost_detail_udf041");
-        exportCostDetailUdf042 = value("export_cost_detail_udf042");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
-        taxInvoiceCategoryNo = value("tax_invoice_category_no");
-        taxInvoiceCategoryName = value("tax_invoice_category_name");
-        taxInvoiceDate = value("tax_invoice_date");
-        planSettlementDate = value("plan_settlement_date");
-        projectNo = value("project_no");
-        projectName = value("project_name");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -330,10 +159,10 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取费用日期（transfer_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferDate() { return transferDate.deepCopy(); }
+    public String getTransferDate() { return transferDate; }
 
     /** 读取结算公司编号（settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementCompanyNo() { return settlementCompanyNo.deepCopy(); }
@@ -368,48 +197,6 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取币种编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
 
@@ -437,135 +224,6 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     /** 读取结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
 
-    /** 读取出口费用明细_本币未税金额（local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLocalCurrNotTaxAmount() { return localCurrNotTaxAmount; }
-
-    /** 读取出口费用明细_原币未税金额（trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrNotTaxAmount() { return transCurrNotTaxAmount; }
-
-    /** 读取出口费用明细_可抵扣VAT标识（vat_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getVatFlag() { return vatFlag; }
-
-    /** 读取出口费用明细_暂估冲回方式（estimate_reverse_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEstimateReverseMode() { return estimateReverseMode.deepCopy(); }
-
-    /** 读取出口费用明细_费用金额（expense_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseAmount() { return expenseAmount; }
-
-    /** 读取出口费用明细_费用项目编号（expense_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseProjectNo() { return expenseProjectNo.deepCopy(); }
-
-    /** 读取出口费用明细_费用项目名称（expense_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseProjectName() { return expenseProjectName.deepCopy(); }
-
-    /** 读取出口费用明细_小提单单号（house_bl_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHouseBlNo() { return houseBlNo.deepCopy(); }
-
-    /** 读取出口费用明细_INVOCIE单号（invoice_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceNo() { return invoiceNo.deepCopy(); }
-
-    /** 读取出口费用明细_大提单单号（master_bl_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterBlNo() { return masterBlNo.deepCopy(); }
-
-    /** 读取出口费用明细_备注（export_cost_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailRemark() { return exportCostDetailRemark.deepCopy(); }
-
-    /** 读取出口费用明细_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取出口费用明细_已结算本币未税金额（settled_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettledLocalCurrNotTaxAmount() { return settledLocalCurrNotTaxAmount; }
-
-    /** 读取出口费用明细_已结算原币未税金额（settled_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettledTransCurrNotTaxAmount() { return settledTransCurrNotTaxAmount; }
-
-    /** 读取出口费用明细_结算状态（settlement_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementStatus() { return settlementStatus.deepCopy(); }
-
-    /** 读取出口费用明细_已结算本币金额（settled_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettledLocalCurrAmount() { return settledLocalCurrAmount; }
-
-    /** 读取出口费用明细_已结算原币税额（settled_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettledTransCurrTax() { return settledTransCurrTax; }
-
-    /** 读取出口费用明细_本币税额（local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLocalCurrTax() { return localCurrTax; }
-
-    /** 读取出口费用明细_税务发票号码（tax_invoice_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceNo() { return taxInvoiceNo.deepCopy(); }
-
-    /** 读取出口费用明细_原币税额（trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrTax() { return transCurrTax; }
-
-    /** 读取出口费用明细_稅率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxRate() { return taxRate; }
-
-    /** 读取出口费用明细_自定义字段0（export_cost_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExportCostDetailUdf001() { return exportCostDetailUdf001; }
-
-    /** 读取出口费用明细_自定义字段1（export_cost_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExportCostDetailUdf002() { return exportCostDetailUdf002; }
-
-    /** 读取出口费用明细_自定义字段2（export_cost_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExportCostDetailUdf003() { return exportCostDetailUdf003; }
-
-    /** 读取出口费用明细_自定义字段3（export_cost_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExportCostDetailUdf011() { return exportCostDetailUdf011; }
-
-    /** 读取出口费用明细_自定义字段4（export_cost_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExportCostDetailUdf012() { return exportCostDetailUdf012; }
-
-    /** 读取出口费用明细_自定义字段5（export_cost_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExportCostDetailUdf013() { return exportCostDetailUdf013; }
-
-    /** 读取出口费用明细_自定义字段6（export_cost_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf021() { return exportCostDetailUdf021.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段7（export_cost_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf022() { return exportCostDetailUdf022.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段8（export_cost_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf023() { return exportCostDetailUdf023.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段9（export_cost_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf024() { return exportCostDetailUdf024.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段10（export_cost_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf025() { return exportCostDetailUdf025.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段11（export_cost_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf026() { return exportCostDetailUdf026.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段12（export_cost_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf041() { return exportCostDetailUdf041.deepCopy(); }
-
-    /** 读取出口费用明细_自定义字段13（export_cost_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExportCostDetailUdf042() { return exportCostDetailUdf042.deepCopy(); }
-
-    /** 读取出口费用明细_税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
-
-    /** 读取出口费用明细_税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
-
-    /** 读取出口费用明细_税务发票种类编号（tax_invoice_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo.deepCopy(); }
-
-    /** 读取出口费用明细_税务发票种类名称（tax_invoice_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryName() { return taxInvoiceCategoryName.deepCopy(); }
-
-    /** 读取出口费用明细_税务发票日期（tax_invoice_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceDate() { return taxInvoiceDate.deepCopy(); }
-
-    /** 读取出口费用明细_预计结算日（plan_settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanSettlementDate() { return planSettlementDate.deepCopy(); }
-
-    /** 读取出口费用明细_项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
-
-    /** 读取出口费用明细_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -573,7 +231,7 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -582,7 +240,7 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -591,7 +249,7 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -600,6 +258,6 @@ public final class ExportCostDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

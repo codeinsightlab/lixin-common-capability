@@ -7,14 +7,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_GL_VOUCHER Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_GL_VOUCHER Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class VoucherQueryRow extends E10ObservedRecord {
     /** 会计年度；外部字段accounting_year。 */
     @JsonProperty("accounting_year") private final JsonNode accountingYear;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 会计期间；外部字段accounting_period。 */
     @JsonProperty("accounting_period") private final JsonNode accountingPeriod;
     /** 凭证类型编号；外部字段doc_type_no。 */
@@ -35,197 +35,51 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 过账；外部字段posted。 */
     @JsonProperty("posted") private final JsonNode posted;
-    /** 会计期间序号；外部字段accounting_period_seq。 */
-    @JsonProperty("accounting_period_seq") private final BigInteger accountingPeriodSeq;
-    /** 期间类型；外部字段period_type。 */
-    @JsonProperty("period_type") private final BigInteger periodType;
-    /** 附件数；外部字段attachment。 */
-    @JsonProperty("attachment") private final BigInteger attachment;
-    /** 出纳签字日期；外部字段cashier_signature_date。 */
-    @JsonProperty("cashier_signature_date") private final JsonNode cashierSignatureDate;
     /** 出纳签字；外部字段cashier_signature。 */
     @JsonProperty("cashier_signature") private final JsonNode cashierSignature;
-    /** 冲销时机；外部字段write_off_moment。 */
-    @JsonProperty("write_off_moment") private final BigInteger writeOffMoment;
     /** 损益结转；外部字段profit_loss_carry_over。 */
     @JsonProperty("profit_loss_carry_over") private final Boolean profitLossCarryOver;
-    /** 过账日期；外部字段posted_date。 */
-    @JsonProperty("posted_date") private final JsonNode postedDate;
-    /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 回转时机；外部字段reverse_moment。 */
-    @JsonProperty("reverse_moment") private final BigInteger reverseMoment;
-    /** 凭证回转/冲销状态；外部字段write_off_status。 */
-    @JsonProperty("write_off_status") private final BigInteger writeOffStatus;
     /** 汇总打印；外部字段summary_print。 */
     @JsonProperty("summary_print") private final Boolean summaryPrint;
     /** 凭证来源；外部字段voucher_source。 */
     @JsonProperty("voucher_source") private final BigInteger voucherSource;
     /** 凭证来源明细；外部字段voucher_source_detail。 */
     @JsonProperty("voucher_source_detail") private final BigInteger voucherSourceDetail;
-    /** 组织类型RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
-    /** 原始凭证/底稿号RTK；外部字段source_type。 */
-    @JsonProperty("source_type") private final JsonNode sourceType;
-    /** 打印样式；外部字段print_format。 */
-    @JsonProperty("print_format") private final JsonNode printFormat;
     /** 营运公司编号；外部字段om_company_id。 */
     @JsonProperty("om_company_id") private final JsonNode omCompanyId;
     /** 公司名称；外部字段company_name。 */
     @JsonProperty("company_name") private final JsonNode companyName;
     /** 凭证格式；外部字段voucher_format。 */
     @JsonProperty("voucher_format") private final BigInteger voucherFormat;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 凭证单身_科目编号；外部字段account_no。 */
-    @JsonProperty("account_no") private final JsonNode accountNo;
-    /** 凭证单身_科目名称；外部字段account_name。 */
-    @JsonProperty("account_name") private final JsonNode accountName;
-    /** 凭证单身_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 凭证单身_结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
-    /** 凭证单身_结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
-    /** 凭证单身_交易货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
-    /** 凭证单身_单价；外部字段price。 */
-    @JsonProperty("price") private final BigDecimal price;
-    /** 凭证单身_数量；外部字段qty。 */
-    @JsonProperty("qty") private final BigDecimal qty;
-    /** 凭证单身_摘要；外部字段summary。 */
-    @JsonProperty("summary") private final JsonNode summary;
-    /** 凭证单身_汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
-    /** 凭证单身_原币金额；外部字段trade_amount。 */
-    @JsonProperty("trade_amount") private final BigDecimal tradeAmount;
-    /** 凭证单身_自定义字段0；外部字段voucher_detail_udf001。 */
-    @JsonProperty("voucher_detail_udf001") private final BigDecimal voucherDetailUdf001;
-    /** 凭证单身_自定义字段1；外部字段voucher_detail_udf002。 */
-    @JsonProperty("voucher_detail_udf002") private final BigDecimal voucherDetailUdf002;
-    /** 凭证单身_自定义字段2；外部字段voucher_detail_udf003。 */
-    @JsonProperty("voucher_detail_udf003") private final BigDecimal voucherDetailUdf003;
-    /** 凭证单身_自定义字段3；外部字段voucher_detail_udf011。 */
-    @JsonProperty("voucher_detail_udf011") private final BigDecimal voucherDetailUdf011;
-    /** 凭证单身_自定义字段4；外部字段voucher_detail_udf012。 */
-    @JsonProperty("voucher_detail_udf012") private final BigDecimal voucherDetailUdf012;
-    /** 凭证单身_自定义字段5；外部字段voucher_detail_udf013。 */
-    @JsonProperty("voucher_detail_udf013") private final BigDecimal voucherDetailUdf013;
-    /** 凭证单身_自定义字段6；外部字段voucher_detail_udf021。 */
-    @JsonProperty("voucher_detail_udf021") private final JsonNode voucherDetailUdf021;
-    /** 凭证单身_自定义字段7；外部字段voucher_detail_udf022。 */
-    @JsonProperty("voucher_detail_udf022") private final JsonNode voucherDetailUdf022;
-    /** 凭证单身_自定义字段8；外部字段voucher_detail_udf023。 */
-    @JsonProperty("voucher_detail_udf023") private final JsonNode voucherDetailUdf023;
-    /** 凭证单身_自定义字段9；外部字段voucher_detail_udf024。 */
-    @JsonProperty("voucher_detail_udf024") private final JsonNode voucherDetailUdf024;
-    /** 凭证单身_自定义字段10；外部字段voucher_detail_udf025。 */
-    @JsonProperty("voucher_detail_udf025") private final JsonNode voucherDetailUdf025;
-    /** 凭证单身_自定义字段11；外部字段voucher_detail_udf026。 */
-    @JsonProperty("voucher_detail_udf026") private final JsonNode voucherDetailUdf026;
-    /** 凭证单身_自定义字段12；外部字段voucher_detail_udf041。 */
-    @JsonProperty("voucher_detail_udf041") private final JsonNode voucherDetailUdf041;
-    /** 凭证单身_自定义字段13；外部字段voucher_detail_udf042。 */
-    @JsonProperty("voucher_detail_udf042") private final JsonNode voucherDetailUdf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 凭证单身_结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
-    /** 凭证单身_结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
-    /** 凭证单身_部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
-    /** 凭证单身_部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
-    /** 凭证单身_客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
-    /** 凭证单身_客户全称；外部字段customer_full_name。 */
-    @JsonProperty("customer_full_name") private final JsonNode customerFullName;
-    /** 凭证单身_客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
-    /** 凭证单身_人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
-    /** 凭证单身_人员姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
-    /** 凭证单身_工厂编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private final JsonNode plantNo;
-    /** 凭证单身_工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
-    /** 凭证单身_销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
-    /** 凭证单身_销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
-    /** 凭证单身_供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
-    /** 凭证单身_供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
-    /** 凭证单身_供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
-    /** 凭证单身_采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
-    /** 凭证单身_采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
-    /** 凭证单身_项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
-    /** 凭证单身_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
-    /** 凭证单身_本币金额；外部字段local_curr_amount。 */
-    @JsonProperty("local_curr_amount") private final BigDecimal localCurrAmount;
-    /** 凭证单身_平衡方向(借/贷)；外部字段balance_direction。 */
-    @JsonProperty("balance_direction") private final BigInteger balanceDirection;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private VoucherQueryRow(JsonNode node) {
         super(node);
         accountingYear = value("accounting_year");
-        bookkeepingDate = value("bookkeeping_date");
+        bookkeepingDate = text("bookkeeping_date");
         accountingPeriod = value("accounting_period");
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
@@ -236,99 +90,26 @@ public final class VoucherQueryRow extends E10ObservedRecord {
         accountingYearTotalNo = integer("accounting_year_total_no");
         approveStatus = value("approve_status");
         posted = value("posted");
-        accountingPeriodSeq = integer("accounting_period_seq");
-        periodType = integer("period_type");
-        attachment = integer("attachment");
-        cashierSignatureDate = value("cashier_signature_date");
         cashierSignature = value("cashier_signature");
-        writeOffMoment = integer("write_off_moment");
         profitLossCarryOver = bool("profit_loss_carry_over");
-        postedDate = value("posted_date");
-        remark = value("remark");
-        reverseMoment = integer("reverse_moment");
-        writeOffStatus = integer("write_off_status");
         summaryPrint = bool("summary_print");
         voucherSource = integer("voucher_source");
         voucherSourceDetail = integer("voucher_source_detail");
-        sourceTypeKey = value("source_type_key");
-        sourceType = value("source_type");
-        printFormat = value("print_format");
         omCompanyId = value("om_company_id");
         companyName = value("company_name");
         voucherFormat = integer("voucher_format");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        accountNo = value("account_no");
-        accountName = value("account_name");
-        seq = integer("seq");
-        settlementDate = value("settlement_date");
-        settlementNo = value("settlement_no");
-        currencyNo = value("currency_no");
-        price = decimal("price");
-        qty = decimal("qty");
-        summary = value("summary");
-        exchangeRate = decimal("exchange_rate");
-        tradeAmount = decimal("trade_amount");
-        voucherDetailUdf001 = decimal("voucher_detail_udf001");
-        voucherDetailUdf002 = decimal("voucher_detail_udf002");
-        voucherDetailUdf003 = decimal("voucher_detail_udf003");
-        voucherDetailUdf011 = decimal("voucher_detail_udf011");
-        voucherDetailUdf012 = decimal("voucher_detail_udf012");
-        voucherDetailUdf013 = decimal("voucher_detail_udf013");
-        voucherDetailUdf021 = value("voucher_detail_udf021");
-        voucherDetailUdf022 = value("voucher_detail_udf022");
-        voucherDetailUdf023 = value("voucher_detail_udf023");
-        voucherDetailUdf024 = value("voucher_detail_udf024");
-        voucherDetailUdf025 = value("voucher_detail_udf025");
-        voucherDetailUdf026 = value("voucher_detail_udf026");
-        voucherDetailUdf041 = value("voucher_detail_udf041");
-        voucherDetailUdf042 = value("voucher_detail_udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        settlementMethodNo = value("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
-        departmentNo = value("department_no");
-        departmentName = value("department_name");
-        customerNo = value("customer_no");
-        customerFullName = value("customer_full_name");
-        customerName = value("customer_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
-        plantNo = value("plant_no");
-        plantName = value("plant_name");
-        salesCenterNo = value("sales_center_no");
-        salesCenterName = value("sales_center_name");
-        supplierNo = value("supplier_no");
-        supplierFullName = value("supplier_full_name");
-        supplierName = value("supplier_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        localCurrAmount = decimal("local_curr_amount");
-        balanceDirection = integer("balance_direction");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -339,7 +120,7 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取会计期间（accounting_period）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAccountingPeriod() { return accountingPeriod.deepCopy(); }
@@ -371,38 +152,11 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     /** 读取过账（posted）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPosted() { return posted.deepCopy(); }
 
-    /** 读取会计期间序号（accounting_period_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAccountingPeriodSeq() { return accountingPeriodSeq; }
-
-    /** 读取期间类型（period_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPeriodType() { return periodType; }
-
-    /** 读取附件数（attachment）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAttachment() { return attachment; }
-
-    /** 读取出纳签字日期（cashier_signature_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashierSignatureDate() { return cashierSignatureDate.deepCopy(); }
-
     /** 读取出纳签字（cashier_signature）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCashierSignature() { return cashierSignature.deepCopy(); }
 
-    /** 读取冲销时机（write_off_moment）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getWriteOffMoment() { return writeOffMoment; }
-
     /** 读取损益结转（profit_loss_carry_over）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getProfitLossCarryOver() { return profitLossCarryOver; }
-
-    /** 读取过账日期（posted_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPostedDate() { return postedDate.deepCopy(); }
-
-    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取回转时机（reverse_moment）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getReverseMoment() { return reverseMoment; }
-
-    /** 读取凭证回转/冲销状态（write_off_status）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getWriteOffStatus() { return writeOffStatus; }
 
     /** 读取汇总打印（summary_print）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getSummaryPrint() { return summaryPrint; }
@@ -413,15 +167,6 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     /** 读取凭证来源明细（voucher_source_detail）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getVoucherSourceDetail() { return voucherSourceDetail; }
 
-    /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
-
-    /** 读取原始凭证/底稿号RTK（source_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceType() { return sourceType.deepCopy(); }
-
-    /** 读取打印样式（print_format）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPrintFormat() { return printFormat.deepCopy(); }
-
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
 
@@ -431,123 +176,6 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     /** 读取凭证格式（voucher_format）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getVoucherFormat() { return voucherFormat; }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取凭证单身_科目编号（account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountNo() { return accountNo.deepCopy(); }
-
-    /** 读取凭证单身_科目名称（account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountName() { return accountName.deepCopy(); }
-
-    /** 读取凭证单身_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取凭证单身_结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
-
-    /** 读取凭证单身_结算号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
-
-    /** 读取凭证单身_交易货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
-
-    /** 读取凭证单身_单价（price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPrice() { return price; }
-
-    /** 读取凭证单身_数量（qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQty() { return qty; }
-
-    /** 读取凭证单身_摘要（summary）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSummary() { return summary.deepCopy(); }
-
-    /** 读取凭证单身_汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExchangeRate() { return exchangeRate; }
-
-    /** 读取凭证单身_原币金额（trade_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTradeAmount() { return tradeAmount; }
-
-    /** 读取凭证单身_自定义字段0（voucher_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVoucherDetailUdf001() { return voucherDetailUdf001; }
-
-    /** 读取凭证单身_自定义字段1（voucher_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVoucherDetailUdf002() { return voucherDetailUdf002; }
-
-    /** 读取凭证单身_自定义字段2（voucher_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVoucherDetailUdf003() { return voucherDetailUdf003; }
-
-    /** 读取凭证单身_自定义字段3（voucher_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVoucherDetailUdf011() { return voucherDetailUdf011; }
-
-    /** 读取凭证单身_自定义字段4（voucher_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVoucherDetailUdf012() { return voucherDetailUdf012; }
-
-    /** 读取凭证单身_自定义字段5（voucher_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVoucherDetailUdf013() { return voucherDetailUdf013; }
-
-    /** 读取凭证单身_自定义字段6（voucher_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf021() { return voucherDetailUdf021.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段7（voucher_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf022() { return voucherDetailUdf022.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段8（voucher_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf023() { return voucherDetailUdf023.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段9（voucher_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf024() { return voucherDetailUdf024.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段10（voucher_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf025() { return voucherDetailUdf025.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段11（voucher_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf026() { return voucherDetailUdf026.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段12（voucher_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf041() { return voucherDetailUdf041.deepCopy(); }
-
-    /** 读取凭证单身_自定义字段13（voucher_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherDetailUdf042() { return voucherDetailUdf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -555,7 +183,7 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -564,7 +192,7 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -573,7 +201,7 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -582,72 +210,6 @@ public final class VoucherQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取凭证单身_结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
-
-    /** 读取凭证单身_结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
-
-    /** 读取凭证单身_部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
-
-    /** 读取凭证单身_部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
-
-    /** 读取凭证单身_客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
-
-    /** 读取凭证单身_客户全称（customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerFullName() { return customerFullName.deepCopy(); }
-
-    /** 读取凭证单身_客户简称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
-
-    /** 读取凭证单身_人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
-
-    /** 读取凭证单身_人员姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
-
-    /** 读取凭证单身_工厂编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantNo() { return plantNo.deepCopy(); }
-
-    /** 读取凭证单身_工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
-
-    /** 读取凭证单身_销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }
-
-    /** 读取凭证单身_销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
-
-    /** 读取凭证单身_供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
-
-    /** 读取凭证单身_供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
-
-    /** 读取凭证单身_供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
-
-    /** 读取凭证单身_采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
-
-    /** 读取凭证单身_采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
-
-    /** 读取凭证单身_项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
-
-    /** 读取凭证单身_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
-    /** 读取凭证单身_本币金额（local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLocalCurrAmount() { return localCurrAmount; }
-
-    /** 读取凭证单身_平衡方向(借/贷)（balance_direction）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBalanceDirection() { return balanceDirection; }
+    public String getModifyDate() { return modifyDate; }
 
 }

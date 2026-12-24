@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_QM_MO_R_INSPECTION Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_QM_MO_R_INSPECTION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRInspectionQueryRow extends E10ObservedRecord {
@@ -36,11 +36,11 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     /** 送检部门名称；外部字段send_inspection_department_name。 */
     @JsonProperty("send_inspection_department_name") private final JsonNode sendInspectionDepartmentName;
     /** 检验日期；外部字段inspection_date。 */
-    @JsonProperty("inspection_date") private final JsonNode inspectionDate;
+    @JsonProperty("inspection_date") private final String inspectionDate;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 检验期限；外部字段inspection_deadline。 */
-    @JsonProperty("inspection_deadline") private final JsonNode inspectionDeadline;
+    @JsonProperty("inspection_deadline") private final String inspectionDeadline;
     /** 业务判断状态；外部字段business_check_status。 */
     @JsonProperty("business_check_status") private final JsonNode businessCheckStatus;
     /** 品号；外部字段item_no。 */
@@ -75,84 +75,8 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final JsonNode remark;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 主键；外部字段mo_r_inspection_id。 */
-    @JsonProperty("mo_r_inspection_id") private final JsonNode moRInspectionId;
     /** 特征码规格；外部字段feature_no_spec。 */
     @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
-    /** 工艺检验单明细_计数检验顺序；外部字段mo_r_inspection_detail_count_inspection_sequence。 */
-    @JsonProperty("mo_r_inspection_detail_count_inspection_sequence") private final BigInteger moRInspectionDetailCountInspectionSequence;
-    /** 工艺检验单明细_计数检验项目编号；外部字段mo_r_inspection_detail_count_inspection_project_no。 */
-    @JsonProperty("mo_r_inspection_detail_count_inspection_project_no") private final JsonNode moRInspectionDetailCountInspectionProjectNo;
-    /** 工艺检验单明细_计数检验项目名称；外部字段mo_r_inspection_detail_count_inspection_project_name。 */
-    @JsonProperty("mo_r_inspection_detail_count_inspection_project_name") private final JsonNode moRInspectionDetailCountInspectionProjectName;
-    /** 工艺检验单明细_计数检验项目说明；外部字段mo_r_inspection_detail_count_inspection_project_description。 */
-    @JsonProperty("mo_r_inspection_detail_count_inspection_project_description") private final JsonNode moRInspectionDetailCountInspectionProjectDescription;
-    /** 工艺检验单明细_计数缺点等级；外部字段mo_r_inspection_detail_count_defect_level。 */
-    @JsonProperty("mo_r_inspection_detail_count_defect_level") private final JsonNode moRInspectionDetailCountDefectLevel;
-    /** 工艺检验单明细_计数抽样数量；外部字段mo_r_inspection_detail_count_sampling_qty。 */
-    @JsonProperty("mo_r_inspection_detail_count_sampling_qty") private final BigDecimal moRInspectionDetailCountSamplingQty;
-    /** 工艺检验单明细_计数AC；外部字段mo_r_inspection_detail_count_ac。 */
-    @JsonProperty("mo_r_inspection_detail_count_ac") private final BigDecimal moRInspectionDetailCountAc;
-    /** 工艺检验单明细_计数RE；外部字段mo_r_inspection_detail_count_re。 */
-    @JsonProperty("mo_r_inspection_detail_count_re") private final BigDecimal moRInspectionDetailCountRe;
-    /** 工艺检验单明细_计数不良数量；外部字段mo_r_inspection_detail_count_defect_qty。 */
-    @JsonProperty("mo_r_inspection_detail_count_defect_qty") private final BigDecimal moRInspectionDetailCountDefectQty;
-    /** 工艺检验单明细_计数不良原因编号；外部字段mo_r_inspection_detail_count_defect_reason_no。 */
-    @JsonProperty("mo_r_inspection_detail_count_defect_reason_no") private final JsonNode moRInspectionDetailCountDefectReasonNo;
-    /** 工艺检验单明细_计数不良原因说明；外部字段mo_r_inspection_detail_count_defect_reason_description。 */
-    @JsonProperty("mo_r_inspection_detail_count_defect_reason_description") private final JsonNode moRInspectionDetailCountDefectReasonDescription;
-    /** 工艺检验单明细_计数合格；外部字段mo_r_inspection_detail_count_eligible。 */
-    @JsonProperty("mo_r_inspection_detail_count_eligible") private final Boolean moRInspectionDetailCountEligible;
-    /** 工艺检验单明细_计数影响判定结果；外部字段mo_r_inspection_detail_count_effect_judge_result。 */
-    @JsonProperty("mo_r_inspection_detail_count_effect_judge_result") private final Boolean moRInspectionDetailCountEffectJudgeResult;
-    /** 工艺检验单明细_计数备注；外部字段mo_r_inspection_detail_count_remark。 */
-    @JsonProperty("mo_r_inspection_detail_count_remark") private final JsonNode moRInspectionDetailCountRemark;
-    /** 工艺检验单明细1_计量检验顺序；外部字段mo_r_inspection_detail1_measure_inspection_sequence。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_inspection_sequence") private final BigInteger moRInspectionDetail1MeasureInspectionSequence;
-    /** 工艺检验单明细1_计量检验项目编号；外部字段mo_r_inspection_detail1_measure_inspection_project_no。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_inspection_project_no") private final JsonNode moRInspectionDetail1MeasureInspectionProjectNo;
-    /** 工艺检验单明细1_计量检验项目名称；外部字段mo_r_inspection_detail1_measure_inspection_project_name。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_inspection_project_name") private final JsonNode moRInspectionDetail1MeasureInspectionProjectName;
-    /** 工艺检验单明细1_计量检验项目说明；外部字段mo_r_inspection_detail1_measure_inspection_project_description。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_inspection_project_description") private final JsonNode moRInspectionDetail1MeasureInspectionProjectDescription;
-    /** 工艺检验单明细1_计量缺点等级；外部字段mo_r_inspection_detail1_measure_defect_level。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_defect_level") private final JsonNode moRInspectionDetail1MeasureDefectLevel;
-    /** 工艺检验单明细1_计量接收常数k；外部字段mo_r_inspection_detail1_measure_receive_constant_k。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_receive_constant_k") private final BigDecimal moRInspectionDetail1MeasureReceiveConstantK;
-    /** 工艺检验单明细1_计量样本标准差S；外部字段mo_r_inspection_detail1_measure_sample_standard_deviation_s。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_sample_standard_deviation_s") private final BigDecimal moRInspectionDetail1MeasureSampleStandardDeviationS;
-    /** 工艺检验单明细1_计量平均值X；外部字段mo_r_inspection_detail1_measure_average_value_x。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_average_value_x") private final BigDecimal moRInspectionDetail1MeasureAverageValueX;
-    /** 工艺检验单明细1_计量质量QL；外部字段mo_r_inspection_detail1_measure_quality_ql。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_quality_ql") private final BigDecimal moRInspectionDetail1MeasureQualityQl;
-    /** 工艺检验单明细1_计量质量QU；外部字段mo_r_inspection_detail1_measure_quality_qu。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_quality_qu") private final BigDecimal moRInspectionDetail1MeasureQualityQu;
-    /** 工艺检验单明细1_计量不良数量；外部字段mo_r_inspection_detail1_measure_defect_qty。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_defect_qty") private final BigDecimal moRInspectionDetail1MeasureDefectQty;
-    /** 工艺检验单明细1_计量不良原因编号；外部字段mo_r_inspection_detail1_measure_defect_reason_no。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_defect_reason_no") private final JsonNode moRInspectionDetail1MeasureDefectReasonNo;
-    /** 工艺检验单明细1_计量不良原因说明；外部字段mo_r_inspection_detail1_measure_defect_reason_description。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_defect_reason_description") private final JsonNode moRInspectionDetail1MeasureDefectReasonDescription;
-    /** 工艺检验单明细1_计量合格；外部字段mo_r_inspection_detail1_measure_eligible。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_eligible") private final Boolean moRInspectionDetail1MeasureEligible;
-    /** 工艺检验单明细1_计量影响判定结果；外部字段mo_r_inspection_detail1_measure_effect_judge_result。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_effect_judge_result") private final Boolean moRInspectionDetail1MeasureEffectJudgeResult;
-    /** 工艺检验单明细1_计量备注；外部字段mo_r_inspection_detail1_measure_remark。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_remark") private final JsonNode moRInspectionDetail1MeasureRemark;
-    /** 工艺检验子明细_AC；外部字段mo_r_inspection_sub_detail_ac。 */
-    @JsonProperty("mo_r_inspection_sub_detail_ac") private final BigDecimal moRInspectionSubDetailAc;
-    /** 工艺检验子明细_不良数量；外部字段mo_r_inspection_sub_detail_defect_qty。 */
-    @JsonProperty("mo_r_inspection_sub_detail_defect_qty") private final BigDecimal moRInspectionSubDetailDefectQty;
-    /** 工艺检验子明细_抽样数量；外部字段mo_r_inspection_sub_detail_sampling_qty。 */
-    @JsonProperty("mo_r_inspection_sub_detail_sampling_qty") private final BigDecimal moRInspectionSubDetailSamplingQty;
-    /** 工艺检验子明细_RE；外部字段mo_r_inspection_sub_detail_re。 */
-    @JsonProperty("mo_r_inspection_sub_detail_re") private final BigDecimal moRInspectionSubDetailRe;
-    /** 工艺检验子明细_备注；外部字段mo_r_inspection_sub_detail_remark。 */
-    @JsonProperty("mo_r_inspection_sub_detail_remark") private final JsonNode moRInspectionSubDetailRemark;
-    /** 工艺检验子明细_检验次数；外部字段mo_r_inspection_sub_detail_qc_times。 */
-    @JsonProperty("mo_r_inspection_sub_detail_qc_times") private final BigInteger moRInspectionSubDetailQcTimes;
-    /** 工艺检验单明细1_计量抽样数量；外部字段mo_r_inspection_detail1_measure_sampling_qty。 */
-    @JsonProperty("mo_r_inspection_detail1_measure_sampling_qty") private final BigDecimal moRInspectionDetail1MeasureSamplingQty;
     /** 检验次数；外部字段qc_times。 */
     @JsonProperty("qc_times") private final BigInteger qcTimes;
     /** 需复检；外部字段need_reinspection。 */
@@ -162,53 +86,25 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private MoRInspectionQueryRow(JsonNode node) {
         super(node);
@@ -224,9 +120,9 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
         nextOp = value("next_op");
         sendInspectorName = value("send_inspector_name");
         sendInspectionDepartmentName = value("send_inspection_department_name");
-        inspectionDate = value("inspection_date");
-        docDate = value("doc_date");
-        inspectionDeadline = value("inspection_deadline");
+        inspectionDate = text("inspection_date");
+        docDate = text("doc_date");
+        inspectionDeadline = text("inspection_deadline");
         businessCheckStatus = value("business_check_status");
         itemNo = value("item_no");
         itemName = value("item_name");
@@ -244,73 +140,21 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
         judgeDescription = value("judge_description");
         remark = value("remark");
         approveStatus = value("approve_status");
-        moRInspectionId = value("mo_r_inspection_id");
         featureNoSpec = value("feature_no_spec");
-        moRInspectionDetailCountInspectionSequence = integer("mo_r_inspection_detail_count_inspection_sequence");
-        moRInspectionDetailCountInspectionProjectNo = value("mo_r_inspection_detail_count_inspection_project_no");
-        moRInspectionDetailCountInspectionProjectName = value("mo_r_inspection_detail_count_inspection_project_name");
-        moRInspectionDetailCountInspectionProjectDescription = value("mo_r_inspection_detail_count_inspection_project_description");
-        moRInspectionDetailCountDefectLevel = value("mo_r_inspection_detail_count_defect_level");
-        moRInspectionDetailCountSamplingQty = decimal("mo_r_inspection_detail_count_sampling_qty");
-        moRInspectionDetailCountAc = decimal("mo_r_inspection_detail_count_ac");
-        moRInspectionDetailCountRe = decimal("mo_r_inspection_detail_count_re");
-        moRInspectionDetailCountDefectQty = decimal("mo_r_inspection_detail_count_defect_qty");
-        moRInspectionDetailCountDefectReasonNo = value("mo_r_inspection_detail_count_defect_reason_no");
-        moRInspectionDetailCountDefectReasonDescription = value("mo_r_inspection_detail_count_defect_reason_description");
-        moRInspectionDetailCountEligible = bool("mo_r_inspection_detail_count_eligible");
-        moRInspectionDetailCountEffectJudgeResult = bool("mo_r_inspection_detail_count_effect_judge_result");
-        moRInspectionDetailCountRemark = value("mo_r_inspection_detail_count_remark");
-        moRInspectionDetail1MeasureInspectionSequence = integer("mo_r_inspection_detail1_measure_inspection_sequence");
-        moRInspectionDetail1MeasureInspectionProjectNo = value("mo_r_inspection_detail1_measure_inspection_project_no");
-        moRInspectionDetail1MeasureInspectionProjectName = value("mo_r_inspection_detail1_measure_inspection_project_name");
-        moRInspectionDetail1MeasureInspectionProjectDescription = value("mo_r_inspection_detail1_measure_inspection_project_description");
-        moRInspectionDetail1MeasureDefectLevel = value("mo_r_inspection_detail1_measure_defect_level");
-        moRInspectionDetail1MeasureReceiveConstantK = decimal("mo_r_inspection_detail1_measure_receive_constant_k");
-        moRInspectionDetail1MeasureSampleStandardDeviationS = decimal("mo_r_inspection_detail1_measure_sample_standard_deviation_s");
-        moRInspectionDetail1MeasureAverageValueX = decimal("mo_r_inspection_detail1_measure_average_value_x");
-        moRInspectionDetail1MeasureQualityQl = decimal("mo_r_inspection_detail1_measure_quality_ql");
-        moRInspectionDetail1MeasureQualityQu = decimal("mo_r_inspection_detail1_measure_quality_qu");
-        moRInspectionDetail1MeasureDefectQty = decimal("mo_r_inspection_detail1_measure_defect_qty");
-        moRInspectionDetail1MeasureDefectReasonNo = value("mo_r_inspection_detail1_measure_defect_reason_no");
-        moRInspectionDetail1MeasureDefectReasonDescription = value("mo_r_inspection_detail1_measure_defect_reason_description");
-        moRInspectionDetail1MeasureEligible = bool("mo_r_inspection_detail1_measure_eligible");
-        moRInspectionDetail1MeasureEffectJudgeResult = bool("mo_r_inspection_detail1_measure_effect_judge_result");
-        moRInspectionDetail1MeasureRemark = value("mo_r_inspection_detail1_measure_remark");
-        moRInspectionSubDetailAc = decimal("mo_r_inspection_sub_detail_ac");
-        moRInspectionSubDetailDefectQty = decimal("mo_r_inspection_sub_detail_defect_qty");
-        moRInspectionSubDetailSamplingQty = decimal("mo_r_inspection_sub_detail_sampling_qty");
-        moRInspectionSubDetailRe = decimal("mo_r_inspection_sub_detail_re");
-        moRInspectionSubDetailRemark = value("mo_r_inspection_sub_detail_remark");
-        moRInspectionSubDetailQcTimes = integer("mo_r_inspection_sub_detail_qc_times");
-        moRInspectionDetail1MeasureSamplingQty = decimal("mo_r_inspection_detail1_measure_sampling_qty");
         qcTimes = integer("qc_times");
         needReinspection = bool("need_reinspection");
         apprvoerNo = value("apprvoer_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -354,13 +198,13 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getSendInspectionDepartmentName() { return sendInspectionDepartmentName.deepCopy(); }
 
     /** 读取检验日期（inspection_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDate() { return inspectionDate.deepCopy(); }
+    public String getInspectionDate() { return inspectionDate; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取检验期限（inspection_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDeadline() { return inspectionDeadline.deepCopy(); }
+    public String getInspectionDeadline() { return inspectionDeadline; }
 
     /** 读取业务判断状态（business_check_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBusinessCheckStatus() { return businessCheckStatus.deepCopy(); }
@@ -413,122 +257,8 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取主键（mo_r_inspection_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionId() { return moRInspectionId.deepCopy(); }
-
     /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数检验顺序（mo_r_inspection_detail_count_inspection_sequence）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMoRInspectionDetailCountInspectionSequence() { return moRInspectionDetailCountInspectionSequence; }
-
-    /** 读取工艺检验单明细_计数检验项目编号（mo_r_inspection_detail_count_inspection_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountInspectionProjectNo() { return moRInspectionDetailCountInspectionProjectNo.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数检验项目名称（mo_r_inspection_detail_count_inspection_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountInspectionProjectName() { return moRInspectionDetailCountInspectionProjectName.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数检验项目说明（mo_r_inspection_detail_count_inspection_project_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountInspectionProjectDescription() { return moRInspectionDetailCountInspectionProjectDescription.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数缺点等级（mo_r_inspection_detail_count_defect_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountDefectLevel() { return moRInspectionDetailCountDefectLevel.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数抽样数量（mo_r_inspection_detail_count_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetailCountSamplingQty() { return moRInspectionDetailCountSamplingQty; }
-
-    /** 读取工艺检验单明细_计数AC（mo_r_inspection_detail_count_ac）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetailCountAc() { return moRInspectionDetailCountAc; }
-
-    /** 读取工艺检验单明细_计数RE（mo_r_inspection_detail_count_re）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetailCountRe() { return moRInspectionDetailCountRe; }
-
-    /** 读取工艺检验单明细_计数不良数量（mo_r_inspection_detail_count_defect_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetailCountDefectQty() { return moRInspectionDetailCountDefectQty; }
-
-    /** 读取工艺检验单明细_计数不良原因编号（mo_r_inspection_detail_count_defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountDefectReasonNo() { return moRInspectionDetailCountDefectReasonNo.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数不良原因说明（mo_r_inspection_detail_count_defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountDefectReasonDescription() { return moRInspectionDetailCountDefectReasonDescription.deepCopy(); }
-
-    /** 读取工艺检验单明细_计数合格（mo_r_inspection_detail_count_eligible）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMoRInspectionDetailCountEligible() { return moRInspectionDetailCountEligible; }
-
-    /** 读取工艺检验单明细_计数影响判定结果（mo_r_inspection_detail_count_effect_judge_result）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMoRInspectionDetailCountEffectJudgeResult() { return moRInspectionDetailCountEffectJudgeResult; }
-
-    /** 读取工艺检验单明细_计数备注（mo_r_inspection_detail_count_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetailCountRemark() { return moRInspectionDetailCountRemark.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量检验顺序（mo_r_inspection_detail1_measure_inspection_sequence）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMoRInspectionDetail1MeasureInspectionSequence() { return moRInspectionDetail1MeasureInspectionSequence; }
-
-    /** 读取工艺检验单明细1_计量检验项目编号（mo_r_inspection_detail1_measure_inspection_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureInspectionProjectNo() { return moRInspectionDetail1MeasureInspectionProjectNo.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量检验项目名称（mo_r_inspection_detail1_measure_inspection_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureInspectionProjectName() { return moRInspectionDetail1MeasureInspectionProjectName.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量检验项目说明（mo_r_inspection_detail1_measure_inspection_project_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureInspectionProjectDescription() { return moRInspectionDetail1MeasureInspectionProjectDescription.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量缺点等级（mo_r_inspection_detail1_measure_defect_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureDefectLevel() { return moRInspectionDetail1MeasureDefectLevel.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量接收常数k（mo_r_inspection_detail1_measure_receive_constant_k）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureReceiveConstantK() { return moRInspectionDetail1MeasureReceiveConstantK; }
-
-    /** 读取工艺检验单明细1_计量样本标准差S（mo_r_inspection_detail1_measure_sample_standard_deviation_s）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureSampleStandardDeviationS() { return moRInspectionDetail1MeasureSampleStandardDeviationS; }
-
-    /** 读取工艺检验单明细1_计量平均值X（mo_r_inspection_detail1_measure_average_value_x）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureAverageValueX() { return moRInspectionDetail1MeasureAverageValueX; }
-
-    /** 读取工艺检验单明细1_计量质量QL（mo_r_inspection_detail1_measure_quality_ql）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureQualityQl() { return moRInspectionDetail1MeasureQualityQl; }
-
-    /** 读取工艺检验单明细1_计量质量QU（mo_r_inspection_detail1_measure_quality_qu）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureQualityQu() { return moRInspectionDetail1MeasureQualityQu; }
-
-    /** 读取工艺检验单明细1_计量不良数量（mo_r_inspection_detail1_measure_defect_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureDefectQty() { return moRInspectionDetail1MeasureDefectQty; }
-
-    /** 读取工艺检验单明细1_计量不良原因编号（mo_r_inspection_detail1_measure_defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureDefectReasonNo() { return moRInspectionDetail1MeasureDefectReasonNo.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量不良原因说明（mo_r_inspection_detail1_measure_defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureDefectReasonDescription() { return moRInspectionDetail1MeasureDefectReasonDescription.deepCopy(); }
-
-    /** 读取工艺检验单明细1_计量合格（mo_r_inspection_detail1_measure_eligible）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMoRInspectionDetail1MeasureEligible() { return moRInspectionDetail1MeasureEligible; }
-
-    /** 读取工艺检验单明细1_计量影响判定结果（mo_r_inspection_detail1_measure_effect_judge_result）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMoRInspectionDetail1MeasureEffectJudgeResult() { return moRInspectionDetail1MeasureEffectJudgeResult; }
-
-    /** 读取工艺检验单明细1_计量备注（mo_r_inspection_detail1_measure_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionDetail1MeasureRemark() { return moRInspectionDetail1MeasureRemark.deepCopy(); }
-
-    /** 读取工艺检验子明细_AC（mo_r_inspection_sub_detail_ac）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionSubDetailAc() { return moRInspectionSubDetailAc; }
-
-    /** 读取工艺检验子明细_不良数量（mo_r_inspection_sub_detail_defect_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionSubDetailDefectQty() { return moRInspectionSubDetailDefectQty; }
-
-    /** 读取工艺检验子明细_抽样数量（mo_r_inspection_sub_detail_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionSubDetailSamplingQty() { return moRInspectionSubDetailSamplingQty; }
-
-    /** 读取工艺检验子明细_RE（mo_r_inspection_sub_detail_re）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionSubDetailRe() { return moRInspectionSubDetailRe; }
-
-    /** 读取工艺检验子明细_备注（mo_r_inspection_sub_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRInspectionSubDetailRemark() { return moRInspectionSubDetailRemark.deepCopy(); }
-
-    /** 读取工艺检验子明细_检验次数（mo_r_inspection_sub_detail_qc_times）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMoRInspectionSubDetailQcTimes() { return moRInspectionSubDetailQcTimes; }
-
-    /** 读取工艺检验单明细1_计量抽样数量（mo_r_inspection_detail1_measure_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRInspectionDetail1MeasureSamplingQty() { return moRInspectionDetail1MeasureSamplingQty; }
 
     /** 读取检验次数（qc_times）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getQcTimes() { return qcTimes; }
@@ -543,7 +273,7 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -552,7 +282,7 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -561,7 +291,7 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -570,48 +300,6 @@ public final class MoRInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.am.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.am.*;
-import com.lixin.capability.digiwin.e10.contract.am.*;
 
 /** OAPI_AM_ASSET_IMPAIRMENT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT")
@@ -27,48 +29,88 @@ public final class AssetImpairmentGateway extends E10Gateway {
     }
 
     /** 读取资产减值准备单。分组OAPI_AM；类型OAPI_AM_ASSET_IMPAIRMENT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Read",
             serviceName = "e10.oapi.asset.impairment.details.data.read.get", description = "读取资产减值准备单")
-    public E10OperationBusinessResponse<AssetImpairmentContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.impairment.details.data.read.get", request, AssetImpairmentContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<AssetImpairmentReadResponseData> read(AssetImpairmentReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取资产减值准备单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Read",
+            serviceName = "e10.oapi.asset.impairment.details.data.read.get", description = "读取资产减值准备单")
+    public E10OperationBusinessResponse<AssetImpairmentReadResponseData> read(List<AssetImpairmentReadRequest> requests) {
+        return executeExchange("e10.oapi.asset.impairment.details.data.read.get", "Read_0001", "data_keys",
+                AssetImpairmentReadRequest.class, requests, AssetImpairmentReadResponseData::from);
     }
 
     /** 删除资产减值准备单。分组OAPI_AM；类型OAPI_AM_ASSET_IMPAIRMENT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Delete",
             serviceName = "e10.oapi.asset.impairment.data.delete", description = "删除资产减值准备单")
-    public E10OperationBusinessResponse<AssetImpairmentContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.impairment.data.delete", request, AssetImpairmentContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<AssetImpairmentDeleteResponseData> delete(AssetImpairmentDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除资产减值准备单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Delete",
+            serviceName = "e10.oapi.asset.impairment.data.delete", description = "删除资产减值准备单")
+    public E10OperationBusinessResponse<AssetImpairmentDeleteResponseData> delete(List<AssetImpairmentDeleteRequest> requests) {
+        return executeExchange("e10.oapi.asset.impairment.data.delete", "Delete_0001", "data_keys",
+                AssetImpairmentDeleteRequest.class, requests, AssetImpairmentDeleteResponseData::from);
     }
 
     /** 审核资产减值准备单。分组OAPI_AM；类型OAPI_AM_ASSET_IMPAIRMENT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Confirm",
             serviceName = "e10.oapi.asset.impairment.data.approve", description = "审核资产减值准备单")
-    public E10OperationBusinessResponse<AssetImpairmentContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.impairment.data.approve", request, AssetImpairmentContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetImpairmentConfirmResponseData> confirm(AssetImpairmentConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核资产减值准备单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Confirm",
+            serviceName = "e10.oapi.asset.impairment.data.approve", description = "审核资产减值准备单")
+    public E10OperationBusinessResponse<AssetImpairmentConfirmResponseData> confirm(List<AssetImpairmentConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.impairment.data.approve", "Confirm_0001", "data_keys",
+                AssetImpairmentConfirmRequest.class, requests, AssetImpairmentConfirmResponseData::from);
     }
 
     /** 撤销审核资产减值准备单。分组OAPI_AM；类型OAPI_AM_ASSET_IMPAIRMENT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "DisConfirm",
             serviceName = "e10.oapi.asset.impairment.data.disapprove", description = "撤销审核资产减值准备单")
-    public E10OperationBusinessResponse<AssetImpairmentContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.impairment.data.disapprove", request, AssetImpairmentContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<AssetImpairmentDisConfirmResponseData> disConfirm(AssetImpairmentDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核资产减值准备单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "DisConfirm",
+            serviceName = "e10.oapi.asset.impairment.data.disapprove", description = "撤销审核资产减值准备单")
+    public E10OperationBusinessResponse<AssetImpairmentDisConfirmResponseData> disConfirm(List<AssetImpairmentDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.asset.impairment.data.disapprove", "DisConfirm_0001", "data_keys",
+                AssetImpairmentDisConfirmRequest.class, requests, AssetImpairmentDisConfirmResponseData::from);
     }
 
     /** 作废资产减值准备单。分组OAPI_AM；类型OAPI_AM_ASSET_IMPAIRMENT；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Void",
             serviceName = "e10.oapi.asset.impairment.data.invalid", description = "作废资产减值准备单")
-    public E10OperationBusinessResponse<AssetImpairmentContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.asset.impairment.data.invalid", request, AssetImpairmentContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<AssetImpairmentVoidResponseData> voidOperation(AssetImpairmentVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废资产减值准备单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AM", type = "OAPI_AM_ASSET_IMPAIRMENT", operation = "Void",
+            serviceName = "e10.oapi.asset.impairment.data.invalid", description = "作废资产减值准备单")
+    public E10OperationBusinessResponse<AssetImpairmentVoidResponseData> voidOperation(List<AssetImpairmentVoidRequest> requests) {
+        return executeExchange("e10.oapi.asset.impairment.data.invalid", "Void_0001", "data_keys",
+                AssetImpairmentVoidRequest.class, requests, AssetImpairmentVoidResponseData::from);
     }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.eqt.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.eqt.*;
-import com.lixin.capability.digiwin.e10.contract.eqt.*;
 
 /** OAPI_EQT_INSP_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC")
@@ -27,48 +29,88 @@ public final class InspDocGateway extends E10Gateway {
     }
 
     /** 读取巡检单。分组OAPI_EQT；类型OAPI_EQT_INSP_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Read",
             serviceName = "e10.oapi.insp.doc.details.data.read.get", description = "读取巡检单")
-    public E10OperationBusinessResponse<InspDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.insp.doc.details.data.read.get", request, InspDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<InspDocReadResponseData> read(InspDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取巡检单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Read",
+            serviceName = "e10.oapi.insp.doc.details.data.read.get", description = "读取巡检单")
+    public E10OperationBusinessResponse<InspDocReadResponseData> read(List<InspDocReadRequest> requests) {
+        return executeExchange("e10.oapi.insp.doc.details.data.read.get", "Read_0001", "data_keys",
+                InspDocReadRequest.class, requests, InspDocReadResponseData::from);
     }
 
     /** 删除巡检单。分组OAPI_EQT；类型OAPI_EQT_INSP_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Delete",
             serviceName = "e10.oapi.insp.doc.data.delete", description = "删除巡检单")
-    public E10OperationBusinessResponse<InspDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.insp.doc.data.delete", request, InspDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<InspDocDeleteResponseData> delete(InspDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除巡检单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Delete",
+            serviceName = "e10.oapi.insp.doc.data.delete", description = "删除巡检单")
+    public E10OperationBusinessResponse<InspDocDeleteResponseData> delete(List<InspDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.insp.doc.data.delete", "Delete_0001", "data_keys",
+                InspDocDeleteRequest.class, requests, InspDocDeleteResponseData::from);
     }
 
     /** 审核巡检单。分组OAPI_EQT；类型OAPI_EQT_INSP_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Confirm",
             serviceName = "e10.oapi.insp.doc.data.approve", description = "审核巡检单")
-    public E10OperationBusinessResponse<InspDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.insp.doc.data.approve", request, InspDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<InspDocConfirmResponseData> confirm(InspDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核巡检单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.insp.doc.data.approve", description = "审核巡检单")
+    public E10OperationBusinessResponse<InspDocConfirmResponseData> confirm(List<InspDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.insp.doc.data.approve", "Confirm_0001", "data_keys",
+                InspDocConfirmRequest.class, requests, InspDocConfirmResponseData::from);
     }
 
     /** 撤销审核巡检单。分组OAPI_EQT；类型OAPI_EQT_INSP_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.insp.doc.data.disapprove", description = "撤销审核巡检单")
-    public E10OperationBusinessResponse<InspDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.insp.doc.data.disapprove", request, InspDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<InspDocDisConfirmResponseData> disConfirm(InspDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核巡检单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.insp.doc.data.disapprove", description = "撤销审核巡检单")
+    public E10OperationBusinessResponse<InspDocDisConfirmResponseData> disConfirm(List<InspDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.insp.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                InspDocDisConfirmRequest.class, requests, InspDocDisConfirmResponseData::from);
     }
 
     /** 作废巡检单。分组OAPI_EQT；类型OAPI_EQT_INSP_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Void",
             serviceName = "e10.oapi.insp.doc.data.invalid", description = "作废巡检单")
-    public E10OperationBusinessResponse<InspDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.insp.doc.data.invalid", request, InspDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<InspDocVoidResponseData> voidOperation(InspDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废巡检单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EQT", type = "OAPI_EQT_INSP_DOC", operation = "Void",
+            serviceName = "e10.oapi.insp.doc.data.invalid", description = "作废巡检单")
+    public E10OperationBusinessResponse<InspDocVoidResponseData> voidOperation(List<InspDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.insp.doc.data.invalid", "Void_0001", "data_keys",
+                InspDocVoidRequest.class, requests, InspDocVoidResponseData::from);
     }
 
 }

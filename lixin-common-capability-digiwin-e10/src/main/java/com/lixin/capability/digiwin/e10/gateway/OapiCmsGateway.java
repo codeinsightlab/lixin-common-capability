@@ -7,238 +7,124 @@ import com.lixin.capability.digiwin.e10.gateway.cms.*;
 
 /** OAPI_CMS分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiCmsGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_CMS_ADMIN_UNIT。 */
-    private final AdminUnitGateway adminUnit;
-    /** Catalog服务类型OAPI_CMS_BANK。 */
-    private final BankGateway bank;
-    /** Catalog服务类型OAPI_CMS_BANK_ACCOUNT。 */
-    private final BankAccountGateway bankAccount;
-    /** Catalog服务类型OAPI_CMS_BP_CLUSTER。 */
-    private final BpClusterGateway bpCluster;
-    /** Catalog服务类型OAPI_CMS_BP_PROPERTY。 */
-    private final BpPropertyGateway bpProperty;
-    /** Catalog服务类型OAPI_CMS_COMMON_UNITS_CONVERSION。 */
-    private final CommonUnitsConversionGateway commonUnitsConversion;
-    /** Catalog服务类型OAPI_CMS_COMPANY。 */
-    private final CompanyGateway company;
-    /** Catalog服务类型OAPI_CMS_COST_DOMAIN。 */
-    private final CostDomainGateway costDomain;
-    /** Catalog服务类型OAPI_CMS_COST_ELEMENT。 */
-    private final CostElementGateway costElement;
-    /** Catalog服务类型OAPI_CMS_CS_TAX_CLASSIFICATION。 */
-    private final CsTaxClassificationGateway csTaxClassification;
-    /** Catalog服务类型OAPI_CMS_CURRENCY。 */
-    private final CurrencyGateway currency;
-    /** Catalog服务类型OAPI_CMS_CURRENCY_PRECISION。 */
-    private final CurrencyPrecisionGateway currencyPrecision;
-    /** Catalog服务类型OAPI_CMS_DECISION_LEVEL。 */
-    private final DecisionLevelGateway decisionLevel;
-    /** Catalog服务类型OAPI_CMS_DOC。 */
-    private final DocGateway doc;
-    /** Catalog服务类型OAPI_CMS_EMPLOYEE。 */
-    private final EmployeeGateway employee;
-    /** Catalog服务类型OAPI_CMS_INNER_LIAISON。 */
-    private final InnerLiaisonGateway innerLiaison;
-    /** Catalog服务类型OAPI_CMS_JOB_SYSTEM。 */
-    private final JobSystemGateway jobSystem;
-    /** Catalog服务类型OAPI_CMS_MACHINE。 */
-    private final MachineGateway machine;
-    /** Catalog服务类型OAPI_CMS_MACHINE_TEAM。 */
-    private final MachineTeamGateway machineTeam;
-    /** Catalog服务类型OAPI_CMS_NO_RULE。 */
-    private final NoRuleGateway noRule;
-    /** Catalog服务类型OAPI_CMS_PARA_COMPANY。 */
-    private final ParaCompanyGateway paraCompany;
-    /** Catalog服务类型OAPI_CMS_PARA_PLANT。 */
-    private final ParaPlantGateway paraPlant;
-    /** Catalog服务类型OAPI_CMS_PAYMENT_TERM。 */
-    private final PaymentTermGateway paymentTerm;
-    /** Catalog服务类型OAPI_CMS_PLANT。 */
-    private final PlantGateway plant;
-    /** Catalog服务类型OAPI_CMS_SALES_CENTER。 */
-    private final SalesCenterGateway salesCenter;
-    /** Catalog服务类型OAPI_CMS_SERVICE_CENTER。 */
-    private final ServiceCenterGateway serviceCenter;
-    /** Catalog服务类型OAPI_CMS_SETTLEMENT_METHOD。 */
-    private final SettlementMethodGateway settlementMethod;
-    /** Catalog服务类型OAPI_CMS_SUPPLY_CENTER。 */
-    private final SupplyCenterGateway supplyCenter;
-    /** Catalog服务类型OAPI_CMS_TAX。 */
-    private final TaxGateway tax;
-    /** Catalog服务类型OAPI_CMS_TAX_INVOICE_CATEGORY。 */
-    private final TaxInvoiceCategoryGateway taxInvoiceCategory;
-    /** Catalog服务类型OAPI_CMS_TAX_INV_CATEGORY_RATE。 */
-    private final TaxInvCategoryRateGateway taxInvCategoryRate;
-    /** Catalog服务类型OAPI_CMS_TAX_MATRIX。 */
-    private final TaxMatrixGateway taxMatrix;
-    /** Catalog服务类型OAPI_CMS_TRANS_EXCHANGE。 */
-    private final TransExchangeGateway transExchange;
-    /** Catalog服务类型OAPI_CMS_UNIT。 */
-    private final UnitGateway unit;
-    /** Catalog服务类型OAPI_CMS_WAREHOUSE。 */
-    private final WarehouseGateway warehouse;
-    /** Catalog服务类型OAPI_CMS_WORK_CALENDAR。 */
-    private final WorkCalendarGateway workCalendar;
-    /** Catalog服务类型OAPI_CMS_WORK_CENTER。 */
-    private final WorkCenterGateway workCenter;
-    /** Catalog服务类型OAPI_CMS_WORK_TEAM。 */
-    private final WorkTeamGateway workTeam;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiCmsGateway(E10OapiClient client) {
         super(client, "OAPI_CMS");
-        adminUnit = new AdminUnitGateway(client);
-        bank = new BankGateway(client);
-        bankAccount = new BankAccountGateway(client);
-        bpCluster = new BpClusterGateway(client);
-        bpProperty = new BpPropertyGateway(client);
-        commonUnitsConversion = new CommonUnitsConversionGateway(client);
-        company = new CompanyGateway(client);
-        costDomain = new CostDomainGateway(client);
-        costElement = new CostElementGateway(client);
-        csTaxClassification = new CsTaxClassificationGateway(client);
-        currency = new CurrencyGateway(client);
-        currencyPrecision = new CurrencyPrecisionGateway(client);
-        decisionLevel = new DecisionLevelGateway(client);
-        doc = new DocGateway(client);
-        employee = new EmployeeGateway(client);
-        innerLiaison = new InnerLiaisonGateway(client);
-        jobSystem = new JobSystemGateway(client);
-        machine = new MachineGateway(client);
-        machineTeam = new MachineTeamGateway(client);
-        noRule = new NoRuleGateway(client);
-        paraCompany = new ParaCompanyGateway(client);
-        paraPlant = new ParaPlantGateway(client);
-        paymentTerm = new PaymentTermGateway(client);
-        plant = new PlantGateway(client);
-        salesCenter = new SalesCenterGateway(client);
-        serviceCenter = new ServiceCenterGateway(client);
-        settlementMethod = new SettlementMethodGateway(client);
-        supplyCenter = new SupplyCenterGateway(client);
-        tax = new TaxGateway(client);
-        taxInvoiceCategory = new TaxInvoiceCategoryGateway(client);
-        taxInvCategoryRate = new TaxInvCategoryRateGateway(client);
-        taxMatrix = new TaxMatrixGateway(client);
-        transExchange = new TransExchangeGateway(client);
-        unit = new UnitGateway(client);
-        warehouse = new WarehouseGateway(client);
-        workCalendar = new WorkCalendarGateway(client);
-        workCenter = new WorkCenterGateway(client);
-        workTeam = new WorkTeamGateway(client);
     }
 
     /** 选择OAPI_CMS_ADMIN_UNIT，其下按catalog操作组织。 */
-    public AdminUnitGateway adminUnit() { return adminUnit; }
+    public AdminUnitGateway adminUnit() { return gateway(AdminUnitGateway.class); }
 
     /** 选择OAPI_CMS_BANK，其下按catalog操作组织。 */
-    public BankGateway bank() { return bank; }
+    public BankGateway bank() { return gateway(BankGateway.class); }
 
     /** 选择OAPI_CMS_BANK_ACCOUNT，其下按catalog操作组织。 */
-    public BankAccountGateway bankAccount() { return bankAccount; }
+    public BankAccountGateway bankAccount() { return gateway(BankAccountGateway.class); }
 
     /** 选择OAPI_CMS_BP_CLUSTER，其下按catalog操作组织。 */
-    public BpClusterGateway bpCluster() { return bpCluster; }
+    public BpClusterGateway bpCluster() { return gateway(BpClusterGateway.class); }
 
     /** 选择OAPI_CMS_BP_PROPERTY，其下按catalog操作组织。 */
-    public BpPropertyGateway bpProperty() { return bpProperty; }
+    public BpPropertyGateway bpProperty() { return gateway(BpPropertyGateway.class); }
 
     /** 选择OAPI_CMS_COMMON_UNITS_CONVERSION，其下按catalog操作组织。 */
-    public CommonUnitsConversionGateway commonUnitsConversion() { return commonUnitsConversion; }
+    public CommonUnitsConversionGateway commonUnitsConversion() { return gateway(CommonUnitsConversionGateway.class); }
 
     /** 选择OAPI_CMS_COMPANY，其下按catalog操作组织。 */
-    public CompanyGateway company() { return company; }
+    public CompanyGateway company() { return gateway(CompanyGateway.class); }
 
     /** 选择OAPI_CMS_COST_DOMAIN，其下按catalog操作组织。 */
-    public CostDomainGateway costDomain() { return costDomain; }
+    public CostDomainGateway costDomain() { return gateway(CostDomainGateway.class); }
 
     /** 选择OAPI_CMS_COST_ELEMENT，其下按catalog操作组织。 */
-    public CostElementGateway costElement() { return costElement; }
+    public CostElementGateway costElement() { return gateway(CostElementGateway.class); }
 
     /** 选择OAPI_CMS_CS_TAX_CLASSIFICATION，其下按catalog操作组织。 */
-    public CsTaxClassificationGateway csTaxClassification() { return csTaxClassification; }
+    public CsTaxClassificationGateway csTaxClassification() { return gateway(CsTaxClassificationGateway.class); }
 
     /** 选择OAPI_CMS_CURRENCY，其下按catalog操作组织。 */
-    public CurrencyGateway currency() { return currency; }
+    public CurrencyGateway currency() { return gateway(CurrencyGateway.class); }
 
     /** 选择OAPI_CMS_CURRENCY_PRECISION，其下按catalog操作组织。 */
-    public CurrencyPrecisionGateway currencyPrecision() { return currencyPrecision; }
+    public CurrencyPrecisionGateway currencyPrecision() { return gateway(CurrencyPrecisionGateway.class); }
 
     /** 选择OAPI_CMS_DECISION_LEVEL，其下按catalog操作组织。 */
-    public DecisionLevelGateway decisionLevel() { return decisionLevel; }
+    public DecisionLevelGateway decisionLevel() { return gateway(DecisionLevelGateway.class); }
 
     /** 选择OAPI_CMS_DOC，其下按catalog操作组织。 */
-    public DocGateway doc() { return doc; }
+    public DocGateway doc() { return gateway(DocGateway.class); }
 
     /** 选择OAPI_CMS_EMPLOYEE，其下按catalog操作组织。 */
-    public EmployeeGateway employee() { return employee; }
+    public EmployeeGateway employee() { return gateway(EmployeeGateway.class); }
 
     /** 选择OAPI_CMS_INNER_LIAISON，其下按catalog操作组织。 */
-    public InnerLiaisonGateway innerLiaison() { return innerLiaison; }
+    public InnerLiaisonGateway innerLiaison() { return gateway(InnerLiaisonGateway.class); }
 
     /** 选择OAPI_CMS_JOB_SYSTEM，其下按catalog操作组织。 */
-    public JobSystemGateway jobSystem() { return jobSystem; }
+    public JobSystemGateway jobSystem() { return gateway(JobSystemGateway.class); }
 
     /** 选择OAPI_CMS_MACHINE，其下按catalog操作组织。 */
-    public MachineGateway machine() { return machine; }
+    public MachineGateway machine() { return gateway(MachineGateway.class); }
 
     /** 选择OAPI_CMS_MACHINE_TEAM，其下按catalog操作组织。 */
-    public MachineTeamGateway machineTeam() { return machineTeam; }
+    public MachineTeamGateway machineTeam() { return gateway(MachineTeamGateway.class); }
 
     /** 选择OAPI_CMS_NO_RULE，其下按catalog操作组织。 */
-    public NoRuleGateway noRule() { return noRule; }
+    public NoRuleGateway noRule() { return gateway(NoRuleGateway.class); }
 
     /** 选择OAPI_CMS_PARA_COMPANY，其下按catalog操作组织。 */
-    public ParaCompanyGateway paraCompany() { return paraCompany; }
+    public ParaCompanyGateway paraCompany() { return gateway(ParaCompanyGateway.class); }
 
     /** 选择OAPI_CMS_PARA_PLANT，其下按catalog操作组织。 */
-    public ParaPlantGateway paraPlant() { return paraPlant; }
+    public ParaPlantGateway paraPlant() { return gateway(ParaPlantGateway.class); }
 
     /** 选择OAPI_CMS_PAYMENT_TERM，其下按catalog操作组织。 */
-    public PaymentTermGateway paymentTerm() { return paymentTerm; }
+    public PaymentTermGateway paymentTerm() { return gateway(PaymentTermGateway.class); }
 
     /** 选择OAPI_CMS_PLANT，其下按catalog操作组织。 */
-    public PlantGateway plant() { return plant; }
+    public PlantGateway plant() { return gateway(PlantGateway.class); }
 
     /** 选择OAPI_CMS_SALES_CENTER，其下按catalog操作组织。 */
-    public SalesCenterGateway salesCenter() { return salesCenter; }
+    public SalesCenterGateway salesCenter() { return gateway(SalesCenterGateway.class); }
 
     /** 选择OAPI_CMS_SERVICE_CENTER，其下按catalog操作组织。 */
-    public ServiceCenterGateway serviceCenter() { return serviceCenter; }
+    public ServiceCenterGateway serviceCenter() { return gateway(ServiceCenterGateway.class); }
 
     /** 选择OAPI_CMS_SETTLEMENT_METHOD，其下按catalog操作组织。 */
-    public SettlementMethodGateway settlementMethod() { return settlementMethod; }
+    public SettlementMethodGateway settlementMethod() { return gateway(SettlementMethodGateway.class); }
 
     /** 选择OAPI_CMS_SUPPLY_CENTER，其下按catalog操作组织。 */
-    public SupplyCenterGateway supplyCenter() { return supplyCenter; }
+    public SupplyCenterGateway supplyCenter() { return gateway(SupplyCenterGateway.class); }
 
     /** 选择OAPI_CMS_TAX，其下按catalog操作组织。 */
-    public TaxGateway tax() { return tax; }
+    public TaxGateway tax() { return gateway(TaxGateway.class); }
 
     /** 选择OAPI_CMS_TAX_INVOICE_CATEGORY，其下按catalog操作组织。 */
-    public TaxInvoiceCategoryGateway taxInvoiceCategory() { return taxInvoiceCategory; }
+    public TaxInvoiceCategoryGateway taxInvoiceCategory() { return gateway(TaxInvoiceCategoryGateway.class); }
 
     /** 选择OAPI_CMS_TAX_INV_CATEGORY_RATE，其下按catalog操作组织。 */
-    public TaxInvCategoryRateGateway taxInvCategoryRate() { return taxInvCategoryRate; }
+    public TaxInvCategoryRateGateway taxInvCategoryRate() { return gateway(TaxInvCategoryRateGateway.class); }
 
     /** 选择OAPI_CMS_TAX_MATRIX，其下按catalog操作组织。 */
-    public TaxMatrixGateway taxMatrix() { return taxMatrix; }
+    public TaxMatrixGateway taxMatrix() { return gateway(TaxMatrixGateway.class); }
 
     /** 选择OAPI_CMS_TRANS_EXCHANGE，其下按catalog操作组织。 */
-    public TransExchangeGateway transExchange() { return transExchange; }
+    public TransExchangeGateway transExchange() { return gateway(TransExchangeGateway.class); }
 
     /** 选择OAPI_CMS_UNIT，其下按catalog操作组织。 */
-    public UnitGateway unit() { return unit; }
+    public UnitGateway unit() { return gateway(UnitGateway.class); }
 
     /** 选择OAPI_CMS_WAREHOUSE，其下按catalog操作组织。 */
-    public WarehouseGateway warehouse() { return warehouse; }
+    public WarehouseGateway warehouse() { return gateway(WarehouseGateway.class); }
 
     /** 选择OAPI_CMS_WORK_CALENDAR，其下按catalog操作组织。 */
-    public WorkCalendarGateway workCalendar() { return workCalendar; }
+    public WorkCalendarGateway workCalendar() { return gateway(WorkCalendarGateway.class); }
 
     /** 选择OAPI_CMS_WORK_CENTER，其下按catalog操作组织。 */
-    public WorkCenterGateway workCenter() { return workCenter; }
+    public WorkCenterGateway workCenter() { return gateway(WorkCenterGateway.class); }
 
     /** 选择OAPI_CMS_WORK_TEAM，其下按catalog操作组织。 */
-    public WorkTeamGateway workTeam() { return workTeam; }
+    public WorkTeamGateway workTeam() { return gateway(WorkTeamGateway.class); }
 
 }

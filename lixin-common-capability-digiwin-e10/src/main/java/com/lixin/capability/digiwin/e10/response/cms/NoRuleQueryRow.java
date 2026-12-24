@@ -7,12 +7,10 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_NO_RULE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_NO_RULE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class NoRuleQueryRow extends E10ObservedRecord {
-    /** 主键；外部字段no_rule_id。 */
-    @JsonProperty("no_rule_id") private final JsonNode noRuleId;
     /** 类别；外部字段no_category。 */
     @JsonProperty("no_category") private final JsonNode noCategory;
     /** 规则编号；外部字段no_rule_no。 */
@@ -52,59 +50,28 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_user_name。 */
     @JsonProperty("approver_user_name") private final JsonNode approverUserName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 工厂/储运编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private final JsonNode plantNo;
-    /** 工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
-    /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 特征码描述；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
-    /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 已用流水号；外部字段last_used_number。 */
-    @JsonProperty("last_used_number") private final BigInteger lastUsedNumber;
-    /** 前置码；外部字段number_prefix1。 */
-    @JsonProperty("number_prefix1") private final JsonNode numberPrefix1;
-    /** 后置码；外部字段number_suffix1。 */
-    @JsonProperty("number_suffix1") private final JsonNode numberSuffix1;
-    /** 备注；外部字段reamrk。 */
-    @JsonProperty("reamrk") private final JsonNode reamrk;
-    /** 日期；外部字段no_date。 */
-    @JsonProperty("no_date") private final JsonNode noDate;
-    /** 月份；外部字段no_month。 */
-    @JsonProperty("no_month") private final JsonNode noMonth;
-    /** 季；外部字段no_period。 */
-    @JsonProperty("no_period") private final JsonNode noPeriod;
-    /** 周；外部字段no_week。 */
-    @JsonProperty("no_week") private final JsonNode noWeek;
-    /** 年度；外部字段no_year。 */
-    @JsonProperty("no_year") private final JsonNode noYear;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private NoRuleQueryRow(JsonNode node) {
         super(node);
-        noRuleId = value("no_rule_id");
         noCategory = value("no_category");
         noRuleNo = value("no_rule_no");
         noRuleName = value("no_rule_name");
@@ -124,39 +91,21 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
         numberLength = integer("number_length");
         approverUserNo = value("approver_user_no");
         approverUserName = value("approver_user_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        plantNo = value("plant_no");
-        plantName = value("plant_name");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemDesc = value("item_desc");
-        itemFeatureNo = value("item_feature_no");
-        lastUsedNumber = integer("last_used_number");
-        numberPrefix1 = value("number_prefix1");
-        numberSuffix1 = value("number_suffix1");
-        reamrk = value("reamrk");
-        noDate = value("no_date");
-        noMonth = value("no_month");
-        noPeriod = value("no_period");
-        noWeek = value("no_week");
-        noYear = value("no_year");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static NoRuleQueryRow from(JsonNode node) { return new NoRuleQueryRow(node); }
-
-    /** 读取主键（no_rule_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoRuleId() { return noRuleId.deepCopy(); }
 
     /** 读取类别（no_category）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getNoCategory() { return noCategory.deepCopy(); }
@@ -216,7 +165,7 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     public JsonNode getApproverUserName() { return approverUserName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -225,7 +174,7 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -234,7 +183,7 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -243,51 +192,6 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取工厂/储运编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantNo() { return plantNo.deepCopy(); }
-
-    /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
-
-    /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取特征码描述（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
-
-    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取已用流水号（last_used_number）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getLastUsedNumber() { return lastUsedNumber; }
-
-    /** 读取前置码（number_prefix1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNumberPrefix1() { return numberPrefix1.deepCopy(); }
-
-    /** 读取后置码（number_suffix1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNumberSuffix1() { return numberSuffix1.deepCopy(); }
-
-    /** 读取备注（reamrk）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReamrk() { return reamrk.deepCopy(); }
-
-    /** 读取日期（no_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoDate() { return noDate.deepCopy(); }
-
-    /** 读取月份（no_month）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoMonth() { return noMonth.deepCopy(); }
-
-    /** 读取季（no_period）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoPeriod() { return noPeriod.deepCopy(); }
-
-    /** 读取周（no_week）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoWeek() { return noWeek.deepCopy(); }
-
-    /** 读取年度（no_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoYear() { return noYear.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

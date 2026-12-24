@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_CONSIGN_TRANSFER_IN服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN")
@@ -18,48 +20,88 @@ public final class ConsignTransferInGateway extends E10Gateway {
     public ConsignTransferInGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 审核寄售退回单。分组OAPI_SD；类型OAPI_SD_CONSIGN_TRANSFER_IN；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Confirm",
             serviceName = "e10.oapi.consign.transfer.in.data.approve", description = "审核寄售退回单")
-    public E10OperationBusinessResponse<ConsignTransferInContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.transfer.in.data.approve", request, ConsignTransferInContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ConsignTransferInConfirmResponseData> confirm(ConsignTransferInConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核寄售退回单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Confirm",
+            serviceName = "e10.oapi.consign.transfer.in.data.approve", description = "审核寄售退回单")
+    public E10OperationBusinessResponse<ConsignTransferInConfirmResponseData> confirm(List<ConsignTransferInConfirmRequest> requests) {
+        return executeExchange("e10.oapi.consign.transfer.in.data.approve", "Confirm_0001", "data_keys",
+                ConsignTransferInConfirmRequest.class, requests, ConsignTransferInConfirmResponseData::from);
     }
 
     /** 撤销审核寄售退回单。分组OAPI_SD；类型OAPI_SD_CONSIGN_TRANSFER_IN；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "DisConfirm",
             serviceName = "e10.oapi.consign.transfer.in.data.disapprove", description = "撤销审核寄售退回单")
-    public E10OperationBusinessResponse<ConsignTransferInContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.transfer.in.data.disapprove", request, ConsignTransferInContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ConsignTransferInDisConfirmResponseData> disConfirm(ConsignTransferInDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核寄售退回单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "DisConfirm",
+            serviceName = "e10.oapi.consign.transfer.in.data.disapprove", description = "撤销审核寄售退回单")
+    public E10OperationBusinessResponse<ConsignTransferInDisConfirmResponseData> disConfirm(List<ConsignTransferInDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.consign.transfer.in.data.disapprove", "DisConfirm_0001", "data_keys",
+                ConsignTransferInDisConfirmRequest.class, requests, ConsignTransferInDisConfirmResponseData::from);
     }
 
     /** 删除寄售退回单。分组OAPI_SD；类型OAPI_SD_CONSIGN_TRANSFER_IN；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Delete",
             serviceName = "e10.oapi.consign.transfer.in.data.delete", description = "删除寄售退回单")
-    public E10OperationBusinessResponse<ConsignTransferInContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.transfer.in.data.delete", request, ConsignTransferInContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ConsignTransferInDeleteResponseData> delete(ConsignTransferInDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除寄售退回单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Delete",
+            serviceName = "e10.oapi.consign.transfer.in.data.delete", description = "删除寄售退回单")
+    public E10OperationBusinessResponse<ConsignTransferInDeleteResponseData> delete(List<ConsignTransferInDeleteRequest> requests) {
+        return executeExchange("e10.oapi.consign.transfer.in.data.delete", "Delete_0001", "data_keys",
+                ConsignTransferInDeleteRequest.class, requests, ConsignTransferInDeleteResponseData::from);
     }
 
     /** 读取寄售退回单。分组OAPI_SD；类型OAPI_SD_CONSIGN_TRANSFER_IN；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Read",
             serviceName = "e10.oapi.consign.transfer.in.details.data.read.get", description = "读取寄售退回单")
-    public E10OperationBusinessResponse<ConsignTransferInContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.transfer.in.details.data.read.get", request, ConsignTransferInContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ConsignTransferInReadResponseData> read(ConsignTransferInReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取寄售退回单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Read",
+            serviceName = "e10.oapi.consign.transfer.in.details.data.read.get", description = "读取寄售退回单")
+    public E10OperationBusinessResponse<ConsignTransferInReadResponseData> read(List<ConsignTransferInReadRequest> requests) {
+        return executeExchange("e10.oapi.consign.transfer.in.details.data.read.get", "Read_0001", "data_keys",
+                ConsignTransferInReadRequest.class, requests, ConsignTransferInReadResponseData::from);
     }
 
     /** 作废寄售退回单。分组OAPI_SD；类型OAPI_SD_CONSIGN_TRANSFER_IN；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Void",
             serviceName = "e10.oapi.consign.transfer.in.data.invalid", description = "作废寄售退回单")
-    public E10OperationBusinessResponse<ConsignTransferInContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.consign.transfer.in.data.invalid", request, ConsignTransferInContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ConsignTransferInVoidResponseData> voidOperation(ConsignTransferInVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废寄售退回单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONSIGN_TRANSFER_IN", operation = "Void",
+            serviceName = "e10.oapi.consign.transfer.in.data.invalid", description = "作废寄售退回单")
+    public E10OperationBusinessResponse<ConsignTransferInVoidResponseData> voidOperation(List<ConsignTransferInVoidRequest> requests) {
+        return executeExchange("e10.oapi.consign.transfer.in.data.invalid", "Void_0001", "data_keys",
+                ConsignTransferInVoidRequest.class, requests, ConsignTransferInVoidResponseData::from);
     }
 
     /** 查询寄售退回单。分组OAPI_SD；类型OAPI_SD_CONSIGN_TRANSFER_IN；操作Query。

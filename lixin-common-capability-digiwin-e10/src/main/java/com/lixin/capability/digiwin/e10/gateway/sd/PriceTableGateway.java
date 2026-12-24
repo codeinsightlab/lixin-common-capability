@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_PRICE_TABLE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_PRICE_TABLE")
@@ -18,12 +20,20 @@ public final class PriceTableGateway extends E10Gateway {
     public PriceTableGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 创建价格表。分组OAPI_SD；类型OAPI_SD_PRICE_TABLE；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_PRICE_TABLE", operation = "Create",
             serviceName = "e10.oapi.price.table.data.create", description = "创建价格表")
-    public E10OperationBusinessResponse<PriceTableContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.price.table.data.create", request, PriceTableContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<PriceTableCreateResponseData> create(PriceTableCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建价格表。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_PRICE_TABLE", operation = "Create",
+            serviceName = "e10.oapi.price.table.data.create", description = "创建价格表")
+    public E10OperationBusinessResponse<PriceTableCreateResponseData> create(List<PriceTableCreateRequest> requests) {
+        return executeExchange("e10.oapi.price.table.data.create", "Create_0001", "datas",
+                PriceTableCreateRequest.class, requests, PriceTableCreateResponseData::from);
     }
 
     /** 查询价格表。分组OAPI_SD；类型OAPI_SD_PRICE_TABLE；操作Query。
@@ -36,12 +46,20 @@ public final class PriceTableGateway extends E10Gateway {
     }
 
     /** 读取价格表。分组OAPI_SD；类型OAPI_SD_PRICE_TABLE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_PRICE_TABLE", operation = "Read",
             serviceName = "e10.oapi.price.table.details.data.read.get", description = "读取价格表")
-    public E10OperationBusinessResponse<PriceTableContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.price.table.details.data.read.get", request, PriceTableContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PriceTableReadResponseData> read(PriceTableReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取价格表。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_PRICE_TABLE", operation = "Read",
+            serviceName = "e10.oapi.price.table.details.data.read.get", description = "读取价格表")
+    public E10OperationBusinessResponse<PriceTableReadResponseData> read(List<PriceTableReadRequest> requests) {
+        return executeExchange("e10.oapi.price.table.details.data.read.get", "Read_0001", "data_keys",
+                PriceTableReadRequest.class, requests, PriceTableReadResponseData::from);
     }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_PURCHASE_REJECT_RETURN服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN")
@@ -18,30 +20,54 @@ public final class PurchaseRejectReturnGateway extends E10Gateway {
     public PurchaseRejectReturnGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Confirm",
             serviceName = "e10.oapi.purchase.reject.return.data.approve", description = "审核维护拒收退货单")
-    public E10OperationBusinessResponse<PurchaseRejectReturnContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.reject.return.data.approve", request, PurchaseRejectReturnContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<PurchaseRejectReturnConfirmResponseData> confirm(PurchaseRejectReturnConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核维护拒收退货单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Confirm",
+            serviceName = "e10.oapi.purchase.reject.return.data.approve", description = "审核维护拒收退货单")
+    public E10OperationBusinessResponse<PurchaseRejectReturnConfirmResponseData> confirm(List<PurchaseRejectReturnConfirmRequest> requests) {
+        return executeExchange("e10.oapi.purchase.reject.return.data.approve", "Confirm_0001", "data_keys",
+                PurchaseRejectReturnConfirmRequest.class, requests, PurchaseRejectReturnConfirmResponseData::from);
     }
 
     /** 撤销审核维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "DisConfirm",
             serviceName = "e10.oapi.purchase.reject.return.data.disapprove", description = "撤销审核维护拒收退货单")
-    public E10OperationBusinessResponse<PurchaseRejectReturnContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.reject.return.data.disapprove", request, PurchaseRejectReturnContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<PurchaseRejectReturnDisConfirmResponseData> disConfirm(PurchaseRejectReturnDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核维护拒收退货单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "DisConfirm",
+            serviceName = "e10.oapi.purchase.reject.return.data.disapprove", description = "撤销审核维护拒收退货单")
+    public E10OperationBusinessResponse<PurchaseRejectReturnDisConfirmResponseData> disConfirm(List<PurchaseRejectReturnDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.purchase.reject.return.data.disapprove", "DisConfirm_0001", "data_keys",
+                PurchaseRejectReturnDisConfirmRequest.class, requests, PurchaseRejectReturnDisConfirmResponseData::from);
     }
 
     /** 删除维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Delete",
             serviceName = "e10.oapi.purchase.reject.return.data.delete", description = "删除维护拒收退货单")
-    public E10OperationBusinessResponse<PurchaseRejectReturnContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.reject.return.data.delete", request, PurchaseRejectReturnContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<PurchaseRejectReturnDeleteResponseData> delete(PurchaseRejectReturnDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除维护拒收退货单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Delete",
+            serviceName = "e10.oapi.purchase.reject.return.data.delete", description = "删除维护拒收退货单")
+    public E10OperationBusinessResponse<PurchaseRejectReturnDeleteResponseData> delete(List<PurchaseRejectReturnDeleteRequest> requests) {
+        return executeExchange("e10.oapi.purchase.reject.return.data.delete", "Delete_0001", "data_keys",
+                PurchaseRejectReturnDeleteRequest.class, requests, PurchaseRejectReturnDeleteResponseData::from);
     }
 
     /** 查询维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作Query。
@@ -54,30 +80,54 @@ public final class PurchaseRejectReturnGateway extends E10Gateway {
     }
 
     /** 读取维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Read",
             serviceName = "e10.oapi.purchase.reject.return.details.data.read.get", description = "读取维护拒收退货单")
-    public E10OperationBusinessResponse<PurchaseRejectReturnContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.reject.return.details.data.read.get", request, PurchaseRejectReturnContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PurchaseRejectReturnReadResponseData> read(PurchaseRejectReturnReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取维护拒收退货单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Read",
+            serviceName = "e10.oapi.purchase.reject.return.details.data.read.get", description = "读取维护拒收退货单")
+    public E10OperationBusinessResponse<PurchaseRejectReturnReadResponseData> read(List<PurchaseRejectReturnReadRequest> requests) {
+        return executeExchange("e10.oapi.purchase.reject.return.details.data.read.get", "Read_0001", "data_keys",
+                PurchaseRejectReturnReadRequest.class, requests, PurchaseRejectReturnReadResponseData::from);
     }
 
     /** 作废维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Void",
             serviceName = "e10.oapi.purchase.reject.return.data.invalid", description = "作废维护拒收退货单")
-    public E10OperationBusinessResponse<PurchaseRejectReturnContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.purchase.reject.return.data.invalid", request, PurchaseRejectReturnContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<PurchaseRejectReturnVoidResponseData> voidOperation(PurchaseRejectReturnVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废维护拒收退货单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Void",
+            serviceName = "e10.oapi.purchase.reject.return.data.invalid", description = "作废维护拒收退货单")
+    public E10OperationBusinessResponse<PurchaseRejectReturnVoidResponseData> voidOperation(List<PurchaseRejectReturnVoidRequest> requests) {
+        return executeExchange("e10.oapi.purchase.reject.return.data.invalid", "Void_0001", "data_keys",
+                PurchaseRejectReturnVoidRequest.class, requests, PurchaseRejectReturnVoidResponseData::from);
     }
 
     /** 创建维护拒收退货单。分组OAPI_PO；类型OAPI_PO_PURCHASE_REJECT_RETURN；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Create",
             serviceName = "e10.oapi.purchase.reject.return.data.create", description = "创建维护拒收退货单")
-    public E10OperationBusinessResponse<PurchaseRejectReturnContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.purchase.reject.return.data.create", request, PurchaseRejectReturnContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<PurchaseRejectReturnCreateResponseData> create(PurchaseRejectReturnCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建维护拒收退货单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PURCHASE_REJECT_RETURN", operation = "Create",
+            serviceName = "e10.oapi.purchase.reject.return.data.create", description = "创建维护拒收退货单")
+    public E10OperationBusinessResponse<PurchaseRejectReturnCreateResponseData> create(List<PurchaseRejectReturnCreateRequest> requests) {
+        return executeExchange("e10.oapi.purchase.reject.return.data.create", "Create_0001", "datas",
+                PurchaseRejectReturnCreateRequest.class, requests, PurchaseRejectReturnCreateResponseData::from);
     }
 
 }

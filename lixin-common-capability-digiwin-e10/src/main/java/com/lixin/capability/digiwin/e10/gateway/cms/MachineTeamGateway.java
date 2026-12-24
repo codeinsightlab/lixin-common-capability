@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_MACHINE_TEAM服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM")
@@ -18,21 +20,37 @@ public final class MachineTeamGateway extends E10Gateway {
     public MachineTeamGateway(E10OapiClient client) { super(client, "OAPI_CMS"); }
 
     /** 创建机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Create",
             serviceName = "e10.oapi.machine.team.data.create", description = "创建机器组信息")
-    public E10OperationBusinessResponse<MachineTeamContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.machine.team.data.create", request, MachineTeamContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<MachineTeamCreateResponseData> create(MachineTeamCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建机器组信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Create",
+            serviceName = "e10.oapi.machine.team.data.create", description = "创建机器组信息")
+    public E10OperationBusinessResponse<MachineTeamCreateResponseData> create(List<MachineTeamCreateRequest> requests) {
+        return executeExchange("e10.oapi.machine.team.data.create", "Create_0001", "datas",
+                MachineTeamCreateRequest.class, requests, MachineTeamCreateResponseData::from);
     }
 
     /** 更新机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Update",
             serviceName = "e10.oapi.machine.team.data.update", description = "更新机器组信息")
-    public E10OperationBusinessResponse<MachineTeamContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.machine.team.data.update", request, MachineTeamContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<MachineTeamUpdateResponseData> update(MachineTeamUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新机器组信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Update",
+            serviceName = "e10.oapi.machine.team.data.update", description = "更新机器组信息")
+    public E10OperationBusinessResponse<MachineTeamUpdateResponseData> update(List<MachineTeamUpdateRequest> requests) {
+        return executeExchange("e10.oapi.machine.team.data.update", "Update_0001", "datas",
+                MachineTeamUpdateRequest.class, requests, MachineTeamUpdateResponseData::from);
     }
 
     /** 查询机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作Query。
@@ -45,39 +63,71 @@ public final class MachineTeamGateway extends E10Gateway {
     }
 
     /** 生效机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Available",
             serviceName = "e10.oapi.machine.team.data.available", description = "生效机器组信息")
-    public E10OperationBusinessResponse<MachineTeamContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.machine.team.data.available", request, MachineTeamContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<MachineTeamAvailableResponseData> available(MachineTeamAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效机器组信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Available",
+            serviceName = "e10.oapi.machine.team.data.available", description = "生效机器组信息")
+    public E10OperationBusinessResponse<MachineTeamAvailableResponseData> available(List<MachineTeamAvailableRequest> requests) {
+        return executeExchange("e10.oapi.machine.team.data.available", "Available_0001", "data_keys",
+                MachineTeamAvailableRequest.class, requests, MachineTeamAvailableResponseData::from);
     }
 
     /** 失效机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "UnAvailable",
             serviceName = "e10.oapi.machine.team.data.unavailable", description = "失效机器组信息")
-    public E10OperationBusinessResponse<MachineTeamContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.machine.team.data.unavailable", request, MachineTeamContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<MachineTeamUnAvailableResponseData> unAvailable(MachineTeamUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效机器组信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "UnAvailable",
+            serviceName = "e10.oapi.machine.team.data.unavailable", description = "失效机器组信息")
+    public E10OperationBusinessResponse<MachineTeamUnAvailableResponseData> unAvailable(List<MachineTeamUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.machine.team.data.unavailable", "UnAvailable_0001", "data_keys",
+                MachineTeamUnAvailableRequest.class, requests, MachineTeamUnAvailableResponseData::from);
     }
 
     /** 删除机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Delete",
             serviceName = "e10.oapi.machine.team.data.delete", description = "删除机器组信息")
-    public E10OperationBusinessResponse<MachineTeamContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.machine.team.data.delete", request, MachineTeamContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<MachineTeamDeleteResponseData> delete(MachineTeamDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除机器组信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Delete",
+            serviceName = "e10.oapi.machine.team.data.delete", description = "删除机器组信息")
+    public E10OperationBusinessResponse<MachineTeamDeleteResponseData> delete(List<MachineTeamDeleteRequest> requests) {
+        return executeExchange("e10.oapi.machine.team.data.delete", "Delete_0001", "data_keys",
+                MachineTeamDeleteRequest.class, requests, MachineTeamDeleteResponseData::from);
     }
 
     /** 读取机器组信息。分组OAPI_CMS；类型OAPI_CMS_MACHINE_TEAM；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Read",
             serviceName = "e10.oapi.machine.team.details.data.read.get", description = "读取机器组信息")
-    public E10OperationBusinessResponse<MachineTeamContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.machine.team.details.data.read.get", request, MachineTeamContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MachineTeamReadResponseData> read(MachineTeamReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取机器组信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_MACHINE_TEAM", operation = "Read",
+            serviceName = "e10.oapi.machine.team.details.data.read.get", description = "读取机器组信息")
+    public E10OperationBusinessResponse<MachineTeamReadResponseData> read(List<MachineTeamReadRequest> requests) {
+        return executeExchange("e10.oapi.machine.team.details.data.read.get", "Read_0001", "data_keys",
+                MachineTeamReadRequest.class, requests, MachineTeamReadResponseData::from);
     }
 
 }

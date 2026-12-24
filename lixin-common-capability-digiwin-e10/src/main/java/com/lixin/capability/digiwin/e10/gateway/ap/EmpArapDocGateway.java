@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_EMP_ARAP_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC")
@@ -18,30 +20,54 @@ public final class EmpArapDocGateway extends E10Gateway {
     public EmpArapDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Confirm",
             serviceName = "e10.oapi.employee.arap.doc.data.approve", description = "审核员工应收付单")
-    public E10OperationBusinessResponse<EmpArapDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.arap.doc.data.approve", request, EmpArapDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpArapDocConfirmResponseData> confirm(EmpArapDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核员工应收付单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.employee.arap.doc.data.approve", description = "审核员工应收付单")
+    public E10OperationBusinessResponse<EmpArapDocConfirmResponseData> confirm(List<EmpArapDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.arap.doc.data.approve", "Confirm_0001", "data_keys",
+                EmpArapDocConfirmRequest.class, requests, EmpArapDocConfirmResponseData::from);
     }
 
     /** 撤销审核员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.employee.arap.doc.data.disapprove", description = "撤销审核员工应收付单")
-    public E10OperationBusinessResponse<EmpArapDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.arap.doc.data.disapprove", request, EmpArapDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EmpArapDocDisConfirmResponseData> disConfirm(EmpArapDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核员工应收付单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.employee.arap.doc.data.disapprove", description = "撤销审核员工应收付单")
+    public E10OperationBusinessResponse<EmpArapDocDisConfirmResponseData> disConfirm(List<EmpArapDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.employee.arap.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                EmpArapDocDisConfirmRequest.class, requests, EmpArapDocDisConfirmResponseData::from);
     }
 
     /** 删除员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Delete",
             serviceName = "e10.oapi.employee.arap.doc.data.delete", description = "删除员工应收付单")
-    public E10OperationBusinessResponse<EmpArapDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.arap.doc.data.delete", request, EmpArapDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EmpArapDocDeleteResponseData> delete(EmpArapDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除员工应收付单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Delete",
+            serviceName = "e10.oapi.employee.arap.doc.data.delete", description = "删除员工应收付单")
+    public E10OperationBusinessResponse<EmpArapDocDeleteResponseData> delete(List<EmpArapDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.employee.arap.doc.data.delete", "Delete_0001", "data_keys",
+                EmpArapDocDeleteRequest.class, requests, EmpArapDocDeleteResponseData::from);
     }
 
     /** 查询员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class EmpArapDocGateway extends E10Gateway {
     }
 
     /** 读取员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Read",
             serviceName = "e10.oapi.employee.arap.doc.details.data.read.get", description = "读取员工应收付单")
-    public E10OperationBusinessResponse<EmpArapDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.arap.doc.details.data.read.get", request, EmpArapDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EmpArapDocReadResponseData> read(EmpArapDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取员工应收付单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Read",
+            serviceName = "e10.oapi.employee.arap.doc.details.data.read.get", description = "读取员工应收付单")
+    public E10OperationBusinessResponse<EmpArapDocReadResponseData> read(List<EmpArapDocReadRequest> requests) {
+        return executeExchange("e10.oapi.employee.arap.doc.details.data.read.get", "Read_0001", "data_keys",
+                EmpArapDocReadRequest.class, requests, EmpArapDocReadResponseData::from);
     }
 
     /** 作废员工应收付单。分组OAPI_AP；类型OAPI_AP_EMP_ARAP_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Void",
             serviceName = "e10.oapi.employee.arap.doc.data.invalid", description = "作废员工应收付单")
-    public E10OperationBusinessResponse<EmpArapDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.arap.doc.data.invalid", request, EmpArapDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EmpArapDocVoidResponseData> voidOperation(EmpArapDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废员工应收付单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_EMP_ARAP_DOC", operation = "Void",
+            serviceName = "e10.oapi.employee.arap.doc.data.invalid", description = "作废员工应收付单")
+    public E10OperationBusinessResponse<EmpArapDocVoidResponseData> voidOperation(List<EmpArapDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.employee.arap.doc.data.invalid", "Void_0001", "data_keys",
+                EmpArapDocVoidRequest.class, requests, EmpArapDocVoidResponseData::from);
     }
 
 }

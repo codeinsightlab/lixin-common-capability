@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_EMPLOYEE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE")
@@ -27,57 +29,105 @@ public final class EmployeeGateway extends E10Gateway {
     }
 
     /** 创建员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Create",
             serviceName = "e10.oapi.employee.data.create", description = "创建员工基本信息")
-    public E10OperationBusinessResponse<EmployeeContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.employee.data.create", request, EmployeeContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<EmployeeCreateResponseData> create(EmployeeCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建员工基本信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Create",
+            serviceName = "e10.oapi.employee.data.create", description = "创建员工基本信息")
+    public E10OperationBusinessResponse<EmployeeCreateResponseData> create(List<EmployeeCreateRequest> requests) {
+        return executeExchange("e10.oapi.employee.data.create", "Create_0001", "datas",
+                EmployeeCreateRequest.class, requests, EmployeeCreateResponseData::from);
     }
 
     /** 更新员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Update",
             serviceName = "e10.oapi.employee.data.update", description = "更新员工基本信息")
-    public E10OperationBusinessResponse<EmployeeContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.employee.data.update", request, EmployeeContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<EmployeeUpdateResponseData> update(EmployeeUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新员工基本信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Update",
+            serviceName = "e10.oapi.employee.data.update", description = "更新员工基本信息")
+    public E10OperationBusinessResponse<EmployeeUpdateResponseData> update(List<EmployeeUpdateRequest> requests) {
+        return executeExchange("e10.oapi.employee.data.update", "Update_0001", "datas",
+                EmployeeUpdateRequest.class, requests, EmployeeUpdateResponseData::from);
     }
 
     /** 失效员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "UnAvailable",
             serviceName = "e10.oapi.employee.data.unavailable", description = "失效员工基本信息")
-    public E10OperationBusinessResponse<EmployeeContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.data.unavailable", request, EmployeeContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<EmployeeUnAvailableResponseData> unAvailable(EmployeeUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效员工基本信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "UnAvailable",
+            serviceName = "e10.oapi.employee.data.unavailable", description = "失效员工基本信息")
+    public E10OperationBusinessResponse<EmployeeUnAvailableResponseData> unAvailable(List<EmployeeUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.employee.data.unavailable", "UnAvailable_0001", "data_keys",
+                EmployeeUnAvailableRequest.class, requests, EmployeeUnAvailableResponseData::from);
     }
 
     /** 生效员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Available",
             serviceName = "e10.oapi.employee.data.available", description = "生效员工基本信息")
-    public E10OperationBusinessResponse<EmployeeContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.data.available", request, EmployeeContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<EmployeeAvailableResponseData> available(EmployeeAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效员工基本信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Available",
+            serviceName = "e10.oapi.employee.data.available", description = "生效员工基本信息")
+    public E10OperationBusinessResponse<EmployeeAvailableResponseData> available(List<EmployeeAvailableRequest> requests) {
+        return executeExchange("e10.oapi.employee.data.available", "Available_0001", "data_keys",
+                EmployeeAvailableRequest.class, requests, EmployeeAvailableResponseData::from);
     }
 
     /** 删除员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Delete",
             serviceName = "e10.oapi.employee.data.delete", description = "删除员工基本信息")
-    public E10OperationBusinessResponse<EmployeeContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.data.delete", request, EmployeeContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EmployeeDeleteResponseData> delete(EmployeeDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除员工基本信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Delete",
+            serviceName = "e10.oapi.employee.data.delete", description = "删除员工基本信息")
+    public E10OperationBusinessResponse<EmployeeDeleteResponseData> delete(List<EmployeeDeleteRequest> requests) {
+        return executeExchange("e10.oapi.employee.data.delete", "Delete_0001", "data_keys",
+                EmployeeDeleteRequest.class, requests, EmployeeDeleteResponseData::from);
     }
 
     /** 读取员工基本信息。分组OAPI_CMS；类型OAPI_CMS_EMPLOYEE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Read",
             serviceName = "e10.oapi.employee.details.data.read.get", description = "读取员工基本信息")
-    public E10OperationBusinessResponse<EmployeeContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.employee.details.data.read.get", request, EmployeeContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EmployeeReadResponseData> read(EmployeeReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取员工基本信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_EMPLOYEE", operation = "Read",
+            serviceName = "e10.oapi.employee.details.data.read.get", description = "读取员工基本信息")
+    public E10OperationBusinessResponse<EmployeeReadResponseData> read(List<EmployeeReadRequest> requests) {
+        return executeExchange("e10.oapi.employee.details.data.read.get", "Read_0001", "data_keys",
+                EmployeeReadRequest.class, requests, EmployeeReadResponseData::from);
     }
 
 }

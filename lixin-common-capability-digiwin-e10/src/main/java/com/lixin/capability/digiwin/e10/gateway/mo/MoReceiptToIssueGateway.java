@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.mo.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.mo.*;
-import com.lixin.capability.digiwin.e10.contract.mo.*;
 
 /** OAPI_MO_MO_RECEIPT_TO_ISSUE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE")
@@ -27,39 +29,71 @@ public final class MoReceiptToIssueGateway extends E10Gateway {
     }
 
     /** 读取维护入库转领料单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_TO_ISSUE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Read",
             serviceName = "e10.oapi.wo.receipt.to.issue.details.data.read.get", description = "读取维护入库转领料单")
-    public E10OperationBusinessResponse<MoReceiptToIssueContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.receipt.to.issue.details.data.read.get", request, MoReceiptToIssueContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MoReceiptToIssueReadResponseData> read(MoReceiptToIssueReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取维护入库转领料单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Read",
+            serviceName = "e10.oapi.wo.receipt.to.issue.details.data.read.get", description = "读取维护入库转领料单")
+    public E10OperationBusinessResponse<MoReceiptToIssueReadResponseData> read(List<MoReceiptToIssueReadRequest> requests) {
+        return executeExchange("e10.oapi.wo.receipt.to.issue.details.data.read.get", "Read_0001", "data_keys",
+                MoReceiptToIssueReadRequest.class, requests, MoReceiptToIssueReadResponseData::from);
     }
 
     /** 删除维护入库转领料单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_TO_ISSUE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Delete",
             serviceName = "e10.oapi.wo.receipt.to.issue.data.delete", description = "删除维护入库转领料单")
-    public E10OperationBusinessResponse<MoReceiptToIssueContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.receipt.to.issue.data.delete", request, MoReceiptToIssueContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<MoReceiptToIssueDeleteResponseData> delete(MoReceiptToIssueDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除维护入库转领料单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Delete",
+            serviceName = "e10.oapi.wo.receipt.to.issue.data.delete", description = "删除维护入库转领料单")
+    public E10OperationBusinessResponse<MoReceiptToIssueDeleteResponseData> delete(List<MoReceiptToIssueDeleteRequest> requests) {
+        return executeExchange("e10.oapi.wo.receipt.to.issue.data.delete", "Delete_0001", "data_keys",
+                MoReceiptToIssueDeleteRequest.class, requests, MoReceiptToIssueDeleteResponseData::from);
     }
 
     /** 审核维护入库转领料单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_TO_ISSUE；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Confirm",
             serviceName = "e10.oapi.wo.receipt.to.issue.data.approve", description = "审核维护入库转领料单")
-    public E10OperationBusinessResponse<MoReceiptToIssueContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.receipt.to.issue.data.approve", request, MoReceiptToIssueContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<MoReceiptToIssueConfirmResponseData> confirm(MoReceiptToIssueConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核维护入库转领料单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Confirm",
+            serviceName = "e10.oapi.wo.receipt.to.issue.data.approve", description = "审核维护入库转领料单")
+    public E10OperationBusinessResponse<MoReceiptToIssueConfirmResponseData> confirm(List<MoReceiptToIssueConfirmRequest> requests) {
+        return executeExchange("e10.oapi.wo.receipt.to.issue.data.approve", "Confirm_0001", "data_keys",
+                MoReceiptToIssueConfirmRequest.class, requests, MoReceiptToIssueConfirmResponseData::from);
     }
 
     /** 作废维护入库转领料单。分组OAPI_MO；类型OAPI_MO_MO_RECEIPT_TO_ISSUE；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Void",
             serviceName = "e10.oapi.wo.receipt.to.issue.data.invalid", description = "作废维护入库转领料单")
-    public E10OperationBusinessResponse<MoReceiptToIssueContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.wo.receipt.to.issue.data.invalid", request, MoReceiptToIssueContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<MoReceiptToIssueVoidResponseData> voidOperation(MoReceiptToIssueVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废维护入库转领料单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MO_RECEIPT_TO_ISSUE", operation = "Void",
+            serviceName = "e10.oapi.wo.receipt.to.issue.data.invalid", description = "作废维护入库转领料单")
+    public E10OperationBusinessResponse<MoReceiptToIssueVoidResponseData> voidOperation(List<MoReceiptToIssueVoidRequest> requests) {
+        return executeExchange("e10.oapi.wo.receipt.to.issue.data.invalid", "Void_0001", "data_keys",
+                MoReceiptToIssueVoidRequest.class, requests, MoReceiptToIssueVoidResponseData::from);
     }
 
 }

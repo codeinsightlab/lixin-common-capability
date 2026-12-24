@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_ESTIMATE_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC")
@@ -18,30 +20,54 @@ public final class EstimateDocGateway extends E10Gateway {
     public EstimateDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核暂估单。分组OAPI_AP；类型OAPI_AP_ESTIMATE_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Confirm",
             serviceName = "e10.oapi.estimate.doc.data.approve", description = "审核暂估单")
-    public E10OperationBusinessResponse<EstimateDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.estimate.doc.data.approve", request, EstimateDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EstimateDocConfirmResponseData> confirm(EstimateDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核暂估单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.estimate.doc.data.approve", description = "审核暂估单")
+    public E10OperationBusinessResponse<EstimateDocConfirmResponseData> confirm(List<EstimateDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.estimate.doc.data.approve", "Confirm_0001", "data_keys",
+                EstimateDocConfirmRequest.class, requests, EstimateDocConfirmResponseData::from);
     }
 
     /** 撤销审核暂估单。分组OAPI_AP；类型OAPI_AP_ESTIMATE_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.estimate.doc.data.disapprove", description = "撤销审核暂估单")
-    public E10OperationBusinessResponse<EstimateDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.estimate.doc.data.disapprove", request, EstimateDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<EstimateDocDisConfirmResponseData> disConfirm(EstimateDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核暂估单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.estimate.doc.data.disapprove", description = "撤销审核暂估单")
+    public E10OperationBusinessResponse<EstimateDocDisConfirmResponseData> disConfirm(List<EstimateDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.estimate.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                EstimateDocDisConfirmRequest.class, requests, EstimateDocDisConfirmResponseData::from);
     }
 
     /** 删除暂估单。分组OAPI_AP；类型OAPI_AP_ESTIMATE_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Delete",
             serviceName = "e10.oapi.estimate.doc.data.delete", description = "删除暂估单")
-    public E10OperationBusinessResponse<EstimateDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.estimate.doc.data.delete", request, EstimateDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EstimateDocDeleteResponseData> delete(EstimateDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除暂估单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Delete",
+            serviceName = "e10.oapi.estimate.doc.data.delete", description = "删除暂估单")
+    public E10OperationBusinessResponse<EstimateDocDeleteResponseData> delete(List<EstimateDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.estimate.doc.data.delete", "Delete_0001", "data_keys",
+                EstimateDocDeleteRequest.class, requests, EstimateDocDeleteResponseData::from);
     }
 
     /** 查询暂估单。分组OAPI_AP；类型OAPI_AP_ESTIMATE_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class EstimateDocGateway extends E10Gateway {
     }
 
     /** 读取暂估单。分组OAPI_AP；类型OAPI_AP_ESTIMATE_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Read",
             serviceName = "e10.oapi.estimate.doc.details.data.read.get", description = "读取暂估单")
-    public E10OperationBusinessResponse<EstimateDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.estimate.doc.details.data.read.get", request, EstimateDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EstimateDocReadResponseData> read(EstimateDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取暂估单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Read",
+            serviceName = "e10.oapi.estimate.doc.details.data.read.get", description = "读取暂估单")
+    public E10OperationBusinessResponse<EstimateDocReadResponseData> read(List<EstimateDocReadRequest> requests) {
+        return executeExchange("e10.oapi.estimate.doc.details.data.read.get", "Read_0001", "data_keys",
+                EstimateDocReadRequest.class, requests, EstimateDocReadResponseData::from);
     }
 
     /** 作废暂估单。分组OAPI_AP；类型OAPI_AP_ESTIMATE_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Void",
             serviceName = "e10.oapi.estimate.doc.data.invalid", description = "作废暂估单")
-    public E10OperationBusinessResponse<EstimateDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.estimate.doc.data.invalid", request, EstimateDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EstimateDocVoidResponseData> voidOperation(EstimateDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废暂估单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_ESTIMATE_DOC", operation = "Void",
+            serviceName = "e10.oapi.estimate.doc.data.invalid", description = "作废暂估单")
+    public E10OperationBusinessResponse<EstimateDocVoidResponseData> voidOperation(List<EstimateDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.estimate.doc.data.invalid", "Void_0001", "data_keys",
+                EstimateDocVoidRequest.class, requests, EstimateDocVoidResponseData::from);
     }
 
 }

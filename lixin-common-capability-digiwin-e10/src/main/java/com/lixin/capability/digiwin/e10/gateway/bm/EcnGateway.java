@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.bm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.bm.*;
-import com.lixin.capability.digiwin.e10.contract.bm.*;
 
 /** OAPI_BM_ECN服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_BM", type = "OAPI_BM_ECN")
@@ -18,12 +20,20 @@ public final class EcnGateway extends E10Gateway {
     public EcnGateway(E10OapiClient client) { super(client, "OAPI_BM"); }
 
     /** 删除工程变更信息。分组OAPI_BM；类型OAPI_BM_ECN；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Delete",
             serviceName = "e10.oapi.ecn.data.delete", description = "删除工程变更信息")
-    public E10OperationBusinessResponse<EcnContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecn.data.delete", request, EcnContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<EcnDeleteResponseData> delete(EcnDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除工程变更信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Delete",
+            serviceName = "e10.oapi.ecn.data.delete", description = "删除工程变更信息")
+    public E10OperationBusinessResponse<EcnDeleteResponseData> delete(List<EcnDeleteRequest> requests) {
+        return executeExchange("e10.oapi.ecn.data.delete", "Delete_0001", "data_keys",
+                EcnDeleteRequest.class, requests, EcnDeleteResponseData::from);
     }
 
     /** 查询工程变更信息。分组OAPI_BM；类型OAPI_BM_ECN；操作Query。
@@ -36,39 +46,71 @@ public final class EcnGateway extends E10Gateway {
     }
 
     /** 读取工程变更信息。分组OAPI_BM；类型OAPI_BM_ECN；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Read",
             serviceName = "e10.oapi.ecn.details.data.read.get", description = "读取工程变更信息")
-    public E10OperationBusinessResponse<EcnContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecn.details.data.read.get", request, EcnContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<EcnReadResponseData> read(EcnReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工程变更信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Read",
+            serviceName = "e10.oapi.ecn.details.data.read.get", description = "读取工程变更信息")
+    public E10OperationBusinessResponse<EcnReadResponseData> read(List<EcnReadRequest> requests) {
+        return executeExchange("e10.oapi.ecn.details.data.read.get", "Read_0001", "data_keys",
+                EcnReadRequest.class, requests, EcnReadResponseData::from);
     }
 
     /** 审核工程变更信息。分组OAPI_BM；类型OAPI_BM_ECN；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Confirm",
             serviceName = "e10.oapi.ecn.data.approve", description = "审核工程变更信息")
-    public E10OperationBusinessResponse<EcnContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecn.data.approve", request, EcnContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<EcnConfirmResponseData> confirm(EcnConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核工程变更信息。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Confirm",
+            serviceName = "e10.oapi.ecn.data.approve", description = "审核工程变更信息")
+    public E10OperationBusinessResponse<EcnConfirmResponseData> confirm(List<EcnConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ecn.data.approve", "Confirm_0001", "data_keys",
+                EcnConfirmRequest.class, requests, EcnConfirmResponseData::from);
     }
 
     /** 作废工程变更信息。分组OAPI_BM；类型OAPI_BM_ECN；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Void",
             serviceName = "e10.oapi.ecn.data.invalid", description = "作废工程变更信息")
-    public E10OperationBusinessResponse<EcnContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ecn.data.invalid", request, EcnContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<EcnVoidResponseData> voidOperation(EcnVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废工程变更信息。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Void",
+            serviceName = "e10.oapi.ecn.data.invalid", description = "作废工程变更信息")
+    public E10OperationBusinessResponse<EcnVoidResponseData> voidOperation(List<EcnVoidRequest> requests) {
+        return executeExchange("e10.oapi.ecn.data.invalid", "Void_0001", "data_keys",
+                EcnVoidRequest.class, requests, EcnVoidResponseData::from);
     }
 
     /** 创建工程变更信息。分组OAPI_BM；类型OAPI_BM_ECN；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Create",
             serviceName = "e10.oapi.ecn.data.create", description = "创建工程变更信息")
-    public E10OperationBusinessResponse<EcnContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.ecn.data.create", request, EcnContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<EcnCreateResponseData> create(EcnCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建工程变更信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_ECN", operation = "Create",
+            serviceName = "e10.oapi.ecn.data.create", description = "创建工程变更信息")
+    public E10OperationBusinessResponse<EcnCreateResponseData> create(List<EcnCreateRequest> requests) {
+        return executeExchange("e10.oapi.ecn.data.create", "Create_0001", "datas",
+                EcnCreateRequest.class, requests, EcnCreateResponseData::from);
     }
 
 }

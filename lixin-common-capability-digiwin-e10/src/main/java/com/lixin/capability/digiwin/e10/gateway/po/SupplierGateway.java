@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_SUPPLIER服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER")
@@ -27,66 +29,122 @@ public final class SupplierGateway extends E10Gateway {
     }
 
     /** 读取供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Read",
             serviceName = "e10.oapi.supplier.details.data.read.get", description = "读取供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.details.data.read.get", request, SupplierContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SupplierReadResponseData> read(SupplierReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取供应商通用信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Read",
+            serviceName = "e10.oapi.supplier.details.data.read.get", description = "读取供应商通用信息")
+    public E10OperationBusinessResponse<SupplierReadResponseData> read(List<SupplierReadRequest> requests) {
+        return executeExchange("e10.oapi.supplier.details.data.read.get", "Read_0001", "data_keys",
+                SupplierReadRequest.class, requests, SupplierReadResponseData::from);
     }
 
     /** 更新供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Update",
             serviceName = "e10.oapi.supplier.data.update", description = "更新供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.supplier.data.update", request, SupplierContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<SupplierUpdateResponseData> update(SupplierUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新供应商通用信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Update",
+            serviceName = "e10.oapi.supplier.data.update", description = "更新供应商通用信息")
+    public E10OperationBusinessResponse<SupplierUpdateResponseData> update(List<SupplierUpdateRequest> requests) {
+        return executeExchange("e10.oapi.supplier.data.update", "Update_0001", "datas",
+                SupplierUpdateRequest.class, requests, SupplierUpdateResponseData::from);
     }
 
     /** 创建供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Create",
             serviceName = "e10.oapi.supplier.data.create", description = "创建供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.supplier.data.create", request, SupplierContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<SupplierCreateResponseData> create(SupplierCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建供应商通用信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Create",
+            serviceName = "e10.oapi.supplier.data.create", description = "创建供应商通用信息")
+    public E10OperationBusinessResponse<SupplierCreateResponseData> create(List<SupplierCreateRequest> requests) {
+        return executeExchange("e10.oapi.supplier.data.create", "Create_0001", "datas",
+                SupplierCreateRequest.class, requests, SupplierCreateResponseData::from);
     }
 
     /** 删除供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Delete",
             serviceName = "e10.oapi.supplier.data.delete", description = "删除供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.data.delete", request, SupplierContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SupplierDeleteResponseData> delete(SupplierDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除供应商通用信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "Delete",
+            serviceName = "e10.oapi.supplier.data.delete", description = "删除供应商通用信息")
+    public E10OperationBusinessResponse<SupplierDeleteResponseData> delete(List<SupplierDeleteRequest> requests) {
+        return executeExchange("e10.oapi.supplier.data.delete", "Delete_0001", "data_keys",
+                SupplierDeleteRequest.class, requests, SupplierDeleteResponseData::from);
     }
 
     /** 确认核准供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作ReqApproval。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。 项目 ReqApproval_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqApproval",
             serviceName = "e10.oapi.supplier.data.approval", description = "确认核准供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.ReqApprovalResponseData> reqApproval(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.data.approval", request, SupplierContract.ReqApprovalResponseData::from);
+    public E10OperationBusinessResponse<SupplierReqApprovalResponseData> reqApproval(SupplierReqApprovalRequest request) {
+        return reqApproval(Collections.singletonList(request));
+    }
+
+    /** 批量确认核准供应商通用信息。项目 ReqApproval_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqApproval",
+            serviceName = "e10.oapi.supplier.data.approval", description = "确认核准供应商通用信息")
+    public E10OperationBusinessResponse<SupplierReqApprovalResponseData> reqApproval(List<SupplierReqApprovalRequest> requests) {
+        return executeExchange("e10.oapi.supplier.data.approval", "ReqApproval_0001", "data_keys",
+                SupplierReqApprovalRequest.class, requests, SupplierReqApprovalResponseData::from);
     }
 
     /** 确认未核准供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作ReqUnApproval。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 ReqUnApproval_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqUnApproval",
             serviceName = "e10.oapi.supplier.data.unapproval", description = "确认未核准供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.ReqUnApprovalResponseData> reqUnApproval(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.data.unapproval", request, SupplierContract.ReqUnApprovalResponseData::from);
+    public E10OperationBusinessResponse<SupplierReqUnApprovalResponseData> reqUnApproval(SupplierReqUnApprovalRequest request) {
+        return reqUnApproval(Collections.singletonList(request));
+    }
+
+    /** 批量确认未核准供应商通用信息。项目 ReqUnApproval_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqUnApproval",
+            serviceName = "e10.oapi.supplier.data.unapproval", description = "确认未核准供应商通用信息")
+    public E10OperationBusinessResponse<SupplierReqUnApprovalResponseData> reqUnApproval(List<SupplierReqUnApprovalRequest> requests) {
+        return executeExchange("e10.oapi.supplier.data.unapproval", "ReqUnApproval_0001", "data_keys",
+                SupplierReqUnApprovalRequest.class, requests, SupplierReqUnApprovalResponseData::from);
     }
 
     /** 确认不准交易供应商通用信息。分组OAPI_PO；类型OAPI_PO_SUPPLIER；操作ReqVoid。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 ReqVoid_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqVoid",
             serviceName = "e10.oapi.supplier.data.void", description = "确认不准交易供应商通用信息")
-    public E10OperationBusinessResponse<SupplierContract.ReqVoidResponseData> reqVoid(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.supplier.data.void", request, SupplierContract.ReqVoidResponseData::from);
+    public E10OperationBusinessResponse<SupplierReqVoidResponseData> reqVoid(SupplierReqVoidRequest request) {
+        return reqVoid(Collections.singletonList(request));
+    }
+
+    /** 批量确认不准交易供应商通用信息。项目 ReqVoid_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_SUPPLIER", operation = "ReqVoid",
+            serviceName = "e10.oapi.supplier.data.void", description = "确认不准交易供应商通用信息")
+    public E10OperationBusinessResponse<SupplierReqVoidResponseData> reqVoid(List<SupplierReqVoidRequest> requests) {
+        return executeExchange("e10.oapi.supplier.data.void", "ReqVoid_0001", "data_keys",
+                SupplierReqVoidRequest.class, requests, SupplierReqVoidResponseData::from);
     }
 
 }

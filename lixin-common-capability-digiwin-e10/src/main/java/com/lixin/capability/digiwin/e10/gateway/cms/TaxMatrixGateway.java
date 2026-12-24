@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_TAX_MATRIX服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX")
@@ -27,30 +29,54 @@ public final class TaxMatrixGateway extends E10Gateway {
     }
 
     /** 生效税分类矩阵。分组OAPI_CMS；类型OAPI_CMS_TAX_MATRIX；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX", operation = "Available",
             serviceName = "e10.oapi.tax.matrix.data.available", description = "生效税分类矩阵")
-    public E10OperationBusinessResponse<TaxMatrixContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.tax.matrix.data.available", request, TaxMatrixContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<TaxMatrixAvailableResponseData> available(TaxMatrixAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效税分类矩阵。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX", operation = "Available",
+            serviceName = "e10.oapi.tax.matrix.data.available", description = "生效税分类矩阵")
+    public E10OperationBusinessResponse<TaxMatrixAvailableResponseData> available(List<TaxMatrixAvailableRequest> requests) {
+        return executeExchange("e10.oapi.tax.matrix.data.available", "Available_0001", "data_keys",
+                TaxMatrixAvailableRequest.class, requests, TaxMatrixAvailableResponseData::from);
     }
 
     /** 失效税分类矩阵。分组OAPI_CMS；类型OAPI_CMS_TAX_MATRIX；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX", operation = "UnAvailable",
             serviceName = "e10.oapi.tax.matrix.data.unavailable", description = "失效税分类矩阵")
-    public E10OperationBusinessResponse<TaxMatrixContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.tax.matrix.data.unavailable", request, TaxMatrixContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<TaxMatrixUnAvailableResponseData> unAvailable(TaxMatrixUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效税分类矩阵。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX", operation = "UnAvailable",
+            serviceName = "e10.oapi.tax.matrix.data.unavailable", description = "失效税分类矩阵")
+    public E10OperationBusinessResponse<TaxMatrixUnAvailableResponseData> unAvailable(List<TaxMatrixUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.tax.matrix.data.unavailable", "UnAvailable_0001", "data_keys",
+                TaxMatrixUnAvailableRequest.class, requests, TaxMatrixUnAvailableResponseData::from);
     }
 
     /** 删除税分类矩阵。分组OAPI_CMS；类型OAPI_CMS_TAX_MATRIX；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX", operation = "Delete",
             serviceName = "e10.oapi.tax.matrix.data.delete", description = "删除税分类矩阵")
-    public E10OperationBusinessResponse<TaxMatrixContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.tax.matrix.data.delete", request, TaxMatrixContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<TaxMatrixDeleteResponseData> delete(TaxMatrixDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除税分类矩阵。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_TAX_MATRIX", operation = "Delete",
+            serviceName = "e10.oapi.tax.matrix.data.delete", description = "删除税分类矩阵")
+    public E10OperationBusinessResponse<TaxMatrixDeleteResponseData> delete(List<TaxMatrixDeleteRequest> requests) {
+        return executeExchange("e10.oapi.tax.matrix.data.delete", "Delete_0001", "data_keys",
+                TaxMatrixDeleteRequest.class, requests, TaxMatrixDeleteResponseData::from);
     }
 
 }

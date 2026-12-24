@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_MO_ISSUE_RECEIPT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_MO_ISSUE_RECEIPT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class IssueReceiptQueryRow extends E10ObservedRecord {
@@ -37,126 +37,6 @@ public final class IssueReceiptQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final String remark;
     /** 审核；外部字段approve_status。 */
     @JsonProperty("approve_status") private final String approveStatus;
-    /** 领料工单_工单；外部字段issue_receipt_mo_mo_id_doc_no。 */
-    @JsonProperty("issue_receipt_mo_mo_id_doc_no") private final JsonNode issueReceiptMoMoIdDocNo;
-    /** 领料工单_领料工单产品品号；外部字段item_code。 */
-    @JsonProperty("item_code") private final JsonNode itemCode;
-    /** 领料工单_领料工单产品品名；外部字段item_description。 */
-    @JsonProperty("item_description") private final JsonNode itemDescription;
-    /** 领料工单_产品规格；外部字段item_specification。 */
-    @JsonProperty("item_specification") private final JsonNode itemSpecification;
-    /** 领料工单_领料工单产品特征码；外部字段item_feature_code。 */
-    @JsonProperty("item_feature_code") private final JsonNode itemFeatureCode;
-    /** 领料工单_领料工单特征码规格；外部字段issue_receipt_mo_mo_id_item_feature_id_item_specification。 */
-    @JsonProperty("issue_receipt_mo_mo_id_item_feature_id_item_specification") private final JsonNode issueReceiptMoMoIdItemFeatureIdItemSpecification;
-    /** 领料工单图号；外部字段drawing_no。 */
-    @JsonProperty("drawing_no") private final JsonNode drawingNo;
-    /** 领料工单_领料对象类型；外部字段rtk。 */
-    @JsonProperty("rtk") private final JsonNode rtk;
-    /** 领料工单领料对象编号；外部字段issue_destination_code。 */
-    @JsonProperty("issue_destination_code") private final JsonNode issueDestinationCode;
-    /** 领料工单领料对象名称；外部字段issue_destination_name。 */
-    @JsonProperty("issue_destination_name") private final JsonNode issueDestinationName;
-    /** 领料工单_领料方式；外部字段issue_mode。 */
-    @JsonProperty("issue_mode") private final JsonNode issueMode;
-    /** 领料工单_领料套数；外部字段issue_receipt_sets。 */
-    @JsonProperty("issue_receipt_sets") private final BigDecimal issueReceiptSets;
-    /** 领料工单_领料码；外部字段issue_type。 */
-    @JsonProperty("issue_type") private final JsonNode issueType;
-    /** 领料工单_备注；外部字段issue_receipt_mo_remark。 */
-    @JsonProperty("issue_receipt_mo_remark") private final JsonNode issueReceiptMoRemark;
-    /** 领料出库明细_序号；外部字段sequencenumber。 */
-    @JsonProperty("sequencenumber") private final BigInteger sequencenumber;
-    /** 领料出库明细_类别；外部字段source_type。 */
-    @JsonProperty("source_type") private final JsonNode sourceType;
-    /** 领料出库明细_工单单号；外部字段issue_receipt_d_mo_id_doc_no。 */
-    @JsonProperty("issue_receipt_d_mo_id_doc_no") private final JsonNode issueReceiptDMoIdDocNo;
-    /** 领料出库明细_材料品号；外部字段issue_receipt_d_item_id_item_code。 */
-    @JsonProperty("issue_receipt_d_item_id_item_code") private final JsonNode issueReceiptDItemIdItemCode;
-    /** 领料出库明细_材料品名；外部字段issue_receipt_d_item_description。 */
-    @JsonProperty("issue_receipt_d_item_description") private final JsonNode issueReceiptDItemDescription;
-    /** 领料出库明细_规格；外部字段issue_receipt_d_item_specification。 */
-    @JsonProperty("issue_receipt_d_item_specification") private final JsonNode issueReceiptDItemSpecification;
-    /** 领料出库明细_特征码；外部字段issue_receipt_d_item_feature_id_item_feature_code。 */
-    @JsonProperty("issue_receipt_d_item_feature_id_item_feature_code") private final JsonNode issueReceiptDItemFeatureIdItemFeatureCode;
-    /** 领料出库明细_特征码规格；外部字段issue_receipt_d_item_feature_id_item_specification。 */
-    @JsonProperty("issue_receipt_d_item_feature_id_item_specification") private final JsonNode issueReceiptDItemFeatureIdItemSpecification;
-    /** 领料出库明细_工程码；外部字段e_code。 */
-    @JsonProperty("e_code") private final JsonNode eCode;
-    /** 单身图号；外部字段drawing_no_d。 */
-    @JsonProperty("drawing_no_d") private final JsonNode drawingNoD;
-    /** 单身_需领用量；外部字段required_qty。 */
-    @JsonProperty("required_qty") private final BigDecimal requiredQty;
-    /** 单身未领用量；外部字段notissued_qty。 */
-    @JsonProperty("notissued_qty") private final BigDecimal notissuedQty;
-    /** 领料出库明细_领料业务数量；外部字段issue_receipt_qty。 */
-    @JsonProperty("issue_receipt_qty") private final BigDecimal issueReceiptQty;
-    /** 领料出库明细_业务单位编号；外部字段unit_code。 */
-    @JsonProperty("unit_code") private final JsonNode unitCode;
-    /** 领料出库明细_业务单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 领料出库明细_领料第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 单身_第二单位编号；外部字段issue_receipt_d_item_id_second_unit_id_unit_code。 */
-    @JsonProperty("issue_receipt_d_item_id_second_unit_id_unit_code") private final JsonNode issueReceiptDItemIdSecondUnitIdUnitCode;
-    /** 领料出库明细_第二单位名称；外部字段issue_receipt_d_item_id_second_unit_id_unit_name。 */
-    @JsonProperty("issue_receipt_d_item_id_second_unit_id_unit_name") private final JsonNode issueReceiptDItemIdSecondUnitIdUnitName;
-    /** 领料出库明细_库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
-    /** 领料出库明细_库存单位编号；外部字段issue_receipt_d_item_id_stock_unit_id_unit_code。 */
-    @JsonProperty("issue_receipt_d_item_id_stock_unit_id_unit_code") private final JsonNode issueReceiptDItemIdStockUnitIdUnitCode;
-    /** 领料出库明细_库存单位名称；外部字段issue_receipt_d_item_id_stock_unit_id_unit_name。 */
-    @JsonProperty("issue_receipt_d_item_id_stock_unit_id_unit_name") private final JsonNode issueReceiptDItemIdStockUnitIdUnitName;
-    /** 领料出库明细_领料说明；外部字段issue_comment。 */
-    @JsonProperty("issue_comment") private final JsonNode issueComment;
-    /** 领料出库明细_供料方式；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
-    /** 领料出库明细_取替代方式；外部字段replace_item。 */
-    @JsonProperty("replace_item") private final JsonNode replaceItem;
-    /** 领料出库明细_工艺编号；外部字段operation_code。 */
-    @JsonProperty("operation_code") private final JsonNode operationCode;
-    /** 领料出库明细_工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
-    /** 领料出库明细_仓库编号；外部字段warehouse_code。 */
-    @JsonProperty("warehouse_code") private final JsonNode warehouseCode;
-    /** 领料出库明细_仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
-    /** 领料出库明细_库位编号；外部字段bin_code。 */
-    @JsonProperty("bin_code") private final JsonNode binCode;
-    /** 领料出库明细_库位名称；外部字段bin_name。 */
-    @JsonProperty("bin_name") private final JsonNode binName;
-    /** 领料出库明细_批号；外部字段lot_code。 */
-    @JsonProperty("lot_code") private final JsonNode lotCode;
-    /** 领料出库明细_批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
-    /** 领料出库明细_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 领料出库明细_有效截止日期；外部字段ineffective_date。 */
-    @JsonProperty("ineffective_date") private final JsonNode ineffectiveDate;
-    /** 领料出库明细_检核码；外部字段bc_check_status。 */
-    @JsonProperty("bc_check_status") private final JsonNode bcCheckStatus;
-    /** 领料出库明细_产品品名；外部字段issue_receipt_d_mo_id_item_description。 */
-    @JsonProperty("issue_receipt_d_mo_id_item_description") private final JsonNode issueReceiptDMoIdItemDescription;
-    /** 领料出库明细_产品规格；外部字段issue_receipt_d_mo_id_item_specification。 */
-    @JsonProperty("issue_receipt_d_mo_id_item_specification") private final JsonNode issueReceiptDMoIdItemSpecification;
-    /** 领料出库明细_产品品号；外部字段issue_receipt_d_mo_id_item_id_item_code。 */
-    @JsonProperty("issue_receipt_d_mo_id_item_id_item_code") private final JsonNode issueReceiptDMoIdItemIdItemCode;
-    /** 领料出库明细_产品特征码；外部字段issue_receipt_d_mo_id_item_feature_id_item_feature_code。 */
-    @JsonProperty("issue_receipt_d_mo_id_item_feature_id_item_feature_code") private final JsonNode issueReceiptDMoIdItemFeatureIdItemFeatureCode;
-    /** 领料出库明细_产品特征码规格；外部字段issue_receipt_d_mo_id_item_feature_id_item_specification。 */
-    @JsonProperty("issue_receipt_d_mo_id_item_feature_id_item_specification") private final JsonNode issueReceiptDMoIdItemFeatureIdItemSpecification;
-    /** 单身产品图号；外部字段item_id_drawing_no。 */
-    @JsonProperty("item_id_drawing_no") private final JsonNode itemIdDrawingNo;
-    /** 领料出库明细_备注；外部字段issue_receipt_d_remark。 */
-    @JsonProperty("issue_receipt_d_remark") private final JsonNode issueReceiptDRemark;
-    /** 领料出库明细_项目编号；外部字段project_code。 */
-    @JsonProperty("project_code") private final JsonNode projectCode;
-    /** 领料出库明细_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
-    /** 领料出库明细_工序；外部字段operation_seq。 */
-    @JsonProperty("operation_seq") private final JsonNode operationSeq;
-    /** 领料工单_工序；外部字段operation_seq1。 */
-    @JsonProperty("operation_seq1") private final JsonNode operationSeq1;
     /** 领料日期；外部字段picking_return_date。 */
     @JsonProperty("picking_return_date") private final String pickingReturnDate;
     /** 单据性质码；外部字段doc_category。 */
@@ -185,8 +65,6 @@ public final class IssueReceiptQueryRow extends E10ObservedRecord {
     @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
-    /** 领料库存数量；外部字段inventory_unit_qty。 */
-    @JsonProperty("inventory_unit_qty") private final BigDecimal inventoryUnitQty;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 限用仓库编号；外部字段limit_warehouse_no。 */
@@ -217,66 +95,6 @@ public final class IssueReceiptQueryRow extends E10ObservedRecord {
         sourceNo = text("source_no");
         remark = text("remark");
         approveStatus = text("approve_status");
-        issueReceiptMoMoIdDocNo = value("issue_receipt_mo_mo_id_doc_no");
-        itemCode = value("item_code");
-        itemDescription = value("item_description");
-        itemSpecification = value("item_specification");
-        itemFeatureCode = value("item_feature_code");
-        issueReceiptMoMoIdItemFeatureIdItemSpecification = value("issue_receipt_mo_mo_id_item_feature_id_item_specification");
-        drawingNo = value("drawing_no");
-        rtk = value("rtk");
-        issueDestinationCode = value("issue_destination_code");
-        issueDestinationName = value("issue_destination_name");
-        issueMode = value("issue_mode");
-        issueReceiptSets = decimal("issue_receipt_sets");
-        issueType = value("issue_type");
-        issueReceiptMoRemark = value("issue_receipt_mo_remark");
-        sequencenumber = integer("sequencenumber");
-        sourceType = value("source_type");
-        issueReceiptDMoIdDocNo = value("issue_receipt_d_mo_id_doc_no");
-        issueReceiptDItemIdItemCode = value("issue_receipt_d_item_id_item_code");
-        issueReceiptDItemDescription = value("issue_receipt_d_item_description");
-        issueReceiptDItemSpecification = value("issue_receipt_d_item_specification");
-        issueReceiptDItemFeatureIdItemFeatureCode = value("issue_receipt_d_item_feature_id_item_feature_code");
-        issueReceiptDItemFeatureIdItemSpecification = value("issue_receipt_d_item_feature_id_item_specification");
-        eCode = value("e_code");
-        drawingNoD = value("drawing_no_d");
-        requiredQty = decimal("required_qty");
-        notissuedQty = decimal("notissued_qty");
-        issueReceiptQty = decimal("issue_receipt_qty");
-        unitCode = value("unit_code");
-        unitName = value("unit_name");
-        secondQty = decimal("second_qty");
-        issueReceiptDItemIdSecondUnitIdUnitCode = value("issue_receipt_d_item_id_second_unit_id_unit_code");
-        issueReceiptDItemIdSecondUnitIdUnitName = value("issue_receipt_d_item_id_second_unit_id_unit_name");
-        inventoryQty = decimal("inventory_qty");
-        issueReceiptDItemIdStockUnitIdUnitCode = value("issue_receipt_d_item_id_stock_unit_id_unit_code");
-        issueReceiptDItemIdStockUnitIdUnitName = value("issue_receipt_d_item_id_stock_unit_id_unit_name");
-        issueComment = value("issue_comment");
-        itemType = value("item_type");
-        replaceItem = value("replace_item");
-        operationCode = value("operation_code");
-        operationName = value("operation_name");
-        warehouseCode = value("warehouse_code");
-        warehouseName = value("warehouse_name");
-        binCode = value("bin_code");
-        binName = value("bin_name");
-        lotCode = value("lot_code");
-        lotDescription = value("lot_description");
-        effectiveDate = value("effective_date");
-        ineffectiveDate = value("ineffective_date");
-        bcCheckStatus = value("bc_check_status");
-        issueReceiptDMoIdItemDescription = value("issue_receipt_d_mo_id_item_description");
-        issueReceiptDMoIdItemSpecification = value("issue_receipt_d_mo_id_item_specification");
-        issueReceiptDMoIdItemIdItemCode = value("issue_receipt_d_mo_id_item_id_item_code");
-        issueReceiptDMoIdItemFeatureIdItemFeatureCode = value("issue_receipt_d_mo_id_item_feature_id_item_feature_code");
-        issueReceiptDMoIdItemFeatureIdItemSpecification = value("issue_receipt_d_mo_id_item_feature_id_item_specification");
-        itemIdDrawingNo = value("item_id_drawing_no");
-        issueReceiptDRemark = value("issue_receipt_d_remark");
-        projectCode = value("project_code");
-        projectName = value("project_name");
-        operationSeq = value("operation_seq");
-        operationSeq1 = value("operation_seq1");
         pickingReturnDate = text("picking_return_date");
         docCategory = text("doc_category");
         approverNo = text("approver_no");
@@ -291,7 +109,6 @@ public final class IssueReceiptQueryRow extends E10ObservedRecord {
         modifyUserNo = text("modify_user_no");
         modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        inventoryUnitQty = decimal("inventory_unit_qty");
         docTypeNo = text("doc_type_no");
         limitWarehouseNo = text("limit_warehouse_no");
         type = text("type");
@@ -344,186 +161,6 @@ public final class IssueReceiptQueryRow extends E10ObservedRecord {
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveStatus() { return approveStatus; }
 
-    /** 读取领料工单_工单（issue_receipt_mo_mo_id_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptMoMoIdDocNo() { return issueReceiptMoMoIdDocNo.deepCopy(); }
-
-    /** 读取领料工单_领料工单产品品号（item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemCode() { return itemCode.deepCopy(); }
-
-    /** 读取领料工单_领料工单产品品名（item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDescription() { return itemDescription.deepCopy(); }
-
-    /** 读取领料工单_产品规格（item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecification() { return itemSpecification.deepCopy(); }
-
-    /** 读取领料工单_领料工单产品特征码（item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureCode() { return itemFeatureCode.deepCopy(); }
-
-    /** 读取领料工单_领料工单特征码规格（issue_receipt_mo_mo_id_item_feature_id_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptMoMoIdItemFeatureIdItemSpecification() { return issueReceiptMoMoIdItemFeatureIdItemSpecification.deepCopy(); }
-
-    /** 读取领料工单图号（drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNo() { return drawingNo.deepCopy(); }
-
-    /** 读取领料工单_领料对象类型（rtk）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRtk() { return rtk.deepCopy(); }
-
-    /** 读取领料工单领料对象编号（issue_destination_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueDestinationCode() { return issueDestinationCode.deepCopy(); }
-
-    /** 读取领料工单领料对象名称（issue_destination_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueDestinationName() { return issueDestinationName.deepCopy(); }
-
-    /** 读取领料工单_领料方式（issue_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueMode() { return issueMode.deepCopy(); }
-
-    /** 读取领料工单_领料套数（issue_receipt_sets）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIssueReceiptSets() { return issueReceiptSets; }
-
-    /** 读取领料工单_领料码（issue_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueType() { return issueType.deepCopy(); }
-
-    /** 读取领料工单_备注（issue_receipt_mo_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptMoRemark() { return issueReceiptMoRemark.deepCopy(); }
-
-    /** 读取领料出库明细_序号（sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber() { return sequencenumber; }
-
-    /** 读取领料出库明细_类别（source_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceType() { return sourceType.deepCopy(); }
-
-    /** 读取领料出库明细_工单单号（issue_receipt_d_mo_id_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDMoIdDocNo() { return issueReceiptDMoIdDocNo.deepCopy(); }
-
-    /** 读取领料出库明细_材料品号（issue_receipt_d_item_id_item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemIdItemCode() { return issueReceiptDItemIdItemCode.deepCopy(); }
-
-    /** 读取领料出库明细_材料品名（issue_receipt_d_item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemDescription() { return issueReceiptDItemDescription.deepCopy(); }
-
-    /** 读取领料出库明细_规格（issue_receipt_d_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemSpecification() { return issueReceiptDItemSpecification.deepCopy(); }
-
-    /** 读取领料出库明细_特征码（issue_receipt_d_item_feature_id_item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemFeatureIdItemFeatureCode() { return issueReceiptDItemFeatureIdItemFeatureCode.deepCopy(); }
-
-    /** 读取领料出库明细_特征码规格（issue_receipt_d_item_feature_id_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemFeatureIdItemSpecification() { return issueReceiptDItemFeatureIdItemSpecification.deepCopy(); }
-
-    /** 读取领料出库明细_工程码（e_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getECode() { return eCode.deepCopy(); }
-
-    /** 读取单身图号（drawing_no_d）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNoD() { return drawingNoD.deepCopy(); }
-
-    /** 读取单身_需领用量（required_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRequiredQty() { return requiredQty; }
-
-    /** 读取单身未领用量（notissued_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getNotissuedQty() { return notissuedQty; }
-
-    /** 读取领料出库明细_领料业务数量（issue_receipt_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIssueReceiptQty() { return issueReceiptQty; }
-
-    /** 读取领料出库明细_业务单位编号（unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode() { return unitCode.deepCopy(); }
-
-    /** 读取领料出库明细_业务单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取领料出库明细_领料第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取单身_第二单位编号（issue_receipt_d_item_id_second_unit_id_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemIdSecondUnitIdUnitCode() { return issueReceiptDItemIdSecondUnitIdUnitCode.deepCopy(); }
-
-    /** 读取领料出库明细_第二单位名称（issue_receipt_d_item_id_second_unit_id_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemIdSecondUnitIdUnitName() { return issueReceiptDItemIdSecondUnitIdUnitName.deepCopy(); }
-
-    /** 读取领料出库明细_库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryQty() { return inventoryQty; }
-
-    /** 读取领料出库明细_库存单位编号（issue_receipt_d_item_id_stock_unit_id_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemIdStockUnitIdUnitCode() { return issueReceiptDItemIdStockUnitIdUnitCode.deepCopy(); }
-
-    /** 读取领料出库明细_库存单位名称（issue_receipt_d_item_id_stock_unit_id_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDItemIdStockUnitIdUnitName() { return issueReceiptDItemIdStockUnitIdUnitName.deepCopy(); }
-
-    /** 读取领料出库明细_领料说明（issue_comment）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueComment() { return issueComment.deepCopy(); }
-
-    /** 读取领料出库明细_供料方式（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
-
-    /** 读取领料出库明细_取替代方式（replace_item）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReplaceItem() { return replaceItem.deepCopy(); }
-
-    /** 读取领料出库明细_工艺编号（operation_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationCode() { return operationCode.deepCopy(); }
-
-    /** 读取领料出库明细_工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
-
-    /** 读取领料出库明细_仓库编号（warehouse_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseCode() { return warehouseCode.deepCopy(); }
-
-    /** 读取领料出库明细_仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
-
-    /** 读取领料出库明细_库位编号（bin_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBinCode() { return binCode.deepCopy(); }
-
-    /** 读取领料出库明细_库位名称（bin_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBinName() { return binName.deepCopy(); }
-
-    /** 读取领料出库明细_批号（lot_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotCode() { return lotCode.deepCopy(); }
-
-    /** 读取领料出库明细_批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
-
-    /** 读取领料出库明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取领料出库明细_有效截止日期（ineffective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIneffectiveDate() { return ineffectiveDate.deepCopy(); }
-
-    /** 读取领料出库明细_检核码（bc_check_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBcCheckStatus() { return bcCheckStatus.deepCopy(); }
-
-    /** 读取领料出库明细_产品品名（issue_receipt_d_mo_id_item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDMoIdItemDescription() { return issueReceiptDMoIdItemDescription.deepCopy(); }
-
-    /** 读取领料出库明细_产品规格（issue_receipt_d_mo_id_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDMoIdItemSpecification() { return issueReceiptDMoIdItemSpecification.deepCopy(); }
-
-    /** 读取领料出库明细_产品品号（issue_receipt_d_mo_id_item_id_item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDMoIdItemIdItemCode() { return issueReceiptDMoIdItemIdItemCode.deepCopy(); }
-
-    /** 读取领料出库明细_产品特征码（issue_receipt_d_mo_id_item_feature_id_item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDMoIdItemFeatureIdItemFeatureCode() { return issueReceiptDMoIdItemFeatureIdItemFeatureCode.deepCopy(); }
-
-    /** 读取领料出库明细_产品特征码规格（issue_receipt_d_mo_id_item_feature_id_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDMoIdItemFeatureIdItemSpecification() { return issueReceiptDMoIdItemFeatureIdItemSpecification.deepCopy(); }
-
-    /** 读取单身产品图号（item_id_drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemIdDrawingNo() { return itemIdDrawingNo.deepCopy(); }
-
-    /** 读取领料出库明细_备注（issue_receipt_d_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueReceiptDRemark() { return issueReceiptDRemark.deepCopy(); }
-
-    /** 读取领料出库明细_项目编号（project_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectCode() { return projectCode.deepCopy(); }
-
-    /** 读取领料出库明细_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
-    /** 读取领料出库明细_工序（operation_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationSeq() { return operationSeq.deepCopy(); }
-
-    /** 读取领料工单_工序（operation_seq1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationSeq1() { return operationSeq1.deepCopy(); }
-
     /** 读取领料日期（picking_return_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPickingReturnDate() { return pickingReturnDate; }
 
@@ -565,9 +202,6 @@ public final class IssueReceiptQueryRow extends E10ObservedRecord {
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
-
-    /** 读取领料库存数量（inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryUnitQty() { return inventoryUnitQty; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocTypeNo() { return docTypeNo; }

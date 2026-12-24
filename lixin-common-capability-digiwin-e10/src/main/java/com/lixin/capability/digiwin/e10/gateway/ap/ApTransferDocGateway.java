@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ap.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ap.*;
-import com.lixin.capability.digiwin.e10.contract.ap.*;
 
 /** OAPI_AP_AP_TRANSFER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC")
@@ -18,30 +20,54 @@ public final class ApTransferDocGateway extends E10Gateway {
     public ApTransferDocGateway(E10OapiClient client) { super(client, "OAPI_AP"); }
 
     /** 审核应付转销单。分组OAPI_AP；类型OAPI_AP_AP_TRANSFER_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.ap.transfer.doc.data.approve", description = "审核应付转销单")
-    public E10OperationBusinessResponse<ApTransferDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ap.transfer.doc.data.approve", request, ApTransferDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ApTransferDocConfirmResponseData> confirm(ApTransferDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核应付转销单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.ap.transfer.doc.data.approve", description = "审核应付转销单")
+    public E10OperationBusinessResponse<ApTransferDocConfirmResponseData> confirm(List<ApTransferDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ap.transfer.doc.data.approve", "Confirm_0001", "data_keys",
+                ApTransferDocConfirmRequest.class, requests, ApTransferDocConfirmResponseData::from);
     }
 
     /** 撤销审核应付转销单。分组OAPI_AP；类型OAPI_AP_AP_TRANSFER_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.ap.transfer.doc.data.disapprove", description = "撤销审核应付转销单")
-    public E10OperationBusinessResponse<ApTransferDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ap.transfer.doc.data.disapprove", request, ApTransferDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ApTransferDocDisConfirmResponseData> disConfirm(ApTransferDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核应付转销单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.ap.transfer.doc.data.disapprove", description = "撤销审核应付转销单")
+    public E10OperationBusinessResponse<ApTransferDocDisConfirmResponseData> disConfirm(List<ApTransferDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ap.transfer.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                ApTransferDocDisConfirmRequest.class, requests, ApTransferDocDisConfirmResponseData::from);
     }
 
     /** 删除应付转销单。分组OAPI_AP；类型OAPI_AP_AP_TRANSFER_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Delete",
             serviceName = "e10.oapi.ap.transfer.doc.data.delete", description = "删除应付转销单")
-    public E10OperationBusinessResponse<ApTransferDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ap.transfer.doc.data.delete", request, ApTransferDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ApTransferDocDeleteResponseData> delete(ApTransferDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除应付转销单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Delete",
+            serviceName = "e10.oapi.ap.transfer.doc.data.delete", description = "删除应付转销单")
+    public E10OperationBusinessResponse<ApTransferDocDeleteResponseData> delete(List<ApTransferDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.ap.transfer.doc.data.delete", "Delete_0001", "data_keys",
+                ApTransferDocDeleteRequest.class, requests, ApTransferDocDeleteResponseData::from);
     }
 
     /** 查询应付转销单。分组OAPI_AP；类型OAPI_AP_AP_TRANSFER_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class ApTransferDocGateway extends E10Gateway {
     }
 
     /** 读取应付转销单。分组OAPI_AP；类型OAPI_AP_AP_TRANSFER_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Read",
             serviceName = "e10.oapi.ap.transfer.doc.details.data.read.get", description = "读取应付转销单")
-    public E10OperationBusinessResponse<ApTransferDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ap.transfer.doc.details.data.read.get", request, ApTransferDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ApTransferDocReadResponseData> read(ApTransferDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取应付转销单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Read",
+            serviceName = "e10.oapi.ap.transfer.doc.details.data.read.get", description = "读取应付转销单")
+    public E10OperationBusinessResponse<ApTransferDocReadResponseData> read(List<ApTransferDocReadRequest> requests) {
+        return executeExchange("e10.oapi.ap.transfer.doc.details.data.read.get", "Read_0001", "data_keys",
+                ApTransferDocReadRequest.class, requests, ApTransferDocReadResponseData::from);
     }
 
     /** 作废应付转销单。分组OAPI_AP；类型OAPI_AP_AP_TRANSFER_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Void",
             serviceName = "e10.oapi.ap.transfer.doc.data.invalid", description = "作废应付转销单")
-    public E10OperationBusinessResponse<ApTransferDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ap.transfer.doc.data.invalid", request, ApTransferDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ApTransferDocVoidResponseData> voidOperation(ApTransferDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废应付转销单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AP", type = "OAPI_AP_AP_TRANSFER_DOC", operation = "Void",
+            serviceName = "e10.oapi.ap.transfer.doc.data.invalid", description = "作废应付转销单")
+    public E10OperationBusinessResponse<ApTransferDocVoidResponseData> voidOperation(List<ApTransferDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.ap.transfer.doc.data.invalid", "Void_0001", "data_keys",
+                ApTransferDocVoidRequest.class, requests, ApTransferDocVoidResponseData::from);
     }
 
 }

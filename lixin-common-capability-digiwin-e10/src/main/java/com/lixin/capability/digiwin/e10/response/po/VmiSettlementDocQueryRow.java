@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_VMI_SETTLEMENT_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_VMI_SETTLEMENT_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
+    @JsonProperty("settlement_date") private final String settlementDate;
     /** 供应商编号；外部字段supplier_no。 */
     @JsonProperty("supplier_no") private final JsonNode supplierNo;
     /** 供应商简称；外部字段supplier_name。 */
@@ -35,132 +35,6 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     @JsonProperty("department_name") private final JsonNode departmentName;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 消耗汇总_序号；外部字段consume_summary_seq。 */
-    @JsonProperty("consume_summary_seq") private final BigInteger consumeSummarySeq;
-    /** 消耗汇总_品号；外部字段consume_summary_item_no。 */
-    @JsonProperty("consume_summary_item_no") private final JsonNode consumeSummaryItemNo;
-    /** 消耗汇总_品名；外部字段consume_summary_item_name。 */
-    @JsonProperty("consume_summary_item_name") private final JsonNode consumeSummaryItemName;
-    /** 消耗汇总_规格；外部字段consume_summary_item_spec。 */
-    @JsonProperty("consume_summary_item_spec") private final JsonNode consumeSummaryItemSpec;
-    /** 消耗汇总_特征码；外部字段consume_summary_item_feature_no。 */
-    @JsonProperty("consume_summary_item_feature_no") private final JsonNode consumeSummaryItemFeatureNo;
-    /** 消耗汇总_特征码规格；外部字段consume_summary_item_feature_spec。 */
-    @JsonProperty("consume_summary_item_feature_spec") private final JsonNode consumeSummaryItemFeatureSpec;
-    /** 消耗汇总_计价数量；外部字段valuation_qty。 */
-    @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
-    /** 消耗汇总_计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
-    /** 消耗汇总_计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
-    /** 消耗汇总_库存单位数量；外部字段consume_summary_inventory_unit_qty。 */
-    @JsonProperty("consume_summary_inventory_unit_qty") private final JsonNode consumeSummaryInventoryUnitQty;
-    /** 消耗汇总_单价；外部字段price。 */
-    @JsonProperty("price") private final BigDecimal price;
-    /** 消耗汇总_折扣率；外部字段discount_rate。 */
-    @JsonProperty("discount_rate") private final BigDecimal discountRate;
-    /** 消耗汇总_折扣后单价；外部字段after_discount_price。 */
-    @JsonProperty("after_discount_price") private final BigDecimal afterDiscountPrice;
-    /** 消耗汇总_暂估单价；外部字段estimate_price。 */
-    @JsonProperty("estimate_price") private final BigDecimal estimatePrice;
-    /** 消耗汇总_金额；外部字段amount。 */
-    @JsonProperty("amount") private final BigDecimal amount;
-    /** 消耗汇总_折扣额；外部字段discount_amount。 */
-    @JsonProperty("discount_amount") private final BigDecimal discountAmount;
-    /** 消耗汇总_税种编号；外部字段consume_summary_tax_no。 */
-    @JsonProperty("consume_summary_tax_no") private final JsonNode consumeSummaryTaxNo;
-    /** 消耗汇总_税种名称；外部字段consume_summary_tax_name。 */
-    @JsonProperty("consume_summary_tax_name") private final JsonNode consumeSummaryTaxName;
-    /** 消耗汇总_税率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final BigDecimal taxRate;
-    /** 消耗汇总_本币未税金额；外部字段local_curr_not_tax_amount。 */
-    @JsonProperty("local_curr_not_tax_amount") private final BigDecimal localCurrNotTaxAmount;
-    /** 消耗汇总_原币未税金额；外部字段trans_curr_not_tax_amount。 */
-    @JsonProperty("trans_curr_not_tax_amount") private final BigDecimal transCurrNotTaxAmount;
-    /** 消耗汇总_本币税额；外部字段local_curr_tax。 */
-    @JsonProperty("local_curr_tax") private final BigDecimal localCurrTax;
-    /** 消耗汇总_原币税额；外部字段trans_curr_tax。 */
-    @JsonProperty("trans_curr_tax") private final BigDecimal transCurrTax;
-    /** 消耗汇总_确认日期；外部字段confirm_date。 */
-    @JsonProperty("confirm_date") private final JsonNode confirmDate;
-    /** 消耗汇总_供应商确认；外部字段supplier_confirm。 */
-    @JsonProperty("supplier_confirm") private final Boolean supplierConfirm;
-    /** 消耗汇总_仓库编号；外部字段consume_summary_warehouse_no。 */
-    @JsonProperty("consume_summary_warehouse_no") private final JsonNode consumeSummaryWarehouseNo;
-    /** 消耗汇总_仓库名称；外部字段consume_summary_warehouse_name。 */
-    @JsonProperty("consume_summary_warehouse_name") private final JsonNode consumeSummaryWarehouseName;
-    /** 消耗汇总_生效日期；外部字段consume_summary_effective_date。 */
-    @JsonProperty("consume_summary_effective_date") private final JsonNode consumeSummaryEffectiveDate;
-    /** 消耗汇总_有效截止日期；外部字段consume_summary_effective_deadline。 */
-    @JsonProperty("consume_summary_effective_deadline") private final JsonNode consumeSummaryEffectiveDeadline;
-    /** 消耗汇总_批号；外部字段consume_summary_lot_no。 */
-    @JsonProperty("consume_summary_lot_no") private final JsonNode consumeSummaryLotNo;
-    /** 消耗汇总_批号说明；外部字段consume_summary_lot_description。 */
-    @JsonProperty("consume_summary_lot_description") private final JsonNode consumeSummaryLotDescription;
-    /** 消耗汇总_预结算日；外部字段plan_settlement_date。 */
-    @JsonProperty("plan_settlement_date") private final JsonNode planSettlementDate;
-    /** 消耗汇总_第二数量；外部字段consume_summary_second_qty。 */
-    @JsonProperty("consume_summary_second_qty") private final BigDecimal consumeSummarySecondQty;
-    /** 消耗汇总_结算状态；外部字段settlement_status。 */
-    @JsonProperty("settlement_status") private final JsonNode settlementStatus;
-    /** 消耗汇总_项目编号；外部字段consume_summary_project_no。 */
-    @JsonProperty("consume_summary_project_no") private final JsonNode consumeSummaryProjectNo;
-    /** 消耗汇总_项目名称；外部字段consume_summary_project_name。 */
-    @JsonProperty("consume_summary_project_name") private final JsonNode consumeSummaryProjectName;
-    /** 消耗汇总_备注；外部字段consume_summary_remark。 */
-    @JsonProperty("consume_summary_remark") private final JsonNode consumeSummaryRemark;
-    /** 消耗明细_序号；外部字段consume_detail_seq。 */
-    @JsonProperty("consume_detail_seq") private final BigInteger consumeDetailSeq;
-    /** 消耗明细_单据类型；外部字段category。 */
-    @JsonProperty("category") private final JsonNode category;
-    /** 消耗明细_来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
-    /** 消耗明细_来源序号；外部字段source_seq。 */
-    @JsonProperty("source_seq") private final BigInteger sourceSeq;
-    /** 消耗明细_品号；外部字段consume_detail_item_no。 */
-    @JsonProperty("consume_detail_item_no") private final JsonNode consumeDetailItemNo;
-    /** 消耗明细_品名；外部字段consume_detail_item_name。 */
-    @JsonProperty("consume_detail_item_name") private final JsonNode consumeDetailItemName;
-    /** 消耗明细_规格；外部字段consume_detail_item_spec。 */
-    @JsonProperty("consume_detail_item_spec") private final JsonNode consumeDetailItemSpec;
-    /** 消耗明细_特征码；外部字段consume_detail_item_feature_no。 */
-    @JsonProperty("consume_detail_item_feature_no") private final JsonNode consumeDetailItemFeatureNo;
-    /** 消耗明细_特征码规格；外部字段consume_detail_item_feature_spec。 */
-    @JsonProperty("consume_detail_item_feature_spec") private final JsonNode consumeDetailItemFeatureSpec;
-    /** 消耗明细_工厂/储运编号；外部字段consume_detail_plant_no。 */
-    @JsonProperty("consume_detail_plant_no") private final JsonNode consumeDetailPlantNo;
-    /** 消耗明细_工厂/储运名称；外部字段consume_detail_plant_name。 */
-    @JsonProperty("consume_detail_plant_name") private final JsonNode consumeDetailPlantName;
-    /** 消耗明细_仓库编号；外部字段consume_detail_warehouse_no。 */
-    @JsonProperty("consume_detail_warehouse_no") private final JsonNode consumeDetailWarehouseNo;
-    /** 消耗明细_仓库名称；外部字段consume_detail_warehouse_name。 */
-    @JsonProperty("consume_detail_warehouse_name") private final JsonNode consumeDetailWarehouseName;
-    /** 消耗明细_库位编号；外部字段consume_detail_storage_spaces_no。 */
-    @JsonProperty("consume_detail_storage_spaces_no") private final JsonNode consumeDetailStorageSpacesNo;
-    /** 消耗明细_库位名称；外部字段consume_detail_storage_spaces_name。 */
-    @JsonProperty("consume_detail_storage_spaces_name") private final JsonNode consumeDetailStorageSpacesName;
-    /** 消耗明细_生效日期；外部字段consume_detail_effective_date。 */
-    @JsonProperty("consume_detail_effective_date") private final JsonNode consumeDetailEffectiveDate;
-    /** 消耗明细_有效截止日期；外部字段consume_detail_effective_deadline。 */
-    @JsonProperty("consume_detail_effective_deadline") private final JsonNode consumeDetailEffectiveDeadline;
-    /** 消耗明细_批号；外部字段consume_detail_lot_no。 */
-    @JsonProperty("consume_detail_lot_no") private final JsonNode consumeDetailLotNo;
-    /** 消耗明细_批号说明；外部字段consume_detail_lot_description。 */
-    @JsonProperty("consume_detail_lot_description") private final JsonNode consumeDetailLotDescription;
-    /** 消耗明细_日期；外部字段date。 */
-    @JsonProperty("date") private final JsonNode date;
-    /** 消耗明细_库存单位数量；外部字段consume_detail_inventory_unit_qty。 */
-    @JsonProperty("consume_detail_inventory_unit_qty") private final BigDecimal consumeDetailInventoryUnitQty;
-    /** 消耗明细_第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 消耗明细_库存单位编号；外部字段inv_unit_no。 */
-    @JsonProperty("inv_unit_no") private final JsonNode invUnitNo;
-    /** 消耗明细_库存单位名称；外部字段inventory_unit_name。 */
-    @JsonProperty("inventory_unit_name") private final JsonNode inventoryUnitName;
-    /** 消耗明细_汇总序号；外部字段summary_seq。 */
-    @JsonProperty("summary_seq") private final BigInteger summarySeq;
-    /** 消耗明细_备注；外部字段consume_detail_remark。 */
-    @JsonProperty("consume_detail_remark") private final JsonNode consumeDetailRemark;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 部门编号；外部字段department_no。 */
@@ -192,113 +66,25 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 消耗明细_项目编号；外部字段consume_detail_project_no。 */
-    @JsonProperty("consume_detail_project_no") private final JsonNode consumeDetailProjectNo;
-    /** 消耗明细_项目名称；外部字段consume_detail_project_name。 */
-    @JsonProperty("consume_detail_project_name") private final JsonNode consumeDetailProjectName;
-    /** 消耗明细_自定义字段0；外部字段consume_detail_udf001。 */
-    @JsonProperty("consume_detail_udf001") private final BigDecimal consumeDetailUdf001;
-    /** 消耗明细_自定义字段1；外部字段consume_detail_udf002。 */
-    @JsonProperty("consume_detail_udf002") private final BigDecimal consumeDetailUdf002;
-    /** 消耗明细_自定义字段2；外部字段consume_detail_udf003。 */
-    @JsonProperty("consume_detail_udf003") private final BigDecimal consumeDetailUdf003;
-    /** 消耗明细_自定义字段3；外部字段consume_detail_udf011。 */
-    @JsonProperty("consume_detail_udf011") private final BigDecimal consumeDetailUdf011;
-    /** 消耗明细_自定义字段4；外部字段consume_detail_udf012。 */
-    @JsonProperty("consume_detail_udf012") private final BigDecimal consumeDetailUdf012;
-    /** 消耗明细_自定义字段5；外部字段consume_detail_udf013。 */
-    @JsonProperty("consume_detail_udf013") private final BigDecimal consumeDetailUdf013;
-    /** 消耗明细_自定义字段6；外部字段consume_detail_udf021。 */
-    @JsonProperty("consume_detail_udf021") private final JsonNode consumeDetailUdf021;
-    /** 消耗明细_自定义字段7；外部字段consume_detail_udf022。 */
-    @JsonProperty("consume_detail_udf022") private final JsonNode consumeDetailUdf022;
-    /** 消耗明细_自定义字段8；外部字段consume_detail_udf023。 */
-    @JsonProperty("consume_detail_udf023") private final JsonNode consumeDetailUdf023;
-    /** 消耗明细_自定义字段9；外部字段consume_detail_udf024。 */
-    @JsonProperty("consume_detail_udf024") private final JsonNode consumeDetailUdf024;
-    /** 消耗明细_自定义字段10；外部字段consume_detail_udf025。 */
-    @JsonProperty("consume_detail_udf025") private final JsonNode consumeDetailUdf025;
-    /** 消耗明细_自定义字段11；外部字段consume_detail_udf026。 */
-    @JsonProperty("consume_detail_udf026") private final JsonNode consumeDetailUdf026;
-    /** 消耗明细_自定义字段12；外部字段consume_detail_udf041。 */
-    @JsonProperty("consume_detail_udf041") private final JsonNode consumeDetailUdf041;
-    /** 消耗明细_自定义字段13；外部字段consume_detail_udf042。 */
-    @JsonProperty("consume_detail_udf042") private final JsonNode consumeDetailUdf042;
-    /** 消耗汇总_自定义字段0；外部字段consume_summary_udf001。 */
-    @JsonProperty("consume_summary_udf001") private final BigDecimal consumeSummaryUdf001;
-    /** 消耗汇总_自定义字段1；外部字段consume_summary_udf002。 */
-    @JsonProperty("consume_summary_udf002") private final BigDecimal consumeSummaryUdf002;
-    /** 消耗汇总_自定义字段2；外部字段consume_summary_udf003。 */
-    @JsonProperty("consume_summary_udf003") private final BigDecimal consumeSummaryUdf003;
-    /** 消耗汇总_自定义字段3；外部字段consume_summary_udf011。 */
-    @JsonProperty("consume_summary_udf011") private final BigDecimal consumeSummaryUdf011;
-    /** 消耗汇总_自定义字段4；外部字段consume_summary_udf012。 */
-    @JsonProperty("consume_summary_udf012") private final BigDecimal consumeSummaryUdf012;
-    /** 消耗汇总_自定义字段5；外部字段consume_summary_udf013。 */
-    @JsonProperty("consume_summary_udf013") private final BigDecimal consumeSummaryUdf013;
-    /** 消耗汇总_自定义字段6；外部字段consume_summary_udf021。 */
-    @JsonProperty("consume_summary_udf021") private final JsonNode consumeSummaryUdf021;
-    /** 消耗汇总_自定义字段7；外部字段consume_summary_udf022。 */
-    @JsonProperty("consume_summary_udf022") private final JsonNode consumeSummaryUdf022;
-    /** 消耗汇总_自定义字段8；外部字段consume_summary_udf023。 */
-    @JsonProperty("consume_summary_udf023") private final JsonNode consumeSummaryUdf023;
-    /** 消耗汇总_自定义字段9；外部字段consume_summary_udf024。 */
-    @JsonProperty("consume_summary_udf024") private final JsonNode consumeSummaryUdf024;
-    /** 消耗汇总_自定义字段10；外部字段consume_summary_udf025。 */
-    @JsonProperty("consume_summary_udf025") private final JsonNode consumeSummaryUdf025;
-    /** 消耗汇总_自定义字段11；外部字段consume_summary_udf026。 */
-    @JsonProperty("consume_summary_udf026") private final JsonNode consumeSummaryUdf026;
-    /** 消耗汇总_自定义字段12；外部字段consume_summary_udf041。 */
-    @JsonProperty("consume_summary_udf041") private final JsonNode consumeSummaryUdf041;
-    /** 消耗汇总_自定义字段13；外部字段consume_summary_udf042。 */
-    @JsonProperty("consume_summary_udf042") private final JsonNode consumeSummaryUdf042;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 管理账簿分录批号；外部字段manage_ledger_entry_lot_no。 */
     @JsonProperty("manage_ledger_entry_lot_no") private final JsonNode manageLedgerEntryLotNo;
     /** 已生成管理账簿分录；外部字段generate_manage_ledger_entry。 */
@@ -330,77 +116,14 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
         supplyCenterName = value("supply_center_name");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        settlementDate = value("settlement_date");
+        docDate = text("doc_date");
+        settlementDate = text("settlement_date");
         supplierNo = value("supplier_no");
         supplierName = value("supplier_name");
         settlementCompanyName = value("settlement_company_name");
         purchaserName = value("purchaser_name");
         departmentName = value("department_name");
         approveStatus = value("approve_status");
-        consumeSummarySeq = integer("consume_summary_seq");
-        consumeSummaryItemNo = value("consume_summary_item_no");
-        consumeSummaryItemName = value("consume_summary_item_name");
-        consumeSummaryItemSpec = value("consume_summary_item_spec");
-        consumeSummaryItemFeatureNo = value("consume_summary_item_feature_no");
-        consumeSummaryItemFeatureSpec = value("consume_summary_item_feature_spec");
-        valuationQty = decimal("valuation_qty");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
-        consumeSummaryInventoryUnitQty = value("consume_summary_inventory_unit_qty");
-        price = decimal("price");
-        discountRate = decimal("discount_rate");
-        afterDiscountPrice = decimal("after_discount_price");
-        estimatePrice = decimal("estimate_price");
-        amount = decimal("amount");
-        discountAmount = decimal("discount_amount");
-        consumeSummaryTaxNo = value("consume_summary_tax_no");
-        consumeSummaryTaxName = value("consume_summary_tax_name");
-        taxRate = decimal("tax_rate");
-        localCurrNotTaxAmount = decimal("local_curr_not_tax_amount");
-        transCurrNotTaxAmount = decimal("trans_curr_not_tax_amount");
-        localCurrTax = decimal("local_curr_tax");
-        transCurrTax = decimal("trans_curr_tax");
-        confirmDate = value("confirm_date");
-        supplierConfirm = bool("supplier_confirm");
-        consumeSummaryWarehouseNo = value("consume_summary_warehouse_no");
-        consumeSummaryWarehouseName = value("consume_summary_warehouse_name");
-        consumeSummaryEffectiveDate = value("consume_summary_effective_date");
-        consumeSummaryEffectiveDeadline = value("consume_summary_effective_deadline");
-        consumeSummaryLotNo = value("consume_summary_lot_no");
-        consumeSummaryLotDescription = value("consume_summary_lot_description");
-        planSettlementDate = value("plan_settlement_date");
-        consumeSummarySecondQty = decimal("consume_summary_second_qty");
-        settlementStatus = value("settlement_status");
-        consumeSummaryProjectNo = value("consume_summary_project_no");
-        consumeSummaryProjectName = value("consume_summary_project_name");
-        consumeSummaryRemark = value("consume_summary_remark");
-        consumeDetailSeq = integer("consume_detail_seq");
-        category = value("category");
-        sourceDocNo = value("source_doc_no");
-        sourceSeq = integer("source_seq");
-        consumeDetailItemNo = value("consume_detail_item_no");
-        consumeDetailItemName = value("consume_detail_item_name");
-        consumeDetailItemSpec = value("consume_detail_item_spec");
-        consumeDetailItemFeatureNo = value("consume_detail_item_feature_no");
-        consumeDetailItemFeatureSpec = value("consume_detail_item_feature_spec");
-        consumeDetailPlantNo = value("consume_detail_plant_no");
-        consumeDetailPlantName = value("consume_detail_plant_name");
-        consumeDetailWarehouseNo = value("consume_detail_warehouse_no");
-        consumeDetailWarehouseName = value("consume_detail_warehouse_name");
-        consumeDetailStorageSpacesNo = value("consume_detail_storage_spaces_no");
-        consumeDetailStorageSpacesName = value("consume_detail_storage_spaces_name");
-        consumeDetailEffectiveDate = value("consume_detail_effective_date");
-        consumeDetailEffectiveDeadline = value("consume_detail_effective_deadline");
-        consumeDetailLotNo = value("consume_detail_lot_no");
-        consumeDetailLotDescription = value("consume_detail_lot_description");
-        date = value("date");
-        consumeDetailInventoryUnitQty = decimal("consume_detail_inventory_unit_qty");
-        secondQty = decimal("second_qty");
-        invUnitNo = value("inv_unit_no");
-        inventoryUnitName = value("inventory_unit_name");
-        summarySeq = integer("summary_seq");
-        consumeDetailRemark = value("consume_detail_remark");
         docTypeNo = value("doc_type_no");
         departmentNo = value("department_no");
         purchaserNo = value("purchaser_no");
@@ -416,60 +139,16 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
         remark = value("remark");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        consumeDetailProjectNo = value("consume_detail_project_no");
-        consumeDetailProjectName = value("consume_detail_project_name");
-        consumeDetailUdf001 = decimal("consume_detail_udf001");
-        consumeDetailUdf002 = decimal("consume_detail_udf002");
-        consumeDetailUdf003 = decimal("consume_detail_udf003");
-        consumeDetailUdf011 = decimal("consume_detail_udf011");
-        consumeDetailUdf012 = decimal("consume_detail_udf012");
-        consumeDetailUdf013 = decimal("consume_detail_udf013");
-        consumeDetailUdf021 = value("consume_detail_udf021");
-        consumeDetailUdf022 = value("consume_detail_udf022");
-        consumeDetailUdf023 = value("consume_detail_udf023");
-        consumeDetailUdf024 = value("consume_detail_udf024");
-        consumeDetailUdf025 = value("consume_detail_udf025");
-        consumeDetailUdf026 = value("consume_detail_udf026");
-        consumeDetailUdf041 = value("consume_detail_udf041");
-        consumeDetailUdf042 = value("consume_detail_udf042");
-        consumeSummaryUdf001 = decimal("consume_summary_udf001");
-        consumeSummaryUdf002 = decimal("consume_summary_udf002");
-        consumeSummaryUdf003 = decimal("consume_summary_udf003");
-        consumeSummaryUdf011 = decimal("consume_summary_udf011");
-        consumeSummaryUdf012 = decimal("consume_summary_udf012");
-        consumeSummaryUdf013 = decimal("consume_summary_udf013");
-        consumeSummaryUdf021 = value("consume_summary_udf021");
-        consumeSummaryUdf022 = value("consume_summary_udf022");
-        consumeSummaryUdf023 = value("consume_summary_udf023");
-        consumeSummaryUdf024 = value("consume_summary_udf024");
-        consumeSummaryUdf025 = value("consume_summary_udf025");
-        consumeSummaryUdf026 = value("consume_summary_udf026");
-        consumeSummaryUdf041 = value("consume_summary_udf041");
-        consumeSummaryUdf042 = value("consume_summary_udf042");
+        modifyDate = text("modify_date");
         manageLedgerEntryLotNo = value("manage_ledger_entry_lot_no");
         generateManageLedgerEntry = bool("generate_manage_ledger_entry");
         orgLedgerEntryLotNo = value("org_ledger_entry_lot_no");
@@ -501,10 +180,10 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
@@ -523,195 +202,6 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
-
-    /** 读取消耗汇总_序号（consume_summary_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getConsumeSummarySeq() { return consumeSummarySeq; }
-
-    /** 读取消耗汇总_品号（consume_summary_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryItemNo() { return consumeSummaryItemNo.deepCopy(); }
-
-    /** 读取消耗汇总_品名（consume_summary_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryItemName() { return consumeSummaryItemName.deepCopy(); }
-
-    /** 读取消耗汇总_规格（consume_summary_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryItemSpec() { return consumeSummaryItemSpec.deepCopy(); }
-
-    /** 读取消耗汇总_特征码（consume_summary_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryItemFeatureNo() { return consumeSummaryItemFeatureNo.deepCopy(); }
-
-    /** 读取消耗汇总_特征码规格（consume_summary_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryItemFeatureSpec() { return consumeSummaryItemFeatureSpec.deepCopy(); }
-
-    /** 读取消耗汇总_计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getValuationQty() { return valuationQty; }
-
-    /** 读取消耗汇总_计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
-
-    /** 读取消耗汇总_计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
-
-    /** 读取消耗汇总_库存单位数量（consume_summary_inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryInventoryUnitQty() { return consumeSummaryInventoryUnitQty.deepCopy(); }
-
-    /** 读取消耗汇总_单价（price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPrice() { return price; }
-
-    /** 读取消耗汇总_折扣率（discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountRate() { return discountRate; }
-
-    /** 读取消耗汇总_折扣后单价（after_discount_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAfterDiscountPrice() { return afterDiscountPrice; }
-
-    /** 读取消耗汇总_暂估单价（estimate_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEstimatePrice() { return estimatePrice; }
-
-    /** 读取消耗汇总_金额（amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAmount() { return amount; }
-
-    /** 读取消耗汇总_折扣额（discount_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountAmount() { return discountAmount; }
-
-    /** 读取消耗汇总_税种编号（consume_summary_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryTaxNo() { return consumeSummaryTaxNo.deepCopy(); }
-
-    /** 读取消耗汇总_税种名称（consume_summary_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryTaxName() { return consumeSummaryTaxName.deepCopy(); }
-
-    /** 读取消耗汇总_税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxRate() { return taxRate; }
-
-    /** 读取消耗汇总_本币未税金额（local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLocalCurrNotTaxAmount() { return localCurrNotTaxAmount; }
-
-    /** 读取消耗汇总_原币未税金额（trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrNotTaxAmount() { return transCurrNotTaxAmount; }
-
-    /** 读取消耗汇总_本币税额（local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLocalCurrTax() { return localCurrTax; }
-
-    /** 读取消耗汇总_原币税额（trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrTax() { return transCurrTax; }
-
-    /** 读取消耗汇总_确认日期（confirm_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConfirmDate() { return confirmDate.deepCopy(); }
-
-    /** 读取消耗汇总_供应商确认（supplier_confirm）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getSupplierConfirm() { return supplierConfirm; }
-
-    /** 读取消耗汇总_仓库编号（consume_summary_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryWarehouseNo() { return consumeSummaryWarehouseNo.deepCopy(); }
-
-    /** 读取消耗汇总_仓库名称（consume_summary_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryWarehouseName() { return consumeSummaryWarehouseName.deepCopy(); }
-
-    /** 读取消耗汇总_生效日期（consume_summary_effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryEffectiveDate() { return consumeSummaryEffectiveDate.deepCopy(); }
-
-    /** 读取消耗汇总_有效截止日期（consume_summary_effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryEffectiveDeadline() { return consumeSummaryEffectiveDeadline.deepCopy(); }
-
-    /** 读取消耗汇总_批号（consume_summary_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryLotNo() { return consumeSummaryLotNo.deepCopy(); }
-
-    /** 读取消耗汇总_批号说明（consume_summary_lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryLotDescription() { return consumeSummaryLotDescription.deepCopy(); }
-
-    /** 读取消耗汇总_预结算日（plan_settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanSettlementDate() { return planSettlementDate.deepCopy(); }
-
-    /** 读取消耗汇总_第二数量（consume_summary_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummarySecondQty() { return consumeSummarySecondQty; }
-
-    /** 读取消耗汇总_结算状态（settlement_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementStatus() { return settlementStatus.deepCopy(); }
-
-    /** 读取消耗汇总_项目编号（consume_summary_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryProjectNo() { return consumeSummaryProjectNo.deepCopy(); }
-
-    /** 读取消耗汇总_项目名称（consume_summary_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryProjectName() { return consumeSummaryProjectName.deepCopy(); }
-
-    /** 读取消耗汇总_备注（consume_summary_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryRemark() { return consumeSummaryRemark.deepCopy(); }
-
-    /** 读取消耗明细_序号（consume_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getConsumeDetailSeq() { return consumeDetailSeq; }
-
-    /** 读取消耗明细_单据类型（category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCategory() { return category.deepCopy(); }
-
-    /** 读取消耗明细_来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
-
-    /** 读取消耗明细_来源序号（source_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSourceSeq() { return sourceSeq; }
-
-    /** 读取消耗明细_品号（consume_detail_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailItemNo() { return consumeDetailItemNo.deepCopy(); }
-
-    /** 读取消耗明细_品名（consume_detail_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailItemName() { return consumeDetailItemName.deepCopy(); }
-
-    /** 读取消耗明细_规格（consume_detail_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailItemSpec() { return consumeDetailItemSpec.deepCopy(); }
-
-    /** 读取消耗明细_特征码（consume_detail_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailItemFeatureNo() { return consumeDetailItemFeatureNo.deepCopy(); }
-
-    /** 读取消耗明细_特征码规格（consume_detail_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailItemFeatureSpec() { return consumeDetailItemFeatureSpec.deepCopy(); }
-
-    /** 读取消耗明细_工厂/储运编号（consume_detail_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailPlantNo() { return consumeDetailPlantNo.deepCopy(); }
-
-    /** 读取消耗明细_工厂/储运名称（consume_detail_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailPlantName() { return consumeDetailPlantName.deepCopy(); }
-
-    /** 读取消耗明细_仓库编号（consume_detail_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailWarehouseNo() { return consumeDetailWarehouseNo.deepCopy(); }
-
-    /** 读取消耗明细_仓库名称（consume_detail_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailWarehouseName() { return consumeDetailWarehouseName.deepCopy(); }
-
-    /** 读取消耗明细_库位编号（consume_detail_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailStorageSpacesNo() { return consumeDetailStorageSpacesNo.deepCopy(); }
-
-    /** 读取消耗明细_库位名称（consume_detail_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailStorageSpacesName() { return consumeDetailStorageSpacesName.deepCopy(); }
-
-    /** 读取消耗明细_生效日期（consume_detail_effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailEffectiveDate() { return consumeDetailEffectiveDate.deepCopy(); }
-
-    /** 读取消耗明细_有效截止日期（consume_detail_effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailEffectiveDeadline() { return consumeDetailEffectiveDeadline.deepCopy(); }
-
-    /** 读取消耗明细_批号（consume_detail_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailLotNo() { return consumeDetailLotNo.deepCopy(); }
-
-    /** 读取消耗明细_批号说明（consume_detail_lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailLotDescription() { return consumeDetailLotDescription.deepCopy(); }
-
-    /** 读取消耗明细_日期（date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDate() { return date.deepCopy(); }
-
-    /** 读取消耗明细_库存单位数量（consume_detail_inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailInventoryUnitQty() { return consumeDetailInventoryUnitQty; }
-
-    /** 读取消耗明细_第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取消耗明细_库存单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvUnitNo() { return invUnitNo.deepCopy(); }
-
-    /** 读取消耗明细_库存单位名称（inventory_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryUnitName() { return inventoryUnitName.deepCopy(); }
-
-    /** 读取消耗明细_汇总序号（summary_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSummarySeq() { return summarySeq; }
-
-    /** 读取消耗明细_备注（consume_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailRemark() { return consumeDetailRemark.deepCopy(); }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
@@ -759,7 +249,7 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -768,7 +258,7 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -777,7 +267,7 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -786,139 +276,7 @@ public final class VmiSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取消耗明细_项目编号（consume_detail_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailProjectNo() { return consumeDetailProjectNo.deepCopy(); }
-
-    /** 读取消耗明细_项目名称（consume_detail_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailProjectName() { return consumeDetailProjectName.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段0（consume_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailUdf001() { return consumeDetailUdf001; }
-
-    /** 读取消耗明细_自定义字段1（consume_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailUdf002() { return consumeDetailUdf002; }
-
-    /** 读取消耗明细_自定义字段2（consume_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailUdf003() { return consumeDetailUdf003; }
-
-    /** 读取消耗明细_自定义字段3（consume_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailUdf011() { return consumeDetailUdf011; }
-
-    /** 读取消耗明细_自定义字段4（consume_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailUdf012() { return consumeDetailUdf012; }
-
-    /** 读取消耗明细_自定义字段5（consume_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeDetailUdf013() { return consumeDetailUdf013; }
-
-    /** 读取消耗明细_自定义字段6（consume_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf021() { return consumeDetailUdf021.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段7（consume_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf022() { return consumeDetailUdf022.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段8（consume_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf023() { return consumeDetailUdf023.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段9（consume_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf024() { return consumeDetailUdf024.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段10（consume_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf025() { return consumeDetailUdf025.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段11（consume_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf026() { return consumeDetailUdf026.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段12（consume_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf041() { return consumeDetailUdf041.deepCopy(); }
-
-    /** 读取消耗明细_自定义字段13（consume_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeDetailUdf042() { return consumeDetailUdf042.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段0（consume_summary_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummaryUdf001() { return consumeSummaryUdf001; }
-
-    /** 读取消耗汇总_自定义字段1（consume_summary_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummaryUdf002() { return consumeSummaryUdf002; }
-
-    /** 读取消耗汇总_自定义字段2（consume_summary_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummaryUdf003() { return consumeSummaryUdf003; }
-
-    /** 读取消耗汇总_自定义字段3（consume_summary_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummaryUdf011() { return consumeSummaryUdf011; }
-
-    /** 读取消耗汇总_自定义字段4（consume_summary_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummaryUdf012() { return consumeSummaryUdf012; }
-
-    /** 读取消耗汇总_自定义字段5（consume_summary_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConsumeSummaryUdf013() { return consumeSummaryUdf013; }
-
-    /** 读取消耗汇总_自定义字段6（consume_summary_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf021() { return consumeSummaryUdf021.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段7（consume_summary_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf022() { return consumeSummaryUdf022.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段8（consume_summary_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf023() { return consumeSummaryUdf023.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段9（consume_summary_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf024() { return consumeSummaryUdf024.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段10（consume_summary_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf025() { return consumeSummaryUdf025.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段11（consume_summary_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf026() { return consumeSummaryUdf026.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段12（consume_summary_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf041() { return consumeSummaryUdf041.deepCopy(); }
-
-    /** 读取消耗汇总_自定义字段13（consume_summary_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsumeSummaryUdf042() { return consumeSummaryUdf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取管理账簿分录批号（manage_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getManageLedgerEntryLotNo() { return manageLedgerEntryLotNo.deepCopy(); }

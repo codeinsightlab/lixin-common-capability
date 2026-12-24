@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_INNER_SETTLEMENT_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_INNER_SETTLEMENT_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
+    @JsonProperty("settlement_date") private final String settlementDate;
     /** 协同关系名称；外部字段synergy_relation_name。 */
     @JsonProperty("synergy_relation_name") private final JsonNode synergyRelationName;
     /** 交易币别；外部字段trans_currency。 */
@@ -37,238 +37,30 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     @JsonProperty("department_name") private final JsonNode departmentName;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 单据性质；外部字段doc_property。 */
-    @JsonProperty("doc_property") private final JsonNode docProperty;
-    /** 调出方本币未税金额；外部字段transferor_local_curr_not_tax_amount。 */
-    @JsonProperty("transferor_local_curr_not_tax_amount") private final BigDecimal transferorLocalCurrNotTaxAmount;
-    /** 调出方原币未税金额；外部字段transferor_trans_curr_not_tax_amount。 */
-    @JsonProperty("transferor_trans_curr_not_tax_amount") private final BigDecimal transferorTransCurrNotTaxAmount;
-    /** 调出方汇率；外部字段transferor_exchange_rate。 */
-    @JsonProperty("transferor_exchange_rate") private final BigDecimal transferorExchangeRate;
-    /** 调出方本币税额；外部字段transferor_local_curr_tax。 */
-    @JsonProperty("transferor_local_curr_tax") private final BigDecimal transferorLocalCurrTax;
-    /** 调出方原币税额；外部字段transferor_trans_curr_tax。 */
-    @JsonProperty("transferor_trans_curr_tax") private final BigDecimal transferorTransCurrTax;
-    /** 打印次数；外部字段print_times。 */
-    @JsonProperty("print_times") private final BigInteger printTimes;
-    /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 调出方备注；外部字段transferor_remark。 */
-    @JsonProperty("transferor_remark") private final JsonNode transferorRemark;
-    /** 调入方备注；外部字段transferee_remark。 */
-    @JsonProperty("transferee_remark") private final JsonNode transfereeRemark;
-    /** 调入方本币未税金额；外部字段transferee_local_curr_not_tax_amount。 */
-    @JsonProperty("transferee_local_curr_not_tax_amount") private final BigDecimal transfereeLocalCurrNotTaxAmount;
-    /** 调入方原币未税金额；外部字段transferee_trans_curr_not_tax_amount。 */
-    @JsonProperty("transferee_trans_curr_not_tax_amount") private final BigDecimal transfereeTransCurrNotTaxAmount;
-    /** 调入方汇率；外部字段transferee_exchange_rate。 */
-    @JsonProperty("transferee_exchange_rate") private final BigDecimal transfereeExchangeRate;
-    /** 调入方本币税额；外部字段transferee_local_curr_tax。 */
-    @JsonProperty("transferee_local_curr_tax") private final BigDecimal transfereeLocalCurrTax;
-    /** 调入方原币税额；外部字段transferee_trans_curr_tax。 */
-    @JsonProperty("transferee_trans_curr_tax") private final BigDecimal transfereeTransCurrTax;
-    /** 调入方业务员编号；外部字段transferee_salesman_no。 */
-    @JsonProperty("transferee_salesman_no") private final JsonNode transfereeSalesmanNo;
-    /** 调入方业务员姓名；外部字段transferee_salesman_name。 */
-    @JsonProperty("transferee_salesman_name") private final JsonNode transfereeSalesmanName;
-    /** 调出方客户编号；外部字段transferor_customer_no。 */
-    @JsonProperty("transferor_customer_no") private final JsonNode transferorCustomerNo;
-    /** 调出方客户名称；外部字段transferor_customer_name。 */
-    @JsonProperty("transferor_customer_name") private final JsonNode transferorCustomerName;
-    /** 调出公司编号；外部字段transferor_company_no。 */
-    @JsonProperty("transferor_company_no") private final JsonNode transferorCompanyNo;
-    /** 调出公司简称；外部字段transferor_company_name。 */
-    @JsonProperty("transferor_company_name") private final JsonNode transferorCompanyName;
-    /** 调出方本币；外部字段transferor_local_currency。 */
-    @JsonProperty("transferor_local_currency") private final JsonNode transferorLocalCurrency;
-    /** 调出方工厂编号；外部字段transferor_plant_no。 */
-    @JsonProperty("transferor_plant_no") private final JsonNode transferorPlantNo;
-    /** 调出方工厂名称；外部字段transferor_plant_name。 */
-    @JsonProperty("transferor_plant_name") private final JsonNode transferorPlantName;
-    /** 调出方发票种类编号；外部字段transferor_invoice_type_no。 */
-    @JsonProperty("transferor_invoice_type_no") private final JsonNode transferorInvoiceTypeNo;
-    /** 调出方发票种类名称；外部字段transferor_invoice_type_name。 */
-    @JsonProperty("transferor_invoice_type_name") private final JsonNode transferorInvoiceTypeName;
-    /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
-    /** 调入方部门编号；外部字段transferee_department_no。 */
-    @JsonProperty("transferee_department_no") private final JsonNode transfereeDepartmentNo;
-    /** 调入方部门名称；外部字段transferee_department_name。 */
-    @JsonProperty("transferee_department_name") private final JsonNode transfereeDepartmentName;
-    /** 调出方营运域编号；外部字段transferor_om_region_id。 */
-    @JsonProperty("transferor_om_region_id") private final JsonNode transferorOmRegionId;
-    /** 调出方销售域名称；外部字段transferor_sales_center_name。 */
-    @JsonProperty("transferor_sales_center_name") private final JsonNode transferorSalesCenterName;
-    /** 调出方部门编号；外部字段transferor_department_no。 */
-    @JsonProperty("transferor_department_no") private final JsonNode transferorDepartmentNo;
-    /** 调出方部门名称；外部字段transferor_department_name。 */
-    @JsonProperty("transferor_department_name") private final JsonNode transferorDepartmentName;
-    /** 调出方业务员编号；外部字段transferor_salesman_no。 */
-    @JsonProperty("transferor_salesman_no") private final JsonNode transferorSalesmanNo;
-    /** 调出方业务员姓名；外部字段transferor_salesman_name。 */
-    @JsonProperty("transferor_salesman_name") private final JsonNode transferorSalesmanName;
-    /** 调入方供应商编号；外部字段transferee_supplier_no。 */
-    @JsonProperty("transferee_supplier_no") private final JsonNode transfereeSupplierNo;
-    /** 调入方供应商简称；外部字段transferee_supplier_shortname。 */
-    @JsonProperty("transferee_supplier_shortname") private final JsonNode transfereeSupplierShortname;
-    /** 调入方采购域编号；外部字段transferee_supply_center_no。 */
-    @JsonProperty("transferee_supply_center_no") private final JsonNode transfereeSupplyCenterNo;
-    /** 调入方采购域名称；外部字段transferee_supply_center_name。 */
-    @JsonProperty("transferee_supply_center_name") private final JsonNode transfereeSupplyCenterName;
-    /** 调入方公司编号；外部字段transferee_company_no。 */
-    @JsonProperty("transferee_company_no") private final JsonNode transfereeCompanyNo;
-    /** 调入方公司简称；外部字段transferee_company_name。 */
-    @JsonProperty("transferee_company_name") private final JsonNode transfereeCompanyName;
-    /** 调入方本币；外部字段transferee_local_currency。 */
-    @JsonProperty("transferee_local_currency") private final JsonNode transfereeLocalCurrency;
-    /** 调入方工厂编号；外部字段transferee_plant_no。 */
-    @JsonProperty("transferee_plant_no") private final JsonNode transfereePlantNo;
-    /** 调入方工厂名称；外部字段transferee_plant_name。 */
-    @JsonProperty("transferee_plant_name") private final JsonNode transfereePlantName;
-    /** 调入方发票种类编号；外部字段transferee_invoice_type_no。 */
-    @JsonProperty("transferee_invoice_type_no") private final JsonNode transfereeInvoiceTypeNo;
-    /** 调入方发票种类名称；外部字段transferee_invoice_type_name。 */
-    @JsonProperty("transferee_invoice_type_name") private final JsonNode transfereeInvoiceTypeName;
-    /** 协同关系编号；外部字段synergy_relation_no。 */
-    @JsonProperty("synergy_relation_no") private final JsonNode synergyRelationNo;
-    /** 内部结算明细_序号；外部字段internal_settlement_doc_detail_seq。 */
-    @JsonProperty("internal_settlement_doc_detail_seq") private final BigInteger internalSettlementDocDetailSeq;
-    /** 内部结算明细_调出源单；外部字段internal_settlement_doc_detail_transferor_source_type_key。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_source_type_key") private final JsonNode internalSettlementDocDetailTransferorSourceTypeKey;
-    /** 内部结算单明细_转出单号；外部字段internal_settlement_doc_detail_transfer_out_no。 */
-    @JsonProperty("internal_settlement_doc_detail_transfer_out_no") private final JsonNode internalSettlementDocDetailTransferOutNo;
-    /** 内部结算明细_调入源单；外部字段internal_settlement_doc_detail_transferee_source_type_key。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_source_type_key") private final JsonNode internalSettlementDocDetailTransfereeSourceTypeKey;
-    /** 内部结算单明细_转入单号；外部字段internal_settlement_doc_detail_transfer_in_no。 */
-    @JsonProperty("internal_settlement_doc_detail_transfer_in_no") private final JsonNode internalSettlementDocDetailTransferInNo;
-    /** 内部结算明细_商品类型；外部字段internal_settlement_doc_detail_goods_type。 */
-    @JsonProperty("internal_settlement_doc_detail_goods_type") private final JsonNode internalSettlementDocDetailGoodsType;
-    /** 内部结算明细_品名；外部字段internal_settlement_doc_detail_item_desc。 */
-    @JsonProperty("internal_settlement_doc_detail_item_desc") private final JsonNode internalSettlementDocDetailItemDesc;
-    /** 内部结算明细_规格；外部字段internal_settlement_doc_detail_item_spec。 */
-    @JsonProperty("internal_settlement_doc_detail_item_spec") private final JsonNode internalSettlementDocDetailItemSpec;
-    /** 内部结算明细_特征码；外部字段internal_settlement_doc_detail_item_feature_no。 */
-    @JsonProperty("internal_settlement_doc_detail_item_feature_no") private final JsonNode internalSettlementDocDetailItemFeatureNo;
-    /** 内部结算明细_品号；外部字段internal_settlement_doc_detail_item_no。 */
-    @JsonProperty("internal_settlement_doc_detail_item_no") private final JsonNode internalSettlementDocDetailItemNo;
-    /** 内部结算明细_业务数量；外部字段internal_settlement_doc_detail_business_qty。 */
-    @JsonProperty("internal_settlement_doc_detail_business_qty") private final BigDecimal internalSettlementDocDetailBusinessQty;
-    /** 内部结算明细_业务单位编号；外部字段internal_settlement_doc_detail_business_unit_no。 */
-    @JsonProperty("internal_settlement_doc_detail_business_unit_no") private final JsonNode internalSettlementDocDetailBusinessUnitNo;
-    /** 内部结算明细_业务单位名称；外部字段internal_settlement_doc_detail_business_unit_name。 */
-    @JsonProperty("internal_settlement_doc_detail_business_unit_name") private final JsonNode internalSettlementDocDetailBusinessUnitName;
-    /** 内部结算明细_取价方式；外部字段internal_settlement_doc_detail_valuation_method。 */
-    @JsonProperty("internal_settlement_doc_detail_valuation_method") private final JsonNode internalSettlementDocDetailValuationMethod;
-    /** 内部结算明细_比例；外部字段internal_settlement_doc_detail_rate。 */
-    @JsonProperty("internal_settlement_doc_detail_rate") private final BigDecimal internalSettlementDocDetailRate;
-    /** 内部结算明细_计价数量；外部字段internal_settlement_doc_detail_valuation_qty。 */
-    @JsonProperty("internal_settlement_doc_detail_valuation_qty") private final BigDecimal internalSettlementDocDetailValuationQty;
-    /** 内部结算明细_计价单位编号；外部字段internal_settlement_doc_detail_valuation_unit_no。 */
-    @JsonProperty("internal_settlement_doc_detail_valuation_unit_no") private final JsonNode internalSettlementDocDetailValuationUnitNo;
-    /** 内部结算明细_计价单位名称；外部字段internal_settlement_doc_detail_valuation_unit_name。 */
-    @JsonProperty("internal_settlement_doc_detail_valuation_unit_name") private final JsonNode internalSettlementDocDetailValuationUnitName;
-    /** 内部结算明细_金额；外部字段internal_settlement_doc_detail_amount。 */
-    @JsonProperty("internal_settlement_doc_detail_amount") private final BigDecimal internalSettlementDocDetailAmount;
-    /** 内部结算明细_折扣额；外部字段internal_settlement_doc_detail_discount_amount。 */
-    @JsonProperty("internal_settlement_doc_detail_discount_amount") private final BigDecimal internalSettlementDocDetailDiscountAmount;
-    /** 内部结算明细_折扣率；外部字段internal_settlement_doc_detail_discount_rate。 */
-    @JsonProperty("internal_settlement_doc_detail_discount_rate") private final BigDecimal internalSettlementDocDetailDiscountRate;
-    /** 内部结算明细_折扣后单价；外部字段internal_settlement_doc_detail_after_discount_price。 */
-    @JsonProperty("internal_settlement_doc_detail_after_discount_price") private final BigDecimal internalSettlementDocDetailAfterDiscountPrice;
-    /** 内部结算明细_单价；外部字段internal_settlement_doc_detail_price。 */
-    @JsonProperty("internal_settlement_doc_detail_price") private final BigDecimal internalSettlementDocDetailPrice;
-    /** 内部结算明细_调出方税种编号；外部字段internal_settlement_doc_detail_transferor_tax_no。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_tax_no") private final JsonNode internalSettlementDocDetailTransferorTaxNo;
-    /** 内部结算明细_调出方税种名称；外部字段internal_settlement_doc_detail_transferor_tax_name。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_tax_name") private final JsonNode internalSettlementDocDetailTransferorTaxName;
-    /** 内部结算明细_调出方本币税额；外部字段internal_settlement_doc_detail_transferor_local_curr_tax。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_local_curr_tax") private final BigDecimal internalSettlementDocDetailTransferorLocalCurrTax;
-    /** 内部结算明细_调出方原币税额；外部字段internal_settlement_doc_detail_transferor_trans_curr_tax。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_trans_curr_tax") private final BigDecimal internalSettlementDocDetailTransferorTransCurrTax;
-    /** 内部结算明细_调出方税率；外部字段internal_settlement_doc_detail_transferor_tax_rate。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_tax_rate") private final BigDecimal internalSettlementDocDetailTransferorTaxRate;
-    /** 内部结算明细_调出方本币未税金额；外部字段internal_settlement_doc_detail_transferor_local_curr_not_tax_amount。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_local_curr_not_tax_amount") private final BigDecimal internalSettlementDocDetailTransferorLocalCurrNotTaxAmount;
-    /** 内部结算明细_调出方原币未税金额；外部字段internal_settlement_doc_detail_transferor_trans_curr_not_tax_amount。 */
-    @JsonProperty("internal_settlement_doc_detail_transferor_trans_curr_not_tax_amount") private final BigDecimal internalSettlementDocDetailTransferorTransCurrNotTaxAmount;
-    /** 内部结算明细_调入方税种编号；外部字段internal_settlement_doc_detail_transferee_tax_no。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_tax_no") private final JsonNode internalSettlementDocDetailTransfereeTaxNo;
-    /** 内部结算明细_调入方税种名称；外部字段internal_settlement_doc_detail_transferee_tax_name。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_tax_name") private final JsonNode internalSettlementDocDetailTransfereeTaxName;
-    /** 内部结算明细_调入方税率；外部字段internal_settlement_doc_detail_transferee_tax_rate。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_tax_rate") private final BigDecimal internalSettlementDocDetailTransfereeTaxRate;
-    /** 内部结算明细_调入方本币未税金额；外部字段internal_settlement_doc_detail_transferee_local_curr_not_tax_amount。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_local_curr_not_tax_amount") private final BigDecimal internalSettlementDocDetailTransfereeLocalCurrNotTaxAmount;
-    /** 内部结算明细_调入方原币未税金额；外部字段internal_settlement_doc_detail_transferee_trans_curr_not_tax_amount。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_trans_curr_not_tax_amount") private final BigDecimal internalSettlementDocDetailTransfereeTransCurrNotTaxAmount;
-    /** 内部结算明细_调入方本币税额；外部字段internal_settlement_doc_detail_transferee_local_curr_tax。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_local_curr_tax") private final BigDecimal internalSettlementDocDetailTransfereeLocalCurrTax;
-    /** 内部结算明细_调入方原币税额；外部字段internal_settlement_doc_detail_transferee_trans_curr_tax。 */
-    @JsonProperty("internal_settlement_doc_detail_transferee_trans_curr_tax") private final BigDecimal internalSettlementDocDetailTransfereeTransCurrTax;
-    /** 内部结算明细_备注；外部字段internal_settlement_doc_detail_remark。 */
-    @JsonProperty("internal_settlement_doc_detail_remark") private final JsonNode internalSettlementDocDetailRemark;
-    /** 调出方本币；外部字段from_currency_bc_id。 */
-    @JsonProperty("from_currency_bc_id") private final JsonNode fromCurrencyBcId;
-    /** 调入方本币；外部字段to_currency_bc_id。 */
-    @JsonProperty("to_currency_bc_id") private final JsonNode toCurrencyBcId;
-    /** 交易原币；外部字段currency_id。 */
-    @JsonProperty("currency_id") private final JsonNode currencyId;
-    /** 引用实体的键值；外部字段owner_org_roid。 */
-    @JsonProperty("owner_org_roid") private final JsonNode ownerOrgRoid;
-    /** 调出公司；外部字段from_company_id。 */
-    @JsonProperty("from_company_id") private final JsonNode fromCompanyId;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人名称；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人名称；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private InnerSettlementDocQueryRow(JsonNode node) {
         super(node);
@@ -276,8 +68,8 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
         settlementCompanyShortname = value("settlement_company_shortname");
         docName = value("doc_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        settlementDate = value("settlement_date");
+        docDate = text("doc_date");
+        settlementDate = text("settlement_date");
         synergyRelationName = value("synergy_relation_name");
         transCurrency = value("trans_currency");
         isTaxIncluded = bool("is_tax_included");
@@ -285,122 +77,18 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
         employeeName = value("employee_name");
         departmentName = value("department_name");
         approveStatus = value("approve_status");
-        docProperty = value("doc_property");
-        transferorLocalCurrNotTaxAmount = decimal("transferor_local_curr_not_tax_amount");
-        transferorTransCurrNotTaxAmount = decimal("transferor_trans_curr_not_tax_amount");
-        transferorExchangeRate = decimal("transferor_exchange_rate");
-        transferorLocalCurrTax = decimal("transferor_local_curr_tax");
-        transferorTransCurrTax = decimal("transferor_trans_curr_tax");
-        printTimes = integer("print_times");
-        remark = value("remark");
-        transferorRemark = value("transferor_remark");
-        transfereeRemark = value("transferee_remark");
-        transfereeLocalCurrNotTaxAmount = decimal("transferee_local_curr_not_tax_amount");
-        transfereeTransCurrNotTaxAmount = decimal("transferee_trans_curr_not_tax_amount");
-        transfereeExchangeRate = decimal("transferee_exchange_rate");
-        transfereeLocalCurrTax = decimal("transferee_local_curr_tax");
-        transfereeTransCurrTax = decimal("transferee_trans_curr_tax");
-        transfereeSalesmanNo = value("transferee_salesman_no");
-        transfereeSalesmanName = value("transferee_salesman_name");
-        transferorCustomerNo = value("transferor_customer_no");
-        transferorCustomerName = value("transferor_customer_name");
-        transferorCompanyNo = value("transferor_company_no");
-        transferorCompanyName = value("transferor_company_name");
-        transferorLocalCurrency = value("transferor_local_currency");
-        transferorPlantNo = value("transferor_plant_no");
-        transferorPlantName = value("transferor_plant_name");
-        transferorInvoiceTypeNo = value("transferor_invoice_type_no");
-        transferorInvoiceTypeName = value("transferor_invoice_type_name");
-        paymentConditionNo = value("payment_condition_no");
-        transfereeDepartmentNo = value("transferee_department_no");
-        transfereeDepartmentName = value("transferee_department_name");
-        transferorOmRegionId = value("transferor_om_region_id");
-        transferorSalesCenterName = value("transferor_sales_center_name");
-        transferorDepartmentNo = value("transferor_department_no");
-        transferorDepartmentName = value("transferor_department_name");
-        transferorSalesmanNo = value("transferor_salesman_no");
-        transferorSalesmanName = value("transferor_salesman_name");
-        transfereeSupplierNo = value("transferee_supplier_no");
-        transfereeSupplierShortname = value("transferee_supplier_shortname");
-        transfereeSupplyCenterNo = value("transferee_supply_center_no");
-        transfereeSupplyCenterName = value("transferee_supply_center_name");
-        transfereeCompanyNo = value("transferee_company_no");
-        transfereeCompanyName = value("transferee_company_name");
-        transfereeLocalCurrency = value("transferee_local_currency");
-        transfereePlantNo = value("transferee_plant_no");
-        transfereePlantName = value("transferee_plant_name");
-        transfereeInvoiceTypeNo = value("transferee_invoice_type_no");
-        transfereeInvoiceTypeName = value("transferee_invoice_type_name");
-        synergyRelationNo = value("synergy_relation_no");
-        internalSettlementDocDetailSeq = integer("internal_settlement_doc_detail_seq");
-        internalSettlementDocDetailTransferorSourceTypeKey = value("internal_settlement_doc_detail_transferor_source_type_key");
-        internalSettlementDocDetailTransferOutNo = value("internal_settlement_doc_detail_transfer_out_no");
-        internalSettlementDocDetailTransfereeSourceTypeKey = value("internal_settlement_doc_detail_transferee_source_type_key");
-        internalSettlementDocDetailTransferInNo = value("internal_settlement_doc_detail_transfer_in_no");
-        internalSettlementDocDetailGoodsType = value("internal_settlement_doc_detail_goods_type");
-        internalSettlementDocDetailItemDesc = value("internal_settlement_doc_detail_item_desc");
-        internalSettlementDocDetailItemSpec = value("internal_settlement_doc_detail_item_spec");
-        internalSettlementDocDetailItemFeatureNo = value("internal_settlement_doc_detail_item_feature_no");
-        internalSettlementDocDetailItemNo = value("internal_settlement_doc_detail_item_no");
-        internalSettlementDocDetailBusinessQty = decimal("internal_settlement_doc_detail_business_qty");
-        internalSettlementDocDetailBusinessUnitNo = value("internal_settlement_doc_detail_business_unit_no");
-        internalSettlementDocDetailBusinessUnitName = value("internal_settlement_doc_detail_business_unit_name");
-        internalSettlementDocDetailValuationMethod = value("internal_settlement_doc_detail_valuation_method");
-        internalSettlementDocDetailRate = decimal("internal_settlement_doc_detail_rate");
-        internalSettlementDocDetailValuationQty = decimal("internal_settlement_doc_detail_valuation_qty");
-        internalSettlementDocDetailValuationUnitNo = value("internal_settlement_doc_detail_valuation_unit_no");
-        internalSettlementDocDetailValuationUnitName = value("internal_settlement_doc_detail_valuation_unit_name");
-        internalSettlementDocDetailAmount = decimal("internal_settlement_doc_detail_amount");
-        internalSettlementDocDetailDiscountAmount = decimal("internal_settlement_doc_detail_discount_amount");
-        internalSettlementDocDetailDiscountRate = decimal("internal_settlement_doc_detail_discount_rate");
-        internalSettlementDocDetailAfterDiscountPrice = decimal("internal_settlement_doc_detail_after_discount_price");
-        internalSettlementDocDetailPrice = decimal("internal_settlement_doc_detail_price");
-        internalSettlementDocDetailTransferorTaxNo = value("internal_settlement_doc_detail_transferor_tax_no");
-        internalSettlementDocDetailTransferorTaxName = value("internal_settlement_doc_detail_transferor_tax_name");
-        internalSettlementDocDetailTransferorLocalCurrTax = decimal("internal_settlement_doc_detail_transferor_local_curr_tax");
-        internalSettlementDocDetailTransferorTransCurrTax = decimal("internal_settlement_doc_detail_transferor_trans_curr_tax");
-        internalSettlementDocDetailTransferorTaxRate = decimal("internal_settlement_doc_detail_transferor_tax_rate");
-        internalSettlementDocDetailTransferorLocalCurrNotTaxAmount = decimal("internal_settlement_doc_detail_transferor_local_curr_not_tax_amount");
-        internalSettlementDocDetailTransferorTransCurrNotTaxAmount = decimal("internal_settlement_doc_detail_transferor_trans_curr_not_tax_amount");
-        internalSettlementDocDetailTransfereeTaxNo = value("internal_settlement_doc_detail_transferee_tax_no");
-        internalSettlementDocDetailTransfereeTaxName = value("internal_settlement_doc_detail_transferee_tax_name");
-        internalSettlementDocDetailTransfereeTaxRate = decimal("internal_settlement_doc_detail_transferee_tax_rate");
-        internalSettlementDocDetailTransfereeLocalCurrNotTaxAmount = decimal("internal_settlement_doc_detail_transferee_local_curr_not_tax_amount");
-        internalSettlementDocDetailTransfereeTransCurrNotTaxAmount = decimal("internal_settlement_doc_detail_transferee_trans_curr_not_tax_amount");
-        internalSettlementDocDetailTransfereeLocalCurrTax = decimal("internal_settlement_doc_detail_transferee_local_curr_tax");
-        internalSettlementDocDetailTransfereeTransCurrTax = decimal("internal_settlement_doc_detail_transferee_trans_curr_tax");
-        internalSettlementDocDetailRemark = value("internal_settlement_doc_detail_remark");
-        fromCurrencyBcId = value("from_currency_bc_id");
-        toCurrencyBcId = value("to_currency_bc_id");
-        currencyId = value("currency_id");
-        ownerOrgRoid = value("owner_org_roid");
-        fromCompanyId = value("from_company_id");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -420,10 +108,10 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
 
     /** 读取协同关系名称（synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSynergyRelationName() { return synergyRelationName.deepCopy(); }
@@ -446,318 +134,6 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取单据性质（doc_property）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocProperty() { return docProperty.deepCopy(); }
-
-    /** 读取调出方本币未税金额（transferor_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferorLocalCurrNotTaxAmount() { return transferorLocalCurrNotTaxAmount; }
-
-    /** 读取调出方原币未税金额（transferor_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferorTransCurrNotTaxAmount() { return transferorTransCurrNotTaxAmount; }
-
-    /** 读取调出方汇率（transferor_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferorExchangeRate() { return transferorExchangeRate; }
-
-    /** 读取调出方本币税额（transferor_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferorLocalCurrTax() { return transferorLocalCurrTax; }
-
-    /** 读取调出方原币税额（transferor_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferorTransCurrTax() { return transferorTransCurrTax; }
-
-    /** 读取打印次数（print_times）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPrintTimes() { return printTimes; }
-
-    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取调出方备注（transferor_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorRemark() { return transferorRemark.deepCopy(); }
-
-    /** 读取调入方备注（transferee_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeRemark() { return transfereeRemark.deepCopy(); }
-
-    /** 读取调入方本币未税金额（transferee_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransfereeLocalCurrNotTaxAmount() { return transfereeLocalCurrNotTaxAmount; }
-
-    /** 读取调入方原币未税金额（transferee_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransfereeTransCurrNotTaxAmount() { return transfereeTransCurrNotTaxAmount; }
-
-    /** 读取调入方汇率（transferee_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransfereeExchangeRate() { return transfereeExchangeRate; }
-
-    /** 读取调入方本币税额（transferee_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransfereeLocalCurrTax() { return transfereeLocalCurrTax; }
-
-    /** 读取调入方原币税额（transferee_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransfereeTransCurrTax() { return transfereeTransCurrTax; }
-
-    /** 读取调入方业务员编号（transferee_salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSalesmanNo() { return transfereeSalesmanNo.deepCopy(); }
-
-    /** 读取调入方业务员姓名（transferee_salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSalesmanName() { return transfereeSalesmanName.deepCopy(); }
-
-    /** 读取调出方客户编号（transferor_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCustomerNo() { return transferorCustomerNo.deepCopy(); }
-
-    /** 读取调出方客户名称（transferor_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCustomerName() { return transferorCustomerName.deepCopy(); }
-
-    /** 读取调出公司编号（transferor_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCompanyNo() { return transferorCompanyNo.deepCopy(); }
-
-    /** 读取调出公司简称（transferor_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorCompanyName() { return transferorCompanyName.deepCopy(); }
-
-    /** 读取调出方本币（transferor_local_currency）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorLocalCurrency() { return transferorLocalCurrency.deepCopy(); }
-
-    /** 读取调出方工厂编号（transferor_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorPlantNo() { return transferorPlantNo.deepCopy(); }
-
-    /** 读取调出方工厂名称（transferor_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorPlantName() { return transferorPlantName.deepCopy(); }
-
-    /** 读取调出方发票种类编号（transferor_invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorInvoiceTypeNo() { return transferorInvoiceTypeNo.deepCopy(); }
-
-    /** 读取调出方发票种类名称（transferor_invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorInvoiceTypeName() { return transferorInvoiceTypeName.deepCopy(); }
-
-    /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
-
-    /** 读取调入方部门编号（transferee_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeDepartmentNo() { return transfereeDepartmentNo.deepCopy(); }
-
-    /** 读取调入方部门名称（transferee_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeDepartmentName() { return transfereeDepartmentName.deepCopy(); }
-
-    /** 读取调出方营运域编号（transferor_om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorOmRegionId() { return transferorOmRegionId.deepCopy(); }
-
-    /** 读取调出方销售域名称（transferor_sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSalesCenterName() { return transferorSalesCenterName.deepCopy(); }
-
-    /** 读取调出方部门编号（transferor_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorDepartmentNo() { return transferorDepartmentNo.deepCopy(); }
-
-    /** 读取调出方部门名称（transferor_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorDepartmentName() { return transferorDepartmentName.deepCopy(); }
-
-    /** 读取调出方业务员编号（transferor_salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSalesmanNo() { return transferorSalesmanNo.deepCopy(); }
-
-    /** 读取调出方业务员姓名（transferor_salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSalesmanName() { return transferorSalesmanName.deepCopy(); }
-
-    /** 读取调入方供应商编号（transferee_supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSupplierNo() { return transfereeSupplierNo.deepCopy(); }
-
-    /** 读取调入方供应商简称（transferee_supplier_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSupplierShortname() { return transfereeSupplierShortname.deepCopy(); }
-
-    /** 读取调入方采购域编号（transferee_supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSupplyCenterNo() { return transfereeSupplyCenterNo.deepCopy(); }
-
-    /** 读取调入方采购域名称（transferee_supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSupplyCenterName() { return transfereeSupplyCenterName.deepCopy(); }
-
-    /** 读取调入方公司编号（transferee_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeCompanyNo() { return transfereeCompanyNo.deepCopy(); }
-
-    /** 读取调入方公司简称（transferee_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeCompanyName() { return transfereeCompanyName.deepCopy(); }
-
-    /** 读取调入方本币（transferee_local_currency）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeLocalCurrency() { return transfereeLocalCurrency.deepCopy(); }
-
-    /** 读取调入方工厂编号（transferee_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereePlantNo() { return transfereePlantNo.deepCopy(); }
-
-    /** 读取调入方工厂名称（transferee_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereePlantName() { return transfereePlantName.deepCopy(); }
-
-    /** 读取调入方发票种类编号（transferee_invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeInvoiceTypeNo() { return transfereeInvoiceTypeNo.deepCopy(); }
-
-    /** 读取调入方发票种类名称（transferee_invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeInvoiceTypeName() { return transfereeInvoiceTypeName.deepCopy(); }
-
-    /** 读取协同关系编号（synergy_relation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyRelationNo() { return synergyRelationNo.deepCopy(); }
-
-    /** 读取内部结算明细_序号（internal_settlement_doc_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInternalSettlementDocDetailSeq() { return internalSettlementDocDetailSeq; }
-
-    /** 读取内部结算明细_调出源单（internal_settlement_doc_detail_transferor_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransferorSourceTypeKey() { return internalSettlementDocDetailTransferorSourceTypeKey.deepCopy(); }
-
-    /** 读取内部结算单明细_转出单号（internal_settlement_doc_detail_transfer_out_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransferOutNo() { return internalSettlementDocDetailTransferOutNo.deepCopy(); }
-
-    /** 读取内部结算明细_调入源单（internal_settlement_doc_detail_transferee_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransfereeSourceTypeKey() { return internalSettlementDocDetailTransfereeSourceTypeKey.deepCopy(); }
-
-    /** 读取内部结算单明细_转入单号（internal_settlement_doc_detail_transfer_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransferInNo() { return internalSettlementDocDetailTransferInNo.deepCopy(); }
-
-    /** 读取内部结算明细_商品类型（internal_settlement_doc_detail_goods_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailGoodsType() { return internalSettlementDocDetailGoodsType.deepCopy(); }
-
-    /** 读取内部结算明细_品名（internal_settlement_doc_detail_item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailItemDesc() { return internalSettlementDocDetailItemDesc.deepCopy(); }
-
-    /** 读取内部结算明细_规格（internal_settlement_doc_detail_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailItemSpec() { return internalSettlementDocDetailItemSpec.deepCopy(); }
-
-    /** 读取内部结算明细_特征码（internal_settlement_doc_detail_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailItemFeatureNo() { return internalSettlementDocDetailItemFeatureNo.deepCopy(); }
-
-    /** 读取内部结算明细_品号（internal_settlement_doc_detail_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailItemNo() { return internalSettlementDocDetailItemNo.deepCopy(); }
-
-    /** 读取内部结算明细_业务数量（internal_settlement_doc_detail_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailBusinessQty() { return internalSettlementDocDetailBusinessQty; }
-
-    /** 读取内部结算明细_业务单位编号（internal_settlement_doc_detail_business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailBusinessUnitNo() { return internalSettlementDocDetailBusinessUnitNo.deepCopy(); }
-
-    /** 读取内部结算明细_业务单位名称（internal_settlement_doc_detail_business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailBusinessUnitName() { return internalSettlementDocDetailBusinessUnitName.deepCopy(); }
-
-    /** 读取内部结算明细_取价方式（internal_settlement_doc_detail_valuation_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailValuationMethod() { return internalSettlementDocDetailValuationMethod.deepCopy(); }
-
-    /** 读取内部结算明细_比例（internal_settlement_doc_detail_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailRate() { return internalSettlementDocDetailRate; }
-
-    /** 读取内部结算明细_计价数量（internal_settlement_doc_detail_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailValuationQty() { return internalSettlementDocDetailValuationQty; }
-
-    /** 读取内部结算明细_计价单位编号（internal_settlement_doc_detail_valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailValuationUnitNo() { return internalSettlementDocDetailValuationUnitNo.deepCopy(); }
-
-    /** 读取内部结算明细_计价单位名称（internal_settlement_doc_detail_valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailValuationUnitName() { return internalSettlementDocDetailValuationUnitName.deepCopy(); }
-
-    /** 读取内部结算明细_金额（internal_settlement_doc_detail_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailAmount() { return internalSettlementDocDetailAmount; }
-
-    /** 读取内部结算明细_折扣额（internal_settlement_doc_detail_discount_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailDiscountAmount() { return internalSettlementDocDetailDiscountAmount; }
-
-    /** 读取内部结算明细_折扣率（internal_settlement_doc_detail_discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailDiscountRate() { return internalSettlementDocDetailDiscountRate; }
-
-    /** 读取内部结算明细_折扣后单价（internal_settlement_doc_detail_after_discount_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailAfterDiscountPrice() { return internalSettlementDocDetailAfterDiscountPrice; }
-
-    /** 读取内部结算明细_单价（internal_settlement_doc_detail_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailPrice() { return internalSettlementDocDetailPrice; }
-
-    /** 读取内部结算明细_调出方税种编号（internal_settlement_doc_detail_transferor_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransferorTaxNo() { return internalSettlementDocDetailTransferorTaxNo.deepCopy(); }
-
-    /** 读取内部结算明细_调出方税种名称（internal_settlement_doc_detail_transferor_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransferorTaxName() { return internalSettlementDocDetailTransferorTaxName.deepCopy(); }
-
-    /** 读取内部结算明细_调出方本币税额（internal_settlement_doc_detail_transferor_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransferorLocalCurrTax() { return internalSettlementDocDetailTransferorLocalCurrTax; }
-
-    /** 读取内部结算明细_调出方原币税额（internal_settlement_doc_detail_transferor_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransferorTransCurrTax() { return internalSettlementDocDetailTransferorTransCurrTax; }
-
-    /** 读取内部结算明细_调出方税率（internal_settlement_doc_detail_transferor_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransferorTaxRate() { return internalSettlementDocDetailTransferorTaxRate; }
-
-    /** 读取内部结算明细_调出方本币未税金额（internal_settlement_doc_detail_transferor_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransferorLocalCurrNotTaxAmount() { return internalSettlementDocDetailTransferorLocalCurrNotTaxAmount; }
-
-    /** 读取内部结算明细_调出方原币未税金额（internal_settlement_doc_detail_transferor_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransferorTransCurrNotTaxAmount() { return internalSettlementDocDetailTransferorTransCurrNotTaxAmount; }
-
-    /** 读取内部结算明细_调入方税种编号（internal_settlement_doc_detail_transferee_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransfereeTaxNo() { return internalSettlementDocDetailTransfereeTaxNo.deepCopy(); }
-
-    /** 读取内部结算明细_调入方税种名称（internal_settlement_doc_detail_transferee_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailTransfereeTaxName() { return internalSettlementDocDetailTransfereeTaxName.deepCopy(); }
-
-    /** 读取内部结算明细_调入方税率（internal_settlement_doc_detail_transferee_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransfereeTaxRate() { return internalSettlementDocDetailTransfereeTaxRate; }
-
-    /** 读取内部结算明细_调入方本币未税金额（internal_settlement_doc_detail_transferee_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransfereeLocalCurrNotTaxAmount() { return internalSettlementDocDetailTransfereeLocalCurrNotTaxAmount; }
-
-    /** 读取内部结算明细_调入方原币未税金额（internal_settlement_doc_detail_transferee_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransfereeTransCurrNotTaxAmount() { return internalSettlementDocDetailTransfereeTransCurrNotTaxAmount; }
-
-    /** 读取内部结算明细_调入方本币税额（internal_settlement_doc_detail_transferee_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransfereeLocalCurrTax() { return internalSettlementDocDetailTransfereeLocalCurrTax; }
-
-    /** 读取内部结算明细_调入方原币税额（internal_settlement_doc_detail_transferee_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInternalSettlementDocDetailTransfereeTransCurrTax() { return internalSettlementDocDetailTransfereeTransCurrTax; }
-
-    /** 读取内部结算明细_备注（internal_settlement_doc_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementDocDetailRemark() { return internalSettlementDocDetailRemark.deepCopy(); }
-
-    /** 读取调出方本币（from_currency_bc_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFromCurrencyBcId() { return fromCurrencyBcId.deepCopy(); }
-
-    /** 读取调入方本币（to_currency_bc_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getToCurrencyBcId() { return toCurrencyBcId.deepCopy(); }
-
-    /** 读取交易原币（currency_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyId() { return currencyId.deepCopy(); }
-
-    /** 读取引用实体的键值（owner_org_roid）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOwnerOrgRoid() { return ownerOrgRoid.deepCopy(); }
-
-    /** 读取调出公司（from_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFromCompanyId() { return fromCompanyId.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -765,7 +141,7 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -774,7 +150,7 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -783,7 +159,7 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -792,6 +168,6 @@ public final class InnerSettlementDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

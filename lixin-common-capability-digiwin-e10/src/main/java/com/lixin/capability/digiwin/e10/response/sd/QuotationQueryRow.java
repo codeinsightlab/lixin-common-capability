@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_QUOTATION Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_QUOTATION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class QuotationQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 报价日期；外部字段quotation_date。 */
-    @JsonProperty("quotation_date") private final JsonNode quotationDate;
+    @JsonProperty("quotation_date") private final String quotationDate;
     /** 有效期间；外部字段expiry_date。 */
     @JsonProperty("expiry_date") private final JsonNode expiryDate;
     /** 客户；外部字段customer_name。 */
@@ -47,144 +47,30 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     @JsonProperty("close_code") private final Boolean closeCode;
     /** 审核；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 报价明细_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 报价明细_商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
-    /** 报价明细_品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 报价明细_品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 报价明细_规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
-    /** 报价明细_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 报价明细_特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 报价明细_业务数量；外部字段business_qty。 */
-    @JsonProperty("business_qty") private final BigDecimal businessQty;
-    /** 报价明细_分量计价；外部字段is_qty_valuation。 */
-    @JsonProperty("is_qty_valuation") private final Boolean isQtyValuation;
-    /** 报价明细_计价数量；外部字段valuation_qty。 */
-    @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
-    /** 报价明细_业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
-    /** 报价明细_业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
-    /** 报价明细_计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
-    /** 报价明细_计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
-    /** 报价明细_折扣率；外部字段discount_rate。 */
-    @JsonProperty("discount_rate") private final BigDecimal discountRate;
-    /** 报价明细_折扣后单价；外部字段after_discount_price。 */
-    @JsonProperty("after_discount_price") private final BigDecimal afterDiscountPrice;
-    /** 报价明细_单价；外部字段price。 */
-    @JsonProperty("price") private final BigDecimal price;
-    /** 报价明细_折扣额；外部字段discount_amount。 */
-    @JsonProperty("discount_amount") private final BigDecimal discountAmount;
-    /** 报价明细_税率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final BigDecimal taxRate;
-    /** 报价明细_税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
-    /** 报价明细_税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
-    /** 报价明细_金额；外部字段amount。 */
-    @JsonProperty("amount") private final BigDecimal amount;
-    /** 报价明细_未税金额；外部字段quotation_detail_not_tax_amount。 */
-    @JsonProperty("quotation_detail_not_tax_amount") private final BigDecimal quotationDetailNotTaxAmount;
-    /** 报价明细_税额；外部字段quotation_detail_tax。 */
-    @JsonProperty("quotation_detail_tax") private final BigDecimal quotationDetailTax;
-    /** 报价明细_客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
-    /** 报价明细_客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private final JsonNode customerItemName;
-    /** 报价明细_客户规格；外部字段customer_item_spec。 */
-    @JsonProperty("customer_item_spec") private final JsonNode customerItemSpec;
-    /** 报价明细_库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
-    /** 报价明细_库存单位编号；外部字段stock_unit_no。 */
-    @JsonProperty("stock_unit_no") private final JsonNode stockUnitNo;
-    /** 报价明细_库存单位名称；外部字段stock_unit_name。 */
-    @JsonProperty("stock_unit_name") private final JsonNode stockUnitName;
-    /** 报价明细_第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 报价明细_第二单位编号；外部字段second_unit_no。 */
-    @JsonProperty("second_unit_no") private final JsonNode secondUnitNo;
-    /** 报价明细_第二单位名称；外部字段second_unit_name。 */
-    @JsonProperty("second_unit_name") private final JsonNode secondUnitName;
-    /** 报价明细_客户确认；外部字段quotation_detail_customer_confirm_status。 */
-    @JsonProperty("quotation_detail_customer_confirm_status") private final Boolean quotationDetailCustomerConfirmStatus;
-    /** 报价明细_项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
-    /** 报价明细_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
-    /** 报价明细_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 报价明细_失效日期；外部字段expiration_date。 */
-    @JsonProperty("expiration_date") private final JsonNode expirationDate;
-    /** 报价明细_备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 单身_数量<Y；外部字段max_qty。 */
-    @JsonProperty("max_qty") private final BigDecimal maxQty;
-    /** 单身_数量>=X；外部字段min_qty。 */
-    @JsonProperty("min_qty") private final BigDecimal minQty;
-    /** 单身_备注；外部字段quotation_sd_remark。 */
-    @JsonProperty("quotation_sd_remark") private final JsonNode quotationSdRemark;
-    /** 单身_单价；外部字段quotation_sd_price。 */
-    @JsonProperty("quotation_sd_price") private final BigDecimal quotationSdPrice;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 客户编号；外部字段customer_no。 */
@@ -204,8 +90,8 @@ public final class QuotationQueryRow extends E10ObservedRecord {
         salesCenterName = value("sales_center_name");
         docName = value("doc_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        quotationDate = value("quotation_date");
+        docDate = text("doc_date");
+        quotationDate = text("quotation_date");
         expiryDate = value("expiry_date");
         customerName = value("customer_name");
         customerFullName = value("customer_full_name");
@@ -218,75 +104,18 @@ public final class QuotationQueryRow extends E10ObservedRecord {
         priceCondition = value("price_condition");
         closeCode = bool("close_code");
         approveStatus = value("approve_status");
-        seq = integer("seq");
-        itemType = value("item_type");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        businessQty = decimal("business_qty");
-        isQtyValuation = bool("is_qty_valuation");
-        valuationQty = decimal("valuation_qty");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
-        discountRate = decimal("discount_rate");
-        afterDiscountPrice = decimal("after_discount_price");
-        price = decimal("price");
-        discountAmount = decimal("discount_amount");
-        taxRate = decimal("tax_rate");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
-        amount = decimal("amount");
-        quotationDetailNotTaxAmount = decimal("quotation_detail_not_tax_amount");
-        quotationDetailTax = decimal("quotation_detail_tax");
-        customerItemNo = value("customer_item_no");
-        customerItemName = value("customer_item_name");
-        customerItemSpec = value("customer_item_spec");
-        inventoryQty = decimal("inventory_qty");
-        stockUnitNo = value("stock_unit_no");
-        stockUnitName = value("stock_unit_name");
-        secondQty = decimal("second_qty");
-        secondUnitNo = value("second_unit_no");
-        secondUnitName = value("second_unit_name");
-        quotationDetailCustomerConfirmStatus = bool("quotation_detail_customer_confirm_status");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        effectiveDate = value("effective_date");
-        expirationDate = value("expiration_date");
-        remark = value("remark");
-        maxQty = decimal("max_qty");
-        minQty = decimal("min_qty");
-        quotationSdRemark = value("quotation_sd_remark");
-        quotationSdPrice = decimal("quotation_sd_price");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         docTypeNo = value("doc_type_no");
         customerNo = value("customer_no");
         employeeNo = value("employee_no");
@@ -312,10 +141,10 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取报价日期（quotation_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQuotationDate() { return quotationDate.deepCopy(); }
+    public String getQuotationDate() { return quotationDate; }
 
     /** 读取有效期间（expiry_date）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getExpiryDate() { return expiryDate.deepCopy(); }
@@ -353,177 +182,6 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取报价明细_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取报价明细_商品类型（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
-
-    /** 读取报价明细_品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取报价明细_品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取报价明细_规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
-
-    /** 读取报价明细_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取报价明细_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
-
-    /** 读取报价明细_业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBusinessQty() { return businessQty; }
-
-    /** 读取报价明细_分量计价（is_qty_valuation）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsQtyValuation() { return isQtyValuation; }
-
-    /** 读取报价明细_计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getValuationQty() { return valuationQty; }
-
-    /** 读取报价明细_业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
-
-    /** 读取报价明细_业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
-
-    /** 读取报价明细_计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
-
-    /** 读取报价明细_计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
-
-    /** 读取报价明细_折扣率（discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountRate() { return discountRate; }
-
-    /** 读取报价明细_折扣后单价（after_discount_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAfterDiscountPrice() { return afterDiscountPrice; }
-
-    /** 读取报价明细_单价（price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPrice() { return price; }
-
-    /** 读取报价明细_折扣额（discount_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountAmount() { return discountAmount; }
-
-    /** 读取报价明细_税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxRate() { return taxRate; }
-
-    /** 读取报价明细_税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
-
-    /** 读取报价明细_税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
-
-    /** 读取报价明细_金额（amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAmount() { return amount; }
-
-    /** 读取报价明细_未税金额（quotation_detail_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQuotationDetailNotTaxAmount() { return quotationDetailNotTaxAmount; }
-
-    /** 读取报价明细_税额（quotation_detail_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQuotationDetailTax() { return quotationDetailTax; }
-
-    /** 读取报价明细_客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
-
-    /** 读取报价明细_客户品名（customer_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemName() { return customerItemName.deepCopy(); }
-
-    /** 读取报价明细_客户规格（customer_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemSpec() { return customerItemSpec.deepCopy(); }
-
-    /** 读取报价明细_库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryQty() { return inventoryQty; }
-
-    /** 读取报价明细_库存单位编号（stock_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockUnitNo() { return stockUnitNo.deepCopy(); }
-
-    /** 读取报价明细_库存单位名称（stock_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockUnitName() { return stockUnitName.deepCopy(); }
-
-    /** 读取报价明细_第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取报价明细_第二单位编号（second_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitNo() { return secondUnitNo.deepCopy(); }
-
-    /** 读取报价明细_第二单位名称（second_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitName() { return secondUnitName.deepCopy(); }
-
-    /** 读取报价明细_客户确认（quotation_detail_customer_confirm_status）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getQuotationDetailCustomerConfirmStatus() { return quotationDetailCustomerConfirmStatus; }
-
-    /** 读取报价明细_项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
-
-    /** 读取报价明细_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
-    /** 读取报价明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取报价明细_失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
-
-    /** 读取报价明细_备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取单身_数量<Y（max_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaxQty() { return maxQty; }
-
-    /** 读取单身_数量>=X（min_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMinQty() { return minQty; }
-
-    /** 读取单身_备注（quotation_sd_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQuotationSdRemark() { return quotationSdRemark.deepCopy(); }
-
-    /** 读取单身_单价（quotation_sd_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQuotationSdPrice() { return quotationSdPrice; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -531,7 +189,7 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -540,7 +198,7 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -549,7 +207,7 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -558,7 +216,7 @@ public final class QuotationQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }

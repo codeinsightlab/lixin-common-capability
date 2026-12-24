@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CNNM_CASH_RECYCLING_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CNNM_CASH_RECYCLING_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
@@ -16,9 +16,9 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     /** 公司名称；外部字段company_shortname。 */
     @JsonProperty("company_shortname") private final JsonNode companyShortname;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 业务日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据类型；外部字段doc_type_no。 */
@@ -50,53 +50,25 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 全称；外部字段company_full_name。 */
     @JsonProperty("company_full_name") private final JsonNode companyFullName;
     /** 户名；外部字段bank_account_name。 */
@@ -105,81 +77,17 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     @JsonProperty("bank_account_no") private final JsonNode bankAccountNo;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
-    /** 已生成管理账簿分录；外部字段is_generate_manage_ledger_entry。 */
-    @JsonProperty("is_generate_manage_ledger_entry") private final Boolean isGenerateManageLedgerEntry;
-    /** 已生成运营账簿分录；外部字段is_generate_org_ledger_entry。 */
-    @JsonProperty("is_generate_org_ledger_entry") private final Boolean isGenerateOrgLedgerEntry;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final JsonNode remark;
-    /** 顺序号；外部字段seq_no。 */
-    @JsonProperty("seq_no") private final JsonNode seqNo;
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
-    /** 费用金额(本币)；外部字段cash_access_d_trans_curr_amount。 */
-    @JsonProperty("cash_access_d_trans_curr_amount") private final BigDecimal cashAccessDTransCurrAmount;
-    /** 费用金额(原币)；外部字段cash_access_d_local_curr_amount。 */
-    @JsonProperty("cash_access_d_local_curr_amount") private final BigDecimal cashAccessDLocalCurrAmount;
-    /** 户名；外部字段cash_access_d_bank_account_name。 */
-    @JsonProperty("cash_access_d_bank_account_name") private final JsonNode cashAccessDBankAccountName;
-    /** 银行账号；外部字段cash_access_d_bank_account_no。 */
-    @JsonProperty("cash_access_d_bank_account_no") private final JsonNode cashAccessDBankAccountNo;
-    /** 货币编号；外部字段cash_access_d_currency_no。 */
-    @JsonProperty("cash_access_d_currency_no") private final JsonNode cashAccessDCurrencyNo;
-    /** 货币名称；外部字段cash_access_d_currency_name。 */
-    @JsonProperty("cash_access_d_currency_name") private final JsonNode cashAccessDCurrencyName;
-    /** 汇率；外部字段cash_access_d_exchange_rate。 */
-    @JsonProperty("cash_access_d_exchange_rate") private final BigDecimal cashAccessDExchangeRate;
-    /** 行类型；外部字段cash_access_d_type。 */
-    @JsonProperty("cash_access_d_type") private final BigInteger cashAccessDType;
-    /** 备注；外部字段cash_access_d_remark。 */
-    @JsonProperty("cash_access_d_remark") private final JsonNode cashAccessDRemark;
-    /** 序号；外部字段cash_access_d_seq。 */
-    @JsonProperty("cash_access_d_seq") private final BigInteger cashAccessDSeq;
-    /** 费用编号；外部字段cash_access_d_expense_no。 */
-    @JsonProperty("cash_access_d_expense_no") private final JsonNode cashAccessDExpenseNo;
-    /** 费用名称；外部字段cash_access_d_expense_name。 */
-    @JsonProperty("cash_access_d_expense_name") private final JsonNode cashAccessDExpenseName;
-    /** 结算方式编号；外部字段cash_access_d_settlement_method_no。 */
-    @JsonProperty("cash_access_d_settlement_method_no") private final JsonNode cashAccessDSettlementMethodNo;
-    /** 结算方式名称；外部字段cash_access_d_settlement_method_name。 */
-    @JsonProperty("cash_access_d_settlement_method_name") private final JsonNode cashAccessDSettlementMethodName;
-    /** 结算号；外部字段cash_access_d_settlement_no。 */
-    @JsonProperty("cash_access_d_settlement_no") private final JsonNode cashAccessDSettlementNo;
-    /** 自定义字段0；外部字段cash_access_d_udf001。 */
-    @JsonProperty("cash_access_d_udf001") private final BigDecimal cashAccessDUdf001;
-    /** 自定义字段1；外部字段cash_access_d_udf002。 */
-    @JsonProperty("cash_access_d_udf002") private final BigDecimal cashAccessDUdf002;
-    /** 自定义字段2；外部字段cash_access_d_udf003。 */
-    @JsonProperty("cash_access_d_udf003") private final BigDecimal cashAccessDUdf003;
-    /** 自定义字段3；外部字段cash_access_d_udf011。 */
-    @JsonProperty("cash_access_d_udf011") private final BigDecimal cashAccessDUdf011;
-    /** 自定义字段4；外部字段cash_access_d_udf012。 */
-    @JsonProperty("cash_access_d_udf012") private final BigDecimal cashAccessDUdf012;
-    /** 自定义字段5；外部字段cash_access_d_udf013。 */
-    @JsonProperty("cash_access_d_udf013") private final BigDecimal cashAccessDUdf013;
-    /** 自定义字段6；外部字段cash_access_d_udf021。 */
-    @JsonProperty("cash_access_d_udf021") private final JsonNode cashAccessDUdf021;
-    /** 自定义字段7；外部字段cash_access_d_udf022。 */
-    @JsonProperty("cash_access_d_udf022") private final JsonNode cashAccessDUdf022;
-    /** 自定义字段8；外部字段cash_access_d_udf023。 */
-    @JsonProperty("cash_access_d_udf023") private final JsonNode cashAccessDUdf023;
-    /** 自定义字段9；外部字段cash_access_d_udf024。 */
-    @JsonProperty("cash_access_d_udf024") private final JsonNode cashAccessDUdf024;
-    /** 自定义字段10；外部字段cash_access_d_udf025。 */
-    @JsonProperty("cash_access_d_udf025") private final JsonNode cashAccessDUdf025;
-    /** 自定义字段11；外部字段cash_access_d_udf026。 */
-    @JsonProperty("cash_access_d_udf026") private final JsonNode cashAccessDUdf026;
-    /** 自定义字段12；外部字段cash_access_d_udf041。 */
-    @JsonProperty("cash_access_d_udf041") private final JsonNode cashAccessDUdf041;
-    /** 自定义字段13；外部字段cash_access_d_udf042。 */
-    @JsonProperty("cash_access_d_udf042") private final JsonNode cashAccessDUdf042;
+    @JsonProperty("settlement_date") private final String settlementDate;
 
     private CashRecyclingDocQueryRow(JsonNode node) {
         super(node);
         omCompanyId = value("om_company_id");
         companyShortname = value("company_shortname");
-        bookkeepingDate = value("bookkeeping_date");
-        docDate = value("doc_date");
+        bookkeepingDate = text("bookkeeping_date");
+        docDate = text("doc_date");
         docNo = value("doc_no");
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
@@ -195,68 +103,22 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
         currencyName = value("currency_name");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        modifyDate = text("modify_date");
         companyFullName = value("company_full_name");
         bankAccountName = value("bank_account_name");
         bankAccountNo = value("bank_account_no");
         exchangeRate = decimal("exchange_rate");
-        isGenerateManageLedgerEntry = bool("is_generate_manage_ledger_entry");
-        isGenerateOrgLedgerEntry = bool("is_generate_org_ledger_entry");
         remark = value("remark");
-        seqNo = value("seq_no");
-        settlementDate = value("settlement_date");
-        cashAccessDTransCurrAmount = decimal("cash_access_d_trans_curr_amount");
-        cashAccessDLocalCurrAmount = decimal("cash_access_d_local_curr_amount");
-        cashAccessDBankAccountName = value("cash_access_d_bank_account_name");
-        cashAccessDBankAccountNo = value("cash_access_d_bank_account_no");
-        cashAccessDCurrencyNo = value("cash_access_d_currency_no");
-        cashAccessDCurrencyName = value("cash_access_d_currency_name");
-        cashAccessDExchangeRate = decimal("cash_access_d_exchange_rate");
-        cashAccessDType = integer("cash_access_d_type");
-        cashAccessDRemark = value("cash_access_d_remark");
-        cashAccessDSeq = integer("cash_access_d_seq");
-        cashAccessDExpenseNo = value("cash_access_d_expense_no");
-        cashAccessDExpenseName = value("cash_access_d_expense_name");
-        cashAccessDSettlementMethodNo = value("cash_access_d_settlement_method_no");
-        cashAccessDSettlementMethodName = value("cash_access_d_settlement_method_name");
-        cashAccessDSettlementNo = value("cash_access_d_settlement_no");
-        cashAccessDUdf001 = decimal("cash_access_d_udf001");
-        cashAccessDUdf002 = decimal("cash_access_d_udf002");
-        cashAccessDUdf003 = decimal("cash_access_d_udf003");
-        cashAccessDUdf011 = decimal("cash_access_d_udf011");
-        cashAccessDUdf012 = decimal("cash_access_d_udf012");
-        cashAccessDUdf013 = decimal("cash_access_d_udf013");
-        cashAccessDUdf021 = value("cash_access_d_udf021");
-        cashAccessDUdf022 = value("cash_access_d_udf022");
-        cashAccessDUdf023 = value("cash_access_d_udf023");
-        cashAccessDUdf024 = value("cash_access_d_udf024");
-        cashAccessDUdf025 = value("cash_access_d_udf025");
-        cashAccessDUdf026 = value("cash_access_d_udf026");
-        cashAccessDUdf041 = value("cash_access_d_udf041");
-        cashAccessDUdf042 = value("cash_access_d_udf042");
+        settlementDate = text("settlement_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -270,10 +132,10 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     public JsonNode getCompanyShortname() { return companyShortname.deepCopy(); }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
@@ -321,7 +183,7 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -330,7 +192,7 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -339,7 +201,7 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -348,49 +210,7 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取全称（company_full_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCompanyFullName() { return companyFullName.deepCopy(); }
@@ -404,106 +224,10 @@ public final class CashRecyclingDocQueryRow extends E10ObservedRecord {
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
 
-    /** 读取已生成管理账簿分录（is_generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry; }
-
-    /** 读取已生成运营账簿分录（is_generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry; }
-
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
 
-    /** 读取顺序号（seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeqNo() { return seqNo.deepCopy(); }
-
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
-
-    /** 读取费用金额(本币)（cash_access_d_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDTransCurrAmount() { return cashAccessDTransCurrAmount; }
-
-    /** 读取费用金额(原币)（cash_access_d_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDLocalCurrAmount() { return cashAccessDLocalCurrAmount; }
-
-    /** 读取户名（cash_access_d_bank_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDBankAccountName() { return cashAccessDBankAccountName.deepCopy(); }
-
-    /** 读取银行账号（cash_access_d_bank_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDBankAccountNo() { return cashAccessDBankAccountNo.deepCopy(); }
-
-    /** 读取货币编号（cash_access_d_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDCurrencyNo() { return cashAccessDCurrencyNo.deepCopy(); }
-
-    /** 读取货币名称（cash_access_d_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDCurrencyName() { return cashAccessDCurrencyName.deepCopy(); }
-
-    /** 读取汇率（cash_access_d_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDExchangeRate() { return cashAccessDExchangeRate; }
-
-    /** 读取行类型（cash_access_d_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getCashAccessDType() { return cashAccessDType; }
-
-    /** 读取备注（cash_access_d_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDRemark() { return cashAccessDRemark.deepCopy(); }
-
-    /** 读取序号（cash_access_d_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getCashAccessDSeq() { return cashAccessDSeq; }
-
-    /** 读取费用编号（cash_access_d_expense_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDExpenseNo() { return cashAccessDExpenseNo.deepCopy(); }
-
-    /** 读取费用名称（cash_access_d_expense_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDExpenseName() { return cashAccessDExpenseName.deepCopy(); }
-
-    /** 读取结算方式编号（cash_access_d_settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDSettlementMethodNo() { return cashAccessDSettlementMethodNo.deepCopy(); }
-
-    /** 读取结算方式名称（cash_access_d_settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDSettlementMethodName() { return cashAccessDSettlementMethodName.deepCopy(); }
-
-    /** 读取结算号（cash_access_d_settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDSettlementNo() { return cashAccessDSettlementNo.deepCopy(); }
-
-    /** 读取自定义字段0（cash_access_d_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDUdf001() { return cashAccessDUdf001; }
-
-    /** 读取自定义字段1（cash_access_d_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDUdf002() { return cashAccessDUdf002; }
-
-    /** 读取自定义字段2（cash_access_d_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDUdf003() { return cashAccessDUdf003; }
-
-    /** 读取自定义字段3（cash_access_d_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDUdf011() { return cashAccessDUdf011; }
-
-    /** 读取自定义字段4（cash_access_d_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDUdf012() { return cashAccessDUdf012; }
-
-    /** 读取自定义字段5（cash_access_d_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashAccessDUdf013() { return cashAccessDUdf013; }
-
-    /** 读取自定义字段6（cash_access_d_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf021() { return cashAccessDUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（cash_access_d_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf022() { return cashAccessDUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（cash_access_d_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf023() { return cashAccessDUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（cash_access_d_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf024() { return cashAccessDUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（cash_access_d_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf025() { return cashAccessDUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（cash_access_d_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf026() { return cashAccessDUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（cash_access_d_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf041() { return cashAccessDUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（cash_access_d_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashAccessDUdf042() { return cashAccessDUdf042.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
 
 }

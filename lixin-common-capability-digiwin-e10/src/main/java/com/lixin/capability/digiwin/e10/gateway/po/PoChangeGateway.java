@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_PO_CHANGE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE")
@@ -18,12 +20,20 @@ public final class PoChangeGateway extends E10Gateway {
     public PoChangeGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 创建采购订单变更单。分组OAPI_PO；类型OAPI_PO_PO_CHANGE；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Create",
             serviceName = "e10.oapi.po.change.data.create", description = "创建采购订单变更单")
-    public E10OperationBusinessResponse<PoChangeContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.po.change.data.create", request, PoChangeContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<PoChangeCreateResponseData> create(PoChangeCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建采购订单变更单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Create",
+            serviceName = "e10.oapi.po.change.data.create", description = "创建采购订单变更单")
+    public E10OperationBusinessResponse<PoChangeCreateResponseData> create(List<PoChangeCreateRequest> requests) {
+        return executeExchange("e10.oapi.po.change.data.create", "Create_0001", "datas",
+                PoChangeCreateRequest.class, requests, PoChangeCreateResponseData::from);
     }
 
     /** 查询采购订单变更单。分组OAPI_PO；类型OAPI_PO_PO_CHANGE；操作Query。
@@ -36,39 +46,71 @@ public final class PoChangeGateway extends E10Gateway {
     }
 
     /** 读取采购订单变更单。分组OAPI_PO；类型OAPI_PO_PO_CHANGE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Read",
             serviceName = "e10.oapi.po.change.details.data.read.get", description = "读取采购订单变更单")
-    public E10OperationBusinessResponse<PoChangeContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.change.details.data.read.get", request, PoChangeContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PoChangeReadResponseData> read(PoChangeReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取采购订单变更单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Read",
+            serviceName = "e10.oapi.po.change.details.data.read.get", description = "读取采购订单变更单")
+    public E10OperationBusinessResponse<PoChangeReadResponseData> read(List<PoChangeReadRequest> requests) {
+        return executeExchange("e10.oapi.po.change.details.data.read.get", "Read_0001", "data_keys",
+                PoChangeReadRequest.class, requests, PoChangeReadResponseData::from);
     }
 
     /** 作废采购订单变更单。分组OAPI_PO；类型OAPI_PO_PO_CHANGE；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Void",
             serviceName = "e10.oapi.po.change.data.invalid", description = "作废采购订单变更单")
-    public E10OperationBusinessResponse<PoChangeContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.change.data.invalid", request, PoChangeContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<PoChangeVoidResponseData> voidOperation(PoChangeVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废采购订单变更单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Void",
+            serviceName = "e10.oapi.po.change.data.invalid", description = "作废采购订单变更单")
+    public E10OperationBusinessResponse<PoChangeVoidResponseData> voidOperation(List<PoChangeVoidRequest> requests) {
+        return executeExchange("e10.oapi.po.change.data.invalid", "Void_0001", "data_keys",
+                PoChangeVoidRequest.class, requests, PoChangeVoidResponseData::from);
     }
 
     /** 删除采购订单变更单。分组OAPI_PO；类型OAPI_PO_PO_CHANGE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Delete",
             serviceName = "e10.oapi.po.change.data.delete", description = "删除采购订单变更单")
-    public E10OperationBusinessResponse<PoChangeContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.change.data.delete", request, PoChangeContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<PoChangeDeleteResponseData> delete(PoChangeDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除采购订单变更单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Delete",
+            serviceName = "e10.oapi.po.change.data.delete", description = "删除采购订单变更单")
+    public E10OperationBusinessResponse<PoChangeDeleteResponseData> delete(List<PoChangeDeleteRequest> requests) {
+        return executeExchange("e10.oapi.po.change.data.delete", "Delete_0001", "data_keys",
+                PoChangeDeleteRequest.class, requests, PoChangeDeleteResponseData::from);
     }
 
     /** 审核采购订单变更单。分组OAPI_PO；类型OAPI_PO_PO_CHANGE；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Confirm",
             serviceName = "e10.oapi.po.change.data.approve", description = "审核采购订单变更单")
-    public E10OperationBusinessResponse<PoChangeContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.change.data.approve", request, PoChangeContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<PoChangeConfirmResponseData> confirm(PoChangeConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核采购订单变更单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_CHANGE", operation = "Confirm",
+            serviceName = "e10.oapi.po.change.data.approve", description = "审核采购订单变更单")
+    public E10OperationBusinessResponse<PoChangeConfirmResponseData> confirm(List<PoChangeConfirmRequest> requests) {
+        return executeExchange("e10.oapi.po.change.data.approve", "Confirm_0001", "data_keys",
+                PoChangeConfirmRequest.class, requests, PoChangeConfirmResponseData::from);
     }
 
 }

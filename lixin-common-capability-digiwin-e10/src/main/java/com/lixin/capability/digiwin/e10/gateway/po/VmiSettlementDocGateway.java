@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_VMI_SETTLEMENT_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC")
@@ -27,48 +29,88 @@ public final class VmiSettlementDocGateway extends E10Gateway {
     }
 
     /** 读取VMI结算单。分组OAPI_PO；类型OAPI_PO_VMI_SETTLEMENT_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Read",
             serviceName = "e10.oapi.vmi.settlement.doc.details.data.read.get", description = "读取VMI结算单")
-    public E10OperationBusinessResponse<VmiSettlementDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.vmi.settlement.doc.details.data.read.get", request, VmiSettlementDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<VmiSettlementDocReadResponseData> read(VmiSettlementDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取VMI结算单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Read",
+            serviceName = "e10.oapi.vmi.settlement.doc.details.data.read.get", description = "读取VMI结算单")
+    public E10OperationBusinessResponse<VmiSettlementDocReadResponseData> read(List<VmiSettlementDocReadRequest> requests) {
+        return executeExchange("e10.oapi.vmi.settlement.doc.details.data.read.get", "Read_0001", "data_keys",
+                VmiSettlementDocReadRequest.class, requests, VmiSettlementDocReadResponseData::from);
     }
 
     /** 删除VMI结算单。分组OAPI_PO；类型OAPI_PO_VMI_SETTLEMENT_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Delete",
             serviceName = "e10.oapi.vmi.settlement.doc.data.delete", description = "删除VMI结算单")
-    public E10OperationBusinessResponse<VmiSettlementDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.vmi.settlement.doc.data.delete", request, VmiSettlementDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<VmiSettlementDocDeleteResponseData> delete(VmiSettlementDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除VMI结算单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Delete",
+            serviceName = "e10.oapi.vmi.settlement.doc.data.delete", description = "删除VMI结算单")
+    public E10OperationBusinessResponse<VmiSettlementDocDeleteResponseData> delete(List<VmiSettlementDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.vmi.settlement.doc.data.delete", "Delete_0001", "data_keys",
+                VmiSettlementDocDeleteRequest.class, requests, VmiSettlementDocDeleteResponseData::from);
     }
 
     /** 审核VMI结算单。分组OAPI_PO；类型OAPI_PO_VMI_SETTLEMENT_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Confirm",
             serviceName = "e10.oapi.vmi.settlement.doc.data.approve", description = "审核VMI结算单")
-    public E10OperationBusinessResponse<VmiSettlementDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.vmi.settlement.doc.data.approve", request, VmiSettlementDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<VmiSettlementDocConfirmResponseData> confirm(VmiSettlementDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核VMI结算单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.vmi.settlement.doc.data.approve", description = "审核VMI结算单")
+    public E10OperationBusinessResponse<VmiSettlementDocConfirmResponseData> confirm(List<VmiSettlementDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.vmi.settlement.doc.data.approve", "Confirm_0001", "data_keys",
+                VmiSettlementDocConfirmRequest.class, requests, VmiSettlementDocConfirmResponseData::from);
     }
 
     /** 撤销审核VMI结算单。分组OAPI_PO；类型OAPI_PO_VMI_SETTLEMENT_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.vmi.settlement.doc.data.disapprove", description = "撤销审核VMI结算单")
-    public E10OperationBusinessResponse<VmiSettlementDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.vmi.settlement.doc.data.disapprove", request, VmiSettlementDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<VmiSettlementDocDisConfirmResponseData> disConfirm(VmiSettlementDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核VMI结算单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.vmi.settlement.doc.data.disapprove", description = "撤销审核VMI结算单")
+    public E10OperationBusinessResponse<VmiSettlementDocDisConfirmResponseData> disConfirm(List<VmiSettlementDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.vmi.settlement.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                VmiSettlementDocDisConfirmRequest.class, requests, VmiSettlementDocDisConfirmResponseData::from);
     }
 
     /** 作废VMI结算单。分组OAPI_PO；类型OAPI_PO_VMI_SETTLEMENT_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Void",
             serviceName = "e10.oapi.vmi.settlement.doc.data.invalid", description = "作废VMI结算单")
-    public E10OperationBusinessResponse<VmiSettlementDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.vmi.settlement.doc.data.invalid", request, VmiSettlementDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<VmiSettlementDocVoidResponseData> voidOperation(VmiSettlementDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废VMI结算单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_VMI_SETTLEMENT_DOC", operation = "Void",
+            serviceName = "e10.oapi.vmi.settlement.doc.data.invalid", description = "作废VMI结算单")
+    public E10OperationBusinessResponse<VmiSettlementDocVoidResponseData> voidOperation(List<VmiSettlementDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.vmi.settlement.doc.data.invalid", "Void_0001", "data_keys",
+                VmiSettlementDocVoidRequest.class, requests, VmiSettlementDocVoidResponseData::from);
     }
 
 }

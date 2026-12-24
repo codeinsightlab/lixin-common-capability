@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_BM_BOM Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_BM_BOM Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomQueryRow extends E10ObservedRecord {
@@ -37,78 +37,34 @@ public final class BomQueryRow extends E10ObservedRecord {
     @JsonProperty("unit_no") private final JsonNode unitNo;
     /** 引用工厂编号；外部字段quote_factory_no。 */
     @JsonProperty("quote_factory_no") private final JsonNode quoteFactoryNo;
-    /** BOM用量信息_元件品号；外部字段bom_d_item_no。 */
-    @JsonProperty("bom_d_item_no") private final JsonNode bomDItemNo;
-    /** BOM用量信息_类别；外部字段category。 */
-    @JsonProperty("category") private final JsonNode category;
-    /** BOM用量信息_品名；外部字段bom_d_item_name。 */
-    @JsonProperty("bom_d_item_name") private final JsonNode bomDItemName;
-    /** BOM用量信息_规格；外部字段bom_d_item_spec。 */
-    @JsonProperty("bom_d_item_spec") private final JsonNode bomDItemSpec;
-    /** BOM用量信息_组成用量；外部字段component_qty。 */
-    @JsonProperty("component_qty") private final BigDecimal componentQty;
-    /** BOM用量信息_底数；外部字段base_number。 */
-    @JsonProperty("base_number") private final BigInteger baseNumber;
-    /** BOM用量信息_分量损耗；外部字段distribute_qty_loss。 */
-    @JsonProperty("distribute_qty_loss") private final Boolean distributeQtyLoss;
-    /** BOM用量信息_固定损耗量；外部字段fix_loss_qty。 */
-    @JsonProperty("fix_loss_qty") private final BigDecimal fixLossQty;
-    /** BOM用量信息_变动损耗；外部字段change_loss_qty。 */
-    @JsonProperty("change_loss_qty") private final BigDecimal changeLossQty;
-    /** BOM用量信息_超领率；外部字段over_picking_rate。 */
-    @JsonProperty("over_picking_rate") private final BigDecimal overPickingRate;
-    /** BOM用量信息_缺领率；外部字段lack_picking_rate。 */
-    @JsonProperty("lack_picking_rate") private final BigDecimal lackPickingRate;
-    /** BOM用量信息_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** BOM用量信息_失效日期；外部字段expiration_date。 */
-    @JsonProperty("expiration_date") private final JsonNode expirationDate;
-    /** BOM用量信息_成本计算；外部字段cost_calc。 */
-    @JsonProperty("cost_calc") private final Boolean costCalc;
-    /** BOM用量信息_材料类型；外部字段material_type。 */
-    @JsonProperty("material_type") private final JsonNode materialType;
-    /** BOM用量信息_投料间距；外部字段feeding_time_distance。 */
-    @JsonProperty("feeding_time_distance") private final BigInteger feedingTimeDistance;
-    /** BOM用量信息_插件位置；外部字段plug_position。 */
-    @JsonProperty("plug_position") private final JsonNode plugPosition;
-    /** BOM用量信息_备注；外部字段bom_d_remark。 */
-    @JsonProperty("bom_d_remark") private final JsonNode bomDRemark;
     /** 图号；外部字段graph_no。 */
     @JsonProperty("graph_no") private final JsonNode graphNo;
-    /** BOM用量信息_特征码规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
-    /** BOM用量信息_工艺；外部字段op_no。 */
-    @JsonProperty("op_no") private final JsonNode opNo;
-    /** BOM用量信息_工艺名称；外部字段op_name。 */
-    @JsonProperty("op_name") private final JsonNode opName;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** EBOM工程码；外部字段ebom_engineering_code。 */
     @JsonProperty("ebom_engineering_code") private final JsonNode ebomEngineeringCode;
-    /** BOM用量信息_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
 
     private BomQueryRow(JsonNode node) {
         super(node);
@@ -125,42 +81,20 @@ public final class BomQueryRow extends E10ObservedRecord {
         approveStatus = value("approve_status");
         unitNo = value("unit_no");
         quoteFactoryNo = value("quote_factory_no");
-        bomDItemNo = value("bom_d_item_no");
-        category = value("category");
-        bomDItemName = value("bom_d_item_name");
-        bomDItemSpec = value("bom_d_item_spec");
-        componentQty = decimal("component_qty");
-        baseNumber = integer("base_number");
-        distributeQtyLoss = bool("distribute_qty_loss");
-        fixLossQty = decimal("fix_loss_qty");
-        changeLossQty = decimal("change_loss_qty");
-        overPickingRate = decimal("over_picking_rate");
-        lackPickingRate = decimal("lack_picking_rate");
-        effectiveDate = value("effective_date");
-        expirationDate = value("expiration_date");
-        costCalc = bool("cost_calc");
-        materialType = value("material_type");
-        feedingTimeDistance = integer("feeding_time_distance");
-        plugPosition = value("plug_position");
-        bomDRemark = value("bom_d_remark");
         graphNo = value("graph_no");
-        featureNoSpec = value("feature_no_spec");
-        opNo = value("op_no");
-        opName = value("op_name");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         ebomEngineeringCode = value("ebom_engineering_code");
-        itemFeatureNo = value("item_feature_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -206,71 +140,8 @@ public final class BomQueryRow extends E10ObservedRecord {
     /** 读取引用工厂编号（quote_factory_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getQuoteFactoryNo() { return quoteFactoryNo.deepCopy(); }
 
-    /** 读取BOM用量信息_元件品号（bom_d_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBomDItemNo() { return bomDItemNo.deepCopy(); }
-
-    /** 读取BOM用量信息_类别（category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCategory() { return category.deepCopy(); }
-
-    /** 读取BOM用量信息_品名（bom_d_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBomDItemName() { return bomDItemName.deepCopy(); }
-
-    /** 读取BOM用量信息_规格（bom_d_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBomDItemSpec() { return bomDItemSpec.deepCopy(); }
-
-    /** 读取BOM用量信息_组成用量（component_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentQty() { return componentQty; }
-
-    /** 读取BOM用量信息_底数（base_number）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBaseNumber() { return baseNumber; }
-
-    /** 读取BOM用量信息_分量损耗（distribute_qty_loss）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getDistributeQtyLoss() { return distributeQtyLoss; }
-
-    /** 读取BOM用量信息_固定损耗量（fix_loss_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getFixLossQty() { return fixLossQty; }
-
-    /** 读取BOM用量信息_变动损耗（change_loss_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getChangeLossQty() { return changeLossQty; }
-
-    /** 读取BOM用量信息_超领率（over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOverPickingRate() { return overPickingRate; }
-
-    /** 读取BOM用量信息_缺领率（lack_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLackPickingRate() { return lackPickingRate; }
-
-    /** 读取BOM用量信息_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取BOM用量信息_失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
-
-    /** 读取BOM用量信息_成本计算（cost_calc）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getCostCalc() { return costCalc; }
-
-    /** 读取BOM用量信息_材料类型（material_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialType() { return materialType.deepCopy(); }
-
-    /** 读取BOM用量信息_投料间距（feeding_time_distance）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getFeedingTimeDistance() { return feedingTimeDistance; }
-
-    /** 读取BOM用量信息_插件位置（plug_position）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlugPosition() { return plugPosition.deepCopy(); }
-
-    /** 读取BOM用量信息_备注（bom_d_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBomDRemark() { return bomDRemark.deepCopy(); }
-
     /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getGraphNo() { return graphNo.deepCopy(); }
-
-    /** 读取BOM用量信息_特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
-
-    /** 读取BOM用量信息_工艺（op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpNo() { return opNo.deepCopy(); }
-
-    /** 读取BOM用量信息_工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpName() { return opName.deepCopy(); }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -279,7 +150,7 @@ public final class BomQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -288,7 +159,7 @@ public final class BomQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -297,7 +168,7 @@ public final class BomQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -306,12 +177,9 @@ public final class BomQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取EBOM工程码（ebom_engineering_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEbomEngineeringCode() { return ebomEngineeringCode.deepCopy(); }
-
-    /** 读取BOM用量信息_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
 
 }

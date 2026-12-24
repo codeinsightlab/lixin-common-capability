@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CST_COST_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CST_COST_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CostDocQueryRow extends E10ObservedRecord {
@@ -60,7 +60,7 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 创建人编号；外部字段create_user_no。 */
@@ -68,19 +68,19 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_user_date。 */
-    @JsonProperty("last_modify_user_date") private final JsonNode lastModifyUserDate;
+    @JsonProperty("last_modify_user_date") private final String lastModifyUserDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 工厂编号；外部字段plant_no。 */
     @JsonProperty("plant_no") private final JsonNode plantNo;
     /** 工单类型；外部字段wo_type。 */
@@ -96,9 +96,9 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     /** 本期已完工标识；外部字段closed_flag。 */
     @JsonProperty("closed_flag") private final Boolean closedFlag;
     /** 实际完工日期；外部字段actual_complete_date。 */
-    @JsonProperty("actual_complete_date") private final JsonNode actualCompleteDate;
+    @JsonProperty("actual_complete_date") private final String actualCompleteDate;
     /** 实际开工日期；外部字段actual_start_date。 */
-    @JsonProperty("actual_start_date") private final JsonNode actualStartDate;
+    @JsonProperty("actual_start_date") private final String actualStartDate;
     /** 下阶在制参照投入材料数量标识；外部字段lower_level_wipeu_mqty_flag。 */
     @JsonProperty("lower_level_wipeu_mqty_flag") private final Boolean lowerLevelWipeuMqtyFlag;
     /** 成本拆分比率锁定标识；外部字段cost_split_rate_lock_flag。 */
@@ -148,17 +148,17 @@ public final class CostDocQueryRow extends E10ObservedRecord {
         decimalPlaces = value("decimal_places");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         approveStatus = value("approve_status");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyUserDate = value("last_modify_user_date");
+        lastModifyUserDate = text("last_modify_user_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         plantNo = value("plant_no");
         woType = value("wo_type");
         mainProductCostDocNo = value("main_product_cost_doc_no");
@@ -166,8 +166,8 @@ public final class CostDocQueryRow extends E10ObservedRecord {
         accountingPeriodPeriodNo = value("accounting_period_period_no");
         accountingYear = value("accounting_year");
         closedFlag = bool("closed_flag");
-        actualCompleteDate = value("actual_complete_date");
-        actualStartDate = value("actual_start_date");
+        actualCompleteDate = text("actual_complete_date");
+        actualStartDate = text("actual_start_date");
         lowerLevelWipeuMqtyFlag = bool("lower_level_wipeu_mqty_flag");
         costSplitRateLockFlag = bool("cost_split_rate_lock_flag");
         dasiOpeningEuQty = decimal("dasi_opening_eu_qty");
@@ -258,7 +258,7 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
@@ -270,7 +270,7 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -279,7 +279,7 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_user_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserDate() { return lastModifyUserDate.deepCopy(); }
+    public String getLastModifyUserDate() { return lastModifyUserDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -288,7 +288,7 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取工厂编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantNo() { return plantNo.deepCopy(); }
@@ -312,10 +312,10 @@ public final class CostDocQueryRow extends E10ObservedRecord {
     public Boolean getClosedFlag() { return closedFlag; }
 
     /** 读取实际完工日期（actual_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualCompleteDate() { return actualCompleteDate.deepCopy(); }
+    public String getActualCompleteDate() { return actualCompleteDate; }
 
     /** 读取实际开工日期（actual_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualStartDate() { return actualStartDate.deepCopy(); }
+    public String getActualStartDate() { return actualStartDate; }
 
     /** 读取下阶在制参照投入材料数量标识（lower_level_wipeu_mqty_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getLowerLevelWipeuMqtyFlag() { return lowerLevelWipeuMqtyFlag; }

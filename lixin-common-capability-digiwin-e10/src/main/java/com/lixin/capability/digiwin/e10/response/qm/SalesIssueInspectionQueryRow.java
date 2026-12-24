@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_QM_SALES_ISSUE_INSPECTION Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_QM_SALES_ISSUE_INSPECTION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
@@ -18,13 +18,13 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     /** 单据类型名称；外部字段doc_type_name。 */
     @JsonProperty("doc_type_name") private final JsonNode docTypeName;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 检验次数；外部字段qc_times。 */
     @JsonProperty("qc_times") private final BigInteger qcTimes;
     /** 检验日期；外部字段inspection_date。 */
-    @JsonProperty("inspection_date") private final JsonNode inspectionDate;
+    @JsonProperty("inspection_date") private final String inspectionDate;
     /** 销货单；外部字段source_doc_no。 */
     @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
     /** 客户；外部字段customer_shortname。 */
@@ -52,9 +52,9 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     /** 批号说明；外部字段lot_description。 */
     @JsonProperty("lot_description") private final JsonNode lotDescription;
     /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
+    @JsonProperty("effective_date") private final String effectiveDate;
     /** 有效截止日期；外部字段effective_deadline。 */
-    @JsonProperty("effective_deadline") private final JsonNode effectiveDeadline;
+    @JsonProperty("effective_deadline") private final String effectiveDeadline;
     /** 送检人员；外部字段send_inspector_name。 */
     @JsonProperty("send_inspector_name") private final JsonNode sendInspectorName;
     /** 送检部门；外部字段send_inspection_department_name。 */
@@ -83,242 +83,30 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     @JsonProperty("judge_status") private final JsonNode judgeStatus;
     /** 不合格数量；外部字段uneligible_qty。 */
     @JsonProperty("uneligible_qty") private final BigDecimal uneligibleQty;
-    /** 检验项目_不良原因编号；外部字段inspection_item_defect_reason_no。 */
-    @JsonProperty("inspection_item_defect_reason_no") private final JsonNode inspectionItemDefectReasonNo;
-    /** 检验项目_不良原因说明；外部字段inspection_item_defect_reason_description。 */
-    @JsonProperty("inspection_item_defect_reason_description") private final JsonNode inspectionItemDefectReasonDescription;
-    /** 检验项目_抽样数量；外部字段inspection_item_sampling_qty。 */
-    @JsonProperty("inspection_item_sampling_qty") private final BigDecimal inspectionItemSamplingQty;
-    /** 检验项目_规范上限；外部字段inspection_item_specification_upper_limit。 */
-    @JsonProperty("inspection_item_specification_upper_limit") private final BigDecimal inspectionItemSpecificationUpperLimit;
-    /** 检验项目_规范下限；外部字段inspection_item_specification_lower_limit。 */
-    @JsonProperty("inspection_item_specification_lower_limit") private final BigDecimal inspectionItemSpecificationLowerLimit;
-    /** 检验项目_合格；外部字段inspection_item_eligible。 */
-    @JsonProperty("inspection_item_eligible") private final Boolean inspectionItemEligible;
-    /** 检验项目_检验标准说明；外部字段inspection_item_standard_description。 */
-    @JsonProperty("inspection_item_standard_description") private final JsonNode inspectionItemStandardDescription;
-    /** 检验项目_检验标准值；外部字段inspection_item_standard_value。 */
-    @JsonProperty("inspection_item_standard_value") private final BigDecimal inspectionItemStandardValue;
-    /** 检验项目_检验上限；外部字段inspection_item_upper_limit。 */
-    @JsonProperty("inspection_item_upper_limit") private final BigDecimal inspectionItemUpperLimit;
-    /** 检验项目_检验顺序；外部字段inspection_order。 */
-    @JsonProperty("inspection_order") private final BigInteger inspectionOrder;
-    /** 检验项目_检验下限；外部字段inspection_item_lower_limit。 */
-    @JsonProperty("inspection_item_lower_limit") private final BigDecimal inspectionItemLowerLimit;
-    /** 检验项目_检验项目编号；外部字段inspection_item_no。 */
-    @JsonProperty("inspection_item_no") private final JsonNode inspectionItemNo;
-    /** 检验项目_检验项目名称；外部字段inspection_item_name。 */
-    @JsonProperty("inspection_item_name") private final JsonNode inspectionItemName;
-    /** 检验项目_拒收数量Re；外部字段inspection_item_rejected_qty。 */
-    @JsonProperty("inspection_item_rejected_qty") private final BigDecimal inspectionItemRejectedQty;
-    /** 检验项目_缺点等级；外部字段inspection_defect_grade。 */
-    @JsonProperty("inspection_defect_grade") private final JsonNode inspectionDefectGrade;
-    /** 检验项目_序号；外部字段inspection_item_seq。 */
-    @JsonProperty("inspection_item_seq") private final BigInteger inspectionItemSeq;
-    /** 检验项目_影响判定；外部字段inspection_item_effect_judge。 */
-    @JsonProperty("inspection_item_effect_judge") private final Boolean inspectionItemEffectJudge;
-    /** 检验项目_允收数量Ac；外部字段inspection_item_accepted_qty。 */
-    @JsonProperty("inspection_item_accepted_qty") private final BigDecimal inspectionItemAcceptedQty;
-    /** 检验项目_检验项目说明；外部字段inspection_item_description。 */
-    @JsonProperty("inspection_item_description") private final JsonNode inspectionItemDescription;
-    /** 检验项目_不良数量；外部字段inspection_item_defect_qty。 */
-    @JsonProperty("inspection_item_defect_qty") private final BigDecimal inspectionItemDefectQty;
-    /** 检验项目_备注；外部字段inspection_item_remark。 */
-    @JsonProperty("inspection_item_remark") private final JsonNode inspectionItemRemark;
-    /** 多次检验_检验次数；外部字段repeat_inspection_qc_times。 */
-    @JsonProperty("repeat_inspection_qc_times") private final BigInteger repeatInspectionQcTimes;
-    /** 多次检验_允收数量Ac；外部字段repeat_inspection_accepted_qty。 */
-    @JsonProperty("repeat_inspection_accepted_qty") private final BigDecimal repeatInspectionAcceptedQty;
-    /** 多次检验_不良数量；外部字段repeat_inspection_defect_qty。 */
-    @JsonProperty("repeat_inspection_defect_qty") private final BigDecimal repeatInspectionDefectQty;
-    /** 多次检验_抽样数量；外部字段repeat_inspection_sampling_qty。 */
-    @JsonProperty("repeat_inspection_sampling_qty") private final BigDecimal repeatInspectionSamplingQty;
-    /** 多次检验_拒收数量Re；外部字段repeat_inspection_rejected_qty。 */
-    @JsonProperty("repeat_inspection_rejected_qty") private final BigDecimal repeatInspectionRejectedQty;
-    /** 多次检验_备注；外部字段repeat_inspection_remark。 */
-    @JsonProperty("repeat_inspection_remark") private final JsonNode repeatInspectionRemark;
-    /** 测量值_合格；外部字段measure_value_eligible。 */
-    @JsonProperty("measure_value_eligible") private final Boolean measureValueEligible;
-    /** 测量值_测量值；外部字段measured_value。 */
-    @JsonProperty("measured_value") private final BigDecimal measuredValue;
-    /** 测量值_备注；外部字段measure_value_remark。 */
-    @JsonProperty("measure_value_remark") private final JsonNode measureValueRemark;
-    /** 测量值_序号；外部字段measure_value_seq。 */
-    @JsonProperty("measure_value_seq") private final BigInteger measureValueSeq;
-    /** 不良原因_不良原因编号；外部字段defect_reason_defect_reason_no。 */
-    @JsonProperty("defect_reason_defect_reason_no") private final JsonNode defectReasonDefectReasonNo;
-    /** 不良原因_不良原因说明；外部字段defect_reason_defect_reason_description。 */
-    @JsonProperty("defect_reason_defect_reason_description") private final JsonNode defectReasonDefectReasonDescription;
-    /** 不良原因_不合格数；外部字段defect_reason_uneligible_qty。 */
-    @JsonProperty("defect_reason_uneligible_qty") private final BigDecimal defectReasonUneligibleQty;
-    /** 不良原因_备注；外部字段defect_reason_remark。 */
-    @JsonProperty("defect_reason_remark") private final JsonNode defectReasonRemark;
-    /** 不良原因_序号；外部字段defect_reason_seq。 */
-    @JsonProperty("defect_reason_seq") private final BigInteger defectReasonSeq;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 检验项目_自定义字段0；外部字段inspection_item_udf001。 */
-    @JsonProperty("inspection_item_udf001") private final BigDecimal inspectionItemUdf001;
-    /** 检验项目_自定义字段1；外部字段inspection_item_udf002。 */
-    @JsonProperty("inspection_item_udf002") private final BigDecimal inspectionItemUdf002;
-    /** 检验项目_自定义字段2；外部字段inspection_item_udf003。 */
-    @JsonProperty("inspection_item_udf003") private final BigDecimal inspectionItemUdf003;
-    /** 检验项目_自定义字段3；外部字段inspection_item_udf011。 */
-    @JsonProperty("inspection_item_udf011") private final BigDecimal inspectionItemUdf011;
-    /** 检验项目_自定义字段4；外部字段inspection_item_udf012。 */
-    @JsonProperty("inspection_item_udf012") private final BigDecimal inspectionItemUdf012;
-    /** 检验项目_自定义字段5；外部字段inspection_item_udf013。 */
-    @JsonProperty("inspection_item_udf013") private final BigDecimal inspectionItemUdf013;
-    /** 检验项目_自定义字段6；外部字段inspection_item_udf021。 */
-    @JsonProperty("inspection_item_udf021") private final JsonNode inspectionItemUdf021;
-    /** 检验项目_自定义字段7；外部字段inspection_item_udf022。 */
-    @JsonProperty("inspection_item_udf022") private final JsonNode inspectionItemUdf022;
-    /** 检验项目_自定义字段8；外部字段inspection_item_udf023。 */
-    @JsonProperty("inspection_item_udf023") private final JsonNode inspectionItemUdf023;
-    /** 检验项目_自定义字段9；外部字段inspection_item_udf024。 */
-    @JsonProperty("inspection_item_udf024") private final JsonNode inspectionItemUdf024;
-    /** 检验项目_自定义字段10；外部字段inspection_item_udf025。 */
-    @JsonProperty("inspection_item_udf025") private final JsonNode inspectionItemUdf025;
-    /** 检验项目_自定义字段11；外部字段inspection_item_udf026。 */
-    @JsonProperty("inspection_item_udf026") private final JsonNode inspectionItemUdf026;
-    /** 检验项目_自定义字段12；外部字段inspection_item_udf041。 */
-    @JsonProperty("inspection_item_udf041") private final JsonNode inspectionItemUdf041;
-    /** 检验项目_自定义字段13；外部字段inspection_item_udf042。 */
-    @JsonProperty("inspection_item_udf042") private final JsonNode inspectionItemUdf042;
-    /** 测量值_自定义字段0；外部字段measure_value_udf001。 */
-    @JsonProperty("measure_value_udf001") private final BigDecimal measureValueUdf001;
-    /** 测量值_自定义字段1；外部字段measure_value_udf002。 */
-    @JsonProperty("measure_value_udf002") private final BigDecimal measureValueUdf002;
-    /** 测量值_自定义字段2；外部字段measure_value_udf003。 */
-    @JsonProperty("measure_value_udf003") private final BigDecimal measureValueUdf003;
-    /** 测量值_自定义字段3；外部字段measure_value_udf011。 */
-    @JsonProperty("measure_value_udf011") private final BigDecimal measureValueUdf011;
-    /** 测量值_自定义字段4；外部字段measure_value_udf012。 */
-    @JsonProperty("measure_value_udf012") private final BigDecimal measureValueUdf012;
-    /** 测量值_自定义字段5；外部字段measure_value_udf013。 */
-    @JsonProperty("measure_value_udf013") private final BigDecimal measureValueUdf013;
-    /** 测量值_自定义字段6；外部字段measure_value_udf021。 */
-    @JsonProperty("measure_value_udf021") private final JsonNode measureValueUdf021;
-    /** 测量值_自定义字段7；外部字段measure_value_udf022。 */
-    @JsonProperty("measure_value_udf022") private final JsonNode measureValueUdf022;
-    /** 测量值_自定义字段8；外部字段measure_value_udf023。 */
-    @JsonProperty("measure_value_udf023") private final JsonNode measureValueUdf023;
-    /** 测量值_自定义字段9；外部字段measure_value_udf024。 */
-    @JsonProperty("measure_value_udf024") private final JsonNode measureValueUdf024;
-    /** 测量值_自定义字段10；外部字段measure_value_udf025。 */
-    @JsonProperty("measure_value_udf025") private final JsonNode measureValueUdf025;
-    /** 测量值_自定义字段11；外部字段measure_value_udf026。 */
-    @JsonProperty("measure_value_udf026") private final JsonNode measureValueUdf026;
-    /** 测量值_自定义字段12；外部字段measure_value_udf041。 */
-    @JsonProperty("measure_value_udf041") private final JsonNode measureValueUdf041;
-    /** 测量值_自定义字段13；外部字段measure_value_udf042。 */
-    @JsonProperty("measure_value_udf042") private final JsonNode measureValueUdf042;
-    /** 测量值_自定义字段0；外部字段defect_reason_udf001。 */
-    @JsonProperty("defect_reason_udf001") private final BigDecimal defectReasonUdf001;
-    /** 不良原因_自定义字段1；外部字段defect_reason_udf002。 */
-    @JsonProperty("defect_reason_udf002") private final BigDecimal defectReasonUdf002;
-    /** 不良原因_自定义字段2；外部字段defect_reason_udf003。 */
-    @JsonProperty("defect_reason_udf003") private final BigDecimal defectReasonUdf003;
-    /** 不良原因_自定义字段3；外部字段defect_reason_udf011。 */
-    @JsonProperty("defect_reason_udf011") private final BigDecimal defectReasonUdf011;
-    /** 不良原因_自定义字段4；外部字段defect_reason_udf012。 */
-    @JsonProperty("defect_reason_udf012") private final BigDecimal defectReasonUdf012;
-    /** 不良原因_自定义字段5；外部字段defect_reason_udf013。 */
-    @JsonProperty("defect_reason_udf013") private final BigDecimal defectReasonUdf013;
-    /** 不良原因_自定义字段6；外部字段defect_reason_udf021。 */
-    @JsonProperty("defect_reason_udf021") private final JsonNode defectReasonUdf021;
-    /** 不良原因_自定义字段7；外部字段defect_reason_udf022。 */
-    @JsonProperty("defect_reason_udf022") private final JsonNode defectReasonUdf022;
-    /** 不良原因_自定义字段8；外部字段defect_reason_udf023。 */
-    @JsonProperty("defect_reason_udf023") private final JsonNode defectReasonUdf023;
-    /** 不良原因_自定义字段9；外部字段defect_reason_udf024。 */
-    @JsonProperty("defect_reason_udf024") private final JsonNode defectReasonUdf024;
-    /** 不良原因_自定义字段10；外部字段defect_reason_udf025。 */
-    @JsonProperty("defect_reason_udf025") private final JsonNode defectReasonUdf025;
-    /** 不良原因_自定义字段11；外部字段defect_reason_udf026。 */
-    @JsonProperty("defect_reason_udf026") private final JsonNode defectReasonUdf026;
-    /** 不良原因_自定义字段12；外部字段defect_reason_udf041。 */
-    @JsonProperty("defect_reason_udf041") private final JsonNode defectReasonUdf041;
-    /** 不良原因_自定义字段13；外部字段defect_reason_udf042。 */
-    @JsonProperty("defect_reason_udf042") private final JsonNode defectReasonUdf042;
-    /** 多次检验_自定义字段0；外部字段repeat_inspection_udf001。 */
-    @JsonProperty("repeat_inspection_udf001") private final BigDecimal repeatInspectionUdf001;
-    /** 多次检验_自定义字段1；外部字段repeat_inspection_udf002。 */
-    @JsonProperty("repeat_inspection_udf002") private final BigDecimal repeatInspectionUdf002;
-    /** 多次检验_自定义字段2；外部字段repeat_inspection_udf003。 */
-    @JsonProperty("repeat_inspection_udf003") private final BigDecimal repeatInspectionUdf003;
-    /** 多次检验_自定义字段3；外部字段repeat_inspection_udf011。 */
-    @JsonProperty("repeat_inspection_udf011") private final BigDecimal repeatInspectionUdf011;
-    /** 多次检验_自定义字段4；外部字段repeat_inspection_udf012。 */
-    @JsonProperty("repeat_inspection_udf012") private final BigDecimal repeatInspectionUdf012;
-    /** 多次检验_自定义字段5；外部字段repeat_inspection_udf013。 */
-    @JsonProperty("repeat_inspection_udf013") private final BigDecimal repeatInspectionUdf013;
-    /** 多次检验_自定义字段6；外部字段repeat_inspection_udf021。 */
-    @JsonProperty("repeat_inspection_udf021") private final JsonNode repeatInspectionUdf021;
-    /** 多次检验_自定义字段7；外部字段repeat_inspection_udf022。 */
-    @JsonProperty("repeat_inspection_udf022") private final JsonNode repeatInspectionUdf022;
-    /** 多次检验_自定义字段8；外部字段repeat_inspection_udf023。 */
-    @JsonProperty("repeat_inspection_udf023") private final JsonNode repeatInspectionUdf023;
-    /** 多次检验_自定义字段9；外部字段repeat_inspection_udf024。 */
-    @JsonProperty("repeat_inspection_udf024") private final JsonNode repeatInspectionUdf024;
-    /** 多次检验_自定义字段10；外部字段repeat_inspection_udf025。 */
-    @JsonProperty("repeat_inspection_udf025") private final JsonNode repeatInspectionUdf025;
-    /** 多次检验_自定义字段11；外部字段repeat_inspection_udf026。 */
-    @JsonProperty("repeat_inspection_udf026") private final JsonNode repeatInspectionUdf026;
-    /** 多次检验_自定义字段12；外部字段repeat_inspection_udf041。 */
-    @JsonProperty("repeat_inspection_udf041") private final JsonNode repeatInspectionUdf041;
-    /** 多次检验_自定义字段13；外部字段repeat_inspection_udf042。 */
-    @JsonProperty("repeat_inspection_udf042") private final JsonNode repeatInspectionUdf042;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
 
@@ -327,10 +115,10 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
         omSiteId = value("om_site_id");
         plantName = value("plant_name");
         docTypeName = value("doc_type_name");
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         docNo = value("doc_no");
         qcTimes = integer("qc_times");
-        inspectionDate = value("inspection_date");
+        inspectionDate = text("inspection_date");
         sourceDocNo = value("source_doc_no");
         customerShortname = value("customer_shortname");
         inspectionDepartmentName = value("inspection_department_name");
@@ -344,8 +132,8 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
         warehouseName = value("warehouse_name");
         lotNo = value("lot_no");
         lotDescription = value("lot_description");
-        effectiveDate = value("effective_date");
-        effectiveDeadline = value("effective_deadline");
+        effectiveDate = text("effective_date");
+        effectiveDeadline = text("effective_deadline");
         sendInspectorName = value("send_inspector_name");
         sendInspectionDepartmentName = value("send_inspection_department_name");
         maxSamplingTimes = value("max_sampling_times");
@@ -360,124 +148,18 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
         remark = value("remark");
         judgeStatus = value("judge_status");
         uneligibleQty = decimal("uneligible_qty");
-        inspectionItemDefectReasonNo = value("inspection_item_defect_reason_no");
-        inspectionItemDefectReasonDescription = value("inspection_item_defect_reason_description");
-        inspectionItemSamplingQty = decimal("inspection_item_sampling_qty");
-        inspectionItemSpecificationUpperLimit = decimal("inspection_item_specification_upper_limit");
-        inspectionItemSpecificationLowerLimit = decimal("inspection_item_specification_lower_limit");
-        inspectionItemEligible = bool("inspection_item_eligible");
-        inspectionItemStandardDescription = value("inspection_item_standard_description");
-        inspectionItemStandardValue = decimal("inspection_item_standard_value");
-        inspectionItemUpperLimit = decimal("inspection_item_upper_limit");
-        inspectionOrder = integer("inspection_order");
-        inspectionItemLowerLimit = decimal("inspection_item_lower_limit");
-        inspectionItemNo = value("inspection_item_no");
-        inspectionItemName = value("inspection_item_name");
-        inspectionItemRejectedQty = decimal("inspection_item_rejected_qty");
-        inspectionDefectGrade = value("inspection_defect_grade");
-        inspectionItemSeq = integer("inspection_item_seq");
-        inspectionItemEffectJudge = bool("inspection_item_effect_judge");
-        inspectionItemAcceptedQty = decimal("inspection_item_accepted_qty");
-        inspectionItemDescription = value("inspection_item_description");
-        inspectionItemDefectQty = decimal("inspection_item_defect_qty");
-        inspectionItemRemark = value("inspection_item_remark");
-        repeatInspectionQcTimes = integer("repeat_inspection_qc_times");
-        repeatInspectionAcceptedQty = decimal("repeat_inspection_accepted_qty");
-        repeatInspectionDefectQty = decimal("repeat_inspection_defect_qty");
-        repeatInspectionSamplingQty = decimal("repeat_inspection_sampling_qty");
-        repeatInspectionRejectedQty = decimal("repeat_inspection_rejected_qty");
-        repeatInspectionRemark = value("repeat_inspection_remark");
-        measureValueEligible = bool("measure_value_eligible");
-        measuredValue = decimal("measured_value");
-        measureValueRemark = value("measure_value_remark");
-        measureValueSeq = integer("measure_value_seq");
-        defectReasonDefectReasonNo = value("defect_reason_defect_reason_no");
-        defectReasonDefectReasonDescription = value("defect_reason_defect_reason_description");
-        defectReasonUneligibleQty = decimal("defect_reason_uneligible_qty");
-        defectReasonRemark = value("defect_reason_remark");
-        defectReasonSeq = integer("defect_reason_seq");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        inspectionItemUdf001 = decimal("inspection_item_udf001");
-        inspectionItemUdf002 = decimal("inspection_item_udf002");
-        inspectionItemUdf003 = decimal("inspection_item_udf003");
-        inspectionItemUdf011 = decimal("inspection_item_udf011");
-        inspectionItemUdf012 = decimal("inspection_item_udf012");
-        inspectionItemUdf013 = decimal("inspection_item_udf013");
-        inspectionItemUdf021 = value("inspection_item_udf021");
-        inspectionItemUdf022 = value("inspection_item_udf022");
-        inspectionItemUdf023 = value("inspection_item_udf023");
-        inspectionItemUdf024 = value("inspection_item_udf024");
-        inspectionItemUdf025 = value("inspection_item_udf025");
-        inspectionItemUdf026 = value("inspection_item_udf026");
-        inspectionItemUdf041 = value("inspection_item_udf041");
-        inspectionItemUdf042 = value("inspection_item_udf042");
-        measureValueUdf001 = decimal("measure_value_udf001");
-        measureValueUdf002 = decimal("measure_value_udf002");
-        measureValueUdf003 = decimal("measure_value_udf003");
-        measureValueUdf011 = decimal("measure_value_udf011");
-        measureValueUdf012 = decimal("measure_value_udf012");
-        measureValueUdf013 = decimal("measure_value_udf013");
-        measureValueUdf021 = value("measure_value_udf021");
-        measureValueUdf022 = value("measure_value_udf022");
-        measureValueUdf023 = value("measure_value_udf023");
-        measureValueUdf024 = value("measure_value_udf024");
-        measureValueUdf025 = value("measure_value_udf025");
-        measureValueUdf026 = value("measure_value_udf026");
-        measureValueUdf041 = value("measure_value_udf041");
-        measureValueUdf042 = value("measure_value_udf042");
-        defectReasonUdf001 = decimal("defect_reason_udf001");
-        defectReasonUdf002 = decimal("defect_reason_udf002");
-        defectReasonUdf003 = decimal("defect_reason_udf003");
-        defectReasonUdf011 = decimal("defect_reason_udf011");
-        defectReasonUdf012 = decimal("defect_reason_udf012");
-        defectReasonUdf013 = decimal("defect_reason_udf013");
-        defectReasonUdf021 = value("defect_reason_udf021");
-        defectReasonUdf022 = value("defect_reason_udf022");
-        defectReasonUdf023 = value("defect_reason_udf023");
-        defectReasonUdf024 = value("defect_reason_udf024");
-        defectReasonUdf025 = value("defect_reason_udf025");
-        defectReasonUdf026 = value("defect_reason_udf026");
-        defectReasonUdf041 = value("defect_reason_udf041");
-        defectReasonUdf042 = value("defect_reason_udf042");
-        repeatInspectionUdf001 = decimal("repeat_inspection_udf001");
-        repeatInspectionUdf002 = decimal("repeat_inspection_udf002");
-        repeatInspectionUdf003 = decimal("repeat_inspection_udf003");
-        repeatInspectionUdf011 = decimal("repeat_inspection_udf011");
-        repeatInspectionUdf012 = decimal("repeat_inspection_udf012");
-        repeatInspectionUdf013 = decimal("repeat_inspection_udf013");
-        repeatInspectionUdf021 = value("repeat_inspection_udf021");
-        repeatInspectionUdf022 = value("repeat_inspection_udf022");
-        repeatInspectionUdf023 = value("repeat_inspection_udf023");
-        repeatInspectionUdf024 = value("repeat_inspection_udf024");
-        repeatInspectionUdf025 = value("repeat_inspection_udf025");
-        repeatInspectionUdf026 = value("repeat_inspection_udf026");
-        repeatInspectionUdf041 = value("repeat_inspection_udf041");
-        repeatInspectionUdf042 = value("repeat_inspection_udf042");
+        modifyDate = text("modify_date");
         docTypeNo = value("doc_type_no");
     }
 
@@ -495,7 +177,7 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
@@ -504,7 +186,7 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public BigInteger getQcTimes() { return qcTimes; }
 
     /** 读取检验日期（inspection_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDate() { return inspectionDate.deepCopy(); }
+    public String getInspectionDate() { return inspectionDate; }
 
     /** 读取销货单（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
@@ -546,10 +228,10 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
+    public String getEffectiveDate() { return effectiveDate; }
 
     /** 读取有效截止日期（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
+    public String getEffectiveDeadline() { return effectiveDeadline; }
 
     /** 读取送检人员（send_inspector_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSendInspectorName() { return sendInspectorName.deepCopy(); }
@@ -593,156 +275,6 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     /** 读取不合格数量（uneligible_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUneligibleQty() { return uneligibleQty; }
 
-    /** 读取检验项目_不良原因编号（inspection_item_defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemDefectReasonNo() { return inspectionItemDefectReasonNo.deepCopy(); }
-
-    /** 读取检验项目_不良原因说明（inspection_item_defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemDefectReasonDescription() { return inspectionItemDefectReasonDescription.deepCopy(); }
-
-    /** 读取检验项目_抽样数量（inspection_item_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemSamplingQty() { return inspectionItemSamplingQty; }
-
-    /** 读取检验项目_规范上限（inspection_item_specification_upper_limit）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemSpecificationUpperLimit() { return inspectionItemSpecificationUpperLimit; }
-
-    /** 读取检验项目_规范下限（inspection_item_specification_lower_limit）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemSpecificationLowerLimit() { return inspectionItemSpecificationLowerLimit; }
-
-    /** 读取检验项目_合格（inspection_item_eligible）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getInspectionItemEligible() { return inspectionItemEligible; }
-
-    /** 读取检验项目_检验标准说明（inspection_item_standard_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemStandardDescription() { return inspectionItemStandardDescription.deepCopy(); }
-
-    /** 读取检验项目_检验标准值（inspection_item_standard_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemStandardValue() { return inspectionItemStandardValue; }
-
-    /** 读取检验项目_检验上限（inspection_item_upper_limit）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUpperLimit() { return inspectionItemUpperLimit; }
-
-    /** 读取检验项目_检验顺序（inspection_order）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInspectionOrder() { return inspectionOrder; }
-
-    /** 读取检验项目_检验下限（inspection_item_lower_limit）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemLowerLimit() { return inspectionItemLowerLimit; }
-
-    /** 读取检验项目_检验项目编号（inspection_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemNo() { return inspectionItemNo.deepCopy(); }
-
-    /** 读取检验项目_检验项目名称（inspection_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemName() { return inspectionItemName.deepCopy(); }
-
-    /** 读取检验项目_拒收数量Re（inspection_item_rejected_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemRejectedQty() { return inspectionItemRejectedQty; }
-
-    /** 读取检验项目_缺点等级（inspection_defect_grade）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDefectGrade() { return inspectionDefectGrade.deepCopy(); }
-
-    /** 读取检验项目_序号（inspection_item_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInspectionItemSeq() { return inspectionItemSeq; }
-
-    /** 读取检验项目_影响判定（inspection_item_effect_judge）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getInspectionItemEffectJudge() { return inspectionItemEffectJudge; }
-
-    /** 读取检验项目_允收数量Ac（inspection_item_accepted_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemAcceptedQty() { return inspectionItemAcceptedQty; }
-
-    /** 读取检验项目_检验项目说明（inspection_item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemDescription() { return inspectionItemDescription.deepCopy(); }
-
-    /** 读取检验项目_不良数量（inspection_item_defect_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemDefectQty() { return inspectionItemDefectQty; }
-
-    /** 读取检验项目_备注（inspection_item_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemRemark() { return inspectionItemRemark.deepCopy(); }
-
-    /** 读取多次检验_检验次数（repeat_inspection_qc_times）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getRepeatInspectionQcTimes() { return repeatInspectionQcTimes; }
-
-    /** 读取多次检验_允收数量Ac（repeat_inspection_accepted_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionAcceptedQty() { return repeatInspectionAcceptedQty; }
-
-    /** 读取多次检验_不良数量（repeat_inspection_defect_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionDefectQty() { return repeatInspectionDefectQty; }
-
-    /** 读取多次检验_抽样数量（repeat_inspection_sampling_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionSamplingQty() { return repeatInspectionSamplingQty; }
-
-    /** 读取多次检验_拒收数量Re（repeat_inspection_rejected_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionRejectedQty() { return repeatInspectionRejectedQty; }
-
-    /** 读取多次检验_备注（repeat_inspection_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionRemark() { return repeatInspectionRemark.deepCopy(); }
-
-    /** 读取测量值_合格（measure_value_eligible）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMeasureValueEligible() { return measureValueEligible; }
-
-    /** 读取测量值_测量值（measured_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasuredValue() { return measuredValue; }
-
-    /** 读取测量值_备注（measure_value_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueRemark() { return measureValueRemark.deepCopy(); }
-
-    /** 读取测量值_序号（measure_value_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMeasureValueSeq() { return measureValueSeq; }
-
-    /** 读取不良原因_不良原因编号（defect_reason_defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonDefectReasonNo() { return defectReasonDefectReasonNo.deepCopy(); }
-
-    /** 读取不良原因_不良原因说明（defect_reason_defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonDefectReasonDescription() { return defectReasonDefectReasonDescription.deepCopy(); }
-
-    /** 读取不良原因_不合格数（defect_reason_uneligible_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUneligibleQty() { return defectReasonUneligibleQty; }
-
-    /** 读取不良原因_备注（defect_reason_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonRemark() { return defectReasonRemark.deepCopy(); }
-
-    /** 读取不良原因_序号（defect_reason_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDefectReasonSeq() { return defectReasonSeq; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -750,7 +282,7 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -759,7 +291,7 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -768,7 +300,7 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -777,175 +309,7 @@ public final class SalesIssueInspectionQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取检验项目_自定义字段0（inspection_item_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUdf001() { return inspectionItemUdf001; }
-
-    /** 读取检验项目_自定义字段1（inspection_item_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUdf002() { return inspectionItemUdf002; }
-
-    /** 读取检验项目_自定义字段2（inspection_item_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUdf003() { return inspectionItemUdf003; }
-
-    /** 读取检验项目_自定义字段3（inspection_item_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUdf011() { return inspectionItemUdf011; }
-
-    /** 读取检验项目_自定义字段4（inspection_item_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUdf012() { return inspectionItemUdf012; }
-
-    /** 读取检验项目_自定义字段5（inspection_item_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInspectionItemUdf013() { return inspectionItemUdf013; }
-
-    /** 读取检验项目_自定义字段6（inspection_item_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf021() { return inspectionItemUdf021.deepCopy(); }
-
-    /** 读取检验项目_自定义字段7（inspection_item_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf022() { return inspectionItemUdf022.deepCopy(); }
-
-    /** 读取检验项目_自定义字段8（inspection_item_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf023() { return inspectionItemUdf023.deepCopy(); }
-
-    /** 读取检验项目_自定义字段9（inspection_item_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf024() { return inspectionItemUdf024.deepCopy(); }
-
-    /** 读取检验项目_自定义字段10（inspection_item_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf025() { return inspectionItemUdf025.deepCopy(); }
-
-    /** 读取检验项目_自定义字段11（inspection_item_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf026() { return inspectionItemUdf026.deepCopy(); }
-
-    /** 读取检验项目_自定义字段12（inspection_item_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf041() { return inspectionItemUdf041.deepCopy(); }
-
-    /** 读取检验项目_自定义字段13（inspection_item_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemUdf042() { return inspectionItemUdf042.deepCopy(); }
-
-    /** 读取测量值_自定义字段0（measure_value_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasureValueUdf001() { return measureValueUdf001; }
-
-    /** 读取测量值_自定义字段1（measure_value_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasureValueUdf002() { return measureValueUdf002; }
-
-    /** 读取测量值_自定义字段2（measure_value_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasureValueUdf003() { return measureValueUdf003; }
-
-    /** 读取测量值_自定义字段3（measure_value_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasureValueUdf011() { return measureValueUdf011; }
-
-    /** 读取测量值_自定义字段4（measure_value_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasureValueUdf012() { return measureValueUdf012; }
-
-    /** 读取测量值_自定义字段5（measure_value_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMeasureValueUdf013() { return measureValueUdf013; }
-
-    /** 读取测量值_自定义字段6（measure_value_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf021() { return measureValueUdf021.deepCopy(); }
-
-    /** 读取测量值_自定义字段7（measure_value_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf022() { return measureValueUdf022.deepCopy(); }
-
-    /** 读取测量值_自定义字段8（measure_value_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf023() { return measureValueUdf023.deepCopy(); }
-
-    /** 读取测量值_自定义字段9（measure_value_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf024() { return measureValueUdf024.deepCopy(); }
-
-    /** 读取测量值_自定义字段10（measure_value_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf025() { return measureValueUdf025.deepCopy(); }
-
-    /** 读取测量值_自定义字段11（measure_value_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf026() { return measureValueUdf026.deepCopy(); }
-
-    /** 读取测量值_自定义字段12（measure_value_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf041() { return measureValueUdf041.deepCopy(); }
-
-    /** 读取测量值_自定义字段13（measure_value_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureValueUdf042() { return measureValueUdf042.deepCopy(); }
-
-    /** 读取测量值_自定义字段0（defect_reason_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUdf001() { return defectReasonUdf001; }
-
-    /** 读取不良原因_自定义字段1（defect_reason_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUdf002() { return defectReasonUdf002; }
-
-    /** 读取不良原因_自定义字段2（defect_reason_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUdf003() { return defectReasonUdf003; }
-
-    /** 读取不良原因_自定义字段3（defect_reason_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUdf011() { return defectReasonUdf011; }
-
-    /** 读取不良原因_自定义字段4（defect_reason_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUdf012() { return defectReasonUdf012; }
-
-    /** 读取不良原因_自定义字段5（defect_reason_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDefectReasonUdf013() { return defectReasonUdf013; }
-
-    /** 读取不良原因_自定义字段6（defect_reason_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf021() { return defectReasonUdf021.deepCopy(); }
-
-    /** 读取不良原因_自定义字段7（defect_reason_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf022() { return defectReasonUdf022.deepCopy(); }
-
-    /** 读取不良原因_自定义字段8（defect_reason_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf023() { return defectReasonUdf023.deepCopy(); }
-
-    /** 读取不良原因_自定义字段9（defect_reason_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf024() { return defectReasonUdf024.deepCopy(); }
-
-    /** 读取不良原因_自定义字段10（defect_reason_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf025() { return defectReasonUdf025.deepCopy(); }
-
-    /** 读取不良原因_自定义字段11（defect_reason_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf026() { return defectReasonUdf026.deepCopy(); }
-
-    /** 读取不良原因_自定义字段12（defect_reason_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf041() { return defectReasonUdf041.deepCopy(); }
-
-    /** 读取不良原因_自定义字段13（defect_reason_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonUdf042() { return defectReasonUdf042.deepCopy(); }
-
-    /** 读取多次检验_自定义字段0（repeat_inspection_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionUdf001() { return repeatInspectionUdf001; }
-
-    /** 读取多次检验_自定义字段1（repeat_inspection_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionUdf002() { return repeatInspectionUdf002; }
-
-    /** 读取多次检验_自定义字段2（repeat_inspection_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionUdf003() { return repeatInspectionUdf003; }
-
-    /** 读取多次检验_自定义字段3（repeat_inspection_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionUdf011() { return repeatInspectionUdf011; }
-
-    /** 读取多次检验_自定义字段4（repeat_inspection_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionUdf012() { return repeatInspectionUdf012; }
-
-    /** 读取多次检验_自定义字段5（repeat_inspection_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepeatInspectionUdf013() { return repeatInspectionUdf013; }
-
-    /** 读取多次检验_自定义字段6（repeat_inspection_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf021() { return repeatInspectionUdf021.deepCopy(); }
-
-    /** 读取多次检验_自定义字段7（repeat_inspection_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf022() { return repeatInspectionUdf022.deepCopy(); }
-
-    /** 读取多次检验_自定义字段8（repeat_inspection_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf023() { return repeatInspectionUdf023.deepCopy(); }
-
-    /** 读取多次检验_自定义字段9（repeat_inspection_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf024() { return repeatInspectionUdf024.deepCopy(); }
-
-    /** 读取多次检验_自定义字段10（repeat_inspection_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf025() { return repeatInspectionUdf025.deepCopy(); }
-
-    /** 读取多次检验_自定义字段11（repeat_inspection_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf026() { return repeatInspectionUdf026.deepCopy(); }
-
-    /** 读取多次检验_自定义字段12（repeat_inspection_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf041() { return repeatInspectionUdf041.deepCopy(); }
-
-    /** 读取多次检验_自定义字段13（repeat_inspection_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepeatInspectionUdf042() { return repeatInspectionUdf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }

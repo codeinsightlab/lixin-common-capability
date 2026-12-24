@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AM_ASSET_IMPAIRMENT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AM_ASSET_IMPAIRMENT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetImpairmentQueryRow extends E10ObservedRecord {
@@ -26,9 +26,9 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 业务日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 资产编号；外部字段asset_no。 */
     @JsonProperty("asset_no") private final JsonNode assetNo;
     /** 资产名称；外部字段asset_name。 */
@@ -48,115 +48,27 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 资产类别编号；外部字段asset_category_no。 */
     @JsonProperty("asset_category_no") private final JsonNode assetCategoryNo;
-    /** 资产性质；外部字段asset_property。 */
-    @JsonProperty("asset_property") private final BigInteger assetProperty;
-    /** 资产状态；外部字段asset_status。 */
-    @JsonProperty("asset_status") private final BigInteger assetStatus;
-    /** 计量模式；外部字段countway。 */
-    @JsonProperty("countway") private final BigInteger countway;
-    /** 可收回金额为零标识；外部字段return_amount_is_zero。 */
-    @JsonProperty("return_amount_is_zero") private final Boolean returnAmountIsZero;
-    /** 会计；外部字段accounting_flag。 */
-    @JsonProperty("accounting_flag") private final Boolean accountingFlag;
-    /** 摊提方法；外部字段amortization_method。 */
-    @JsonProperty("amortization_method") private final BigInteger amortizationMethod;
-    /** 摊提状态；外部字段amortization_status。 */
-    @JsonProperty("amortization_status") private final BigInteger amortizationStatus;
-    /** 延续摊提；外部字段extend_amortization。 */
-    @JsonProperty("extend_amortization") private final Boolean extendAmortization;
-    /** 延续摊提后净残值；外部字段extend_residual_value。 */
-    @JsonProperty("extend_residual_value") private final BigDecimal extendResidualValue;
-    /** 待摊提期数(延续)；外部字段extend_amortization_period_qty。 */
-    @JsonProperty("extend_amortization_period_qty") private final BigInteger extendAmortizationPeriodQty;
-    /** 本次减值准备；外部字段impairment_provision。 */
-    @JsonProperty("impairment_provision") private final BigDecimal impairmentProvision;
-    /** 原账面价值；外部字段carrying_value。 */
-    @JsonProperty("carrying_value") private final BigDecimal carryingValue;
-    /** 已计提减值准备；外部字段accrual_impairment_provision。 */
-    @JsonProperty("accrual_impairment_provision") private final BigDecimal accrualImpairmentProvision;
-    /** 待摊提期数(常规)；外部字段routine_amortization_period_qty。 */
-    @JsonProperty("routine_amortization_period_qty") private final BigInteger routineAmortizationPeriodQty;
-    /** 净残值；外部字段residual_value。 */
-    @JsonProperty("residual_value") private final BigDecimal residualValue;
-    /** 税务_摊提方法；外部字段tax_amortization_method。 */
-    @JsonProperty("tax_amortization_method") private final BigInteger taxAmortizationMethod;
-    /** 税务_摊提状态；外部字段tax_amortization_status。 */
-    @JsonProperty("tax_amortization_status") private final BigInteger taxAmortizationStatus;
-    /** 税务_延续摊提；外部字段tax_extend_amortization。 */
-    @JsonProperty("tax_extend_amortization") private final Boolean taxExtendAmortization;
-    /** 税务_延续摊提后净残值；外部字段tax_extend_residual_value。 */
-    @JsonProperty("tax_extend_residual_value") private final BigDecimal taxExtendResidualValue;
-    /** 税务_待摊提期数(延续)；外部字段tax_extend_amortization_period_qty。 */
-    @JsonProperty("tax_extend_amortization_period_qty") private final BigInteger taxExtendAmortizationPeriodQty;
-    /** 税务；外部字段tax_flag。 */
-    @JsonProperty("tax_flag") private final Boolean taxFlag;
-    /** 税务_本次减值准备；外部字段tax_impairment_provision。 */
-    @JsonProperty("tax_impairment_provision") private final BigDecimal taxImpairmentProvision;
-    /** 税务_原账面价值；外部字段tax_carrying_value。 */
-    @JsonProperty("tax_carrying_value") private final BigDecimal taxCarryingValue;
-    /** 税务_已计提减值准备；外部字段tax_accrual_impairment_provision。 */
-    @JsonProperty("tax_accrual_impairment_provision") private final BigDecimal taxAccrualImpairmentProvision;
-    /** 税务_净残值；外部字段tax_residual_value。 */
-    @JsonProperty("tax_residual_value") private final BigDecimal taxResidualValue;
-    /** 税务_待摊提期数(常规)；外部字段tax_routine_amortization_period_qty。 */
-    @JsonProperty("tax_routine_amortization_period_qty") private final BigInteger taxRoutineAmortizationPeriodQty;
-    /** 管理账簿分录批号；外部字段manage_ledger_entry_lot_no。 */
-    @JsonProperty("manage_ledger_entry_lot_no") private final JsonNode manageLedgerEntryLotNo;
-    /** 已生成管理账簿分录；外部字段generate_manage_ledger_entry。 */
-    @JsonProperty("generate_manage_ledger_entry") private final Boolean generateManageLedgerEntry;
-    /** 运营账簿分录批号；外部字段org_ledger_entry_lot_no。 */
-    @JsonProperty("org_ledger_entry_lot_no") private final JsonNode orgLedgerEntryLotNo;
-    /** 已生成运营账簿分录；外部字段generate_org_ledger_entry。 */
-    @JsonProperty("generate_org_ledger_entry") private final Boolean generateOrgLedgerEntry;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
 
     private AssetImpairmentQueryRow(JsonNode node) {
         super(node);
@@ -167,8 +79,8 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        bookkeepingDate = value("bookkeeping_date");
-        docDate = value("doc_date");
+        bookkeepingDate = text("bookkeeping_date");
+        docDate = text("doc_date");
         assetNo = value("asset_no");
         assetName = value("asset_name");
         assetSpec = value("asset_spec");
@@ -178,61 +90,17 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
         approveStatus = value("approve_status");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         assetCategoryNo = value("asset_category_no");
-        assetProperty = integer("asset_property");
-        assetStatus = integer("asset_status");
-        countway = integer("countway");
-        returnAmountIsZero = bool("return_amount_is_zero");
-        accountingFlag = bool("accounting_flag");
-        amortizationMethod = integer("amortization_method");
-        amortizationStatus = integer("amortization_status");
-        extendAmortization = bool("extend_amortization");
-        extendResidualValue = decimal("extend_residual_value");
-        extendAmortizationPeriodQty = integer("extend_amortization_period_qty");
-        impairmentProvision = decimal("impairment_provision");
-        carryingValue = decimal("carrying_value");
-        accrualImpairmentProvision = decimal("accrual_impairment_provision");
-        routineAmortizationPeriodQty = integer("routine_amortization_period_qty");
-        residualValue = decimal("residual_value");
-        taxAmortizationMethod = integer("tax_amortization_method");
-        taxAmortizationStatus = integer("tax_amortization_status");
-        taxExtendAmortization = bool("tax_extend_amortization");
-        taxExtendResidualValue = decimal("tax_extend_residual_value");
-        taxExtendAmortizationPeriodQty = integer("tax_extend_amortization_period_qty");
-        taxFlag = bool("tax_flag");
-        taxImpairmentProvision = decimal("tax_impairment_provision");
-        taxCarryingValue = decimal("tax_carrying_value");
-        taxAccrualImpairmentProvision = decimal("tax_accrual_impairment_provision");
-        taxResidualValue = decimal("tax_residual_value");
-        taxRoutineAmortizationPeriodQty = integer("tax_routine_amortization_period_qty");
-        manageLedgerEntryLotNo = value("manage_ledger_entry_lot_no");
-        generateManageLedgerEntry = bool("generate_manage_ledger_entry");
-        orgLedgerEntryLotNo = value("org_ledger_entry_lot_no");
-        generateOrgLedgerEntry = bool("generate_org_ledger_entry");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -261,10 +129,10 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetNo() { return assetNo.deepCopy(); }
@@ -294,7 +162,7 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -303,7 +171,7 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -312,7 +180,7 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -321,141 +189,9 @@ public final class AssetImpairmentQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取资产类别编号（asset_category_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getAssetCategoryNo() { return assetCategoryNo.deepCopy(); }
-
-    /** 读取资产性质（asset_property）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAssetProperty() { return assetProperty; }
-
-    /** 读取资产状态（asset_status）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAssetStatus() { return assetStatus; }
-
-    /** 读取计量模式（countway）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getCountway() { return countway; }
-
-    /** 读取可收回金额为零标识（return_amount_is_zero）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getReturnAmountIsZero() { return returnAmountIsZero; }
-
-    /** 读取会计（accounting_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getAccountingFlag() { return accountingFlag; }
-
-    /** 读取摊提方法（amortization_method）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAmortizationMethod() { return amortizationMethod; }
-
-    /** 读取摊提状态（amortization_status）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAmortizationStatus() { return amortizationStatus; }
-
-    /** 读取延续摊提（extend_amortization）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getExtendAmortization() { return extendAmortization; }
-
-    /** 读取延续摊提后净残值（extend_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExtendResidualValue() { return extendResidualValue; }
-
-    /** 读取待摊提期数(延续)（extend_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getExtendAmortizationPeriodQty() { return extendAmortizationPeriodQty; }
-
-    /** 读取本次减值准备（impairment_provision）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getImpairmentProvision() { return impairmentProvision; }
-
-    /** 读取原账面价值（carrying_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCarryingValue() { return carryingValue; }
-
-    /** 读取已计提减值准备（accrual_impairment_provision）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAccrualImpairmentProvision() { return accrualImpairmentProvision; }
-
-    /** 读取待摊提期数(常规)（routine_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getRoutineAmortizationPeriodQty() { return routineAmortizationPeriodQty; }
-
-    /** 读取净残值（residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getResidualValue() { return residualValue; }
-
-    /** 读取税务_摊提方法（tax_amortization_method）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getTaxAmortizationMethod() { return taxAmortizationMethod; }
-
-    /** 读取税务_摊提状态（tax_amortization_status）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getTaxAmortizationStatus() { return taxAmortizationStatus; }
-
-    /** 读取税务_延续摊提（tax_extend_amortization）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getTaxExtendAmortization() { return taxExtendAmortization; }
-
-    /** 读取税务_延续摊提后净残值（tax_extend_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxExtendResidualValue() { return taxExtendResidualValue; }
-
-    /** 读取税务_待摊提期数(延续)（tax_extend_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getTaxExtendAmortizationPeriodQty() { return taxExtendAmortizationPeriodQty; }
-
-    /** 读取税务（tax_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getTaxFlag() { return taxFlag; }
-
-    /** 读取税务_本次减值准备（tax_impairment_provision）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxImpairmentProvision() { return taxImpairmentProvision; }
-
-    /** 读取税务_原账面价值（tax_carrying_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxCarryingValue() { return taxCarryingValue; }
-
-    /** 读取税务_已计提减值准备（tax_accrual_impairment_provision）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxAccrualImpairmentProvision() { return taxAccrualImpairmentProvision; }
-
-    /** 读取税务_净残值（tax_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxResidualValue() { return taxResidualValue; }
-
-    /** 读取税务_待摊提期数(常规)（tax_routine_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getTaxRoutineAmortizationPeriodQty() { return taxRoutineAmortizationPeriodQty; }
-
-    /** 读取管理账簿分录批号（manage_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManageLedgerEntryLotNo() { return manageLedgerEntryLotNo.deepCopy(); }
-
-    /** 读取已生成管理账簿分录（generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getGenerateManageLedgerEntry() { return generateManageLedgerEntry; }
-
-    /** 读取运营账簿分录批号（org_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrgLedgerEntryLotNo() { return orgLedgerEntryLotNo.deepCopy(); }
-
-    /** 读取已生成运营账簿分录（generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getGenerateOrgLedgerEntry() { return generateOrgLedgerEntry; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
 
 }

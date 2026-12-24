@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.gl.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.gl.*;
-import com.lixin.capability.digiwin.e10.contract.gl.*;
 
 /** OAPI_GL_VOUCHER服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_GL", type = "OAPI_GL_VOUCHER")
@@ -27,30 +29,54 @@ public final class VoucherGateway extends E10Gateway {
     }
 
     /** 读取会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Read",
             serviceName = "e10.oapi.voucher.details.data.read.get", description = "读取会计凭证")
-    public E10OperationBusinessResponse<VoucherContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.voucher.details.data.read.get", request, VoucherContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<VoucherReadResponseData> read(VoucherReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取会计凭证。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Read",
+            serviceName = "e10.oapi.voucher.details.data.read.get", description = "读取会计凭证")
+    public E10OperationBusinessResponse<VoucherReadResponseData> read(List<VoucherReadRequest> requests) {
+        return executeExchange("e10.oapi.voucher.details.data.read.get", "Read_0001", "data_keys",
+                VoucherReadRequest.class, requests, VoucherReadResponseData::from);
     }
 
     /** 删除会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Delete",
             serviceName = "e10.oapi.voucher.data.delete", description = "删除会计凭证")
-    public E10OperationBusinessResponse<VoucherContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.voucher.data.delete", request, VoucherContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<VoucherDeleteResponseData> delete(VoucherDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除会计凭证。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Delete",
+            serviceName = "e10.oapi.voucher.data.delete", description = "删除会计凭证")
+    public E10OperationBusinessResponse<VoucherDeleteResponseData> delete(List<VoucherDeleteRequest> requests) {
+        return executeExchange("e10.oapi.voucher.data.delete", "Delete_0001", "data_keys",
+                VoucherDeleteRequest.class, requests, VoucherDeleteResponseData::from);
     }
 
     /** 创建会计凭证。分组OAPI_GL；类型OAPI_GL_VOUCHER；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Create",
             serviceName = "e10.oapi.voucher.data.create", description = "创建会计凭证")
-    public E10OperationBusinessResponse<VoucherContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.voucher.data.create", request, VoucherContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<VoucherCreateResponseData> create(VoucherCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建会计凭证。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_GL", type = "OAPI_GL_VOUCHER", operation = "Create",
+            serviceName = "e10.oapi.voucher.data.create", description = "创建会计凭证")
+    public E10OperationBusinessResponse<VoucherCreateResponseData> create(List<VoucherCreateRequest> requests) {
+        return executeExchange("e10.oapi.voucher.data.create", "Create_0001", "datas",
+                VoucherCreateRequest.class, requests, VoucherCreateResponseData::from);
     }
 
 }

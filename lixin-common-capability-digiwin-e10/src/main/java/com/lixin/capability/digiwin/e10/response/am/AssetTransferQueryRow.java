@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AM_ASSET_TRANSFER Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AM_ASSET_TRANSFER Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetTransferQueryRow extends E10ObservedRecord {
@@ -24,7 +24,7 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 转移日期；外部字段transfer_date。 */
-    @JsonProperty("transfer_date") private final JsonNode transferDate;
+    @JsonProperty("transfer_date") private final String transferDate;
     /** 转移数量；外部字段transfer_qty。 */
     @JsonProperty("transfer_qty") private final BigDecimal transferQty;
     /** 备注；外部字段remark。 */
@@ -38,125 +38,25 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 资产转移单单身_新责任部门编号；外部字段new_responsibility_department_no。 */
-    @JsonProperty("new_responsibility_department_no") private final JsonNode newResponsibilityDepartmentNo;
-    /** 资产转移单单身_新责任部门名称；外部字段new_responsibility_department_name。 */
-    @JsonProperty("new_responsibility_department_name") private final JsonNode newResponsibilityDepartmentName;
-    /** 资产转移单单身_新费用归属分类编号；外部字段new_expense_attribution_classification_no。 */
-    @JsonProperty("new_expense_attribution_classification_no") private final JsonNode newExpenseAttributionClassificationNo;
-    /** 资产转移单单身_新费用归属分类名称；外部字段new_expense_attribution_classification_name。 */
-    @JsonProperty("new_expense_attribution_classification_name") private final JsonNode newExpenseAttributionClassificationName;
-    /** 资产转移单单身_资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
-    /** 资产转移单单身_资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
-    /** 资产转移单单身_资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
-    /** 资产转移单单身_新责任人编号；外部字段new_responsible_person_no。 */
-    @JsonProperty("new_responsible_person_no") private final JsonNode newResponsiblePersonNo;
-    /** 资产转移单单身_新责任人姓名；外部字段new_responsible_person_name。 */
-    @JsonProperty("new_responsible_person_name") private final JsonNode newResponsiblePersonName;
-    /** 资产转移单单身_新存放地点；外部字段new_storage_location。 */
-    @JsonProperty("new_storage_location") private final JsonNode newStorageLocation;
-    /** 资产转移单单身_原责任部门编号；外部字段original_responsibility_department_no。 */
-    @JsonProperty("original_responsibility_department_no") private final JsonNode originalResponsibilityDepartmentNo;
-    /** 资产转移单单身_原责任部门名称；外部字段original_responsibility_department_name。 */
-    @JsonProperty("original_responsibility_department_name") private final JsonNode originalResponsibilityDepartmentName;
-    /** 资产转移单单身_原费用归属分类编号；外部字段original_expense_attribution_classification_no。 */
-    @JsonProperty("original_expense_attribution_classification_no") private final JsonNode originalExpenseAttributionClassificationNo;
-    /** 资产转移单单身_原费用归属分类名称；外部字段original_expense_attribution_classification_name。 */
-    @JsonProperty("original_expense_attribution_classification_name") private final JsonNode originalExpenseAttributionClassificationName;
-    /** 资产转移单单身_原责任人编号；外部字段original_responsible_person_no。 */
-    @JsonProperty("original_responsible_person_no") private final JsonNode originalResponsiblePersonNo;
-    /** 资产转移单单身_原责任人姓名；外部字段original_responsible_person_name。 */
-    @JsonProperty("original_responsible_person_name") private final JsonNode originalResponsiblePersonName;
-    /** 资产转移单单身_原存放地点；外部字段original_storage_location。 */
-    @JsonProperty("original_storage_location") private final JsonNode originalStorageLocation;
-    /** 资产转移单单身_原责任组织类型；外部字段original_responsibility_org_type。 */
-    @JsonProperty("original_responsibility_org_type") private final BigInteger originalResponsibilityOrgType;
-    /** 资产转移单单身_备注；外部字段asset_transfer_detail_remark。 */
-    @JsonProperty("asset_transfer_detail_remark") private final JsonNode assetTransferDetailRemark;
-    /** 资产转移单单身_新责任组织类型；外部字段new_responsibility_org_type。 */
-    @JsonProperty("new_responsibility_org_type") private final BigInteger newResponsibilityOrgType;
-    /** 资产转移单单身_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 资产转移单单身_上次转移日期；外部字段last_transfer_date。 */
-    @JsonProperty("last_transfer_date") private final JsonNode lastTransferDate;
-    /** 资产转移单单身_自定义字段0；外部字段asset_transfer_detail_udf001。 */
-    @JsonProperty("asset_transfer_detail_udf001") private final BigDecimal assetTransferDetailUdf001;
-    /** 资产转移单单身_自定义字段1；外部字段asset_transfer_detail_udf002。 */
-    @JsonProperty("asset_transfer_detail_udf002") private final BigDecimal assetTransferDetailUdf002;
-    /** 资产转移单单身_自定义字段2；外部字段asset_transfer_detail_udf003。 */
-    @JsonProperty("asset_transfer_detail_udf003") private final BigDecimal assetTransferDetailUdf003;
-    /** 资产转移单单身_自定义字段3；外部字段asset_transfer_detail_udf011。 */
-    @JsonProperty("asset_transfer_detail_udf011") private final BigDecimal assetTransferDetailUdf011;
-    /** 资产转移单单身_自定义字段4；外部字段asset_transfer_detail_udf012。 */
-    @JsonProperty("asset_transfer_detail_udf012") private final BigDecimal assetTransferDetailUdf012;
-    /** 资产转移单单身_自定义字段5；外部字段asset_transfer_detail_udf013。 */
-    @JsonProperty("asset_transfer_detail_udf013") private final BigDecimal assetTransferDetailUdf013;
-    /** 资产转移单单身_自定义字段6；外部字段asset_transfer_detail_udf021。 */
-    @JsonProperty("asset_transfer_detail_udf021") private final JsonNode assetTransferDetailUdf021;
-    /** 资产转移单单身_自定义字段7；外部字段asset_transfer_detail_udf022。 */
-    @JsonProperty("asset_transfer_detail_udf022") private final JsonNode assetTransferDetailUdf022;
-    /** 资产转移单单身_自定义字段8；外部字段asset_transfer_detail_udf023。 */
-    @JsonProperty("asset_transfer_detail_udf023") private final JsonNode assetTransferDetailUdf023;
-    /** 资产转移单单身_自定义字段9；外部字段asset_transfer_detail_udf024。 */
-    @JsonProperty("asset_transfer_detail_udf024") private final JsonNode assetTransferDetailUdf024;
-    /** 资产转移单单身_自定义字段10；外部字段asset_transfer_detail_udf025。 */
-    @JsonProperty("asset_transfer_detail_udf025") private final JsonNode assetTransferDetailUdf025;
-    /** 资产转移单单身_自定义字段11；外部字段asset_transfer_detail_udf026。 */
-    @JsonProperty("asset_transfer_detail_udf026") private final JsonNode assetTransferDetailUdf026;
-    /** 资产转移单单身_自定义字段12；外部字段asset_transfer_detail_udf041。 */
-    @JsonProperty("asset_transfer_detail_udf041") private final JsonNode assetTransferDetailUdf041;
-    /** 资产转移单单身_自定义字段13；外部字段asset_transfer_detail_udf042。 */
-    @JsonProperty("asset_transfer_detail_udf042") private final JsonNode assetTransferDetailUdf042;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 资产转移单单身_原责任组织编号；外部字段original_responsibility_region_no。 */
     @JsonProperty("original_responsibility_region_no") private final JsonNode originalResponsibilityRegionNo;
     /** 资产转移单单身_原责任组织名称；外部字段original_responsibility_region_name。 */
@@ -174,73 +74,23 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        transferDate = value("transfer_date");
+        transferDate = text("transfer_date");
         transferQty = decimal("transfer_qty");
         remark = value("remark");
         approveStatus = value("approve_status");
         companyName = value("company_name");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        newResponsibilityDepartmentNo = value("new_responsibility_department_no");
-        newResponsibilityDepartmentName = value("new_responsibility_department_name");
-        newExpenseAttributionClassificationNo = value("new_expense_attribution_classification_no");
-        newExpenseAttributionClassificationName = value("new_expense_attribution_classification_name");
-        assetNo = value("asset_no");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
-        newResponsiblePersonNo = value("new_responsible_person_no");
-        newResponsiblePersonName = value("new_responsible_person_name");
-        newStorageLocation = value("new_storage_location");
-        originalResponsibilityDepartmentNo = value("original_responsibility_department_no");
-        originalResponsibilityDepartmentName = value("original_responsibility_department_name");
-        originalExpenseAttributionClassificationNo = value("original_expense_attribution_classification_no");
-        originalExpenseAttributionClassificationName = value("original_expense_attribution_classification_name");
-        originalResponsiblePersonNo = value("original_responsible_person_no");
-        originalResponsiblePersonName = value("original_responsible_person_name");
-        originalStorageLocation = value("original_storage_location");
-        originalResponsibilityOrgType = integer("original_responsibility_org_type");
-        assetTransferDetailRemark = value("asset_transfer_detail_remark");
-        newResponsibilityOrgType = integer("new_responsibility_org_type");
-        seq = integer("seq");
-        lastTransferDate = value("last_transfer_date");
-        assetTransferDetailUdf001 = decimal("asset_transfer_detail_udf001");
-        assetTransferDetailUdf002 = decimal("asset_transfer_detail_udf002");
-        assetTransferDetailUdf003 = decimal("asset_transfer_detail_udf003");
-        assetTransferDetailUdf011 = decimal("asset_transfer_detail_udf011");
-        assetTransferDetailUdf012 = decimal("asset_transfer_detail_udf012");
-        assetTransferDetailUdf013 = decimal("asset_transfer_detail_udf013");
-        assetTransferDetailUdf021 = value("asset_transfer_detail_udf021");
-        assetTransferDetailUdf022 = value("asset_transfer_detail_udf022");
-        assetTransferDetailUdf023 = value("asset_transfer_detail_udf023");
-        assetTransferDetailUdf024 = value("asset_transfer_detail_udf024");
-        assetTransferDetailUdf025 = value("asset_transfer_detail_udf025");
-        assetTransferDetailUdf026 = value("asset_transfer_detail_udf026");
-        assetTransferDetailUdf041 = value("asset_transfer_detail_udf041");
-        assetTransferDetailUdf042 = value("asset_transfer_detail_udf042");
+        modifyDate = text("modify_date");
         originalResponsibilityRegionNo = value("original_responsibility_region_no");
         originalResponsibilityRegionName = value("original_responsibility_region_name");
         newResponsibilityRegionNo = value("new_responsibility_region_no");
@@ -270,7 +120,7 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取转移日期（transfer_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferDate() { return transferDate.deepCopy(); }
+    public String getTransferDate() { return transferDate; }
 
     /** 读取转移数量（transfer_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransferQty() { return transferQty; }
@@ -291,7 +141,7 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -300,7 +150,7 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -309,7 +159,7 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -318,157 +168,7 @@ public final class AssetTransferQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取资产转移单单身_新责任部门编号（new_responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsibilityDepartmentNo() { return newResponsibilityDepartmentNo.deepCopy(); }
-
-    /** 读取资产转移单单身_新责任部门名称（new_responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsibilityDepartmentName() { return newResponsibilityDepartmentName.deepCopy(); }
-
-    /** 读取资产转移单单身_新费用归属分类编号（new_expense_attribution_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewExpenseAttributionClassificationNo() { return newExpenseAttributionClassificationNo.deepCopy(); }
-
-    /** 读取资产转移单单身_新费用归属分类名称（new_expense_attribution_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewExpenseAttributionClassificationName() { return newExpenseAttributionClassificationName.deepCopy(); }
-
-    /** 读取资产转移单单身_资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
-
-    /** 读取资产转移单单身_资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
-
-    /** 读取资产转移单单身_资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
-
-    /** 读取资产转移单单身_新责任人编号（new_responsible_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsiblePersonNo() { return newResponsiblePersonNo.deepCopy(); }
-
-    /** 读取资产转移单单身_新责任人姓名（new_responsible_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsiblePersonName() { return newResponsiblePersonName.deepCopy(); }
-
-    /** 读取资产转移单单身_新存放地点（new_storage_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewStorageLocation() { return newStorageLocation.deepCopy(); }
-
-    /** 读取资产转移单单身_原责任部门编号（original_responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsibilityDepartmentNo() { return originalResponsibilityDepartmentNo.deepCopy(); }
-
-    /** 读取资产转移单单身_原责任部门名称（original_responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsibilityDepartmentName() { return originalResponsibilityDepartmentName.deepCopy(); }
-
-    /** 读取资产转移单单身_原费用归属分类编号（original_expense_attribution_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalExpenseAttributionClassificationNo() { return originalExpenseAttributionClassificationNo.deepCopy(); }
-
-    /** 读取资产转移单单身_原费用归属分类名称（original_expense_attribution_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalExpenseAttributionClassificationName() { return originalExpenseAttributionClassificationName.deepCopy(); }
-
-    /** 读取资产转移单单身_原责任人编号（original_responsible_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsiblePersonNo() { return originalResponsiblePersonNo.deepCopy(); }
-
-    /** 读取资产转移单单身_原责任人姓名（original_responsible_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsiblePersonName() { return originalResponsiblePersonName.deepCopy(); }
-
-    /** 读取资产转移单单身_原存放地点（original_storage_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalStorageLocation() { return originalStorageLocation.deepCopy(); }
-
-    /** 读取资产转移单单身_原责任组织类型（original_responsibility_org_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getOriginalResponsibilityOrgType() { return originalResponsibilityOrgType; }
-
-    /** 读取资产转移单单身_备注（asset_transfer_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailRemark() { return assetTransferDetailRemark.deepCopy(); }
-
-    /** 读取资产转移单单身_新责任组织类型（new_responsibility_org_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getNewResponsibilityOrgType() { return newResponsibilityOrgType; }
-
-    /** 读取资产转移单单身_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取资产转移单单身_上次转移日期（last_transfer_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastTransferDate() { return lastTransferDate.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段0（asset_transfer_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetTransferDetailUdf001() { return assetTransferDetailUdf001; }
-
-    /** 读取资产转移单单身_自定义字段1（asset_transfer_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetTransferDetailUdf002() { return assetTransferDetailUdf002; }
-
-    /** 读取资产转移单单身_自定义字段2（asset_transfer_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetTransferDetailUdf003() { return assetTransferDetailUdf003; }
-
-    /** 读取资产转移单单身_自定义字段3（asset_transfer_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetTransferDetailUdf011() { return assetTransferDetailUdf011; }
-
-    /** 读取资产转移单单身_自定义字段4（asset_transfer_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetTransferDetailUdf012() { return assetTransferDetailUdf012; }
-
-    /** 读取资产转移单单身_自定义字段5（asset_transfer_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetTransferDetailUdf013() { return assetTransferDetailUdf013; }
-
-    /** 读取资产转移单单身_自定义字段6（asset_transfer_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf021() { return assetTransferDetailUdf021.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段7（asset_transfer_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf022() { return assetTransferDetailUdf022.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段8（asset_transfer_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf023() { return assetTransferDetailUdf023.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段9（asset_transfer_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf024() { return assetTransferDetailUdf024.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段10（asset_transfer_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf025() { return assetTransferDetailUdf025.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段11（asset_transfer_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf026() { return assetTransferDetailUdf026.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段12（asset_transfer_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf041() { return assetTransferDetailUdf041.deepCopy(); }
-
-    /** 读取资产转移单单身_自定义字段13（asset_transfer_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetTransferDetailUdf042() { return assetTransferDetailUdf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取资产转移单单身_原责任组织编号（original_responsibility_region_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getOriginalResponsibilityRegionNo() { return originalResponsibilityRegionNo.deepCopy(); }

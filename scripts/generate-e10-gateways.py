@@ -22,16 +22,9 @@ SHAPES = {
     ('dataKeys', 'dataExchangeProjectID'): 'E10DataKeysRequest',
     ('datas', 'dataExchangeProjectID'): 'E10DataRequest',
 }
-# Known public fields only. Nested payloads have no schema in the supplied catalog.
+# Query uses the shared handwritten immutable builder. Only exchange requests share this field.
 COMMON = [
-    ('queryProjectId', 'queryProjectID', 'String', '查询方案标识；catalog未证明其必填，不自动填默认值。'),
     ('dataExchangeProjectId', 'dataExchangeProjectID', 'String', '数据交换方案标识；由调用方按目标接口显式提供。'),
-    ('pageSize', 'page_size', 'Integer', '每页数量；已验证品号Query使用page_size。'),
-    ('pageNo', 'page_no', 'Integer', '页码；已验证品号Query从第1页读取。'),
-    ('isGetSchema', 'is_get_schema', 'Boolean', '是否请求schema；Boolean保留未提供与false的区别。'),
-    ('isGetCount', 'is_get_count', 'Boolean', '是否请求数量；Boolean保留未提供与false的区别。'),
-    ('conditions', 'conditions', 'JsonNode', '查询条件；catalog没有内部字段定义，原样保留JSON。'),
-    ('orders', 'orders', 'JsonNode', '查询排序；catalog没有内部字段定义，原样保留JSON。'),
 ]
 DETECT = '@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,\n' \
          '        isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)\n'
@@ -74,7 +67,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
 '''
-    base = HEADER + imports + '''/** 公共参数；不自动填catalog默认值。Gateway拒绝目标接口不支持的已设置参数。
+    base = HEADER + imports + '''/** 数据交换公共参数；不自动填catalog默认值。Gateway拒绝目标接口不支持的已设置参数。
  * Request可变，执行取快照时不要并发修改。业务数据、身份和公共信封不混入此Base。
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -86,7 +79,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 '''
     result = {'request/E10BaseRequest.java': base}
     for cls, properties, description in [
-        ('E10QueryRequest', [], 'Query公共参数；已知字段继承Base，具体服务的必填/范围由调用方核对。'),
         ('E10DataKeysRequest', [('dataKeys', 'data_keys', 'JsonNode', '操作键值；内部字段未在catalog给出，由调用方提供原始JSON。')],
          'Read及键值操作请求；不猜测单据键、权限或业务幂等。'),
         ('E10DataRequest', [('datas', 'datas', 'JsonNode', '提交的数据；内部字段未在catalog给出，由调用方提供原始JSON。')],
@@ -94,7 +86,7 @@ import com.fasterxml.jackson.databind.JsonNode;
     ]:
         result[f'request/{cls}.java'] = HEADER + imports + f'/** {description} */\n' \
             + '@JsonInclude(JsonInclude.Include.NON_NULL)\n' + DETECT \
-            + f'public {"final " if cls == "E10QueryRequest" else ""}class {cls} extends E10BaseRequest {{\n' \
+            + f'public class {cls} extends E10BaseRequest {{\n' \
             + ''.join(property_code(*p) for p in properties) + '}\n'
     return result
 
@@ -121,27 +113,24 @@ import {PACKAGE}.gateway.{subpackage}.*;
 /** {group}分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class {cls} extends E10Gateway {{
 '''
-    for type_name, child, accessor in members:
-        root += f'    /** Catalog服务类型{type_name}。 */\n    private final {child} {accessor};\n'
     root += f'''
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public {cls}(E10OapiClient client) {{
         super(client, "{group}");
+    }}
+
 '''
-    for _, child, accessor in members:
-        root += f'        {accessor} = new {child}(client);\n'
-    root += '    }\n\n'
     for type_name, child, accessor in members:
         root += f'    /** 选择{type_name}，其下按catalog操作组织。 */\n' \
-                + f'    public {child} {accessor}() {{ return {accessor}; }}\n\n'
+                + f'    public {child} {accessor}() {{ return gateway({child}.class); }}\n\n'
     outputs = {f'gateway/{cls}.java': root + '}\n'}
     for type_name, child, _ in members:
         model = CONTRACTS[group]
         model_import = '\nimport com.fasterxml.jackson.databind.JsonNode;'
-        if any(s['type'] in model.types and s['operation'] == 'Query' and s['type'] != 'OAPI_IM_ITEM' for s in model.services):
-            model_import += f'\nimport {PACKAGE}.response.{subpackage}.*;'
         if model.operations:
-            model_import += f'\nimport {PACKAGE}.contract.{subpackage}.*;'
+            model_import += f'\nimport {PACKAGE}.request.{subpackage}.*;\nimport java.util.Collections;\nimport java.util.List;'
+        if model.operations or any(s['type'] in model.types and s['operation'] == 'Query' and s['type'] != 'OAPI_IM_ITEM' for s in model.services):
+            model_import += f'\nimport {PACKAGE}.response.{subpackage}.*;'
         code = HEADER + f'''package {PACKAGE}.gateway.{subpackage};
 
 import {PACKAGE}.E10Gateway;
@@ -169,6 +158,7 @@ public final class {child} extends E10Gateway {{
             request_type = SHAPES[tuple(p['name'] for p in row['parameters'])]
             model = CONTRACTS[group]
             note = 'HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。'
+            modeled = model.operations.get(row['api'])
             if row['method'] == 'Query':
                 known = type_name in model.types
                 record = model.query_class(type_name) if known else 'JsonNode'
@@ -177,7 +167,7 @@ public final class {child} extends E10Gateway {{
                 if not known:
                     note = '缺少独立定义；不猜业务字段，rows保留JsonNode；HTTP/业务错误仍由SDK处理。'
             else:
-                record = model.operations.get(row['api'], 'JsonNode')
+                record = modeled[0] + 'ResponseData' if modeled else 'JsonNode'
                 response_type = f'E10OperationBusinessResponse<{record}>'
                 execute = 'executeTypedKeys' if request_type == 'E10DataKeysRequest' else 'executeTypedData'
                 row_mapper = f', {record}::from' if record != 'JsonNode' else ', JsonNode::deepCopy'
@@ -186,13 +176,30 @@ public final class {child} extends E10Gateway {{
             if row['api'] in model.deferred_services:
                 note += ' DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。'
             description = row['description'].replace('*/', '* /')
+            call = f'{execute}("{row["api"]}", request{row_mapper})'
+            if modeled:
+                stem, project = modeled
+                alias = row['parameters'][0]['alias']
+                request_type = stem + 'Request'
+                call = f'{name}(Collections.singletonList(request))'
+                note += f' 项目 {project}。'
             code += f'''    /** {description}。分组{group}；类型{row['type']}；操作{row['method']}。
      * {note}
      */
     @E10OapiOperation(group = "{group}", type = "{row['type']}", operation = "{row['method']}",
             serviceName = "{row['api']}", description = {literal(row['description'])})
     public {response_type} {name}({request_type} request) {{
-        return {execute}("{row['api']}", request{row_mapper});
+        return {call};
+    }}
+
+'''
+            if modeled:
+                code += f'''    /** 批量{description}。项目 {project}，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "{group}", type = "{row['type']}", operation = "{row['method']}",
+            serviceName = "{row['api']}", description = {literal(row['description'])})
+    public {response_type} {name}(List<{request_type}> requests) {{
+        return executeExchange("{row['api']}", {literal(project)}, "{alias}",
+                {request_type}.class, requests{row_mapper});
     }}
 
 '''
@@ -200,6 +207,25 @@ public final class {child} extends E10Gateway {{
         outputs[f'gateway/{subpackage}/{child}.java'] = code + '}\n'
     return outputs
 
+
+
+def gateway_factories(outputs):
+    # Source paths come from the same verified group/type definitions as the gateways.
+    classes = sorted(PACKAGE + '.' + path[:-5].replace('/', '.') for path in outputs
+                     if path.startswith('gateway/') and path.endswith('Gateway.java'))
+    lines = [f'        if (type == {cls}.class) return new {cls}(client);' for cls in classes]
+    return HEADER + f"""package {PACKAGE};
+
+/** 仅允许构造已生成的分组和业务 Gateway，不扫描类路径。 */
+final class E10GatewayFactories {{
+    private E10GatewayFactories() {{ }}
+
+    static E10Gateway create(Class<?> type, E10OapiClient client) {{
+""" + '\n'.join(lines) + """
+        throw E10Exception.invalidRequest();
+    }
+}
+"""
 
 
 def main():
@@ -239,6 +265,8 @@ def main():
         groups[group] = source_rows
         outputs.update(model.outputs())
         outputs.update(gateway(group, groups[group]))
+    if not args.group:
+        outputs['E10GatewayFactories.java'] = gateway_factories(outputs)
     stale = []
     for name, source in outputs.items():
         path = JAVA / name
@@ -246,6 +274,8 @@ def main():
             if not path.exists() or path.read_text(encoding='utf-8') != source:
                 stale.append(name)
         else:
+            if path.exists() and path.read_text(encoding="utf-8") == source:
+                continue
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(source, encoding='utf-8')
     manifests = {}
@@ -269,7 +299,7 @@ def main():
     # Remove only stale files owned by this generator inside selected model packages.
     for group in selected:
         subpackage = group.removeprefix('OAPI_').lower()
-        for folder in [JAVA / 'contract' / subpackage, JAVA / 'response' / subpackage]:
+        for folder in [JAVA / 'request' / subpackage, JAVA / 'contract' / subpackage, JAVA / 'response' / subpackage]:
             for path in folder.glob('*.java'):
                 if str(path.relative_to(JAVA)) not in outputs and path.read_text(encoding='utf-8').startswith('// Generated by scripts/generate-e10-gateways.py'):
                     if args.check:
@@ -279,7 +309,7 @@ def main():
     if stale:
         raise SystemExit('Generated source differs: ' + ', '.join(stale))
     print(('Checked' if args.check else 'Generated') + f' {len(selected)} groups / '
-          + str(sum(len(groups[g]) for g in selected)) + ' methods; CSV/JSON agree')
+          + str(sum(len(groups[g]) for g in selected)) + ' services; CSV/JSON agree')
 
 
 if __name__ == '__main__':

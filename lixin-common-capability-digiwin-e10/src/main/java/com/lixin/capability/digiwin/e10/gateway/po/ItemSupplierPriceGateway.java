@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_ITEM_SUPPLIER_PRICE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE")
@@ -18,30 +20,54 @@ public final class ItemSupplierPriceGateway extends E10Gateway {
     public ItemSupplierPriceGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 生效供应商料件价格。分组OAPI_PO；类型OAPI_PO_ITEM_SUPPLIER_PRICE；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Available",
             serviceName = "e10.oapi.item.supplier.price.data.available", description = "生效供应商料件价格")
-    public E10OperationBusinessResponse<ItemSupplierPriceContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.supplier.price.data.available", request, ItemSupplierPriceContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemSupplierPriceAvailableResponseData> available(ItemSupplierPriceAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效供应商料件价格。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Available",
+            serviceName = "e10.oapi.item.supplier.price.data.available", description = "生效供应商料件价格")
+    public E10OperationBusinessResponse<ItemSupplierPriceAvailableResponseData> available(List<ItemSupplierPriceAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.supplier.price.data.available", "Available_0001", "data_keys",
+                ItemSupplierPriceAvailableRequest.class, requests, ItemSupplierPriceAvailableResponseData::from);
     }
 
     /** 失效供应商料件价格。分组OAPI_PO；类型OAPI_PO_ITEM_SUPPLIER_PRICE；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "UnAvailable",
             serviceName = "e10.oapi.item.supplier.price.data.unavailable", description = "失效供应商料件价格")
-    public E10OperationBusinessResponse<ItemSupplierPriceContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.supplier.price.data.unavailable", request, ItemSupplierPriceContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemSupplierPriceUnAvailableResponseData> unAvailable(ItemSupplierPriceUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效供应商料件价格。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.supplier.price.data.unavailable", description = "失效供应商料件价格")
+    public E10OperationBusinessResponse<ItemSupplierPriceUnAvailableResponseData> unAvailable(List<ItemSupplierPriceUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.supplier.price.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemSupplierPriceUnAvailableRequest.class, requests, ItemSupplierPriceUnAvailableResponseData::from);
     }
 
     /** 删除供应商料件价格。分组OAPI_PO；类型OAPI_PO_ITEM_SUPPLIER_PRICE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Delete",
             serviceName = "e10.oapi.item.supplier.price.data.delete", description = "删除供应商料件价格")
-    public E10OperationBusinessResponse<ItemSupplierPriceContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.supplier.price.data.delete", request, ItemSupplierPriceContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemSupplierPriceDeleteResponseData> delete(ItemSupplierPriceDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除供应商料件价格。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Delete",
+            serviceName = "e10.oapi.item.supplier.price.data.delete", description = "删除供应商料件价格")
+    public E10OperationBusinessResponse<ItemSupplierPriceDeleteResponseData> delete(List<ItemSupplierPriceDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.supplier.price.data.delete", "Delete_0001", "data_keys",
+                ItemSupplierPriceDeleteRequest.class, requests, ItemSupplierPriceDeleteResponseData::from);
     }
 
     /** 查询供应商料件价格。分组OAPI_PO；类型OAPI_PO_ITEM_SUPPLIER_PRICE；操作Query。
@@ -54,21 +80,37 @@ public final class ItemSupplierPriceGateway extends E10Gateway {
     }
 
     /** 读取供应商料件价格。分组OAPI_PO；类型OAPI_PO_ITEM_SUPPLIER_PRICE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Read",
             serviceName = "e10.oapi.item.supplier.price.details.data.read.get", description = "读取供应商料件价格")
-    public E10OperationBusinessResponse<ItemSupplierPriceContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.supplier.price.details.data.read.get", request, ItemSupplierPriceContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemSupplierPriceReadResponseData> read(ItemSupplierPriceReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取供应商料件价格。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Read",
+            serviceName = "e10.oapi.item.supplier.price.details.data.read.get", description = "读取供应商料件价格")
+    public E10OperationBusinessResponse<ItemSupplierPriceReadResponseData> read(List<ItemSupplierPriceReadRequest> requests) {
+        return executeExchange("e10.oapi.item.supplier.price.details.data.read.get", "Read_0001", "data_keys",
+                ItemSupplierPriceReadRequest.class, requests, ItemSupplierPriceReadResponseData::from);
     }
 
     /** 创建供应商料件价格。分组OAPI_PO；类型OAPI_PO_ITEM_SUPPLIER_PRICE；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Create",
             serviceName = "e10.oapi.item.supplier.price.data.create", description = "创建供应商料件价格")
-    public E10OperationBusinessResponse<ItemSupplierPriceContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.item.supplier.price.data.create", request, ItemSupplierPriceContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ItemSupplierPriceCreateResponseData> create(ItemSupplierPriceCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建供应商料件价格。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_SUPPLIER_PRICE", operation = "Create",
+            serviceName = "e10.oapi.item.supplier.price.data.create", description = "创建供应商料件价格")
+    public E10OperationBusinessResponse<ItemSupplierPriceCreateResponseData> create(List<ItemSupplierPriceCreateRequest> requests) {
+        return executeExchange("e10.oapi.item.supplier.price.data.create", "Create_0001", "datas",
+                ItemSupplierPriceCreateRequest.class, requests, ItemSupplierPriceCreateResponseData::from);
     }
 
 }

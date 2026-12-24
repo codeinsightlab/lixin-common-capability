@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_MO_MATERIAL_SHIFT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_MO_MATERIAL_SHIFT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MaterialShiftQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 挪料日期；外部字段move_material_date。 */
-    @JsonProperty("move_material_date") private final JsonNode moveMaterialDate;
+    @JsonProperty("move_material_date") private final String moveMaterialDate;
     /** 领料单号；外部字段picking_receipt_no。 */
     @JsonProperty("picking_receipt_no") private final JsonNode pickingReceiptNo;
     /** 退料单号；外部字段return_no。 */
@@ -35,208 +35,36 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     @JsonProperty("remark") private final JsonNode remark;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 挪料工单明细_挪出工单；外部字段move_material_wo_detail_move_out_wo_no。 */
-    @JsonProperty("move_material_wo_detail_move_out_wo_no") private final JsonNode moveMaterialWoDetailMoveOutWoNo;
-    /** 挪料工单明细_挪出对象类型；外部字段move_out_type_key。 */
-    @JsonProperty("move_out_type_key") private final JsonNode moveOutTypeKey;
-    /** 挪料工单明细_挪出对象编号；外部字段move_out_object_no。 */
-    @JsonProperty("move_out_object_no") private final JsonNode moveOutObjectNo;
-    /** 挪料工单明细_挪出对象名称；外部字段move_out_object_name。 */
-    @JsonProperty("move_out_object_name") private final JsonNode moveOutObjectName;
-    /** 挪料工单明细_挪料套数；外部字段move_material_set_qty。 */
-    @JsonProperty("move_material_set_qty") private final BigDecimal moveMaterialSetQty;
-    /** 挪料工单明细_挪入工单；外部字段move_material_wo_detail_move_in_wo_no。 */
-    @JsonProperty("move_material_wo_detail_move_in_wo_no") private final JsonNode moveMaterialWoDetailMoveInWoNo;
-    /** 挪料工单明细_挪入对象类型；外部字段move_in_type_key。 */
-    @JsonProperty("move_in_type_key") private final JsonNode moveInTypeKey;
-    /** 挪料工单明细_挪入对象名称；外部字段move_in_object_no。 */
-    @JsonProperty("move_in_object_no") private final JsonNode moveInObjectNo;
-    /** 挪料工单明细_挪入对象编号；外部字段move_in_object_name。 */
-    @JsonProperty("move_in_object_name") private final JsonNode moveInObjectName;
-    /** 挪料工单明细_备注；外部字段move_material_wo_detail_remark。 */
-    @JsonProperty("move_material_wo_detail_remark") private final JsonNode moveMaterialWoDetailRemark;
-    /** 挪料单单身_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 挪料单单身_挪出工单；外部字段move_material_detail_move_out_wo_no。 */
-    @JsonProperty("move_material_detail_move_out_wo_no") private final JsonNode moveMaterialDetailMoveOutWoNo;
-    /** 挪料单单身_材料品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 挪料单单身_材料品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 挪料单单身_规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
-    /** 挪料单单身_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 挪料单单身_特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 挪料单单身_挪料数量；外部字段move_material_qty。 */
-    @JsonProperty("move_material_qty") private final BigDecimal moveMaterialQty;
-    /** 挪料单单身_单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
-    /** 挪料单单身_单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 挪料单单身_第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 挪料单单身_库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
-    /** 挪料单单身_仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
-    /** 挪料单单身_仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
-    /** 挪料单单身_库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
-    /** 挪料单单身_库位名称；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
-    /** 挪料单单身_批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
-    /** 挪料单单身_批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
-    /** 挪料单单身_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 挪料单单身_有效截止日期；外部字段effective_deadline。 */
-    @JsonProperty("effective_deadline") private final JsonNode effectiveDeadline;
-    /** 挪料单单身_挪出工艺编号；外部字段move_out_op_no。 */
-    @JsonProperty("move_out_op_no") private final JsonNode moveOutOpNo;
-    /** 挪料单单身_挪出工艺名称；外部字段move_out_op_name。 */
-    @JsonProperty("move_out_op_name") private final JsonNode moveOutOpName;
-    /** 挪料单单身_挪入工单；外部字段move_material_detail_move_in_wo_no。 */
-    @JsonProperty("move_material_detail_move_in_wo_no") private final JsonNode moveMaterialDetailMoveInWoNo;
-    /** 挪料单单身_挪入工艺编号；外部字段move_in_op_no。 */
-    @JsonProperty("move_in_op_no") private final JsonNode moveInOpNo;
-    /** 挪料单单身_挪入工艺名称；外部字段move_in_op_name。 */
-    @JsonProperty("move_in_op_name") private final JsonNode moveInOpName;
-    /** 挪料单单身_挪入项目编号；外部字段move_in_project_no。 */
-    @JsonProperty("move_in_project_no") private final JsonNode moveInProjectNo;
-    /** 挪料单单身_挪入项目名称；外部字段move_in_project_name。 */
-    @JsonProperty("move_in_project_name") private final JsonNode moveInProjectName;
-    /** 挪料单单身_备注；外部字段move_material_detail_remark。 */
-    @JsonProperty("move_material_detail_remark") private final JsonNode moveMaterialDetailRemark;
-    /** 挪料单单身_挪出项目编号；外部字段move_out_project_no。 */
-    @JsonProperty("move_out_project_no") private final JsonNode moveOutProjectNo;
-    /** 挪料单单身_挪出项目名称；外部字段move_out_project_name。 */
-    @JsonProperty("move_out_project_name") private final JsonNode moveOutProjectName;
-    /** 挪料单单身_挪出工序；外部字段move_material_detail_move_out_sub_op_no。 */
-    @JsonProperty("move_material_detail_move_out_sub_op_no") private final JsonNode moveMaterialDetailMoveOutSubOpNo;
-    /** 挪料单单身_挪入工序；外部字段move_material_detail_move_in_sub_op_no。 */
-    @JsonProperty("move_material_detail_move_in_sub_op_no") private final JsonNode moveMaterialDetailMoveInSubOpNo;
-    /** 挪料工单明细_挪出工序；外部字段move_material_wo_detail_move_out_sub_op_no。 */
-    @JsonProperty("move_material_wo_detail_move_out_sub_op_no") private final JsonNode moveMaterialWoDetailMoveOutSubOpNo;
-    /** 挪料工单明细_挪入工序；外部字段move_material_wo_detail_move_in_sub_op_no。 */
-    @JsonProperty("move_material_wo_detail_move_in_sub_op_no") private final JsonNode moveMaterialWoDetailMoveInSubOpNo;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 挪料人员编号；外部字段move_material_personnel_no。 */
     @JsonProperty("move_material_personnel_no") private final JsonNode moveMaterialPersonnelNo;
     /** 挪料部门编码；外部字段move_material_department_no。 */
     @JsonProperty("move_material_department_no") private final JsonNode moveMaterialDepartmentNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 自定义字段0；外部字段move_material_detail_udf001。 */
-    @JsonProperty("move_material_detail_udf001") private final BigDecimal moveMaterialDetailUdf001;
-    /** 自定义字段1；外部字段move_material_detail_udf002。 */
-    @JsonProperty("move_material_detail_udf002") private final BigDecimal moveMaterialDetailUdf002;
-    /** 自定义字段2；外部字段move_material_detail_udf003。 */
-    @JsonProperty("move_material_detail_udf003") private final BigDecimal moveMaterialDetailUdf003;
-    /** 自定义字段3；外部字段move_material_detail_udf011。 */
-    @JsonProperty("move_material_detail_udf011") private final BigDecimal moveMaterialDetailUdf011;
-    /** 自定义字段4；外部字段move_material_detail_udf012。 */
-    @JsonProperty("move_material_detail_udf012") private final BigDecimal moveMaterialDetailUdf012;
-    /** 自定义字段5；外部字段move_material_detail_udf013。 */
-    @JsonProperty("move_material_detail_udf013") private final BigDecimal moveMaterialDetailUdf013;
-    /** 自定义字段6；外部字段move_material_detail_udf021。 */
-    @JsonProperty("move_material_detail_udf021") private final JsonNode moveMaterialDetailUdf021;
-    /** 自定义字段7；外部字段move_material_detail_udf022。 */
-    @JsonProperty("move_material_detail_udf022") private final JsonNode moveMaterialDetailUdf022;
-    /** 自定义字段8；外部字段move_material_detail_udf023。 */
-    @JsonProperty("move_material_detail_udf023") private final JsonNode moveMaterialDetailUdf023;
-    /** 自定义字段9；外部字段move_material_detail_udf024。 */
-    @JsonProperty("move_material_detail_udf024") private final JsonNode moveMaterialDetailUdf024;
-    /** 自定义字段10；外部字段move_material_detail_udf025。 */
-    @JsonProperty("move_material_detail_udf025") private final JsonNode moveMaterialDetailUdf025;
-    /** 自定义字段11；外部字段move_material_detail_udf026。 */
-    @JsonProperty("move_material_detail_udf026") private final JsonNode moveMaterialDetailUdf026;
-    /** 自定义字段12；外部字段move_material_detail_udf041。 */
-    @JsonProperty("move_material_detail_udf041") private final JsonNode moveMaterialDetailUdf041;
-    /** 自定义字段13；外部字段move_material_detail_udf042。 */
-    @JsonProperty("move_material_detail_udf042") private final JsonNode moveMaterialDetailUdf042;
-    /** 自定义字段0；外部字段move_material_wo_detail_udf001。 */
-    @JsonProperty("move_material_wo_detail_udf001") private final BigDecimal moveMaterialWoDetailUdf001;
-    /** 自定义字段1；外部字段move_material_wo_detail_udf002。 */
-    @JsonProperty("move_material_wo_detail_udf002") private final BigDecimal moveMaterialWoDetailUdf002;
-    /** 自定义字段2；外部字段move_material_wo_detail_udf003。 */
-    @JsonProperty("move_material_wo_detail_udf003") private final BigDecimal moveMaterialWoDetailUdf003;
-    /** 自定义字段3；外部字段move_material_wo_detail_udf011。 */
-    @JsonProperty("move_material_wo_detail_udf011") private final BigDecimal moveMaterialWoDetailUdf011;
-    /** 自定义字段4；外部字段move_material_wo_detail_udf012。 */
-    @JsonProperty("move_material_wo_detail_udf012") private final BigDecimal moveMaterialWoDetailUdf012;
-    /** 自定义字段5；外部字段move_material_wo_detail_udf013。 */
-    @JsonProperty("move_material_wo_detail_udf013") private final BigDecimal moveMaterialWoDetailUdf013;
-    /** 自定义字段6；外部字段move_material_wo_detail_udf021。 */
-    @JsonProperty("move_material_wo_detail_udf021") private final JsonNode moveMaterialWoDetailUdf021;
-    /** 自定义字段7；外部字段move_material_wo_detail_udf022。 */
-    @JsonProperty("move_material_wo_detail_udf022") private final JsonNode moveMaterialWoDetailUdf022;
-    /** 自定义字段8；外部字段move_material_wo_detail_udf023。 */
-    @JsonProperty("move_material_wo_detail_udf023") private final JsonNode moveMaterialWoDetailUdf023;
-    /** 自定义字段9；外部字段move_material_wo_detail_udf024。 */
-    @JsonProperty("move_material_wo_detail_udf024") private final JsonNode moveMaterialWoDetailUdf024;
-    /** 自定义字段10；外部字段move_material_wo_detail_udf025。 */
-    @JsonProperty("move_material_wo_detail_udf025") private final JsonNode moveMaterialWoDetailUdf025;
-    /** 自定义字段11；外部字段move_material_wo_detail_udf026。 */
-    @JsonProperty("move_material_wo_detail_udf026") private final JsonNode moveMaterialWoDetailUdf026;
-    /** 自定义字段12；外部字段move_material_wo_detail_udf041。 */
-    @JsonProperty("move_material_wo_detail_udf041") private final JsonNode moveMaterialWoDetailUdf041;
-    /** 自定义字段13；外部字段move_material_wo_detail_udf042。 */
-    @JsonProperty("move_material_wo_detail_udf042") private final JsonNode moveMaterialWoDetailUdf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private MaterialShiftQueryRow(JsonNode node) {
         super(node);
@@ -244,115 +72,29 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
         plantName = value("plant_name");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        moveMaterialDate = value("move_material_date");
+        docDate = text("doc_date");
+        moveMaterialDate = text("move_material_date");
         pickingReceiptNo = value("picking_receipt_no");
         returnNo = value("return_no");
         moveMaterialPersonnelName = value("move_material_personnel_name");
         moveMaterialDepartmentName = value("move_material_department_name");
         remark = value("remark");
         approveStatus = value("approve_status");
-        moveMaterialWoDetailMoveOutWoNo = value("move_material_wo_detail_move_out_wo_no");
-        moveOutTypeKey = value("move_out_type_key");
-        moveOutObjectNo = value("move_out_object_no");
-        moveOutObjectName = value("move_out_object_name");
-        moveMaterialSetQty = decimal("move_material_set_qty");
-        moveMaterialWoDetailMoveInWoNo = value("move_material_wo_detail_move_in_wo_no");
-        moveInTypeKey = value("move_in_type_key");
-        moveInObjectNo = value("move_in_object_no");
-        moveInObjectName = value("move_in_object_name");
-        moveMaterialWoDetailRemark = value("move_material_wo_detail_remark");
-        seq = integer("seq");
-        moveMaterialDetailMoveOutWoNo = value("move_material_detail_move_out_wo_no");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        moveMaterialQty = decimal("move_material_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        secondQty = decimal("second_qty");
-        inventoryQty = decimal("inventory_qty");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
-        effectiveDate = value("effective_date");
-        effectiveDeadline = value("effective_deadline");
-        moveOutOpNo = value("move_out_op_no");
-        moveOutOpName = value("move_out_op_name");
-        moveMaterialDetailMoveInWoNo = value("move_material_detail_move_in_wo_no");
-        moveInOpNo = value("move_in_op_no");
-        moveInOpName = value("move_in_op_name");
-        moveInProjectNo = value("move_in_project_no");
-        moveInProjectName = value("move_in_project_name");
-        moveMaterialDetailRemark = value("move_material_detail_remark");
-        moveOutProjectNo = value("move_out_project_no");
-        moveOutProjectName = value("move_out_project_name");
-        moveMaterialDetailMoveOutSubOpNo = value("move_material_detail_move_out_sub_op_no");
-        moveMaterialDetailMoveInSubOpNo = value("move_material_detail_move_in_sub_op_no");
-        moveMaterialWoDetailMoveOutSubOpNo = value("move_material_wo_detail_move_out_sub_op_no");
-        moveMaterialWoDetailMoveInSubOpNo = value("move_material_wo_detail_move_in_sub_op_no");
         docTypeNo = value("doc_type_no");
         moveMaterialPersonnelNo = value("move_material_personnel_no");
         moveMaterialDepartmentNo = value("move_material_department_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        moveMaterialDetailUdf001 = decimal("move_material_detail_udf001");
-        moveMaterialDetailUdf002 = decimal("move_material_detail_udf002");
-        moveMaterialDetailUdf003 = decimal("move_material_detail_udf003");
-        moveMaterialDetailUdf011 = decimal("move_material_detail_udf011");
-        moveMaterialDetailUdf012 = decimal("move_material_detail_udf012");
-        moveMaterialDetailUdf013 = decimal("move_material_detail_udf013");
-        moveMaterialDetailUdf021 = value("move_material_detail_udf021");
-        moveMaterialDetailUdf022 = value("move_material_detail_udf022");
-        moveMaterialDetailUdf023 = value("move_material_detail_udf023");
-        moveMaterialDetailUdf024 = value("move_material_detail_udf024");
-        moveMaterialDetailUdf025 = value("move_material_detail_udf025");
-        moveMaterialDetailUdf026 = value("move_material_detail_udf026");
-        moveMaterialDetailUdf041 = value("move_material_detail_udf041");
-        moveMaterialDetailUdf042 = value("move_material_detail_udf042");
-        moveMaterialWoDetailUdf001 = decimal("move_material_wo_detail_udf001");
-        moveMaterialWoDetailUdf002 = decimal("move_material_wo_detail_udf002");
-        moveMaterialWoDetailUdf003 = decimal("move_material_wo_detail_udf003");
-        moveMaterialWoDetailUdf011 = decimal("move_material_wo_detail_udf011");
-        moveMaterialWoDetailUdf012 = decimal("move_material_wo_detail_udf012");
-        moveMaterialWoDetailUdf013 = decimal("move_material_wo_detail_udf013");
-        moveMaterialWoDetailUdf021 = value("move_material_wo_detail_udf021");
-        moveMaterialWoDetailUdf022 = value("move_material_wo_detail_udf022");
-        moveMaterialWoDetailUdf023 = value("move_material_wo_detail_udf023");
-        moveMaterialWoDetailUdf024 = value("move_material_wo_detail_udf024");
-        moveMaterialWoDetailUdf025 = value("move_material_wo_detail_udf025");
-        moveMaterialWoDetailUdf026 = value("move_material_wo_detail_udf026");
-        moveMaterialWoDetailUdf041 = value("move_material_wo_detail_udf041");
-        moveMaterialWoDetailUdf042 = value("move_material_wo_detail_udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -372,10 +114,10 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取挪料日期（move_material_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDate() { return moveMaterialDate.deepCopy(); }
+    public String getMoveMaterialDate() { return moveMaterialDate; }
 
     /** 读取领料单号（picking_receipt_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPickingReceiptNo() { return pickingReceiptNo.deepCopy(); }
@@ -395,138 +137,6 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取挪料工单明细_挪出工单（move_material_wo_detail_move_out_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailMoveOutWoNo() { return moveMaterialWoDetailMoveOutWoNo.deepCopy(); }
-
-    /** 读取挪料工单明细_挪出对象类型（move_out_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutTypeKey() { return moveOutTypeKey.deepCopy(); }
-
-    /** 读取挪料工单明细_挪出对象编号（move_out_object_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutObjectNo() { return moveOutObjectNo.deepCopy(); }
-
-    /** 读取挪料工单明细_挪出对象名称（move_out_object_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutObjectName() { return moveOutObjectName.deepCopy(); }
-
-    /** 读取挪料工单明细_挪料套数（move_material_set_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialSetQty() { return moveMaterialSetQty; }
-
-    /** 读取挪料工单明细_挪入工单（move_material_wo_detail_move_in_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailMoveInWoNo() { return moveMaterialWoDetailMoveInWoNo.deepCopy(); }
-
-    /** 读取挪料工单明细_挪入对象类型（move_in_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInTypeKey() { return moveInTypeKey.deepCopy(); }
-
-    /** 读取挪料工单明细_挪入对象名称（move_in_object_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInObjectNo() { return moveInObjectNo.deepCopy(); }
-
-    /** 读取挪料工单明细_挪入对象编号（move_in_object_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInObjectName() { return moveInObjectName.deepCopy(); }
-
-    /** 读取挪料工单明细_备注（move_material_wo_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailRemark() { return moveMaterialWoDetailRemark.deepCopy(); }
-
-    /** 读取挪料单单身_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取挪料单单身_挪出工单（move_material_detail_move_out_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailMoveOutWoNo() { return moveMaterialDetailMoveOutWoNo.deepCopy(); }
-
-    /** 读取挪料单单身_材料品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取挪料单单身_材料品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取挪料单单身_规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
-
-    /** 读取挪料单单身_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取挪料单单身_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
-
-    /** 读取挪料单单身_挪料数量（move_material_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialQty() { return moveMaterialQty; }
-
-    /** 读取挪料单单身_单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
-
-    /** 读取挪料单单身_单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取挪料单单身_第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取挪料单单身_库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryQty() { return inventoryQty; }
-
-    /** 读取挪料单单身_仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
-
-    /** 读取挪料单单身_仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
-
-    /** 读取挪料单单身_库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
-
-    /** 读取挪料单单身_库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
-
-    /** 读取挪料单单身_批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
-
-    /** 读取挪料单单身_批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
-
-    /** 读取挪料单单身_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取挪料单单身_有效截止日期（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
-
-    /** 读取挪料单单身_挪出工艺编号（move_out_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpNo() { return moveOutOpNo.deepCopy(); }
-
-    /** 读取挪料单单身_挪出工艺名称（move_out_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpName() { return moveOutOpName.deepCopy(); }
-
-    /** 读取挪料单单身_挪入工单（move_material_detail_move_in_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailMoveInWoNo() { return moveMaterialDetailMoveInWoNo.deepCopy(); }
-
-    /** 读取挪料单单身_挪入工艺编号（move_in_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpNo() { return moveInOpNo.deepCopy(); }
-
-    /** 读取挪料单单身_挪入工艺名称（move_in_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpName() { return moveInOpName.deepCopy(); }
-
-    /** 读取挪料单单身_挪入项目编号（move_in_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInProjectNo() { return moveInProjectNo.deepCopy(); }
-
-    /** 读取挪料单单身_挪入项目名称（move_in_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInProjectName() { return moveInProjectName.deepCopy(); }
-
-    /** 读取挪料单单身_备注（move_material_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailRemark() { return moveMaterialDetailRemark.deepCopy(); }
-
-    /** 读取挪料单单身_挪出项目编号（move_out_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutProjectNo() { return moveOutProjectNo.deepCopy(); }
-
-    /** 读取挪料单单身_挪出项目名称（move_out_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutProjectName() { return moveOutProjectName.deepCopy(); }
-
-    /** 读取挪料单单身_挪出工序（move_material_detail_move_out_sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailMoveOutSubOpNo() { return moveMaterialDetailMoveOutSubOpNo.deepCopy(); }
-
-    /** 读取挪料单单身_挪入工序（move_material_detail_move_in_sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailMoveInSubOpNo() { return moveMaterialDetailMoveInSubOpNo.deepCopy(); }
-
-    /** 读取挪料工单明细_挪出工序（move_material_wo_detail_move_out_sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailMoveOutSubOpNo() { return moveMaterialWoDetailMoveOutSubOpNo.deepCopy(); }
-
-    /** 读取挪料工单明细_挪入工序（move_material_wo_detail_move_in_sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailMoveInSubOpNo() { return moveMaterialWoDetailMoveInSubOpNo.deepCopy(); }
-
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
@@ -536,132 +146,6 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     /** 读取挪料部门编码（move_material_department_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getMoveMaterialDepartmentNo() { return moveMaterialDepartmentNo.deepCopy(); }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取自定义字段0（move_material_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialDetailUdf001() { return moveMaterialDetailUdf001; }
-
-    /** 读取自定义字段1（move_material_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialDetailUdf002() { return moveMaterialDetailUdf002; }
-
-    /** 读取自定义字段2（move_material_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialDetailUdf003() { return moveMaterialDetailUdf003; }
-
-    /** 读取自定义字段3（move_material_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialDetailUdf011() { return moveMaterialDetailUdf011; }
-
-    /** 读取自定义字段4（move_material_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialDetailUdf012() { return moveMaterialDetailUdf012; }
-
-    /** 读取自定义字段5（move_material_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialDetailUdf013() { return moveMaterialDetailUdf013; }
-
-    /** 读取自定义字段6（move_material_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf021() { return moveMaterialDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（move_material_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf022() { return moveMaterialDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（move_material_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf023() { return moveMaterialDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（move_material_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf024() { return moveMaterialDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（move_material_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf025() { return moveMaterialDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（move_material_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf026() { return moveMaterialDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（move_material_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf041() { return moveMaterialDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（move_material_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialDetailUdf042() { return moveMaterialDetailUdf042.deepCopy(); }
-
-    /** 读取自定义字段0（move_material_wo_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialWoDetailUdf001() { return moveMaterialWoDetailUdf001; }
-
-    /** 读取自定义字段1（move_material_wo_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialWoDetailUdf002() { return moveMaterialWoDetailUdf002; }
-
-    /** 读取自定义字段2（move_material_wo_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialWoDetailUdf003() { return moveMaterialWoDetailUdf003; }
-
-    /** 读取自定义字段3（move_material_wo_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialWoDetailUdf011() { return moveMaterialWoDetailUdf011; }
-
-    /** 读取自定义字段4（move_material_wo_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialWoDetailUdf012() { return moveMaterialWoDetailUdf012; }
-
-    /** 读取自定义字段5（move_material_wo_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoveMaterialWoDetailUdf013() { return moveMaterialWoDetailUdf013; }
-
-    /** 读取自定义字段6（move_material_wo_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf021() { return moveMaterialWoDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（move_material_wo_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf022() { return moveMaterialWoDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（move_material_wo_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf023() { return moveMaterialWoDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（move_material_wo_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf024() { return moveMaterialWoDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（move_material_wo_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf025() { return moveMaterialWoDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（move_material_wo_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf026() { return moveMaterialWoDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（move_material_wo_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf041() { return moveMaterialWoDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（move_material_wo_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveMaterialWoDetailUdf042() { return moveMaterialWoDetailUdf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -669,7 +153,7 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -678,7 +162,7 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -687,7 +171,7 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -696,6 +180,6 @@ public final class MaterialShiftQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

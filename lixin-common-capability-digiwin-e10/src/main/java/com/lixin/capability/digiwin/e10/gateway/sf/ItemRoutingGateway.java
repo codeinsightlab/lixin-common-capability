@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sf.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sf.*;
-import com.lixin.capability.digiwin.e10.contract.sf.*;
 
 /** OAPI_SF_ITEM_ROUTING服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING")
@@ -27,57 +29,105 @@ public final class ItemRoutingGateway extends E10Gateway {
     }
 
     /** 读取产品工艺路线信息。分组OAPI_SF；类型OAPI_SF_ITEM_ROUTING；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Read",
             serviceName = "e10.oapi.item.routing.details.data.read.get", description = "读取产品工艺路线信息")
-    public E10OperationBusinessResponse<ItemRoutingContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.routing.details.data.read.get", request, ItemRoutingContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemRoutingReadResponseData> read(ItemRoutingReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取产品工艺路线信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Read",
+            serviceName = "e10.oapi.item.routing.details.data.read.get", description = "读取产品工艺路线信息")
+    public E10OperationBusinessResponse<ItemRoutingReadResponseData> read(List<ItemRoutingReadRequest> requests) {
+        return executeExchange("e10.oapi.item.routing.details.data.read.get", "Read_0001", "data_keys",
+                ItemRoutingReadRequest.class, requests, ItemRoutingReadResponseData::from);
     }
 
     /** 删除产品工艺路线信息。分组OAPI_SF；类型OAPI_SF_ITEM_ROUTING；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Delete",
             serviceName = "e10.oapi.item.routing.data.delete", description = "删除产品工艺路线信息")
-    public E10OperationBusinessResponse<ItemRoutingContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.routing.data.delete", request, ItemRoutingContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemRoutingDeleteResponseData> delete(ItemRoutingDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除产品工艺路线信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Delete",
+            serviceName = "e10.oapi.item.routing.data.delete", description = "删除产品工艺路线信息")
+    public E10OperationBusinessResponse<ItemRoutingDeleteResponseData> delete(List<ItemRoutingDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.routing.data.delete", "Delete_0001", "data_keys",
+                ItemRoutingDeleteRequest.class, requests, ItemRoutingDeleteResponseData::from);
     }
 
     /** 创建产品工艺路线信息。分组OAPI_SF；类型OAPI_SF_ITEM_ROUTING；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Create",
             serviceName = "e10.oapi.item.routing.data.create", description = "创建产品工艺路线信息")
-    public E10OperationBusinessResponse<ItemRoutingContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.item.routing.data.create", request, ItemRoutingContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ItemRoutingCreateResponseData> create(ItemRoutingCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建产品工艺路线信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Create",
+            serviceName = "e10.oapi.item.routing.data.create", description = "创建产品工艺路线信息")
+    public E10OperationBusinessResponse<ItemRoutingCreateResponseData> create(List<ItemRoutingCreateRequest> requests) {
+        return executeExchange("e10.oapi.item.routing.data.create", "Create_0001", "datas",
+                ItemRoutingCreateRequest.class, requests, ItemRoutingCreateResponseData::from);
     }
 
     /** 更新产品工艺路线信息。分组OAPI_SF；类型OAPI_SF_ITEM_ROUTING；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Update",
             serviceName = "e10.oapi.item.routing.data.update", description = "更新产品工艺路线信息")
-    public E10OperationBusinessResponse<ItemRoutingContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.item.routing.data.update", request, ItemRoutingContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<ItemRoutingUpdateResponseData> update(ItemRoutingUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新产品工艺路线信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Update",
+            serviceName = "e10.oapi.item.routing.data.update", description = "更新产品工艺路线信息")
+    public E10OperationBusinessResponse<ItemRoutingUpdateResponseData> update(List<ItemRoutingUpdateRequest> requests) {
+        return executeExchange("e10.oapi.item.routing.data.update", "Update_0001", "datas",
+                ItemRoutingUpdateRequest.class, requests, ItemRoutingUpdateResponseData::from);
     }
 
     /** 生效产品工艺路线信息。分组OAPI_SF；类型OAPI_SF_ITEM_ROUTING；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Available",
             serviceName = "e10.oapi.item.routing.data.available", description = "生效产品工艺路线信息")
-    public E10OperationBusinessResponse<ItemRoutingContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.routing.data.available", request, ItemRoutingContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemRoutingAvailableResponseData> available(ItemRoutingAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效产品工艺路线信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "Available",
+            serviceName = "e10.oapi.item.routing.data.available", description = "生效产品工艺路线信息")
+    public E10OperationBusinessResponse<ItemRoutingAvailableResponseData> available(List<ItemRoutingAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.routing.data.available", "Available_0001", "data_keys",
+                ItemRoutingAvailableRequest.class, requests, ItemRoutingAvailableResponseData::from);
     }
 
     /** 失效产品工艺路线信息。分组OAPI_SF；类型OAPI_SF_ITEM_ROUTING；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "UnAvailable",
             serviceName = "e10.oapi.item.routing.data.unavailable", description = "失效产品工艺路线信息")
-    public E10OperationBusinessResponse<ItemRoutingContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.routing.data.unavailable", request, ItemRoutingContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemRoutingUnAvailableResponseData> unAvailable(ItemRoutingUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效产品工艺路线信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_ITEM_ROUTING", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.routing.data.unavailable", description = "失效产品工艺路线信息")
+    public E10OperationBusinessResponse<ItemRoutingUnAvailableResponseData> unAvailable(List<ItemRoutingUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.routing.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemRoutingUnAvailableRequest.class, requests, ItemRoutingUnAvailableResponseData::from);
     }
 
 }

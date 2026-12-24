@@ -19,13 +19,13 @@ class E10OapiMoReadProbeSafetyTest {
                 if ("query".equals(method.getName()) || "read".equals(method.getName())) {
                     assertEquals("OAPI_MO", op.group());
                     assertTrue(op.operation().equals("Query") || op.operation().equals("Read"));
-                    readOperations++;
+                    if (method.getParameterTypes()[0] != java.util.List.class) readOperations++;
                 }
             }
             assertEquals(2, readOperations);
         }
-        assertEquals(1, E10OapiMoReadProbeIT.queryParameter().getPageSize());
-        assertEquals(1, E10OapiMoReadProbeIT.queryParameter().getPageNo());
+        assertEquals(1, E10OapiMoReadProbeIT.queryParameter().toParameterNode().get("page_size").intValue());
+        assertEquals(1, E10OapiMoReadProbeIT.queryParameter().toParameterNode().get("page_no").intValue());
     }
 
     @Test void schemaRetainsOnlyNamesAndTypesNeverValuesOrRemoteDiagnostics() throws Exception {

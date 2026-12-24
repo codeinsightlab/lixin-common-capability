@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sf.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sf.*;
-import com.lixin.capability.digiwin.e10.contract.sf.*;
 
 /** OAPI_SF_OPERATION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SF", type = "OAPI_SF_OPERATION")
@@ -27,57 +29,105 @@ public final class OperationGateway extends E10Gateway {
     }
 
     /** 读取工艺信息。分组OAPI_SF；类型OAPI_SF_OPERATION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Read",
             serviceName = "e10.oapi.operation.details.data.read.get", description = "读取工艺信息")
-    public E10OperationBusinessResponse<OperationContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.operation.details.data.read.get", request, OperationContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<OperationReadResponseData> read(OperationReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工艺信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Read",
+            serviceName = "e10.oapi.operation.details.data.read.get", description = "读取工艺信息")
+    public E10OperationBusinessResponse<OperationReadResponseData> read(List<OperationReadRequest> requests) {
+        return executeExchange("e10.oapi.operation.details.data.read.get", "Read_0001", "data_keys",
+                OperationReadRequest.class, requests, OperationReadResponseData::from);
     }
 
     /** 删除工艺信息。分组OAPI_SF；类型OAPI_SF_OPERATION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Delete",
             serviceName = "e10.oapi.operation.data.delete", description = "删除工艺信息")
-    public E10OperationBusinessResponse<OperationContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.operation.data.delete", request, OperationContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<OperationDeleteResponseData> delete(OperationDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除工艺信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Delete",
+            serviceName = "e10.oapi.operation.data.delete", description = "删除工艺信息")
+    public E10OperationBusinessResponse<OperationDeleteResponseData> delete(List<OperationDeleteRequest> requests) {
+        return executeExchange("e10.oapi.operation.data.delete", "Delete_0001", "data_keys",
+                OperationDeleteRequest.class, requests, OperationDeleteResponseData::from);
     }
 
     /** 更新工艺信息。分组OAPI_SF；类型OAPI_SF_OPERATION；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Update",
             serviceName = "e10.oapi.operation.data.update", description = "更新工艺信息")
-    public E10OperationBusinessResponse<OperationContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.operation.data.update", request, OperationContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<OperationUpdateResponseData> update(OperationUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新工艺信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Update",
+            serviceName = "e10.oapi.operation.data.update", description = "更新工艺信息")
+    public E10OperationBusinessResponse<OperationUpdateResponseData> update(List<OperationUpdateRequest> requests) {
+        return executeExchange("e10.oapi.operation.data.update", "Update_0001", "datas",
+                OperationUpdateRequest.class, requests, OperationUpdateResponseData::from);
     }
 
     /** 创建工艺信息。分组OAPI_SF；类型OAPI_SF_OPERATION；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Create",
             serviceName = "e10.oapi.operation.data.create", description = "创建工艺信息")
-    public E10OperationBusinessResponse<OperationContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.operation.data.create", request, OperationContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<OperationCreateResponseData> create(OperationCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建工艺信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Create",
+            serviceName = "e10.oapi.operation.data.create", description = "创建工艺信息")
+    public E10OperationBusinessResponse<OperationCreateResponseData> create(List<OperationCreateRequest> requests) {
+        return executeExchange("e10.oapi.operation.data.create", "Create_0001", "datas",
+                OperationCreateRequest.class, requests, OperationCreateResponseData::from);
     }
 
     /** 生效工艺信息。分组OAPI_SF；类型OAPI_SF_OPERATION；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Available",
             serviceName = "e10.oapi.operation.data.available", description = "生效工艺信息")
-    public E10OperationBusinessResponse<OperationContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.operation.data.available", request, OperationContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<OperationAvailableResponseData> available(OperationAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效工艺信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "Available",
+            serviceName = "e10.oapi.operation.data.available", description = "生效工艺信息")
+    public E10OperationBusinessResponse<OperationAvailableResponseData> available(List<OperationAvailableRequest> requests) {
+        return executeExchange("e10.oapi.operation.data.available", "Available_0001", "data_keys",
+                OperationAvailableRequest.class, requests, OperationAvailableResponseData::from);
     }
 
     /** 失效工艺信息。分组OAPI_SF；类型OAPI_SF_OPERATION；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "UnAvailable",
             serviceName = "e10.oapi.operation.data.unavailable", description = "失效工艺信息")
-    public E10OperationBusinessResponse<OperationContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.operation.data.unavailable", request, OperationContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<OperationUnAvailableResponseData> unAvailable(OperationUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效工艺信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SF", type = "OAPI_SF_OPERATION", operation = "UnAvailable",
+            serviceName = "e10.oapi.operation.data.unavailable", description = "失效工艺信息")
+    public E10OperationBusinessResponse<OperationUnAvailableResponseData> unAvailable(List<OperationUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.operation.data.unavailable", "UnAvailable_0001", "data_keys",
+                OperationUnAvailableRequest.class, requests, OperationUnAvailableResponseData::from);
     }
 
 }

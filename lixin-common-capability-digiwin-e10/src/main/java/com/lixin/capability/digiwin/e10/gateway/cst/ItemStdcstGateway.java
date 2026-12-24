@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cst.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cst.*;
-import com.lixin.capability.digiwin.e10.contract.cst.*;
 
 /** OAPI_CST_ITEM_STDCST服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CST", type = "OAPI_CST_ITEM_STDCST")
@@ -18,12 +20,20 @@ public final class ItemStdcstGateway extends E10Gateway {
     public ItemStdcstGateway(E10OapiClient client) { super(client, "OAPI_CST"); }
 
     /** 读取品号标准成本。分组OAPI_CST；类型OAPI_CST_ITEM_STDCST；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CST", type = "OAPI_CST_ITEM_STDCST", operation = "Read",
             serviceName = "e10.oapi.item.stdcst.details.data.read.get", description = "读取品号标准成本")
-    public E10OperationBusinessResponse<ItemStdcstContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.stdcst.details.data.read.get", request, ItemStdcstContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemStdcstReadResponseData> read(ItemStdcstReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号标准成本。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CST", type = "OAPI_CST_ITEM_STDCST", operation = "Read",
+            serviceName = "e10.oapi.item.stdcst.details.data.read.get", description = "读取品号标准成本")
+    public E10OperationBusinessResponse<ItemStdcstReadResponseData> read(List<ItemStdcstReadRequest> requests) {
+        return executeExchange("e10.oapi.item.stdcst.details.data.read.get", "Read_0001", "data_keys",
+                ItemStdcstReadRequest.class, requests, ItemStdcstReadResponseData::from);
     }
 
     /** 查询品号标准成本。分组OAPI_CST；类型OAPI_CST_ITEM_STDCST；操作Query。

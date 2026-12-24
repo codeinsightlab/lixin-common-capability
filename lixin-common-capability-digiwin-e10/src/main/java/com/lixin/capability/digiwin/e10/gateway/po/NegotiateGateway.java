@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_NEGOTIATE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE")
@@ -18,30 +20,54 @@ public final class NegotiateGateway extends E10Gateway {
     public NegotiateGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Confirm",
             serviceName = "e10.oapi.negotiate.data.approve", description = "审核议价审核单")
-    public E10OperationBusinessResponse<NegotiateContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.negotiate.data.approve", request, NegotiateContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<NegotiateConfirmResponseData> confirm(NegotiateConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核议价审核单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Confirm",
+            serviceName = "e10.oapi.negotiate.data.approve", description = "审核议价审核单")
+    public E10OperationBusinessResponse<NegotiateConfirmResponseData> confirm(List<NegotiateConfirmRequest> requests) {
+        return executeExchange("e10.oapi.negotiate.data.approve", "Confirm_0001", "data_keys",
+                NegotiateConfirmRequest.class, requests, NegotiateConfirmResponseData::from);
     }
 
     /** 撤销审核议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "DisConfirm",
             serviceName = "e10.oapi.negotiate.data.disapprove", description = "撤销审核议价审核单")
-    public E10OperationBusinessResponse<NegotiateContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.negotiate.data.disapprove", request, NegotiateContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<NegotiateDisConfirmResponseData> disConfirm(NegotiateDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核议价审核单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "DisConfirm",
+            serviceName = "e10.oapi.negotiate.data.disapprove", description = "撤销审核议价审核单")
+    public E10OperationBusinessResponse<NegotiateDisConfirmResponseData> disConfirm(List<NegotiateDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.negotiate.data.disapprove", "DisConfirm_0001", "data_keys",
+                NegotiateDisConfirmRequest.class, requests, NegotiateDisConfirmResponseData::from);
     }
 
     /** 删除议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Delete",
             serviceName = "e10.oapi.negotiate.data.delete", description = "删除议价审核单")
-    public E10OperationBusinessResponse<NegotiateContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.negotiate.data.delete", request, NegotiateContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<NegotiateDeleteResponseData> delete(NegotiateDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除议价审核单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Delete",
+            serviceName = "e10.oapi.negotiate.data.delete", description = "删除议价审核单")
+    public E10OperationBusinessResponse<NegotiateDeleteResponseData> delete(List<NegotiateDeleteRequest> requests) {
+        return executeExchange("e10.oapi.negotiate.data.delete", "Delete_0001", "data_keys",
+                NegotiateDeleteRequest.class, requests, NegotiateDeleteResponseData::from);
     }
 
     /** 查询议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作Query。
@@ -54,30 +80,54 @@ public final class NegotiateGateway extends E10Gateway {
     }
 
     /** 读取议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Read",
             serviceName = "e10.oapi.negotiate.details.data.read.get", description = "读取议价审核单")
-    public E10OperationBusinessResponse<NegotiateContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.negotiate.details.data.read.get", request, NegotiateContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<NegotiateReadResponseData> read(NegotiateReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取议价审核单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Read",
+            serviceName = "e10.oapi.negotiate.details.data.read.get", description = "读取议价审核单")
+    public E10OperationBusinessResponse<NegotiateReadResponseData> read(List<NegotiateReadRequest> requests) {
+        return executeExchange("e10.oapi.negotiate.details.data.read.get", "Read_0001", "data_keys",
+                NegotiateReadRequest.class, requests, NegotiateReadResponseData::from);
     }
 
     /** 作废议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Void",
             serviceName = "e10.oapi.negotiate.data.invalid", description = "作废议价审核单")
-    public E10OperationBusinessResponse<NegotiateContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.negotiate.data.invalid", request, NegotiateContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<NegotiateVoidResponseData> voidOperation(NegotiateVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废议价审核单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Void",
+            serviceName = "e10.oapi.negotiate.data.invalid", description = "作废议价审核单")
+    public E10OperationBusinessResponse<NegotiateVoidResponseData> voidOperation(List<NegotiateVoidRequest> requests) {
+        return executeExchange("e10.oapi.negotiate.data.invalid", "Void_0001", "data_keys",
+                NegotiateVoidRequest.class, requests, NegotiateVoidResponseData::from);
     }
 
     /** 创建议价审核单。分组OAPI_PO；类型OAPI_PO_NEGOTIATE；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Create",
             serviceName = "e10.oapi.negotiate.data.create", description = "创建议价审核单")
-    public E10OperationBusinessResponse<NegotiateContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.negotiate.data.create", request, NegotiateContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<NegotiateCreateResponseData> create(NegotiateCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建议价审核单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_NEGOTIATE", operation = "Create",
+            serviceName = "e10.oapi.negotiate.data.create", description = "创建议价审核单")
+    public E10OperationBusinessResponse<NegotiateCreateResponseData> create(List<NegotiateCreateRequest> requests) {
+        return executeExchange("e10.oapi.negotiate.data.create", "Create_0001", "datas",
+                NegotiateCreateRequest.class, requests, NegotiateCreateResponseData::from);
     }
 
 }

@@ -66,6 +66,37 @@ public abstract class E10ObservedRecord {
         if (!value.isNumber()) throw wrongType();
         return value.decimalValue();
     }
+    /** 交换结果允许数字及其十进制字符串。source 和 JSON 回写始终保留原类型。 */
+    protected final BigDecimal exchangeDecimal(String field) {
+        JsonNode node = source.get(field);
+        if (node == null || !node.isTextual()) return decimal(field);
+        try {
+            return new BigDecimal(node.textValue());
+        } catch (NumberFormatException invalid) {
+            throw wrongType();
+        }
+    }
+
+    /** 交换整型允许整数字符串，不截断小数。 */
+    protected final BigInteger exchangeInteger(String field) {
+        JsonNode node = source.get(field);
+        if (node == null || !node.isTextual()) return integer(field);
+        try {
+            return new BigInteger(node.textValue());
+        } catch (NumberFormatException invalid) {
+            throw wrongType();
+        }
+    }
+
+    /** 交换标记允许 JSON 布尔和大小写不同的 true/false 字符串，不猜测数字或枚举。 */
+    protected final Boolean exchangeBool(String field) {
+        JsonNode node = source.get(field);
+        if (node == null || !node.isTextual()) return bool(field);
+        if ("true".equalsIgnoreCase(node.textValue())) return Boolean.TRUE;
+        if ("false".equalsIgnoreCase(node.textValue())) return Boolean.FALSE;
+        throw wrongType();
+    }
+
     /** 固定本地诊断，不包含字段值、单号或身份。 */
     private static IllegalArgumentException wrongType() { return new IllegalArgumentException("observed row field has unexpected JSON type"); }
 }

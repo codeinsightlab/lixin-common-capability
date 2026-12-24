@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class E10Item extends E10ObservedRecord {
@@ -79,24 +79,6 @@ public final class E10Item extends E10ObservedRecord {
     @JsonProperty("is_asset") private final Boolean isAsset;
     /** 修改批号有效日期；外部字段modify_lot_expiry_date。 */
     @JsonProperty("modify_lot_expiry_date") private final String modifyLotExpiryDate;
-    /** 属性编号；外部字段attribute_no。 */
-    @JsonProperty("attribute_no") private final JsonNode attributeNo;
-    /** 属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private final JsonNode attributeValue;
-    /** 属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private final JsonNode attributeValueDescription;
-    /** 备注；外部字段item_feature_value_remark。 */
-    @JsonProperty("item_feature_value_remark") private final JsonNode itemFeatureValueRemark;
-    /** 单据状态属性；外部字段doc_status_attribute。 */
-    @JsonProperty("doc_status_attribute") private final JsonNode docStatusAttribute;
-    /** 图号；外部字段item_feature_drawing_no。 */
-    @JsonProperty("item_feature_drawing_no") private final JsonNode itemFeatureDrawingNo;
-    /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
-    /** 备注；外部字段item_feature_remark。 */
-    @JsonProperty("item_feature_remark") private final JsonNode itemFeatureRemark;
     /** 品号图片；外部字段item_picture。 */
     @JsonProperty("item_picture") private final String itemPicture;
     /** 审核人编号；外部字段approver_no。 */
@@ -131,18 +113,6 @@ public final class E10Item extends E10ObservedRecord {
     @JsonProperty("proudct_life_cycle_name") private final String productLifeCycleName;
     /** 产品生命周期代码；外部字段product_life_cycle_no。 */
     @JsonProperty("product_life_cycle_no") private final String productLifeCycleNo;
-    /** 客户BOM状态；外部字段customer_bom_status。 */
-    @JsonProperty("customer_bom_status") private final JsonNode customerBomStatus;
-    /** 客户BOM版次；外部字段customer_bom_version。 */
-    @JsonProperty("customer_bom_version") private final JsonNode customerBomVersion;
-    /** 已产生客戶BOM；外部字段generate_customer_bom。 */
-    @JsonProperty("generate_customer_bom") private final Boolean generateCustomerBom;
-    /** 工艺路线编号；外部字段routing_no。 */
-    @JsonProperty("routing_no") private final JsonNode routingNo;
-    /** 工艺路线名称；外部字段routing_name。 */
-    @JsonProperty("routing_name") private final JsonNode routingName;
-    /** 特征码描述；外部字段feature_no_description。 */
-    @JsonProperty("feature_no_description") private final JsonNode featureNoDescription;
     /** 运行样本补充字段，不在DCXML查询列中；外部字段sys_MainId。 */
     @JsonProperty("sys_MainId") private final String sysMainId;
 
@@ -182,15 +152,6 @@ public final class E10Item extends E10ObservedRecord {
         isService = bool("is_service");
         isAsset = bool("is_asset");
         modifyLotExpiryDate = text("modify_lot_expiry_date");
-        attributeNo = value("attribute_no");
-        attributeValue = value("attribute_value");
-        attributeValueDescription = value("attribute_value_description");
-        itemFeatureValueRemark = value("item_feature_value_remark");
-        docStatusAttribute = value("doc_status_attribute");
-        itemFeatureDrawingNo = value("item_feature_drawing_no");
-        itemFeatureNo = value("item_feature_no");
-        featureNoSpec = value("feature_no_spec");
-        itemFeatureRemark = value("item_feature_remark");
         itemPicture = text("item_picture");
         approverNo = text("approver_no");
         approverName = text("approver_name");
@@ -208,12 +169,6 @@ public final class E10Item extends E10ObservedRecord {
         lifeCycleStatus = text("life_cycle_status");
         productLifeCycleName = text("proudct_life_cycle_name");
         productLifeCycleNo = text("product_life_cycle_no");
-        customerBomStatus = value("customer_bom_status");
-        customerBomVersion = value("customer_bom_version");
-        generateCustomerBom = bool("generate_customer_bom");
-        routingNo = value("routing_no");
-        routingName = value("routing_name");
-        featureNoDescription = value("feature_no_description");
         sysMainId = text("sys_MainId");
     }
 
@@ -323,33 +278,6 @@ public final class E10Item extends E10ObservedRecord {
     /** 读取修改批号有效日期（modify_lot_expiry_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyLotExpiryDate() { return modifyLotExpiryDate; }
 
-    /** 读取属性编号（attribute_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeNo() { return attributeNo.deepCopy(); }
-
-    /** 读取属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
-
-    /** 读取属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
-
-    /** 读取备注（item_feature_value_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureValueRemark() { return itemFeatureValueRemark.deepCopy(); }
-
-    /** 读取单据状态属性（doc_status_attribute）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocStatusAttribute() { return docStatusAttribute.deepCopy(); }
-
-    /** 读取图号（item_feature_drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureDrawingNo() { return itemFeatureDrawingNo.deepCopy(); }
-
-    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
-
-    /** 读取备注（item_feature_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureRemark() { return itemFeatureRemark.deepCopy(); }
-
     /** 读取品号图片（item_picture）；缺失/null和未知字段可由getSource区分。 */
     public String getItemPicture() { return itemPicture; }
 
@@ -400,24 +328,6 @@ public final class E10Item extends E10ObservedRecord {
 
     /** 读取产品生命周期代码（product_life_cycle_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProductLifeCycleNo() { return productLifeCycleNo; }
-
-    /** 读取客户BOM状态（customer_bom_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerBomStatus() { return customerBomStatus.deepCopy(); }
-
-    /** 读取客户BOM版次（customer_bom_version）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerBomVersion() { return customerBomVersion.deepCopy(); }
-
-    /** 读取已产生客戶BOM（generate_customer_bom）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getGenerateCustomerBom() { return generateCustomerBom; }
-
-    /** 读取工艺路线编号（routing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRoutingNo() { return routingNo.deepCopy(); }
-
-    /** 读取工艺路线名称（routing_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRoutingName() { return routingName.deepCopy(); }
-
-    /** 读取特征码描述（feature_no_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoDescription() { return featureNoDescription.deepCopy(); }
 
     /** 读取运行样本补充字段，不在DCXML查询列中（sys_MainId）；缺失/null和未知字段可由getSource区分。 */
     public String getSysMainId() { return sysMainId; }

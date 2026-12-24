@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Bounded catalog contract test: at most 1022 synthetic loopback calls, 16 workers, no ERP or real identities. */
+/** Bounded catalog contract test: 1825 synthetic loopback calls, 16 workers, no ERP or real identities. */
 class E10GatewayCatalogTest {
     private static final ObjectMapper JSON = new ObjectMapper();
 
@@ -56,16 +56,16 @@ class E10GatewayCatalogTest {
             } finally { exchange.close(); }
         });
         server.start();
-        try (E10OapiClient client = E10OapiClient.builder()
+        try (E10GatewayRegistry registry = E10OapiClient.builder()
                 .endpoint("http://127.0.0.1:" + server.getAddress().getPort() + "/fixture")
                 .host(new E10Host("5.7", "fixture", "+8", "127.0.0.1", "", "zh_CN", "fixture"))
                 .service(new E10Service("fixture", "logical-fixture", "fixture"))
-                .maxConnections(16).requestTimeoutMillis(10000).connectionRequestTimeoutMillis(10000).build()) {
+                .maxConnections(16).requestTimeoutMillis(10000).connectionRequestTimeoutMillis(10000).buildRegistry()) {
             Map<String, E10Gateway> gateways = new HashMap<>();
             for (JsonNode row : catalog) {
                 String group = row.path("group").asText();
                 if (!gateways.containsKey(group)) {
-                    E10Gateway gateway = (E10Gateway) gatewayClass(group).getConstructor(E10OapiClient.class).newInstance(client);
+                    E10Gateway gateway = (E10Gateway) registry.get(gatewayClass(group));
                     assertEquals(group, gateway.getGroup());
                     gateways.put(group, gateway);
                 }
@@ -77,7 +77,8 @@ class E10GatewayCatalogTest {
                 for (Method accessor : entry.getValue().getClass().getDeclaredMethods()) {
                     assertEquals(0, accessor.getParameterCount());
                     E10Gateway child = (E10Gateway) accessor.invoke(entry.getValue());
-                    assertSame(child, accessor.invoke(entry.getValue()), "Type gateways are shared immutable members");
+                    assertSame(child, accessor.invoke(entry.getValue()));
+                    assertSame(child, registry.get(accessor.getReturnType()), "Group and Class access must share instances");
                     E10OapiType type = child.getClass().getAnnotation(E10OapiType.class);
                     assertNotNull(type);
                     assertEquals(entry.getKey(), type.group());
@@ -93,14 +94,22 @@ class E10GatewayCatalogTest {
                         assertEquals(row.path("method").asText(), op.operation());
                         assertEquals(row.path("description").asText(), op.description());
                         assertTrue(method.getName().matches("[a-z][A-Za-z0-9]*"));
-                        assertTrue(covered.add(op.serviceName()), "A service must have exactly one gateway method");
+                        boolean batch = method.getParameterTypes()[0] == List.class;
+                        if (!batch) assertTrue(covered.add(op.serviceName()), "A service must have exactly one gateway method");
                         assertEquals(type.type(), op.type());
                         E10Gateway gateway = child;
                         calls.add(() -> {
-                            E10BaseRequest request = request(row);
-                            assertEquals(request.getClass(), method.getParameterTypes()[0]);
+                            Class<?> input = batch ? (Class<?>) ((java.lang.reflect.ParameterizedType)
+                                    method.getGenericParameterTypes()[0]).getActualTypeArguments()[0] : method.getParameterTypes()[0];
+                            boolean typed = input.getPackage().getName().contains(".request.");
+                            Object request = typed ? input.newInstance() : request(row);
+                            assertEquals(input, request.getClass());
+                            if (batch) {
+                                assertEquals(method.getGenericReturnType(), child.getClass().getMethod(method.getName(), input).getGenericReturnType());
+                                request = Arrays.asList(request, input.newInstance());
+                            }
                             E10BusinessResponse response = (E10BusinessResponse) method.invoke(gateway, request);
-                            assertTrue(response.isSuccess());
+                            assertEquals("0", response.getExecution().getCode());
                             Object record;
                             if ("Query".equals(op.operation())) {
                                 record = ((com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse<?>) response).getRows().get(0);
@@ -110,12 +119,17 @@ class E10GatewayCatalogTest {
                                 assertTrue(declared.isInstance(record), "Gateway must use its declared DTO mapper");
                             }
 
-                            assertEquals(row.path("api").asText(), response.getParameter().path("service_echo").asText());
-                            JsonNode sent = response.getParameter().path("request_echo");
+                            assertEquals(row.path("api").asText(), response.getMetadata().path("service_echo").asText());
+                            JsonNode sent = response.getMetadata().path("request_echo");
                             assertEquals(1, sent.size());
                             assertEquals(1, sent.path("std_data").size());
                             ObjectNode wanted = JSON.createObjectNode();
-                            for (JsonNode parameter : row.path("parameters"))
+                            if (typed) {
+                                JsonNode definitions = row.path("parameters");
+                                wanted.set("dataExchangeProjectID", JSON.readTree(definitions.get(1).path("default").asText()));
+                                wanted.putArray(definitions.get(0).path("alias").asText()).addObject();
+                                if (batch) wanted.withArray(definitions.get(0).path("alias").asText()).addObject();
+                            } else for (JsonNode parameter : row.path("parameters"))
                                 wanted.set(parameter.path("alias").asText(), fixture(parameter.path("name").asText()));
                             assertEquals(wanted, sent.path("std_data").path("parameter"));
                             return null;
@@ -128,7 +142,7 @@ class E10GatewayCatalogTest {
             assertEquals(expectedTypes, coveredTypes);
             assertEquals(expected.keySet(), covered);
             for (Future<Void> future : workers.invokeAll(calls, 60, TimeUnit.SECONDS)) future.get();
-            assertEquals(catalog.size(), hits.get());
+            assertEquals(catalog.size() + 803, hits.get());
             System.out.println("E10_CATALOG_LOOPBACK groups=" + gateways.size() + " types=" + coveredTypes.size() + " services=" + covered.size()
                     + " exactRoutesAndAliases=true realErpRequests=0");
         } finally {
@@ -159,17 +173,20 @@ class E10GatewayCatalogTest {
         return result;
     }
 
-    private static Class<?> gatewayClass(String group) throws Exception {
+    static Class<?> gatewayClass(String group) throws Exception {
         StringBuilder cls = new StringBuilder();
         for (String token : group.toLowerCase(Locale.ROOT).split("_"))
             cls.append(Character.toUpperCase(token.charAt(0))).append(token.substring(1));
         return Class.forName("com.lixin.capability.digiwin.e10.gateway." + cls + "Gateway");
     }
 
-    private static E10BaseRequest request(JsonNode row) throws Exception {
+    private static Object request(JsonNode row) throws Exception {
         E10BaseRequest request;
         String first = row.path("parameters").get(0).path("name").asText();
-        if ("queryProjectID".equals(first)) request = new E10QueryRequest();
+        if ("queryProjectID".equals(first)) {
+            return E10QueryRequest.builder().queryProjectId("fixture-query").pageSize(5).pageNo(1)
+                    .getSchema(false).getCount(true).conditions(fixture("conditions")).orders(fixture("orders")).build();
+        }
         else if ("dataKeys".equals(first)) request = new E10DataKeysRequest();
         else request = new E10DataRequest();
         for (JsonNode p : row.path("parameters")) {

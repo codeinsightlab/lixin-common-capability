@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_BP_CLUSTER Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_BP_CLUSTER Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BpClusterQueryRow extends E10ObservedRecord {
@@ -26,51 +26,31 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
     /** 审核人名称；外部字段approve_name。 */
     @JsonProperty("approve_name") private final JsonNode approveName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人名称；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 组织类型关键；外部字段source_type_key。 */
     @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
     /** 组织类型编号；外部字段center_no。 */
     @JsonProperty("center_no") private final JsonNode centerNo;
     /** 组织类型名称；外部字段center_name。 */
     @JsonProperty("center_name") private final JsonNode centerName;
-    /** 交易对象属性编号；外部字段bp_cluster_d_bp_property_no。 */
-    @JsonProperty("bp_cluster_d_bp_property_no") private final JsonNode bpClusterDBpPropertyNo;
-    /** 交易对象属性名称；外部字段bp_cluster_d_bp_property_name。 */
-    @JsonProperty("bp_cluster_d_bp_property_name") private final JsonNode bpClusterDBpPropertyName;
-    /** 属性类型；外部字段bp_cluster_d_property_type。 */
-    @JsonProperty("bp_cluster_d_property_type") private final JsonNode bpClusterDPropertyType;
-    /** 取值方式；外部字段bp_cluster_d_use_method。 */
-    @JsonProperty("bp_cluster_d_use_method") private final JsonNode bpClusterDUseMethod;
-    /** 分隔符；外部字段bp_cluster_d_delimiter。 */
-    @JsonProperty("bp_cluster_d_delimiter") private final JsonNode bpClusterDDelimiter;
-    /** 纳入编码；外部字段bp_cluster_d_included_coding。 */
-    @JsonProperty("bp_cluster_d_included_coding") private final Boolean bpClusterDIncludedCoding;
-    /** 数据长度；外部字段bp_cluster_d_data_size。 */
-    @JsonProperty("bp_cluster_d_data_size") private final BigInteger bpClusterDDataSize;
-    /** 属性值；外部字段bp_cluster_d_property_value。 */
-    @JsonProperty("bp_cluster_d_property_value") private final JsonNode bpClusterDPropertyValue;
-    /** 属性值描述；外部字段bp_cluster_d_property_value_desc。 */
-    @JsonProperty("bp_cluster_d_property_value_desc") private final JsonNode bpClusterDPropertyValueDesc;
-    /** 备注；外部字段bp_cluster_d_remark。 */
-    @JsonProperty("bp_cluster_d_remark") private final JsonNode bpClusterDRemark;
 
     private BpClusterQueryRow(JsonNode node) {
         super(node);
@@ -81,29 +61,19 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
         approveStatus = value("approve_status");
         approveNo = value("approve_no");
         approveName = value("approve_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         sourceTypeKey = value("source_type_key");
         centerNo = value("center_no");
         centerName = value("center_name");
-        bpClusterDBpPropertyNo = value("bp_cluster_d_bp_property_no");
-        bpClusterDBpPropertyName = value("bp_cluster_d_bp_property_name");
-        bpClusterDPropertyType = value("bp_cluster_d_property_type");
-        bpClusterDUseMethod = value("bp_cluster_d_use_method");
-        bpClusterDDelimiter = value("bp_cluster_d_delimiter");
-        bpClusterDIncludedCoding = bool("bp_cluster_d_included_coding");
-        bpClusterDDataSize = integer("bp_cluster_d_data_size");
-        bpClusterDPropertyValue = value("bp_cluster_d_property_value");
-        bpClusterDPropertyValueDesc = value("bp_cluster_d_property_value_desc");
-        bpClusterDRemark = value("bp_cluster_d_remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -132,7 +102,7 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
     public JsonNode getApproveName() { return approveName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -141,7 +111,7 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -150,7 +120,7 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -159,7 +129,7 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
@@ -169,35 +139,5 @@ public final class BpClusterQueryRow extends E10ObservedRecord {
 
     /** 读取组织类型名称（center_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCenterName() { return centerName.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_cluster_d_bp_property_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDBpPropertyNo() { return bpClusterDBpPropertyNo.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_cluster_d_bp_property_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDBpPropertyName() { return bpClusterDBpPropertyName.deepCopy(); }
-
-    /** 读取属性类型（bp_cluster_d_property_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDPropertyType() { return bpClusterDPropertyType.deepCopy(); }
-
-    /** 读取取值方式（bp_cluster_d_use_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDUseMethod() { return bpClusterDUseMethod.deepCopy(); }
-
-    /** 读取分隔符（bp_cluster_d_delimiter）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDDelimiter() { return bpClusterDDelimiter.deepCopy(); }
-
-    /** 读取纳入编码（bp_cluster_d_included_coding）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getBpClusterDIncludedCoding() { return bpClusterDIncludedCoding; }
-
-    /** 读取数据长度（bp_cluster_d_data_size）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBpClusterDDataSize() { return bpClusterDDataSize; }
-
-    /** 读取属性值（bp_cluster_d_property_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDPropertyValue() { return bpClusterDPropertyValue.deepCopy(); }
-
-    /** 读取属性值描述（bp_cluster_d_property_value_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDPropertyValueDesc() { return bpClusterDPropertyValueDesc.deepCopy(); }
-
-    /** 读取备注（bp_cluster_d_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpClusterDRemark() { return bpClusterDRemark.deepCopy(); }
 
 }

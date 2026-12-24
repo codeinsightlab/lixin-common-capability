@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_DISCOUNT_TABLE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_DISCOUNT_TABLE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class DiscountTableQueryRow extends E10ObservedRecord {
@@ -27,8 +27,6 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     @JsonProperty("tax_name") private final JsonNode taxName;
     /** 状态；外部字段approvestatus。 */
     @JsonProperty("approvestatus") private final JsonNode approvestatus;
-    /** 主键；外部字段discount_table_id。 */
-    @JsonProperty("discount_table_id") private final JsonNode discountTableId;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 审核人编号；外部字段approver_no。 */
@@ -36,109 +34,25 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 属性编号；外部字段feature_no。 */
-    @JsonProperty("feature_no") private final JsonNode featureNo;
-    /** 属性名称；外部字段feature_name。 */
-    @JsonProperty("feature_name") private final JsonNode featureName;
-    /** 品号属性值；外部字段feature_value。 */
-    @JsonProperty("feature_value") private final JsonNode featureValue;
-    /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 规格；外部字段item_specification。 */
-    @JsonProperty("item_specification") private final JsonNode itemSpecification;
-    /** 特征码描述；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
-    /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
-    /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 折扣；外部字段discount。 */
-    @JsonProperty("discount") private final BigDecimal discount;
-    /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 失效日期；外部字段ineffective_date。 */
-    @JsonProperty("ineffective_date") private final JsonNode ineffectiveDate;
-    /** 分量计折；外部字段component_discount。 */
-    @JsonProperty("component_discount") private final Boolean componentDiscount;
-    /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 序号；外部字段sequencenumber。 */
-    @JsonProperty("sequencenumber") private final BigInteger sequencenumber;
-    /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
-    /** 客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
-    /** 折扣；外部字段discount_table_customer_discount。 */
-    @JsonProperty("discount_table_customer_discount") private final BigDecimal discountTableCustomerDiscount;
-    /** 生效日期；外部字段discount_table_customer_effective_date。 */
-    @JsonProperty("discount_table_customer_effective_date") private final JsonNode discountTableCustomerEffectiveDate;
-    /** 失效日期；外部字段discount_table_customer_ineffective_date。 */
-    @JsonProperty("discount_table_customer_ineffective_date") private final JsonNode discountTableCustomerIneffectiveDate;
-    /** 备注；外部字段discount_table_customer_remark。 */
-    @JsonProperty("discount_table_customer_remark") private final JsonNode discountTableCustomerRemark;
-    /** 交易对象属性编号；外部字段bp_property_no。 */
-    @JsonProperty("bp_property_no") private final JsonNode bpPropertyNo;
-    /** 交易对象属性名称；外部字段bp_property_name。 */
-    @JsonProperty("bp_property_name") private final JsonNode bpPropertyName;
-    /** 客户属性值1；外部字段cust_feature_value1。 */
-    @JsonProperty("cust_feature_value1") private final JsonNode custFeatureValue1;
-    /** 客户属性值2；外部字段cust_feature_value2。 */
-    @JsonProperty("cust_feature_value2") private final JsonNode custFeatureValue2;
-    /** 客户属性值3；外部字段cust_feature_value3。 */
-    @JsonProperty("cust_feature_value3") private final JsonNode custFeatureValue3;
-    /** 客户属性值4；外部字段cust_feature_value4。 */
-    @JsonProperty("cust_feature_value4") private final JsonNode custFeatureValue4;
-    /** 客户属性值5；外部字段cust_feature_value5。 */
-    @JsonProperty("cust_feature_value5") private final JsonNode custFeatureValue5;
-    /** 客户属性值6；外部字段cust_feature_value6。 */
-    @JsonProperty("cust_feature_value6") private final JsonNode custFeatureValue6;
-    /** 交易对象属性编号；外部字段bp_property_no1。 */
-    @JsonProperty("bp_property_no1") private final JsonNode bpPropertyNo1;
-    /** 交易对象属性名称；外部字段bp_property_name1。 */
-    @JsonProperty("bp_property_name1") private final JsonNode bpPropertyName1;
-    /** 交易对象属性编号；外部字段bp_property_no2。 */
-    @JsonProperty("bp_property_no2") private final JsonNode bpPropertyNo2;
-    /** 交易对象属性名称；外部字段bp_property_name2。 */
-    @JsonProperty("bp_property_name2") private final JsonNode bpPropertyName2;
-    /** 交易对象属性编号；外部字段bp_property_no3。 */
-    @JsonProperty("bp_property_no3") private final JsonNode bpPropertyNo3;
-    /** 交易对象属性名称；外部字段bp_property_name3。 */
-    @JsonProperty("bp_property_name3") private final JsonNode bpPropertyName3;
-    /** 交易对象属性编号；外部字段bp_property_no4。 */
-    @JsonProperty("bp_property_no4") private final JsonNode bpPropertyNo4;
-    /** 交易对象属性名称；外部字段bp_property_name4。 */
-    @JsonProperty("bp_property_name4") private final JsonNode bpPropertyName4;
-    /** 交易对象属性编号；外部字段bp_property_no5。 */
-    @JsonProperty("bp_property_no5") private final JsonNode bpPropertyNo5;
-    /** 交易对象属性名称；外部字段bp_property_name5。 */
-    @JsonProperty("bp_property_name5") private final JsonNode bpPropertyName5;
-    /** 交易对象属性编号；外部字段bp_property_no6。 */
-    @JsonProperty("bp_property_no6") private final JsonNode bpPropertyNo6;
-    /** 交易对象属性名称；外部字段bp_property_name6。 */
-    @JsonProperty("bp_property_name6") private final JsonNode bpPropertyName6;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 税种编号；外部字段tax_no。 */
     @JsonProperty("tax_no") private final JsonNode taxNo;
 
@@ -152,62 +66,19 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
         currencyNo = value("currency_no");
         taxName = value("tax_name");
         approvestatus = value("approvestatus");
-        discountTableId = value("discount_table_id");
         taxRate = decimal("tax_rate");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        featureNo = value("feature_no");
-        featureName = value("feature_name");
-        featureValue = value("feature_value");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpecification = value("item_specification");
-        itemDesc = value("item_desc");
-        itemFeatureNo = value("item_feature_no");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        discount = decimal("discount");
-        effectiveDate = value("effective_date");
-        ineffectiveDate = value("ineffective_date");
-        componentDiscount = bool("component_discount");
-        remark = value("remark");
-        sequencenumber = integer("sequencenumber");
-        customerNo = value("customer_no");
-        customerName = value("customer_name");
-        discountTableCustomerDiscount = decimal("discount_table_customer_discount");
-        discountTableCustomerEffectiveDate = value("discount_table_customer_effective_date");
-        discountTableCustomerIneffectiveDate = value("discount_table_customer_ineffective_date");
-        discountTableCustomerRemark = value("discount_table_customer_remark");
-        bpPropertyNo = value("bp_property_no");
-        bpPropertyName = value("bp_property_name");
-        custFeatureValue1 = value("cust_feature_value1");
-        custFeatureValue2 = value("cust_feature_value2");
-        custFeatureValue3 = value("cust_feature_value3");
-        custFeatureValue4 = value("cust_feature_value4");
-        custFeatureValue5 = value("cust_feature_value5");
-        custFeatureValue6 = value("cust_feature_value6");
-        bpPropertyNo1 = value("bp_property_no1");
-        bpPropertyName1 = value("bp_property_name1");
-        bpPropertyNo2 = value("bp_property_no2");
-        bpPropertyName2 = value("bp_property_name2");
-        bpPropertyNo3 = value("bp_property_no3");
-        bpPropertyName3 = value("bp_property_name3");
-        bpPropertyNo4 = value("bp_property_no4");
-        bpPropertyName4 = value("bp_property_name4");
-        bpPropertyNo5 = value("bp_property_no5");
-        bpPropertyName5 = value("bp_property_name5");
-        bpPropertyNo6 = value("bp_property_no6");
-        bpPropertyName6 = value("bp_property_name6");
+        modifyDate = text("modify_date");
         taxNo = value("tax_no");
     }
 
@@ -239,9 +110,6 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
 
-    /** 读取主键（discount_table_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountTableId() { return discountTableId.deepCopy(); }
-
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
 
@@ -252,7 +120,7 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -261,7 +129,7 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -270,7 +138,7 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -279,133 +147,7 @@ public final class DiscountTableQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取属性编号（feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNo() { return featureNo.deepCopy(); }
-
-    /** 读取属性名称（feature_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureName() { return featureName.deepCopy(); }
-
-    /** 读取品号属性值（feature_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureValue() { return featureValue.deepCopy(); }
-
-    /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取规格（item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecification() { return itemSpecification.deepCopy(); }
-
-    /** 读取特征码描述（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
-
-    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
-
-    /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取折扣（discount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscount() { return discount; }
-
-    /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取失效日期（ineffective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIneffectiveDate() { return ineffectiveDate.deepCopy(); }
-
-    /** 读取分量计折（component_discount）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getComponentDiscount() { return componentDiscount; }
-
-    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取序号（sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber() { return sequencenumber; }
-
-    /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
-
-    /** 读取客户简称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
-
-    /** 读取折扣（discount_table_customer_discount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountTableCustomerDiscount() { return discountTableCustomerDiscount; }
-
-    /** 读取生效日期（discount_table_customer_effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountTableCustomerEffectiveDate() { return discountTableCustomerEffectiveDate.deepCopy(); }
-
-    /** 读取失效日期（discount_table_customer_ineffective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountTableCustomerIneffectiveDate() { return discountTableCustomerIneffectiveDate.deepCopy(); }
-
-    /** 读取备注（discount_table_customer_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountTableCustomerRemark() { return discountTableCustomerRemark.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName() { return bpPropertyName.deepCopy(); }
-
-    /** 读取客户属性值1（cust_feature_value1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue1() { return custFeatureValue1.deepCopy(); }
-
-    /** 读取客户属性值2（cust_feature_value2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue2() { return custFeatureValue2.deepCopy(); }
-
-    /** 读取客户属性值3（cust_feature_value3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue3() { return custFeatureValue3.deepCopy(); }
-
-    /** 读取客户属性值4（cust_feature_value4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue4() { return custFeatureValue4.deepCopy(); }
-
-    /** 读取客户属性值5（cust_feature_value5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue5() { return custFeatureValue5.deepCopy(); }
-
-    /** 读取客户属性值6（cust_feature_value6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue6() { return custFeatureValue6.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo1() { return bpPropertyNo1.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName1() { return bpPropertyName1.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo2() { return bpPropertyNo2.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName2() { return bpPropertyName2.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo3() { return bpPropertyNo3.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName3() { return bpPropertyName3.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo4() { return bpPropertyNo4.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName4() { return bpPropertyName4.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo5() { return bpPropertyNo5.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName5() { return bpPropertyName5.deepCopy(); }
-
-    /** 读取交易对象属性编号（bp_property_no6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo6() { return bpPropertyNo6.deepCopy(); }
-
-    /** 读取交易对象属性名称（bp_property_name6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName6() { return bpPropertyName6.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxNo() { return taxNo.deepCopy(); }

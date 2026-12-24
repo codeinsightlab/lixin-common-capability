@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_BM_ECR Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_BM_ECR Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EcrQueryRow extends E10ObservedRecord {
@@ -28,61 +28,13 @@ public final class EcrQueryRow extends E10ObservedRecord {
     /** 专案负责人名称；外部字段project_leader_name。 */
     @JsonProperty("project_leader_name") private final JsonNode projectLeaderName;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 申请人名称；外部字段applicant_name。 */
     @JsonProperty("applicant_name") private final JsonNode applicantName;
     /** 原因说明；外部字段change_reason_desc。 */
     @JsonProperty("change_reason_desc") private final JsonNode changeReasonDesc;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 原因分析_序号；外部字段ecr_reason_analysis_detail_seq。 */
-    @JsonProperty("ecr_reason_analysis_detail_seq") private final BigInteger ecrReasonAnalysisDetailSeq;
-    /** 原因分析_分析类别编号；外部字段analysis_category_no。 */
-    @JsonProperty("analysis_category_no") private final JsonNode analysisCategoryNo;
-    /** 原因分析_分析类别名称；外部字段analysis_category_name。 */
-    @JsonProperty("analysis_category_name") private final JsonNode analysisCategoryName;
-    /** 原因分析_建立日期；外部字段create_datetime。 */
-    @JsonProperty("create_datetime") private final JsonNode createDatetime;
-    /** 原因分析_分析人员编号；外部字段analysis_personnel_no。 */
-    @JsonProperty("analysis_personnel_no") private final JsonNode analysisPersonnelNo;
-    /** 原因分析_分析人员姓名；外部字段analysis_personnel_name。 */
-    @JsonProperty("analysis_personnel_name") private final JsonNode analysisPersonnelName;
-    /** 原因分析_分析原因；外部字段reason_analysis。 */
-    @JsonProperty("reason_analysis") private final JsonNode reasonAnalysis;
-    /** 原因分析_分析结果；外部字段analysis_result。 */
-    @JsonProperty("analysis_result") private final JsonNode analysisResult;
-    /** 原因分析_判定；外部字段judge_status。 */
-    @JsonProperty("judge_status") private final Boolean judgeStatus;
-    /** 原因分析_备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 部门工作_序号；外部字段ecr_department_work_detail_seq。 */
-    @JsonProperty("ecr_department_work_detail_seq") private final BigInteger ecrDepartmentWorkDetailSeq;
-    /** 部门工作_部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
-    /** 部门工作_部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
-    /** 部门工作_主办人编号；外部字段host_no。 */
-    @JsonProperty("host_no") private final JsonNode hostNo;
-    /** 部门工作_主办人姓名；外部字段host_name。 */
-    @JsonProperty("host_name") private final JsonNode hostName;
-    /** 部门工作_工作编号；外部字段work_no。 */
-    @JsonProperty("work_no") private final JsonNode workNo;
-    /** 部门工作_工作说明；外部字段work_illustrate。 */
-    @JsonProperty("work_illustrate") private final JsonNode workIllustrate;
-    /** 部门工作_实际完成日；外部字段actual_finish_date。 */
-    @JsonProperty("actual_finish_date") private final JsonNode actualFinishDate;
-    /** 部门工作_预计完成日；外部字段plan_date。 */
-    @JsonProperty("plan_date") private final JsonNode planDate;
-    /** 部门工作_执行状况；外部字段execute_status。 */
-    @JsonProperty("execute_status") private final JsonNode executeStatus;
-    /** 部门工作_开始日期；外部字段start_date。 */
-    @JsonProperty("start_date") private final JsonNode startDate;
-    /** 附件_文件说明；外部字段file_illustrate。 */
-    @JsonProperty("file_illustrate") private final JsonNode fileIllustrate;
-    /** 附件_文件档名；外部字段file_name。 */
-    @JsonProperty("file_name") private final JsonNode fileName;
-    /** 附件_序号；外部字段ecr_attachment_detail_seq。 */
-    @JsonProperty("ecr_attachment_detail_seq") private final BigInteger ecrAttachmentDetailSeq;
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
@@ -105,142 +57,30 @@ public final class EcrQueryRow extends E10ObservedRecord {
     @JsonProperty("applicant_no") private final JsonNode applicantNo;
     /** 专案负责人编号；外部字段project_leader_no。 */
     @JsonProperty("project_leader_no") private final JsonNode projectLeaderNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 原因分析_自定义字段0；外部字段ecr_reason_analysis_detail_udf001。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf001") private final BigDecimal ecrReasonAnalysisDetailUdf001;
-    /** 原因分析_自定义字段1；外部字段ecr_reason_analysis_detail_udf002。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf002") private final BigDecimal ecrReasonAnalysisDetailUdf002;
-    /** 原因分析_自定义字段2；外部字段ecr_reason_analysis_detail_udf003。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf003") private final BigDecimal ecrReasonAnalysisDetailUdf003;
-    /** 原因分析_自定义字段3；外部字段ecr_reason_analysis_detail_udf011。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf011") private final BigDecimal ecrReasonAnalysisDetailUdf011;
-    /** 原因分析_自定义字段4；外部字段ecr_reason_analysis_detail_udf012。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf012") private final BigDecimal ecrReasonAnalysisDetailUdf012;
-    /** 原因分析_自定义字段5；外部字段ecr_reason_analysis_detail_udf013。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf013") private final BigDecimal ecrReasonAnalysisDetailUdf013;
-    /** 原因分析_自定义字段6；外部字段ecr_reason_analysis_detail_udf021。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf021") private final JsonNode ecrReasonAnalysisDetailUdf021;
-    /** 原因分析_自定义字段7；外部字段ecr_reason_analysis_detail_udf022。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf022") private final JsonNode ecrReasonAnalysisDetailUdf022;
-    /** 原因分析_自定义字段8；外部字段ecr_reason_analysis_detail_udf023。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf023") private final JsonNode ecrReasonAnalysisDetailUdf023;
-    /** 原因分析_自定义字段9；外部字段ecr_reason_analysis_detail_udf024。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf024") private final JsonNode ecrReasonAnalysisDetailUdf024;
-    /** 原因分析_自定义字段10；外部字段ecr_reason_analysis_detail_udf025。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf025") private final JsonNode ecrReasonAnalysisDetailUdf025;
-    /** 原因分析_自定义字段11；外部字段ecr_reason_analysis_detail_udf026。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf026") private final JsonNode ecrReasonAnalysisDetailUdf026;
-    /** 原因分析_自定义字段12；外部字段ecr_reason_analysis_detail_udf041。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf041") private final JsonNode ecrReasonAnalysisDetailUdf041;
-    /** 原因分析_自定义字段13；外部字段ecr_reason_analysis_detail_udf042。 */
-    @JsonProperty("ecr_reason_analysis_detail_udf042") private final JsonNode ecrReasonAnalysisDetailUdf042;
-    /** 部门工作_自定义字段0；外部字段ecr_department_work_detail_udf001。 */
-    @JsonProperty("ecr_department_work_detail_udf001") private final BigDecimal ecrDepartmentWorkDetailUdf001;
-    /** 部门工作_自定义字段1；外部字段ecr_department_work_detail_udf002。 */
-    @JsonProperty("ecr_department_work_detail_udf002") private final BigDecimal ecrDepartmentWorkDetailUdf002;
-    /** 部门工作_自定义字段2；外部字段ecr_department_work_detail_udf003。 */
-    @JsonProperty("ecr_department_work_detail_udf003") private final BigDecimal ecrDepartmentWorkDetailUdf003;
-    /** 部门工作_自定义字段3；外部字段ecr_department_work_detail_udf011。 */
-    @JsonProperty("ecr_department_work_detail_udf011") private final BigDecimal ecrDepartmentWorkDetailUdf011;
-    /** 部门工作_自定义字段4；外部字段ecr_department_work_detail_udf012。 */
-    @JsonProperty("ecr_department_work_detail_udf012") private final BigDecimal ecrDepartmentWorkDetailUdf012;
-    /** 部门工作_自定义字段5；外部字段ecr_department_work_detail_udf013。 */
-    @JsonProperty("ecr_department_work_detail_udf013") private final BigDecimal ecrDepartmentWorkDetailUdf013;
-    /** 部门工作_自定义字段6；外部字段ecr_department_work_detail_udf021。 */
-    @JsonProperty("ecr_department_work_detail_udf021") private final JsonNode ecrDepartmentWorkDetailUdf021;
-    /** 部门工作_自定义字段7；外部字段ecr_department_work_detail_udf022。 */
-    @JsonProperty("ecr_department_work_detail_udf022") private final JsonNode ecrDepartmentWorkDetailUdf022;
-    /** 部门工作_自定义字段8；外部字段ecr_department_work_detail_udf023。 */
-    @JsonProperty("ecr_department_work_detail_udf023") private final JsonNode ecrDepartmentWorkDetailUdf023;
-    /** 部门工作_自定义字段9；外部字段ecr_department_work_detail_udf024。 */
-    @JsonProperty("ecr_department_work_detail_udf024") private final JsonNode ecrDepartmentWorkDetailUdf024;
-    /** 部门工作_自定义字段10；外部字段ecr_department_work_detail_udf025。 */
-    @JsonProperty("ecr_department_work_detail_udf025") private final JsonNode ecrDepartmentWorkDetailUdf025;
-    /** 部门工作_自定义字段11；外部字段ecr_department_work_detail_udf026。 */
-    @JsonProperty("ecr_department_work_detail_udf026") private final JsonNode ecrDepartmentWorkDetailUdf026;
-    /** 部门工作_自定义字段12；外部字段ecr_department_work_detail_udf041。 */
-    @JsonProperty("ecr_department_work_detail_udf041") private final JsonNode ecrDepartmentWorkDetailUdf041;
-    /** 部门工作_自定义字段13；外部字段ecr_department_work_detail_udf042。 */
-    @JsonProperty("ecr_department_work_detail_udf042") private final JsonNode ecrDepartmentWorkDetailUdf042;
-    /** 附件_自定义字段0；外部字段ecr_attachment_detail_udf001。 */
-    @JsonProperty("ecr_attachment_detail_udf001") private final BigDecimal ecrAttachmentDetailUdf001;
-    /** 附件_自定义字段1；外部字段ecr_attachment_detail_udf002。 */
-    @JsonProperty("ecr_attachment_detail_udf002") private final BigDecimal ecrAttachmentDetailUdf002;
-    /** 附件_自定义字段2；外部字段ecr_attachment_detail_udf003。 */
-    @JsonProperty("ecr_attachment_detail_udf003") private final BigDecimal ecrAttachmentDetailUdf003;
-    /** 附件_自定义字段3；外部字段ecr_attachment_detail_udf011。 */
-    @JsonProperty("ecr_attachment_detail_udf011") private final BigDecimal ecrAttachmentDetailUdf011;
-    /** 附件_自定义字段4；外部字段ecr_attachment_detail_udf012。 */
-    @JsonProperty("ecr_attachment_detail_udf012") private final BigDecimal ecrAttachmentDetailUdf012;
-    /** 附件_自定义字段5；外部字段ecr_attachment_detail_udf013。 */
-    @JsonProperty("ecr_attachment_detail_udf013") private final BigDecimal ecrAttachmentDetailUdf013;
-    /** 附件_自定义字段6；外部字段ecr_attachment_detail_udf021。 */
-    @JsonProperty("ecr_attachment_detail_udf021") private final JsonNode ecrAttachmentDetailUdf021;
-    /** 附件_自定义字段7；外部字段ecr_attachment_detail_udf022。 */
-    @JsonProperty("ecr_attachment_detail_udf022") private final JsonNode ecrAttachmentDetailUdf022;
-    /** 附件_自定义字段8；外部字段ecr_attachment_detail_udf023。 */
-    @JsonProperty("ecr_attachment_detail_udf023") private final JsonNode ecrAttachmentDetailUdf023;
-    /** 附件_自定义字段9；外部字段ecr_attachment_detail_udf024。 */
-    @JsonProperty("ecr_attachment_detail_udf024") private final JsonNode ecrAttachmentDetailUdf024;
-    /** 附件_自定义字段10；外部字段ecr_attachment_detail_udf025。 */
-    @JsonProperty("ecr_attachment_detail_udf025") private final JsonNode ecrAttachmentDetailUdf025;
-    /** 附件_自定义字段11；外部字段ecr_attachment_detail_udf026。 */
-    @JsonProperty("ecr_attachment_detail_udf026") private final JsonNode ecrAttachmentDetailUdf026;
-    /** 附件_自定义字段12；外部字段ecr_attachment_detail_udf041。 */
-    @JsonProperty("ecr_attachment_detail_udf041") private final JsonNode ecrAttachmentDetailUdf041;
-    /** 附件_自定义字段13；外部字段ecr_attachment_detail_udf042。 */
-    @JsonProperty("ecr_attachment_detail_udf042") private final JsonNode ecrAttachmentDetailUdf042;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private EcrQueryRow(JsonNode node) {
         super(node);
@@ -252,34 +92,10 @@ public final class EcrQueryRow extends E10ObservedRecord {
         urgency = value("urgency");
         suggestHandlePlan = value("suggest_handle_plan");
         projectLeaderName = value("project_leader_name");
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         applicantName = value("applicant_name");
         changeReasonDesc = value("change_reason_desc");
         approveStatus = value("approve_status");
-        ecrReasonAnalysisDetailSeq = integer("ecr_reason_analysis_detail_seq");
-        analysisCategoryNo = value("analysis_category_no");
-        analysisCategoryName = value("analysis_category_name");
-        createDatetime = value("create_datetime");
-        analysisPersonnelNo = value("analysis_personnel_no");
-        analysisPersonnelName = value("analysis_personnel_name");
-        reasonAnalysis = value("reason_analysis");
-        analysisResult = value("analysis_result");
-        judgeStatus = bool("judge_status");
-        remark = value("remark");
-        ecrDepartmentWorkDetailSeq = integer("ecr_department_work_detail_seq");
-        departmentNo = value("department_no");
-        departmentName = value("department_name");
-        hostNo = value("host_no");
-        hostName = value("host_name");
-        workNo = value("work_no");
-        workIllustrate = value("work_illustrate");
-        actualFinishDate = value("actual_finish_date");
-        planDate = value("plan_date");
-        executeStatus = value("execute_status");
-        startDate = value("start_date");
-        fileIllustrate = value("file_illustrate");
-        fileName = value("file_name");
-        ecrAttachmentDetailSeq = integer("ecr_attachment_detail_seq");
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         itemFeatureNo = value("item_feature_no");
@@ -291,74 +107,18 @@ public final class EcrQueryRow extends E10ObservedRecord {
         applicationDepartmentNo = value("application_department_no");
         applicantNo = value("applicant_no");
         projectLeaderNo = value("project_leader_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        ecrReasonAnalysisDetailUdf001 = decimal("ecr_reason_analysis_detail_udf001");
-        ecrReasonAnalysisDetailUdf002 = decimal("ecr_reason_analysis_detail_udf002");
-        ecrReasonAnalysisDetailUdf003 = decimal("ecr_reason_analysis_detail_udf003");
-        ecrReasonAnalysisDetailUdf011 = decimal("ecr_reason_analysis_detail_udf011");
-        ecrReasonAnalysisDetailUdf012 = decimal("ecr_reason_analysis_detail_udf012");
-        ecrReasonAnalysisDetailUdf013 = decimal("ecr_reason_analysis_detail_udf013");
-        ecrReasonAnalysisDetailUdf021 = value("ecr_reason_analysis_detail_udf021");
-        ecrReasonAnalysisDetailUdf022 = value("ecr_reason_analysis_detail_udf022");
-        ecrReasonAnalysisDetailUdf023 = value("ecr_reason_analysis_detail_udf023");
-        ecrReasonAnalysisDetailUdf024 = value("ecr_reason_analysis_detail_udf024");
-        ecrReasonAnalysisDetailUdf025 = value("ecr_reason_analysis_detail_udf025");
-        ecrReasonAnalysisDetailUdf026 = value("ecr_reason_analysis_detail_udf026");
-        ecrReasonAnalysisDetailUdf041 = value("ecr_reason_analysis_detail_udf041");
-        ecrReasonAnalysisDetailUdf042 = value("ecr_reason_analysis_detail_udf042");
-        ecrDepartmentWorkDetailUdf001 = decimal("ecr_department_work_detail_udf001");
-        ecrDepartmentWorkDetailUdf002 = decimal("ecr_department_work_detail_udf002");
-        ecrDepartmentWorkDetailUdf003 = decimal("ecr_department_work_detail_udf003");
-        ecrDepartmentWorkDetailUdf011 = decimal("ecr_department_work_detail_udf011");
-        ecrDepartmentWorkDetailUdf012 = decimal("ecr_department_work_detail_udf012");
-        ecrDepartmentWorkDetailUdf013 = decimal("ecr_department_work_detail_udf013");
-        ecrDepartmentWorkDetailUdf021 = value("ecr_department_work_detail_udf021");
-        ecrDepartmentWorkDetailUdf022 = value("ecr_department_work_detail_udf022");
-        ecrDepartmentWorkDetailUdf023 = value("ecr_department_work_detail_udf023");
-        ecrDepartmentWorkDetailUdf024 = value("ecr_department_work_detail_udf024");
-        ecrDepartmentWorkDetailUdf025 = value("ecr_department_work_detail_udf025");
-        ecrDepartmentWorkDetailUdf026 = value("ecr_department_work_detail_udf026");
-        ecrDepartmentWorkDetailUdf041 = value("ecr_department_work_detail_udf041");
-        ecrDepartmentWorkDetailUdf042 = value("ecr_department_work_detail_udf042");
-        ecrAttachmentDetailUdf001 = decimal("ecr_attachment_detail_udf001");
-        ecrAttachmentDetailUdf002 = decimal("ecr_attachment_detail_udf002");
-        ecrAttachmentDetailUdf003 = decimal("ecr_attachment_detail_udf003");
-        ecrAttachmentDetailUdf011 = decimal("ecr_attachment_detail_udf011");
-        ecrAttachmentDetailUdf012 = decimal("ecr_attachment_detail_udf012");
-        ecrAttachmentDetailUdf013 = decimal("ecr_attachment_detail_udf013");
-        ecrAttachmentDetailUdf021 = value("ecr_attachment_detail_udf021");
-        ecrAttachmentDetailUdf022 = value("ecr_attachment_detail_udf022");
-        ecrAttachmentDetailUdf023 = value("ecr_attachment_detail_udf023");
-        ecrAttachmentDetailUdf024 = value("ecr_attachment_detail_udf024");
-        ecrAttachmentDetailUdf025 = value("ecr_attachment_detail_udf025");
-        ecrAttachmentDetailUdf026 = value("ecr_attachment_detail_udf026");
-        ecrAttachmentDetailUdf041 = value("ecr_attachment_detail_udf041");
-        ecrAttachmentDetailUdf042 = value("ecr_attachment_detail_udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -390,7 +150,7 @@ public final class EcrQueryRow extends E10ObservedRecord {
     public JsonNode getProjectLeaderName() { return projectLeaderName.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取申请人名称（applicant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApplicantName() { return applicantName.deepCopy(); }
@@ -400,78 +160,6 @@ public final class EcrQueryRow extends E10ObservedRecord {
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
-
-    /** 读取原因分析_序号（ecr_reason_analysis_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEcrReasonAnalysisDetailSeq() { return ecrReasonAnalysisDetailSeq; }
-
-    /** 读取原因分析_分析类别编号（analysis_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisCategoryNo() { return analysisCategoryNo.deepCopy(); }
-
-    /** 读取原因分析_分析类别名称（analysis_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisCategoryName() { return analysisCategoryName.deepCopy(); }
-
-    /** 读取原因分析_建立日期（create_datetime）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDatetime() { return createDatetime.deepCopy(); }
-
-    /** 读取原因分析_分析人员编号（analysis_personnel_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisPersonnelNo() { return analysisPersonnelNo.deepCopy(); }
-
-    /** 读取原因分析_分析人员姓名（analysis_personnel_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisPersonnelName() { return analysisPersonnelName.deepCopy(); }
-
-    /** 读取原因分析_分析原因（reason_analysis）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReasonAnalysis() { return reasonAnalysis.deepCopy(); }
-
-    /** 读取原因分析_分析结果（analysis_result）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisResult() { return analysisResult.deepCopy(); }
-
-    /** 读取原因分析_判定（judge_status）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getJudgeStatus() { return judgeStatus; }
-
-    /** 读取原因分析_备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取部门工作_序号（ecr_department_work_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEcrDepartmentWorkDetailSeq() { return ecrDepartmentWorkDetailSeq; }
-
-    /** 读取部门工作_部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
-
-    /** 读取部门工作_部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
-
-    /** 读取部门工作_主办人编号（host_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHostNo() { return hostNo.deepCopy(); }
-
-    /** 读取部门工作_主办人姓名（host_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHostName() { return hostName.deepCopy(); }
-
-    /** 读取部门工作_工作编号（work_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkNo() { return workNo.deepCopy(); }
-
-    /** 读取部门工作_工作说明（work_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkIllustrate() { return workIllustrate.deepCopy(); }
-
-    /** 读取部门工作_实际完成日（actual_finish_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualFinishDate() { return actualFinishDate.deepCopy(); }
-
-    /** 读取部门工作_预计完成日（plan_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanDate() { return planDate.deepCopy(); }
-
-    /** 读取部门工作_执行状况（execute_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExecuteStatus() { return executeStatus.deepCopy(); }
-
-    /** 读取部门工作_开始日期（start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStartDate() { return startDate.deepCopy(); }
-
-    /** 读取附件_文件说明（file_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFileIllustrate() { return fileIllustrate.deepCopy(); }
-
-    /** 读取附件_文件档名（file_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFileName() { return fileName.deepCopy(); }
-
-    /** 读取附件_序号（ecr_attachment_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getEcrAttachmentDetailSeq() { return ecrAttachmentDetailSeq; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
@@ -506,174 +194,6 @@ public final class EcrQueryRow extends E10ObservedRecord {
     /** 读取专案负责人编号（project_leader_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProjectLeaderNo() { return projectLeaderNo.deepCopy(); }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取原因分析_自定义字段0（ecr_reason_analysis_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrReasonAnalysisDetailUdf001() { return ecrReasonAnalysisDetailUdf001; }
-
-    /** 读取原因分析_自定义字段1（ecr_reason_analysis_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrReasonAnalysisDetailUdf002() { return ecrReasonAnalysisDetailUdf002; }
-
-    /** 读取原因分析_自定义字段2（ecr_reason_analysis_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrReasonAnalysisDetailUdf003() { return ecrReasonAnalysisDetailUdf003; }
-
-    /** 读取原因分析_自定义字段3（ecr_reason_analysis_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrReasonAnalysisDetailUdf011() { return ecrReasonAnalysisDetailUdf011; }
-
-    /** 读取原因分析_自定义字段4（ecr_reason_analysis_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrReasonAnalysisDetailUdf012() { return ecrReasonAnalysisDetailUdf012; }
-
-    /** 读取原因分析_自定义字段5（ecr_reason_analysis_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrReasonAnalysisDetailUdf013() { return ecrReasonAnalysisDetailUdf013; }
-
-    /** 读取原因分析_自定义字段6（ecr_reason_analysis_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf021() { return ecrReasonAnalysisDetailUdf021.deepCopy(); }
-
-    /** 读取原因分析_自定义字段7（ecr_reason_analysis_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf022() { return ecrReasonAnalysisDetailUdf022.deepCopy(); }
-
-    /** 读取原因分析_自定义字段8（ecr_reason_analysis_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf023() { return ecrReasonAnalysisDetailUdf023.deepCopy(); }
-
-    /** 读取原因分析_自定义字段9（ecr_reason_analysis_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf024() { return ecrReasonAnalysisDetailUdf024.deepCopy(); }
-
-    /** 读取原因分析_自定义字段10（ecr_reason_analysis_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf025() { return ecrReasonAnalysisDetailUdf025.deepCopy(); }
-
-    /** 读取原因分析_自定义字段11（ecr_reason_analysis_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf026() { return ecrReasonAnalysisDetailUdf026.deepCopy(); }
-
-    /** 读取原因分析_自定义字段12（ecr_reason_analysis_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf041() { return ecrReasonAnalysisDetailUdf041.deepCopy(); }
-
-    /** 读取原因分析_自定义字段13（ecr_reason_analysis_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrReasonAnalysisDetailUdf042() { return ecrReasonAnalysisDetailUdf042.deepCopy(); }
-
-    /** 读取部门工作_自定义字段0（ecr_department_work_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrDepartmentWorkDetailUdf001() { return ecrDepartmentWorkDetailUdf001; }
-
-    /** 读取部门工作_自定义字段1（ecr_department_work_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrDepartmentWorkDetailUdf002() { return ecrDepartmentWorkDetailUdf002; }
-
-    /** 读取部门工作_自定义字段2（ecr_department_work_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrDepartmentWorkDetailUdf003() { return ecrDepartmentWorkDetailUdf003; }
-
-    /** 读取部门工作_自定义字段3（ecr_department_work_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrDepartmentWorkDetailUdf011() { return ecrDepartmentWorkDetailUdf011; }
-
-    /** 读取部门工作_自定义字段4（ecr_department_work_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrDepartmentWorkDetailUdf012() { return ecrDepartmentWorkDetailUdf012; }
-
-    /** 读取部门工作_自定义字段5（ecr_department_work_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrDepartmentWorkDetailUdf013() { return ecrDepartmentWorkDetailUdf013; }
-
-    /** 读取部门工作_自定义字段6（ecr_department_work_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf021() { return ecrDepartmentWorkDetailUdf021.deepCopy(); }
-
-    /** 读取部门工作_自定义字段7（ecr_department_work_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf022() { return ecrDepartmentWorkDetailUdf022.deepCopy(); }
-
-    /** 读取部门工作_自定义字段8（ecr_department_work_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf023() { return ecrDepartmentWorkDetailUdf023.deepCopy(); }
-
-    /** 读取部门工作_自定义字段9（ecr_department_work_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf024() { return ecrDepartmentWorkDetailUdf024.deepCopy(); }
-
-    /** 读取部门工作_自定义字段10（ecr_department_work_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf025() { return ecrDepartmentWorkDetailUdf025.deepCopy(); }
-
-    /** 读取部门工作_自定义字段11（ecr_department_work_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf026() { return ecrDepartmentWorkDetailUdf026.deepCopy(); }
-
-    /** 读取部门工作_自定义字段12（ecr_department_work_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf041() { return ecrDepartmentWorkDetailUdf041.deepCopy(); }
-
-    /** 读取部门工作_自定义字段13（ecr_department_work_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrDepartmentWorkDetailUdf042() { return ecrDepartmentWorkDetailUdf042.deepCopy(); }
-
-    /** 读取附件_自定义字段0（ecr_attachment_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrAttachmentDetailUdf001() { return ecrAttachmentDetailUdf001; }
-
-    /** 读取附件_自定义字段1（ecr_attachment_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrAttachmentDetailUdf002() { return ecrAttachmentDetailUdf002; }
-
-    /** 读取附件_自定义字段2（ecr_attachment_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrAttachmentDetailUdf003() { return ecrAttachmentDetailUdf003; }
-
-    /** 读取附件_自定义字段3（ecr_attachment_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrAttachmentDetailUdf011() { return ecrAttachmentDetailUdf011; }
-
-    /** 读取附件_自定义字段4（ecr_attachment_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrAttachmentDetailUdf012() { return ecrAttachmentDetailUdf012; }
-
-    /** 读取附件_自定义字段5（ecr_attachment_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getEcrAttachmentDetailUdf013() { return ecrAttachmentDetailUdf013; }
-
-    /** 读取附件_自定义字段6（ecr_attachment_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf021() { return ecrAttachmentDetailUdf021.deepCopy(); }
-
-    /** 读取附件_自定义字段7（ecr_attachment_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf022() { return ecrAttachmentDetailUdf022.deepCopy(); }
-
-    /** 读取附件_自定义字段8（ecr_attachment_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf023() { return ecrAttachmentDetailUdf023.deepCopy(); }
-
-    /** 读取附件_自定义字段9（ecr_attachment_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf024() { return ecrAttachmentDetailUdf024.deepCopy(); }
-
-    /** 读取附件_自定义字段10（ecr_attachment_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf025() { return ecrAttachmentDetailUdf025.deepCopy(); }
-
-    /** 读取附件_自定义字段11（ecr_attachment_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf026() { return ecrAttachmentDetailUdf026.deepCopy(); }
-
-    /** 读取附件_自定义字段12（ecr_attachment_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf041() { return ecrAttachmentDetailUdf041.deepCopy(); }
-
-    /** 读取附件_自定义字段13（ecr_attachment_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEcrAttachmentDetailUdf042() { return ecrAttachmentDetailUdf042.deepCopy(); }
-
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -681,7 +201,7 @@ public final class EcrQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -690,7 +210,7 @@ public final class EcrQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -699,7 +219,7 @@ public final class EcrQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -708,6 +228,6 @@ public final class EcrQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

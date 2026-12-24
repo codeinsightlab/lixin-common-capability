@@ -1,8 +1,21 @@
 package com.lixin.capability.digiwin.e10;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
 /** 显式公共结果解析的安全错误转换，不发送HTTP或覆盖原始状态。 */
 final class E10ContractSupport {
     private E10ContractSupport() { }
+    /** 复制额外字段，跳过已映射的数组，不保留对原始父树的引用。 */
+    static ObjectNode without(JsonNode object, String excluded) {
+        ObjectNode extra = JsonNodeFactory.instance.objectNode();
+        object.fields().forEachRemaining(entry -> {
+            if (!excluded.equals(entry.getKey())) extra.set(entry.getKey(), entry.getValue().deepCopy());
+        });
+        return extra;
+    }
+
     /** 只使用固定本地消息；原execution、parameter和完整原文仍可从response读取。 */
     static E10Exception malformed(E10Response response, String safeMessage) {
         return malformed(response, safeMessage, null);

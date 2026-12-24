@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_APPLY_ITEM Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_APPLY_ITEM Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ApplyItemQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     /** 申请说明；外部字段application_illustrate。 */
     @JsonProperty("application_illustrate") private final JsonNode applicationIllustrate;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 变更日期；外部字段change_date。 */
-    @JsonProperty("change_date") private final JsonNode changeDate;
+    @JsonProperty("change_date") private final String changeDate;
     /** 品号；外部字段item_no。 */
     @JsonProperty("item_no") private final JsonNode itemNo;
     /** 品名；外部字段item_name。 */
@@ -57,208 +57,32 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     @JsonProperty("item_status") private final JsonNode itemStatus;
     /** 审核；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
-    /** 主鍵；外部字段apply_item_id。 */
-    @JsonProperty("apply_item_id") private final JsonNode applyItemId;
-    /** 通用属性信息_申请类型；外部字段apply_type1。 */
-    @JsonProperty("apply_type1") private final JsonNode applyType1;
-    /** 通用属性信息_属性编号；外部字段feature_code。 */
-    @JsonProperty("feature_code") private final JsonNode featureCode;
-    /** 通用属性信息_属性名称；外部字段feature_name。 */
-    @JsonProperty("feature_name") private final JsonNode featureName;
-    /** 通用属性信息_属性值；外部字段feature_value。 */
-    @JsonProperty("feature_value") private final JsonNode featureValue;
-    /** 通用属性信息_属性值描述；外部字段feature_value_desc。 */
-    @JsonProperty("feature_value_desc") private final JsonNode featureValueDesc;
-    /** 通用属性信息_备注；外部字段remark444。 */
-    @JsonProperty("remark444") private final JsonNode remark444;
-    /** 通用属性信息_序号；外部字段sequencenumber。 */
-    @JsonProperty("sequencenumber") private final BigInteger sequencenumber;
-    /** 特征码信息_申请类型；外部字段apply_type2。 */
-    @JsonProperty("apply_type2") private final JsonNode applyType2;
-    /** 特征码信息_状态；外部字段approvestatus1。 */
-    @JsonProperty("approvestatus1") private final JsonNode approvestatus1;
-    /** 特征码信息_图号；外部字段drawing_no1。 */
-    @JsonProperty("drawing_no1") private final JsonNode drawingNo1;
-    /** 特征码信息_特征码；外部字段item_feature_code。 */
-    @JsonProperty("item_feature_code") private final JsonNode itemFeatureCode;
-    /** 特征码信息_规格；外部字段item_specification1。 */
-    @JsonProperty("item_specification1") private final JsonNode itemSpecification1;
-    /** 特征码信息_备注；外部字段remark1。 */
-    @JsonProperty("remark1") private final JsonNode remark1;
-    /** 特征码信息_电子称PLU；外部字段weight_plu。 */
-    @JsonProperty("weight_plu") private final JsonNode weightPlu;
-    /** 特征码信息_序号；外部字段sequencenumber1。 */
-    @JsonProperty("sequencenumber1") private final BigInteger sequencenumber1;
-    /** 计量单位信息_申请类型；外部字段apply_type3。 */
-    @JsonProperty("apply_type3") private final JsonNode applyType3;
-    /** 计量单位信息_状态；外部字段approvestatus2。 */
-    @JsonProperty("approvestatus2") private final JsonNode approvestatus2;
-    /** 计量单位信息_库存单位编号；外部字段unit_code3。 */
-    @JsonProperty("unit_code3") private final JsonNode unitCode3;
-    /** 计量单位信息_库存单位名称；外部字段unit_name3。 */
-    @JsonProperty("unit_name3") private final JsonNode unitName3;
-    /** 计量单位信息_换算单位编号；外部字段unit_code2。 */
-    @JsonProperty("unit_code2") private final JsonNode unitCode2;
-    /** 计量单位信息_换算单位名称；外部字段unit_name2。 */
-    @JsonProperty("unit_name2") private final JsonNode unitName2;
-    /** 计量单位信息_库存单位数量；外部字段qty_bu。 */
-    @JsonProperty("qty_bu") private final BigDecimal qtyBu;
-    /** 计量单位信息_换算单位数量；外部字段qty_cbu。 */
-    @JsonProperty("qty_cbu") private final BigDecimal qtyCbu;
-    /** 计量单位信息_备注；外部字段remark2。 */
-    @JsonProperty("remark2") private final JsonNode remark2;
-    /** 计量单位信息_序号；外部字段sequencenumber2。 */
-    @JsonProperty("sequencenumber2") private final BigInteger sequencenumber2;
-    /** 包装方式信息_申请类型；外部字段apply_type4。 */
-    @JsonProperty("apply_type4") private final JsonNode applyType4;
-    /** 包装方式信息_描述；外部字段description。 */
-    @JsonProperty("description") private final JsonNode description;
-    /** 包装方式信息_主要；外部字段main_packing_mode。 */
-    @JsonProperty("main_packing_mode") private final Boolean mainPackingMode;
-    /** 包装方式信息_序号；外部字段sequencenumber3。 */
-    @JsonProperty("sequencenumber3") private final BigInteger sequencenumber3;
-    /** 包装方式信息_最小包装容量；外部字段inc_packing4_qty。 */
-    @JsonProperty("inc_packing4_qty") private final BigDecimal incPacking4Qty;
-    /** 包装方式信息_最小包装单位编号；外部字段unit_code4。 */
-    @JsonProperty("unit_code4") private final JsonNode unitCode4;
-    /** 包装方式信息_最小包装单位名称；外部字段unit_name4。 */
-    @JsonProperty("unit_name4") private final JsonNode unitName4;
-    /** 包装方式信息_最小包装重量；外部字段packing4_weight。 */
-    @JsonProperty("packing4_weight") private final BigDecimal packing4Weight;
-    /** 包装方式信息_小包装容量；外部字段inc_packing3_qty。 */
-    @JsonProperty("inc_packing3_qty") private final BigDecimal incPacking3Qty;
-    /** 包装方式信息_小包装单位编号；外部字段unit_code5。 */
-    @JsonProperty("unit_code5") private final JsonNode unitCode5;
-    /** 包装方式信息_小包装单位名称；外部字段unit_name5。 */
-    @JsonProperty("unit_name5") private final JsonNode unitName5;
-    /** 包装方式信息_小包装重量；外部字段packing3_weight。 */
-    @JsonProperty("packing3_weight") private final BigDecimal packing3Weight;
-    /** 包装方式信息_中包装容量；外部字段inc_packing2_qty。 */
-    @JsonProperty("inc_packing2_qty") private final BigDecimal incPacking2Qty;
-    /** 包装方式信息_中包装单位编号；外部字段unit_code6。 */
-    @JsonProperty("unit_code6") private final JsonNode unitCode6;
-    /** 包装方式信息_中包装单位名称；外部字段unit_name6。 */
-    @JsonProperty("unit_name6") private final JsonNode unitName6;
-    /** 包装方式信息_中包装重量；外部字段packing2_weight。 */
-    @JsonProperty("packing2_weight") private final BigDecimal packing2Weight;
-    /** 包装方式信息_大包装容量；外部字段inc_packing1_qty。 */
-    @JsonProperty("inc_packing1_qty") private final BigDecimal incPacking1Qty;
-    /** 包装方式信息_大包装单位编号；外部字段unit_code7。 */
-    @JsonProperty("unit_code7") private final JsonNode unitCode7;
-    /** 包装方式信息_大包装单位名称；外部字段unit_name7。 */
-    @JsonProperty("unit_name7") private final JsonNode unitName7;
-    /** 包装方式信息_大包装重量；外部字段packing1_weight。 */
-    @JsonProperty("packing1_weight") private final BigDecimal packing1Weight;
-    /** 包装方式信息_高；外部字段heigth。 */
-    @JsonProperty("heigth") private final BigDecimal heigth;
-    /** 包装方式信息_长；外部字段lenth。 */
-    @JsonProperty("lenth") private final BigDecimal lenth;
-    /** 包装方式信息_包装数量；外部字段packing_qty。 */
-    @JsonProperty("packing_qty") private final BigDecimal packingQty;
-    /** 包装方式信息_包装毛重；外部字段per_gross_weight。 */
-    @JsonProperty("per_gross_weight") private final BigDecimal perGrossWeight;
-    /** 包装方式信息_包装净重；外部字段per_net_weight。 */
-    @JsonProperty("per_net_weight") private final BigDecimal perNetWeight;
-    /** 包装方式信息_包装材积；外部字段per_volumn。 */
-    @JsonProperty("per_volumn") private final BigDecimal perVolumn;
-    /** 包装方式信息_宽；外部字段width。 */
-    @JsonProperty("width") private final BigDecimal width;
-    /** 包装方式信息_重量单位编号；外部字段unit_code8。 */
-    @JsonProperty("unit_code8") private final JsonNode unitCode8;
-    /** 包装方式信息_重量单位名称；外部字段unit_name8。 */
-    @JsonProperty("unit_name8") private final JsonNode unitName8;
-    /** 包装方式信息_长度单位编号；外部字段unit_code9。 */
-    @JsonProperty("unit_code9") private final JsonNode unitCode9;
-    /** 包装方式信息_长度单位名称；外部字段unit_name9。 */
-    @JsonProperty("unit_name9") private final JsonNode unitName9;
-    /** 包装方式信息_状态；外部字段approvestatus3。 */
-    @JsonProperty("approvestatus3") private final JsonNode approvestatus3;
-    /** 包装方式信息_体积单位编号；外部字段unit_code10。 */
-    @JsonProperty("unit_code10") private final JsonNode unitCode10;
-    /** 包装方式信息_体积单位名称；外部字段unit_name10。 */
-    @JsonProperty("unit_name10") private final JsonNode unitName10;
-    /** 快捷码；外部字段shortcuts。 */
-    @JsonProperty("shortcuts") private final JsonNode shortcuts;
-    /** 生命周期；外部字段life_cycle_no。 */
-    @JsonProperty("life_cycle_no") private final JsonNode lifeCycleNo;
-    /** 周期种类；外部字段period_type。 */
-    @JsonProperty("period_type") private final JsonNode periodType;
-    /** 资产；外部字段is_asset。 */
-    @JsonProperty("is_asset") private final Boolean isAsset;
-    /** 存货；外部字段is_inventory。 */
-    @JsonProperty("is_inventory") private final Boolean isInventory;
-    /** 服务；外部字段is_service。 */
-    @JsonProperty("is_service") private final Boolean isService;
-    /** 物流单位编号；外部字段logistics_unit_no。 */
-    @JsonProperty("logistics_unit_no") private final JsonNode logisticsUnitNo;
-    /** 物流单位名称；外部字段logistics_unit_name。 */
-    @JsonProperty("logistics_unit_name") private final JsonNode logisticsUnitName;
-    /** 库存检查方式；外部字段inv_check_mode。 */
-    @JsonProperty("inv_check_mode") private final JsonNode invCheckMode;
-    /** 认样检查；外部字段sampling_check。 */
-    @JsonProperty("sampling_check") private final Boolean samplingCheck;
-    /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 批号编码规则；外部字段lot_coding_rule。 */
-    @JsonProperty("lot_coding_rule") private final JsonNode lotCodingRule;
-    /** 修改批号有效日期；外部字段modify_lot_expiry_date。 */
-    @JsonProperty("modify_lot_expiry_date") private final JsonNode modifyLotExpiryDate;
-    /** 批号有效天数；外部字段lot_effective_days。 */
-    @JsonProperty("lot_effective_days") private final BigInteger lotEffectiveDays;
-    /** 批号复检天数；外部字段lot_reinspection_days。 */
-    @JsonProperty("lot_reinspection_days") private final BigInteger lotReinspectionDays;
-    /** 批号等待天数；外部字段lot_wait_days。 */
-    @JsonProperty("lot_wait_days") private final BigInteger lotWaitDays;
-    /** 多产出；外部字段is_multiple_output。 */
-    @JsonProperty("is_multiple_output") private final Boolean isMultipleOutput;
     /** 序列号管理；外部字段is_sn_control。 */
     @JsonProperty("is_sn_control") private final Boolean isSnControl;
-    /** 序列号编码规则；外部字段coding_rule_no。 */
-    @JsonProperty("coding_rule_no") private final JsonNode codingRuleNo;
-    /** 特征码产生模式；外部字段feature_generate_mode。 */
-    @JsonProperty("feature_generate_mode") private final JsonNode featureGenerateMode;
-    /** 图号取自；外部字段graph_no_source。 */
-    @JsonProperty("graph_no_source") private final JsonNode graphNoSource;
-    /** 品号净重；外部字段item_net_weight。 */
-    @JsonProperty("item_net_weight") private final BigDecimal itemNetWeight;
-    /** 重量单位编号；外部字段weight_unit_no。 */
-    @JsonProperty("weight_unit_no") private final JsonNode weightUnitNo;
-    /** 重量单位名称；外部字段weight_unit_name。 */
-    @JsonProperty("weight_unit_name") private final JsonNode weightUnitName;
-    /** 电子称重；外部字段is_electronic_scale。 */
-    @JsonProperty("is_electronic_scale") private final Boolean isElectronicScale;
-    /** 电子称PLU；外部字段electronic_scale_plu。 */
-    @JsonProperty("electronic_scale_plu") private final JsonNode electronicScalePlu;
-    /** 电子称变价；外部字段electronic_scale_change_price。 */
-    @JsonProperty("electronic_scale_change_price") private final Boolean electronicScaleChangePrice;
-    /** 电子称单位编号；外部字段electronic_scale_unit_no。 */
-    @JsonProperty("electronic_scale_unit_no") private final JsonNode electronicScaleUnitNo;
-    /** 电子称单位名称；外部字段electronic_scale_unit_name。 */
-    @JsonProperty("electronic_scale_unit_name") private final JsonNode electronicScaleUnitName;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private ApplyItemQueryRow(JsonNode node) {
         super(node);
@@ -266,8 +90,8 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
         docNo = value("doc_no");
         applicationType = value("application_type");
         applicationIllustrate = value("application_illustrate");
-        docDate = value("doc_date");
-        changeDate = value("change_date");
+        docDate = text("doc_date");
+        changeDate = text("change_date");
         itemNo = value("item_no");
         itemName = value("item_name");
         itemSpec = value("item_spec");
@@ -285,107 +109,19 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
         graphNo = value("graph_no");
         itemStatus = value("item_status");
         approveStatus = value("approve_status");
-        applyItemId = value("apply_item_id");
-        applyType1 = value("apply_type1");
-        featureCode = value("feature_code");
-        featureName = value("feature_name");
-        featureValue = value("feature_value");
-        featureValueDesc = value("feature_value_desc");
-        remark444 = value("remark444");
-        sequencenumber = integer("sequencenumber");
-        applyType2 = value("apply_type2");
-        approvestatus1 = value("approvestatus1");
-        drawingNo1 = value("drawing_no1");
-        itemFeatureCode = value("item_feature_code");
-        itemSpecification1 = value("item_specification1");
-        remark1 = value("remark1");
-        weightPlu = value("weight_plu");
-        sequencenumber1 = integer("sequencenumber1");
-        applyType3 = value("apply_type3");
-        approvestatus2 = value("approvestatus2");
-        unitCode3 = value("unit_code3");
-        unitName3 = value("unit_name3");
-        unitCode2 = value("unit_code2");
-        unitName2 = value("unit_name2");
-        qtyBu = decimal("qty_bu");
-        qtyCbu = decimal("qty_cbu");
-        remark2 = value("remark2");
-        sequencenumber2 = integer("sequencenumber2");
-        applyType4 = value("apply_type4");
-        description = value("description");
-        mainPackingMode = bool("main_packing_mode");
-        sequencenumber3 = integer("sequencenumber3");
-        incPacking4Qty = decimal("inc_packing4_qty");
-        unitCode4 = value("unit_code4");
-        unitName4 = value("unit_name4");
-        packing4Weight = decimal("packing4_weight");
-        incPacking3Qty = decimal("inc_packing3_qty");
-        unitCode5 = value("unit_code5");
-        unitName5 = value("unit_name5");
-        packing3Weight = decimal("packing3_weight");
-        incPacking2Qty = decimal("inc_packing2_qty");
-        unitCode6 = value("unit_code6");
-        unitName6 = value("unit_name6");
-        packing2Weight = decimal("packing2_weight");
-        incPacking1Qty = decimal("inc_packing1_qty");
-        unitCode7 = value("unit_code7");
-        unitName7 = value("unit_name7");
-        packing1Weight = decimal("packing1_weight");
-        heigth = decimal("heigth");
-        lenth = decimal("lenth");
-        packingQty = decimal("packing_qty");
-        perGrossWeight = decimal("per_gross_weight");
-        perNetWeight = decimal("per_net_weight");
-        perVolumn = decimal("per_volumn");
-        width = decimal("width");
-        unitCode8 = value("unit_code8");
-        unitName8 = value("unit_name8");
-        unitCode9 = value("unit_code9");
-        unitName9 = value("unit_name9");
-        approvestatus3 = value("approvestatus3");
-        unitCode10 = value("unit_code10");
-        unitName10 = value("unit_name10");
-        shortcuts = value("shortcuts");
-        lifeCycleNo = value("life_cycle_no");
-        periodType = value("period_type");
-        isAsset = bool("is_asset");
-        isInventory = bool("is_inventory");
-        isService = bool("is_service");
-        logisticsUnitNo = value("logistics_unit_no");
-        logisticsUnitName = value("logistics_unit_name");
-        invCheckMode = value("inv_check_mode");
-        samplingCheck = bool("sampling_check");
-        remark = value("remark");
-        lotCodingRule = value("lot_coding_rule");
-        modifyLotExpiryDate = value("modify_lot_expiry_date");
-        lotEffectiveDays = integer("lot_effective_days");
-        lotReinspectionDays = integer("lot_reinspection_days");
-        lotWaitDays = integer("lot_wait_days");
-        isMultipleOutput = bool("is_multiple_output");
         isSnControl = bool("is_sn_control");
-        codingRuleNo = value("coding_rule_no");
-        featureGenerateMode = value("feature_generate_mode");
-        graphNoSource = value("graph_no_source");
-        itemNetWeight = decimal("item_net_weight");
-        weightUnitNo = value("weight_unit_no");
-        weightUnitName = value("weight_unit_name");
-        isElectronicScale = bool("is_electronic_scale");
-        electronicScalePlu = value("electronic_scale_plu");
-        electronicScaleChangePrice = bool("electronic_scale_change_price");
-        electronicScaleUnitNo = value("electronic_scale_unit_no");
-        electronicScaleUnitName = value("electronic_scale_unit_name");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -405,10 +141,10 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     public JsonNode getApplicationIllustrate() { return applicationIllustrate.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取变更日期（change_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeDate() { return changeDate.deepCopy(); }
+    public String getChangeDate() { return changeDate; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
@@ -461,272 +197,8 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
-    /** 读取主鍵（apply_item_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplyItemId() { return applyItemId.deepCopy(); }
-
-    /** 读取通用属性信息_申请类型（apply_type1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplyType1() { return applyType1.deepCopy(); }
-
-    /** 读取通用属性信息_属性编号（feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureCode() { return featureCode.deepCopy(); }
-
-    /** 读取通用属性信息_属性名称（feature_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureName() { return featureName.deepCopy(); }
-
-    /** 读取通用属性信息_属性值（feature_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureValue() { return featureValue.deepCopy(); }
-
-    /** 读取通用属性信息_属性值描述（feature_value_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureValueDesc() { return featureValueDesc.deepCopy(); }
-
-    /** 读取通用属性信息_备注（remark444）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark444() { return remark444.deepCopy(); }
-
-    /** 读取通用属性信息_序号（sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber() { return sequencenumber; }
-
-    /** 读取特征码信息_申请类型（apply_type2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplyType2() { return applyType2.deepCopy(); }
-
-    /** 读取特征码信息_状态（approvestatus1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus1() { return approvestatus1.deepCopy(); }
-
-    /** 读取特征码信息_图号（drawing_no1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNo1() { return drawingNo1.deepCopy(); }
-
-    /** 读取特征码信息_特征码（item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureCode() { return itemFeatureCode.deepCopy(); }
-
-    /** 读取特征码信息_规格（item_specification1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecification1() { return itemSpecification1.deepCopy(); }
-
-    /** 读取特征码信息_备注（remark1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark1() { return remark1.deepCopy(); }
-
-    /** 读取特征码信息_电子称PLU（weight_plu）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightPlu() { return weightPlu.deepCopy(); }
-
-    /** 读取特征码信息_序号（sequencenumber1）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber1() { return sequencenumber1; }
-
-    /** 读取计量单位信息_申请类型（apply_type3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplyType3() { return applyType3.deepCopy(); }
-
-    /** 读取计量单位信息_状态（approvestatus2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus2() { return approvestatus2.deepCopy(); }
-
-    /** 读取计量单位信息_库存单位编号（unit_code3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode3() { return unitCode3.deepCopy(); }
-
-    /** 读取计量单位信息_库存单位名称（unit_name3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName3() { return unitName3.deepCopy(); }
-
-    /** 读取计量单位信息_换算单位编号（unit_code2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode2() { return unitCode2.deepCopy(); }
-
-    /** 读取计量单位信息_换算单位名称（unit_name2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName2() { return unitName2.deepCopy(); }
-
-    /** 读取计量单位信息_库存单位数量（qty_bu）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQtyBu() { return qtyBu; }
-
-    /** 读取计量单位信息_换算单位数量（qty_cbu）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQtyCbu() { return qtyCbu; }
-
-    /** 读取计量单位信息_备注（remark2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark2() { return remark2.deepCopy(); }
-
-    /** 读取计量单位信息_序号（sequencenumber2）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber2() { return sequencenumber2; }
-
-    /** 读取包装方式信息_申请类型（apply_type4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplyType4() { return applyType4.deepCopy(); }
-
-    /** 读取包装方式信息_描述（description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDescription() { return description.deepCopy(); }
-
-    /** 读取包装方式信息_主要（main_packing_mode）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMainPackingMode() { return mainPackingMode; }
-
-    /** 读取包装方式信息_序号（sequencenumber3）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber3() { return sequencenumber3; }
-
-    /** 读取包装方式信息_最小包装容量（inc_packing4_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIncPacking4Qty() { return incPacking4Qty; }
-
-    /** 读取包装方式信息_最小包装单位编号（unit_code4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode4() { return unitCode4.deepCopy(); }
-
-    /** 读取包装方式信息_最小包装单位名称（unit_name4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName4() { return unitName4.deepCopy(); }
-
-    /** 读取包装方式信息_最小包装重量（packing4_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPacking4Weight() { return packing4Weight; }
-
-    /** 读取包装方式信息_小包装容量（inc_packing3_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIncPacking3Qty() { return incPacking3Qty; }
-
-    /** 读取包装方式信息_小包装单位编号（unit_code5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode5() { return unitCode5.deepCopy(); }
-
-    /** 读取包装方式信息_小包装单位名称（unit_name5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName5() { return unitName5.deepCopy(); }
-
-    /** 读取包装方式信息_小包装重量（packing3_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPacking3Weight() { return packing3Weight; }
-
-    /** 读取包装方式信息_中包装容量（inc_packing2_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIncPacking2Qty() { return incPacking2Qty; }
-
-    /** 读取包装方式信息_中包装单位编号（unit_code6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode6() { return unitCode6.deepCopy(); }
-
-    /** 读取包装方式信息_中包装单位名称（unit_name6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName6() { return unitName6.deepCopy(); }
-
-    /** 读取包装方式信息_中包装重量（packing2_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPacking2Weight() { return packing2Weight; }
-
-    /** 读取包装方式信息_大包装容量（inc_packing1_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIncPacking1Qty() { return incPacking1Qty; }
-
-    /** 读取包装方式信息_大包装单位编号（unit_code7）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode7() { return unitCode7.deepCopy(); }
-
-    /** 读取包装方式信息_大包装单位名称（unit_name7）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName7() { return unitName7.deepCopy(); }
-
-    /** 读取包装方式信息_大包装重量（packing1_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPacking1Weight() { return packing1Weight; }
-
-    /** 读取包装方式信息_高（heigth）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getHeigth() { return heigth; }
-
-    /** 读取包装方式信息_长（lenth）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLenth() { return lenth; }
-
-    /** 读取包装方式信息_包装数量（packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPackingQty() { return packingQty; }
-
-    /** 读取包装方式信息_包装毛重（per_gross_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPerGrossWeight() { return perGrossWeight; }
-
-    /** 读取包装方式信息_包装净重（per_net_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPerNetWeight() { return perNetWeight; }
-
-    /** 读取包装方式信息_包装材积（per_volumn）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPerVolumn() { return perVolumn; }
-
-    /** 读取包装方式信息_宽（width）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getWidth() { return width; }
-
-    /** 读取包装方式信息_重量单位编号（unit_code8）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode8() { return unitCode8.deepCopy(); }
-
-    /** 读取包装方式信息_重量单位名称（unit_name8）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName8() { return unitName8.deepCopy(); }
-
-    /** 读取包装方式信息_长度单位编号（unit_code9）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode9() { return unitCode9.deepCopy(); }
-
-    /** 读取包装方式信息_长度单位名称（unit_name9）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName9() { return unitName9.deepCopy(); }
-
-    /** 读取包装方式信息_状态（approvestatus3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus3() { return approvestatus3.deepCopy(); }
-
-    /** 读取包装方式信息_体积单位编号（unit_code10）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode10() { return unitCode10.deepCopy(); }
-
-    /** 读取包装方式信息_体积单位名称（unit_name10）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName10() { return unitName10.deepCopy(); }
-
-    /** 读取快捷码（shortcuts）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShortcuts() { return shortcuts.deepCopy(); }
-
-    /** 读取生命周期（life_cycle_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLifeCycleNo() { return lifeCycleNo.deepCopy(); }
-
-    /** 读取周期种类（period_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPeriodType() { return periodType.deepCopy(); }
-
-    /** 读取资产（is_asset）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsAsset() { return isAsset; }
-
-    /** 读取存货（is_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsInventory() { return isInventory; }
-
-    /** 读取服务（is_service）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsService() { return isService; }
-
-    /** 读取物流单位编号（logistics_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLogisticsUnitNo() { return logisticsUnitNo.deepCopy(); }
-
-    /** 读取物流单位名称（logistics_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLogisticsUnitName() { return logisticsUnitName.deepCopy(); }
-
-    /** 读取库存检查方式（inv_check_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvCheckMode() { return invCheckMode.deepCopy(); }
-
-    /** 读取认样检查（sampling_check）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getSamplingCheck() { return samplingCheck; }
-
-    /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取批号编码规则（lot_coding_rule）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotCodingRule() { return lotCodingRule.deepCopy(); }
-
-    /** 读取修改批号有效日期（modify_lot_expiry_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyLotExpiryDate() { return modifyLotExpiryDate.deepCopy(); }
-
-    /** 读取批号有效天数（lot_effective_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getLotEffectiveDays() { return lotEffectiveDays; }
-
-    /** 读取批号复检天数（lot_reinspection_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getLotReinspectionDays() { return lotReinspectionDays; }
-
-    /** 读取批号等待天数（lot_wait_days）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getLotWaitDays() { return lotWaitDays; }
-
-    /** 读取多产出（is_multiple_output）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsMultipleOutput() { return isMultipleOutput; }
-
     /** 读取序列号管理（is_sn_control）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsSnControl() { return isSnControl; }
-
-    /** 读取序列号编码规则（coding_rule_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCodingRuleNo() { return codingRuleNo.deepCopy(); }
-
-    /** 读取特征码产生模式（feature_generate_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureGenerateMode() { return featureGenerateMode.deepCopy(); }
-
-    /** 读取图号取自（graph_no_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGraphNoSource() { return graphNoSource.deepCopy(); }
-
-    /** 读取品号净重（item_net_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getItemNetWeight() { return itemNetWeight; }
-
-    /** 读取重量单位编号（weight_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightUnitNo() { return weightUnitNo.deepCopy(); }
-
-    /** 读取重量单位名称（weight_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightUnitName() { return weightUnitName.deepCopy(); }
-
-    /** 读取电子称重（is_electronic_scale）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsElectronicScale() { return isElectronicScale; }
-
-    /** 读取电子称PLU（electronic_scale_plu）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getElectronicScalePlu() { return electronicScalePlu.deepCopy(); }
-
-    /** 读取电子称变价（electronic_scale_change_price）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getElectronicScaleChangePrice() { return electronicScaleChangePrice; }
-
-    /** 读取电子称单位编号（electronic_scale_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getElectronicScaleUnitNo() { return electronicScaleUnitNo.deepCopy(); }
-
-    /** 读取电子称单位名称（electronic_scale_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getElectronicScaleUnitName() { return electronicScaleUnitName.deepCopy(); }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -735,7 +207,7 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -744,7 +216,7 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -753,7 +225,7 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -762,6 +234,6 @@ public final class ApplyItemQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_CONTRACT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_CONTRACT")
@@ -18,12 +20,20 @@ public final class ContractGateway extends E10Gateway {
     public ContractGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 读取销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Read",
             serviceName = "e10.oapi.contract.details.data.read.get", description = "读取销售合同")
-    public E10OperationBusinessResponse<ContractContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.contract.details.data.read.get", request, ContractContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ContractReadResponseData> read(ContractReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取销售合同。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Read",
+            serviceName = "e10.oapi.contract.details.data.read.get", description = "读取销售合同")
+    public E10OperationBusinessResponse<ContractReadResponseData> read(List<ContractReadRequest> requests) {
+        return executeExchange("e10.oapi.contract.details.data.read.get", "Read_0001", "data_keys",
+                ContractReadRequest.class, requests, ContractReadResponseData::from);
     }
 
     /** 查询销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作Query。
@@ -36,48 +46,88 @@ public final class ContractGateway extends E10Gateway {
     }
 
     /** 删除销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Delete",
             serviceName = "e10.oapi.contract.data.delete", description = "删除销售合同")
-    public E10OperationBusinessResponse<ContractContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.contract.data.delete", request, ContractContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ContractDeleteResponseData> delete(ContractDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除销售合同。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Delete",
+            serviceName = "e10.oapi.contract.data.delete", description = "删除销售合同")
+    public E10OperationBusinessResponse<ContractDeleteResponseData> delete(List<ContractDeleteRequest> requests) {
+        return executeExchange("e10.oapi.contract.data.delete", "Delete_0001", "data_keys",
+                ContractDeleteRequest.class, requests, ContractDeleteResponseData::from);
     }
 
     /** 审核销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Confirm",
             serviceName = "e10.oapi.contract.data.approve", description = "审核销售合同")
-    public E10OperationBusinessResponse<ContractContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.contract.data.approve", request, ContractContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ContractConfirmResponseData> confirm(ContractConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核销售合同。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Confirm",
+            serviceName = "e10.oapi.contract.data.approve", description = "审核销售合同")
+    public E10OperationBusinessResponse<ContractConfirmResponseData> confirm(List<ContractConfirmRequest> requests) {
+        return executeExchange("e10.oapi.contract.data.approve", "Confirm_0001", "data_keys",
+                ContractConfirmRequest.class, requests, ContractConfirmResponseData::from);
     }
 
     /** 撤销审核销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "DisConfirm",
             serviceName = "e10.oapi.contract.data.disapprove", description = "撤销审核销售合同")
-    public E10OperationBusinessResponse<ContractContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.contract.data.disapprove", request, ContractContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ContractDisConfirmResponseData> disConfirm(ContractDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核销售合同。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "DisConfirm",
+            serviceName = "e10.oapi.contract.data.disapprove", description = "撤销审核销售合同")
+    public E10OperationBusinessResponse<ContractDisConfirmResponseData> disConfirm(List<ContractDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.contract.data.disapprove", "DisConfirm_0001", "data_keys",
+                ContractDisConfirmRequest.class, requests, ContractDisConfirmResponseData::from);
     }
 
     /** 作废销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Void",
             serviceName = "e10.oapi.contract.data.invalid", description = "作废销售合同")
-    public E10OperationBusinessResponse<ContractContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.contract.data.invalid", request, ContractContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ContractVoidResponseData> voidOperation(ContractVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废销售合同。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Void",
+            serviceName = "e10.oapi.contract.data.invalid", description = "作废销售合同")
+    public E10OperationBusinessResponse<ContractVoidResponseData> voidOperation(List<ContractVoidRequest> requests) {
+        return executeExchange("e10.oapi.contract.data.invalid", "Void_0001", "data_keys",
+                ContractVoidRequest.class, requests, ContractVoidResponseData::from);
     }
 
     /** 创建销售合同。分组OAPI_SD；类型OAPI_SD_CONTRACT；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Create",
             serviceName = "e10.oapi.contract.data.create", description = "创建销售合同")
-    public E10OperationBusinessResponse<ContractContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.contract.data.create", request, ContractContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ContractCreateResponseData> create(ContractCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建销售合同。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CONTRACT", operation = "Create",
+            serviceName = "e10.oapi.contract.data.create", description = "创建销售合同")
+    public E10OperationBusinessResponse<ContractCreateResponseData> create(List<ContractCreateRequest> requests) {
+        return executeExchange("e10.oapi.contract.data.create", "Create_0001", "datas",
+                ContractCreateRequest.class, requests, ContractCreateResponseData::from);
     }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.bm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.bm.*;
-import com.lixin.capability.digiwin.e10.contract.bm.*;
 
 /** OAPI_BM_BOM服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_BM", type = "OAPI_BM_BOM")
@@ -18,12 +20,20 @@ public final class BomGateway extends E10Gateway {
     public BomGateway(E10OapiClient client) { super(client, "OAPI_BM"); }
 
     /** 读取BOM用量信息。分组OAPI_BM；类型OAPI_BM_BOM；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Read",
             serviceName = "e10.oapi.bom.details.data.read.get", description = "读取BOM用量信息")
-    public E10OperationBusinessResponse<BomContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bom.details.data.read.get", request, BomContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<BomReadResponseData> read(BomReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取BOM用量信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Read",
+            serviceName = "e10.oapi.bom.details.data.read.get", description = "读取BOM用量信息")
+    public E10OperationBusinessResponse<BomReadResponseData> read(List<BomReadRequest> requests) {
+        return executeExchange("e10.oapi.bom.details.data.read.get", "Read_0001", "data_keys",
+                BomReadRequest.class, requests, BomReadResponseData::from);
     }
 
     /** 查询BOM用量信息。分组OAPI_BM；类型OAPI_BM_BOM；操作Query。
@@ -36,39 +46,71 @@ public final class BomGateway extends E10Gateway {
     }
 
     /** 创建BOM用量信息。分组OAPI_BM；类型OAPI_BM_BOM；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Create",
             serviceName = "e10.oapi.bom.data.create", description = "创建BOM用量信息")
-    public E10OperationBusinessResponse<BomContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.bom.data.create", request, BomContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<BomCreateResponseData> create(BomCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建BOM用量信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Create",
+            serviceName = "e10.oapi.bom.data.create", description = "创建BOM用量信息")
+    public E10OperationBusinessResponse<BomCreateResponseData> create(List<BomCreateRequest> requests) {
+        return executeExchange("e10.oapi.bom.data.create", "Create_0001", "datas",
+                BomCreateRequest.class, requests, BomCreateResponseData::from);
     }
 
     /** 生效BOM用量信息。分组OAPI_BM；类型OAPI_BM_BOM；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Available",
             serviceName = "e10.oapi.bom.data.available", description = "生效BOM用量信息")
-    public E10OperationBusinessResponse<BomContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bom.data.available", request, BomContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<BomAvailableResponseData> available(BomAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效BOM用量信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Available",
+            serviceName = "e10.oapi.bom.data.available", description = "生效BOM用量信息")
+    public E10OperationBusinessResponse<BomAvailableResponseData> available(List<BomAvailableRequest> requests) {
+        return executeExchange("e10.oapi.bom.data.available", "Available_0001", "data_keys",
+                BomAvailableRequest.class, requests, BomAvailableResponseData::from);
     }
 
     /** 失效BOM用量信息。分组OAPI_BM；类型OAPI_BM_BOM；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "UnAvailable",
             serviceName = "e10.oapi.bom.data.unavailable", description = "失效BOM用量信息")
-    public E10OperationBusinessResponse<BomContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bom.data.unavailable", request, BomContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<BomUnAvailableResponseData> unAvailable(BomUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效BOM用量信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "UnAvailable",
+            serviceName = "e10.oapi.bom.data.unavailable", description = "失效BOM用量信息")
+    public E10OperationBusinessResponse<BomUnAvailableResponseData> unAvailable(List<BomUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.bom.data.unavailable", "UnAvailable_0001", "data_keys",
+                BomUnAvailableRequest.class, requests, BomUnAvailableResponseData::from);
     }
 
     /** 删除BOM用量信息。分组OAPI_BM；类型OAPI_BM_BOM；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Delete",
             serviceName = "e10.oapi.bom.data.delete", description = "删除BOM用量信息")
-    public E10OperationBusinessResponse<BomContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bom.data.delete", request, BomContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<BomDeleteResponseData> delete(BomDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除BOM用量信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_BOM", operation = "Delete",
+            serviceName = "e10.oapi.bom.data.delete", description = "删除BOM用量信息")
+    public E10OperationBusinessResponse<BomDeleteResponseData> delete(List<BomDeleteRequest> requests) {
+        return executeExchange("e10.oapi.bom.data.delete", "Delete_0001", "data_keys",
+                BomDeleteRequest.class, requests, BomDeleteResponseData::from);
     }
 
 }

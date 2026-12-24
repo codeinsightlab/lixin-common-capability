@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_CUSTOMER_FI服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI")
@@ -27,48 +29,88 @@ public final class CustomerFiGateway extends E10Gateway {
     }
 
     /** 读取客户财务信息。分组OAPI_SD；类型OAPI_SD_CUSTOMER_FI；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Read",
             serviceName = "e10.oapi.customer.fi.details.data.read.get", description = "读取客户财务信息")
-    public E10OperationBusinessResponse<CustomerFiContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.customer.fi.details.data.read.get", request, CustomerFiContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<CustomerFiReadResponseData> read(CustomerFiReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取客户财务信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Read",
+            serviceName = "e10.oapi.customer.fi.details.data.read.get", description = "读取客户财务信息")
+    public E10OperationBusinessResponse<CustomerFiReadResponseData> read(List<CustomerFiReadRequest> requests) {
+        return executeExchange("e10.oapi.customer.fi.details.data.read.get", "Read_0001", "data_keys",
+                CustomerFiReadRequest.class, requests, CustomerFiReadResponseData::from);
     }
 
     /** 创建客户财务信息。分组OAPI_SD；类型OAPI_SD_CUSTOMER_FI；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Create",
             serviceName = "e10.oapi.customer.fi.data.create", description = "创建客户财务信息")
-    public E10OperationBusinessResponse<CustomerFiContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.customer.fi.data.create", request, CustomerFiContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<CustomerFiCreateResponseData> create(CustomerFiCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建客户财务信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Create",
+            serviceName = "e10.oapi.customer.fi.data.create", description = "创建客户财务信息")
+    public E10OperationBusinessResponse<CustomerFiCreateResponseData> create(List<CustomerFiCreateRequest> requests) {
+        return executeExchange("e10.oapi.customer.fi.data.create", "Create_0001", "datas",
+                CustomerFiCreateRequest.class, requests, CustomerFiCreateResponseData::from);
     }
 
     /** 更新客户财务信息。分组OAPI_SD；类型OAPI_SD_CUSTOMER_FI；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Update",
             serviceName = "e10.oapi.customer.fi.data.update", description = "更新客户财务信息")
-    public E10OperationBusinessResponse<CustomerFiContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.customer.fi.data.update", request, CustomerFiContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<CustomerFiUpdateResponseData> update(CustomerFiUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新客户财务信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Update",
+            serviceName = "e10.oapi.customer.fi.data.update", description = "更新客户财务信息")
+    public E10OperationBusinessResponse<CustomerFiUpdateResponseData> update(List<CustomerFiUpdateRequest> requests) {
+        return executeExchange("e10.oapi.customer.fi.data.update", "Update_0001", "datas",
+                CustomerFiUpdateRequest.class, requests, CustomerFiUpdateResponseData::from);
     }
 
     /** 删除客户财务信息。分组OAPI_SD；类型OAPI_SD_CUSTOMER_FI；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Delete",
             serviceName = "e10.oapi.customer.fi.data.delete", description = "删除客户财务信息")
-    public E10OperationBusinessResponse<CustomerFiContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.customer.fi.data.delete", request, CustomerFiContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<CustomerFiDeleteResponseData> delete(CustomerFiDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除客户财务信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "Delete",
+            serviceName = "e10.oapi.customer.fi.data.delete", description = "删除客户财务信息")
+    public E10OperationBusinessResponse<CustomerFiDeleteResponseData> delete(List<CustomerFiDeleteRequest> requests) {
+        return executeExchange("e10.oapi.customer.fi.data.delete", "Delete_0001", "data_keys",
+                CustomerFiDeleteRequest.class, requests, CustomerFiDeleteResponseData::from);
     }
 
     /** 变更客户财务信息状态。分组OAPI_SD；类型OAPI_SD_CUSTOMER_FI；操作ReqConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，额外属性外部JSON绑定未确认；仅文档标记，不阻止既有调用。 项目 ReqConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "ReqConfirm",
             serviceName = "e10.oapi.customer.fi.data.status.change", description = "变更客户财务信息状态")
-    public E10OperationBusinessResponse<CustomerFiContract.ReqConfirmResponseData> reqConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.customer.fi.data.status.change", request, CustomerFiContract.ReqConfirmResponseData::from);
+    public E10OperationBusinessResponse<CustomerFiReqConfirmResponseData> reqConfirm(CustomerFiReqConfirmRequest request) {
+        return reqConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量变更客户财务信息状态。项目 ReqConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_FI", operation = "ReqConfirm",
+            serviceName = "e10.oapi.customer.fi.data.status.change", description = "变更客户财务信息状态")
+    public E10OperationBusinessResponse<CustomerFiReqConfirmResponseData> reqConfirm(List<CustomerFiReqConfirmRequest> requests) {
+        return executeExchange("e10.oapi.customer.fi.data.status.change", "ReqConfirm_0001", "data_keys",
+                CustomerFiReqConfirmRequest.class, requests, CustomerFiReqConfirmResponseData::from);
     }
 
 }

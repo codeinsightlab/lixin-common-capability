@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_CONSIGN_TRANSFER_OUT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_CONSIGN_TRANSFER_OUT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
@@ -20,13 +20,13 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     /** 单据类型；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 限用仓库名称；外部字段limit_warehouse_name。 */
     @JsonProperty("limit_warehouse_name") private final JsonNode limitWarehouseName;
     /** 调拨日期；外部字段transfer_date。 */
-    @JsonProperty("transfer_date") private final JsonNode transferDate;
+    @JsonProperty("transfer_date") private final String transferDate;
     /** 收货客户简称；外部字段receipt_customer_shortname。 */
     @JsonProperty("receipt_customer_shortname") private final JsonNode receiptCustomerShortname;
     /** 收货地址；外部字段receipt_address。 */
@@ -39,186 +39,30 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     @JsonProperty("department_name") private final JsonNode departmentName;
     /** 员工名称；外部字段employee_name。 */
     @JsonProperty("employee_name") private final JsonNode employeeName;
-    /** 寄售调拨明细_序号；外部字段sequencenumber。 */
-    @JsonProperty("sequencenumber") private final BigInteger sequencenumber;
-    /** 寄售调拨明细_商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
-    /** 寄售调拨明细_品名；外部字段item_description。 */
-    @JsonProperty("item_description") private final JsonNode itemDescription;
-    /** 寄售调拨明细_规格；外部字段item_specification。 */
-    @JsonProperty("item_specification") private final JsonNode itemSpecification;
-    /** 寄售调拨明细_特征码；外部字段item_feature_code。 */
-    @JsonProperty("item_feature_code") private final JsonNode itemFeatureCode;
-    /** 寄售调拨明细_特征码规格；外部字段consign_transfer_out_d_item_feature_id_item_specification。 */
-    @JsonProperty("consign_transfer_out_d_item_feature_id_item_specification") private final JsonNode consignTransferOutDItemFeatureIdItemSpecification;
-    /** 寄售调拨明细_品号；外部字段item_code。 */
-    @JsonProperty("item_code") private final JsonNode itemCode;
-    /** 单身图号；外部字段drawing_no。 */
-    @JsonProperty("drawing_no") private final JsonNode drawingNo;
-    /** 寄售调拨明细_库位编号；外部字段bin_code。 */
-    @JsonProperty("bin_code") private final JsonNode binCode;
-    /** 寄售调拨明细_库位名称；外部字段bin_name。 */
-    @JsonProperty("bin_name") private final JsonNode binName;
-    /** 寄售调拨明细_仓库编号；外部字段warehouse_code。 */
-    @JsonProperty("warehouse_code") private final JsonNode warehouseCode;
-    /** 寄售调拨明细_仓库名称；外部字段consign_transfer_out_d_warehouse_id_warehouse_name。 */
-    @JsonProperty("consign_transfer_out_d_warehouse_id_warehouse_name") private final JsonNode consignTransferOutDWarehouseIdWarehouseName;
-    /** 寄售调拨明细_生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
-    /** 寄售调拨明细_有效截止日期；外部字段ineffective_date。 */
-    @JsonProperty("ineffective_date") private final JsonNode ineffectiveDate;
-    /** 寄售调拨明细_批号；外部字段lot_code。 */
-    @JsonProperty("lot_code") private final JsonNode lotCode;
-    /** 寄售调拨明细_批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
-    /** 寄售调拨明细_业务数量；外部字段business_qty。 */
-    @JsonProperty("business_qty") private final BigDecimal businessQty;
-    /** 寄售调拨明细_计价数量；外部字段price_qty。 */
-    @JsonProperty("price_qty") private final BigDecimal priceQty;
-    /** 寄售调拨明细_业务单位编号；外部字段unit_code。 */
-    @JsonProperty("unit_code") private final JsonNode unitCode;
-    /** 寄售调拨明细_业务单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 寄售调拨明细_包装方式；外部字段description。 */
-    @JsonProperty("description") private final JsonNode description;
-    /** 寄售调拨明细_包装方式编号；外部字段packing_code。 */
-    @JsonProperty("packing_code") private final JsonNode packingCode;
-    /** 寄售调拨明细_计价单位编号；外部字段consign_transfer_out_d_price_unit_id_unit_code。 */
-    @JsonProperty("consign_transfer_out_d_price_unit_id_unit_code") private final JsonNode consignTransferOutDPriceUnitIdUnitCode;
-    /** 寄售调拨明细_计价单位名称；外部字段consign_transfer_out_d_price_unit_id_unit_name。 */
-    @JsonProperty("consign_transfer_out_d_price_unit_id_unit_name") private final JsonNode consignTransferOutDPriceUnitIdUnitName;
-    /** 寄售调拨明细_折扣率；外部字段discount_rate。 */
-    @JsonProperty("discount_rate") private final BigDecimal discountRate;
-    /** 寄售调拨明细_单价；外部字段price。 */
-    @JsonProperty("price") private final BigDecimal price;
-    /** 寄售调拨明细_金额；外部字段amount。 */
-    @JsonProperty("amount") private final BigDecimal amount;
-    /** 寄售调拨明细_折扣额；外部字段discount_amt。 */
-    @JsonProperty("discount_amt") private final BigDecimal discountAmt;
-    /** 寄售调拨明细_折扣后单价；外部字段discounted_price。 */
-    @JsonProperty("discounted_price") private final BigDecimal discountedPrice;
-    /** 寄售调拨明细_税率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final BigDecimal taxRate;
-    /** 寄售调拨明细_税种编号；外部字段tax_code。 */
-    @JsonProperty("tax_code") private final JsonNode taxCode;
-    /** 寄售调拨明细_税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
-    /** 寄售调拨明细_本币未税金额；外部字段amt_uninclude_tax_bc。 */
-    @JsonProperty("amt_uninclude_tax_bc") private final BigDecimal amtUnincludeTaxBc;
-    /** 寄售调拨明细_原币未税金额；外部字段amt_uninclude_tax_oc。 */
-    @JsonProperty("amt_uninclude_tax_oc") private final BigDecimal amtUnincludeTaxOc;
-    /** 寄售调拨明细_本币税额；外部字段tax_bc。 */
-    @JsonProperty("tax_bc") private final BigDecimal taxBc;
-    /** 寄售调拨明细_原币税额；外部字段tax_oc。 */
-    @JsonProperty("tax_oc") private final BigDecimal taxOc;
-    /** 寄售调拨明细_包装方式描述；外部字段packing_qty。 */
-    @JsonProperty("packing_qty") private final JsonNode packingQty;
-    /** 寄售调拨明细_来源单据；外部字段rtk。 */
-    @JsonProperty("rtk") private final JsonNode rtk;
-    /** 单身来源单号；外部字段source_id_doc_no。 */
-    @JsonProperty("source_id_doc_no") private final JsonNode sourceIdDocNo;
-    /** 单身来源序号；外部字段source_id_sequencenumber。 */
-    @JsonProperty("source_id_sequencenumber") private final BigInteger sourceIdSequencenumber;
-    /** 单身来源次序号；外部字段source_id_subsequencenumber。 */
-    @JsonProperty("source_id_subsequencenumber") private final BigInteger sourceIdSubsequencenumber;
-    /** 单身客户单号；外部字段source_id_customer_no。 */
-    @JsonProperty("source_id_customer_no") private final JsonNode sourceIdCustomerNo;
-    /** 寄售调拨明细_客户品号；外部字段customer_item_code。 */
-    @JsonProperty("customer_item_code") private final JsonNode customerItemCode;
-    /** 寄售调拨明细_客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private final JsonNode customerItemName;
-    /** 寄售调拨明细_客户规格；外部字段customer_item_specification。 */
-    @JsonProperty("customer_item_specification") private final JsonNode customerItemSpecification;
-    /** 寄售调拨明细_库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
-    /** 寄售调拨明细_第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 寄售调拨明细_第二单位编号；外部字段consign_transfer_out_d_item_id_second_unit_id_unit_code。 */
-    @JsonProperty("consign_transfer_out_d_item_id_second_unit_id_unit_code") private final JsonNode consignTransferOutDItemIdSecondUnitIdUnitCode;
-    /** 寄售调拨明细_第二单位名称；外部字段consign_transfer_out_d_item_id_second_unit_id_unit_name。 */
-    @JsonProperty("consign_transfer_out_d_item_id_second_unit_id_unit_name") private final JsonNode consignTransferOutDItemIdSecondUnitIdUnitName;
-    /** 寄售调拨明细_库存单位编号；外部字段consign_transfer_out_d_item_id_stock_unit_id_unit_code。 */
-    @JsonProperty("consign_transfer_out_d_item_id_stock_unit_id_unit_code") private final JsonNode consignTransferOutDItemIdStockUnitIdUnitCode;
-    /** 寄售调拨明细_库存单位名称；外部字段consign_transfer_out_d_item_id_stock_unit_id_unit_name。 */
-    @JsonProperty("consign_transfer_out_d_item_id_stock_unit_id_unit_name") private final JsonNode consignTransferOutDItemIdStockUnitIdUnitName;
-    /** 寄售调拨明细_检核码；外部字段bc_check_status。 */
-    @JsonProperty("bc_check_status") private final JsonNode bcCheckStatus;
-    /** 寄售调拨明细_件数；外部字段pieces。 */
-    @JsonProperty("pieces") private final BigInteger pieces;
-    /** 寄售调拨明细_备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 寄售调拨明细_项目编号；外部字段project_code。 */
-    @JsonProperty("project_code") private final JsonNode projectCode;
-    /** 寄售调拨明细_项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
-    /** 寄售调拨明细_签收状态；外部字段customer_signed。 */
-    @JsonProperty("customer_signed") private final JsonNode customerSigned;
-    /** 寄售调拨明细_业务签收量；外部字段customer_signed_qty。 */
-    @JsonProperty("customer_signed_qty") private final BigDecimal customerSignedQty;
-    /** 寄售调拨明细_签收差异原因编号；外部字段return_reason_code。 */
-    @JsonProperty("return_reason_code") private final JsonNode returnReasonCode;
-    /** 寄售调拨明细_签收差异原因名称；外部字段return_reason_name。 */
-    @JsonProperty("return_reason_name") private final JsonNode returnReasonName;
-    /** 寄售调拨明细_退回单号；外部字段consign_transfer_out_d_consign_transfer_in_id_doc_no。 */
-    @JsonProperty("consign_transfer_out_d_consign_transfer_in_id_doc_no") private final JsonNode consignTransferOutDConsignTransferInIdDocNo;
-    /** 需签收；外部字段sign_required。 */
-    @JsonProperty("sign_required") private final Boolean signRequired;
-    /** 运输方式编号；外部字段delivery_term_code。 */
-    @JsonProperty("delivery_term_code") private final JsonNode deliveryTermCode;
-    /** 运输方式描述；外部字段delivery_term_description。 */
-    @JsonProperty("delivery_term_description") private final JsonNode deliveryTermDescription;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 销售域编号；外部字段sales_center_no。 */
     @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
     /** 收货客户编号；外部字段receipt_customer_no。 */
@@ -240,106 +84,28 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
         plantName = value("plant_name");
         salesCenterName = value("sales_center_name");
         docTypeNo = value("doc_type_no");
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         docNo = value("doc_no");
         limitWarehouseName = value("limit_warehouse_name");
-        transferDate = value("transfer_date");
+        transferDate = text("transfer_date");
         receiptCustomerShortname = value("receipt_customer_shortname");
         receiptAddress = value("receipt_address");
         approveStatus = value("approve_status");
         receiverName = value("receiver_name");
         departmentName = value("department_name");
         employeeName = value("employee_name");
-        sequencenumber = integer("sequencenumber");
-        itemType = value("item_type");
-        itemDescription = value("item_description");
-        itemSpecification = value("item_specification");
-        itemFeatureCode = value("item_feature_code");
-        consignTransferOutDItemFeatureIdItemSpecification = value("consign_transfer_out_d_item_feature_id_item_specification");
-        itemCode = value("item_code");
-        drawingNo = value("drawing_no");
-        binCode = value("bin_code");
-        binName = value("bin_name");
-        warehouseCode = value("warehouse_code");
-        consignTransferOutDWarehouseIdWarehouseName = value("consign_transfer_out_d_warehouse_id_warehouse_name");
-        effectiveDate = value("effective_date");
-        ineffectiveDate = value("ineffective_date");
-        lotCode = value("lot_code");
-        lotDescription = value("lot_description");
-        businessQty = decimal("business_qty");
-        priceQty = decimal("price_qty");
-        unitCode = value("unit_code");
-        unitName = value("unit_name");
-        description = value("description");
-        packingCode = value("packing_code");
-        consignTransferOutDPriceUnitIdUnitCode = value("consign_transfer_out_d_price_unit_id_unit_code");
-        consignTransferOutDPriceUnitIdUnitName = value("consign_transfer_out_d_price_unit_id_unit_name");
-        discountRate = decimal("discount_rate");
-        price = decimal("price");
-        amount = decimal("amount");
-        discountAmt = decimal("discount_amt");
-        discountedPrice = decimal("discounted_price");
-        taxRate = decimal("tax_rate");
-        taxCode = value("tax_code");
-        taxName = value("tax_name");
-        amtUnincludeTaxBc = decimal("amt_uninclude_tax_bc");
-        amtUnincludeTaxOc = decimal("amt_uninclude_tax_oc");
-        taxBc = decimal("tax_bc");
-        taxOc = decimal("tax_oc");
-        packingQty = value("packing_qty");
-        rtk = value("rtk");
-        sourceIdDocNo = value("source_id_doc_no");
-        sourceIdSequencenumber = integer("source_id_sequencenumber");
-        sourceIdSubsequencenumber = integer("source_id_subsequencenumber");
-        sourceIdCustomerNo = value("source_id_customer_no");
-        customerItemCode = value("customer_item_code");
-        customerItemName = value("customer_item_name");
-        customerItemSpecification = value("customer_item_specification");
-        inventoryQty = decimal("inventory_qty");
-        secondQty = decimal("second_qty");
-        consignTransferOutDItemIdSecondUnitIdUnitCode = value("consign_transfer_out_d_item_id_second_unit_id_unit_code");
-        consignTransferOutDItemIdSecondUnitIdUnitName = value("consign_transfer_out_d_item_id_second_unit_id_unit_name");
-        consignTransferOutDItemIdStockUnitIdUnitCode = value("consign_transfer_out_d_item_id_stock_unit_id_unit_code");
-        consignTransferOutDItemIdStockUnitIdUnitName = value("consign_transfer_out_d_item_id_stock_unit_id_unit_name");
-        bcCheckStatus = value("bc_check_status");
-        pieces = integer("pieces");
-        remark = value("remark");
-        projectCode = value("project_code");
-        projectName = value("project_name");
-        customerSigned = value("customer_signed");
-        customerSignedQty = decimal("customer_signed_qty");
-        returnReasonCode = value("return_reason_code");
-        returnReasonName = value("return_reason_name");
-        consignTransferOutDConsignTransferInIdDocNo = value("consign_transfer_out_d_consign_transfer_in_id_doc_no");
-        signRequired = bool("sign_required");
-        deliveryTermCode = value("delivery_term_code");
-        deliveryTermDescription = value("delivery_term_description");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         salesCenterNo = value("sales_center_no");
         receiptCustomerNo = value("receipt_customer_no");
         limitWarehouseNo = value("limit_warehouse_no");
@@ -366,7 +132,7 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocNo() { return docNo.deepCopy(); }
@@ -375,7 +141,7 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     public JsonNode getLimitWarehouseName() { return limitWarehouseName.deepCopy(); }
 
     /** 读取调拨日期（transfer_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferDate() { return transferDate.deepCopy(); }
+    public String getTransferDate() { return transferDate; }
 
     /** 读取收货客户简称（receipt_customer_shortname）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReceiptCustomerShortname() { return receiptCustomerShortname.deepCopy(); }
@@ -395,240 +161,6 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     /** 读取员工名称（employee_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
 
-    /** 读取寄售调拨明细_序号（sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber() { return sequencenumber; }
-
-    /** 读取寄售调拨明细_商品类型（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
-
-    /** 读取寄售调拨明细_品名（item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDescription() { return itemDescription.deepCopy(); }
-
-    /** 读取寄售调拨明细_规格（item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecification() { return itemSpecification.deepCopy(); }
-
-    /** 读取寄售调拨明细_特征码（item_feature_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureCode() { return itemFeatureCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_特征码规格（consign_transfer_out_d_item_feature_id_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDItemFeatureIdItemSpecification() { return consignTransferOutDItemFeatureIdItemSpecification.deepCopy(); }
-
-    /** 读取寄售调拨明细_品号（item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemCode() { return itemCode.deepCopy(); }
-
-    /** 读取单身图号（drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNo() { return drawingNo.deepCopy(); }
-
-    /** 读取寄售调拨明细_库位编号（bin_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBinCode() { return binCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_库位名称（bin_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBinName() { return binName.deepCopy(); }
-
-    /** 读取寄售调拨明细_仓库编号（warehouse_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseCode() { return warehouseCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_仓库名称（consign_transfer_out_d_warehouse_id_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDWarehouseIdWarehouseName() { return consignTransferOutDWarehouseIdWarehouseName.deepCopy(); }
-
-    /** 读取寄售调拨明细_生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
-
-    /** 读取寄售调拨明细_有效截止日期（ineffective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIneffectiveDate() { return ineffectiveDate.deepCopy(); }
-
-    /** 读取寄售调拨明细_批号（lot_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotCode() { return lotCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
-
-    /** 读取寄售调拨明细_业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBusinessQty() { return businessQty; }
-
-    /** 读取寄售调拨明细_计价数量（price_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPriceQty() { return priceQty; }
-
-    /** 读取寄售调拨明细_业务单位编号（unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCode() { return unitCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_业务单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取寄售调拨明细_包装方式（description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDescription() { return description.deepCopy(); }
-
-    /** 读取寄售调拨明细_包装方式编号（packing_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingCode() { return packingCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_计价单位编号（consign_transfer_out_d_price_unit_id_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDPriceUnitIdUnitCode() { return consignTransferOutDPriceUnitIdUnitCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_计价单位名称（consign_transfer_out_d_price_unit_id_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDPriceUnitIdUnitName() { return consignTransferOutDPriceUnitIdUnitName.deepCopy(); }
-
-    /** 读取寄售调拨明细_折扣率（discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountRate() { return discountRate; }
-
-    /** 读取寄售调拨明细_单价（price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPrice() { return price; }
-
-    /** 读取寄售调拨明细_金额（amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAmount() { return amount; }
-
-    /** 读取寄售调拨明细_折扣额（discount_amt）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountAmt() { return discountAmt; }
-
-    /** 读取寄售调拨明细_折扣后单价（discounted_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountedPrice() { return discountedPrice; }
-
-    /** 读取寄售调拨明细_税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxRate() { return taxRate; }
-
-    /** 读取寄售调拨明细_税种编号（tax_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxCode() { return taxCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
-
-    /** 读取寄售调拨明细_本币未税金额（amt_uninclude_tax_bc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAmtUnincludeTaxBc() { return amtUnincludeTaxBc; }
-
-    /** 读取寄售调拨明细_原币未税金额（amt_uninclude_tax_oc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAmtUnincludeTaxOc() { return amtUnincludeTaxOc; }
-
-    /** 读取寄售调拨明细_本币税额（tax_bc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxBc() { return taxBc; }
-
-    /** 读取寄售调拨明细_原币税额（tax_oc）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxOc() { return taxOc; }
-
-    /** 读取寄售调拨明细_包装方式描述（packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingQty() { return packingQty.deepCopy(); }
-
-    /** 读取寄售调拨明细_来源单据（rtk）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRtk() { return rtk.deepCopy(); }
-
-    /** 读取单身来源单号（source_id_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdDocNo() { return sourceIdDocNo.deepCopy(); }
-
-    /** 读取单身来源序号（source_id_sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSourceIdSequencenumber() { return sourceIdSequencenumber; }
-
-    /** 读取单身来源次序号（source_id_subsequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSourceIdSubsequencenumber() { return sourceIdSubsequencenumber; }
-
-    /** 读取单身客户单号（source_id_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceIdCustomerNo() { return sourceIdCustomerNo.deepCopy(); }
-
-    /** 读取寄售调拨明细_客户品号（customer_item_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemCode() { return customerItemCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_客户品名（customer_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemName() { return customerItemName.deepCopy(); }
-
-    /** 读取寄售调拨明细_客户规格（customer_item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemSpecification() { return customerItemSpecification.deepCopy(); }
-
-    /** 读取寄售调拨明细_库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryQty() { return inventoryQty; }
-
-    /** 读取寄售调拨明细_第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取寄售调拨明细_第二单位编号（consign_transfer_out_d_item_id_second_unit_id_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDItemIdSecondUnitIdUnitCode() { return consignTransferOutDItemIdSecondUnitIdUnitCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_第二单位名称（consign_transfer_out_d_item_id_second_unit_id_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDItemIdSecondUnitIdUnitName() { return consignTransferOutDItemIdSecondUnitIdUnitName.deepCopy(); }
-
-    /** 读取寄售调拨明细_库存单位编号（consign_transfer_out_d_item_id_stock_unit_id_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDItemIdStockUnitIdUnitCode() { return consignTransferOutDItemIdStockUnitIdUnitCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_库存单位名称（consign_transfer_out_d_item_id_stock_unit_id_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDItemIdStockUnitIdUnitName() { return consignTransferOutDItemIdStockUnitIdUnitName.deepCopy(); }
-
-    /** 读取寄售调拨明细_检核码（bc_check_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBcCheckStatus() { return bcCheckStatus.deepCopy(); }
-
-    /** 读取寄售调拨明细_件数（pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPieces() { return pieces; }
-
-    /** 读取寄售调拨明细_备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取寄售调拨明细_项目编号（project_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectCode() { return projectCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
-
-    /** 读取寄售调拨明细_签收状态（customer_signed）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerSigned() { return customerSigned.deepCopy(); }
-
-    /** 读取寄售调拨明细_业务签收量（customer_signed_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCustomerSignedQty() { return customerSignedQty; }
-
-    /** 读取寄售调拨明细_签收差异原因编号（return_reason_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReturnReasonCode() { return returnReasonCode.deepCopy(); }
-
-    /** 读取寄售调拨明细_签收差异原因名称（return_reason_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReturnReasonName() { return returnReasonName.deepCopy(); }
-
-    /** 读取寄售调拨明细_退回单号（consign_transfer_out_d_consign_transfer_in_id_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignTransferOutDConsignTransferInIdDocNo() { return consignTransferOutDConsignTransferInIdDocNo.deepCopy(); }
-
-    /** 读取需签收（sign_required）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getSignRequired() { return signRequired; }
-
-    /** 读取运输方式编号（delivery_term_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryTermCode() { return deliveryTermCode.deepCopy(); }
-
-    /** 读取运输方式描述（delivery_term_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryTermDescription() { return deliveryTermDescription.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -636,7 +168,7 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -645,7 +177,7 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -654,7 +186,7 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -663,7 +195,7 @@ public final class ConsignTransferOutQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }

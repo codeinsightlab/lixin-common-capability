@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cst.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cst.*;
-import com.lixin.capability.digiwin.e10.contract.cst.*;
 
 /** OAPI_CST_ADMIN_UNIT_STDRATE服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CST", type = "OAPI_CST_ADMIN_UNIT_STDRATE")
@@ -27,21 +29,37 @@ public final class AdminUnitStdrateGateway extends E10Gateway {
     }
 
     /** 读取维护部门标准费率。分组OAPI_CST；类型OAPI_CST_ADMIN_UNIT_STDRATE；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CST", type = "OAPI_CST_ADMIN_UNIT_STDRATE", operation = "Read",
             serviceName = "e10.oapi.admin.unit.stdrate.details.data.read.get", description = "读取维护部门标准费率")
-    public E10OperationBusinessResponse<AdminUnitStdrateContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.admin.unit.stdrate.details.data.read.get", request, AdminUnitStdrateContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<AdminUnitStdrateReadResponseData> read(AdminUnitStdrateReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取维护部门标准费率。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CST", type = "OAPI_CST_ADMIN_UNIT_STDRATE", operation = "Read",
+            serviceName = "e10.oapi.admin.unit.stdrate.details.data.read.get", description = "读取维护部门标准费率")
+    public E10OperationBusinessResponse<AdminUnitStdrateReadResponseData> read(List<AdminUnitStdrateReadRequest> requests) {
+        return executeExchange("e10.oapi.admin.unit.stdrate.details.data.read.get", "Read_0001", "data_keys",
+                AdminUnitStdrateReadRequest.class, requests, AdminUnitStdrateReadResponseData::from);
     }
 
     /** 删除维护部门标准费率。分组OAPI_CST；类型OAPI_CST_ADMIN_UNIT_STDRATE；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CST", type = "OAPI_CST_ADMIN_UNIT_STDRATE", operation = "Delete",
             serviceName = "e10.oapi.admin.unit.stdrate.data.delete", description = "删除维护部门标准费率")
-    public E10OperationBusinessResponse<AdminUnitStdrateContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.admin.unit.stdrate.data.delete", request, AdminUnitStdrateContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<AdminUnitStdrateDeleteResponseData> delete(AdminUnitStdrateDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除维护部门标准费率。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CST", type = "OAPI_CST_ADMIN_UNIT_STDRATE", operation = "Delete",
+            serviceName = "e10.oapi.admin.unit.stdrate.data.delete", description = "删除维护部门标准费率")
+    public E10OperationBusinessResponse<AdminUnitStdrateDeleteResponseData> delete(List<AdminUnitStdrateDeleteRequest> requests) {
+        return executeExchange("e10.oapi.admin.unit.stdrate.data.delete", "Delete_0001", "data_keys",
+                AdminUnitStdrateDeleteRequest.class, requests, AdminUnitStdrateDeleteResponseData::from);
     }
 
 }

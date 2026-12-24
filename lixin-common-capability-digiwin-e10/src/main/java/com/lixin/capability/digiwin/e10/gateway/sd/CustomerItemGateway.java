@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_CUSTOMER_ITEM服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM")
@@ -27,48 +29,88 @@ public final class CustomerItemGateway extends E10Gateway {
     }
 
     /** 创建客户品号。分组OAPI_SD；类型OAPI_SD_CUSTOMER_ITEM；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Create",
             serviceName = "e10.oapi.customer.item.data.create", description = "创建客户品号")
-    public E10OperationBusinessResponse<CustomerItemContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.customer.item.data.create", request, CustomerItemContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<CustomerItemCreateResponseData> create(CustomerItemCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建客户品号。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Create",
+            serviceName = "e10.oapi.customer.item.data.create", description = "创建客户品号")
+    public E10OperationBusinessResponse<CustomerItemCreateResponseData> create(List<CustomerItemCreateRequest> requests) {
+        return executeExchange("e10.oapi.customer.item.data.create", "Create_0001", "datas",
+                CustomerItemCreateRequest.class, requests, CustomerItemCreateResponseData::from);
     }
 
     /** 更新客户品号。分组OAPI_SD；类型OAPI_SD_CUSTOMER_ITEM；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Update",
             serviceName = "e10.oapi.customer.item.data.update", description = "更新客户品号")
-    public E10OperationBusinessResponse<CustomerItemContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.customer.item.data.update", request, CustomerItemContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<CustomerItemUpdateResponseData> update(CustomerItemUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新客户品号。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Update",
+            serviceName = "e10.oapi.customer.item.data.update", description = "更新客户品号")
+    public E10OperationBusinessResponse<CustomerItemUpdateResponseData> update(List<CustomerItemUpdateRequest> requests) {
+        return executeExchange("e10.oapi.customer.item.data.update", "Update_0001", "datas",
+                CustomerItemUpdateRequest.class, requests, CustomerItemUpdateResponseData::from);
     }
 
     /** 生效客户品号。分组OAPI_SD；类型OAPI_SD_CUSTOMER_ITEM；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Available",
             serviceName = "e10.oapi.customer.item.data.available", description = "生效客户品号")
-    public E10OperationBusinessResponse<CustomerItemContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.customer.item.data.available", request, CustomerItemContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<CustomerItemAvailableResponseData> available(CustomerItemAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效客户品号。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Available",
+            serviceName = "e10.oapi.customer.item.data.available", description = "生效客户品号")
+    public E10OperationBusinessResponse<CustomerItemAvailableResponseData> available(List<CustomerItemAvailableRequest> requests) {
+        return executeExchange("e10.oapi.customer.item.data.available", "Available_0001", "data_keys",
+                CustomerItemAvailableRequest.class, requests, CustomerItemAvailableResponseData::from);
     }
 
     /** 失效客户品号。分组OAPI_SD；类型OAPI_SD_CUSTOMER_ITEM；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "UnAvailable",
             serviceName = "e10.oapi.customer.item.data.unavailable", description = "失效客户品号")
-    public E10OperationBusinessResponse<CustomerItemContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.customer.item.data.unavailable", request, CustomerItemContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<CustomerItemUnAvailableResponseData> unAvailable(CustomerItemUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效客户品号。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "UnAvailable",
+            serviceName = "e10.oapi.customer.item.data.unavailable", description = "失效客户品号")
+    public E10OperationBusinessResponse<CustomerItemUnAvailableResponseData> unAvailable(List<CustomerItemUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.customer.item.data.unavailable", "UnAvailable_0001", "data_keys",
+                CustomerItemUnAvailableRequest.class, requests, CustomerItemUnAvailableResponseData::from);
     }
 
     /** 删除客户品号。分组OAPI_SD；类型OAPI_SD_CUSTOMER_ITEM；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Delete",
             serviceName = "e10.oapi.customer.item.data.delete", description = "删除客户品号")
-    public E10OperationBusinessResponse<CustomerItemContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.customer.item.data.delete", request, CustomerItemContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<CustomerItemDeleteResponseData> delete(CustomerItemDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除客户品号。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_CUSTOMER_ITEM", operation = "Delete",
+            serviceName = "e10.oapi.customer.item.data.delete", description = "删除客户品号")
+    public E10OperationBusinessResponse<CustomerItemDeleteResponseData> delete(List<CustomerItemDeleteRequest> requests) {
+        return executeExchange("e10.oapi.customer.item.data.delete", "Delete_0001", "data_keys",
+                CustomerItemDeleteRequest.class, requests, CustomerItemDeleteResponseData::from);
     }
 
 }

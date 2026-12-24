@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_SALES_ORDER_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_SALES_ORDER_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesOrderDocQueryRow extends E10ObservedRecord {
@@ -15,16 +15,14 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("om_region_id") private final JsonNode omRegionId;
     /** 销售域名称；外部字段sales_center_name。 */
     @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
-    /** 单据性质；外部字段doc_category。 */
-    @JsonProperty("doc_category") private final JsonNode docCategory;
     /** 单据类型；外部字段doc_type_name。 */
     @JsonProperty("doc_type_name") private final JsonNode docTypeName;
     /** 单号；外部字段so_no。 */
     @JsonProperty("so_no") private final JsonNode soNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 订单日期；外部字段order_date。 */
-    @JsonProperty("order_date") private final JsonNode orderDate;
+    @JsonProperty("order_date") private final String orderDate;
     /** 客户编号；外部字段customer_no。 */
     @JsonProperty("customer_no") private final JsonNode customerNo;
     /** 客户简称；外部字段customer_name。 */
@@ -51,10 +49,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("customer_contact_person_name") private final JsonNode customerContactPersonName;
     /** 客户单号；外部字段customer_doc_no。 */
     @JsonProperty("customer_doc_no") private final JsonNode customerDocNo;
-    /** 订金；外部字段deposit。 */
-    @JsonProperty("deposit") private final BigDecimal deposit;
-    /** 订金比率；外部字段deposit_rate。 */
-    @JsonProperty("deposit_rate") private final BigDecimal depositRate;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 分期源单；外部字段instalment_source。 */
@@ -71,12 +65,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("allow_batch_delivery") private final Boolean allowBatchDelivery;
     /** 件数；外部字段number_of_pieces。 */
     @JsonProperty("number_of_pieces") private final BigInteger numberOfPieces;
-    /** 预结算无税金额；外部字段plan_settlement_trans_curr_not_tax_amount。 */
-    @JsonProperty("plan_settlement_trans_curr_not_tax_amount") private final BigDecimal planSettlementTransCurrNotTaxAmount;
-    /** 预结算税额；外部字段plan_settlement_trans_curr_tax。 */
-    @JsonProperty("plan_settlement_trans_curr_tax") private final BigDecimal planSettlementTransCurrTax;
-    /** 打印次数；外部字段print_times。 */
-    @JsonProperty("print_times") private final BigInteger printTimes;
     /** 备注-业务；外部字段business_remark。 */
     @JsonProperty("business_remark") private final JsonNode businessRemark;
     /** 备注-物流；外部字段logistics_remark。 */
@@ -121,222 +109,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("sales_department_no") private final JsonNode salesDepartmentNo;
     /** 业务员编号；外部字段salesman_no。 */
     @JsonProperty("salesman_no") private final JsonNode salesmanNo;
-    /** 订单明细_序号；外部字段so_seq。 */
-    @JsonProperty("so_seq") private final BigInteger soSeq;
-    /** 订单明细_商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
-    /** 订单明细_工程码；外部字段engineering_code。 */
-    @JsonProperty("engineering_code") private final JsonNode engineeringCode;
-    /** 订单明细_品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
-    /** 订单明细_品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
-    /** 订单明细_规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
-    /** 订单明细_特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 订单明细_特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 订单明细_图号；外部字段drawing_no。 */
-    @JsonProperty("drawing_no") private final JsonNode drawingNo;
-    /** 订单明细_业务数量；外部字段business_qty。 */
-    @JsonProperty("business_qty") private final BigDecimal businessQty;
-    /** 订单明细_业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
-    /** 订单明细_业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
-    /** 订单明细_计价数量；外部字段valuation_qty。 */
-    @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
-    /** 订单明细_计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
-    /** 订单明细_计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
-    /** 订单明细_包装方式编号；外部字段packing_method。 */
-    @JsonProperty("packing_method") private final JsonNode packingMethod;
-    /** 订单明细_包装数量描述；外部字段packing_qty。 */
-    @JsonProperty("packing_qty") private final JsonNode packingQty;
-    /** 订单明细_预交货日；外部字段plan_delivery_date。 */
-    @JsonProperty("plan_delivery_date") private final JsonNode planDeliveryDate;
-    /** 订单明细_单价；外部字段price。 */
-    @JsonProperty("price") private final BigDecimal price;
-    /** 订单明细_折扣率；外部字段discount_rate。 */
-    @JsonProperty("discount_rate") private final BigDecimal discountRate;
-    /** 订单明细_折扣后单价；外部字段discount_price。 */
-    @JsonProperty("discount_price") private final BigDecimal discountPrice;
-    /** 订单明细_金额；外部字段amount。 */
-    @JsonProperty("amount") private final BigDecimal amount;
-    /** 订单明细_折扣额；外部字段discount_amount。 */
-    @JsonProperty("discount_amount") private final BigDecimal discountAmount;
-    /** 订单明细_税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
-    /** 订单明细_税率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final BigDecimal taxRate;
-    /** 订单明细_客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
-    /** 订单明细_客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private final JsonNode customerItemName;
-    /** 订单明细_客户规格；外部字段customer_item_spec。 */
-    @JsonProperty("customer_item_spec") private final JsonNode customerItemSpec;
-    /** 订单明细_结算状态；外部字段settlement_status。 */
-    @JsonProperty("settlement_status") private final JsonNode settlementStatus;
-    /** 订单明细_零组件配送；外部字段kit_distribute。 */
-    @JsonProperty("kit_distribute") private final Boolean kitDistribute;
-    /** 订单明细_件数；外部字段sales_order_detail_number_of_pieces。 */
-    @JsonProperty("sales_order_detail_number_of_pieces") private final BigInteger salesOrderDetailNumberOfPieces;
-    /** 订单明细_备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
-    /** 订单明细_项目编号；外部字段sales_order_detail_project_no。 */
-    @JsonProperty("sales_order_detail_project_no") private final JsonNode salesOrderDetailProjectNo;
-    /** 订单明细_已冲减计价数量；外部字段offset_valuation_qty。 */
-    @JsonProperty("offset_valuation_qty") private final BigDecimal offsetValuationQty;
-    /** 订单明细_预结算计价数量；外部字段plan_settlement_valuation_qty。 */
-    @JsonProperty("plan_settlement_valuation_qty") private final BigDecimal planSettlementValuationQty;
-    /** 订单明细_预结算无税金额；外部字段sales_order_detail_plan_settlement_trans_curr_not_tax_amount。 */
-    @JsonProperty("sales_order_detail_plan_settlement_trans_curr_not_tax_amount") private final BigDecimal salesOrderDetailPlanSettlementTransCurrNotTaxAmount;
-    /** 订单明细_预结算税额；外部字段sales_order_detail_plan_settlement_trans_curr_tax。 */
-    @JsonProperty("sales_order_detail_plan_settlement_trans_curr_tax") private final BigDecimal salesOrderDetailPlanSettlementTransCurrTax;
-    /** 订单明细_已结算无税金额；外部字段settlement_trans_curr_not_tax_amount。 */
-    @JsonProperty("settlement_trans_curr_not_tax_amount") private final BigDecimal settlementTransCurrNotTaxAmount;
-    /** 订单明细_已结算计价数量；外部字段settlement_valuation_qty。 */
-    @JsonProperty("settlement_valuation_qty") private final BigDecimal settlementValuationQty;
-    /** 订单明细_已结算税额；外部字段settlement_trans_curr_tax。 */
-    @JsonProperty("settlement_trans_curr_tax") private final BigDecimal settlementTransCurrTax;
-    /** 订单明细_需结算已出库计价数量；外部字段settlement_stock_out_valuation_qty。 */
-    @JsonProperty("settlement_stock_out_valuation_qty") private final BigDecimal settlementStockOutValuationQty;
-    /** 发货计划_次序号；外部字段so_sub_seq。 */
-    @JsonProperty("so_sub_seq") private final BigInteger soSubSeq;
-    /** 发货计划_业务数量；外部字段sales_order_delivery_info_business_qty。 */
-    @JsonProperty("sales_order_delivery_info_business_qty") private final BigDecimal salesOrderDeliveryInfoBusinessQty;
-    /** 发货计划_计价数量；外部字段sales_order_delivery_info_valuation_qty。 */
-    @JsonProperty("sales_order_delivery_info_valuation_qty") private final BigDecimal salesOrderDeliveryInfoValuationQty;
-    /** 发货计划_包装数量描述；外部字段sales_order_delivery_info_packing_qty。 */
-    @JsonProperty("sales_order_delivery_info_packing_qty") private final JsonNode salesOrderDeliveryInfoPackingQty;
-    /** 发货计划_供货类型；外部字段delivery_type。 */
-    @JsonProperty("delivery_type") private final JsonNode deliveryType;
-    /** 发货计划_直运；外部字段direct_delivery。 */
-    @JsonProperty("direct_delivery") private final Boolean directDelivery;
-    /** 发货计划_采购结算公司编号；外部字段purchase_settlement_company_no。 */
-    @JsonProperty("purchase_settlement_company_no") private final JsonNode purchaseSettlementCompanyNo;
-    /** 发货计划_采购结算公司名称；外部字段purchase_settlement_company_name。 */
-    @JsonProperty("purchase_settlement_company_name") private final JsonNode purchaseSettlementCompanyName;
-    /** 发货计划_发货工厂/储运编号；外部字段delivery_plant_no。 */
-    @JsonProperty("delivery_plant_no") private final JsonNode deliveryPlantNo;
-    /** 发货计划_发货工厂/储运名称；外部字段delivery_plant_name。 */
-    @JsonProperty("delivery_plant_name") private final JsonNode deliveryPlantName;
-    /** 发货计划_仓库编号；外部字段delivery_warehouse_no。 */
-    @JsonProperty("delivery_warehouse_no") private final JsonNode deliveryWarehouseNo;
-    /** 发货计划_仓库；外部字段delivery_warehouse_name。 */
-    @JsonProperty("delivery_warehouse_name") private final JsonNode deliveryWarehouseName;
-    /** 发货计划_协同关系编号；外部字段sales_order_delivery_sales_teamwork_no。 */
-    @JsonProperty("sales_order_delivery_sales_teamwork_no") private final JsonNode salesOrderDeliverySalesTeamworkNo;
-    /** 发货计划_协同关系名称；外部字段sales_order_delivery_sales_teamwork_name。 */
-    @JsonProperty("sales_order_delivery_sales_teamwork_name") private final JsonNode salesOrderDeliverySalesTeamworkName;
-    /** 发货计划_零组件接收仓库编号；外部字段kit_stock_in_warehouse_no。 */
-    @JsonProperty("kit_stock_in_warehouse_no") private final JsonNode kitStockInWarehouseNo;
-    /** 发货计划_零组件接收仓库；外部字段kit_stock_in_warehouse_name。 */
-    @JsonProperty("kit_stock_in_warehouse_name") private final JsonNode kitStockInWarehouseName;
-    /** 发货计划_库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
-    /** 发货计划_库位说明；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
-    /** 发货计划_采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
-    /** 发货计划_采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
-    /** 发货计划_预发货日；外部字段plan_ship_date。 */
-    @JsonProperty("plan_ship_date") private final JsonNode planShipDate;
-    /** 发货计划_收货客户编号；外部字段sales_order_delivery_info_receipt_customer_no。 */
-    @JsonProperty("sales_order_delivery_info_receipt_customer_no") private final JsonNode salesOrderDeliveryInfoReceiptCustomerNo;
-    /** 发货计划_收货客户名称；外部字段sales_order_delivery_info_receipt_customer_name。 */
-    @JsonProperty("sales_order_delivery_info_receipt_customer_name") private final JsonNode salesOrderDeliveryInfoReceiptCustomerName;
-    /** 发货计划_收货地址；外部字段sales_order_delivery_receipt_address。 */
-    @JsonProperty("sales_order_delivery_receipt_address") private final JsonNode salesOrderDeliveryReceiptAddress;
-    /** 发货计划_收货联系人；外部字段sales_order_delivery_receipt_contact_person_name。 */
-    @JsonProperty("sales_order_delivery_receipt_contact_person_name") private final JsonNode salesOrderDeliveryReceiptContactPersonName;
-    /** 发货计划_预交货日；外部字段sales_order_delivery_info_plan_delivery_date。 */
-    @JsonProperty("sales_order_delivery_info_plan_delivery_date") private final JsonNode salesOrderDeliveryInfoPlanDeliveryDate;
-    /** 发货计划_运输方式编号；外部字段sales_order_delivery_info_delivery_term_no。 */
-    @JsonProperty("sales_order_delivery_info_delivery_term_no") private final JsonNode salesOrderDeliveryInfoDeliveryTermNo;
-    /** 发货计划_运输方式；外部字段sales_order_delivery_info_delivery_term_description。 */
-    @JsonProperty("sales_order_delivery_info_delivery_term_description") private final JsonNode salesOrderDeliveryInfoDeliveryTermDescription;
-    /** 发货计划_件数；外部字段sales_order_delivery_info_number_of_pieces。 */
-    @JsonProperty("sales_order_delivery_info_number_of_pieces") private final BigInteger salesOrderDeliveryInfoNumberOfPieces;
-    /** 发货计划_计划状态；外部字段plan_status。 */
-    @JsonProperty("plan_status") private final JsonNode planStatus;
-    /** 发货计划_独立需求；外部字段is_independent_demand。 */
-    @JsonProperty("is_independent_demand") private final Boolean isIndependentDemand;
-    /** 发货计划_结束码；外部字段sales_order_delivery_close_code。 */
-    @JsonProperty("sales_order_delivery_close_code") private final JsonNode salesOrderDeliveryCloseCode;
-    /** 发货计划_已交业务数量；外部字段delivery_business_qty。 */
-    @JsonProperty("delivery_business_qty") private final BigDecimal deliveryBusinessQty;
-    /** 发货计划_已交计价数量；外部字段delivery_valuation_qty。 */
-    @JsonProperty("delivery_valuation_qty") private final BigDecimal deliveryValuationQty;
-    /** 发货计划_已配送业务数量；外部字段distribute_business_qty。 */
-    @JsonProperty("distribute_business_qty") private final BigDecimal distributeBusinessQty;
-    /** 发货计划_已转采业务数量；外部字段purchase_business_qty。 */
-    @JsonProperty("purchase_business_qty") private final BigDecimal purchaseBusinessQty;
-    /** 发货计划_已转采计价数量；外部字段purchased_valuation_qty。 */
-    @JsonProperty("purchased_valuation_qty") private final BigDecimal purchasedValuationQty;
-    /** 发货计划_已保留业务数量；外部字段reserve_business_qty。 */
-    @JsonProperty("reserve_business_qty") private final BigDecimal reserveBusinessQty;
-    /** 发货计划_转采码；外部字段transfer_purchase_close_code。 */
-    @JsonProperty("transfer_purchase_close_code") private final JsonNode transferPurchaseCloseCode;
-    /** 发货计划_预计付款日；外部字段plan_payment_date。 */
-    @JsonProperty("plan_payment_date") private final JsonNode planPaymentDate;
-    /** 发货计划_库存单位数量；外部字段sales_order_delivery_info_inventory_qty。 */
-    @JsonProperty("sales_order_delivery_info_inventory_qty") private final BigDecimal salesOrderDeliveryInfoInventoryQty;
-    /** 发货计划_备注；外部字段sales_order_delivery_info_remark。 */
-    @JsonProperty("sales_order_delivery_info_remark") private final JsonNode salesOrderDeliveryInfoRemark;
-    /** 发货计划_第二数量；外部字段sales_order_delivery_info_second_qty。 */
-    @JsonProperty("sales_order_delivery_info_second_qty") private final BigDecimal salesOrderDeliveryInfoSecondQty;
-    /** 订金/分期明细_期号；外部字段instalment_seq。 */
-    @JsonProperty("instalment_seq") private final BigInteger instalmentSeq;
-    /** 订金/分期明细_类型；外部字段instalment_type。 */
-    @JsonProperty("instalment_type") private final JsonNode instalmentType;
-    /** 订金/分期明细_分期名称；外部字段instalment_stage_name。 */
-    @JsonProperty("instalment_stage_name") private final JsonNode instalmentStageName;
-    /** 订金/分期明细_比率；外部字段instalment_rate。 */
-    @JsonProperty("instalment_rate") private final BigDecimal instalmentRate;
-    /** 订金/分期明细_金额；外部字段instalment_trans_curr_amount。 */
-    @JsonProperty("instalment_trans_curr_amount") private final BigDecimal instalmentTransCurrAmount;
-    /** 订金/分期明细_执行日期；外部字段execute_date。 */
-    @JsonProperty("execute_date") private final JsonNode executeDate;
-    /** 订金/分期明细_原币预收金额；外部字段plan_receive_trans_curr_amount。 */
-    @JsonProperty("plan_receive_trans_curr_amount") private final BigDecimal planReceiveTransCurrAmount;
-    /** 订金/分期明细_原币已结算金额；外部字段settlement_trans_curr_amount。 */
-    @JsonProperty("settlement_trans_curr_amount") private final BigDecimal settlementTransCurrAmount;
-    /** 订金/分期明细_原币已核销金额；外部字段trans_curr_verification_amount。 */
-    @JsonProperty("trans_curr_verification_amount") private final BigDecimal transCurrVerificationAmount;
-    /** 订金/分期明细_原币未收余额；外部字段trans_curr_not_received_amount。 */
-    @JsonProperty("trans_curr_not_received_amount") private final BigDecimal transCurrNotReceivedAmount;
-    /** 订金/分期明细_基准日来源；外部字段payment_base_day_source。 */
-    @JsonProperty("payment_base_day_source") private final BigInteger paymentBaseDaySource;
-    /** 订金/分期明细_基准日；外部字段payment_base_date。 */
-    @JsonProperty("payment_base_date") private final JsonNode paymentBaseDate;
-    /** 订金/分期明细_付款条件编号；外部字段sales_order_instalment_payment_condition_no。 */
-    @JsonProperty("sales_order_instalment_payment_condition_no") private final JsonNode salesOrderInstalmentPaymentConditionNo;
-    /** 订金/分期明细_付款条件名称；外部字段sales_order_instalment_payment_condition_name。 */
-    @JsonProperty("sales_order_instalment_payment_condition_name") private final JsonNode salesOrderInstalmentPaymentConditionName;
-    /** 订金/分期明细_付款日；外部字段payment_date。 */
-    @JsonProperty("payment_date") private final JsonNode paymentDate;
-    /** 订金/分期明细_现金折扣方式；外部字段cash_discount_mode。 */
-    @JsonProperty("cash_discount_mode") private final BigInteger cashDiscountMode;
-    /** 订金/分期明细_现金折扣率1；外部字段cash_discount_rate1。 */
-    @JsonProperty("cash_discount_rate1") private final BigDecimal cashDiscountRate1;
-    /** 订金/分期明细_现金折扣到期日1；外部字段cash_discount_due_date1。 */
-    @JsonProperty("cash_discount_due_date1") private final JsonNode cashDiscountDueDate1;
-    /** 订金/分期明细_现金折扣率2；外部字段cash_discount_rate2。 */
-    @JsonProperty("cash_discount_rate2") private final BigDecimal cashDiscountRate2;
-    /** 订金/分期明细_现金折扣到期日2；外部字段cash_discount_due_date2。 */
-    @JsonProperty("cash_discount_due_date2") private final JsonNode cashDiscountDueDate2;
-    /** 订金/分期明细_现金折扣率3；外部字段cash_discount_rate3。 */
-    @JsonProperty("cash_discount_rate3") private final BigDecimal cashDiscountRate3;
-    /** 订金/分期明细_现金折扣到期日3；外部字段cash_discount_due_date3。 */
-    @JsonProperty("cash_discount_due_date3") private final JsonNode cashDiscountDueDate3;
-    /** 订金/分期明细_含税；外部字段sales_order_instalment_tax_included。 */
-    @JsonProperty("sales_order_instalment_tax_included") private final Boolean salesOrderInstalmentTaxIncluded;
-    /** 订金/分期明细_订金税率；外部字段sales_order_instalment_tax_rate。 */
-    @JsonProperty("sales_order_instalment_tax_rate") private final BigDecimal salesOrderInstalmentTaxRate;
     /** 整单协同；外部字段whole_teamwork。 */
     @JsonProperty("whole_teamwork") private final Boolean wholeTeamwork;
     /** 协同关系编号；外部字段sales_teamwork_no。 */
@@ -353,192 +125,26 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("last_customer_no") private final JsonNode lastCustomerNo;
     /** 结束码；外部字段close_code。 */
     @JsonProperty("close_code") private final JsonNode closeCode;
-    /** 订单明细_预测分类编号；外部字段forecast_category_doc_no。 */
-    @JsonProperty("forecast_category_doc_no") private final JsonNode forecastCategoryDocNo;
-    /** 订单明细_预测分类名称；外部字段forecast_category_doc_name。 */
-    @JsonProperty("forecast_category_doc_name") private final JsonNode forecastCategoryDocName;
     /** 限用项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private final JsonNode projectNo;
     /** 限用项目名称；外部字段project_name。 */
     @JsonProperty("project_name") private final JsonNode projectName;
-    /** 订单明细_群组品号；外部字段item_group_no。 */
-    @JsonProperty("item_group_no") private final JsonNode itemGroupNo;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 自定义字段0；外部字段sales_order_detail_udf001。 */
-    @JsonProperty("sales_order_detail_udf001") private final BigDecimal salesOrderDetailUdf001;
-    /** 自定义字段1；外部字段sales_order_detail_udf002。 */
-    @JsonProperty("sales_order_detail_udf002") private final BigDecimal salesOrderDetailUdf002;
-    /** 自定义字段2；外部字段sales_order_detail_udf003。 */
-    @JsonProperty("sales_order_detail_udf003") private final BigDecimal salesOrderDetailUdf003;
-    /** 自定义字段3；外部字段sales_order_detail_udf011。 */
-    @JsonProperty("sales_order_detail_udf011") private final BigDecimal salesOrderDetailUdf011;
-    /** 自定义字段4；外部字段sales_order_detail_udf012。 */
-    @JsonProperty("sales_order_detail_udf012") private final BigDecimal salesOrderDetailUdf012;
-    /** 自定义字段5；外部字段sales_order_detail_udf013。 */
-    @JsonProperty("sales_order_detail_udf013") private final BigDecimal salesOrderDetailUdf013;
-    /** 自定义字段6；外部字段sales_order_detail_udf021。 */
-    @JsonProperty("sales_order_detail_udf021") private final JsonNode salesOrderDetailUdf021;
-    /** 自定义字段7；外部字段sales_order_detail_udf022。 */
-    @JsonProperty("sales_order_detail_udf022") private final JsonNode salesOrderDetailUdf022;
-    /** 自定义字段8；外部字段sales_order_detail_udf023。 */
-    @JsonProperty("sales_order_detail_udf023") private final JsonNode salesOrderDetailUdf023;
-    /** 自定义字段9；外部字段sales_order_detail_udf024。 */
-    @JsonProperty("sales_order_detail_udf024") private final JsonNode salesOrderDetailUdf024;
-    /** 自定义字段10；外部字段sales_order_detail_udf025。 */
-    @JsonProperty("sales_order_detail_udf025") private final JsonNode salesOrderDetailUdf025;
-    /** 自定义字段11；外部字段sales_order_detail_udf026。 */
-    @JsonProperty("sales_order_detail_udf026") private final JsonNode salesOrderDetailUdf026;
-    /** 自定义字段12；外部字段sales_order_detail_udf041。 */
-    @JsonProperty("sales_order_detail_udf041") private final JsonNode salesOrderDetailUdf041;
-    /** 自定义字段13；外部字段sales_order_detail_udf042。 */
-    @JsonProperty("sales_order_detail_udf042") private final JsonNode salesOrderDetailUdf042;
-    /** 自定义字段0；外部字段sales_order_delivery_info_udf001。 */
-    @JsonProperty("sales_order_delivery_info_udf001") private final BigDecimal salesOrderDeliveryInfoUdf001;
-    /** 自定义字段1；外部字段sales_order_delivery_info_udf002。 */
-    @JsonProperty("sales_order_delivery_info_udf002") private final BigDecimal salesOrderDeliveryInfoUdf002;
-    /** 自定义字段2；外部字段sales_order_delivery_info_udf003。 */
-    @JsonProperty("sales_order_delivery_info_udf003") private final BigDecimal salesOrderDeliveryInfoUdf003;
-    /** 自定义字段3；外部字段sales_order_delivery_info_udf011。 */
-    @JsonProperty("sales_order_delivery_info_udf011") private final BigDecimal salesOrderDeliveryInfoUdf011;
-    /** 自定义字段4；外部字段sales_order_delivery_info_udf012。 */
-    @JsonProperty("sales_order_delivery_info_udf012") private final BigDecimal salesOrderDeliveryInfoUdf012;
-    /** 自定义字段5；外部字段sales_order_delivery_info_udf013。 */
-    @JsonProperty("sales_order_delivery_info_udf013") private final BigDecimal salesOrderDeliveryInfoUdf013;
-    /** 自定义字段6；外部字段sales_order_delivery_info_udf021。 */
-    @JsonProperty("sales_order_delivery_info_udf021") private final JsonNode salesOrderDeliveryInfoUdf021;
-    /** 自定义字段7；外部字段sales_order_delivery_info_udf022。 */
-    @JsonProperty("sales_order_delivery_info_udf022") private final JsonNode salesOrderDeliveryInfoUdf022;
-    /** 自定义字段8；外部字段sales_order_delivery_info_udf023。 */
-    @JsonProperty("sales_order_delivery_info_udf023") private final JsonNode salesOrderDeliveryInfoUdf023;
-    /** 自定义字段9；外部字段sales_order_delivery_info_udf024。 */
-    @JsonProperty("sales_order_delivery_info_udf024") private final JsonNode salesOrderDeliveryInfoUdf024;
-    /** 自定义字段10；外部字段sales_order_delivery_info_udf025。 */
-    @JsonProperty("sales_order_delivery_info_udf025") private final JsonNode salesOrderDeliveryInfoUdf025;
-    /** 自定义字段11；外部字段sales_order_delivery_info_udf026。 */
-    @JsonProperty("sales_order_delivery_info_udf026") private final JsonNode salesOrderDeliveryInfoUdf026;
-    /** 自定义字段12；外部字段sales_order_delivery_info_udf041。 */
-    @JsonProperty("sales_order_delivery_info_udf041") private final JsonNode salesOrderDeliveryInfoUdf041;
-    /** 自定义字段13；外部字段sales_order_delivery_info_udf042。 */
-    @JsonProperty("sales_order_delivery_info_udf042") private final JsonNode salesOrderDeliveryInfoUdf042;
-    /** 自定义字段0；外部字段sales_order_instalment_udf001。 */
-    @JsonProperty("sales_order_instalment_udf001") private final BigDecimal salesOrderInstalmentUdf001;
-    /** 自定义字段1；外部字段sales_order_instalment_udf002。 */
-    @JsonProperty("sales_order_instalment_udf002") private final BigDecimal salesOrderInstalmentUdf002;
-    /** 自定义字段2；外部字段sales_order_instalment_udf003。 */
-    @JsonProperty("sales_order_instalment_udf003") private final BigDecimal salesOrderInstalmentUdf003;
-    /** 自定义字段3；外部字段sales_order_instalment_udf011。 */
-    @JsonProperty("sales_order_instalment_udf011") private final BigDecimal salesOrderInstalmentUdf011;
-    /** 自定义字段4；外部字段sales_order_instalment_udf012。 */
-    @JsonProperty("sales_order_instalment_udf012") private final BigDecimal salesOrderInstalmentUdf012;
-    /** 自定义字段5；外部字段sales_order_instalment_udf013。 */
-    @JsonProperty("sales_order_instalment_udf013") private final BigDecimal salesOrderInstalmentUdf013;
-    /** 自定义字段6；外部字段sales_order_instalment_udf021。 */
-    @JsonProperty("sales_order_instalment_udf021") private final JsonNode salesOrderInstalmentUdf021;
-    /** 自定义字段7；外部字段sales_order_instalment_udf022。 */
-    @JsonProperty("sales_order_instalment_udf022") private final JsonNode salesOrderInstalmentUdf022;
-    /** 自定义字段8；外部字段sales_order_instalment_udf023。 */
-    @JsonProperty("sales_order_instalment_udf023") private final JsonNode salesOrderInstalmentUdf023;
-    /** 自定义字段9；外部字段sales_order_instalment_udf024。 */
-    @JsonProperty("sales_order_instalment_udf024") private final JsonNode salesOrderInstalmentUdf024;
-    /** 自定义字段10；外部字段sales_order_instalment_udf025。 */
-    @JsonProperty("sales_order_instalment_udf025") private final JsonNode salesOrderInstalmentUdf025;
-    /** 自定义字段11；外部字段sales_order_instalment_udf026。 */
-    @JsonProperty("sales_order_instalment_udf026") private final JsonNode salesOrderInstalmentUdf026;
-    /** 自定义字段12；外部字段sales_order_instalment_udf041。 */
-    @JsonProperty("sales_order_instalment_udf041") private final JsonNode salesOrderInstalmentUdf041;
-    /** 自定义字段13；外部字段sales_order_instalment_udf042。 */
-    @JsonProperty("sales_order_instalment_udf042") private final JsonNode salesOrderInstalmentUdf042;
     /** 单据类型；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
-    /** 库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
-    /** 第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final BigDecimal secondQty;
-    /** 大包装数量；外部字段big_package_qty。 */
-    @JsonProperty("big_package_qty") private final BigDecimal bigPackageQty;
-    /** 中包装数量；外部字段medium_package_qty。 */
-    @JsonProperty("medium_package_qty") private final BigDecimal mediumPackageQty;
-    /** 小包装数量；外部字段small_package_qty。 */
-    @JsonProperty("small_package_qty") private final BigDecimal smallPackageQty;
-    /** 最小包装数量；外部字段min_package_qty。 */
-    @JsonProperty("min_package_qty") private final BigDecimal minPackageQty;
-    /** 本币未税金额；外部字段sales_order_detail_local_curr_not_tax_amount。 */
-    @JsonProperty("sales_order_detail_local_curr_not_tax_amount") private final BigDecimal salesOrderDetailLocalCurrNotTaxAmount;
-    /** 原币未税金额；外部字段sales_order_detail_trans_curr_not_tax_amount。 */
-    @JsonProperty("sales_order_detail_trans_curr_not_tax_amount") private final BigDecimal salesOrderDetailTransCurrNotTaxAmount;
-    /** 本币税额；外部字段sales_order_detail_local_curr_tax。 */
-    @JsonProperty("sales_order_detail_local_curr_tax") private final BigDecimal salesOrderDetailLocalCurrTax;
-    /** 原币税额；外部字段sales_order_detail_trans_curr_tax。 */
-    @JsonProperty("sales_order_detail_trans_curr_tax") private final BigDecimal salesOrderDetailTransCurrTax;
-    /** 预结算业务数量；外部字段plan_settlement_business_qty。 */
-    @JsonProperty("plan_settlement_business_qty") private final BigDecimal planSettlementBusinessQty;
-    /** 已结算业务数量；外部字段settlement_business_qty。 */
-    @JsonProperty("settlement_business_qty") private final BigDecimal settlementBusinessQty;
-    /** 标准折扣率；外部字段standard_discount_rate。 */
-    @JsonProperty("standard_discount_rate") private final BigDecimal standardDiscountRate;
-    /** 标准单价；外部字段standard_price。 */
-    @JsonProperty("standard_price") private final BigDecimal standardPrice;
-    /** 毛重；外部字段gross_weight。 */
-    @JsonProperty("gross_weight") private final BigDecimal grossWeight;
-    /** 材积；外部字段volume。 */
-    @JsonProperty("volume") private final BigDecimal volume;
-    /** 已销货金额；外部字段sales_amount。 */
-    @JsonProperty("sales_amount") private final BigDecimal salesAmount;
-    /** 已销货本币未税金额；外部字段sales_local_curr_not_tax_amount。 */
-    @JsonProperty("sales_local_curr_not_tax_amount") private final BigDecimal salesLocalCurrNotTaxAmount;
-    /** 已销货原币未税金额；外部字段sales_trans_curr_not_tax_amount。 */
-    @JsonProperty("sales_trans_curr_not_tax_amount") private final BigDecimal salesTransCurrNotTaxAmount;
-    /** 已销货本币税额；外部字段sales_local_curr_tax。 */
-    @JsonProperty("sales_local_curr_tax") private final BigDecimal salesLocalCurrTax;
-    /** 已销货原币税额；外部字段sales_trans_curr_tax。 */
-    @JsonProperty("sales_trans_curr_tax") private final BigDecimal salesTransCurrTax;
-    /** 税种编号；外部字段sales_order_instalment_tax_no。 */
-    @JsonProperty("sales_order_instalment_tax_no") private final JsonNode salesOrderInstalmentTaxNo;
     /** 客户全称；外部字段customer_full_name。 */
     @JsonProperty("customer_full_name") private final JsonNode customerFullName;
-    /** 项目名称；外部字段sales_order_detail_project_name。 */
-    @JsonProperty("sales_order_detail_project_name") private final JsonNode salesOrderDetailProjectName;
-    /** 纳入计划；外部字段in_plan。 */
-    @JsonProperty("in_plan") private final Boolean inPlan;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
@@ -551,14 +157,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
-    /** 订单明细_来源单据；外部字段sales_order_detail_source_doc_type。 */
-    @JsonProperty("sales_order_detail_source_doc_type") private final JsonNode salesOrderDetailSourceDocType;
-    /** 订单明细_来源单号；外部字段sales_order_detail_source_doc_no。 */
-    @JsonProperty("sales_order_detail_source_doc_no") private final JsonNode salesOrderDetailSourceDocNo;
-    /** 订单明细_来源序号；外部字段sales_order_detail_source_doc_seq。 */
-    @JsonProperty("sales_order_detail_source_doc_seq") private final JsonNode salesOrderDetailSourceDocSeq;
-    /** 订单明细_来源次序号；外部字段sales_order_detail_source_doc_sub_seq。 */
-    @JsonProperty("sales_order_detail_source_doc_sub_seq") private final BigInteger salesOrderDetailSourceDocSubSeq;
     /** 价格条款编号；外部字段price_terms_no。 */
     @JsonProperty("price_terms_no") private final JsonNode priceTermsNo;
     /** 价格条款名称；外部字段price_terms_name。 */
@@ -575,18 +173,15 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     @JsonProperty("tax_type_no") private final JsonNode taxTypeNo;
     /** 税种名称；外部字段tax_type_name。 */
     @JsonProperty("tax_type_name") private final JsonNode taxTypeName;
-    /** 结束码；外部字段sales_order_delivery_info_close_code。 */
-    @JsonProperty("sales_order_delivery_info_close_code") private final JsonNode salesOrderDeliveryInfoCloseCode;
 
     private SalesOrderDocQueryRow(JsonNode node) {
         super(node);
         omRegionId = value("om_region_id");
         salesCenterName = value("sales_center_name");
-        docCategory = value("doc_category");
         docTypeName = value("doc_type_name");
         soNo = value("so_no");
-        docDate = value("doc_date");
-        orderDate = value("order_date");
+        docDate = text("doc_date");
+        orderDate = text("order_date");
         customerNo = value("customer_no");
         customerName = value("customer_name");
         salesman = value("salesman");
@@ -600,8 +195,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
         customerAddress = value("customer_address");
         customerContactPersonName = value("customer_contact_person_name");
         customerDocNo = value("customer_doc_no");
-        deposit = decimal("deposit");
-        depositRate = decimal("deposit_rate");
         exchangeRate = decimal("exchange_rate");
         instalmentSource = value("instalment_source");
         invoiceMailingAddress = value("invoice_mailing_address");
@@ -610,9 +203,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
         multipleReceiptAddress = bool("multiple_receipt_address");
         allowBatchDelivery = bool("allow_batch_delivery");
         numberOfPieces = integer("number_of_pieces");
-        planSettlementTransCurrNotTaxAmount = decimal("plan_settlement_trans_curr_not_tax_amount");
-        planSettlementTransCurrTax = decimal("plan_settlement_trans_curr_tax");
-        printTimes = integer("print_times");
         businessRemark = value("business_remark");
         logisticsRemark = value("logistics_remark");
         financialRemark = value("financial_remark");
@@ -635,114 +225,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
         invoiceTypeName = value("invoice_type_name");
         salesDepartmentNo = value("sales_department_no");
         salesmanNo = value("salesman_no");
-        soSeq = integer("so_seq");
-        itemType = value("item_type");
-        engineeringCode = value("engineering_code");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        drawingNo = value("drawing_no");
-        businessQty = decimal("business_qty");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        valuationQty = decimal("valuation_qty");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
-        packingMethod = value("packing_method");
-        packingQty = value("packing_qty");
-        planDeliveryDate = value("plan_delivery_date");
-        price = decimal("price");
-        discountRate = decimal("discount_rate");
-        discountPrice = decimal("discount_price");
-        amount = decimal("amount");
-        discountAmount = decimal("discount_amount");
-        taxName = value("tax_name");
-        taxRate = decimal("tax_rate");
-        customerItemNo = value("customer_item_no");
-        customerItemName = value("customer_item_name");
-        customerItemSpec = value("customer_item_spec");
-        settlementStatus = value("settlement_status");
-        kitDistribute = bool("kit_distribute");
-        salesOrderDetailNumberOfPieces = integer("sales_order_detail_number_of_pieces");
-        remark = value("remark");
-        salesOrderDetailProjectNo = value("sales_order_detail_project_no");
-        offsetValuationQty = decimal("offset_valuation_qty");
-        planSettlementValuationQty = decimal("plan_settlement_valuation_qty");
-        salesOrderDetailPlanSettlementTransCurrNotTaxAmount = decimal("sales_order_detail_plan_settlement_trans_curr_not_tax_amount");
-        salesOrderDetailPlanSettlementTransCurrTax = decimal("sales_order_detail_plan_settlement_trans_curr_tax");
-        settlementTransCurrNotTaxAmount = decimal("settlement_trans_curr_not_tax_amount");
-        settlementValuationQty = decimal("settlement_valuation_qty");
-        settlementTransCurrTax = decimal("settlement_trans_curr_tax");
-        settlementStockOutValuationQty = decimal("settlement_stock_out_valuation_qty");
-        soSubSeq = integer("so_sub_seq");
-        salesOrderDeliveryInfoBusinessQty = decimal("sales_order_delivery_info_business_qty");
-        salesOrderDeliveryInfoValuationQty = decimal("sales_order_delivery_info_valuation_qty");
-        salesOrderDeliveryInfoPackingQty = value("sales_order_delivery_info_packing_qty");
-        deliveryType = value("delivery_type");
-        directDelivery = bool("direct_delivery");
-        purchaseSettlementCompanyNo = value("purchase_settlement_company_no");
-        purchaseSettlementCompanyName = value("purchase_settlement_company_name");
-        deliveryPlantNo = value("delivery_plant_no");
-        deliveryPlantName = value("delivery_plant_name");
-        deliveryWarehouseNo = value("delivery_warehouse_no");
-        deliveryWarehouseName = value("delivery_warehouse_name");
-        salesOrderDeliverySalesTeamworkNo = value("sales_order_delivery_sales_teamwork_no");
-        salesOrderDeliverySalesTeamworkName = value("sales_order_delivery_sales_teamwork_name");
-        kitStockInWarehouseNo = value("kit_stock_in_warehouse_no");
-        kitStockInWarehouseName = value("kit_stock_in_warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
-        planShipDate = value("plan_ship_date");
-        salesOrderDeliveryInfoReceiptCustomerNo = value("sales_order_delivery_info_receipt_customer_no");
-        salesOrderDeliveryInfoReceiptCustomerName = value("sales_order_delivery_info_receipt_customer_name");
-        salesOrderDeliveryReceiptAddress = value("sales_order_delivery_receipt_address");
-        salesOrderDeliveryReceiptContactPersonName = value("sales_order_delivery_receipt_contact_person_name");
-        salesOrderDeliveryInfoPlanDeliveryDate = value("sales_order_delivery_info_plan_delivery_date");
-        salesOrderDeliveryInfoDeliveryTermNo = value("sales_order_delivery_info_delivery_term_no");
-        salesOrderDeliveryInfoDeliveryTermDescription = value("sales_order_delivery_info_delivery_term_description");
-        salesOrderDeliveryInfoNumberOfPieces = integer("sales_order_delivery_info_number_of_pieces");
-        planStatus = value("plan_status");
-        isIndependentDemand = bool("is_independent_demand");
-        salesOrderDeliveryCloseCode = value("sales_order_delivery_close_code");
-        deliveryBusinessQty = decimal("delivery_business_qty");
-        deliveryValuationQty = decimal("delivery_valuation_qty");
-        distributeBusinessQty = decimal("distribute_business_qty");
-        purchaseBusinessQty = decimal("purchase_business_qty");
-        purchasedValuationQty = decimal("purchased_valuation_qty");
-        reserveBusinessQty = decimal("reserve_business_qty");
-        transferPurchaseCloseCode = value("transfer_purchase_close_code");
-        planPaymentDate = value("plan_payment_date");
-        salesOrderDeliveryInfoInventoryQty = decimal("sales_order_delivery_info_inventory_qty");
-        salesOrderDeliveryInfoRemark = value("sales_order_delivery_info_remark");
-        salesOrderDeliveryInfoSecondQty = decimal("sales_order_delivery_info_second_qty");
-        instalmentSeq = integer("instalment_seq");
-        instalmentType = value("instalment_type");
-        instalmentStageName = value("instalment_stage_name");
-        instalmentRate = decimal("instalment_rate");
-        instalmentTransCurrAmount = decimal("instalment_trans_curr_amount");
-        executeDate = value("execute_date");
-        planReceiveTransCurrAmount = decimal("plan_receive_trans_curr_amount");
-        settlementTransCurrAmount = decimal("settlement_trans_curr_amount");
-        transCurrVerificationAmount = decimal("trans_curr_verification_amount");
-        transCurrNotReceivedAmount = decimal("trans_curr_not_received_amount");
-        paymentBaseDaySource = integer("payment_base_day_source");
-        paymentBaseDate = value("payment_base_date");
-        salesOrderInstalmentPaymentConditionNo = value("sales_order_instalment_payment_condition_no");
-        salesOrderInstalmentPaymentConditionName = value("sales_order_instalment_payment_condition_name");
-        paymentDate = value("payment_date");
-        cashDiscountMode = integer("cash_discount_mode");
-        cashDiscountRate1 = decimal("cash_discount_rate1");
-        cashDiscountDueDate1 = value("cash_discount_due_date1");
-        cashDiscountRate2 = decimal("cash_discount_rate2");
-        cashDiscountDueDate2 = value("cash_discount_due_date2");
-        cashDiscountRate3 = decimal("cash_discount_rate3");
-        cashDiscountDueDate3 = value("cash_discount_due_date3");
-        salesOrderInstalmentTaxIncluded = bool("sales_order_instalment_tax_included");
-        salesOrderInstalmentTaxRate = decimal("sales_order_instalment_tax_rate");
         wholeTeamwork = bool("whole_teamwork");
         salesTeamworkNo = value("sales_teamwork_no");
         generateStatus = bool("generate_status");
@@ -751,109 +233,22 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
         generateNo = value("generate_no");
         lastCustomerNo = value("last_customer_no");
         closeCode = value("close_code");
-        forecastCategoryDocNo = value("forecast_category_doc_no");
-        forecastCategoryDocName = value("forecast_category_doc_name");
         projectNo = value("project_no");
         projectName = value("project_name");
-        itemGroupNo = value("item_group_no");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        salesOrderDetailUdf001 = decimal("sales_order_detail_udf001");
-        salesOrderDetailUdf002 = decimal("sales_order_detail_udf002");
-        salesOrderDetailUdf003 = decimal("sales_order_detail_udf003");
-        salesOrderDetailUdf011 = decimal("sales_order_detail_udf011");
-        salesOrderDetailUdf012 = decimal("sales_order_detail_udf012");
-        salesOrderDetailUdf013 = decimal("sales_order_detail_udf013");
-        salesOrderDetailUdf021 = value("sales_order_detail_udf021");
-        salesOrderDetailUdf022 = value("sales_order_detail_udf022");
-        salesOrderDetailUdf023 = value("sales_order_detail_udf023");
-        salesOrderDetailUdf024 = value("sales_order_detail_udf024");
-        salesOrderDetailUdf025 = value("sales_order_detail_udf025");
-        salesOrderDetailUdf026 = value("sales_order_detail_udf026");
-        salesOrderDetailUdf041 = value("sales_order_detail_udf041");
-        salesOrderDetailUdf042 = value("sales_order_detail_udf042");
-        salesOrderDeliveryInfoUdf001 = decimal("sales_order_delivery_info_udf001");
-        salesOrderDeliveryInfoUdf002 = decimal("sales_order_delivery_info_udf002");
-        salesOrderDeliveryInfoUdf003 = decimal("sales_order_delivery_info_udf003");
-        salesOrderDeliveryInfoUdf011 = decimal("sales_order_delivery_info_udf011");
-        salesOrderDeliveryInfoUdf012 = decimal("sales_order_delivery_info_udf012");
-        salesOrderDeliveryInfoUdf013 = decimal("sales_order_delivery_info_udf013");
-        salesOrderDeliveryInfoUdf021 = value("sales_order_delivery_info_udf021");
-        salesOrderDeliveryInfoUdf022 = value("sales_order_delivery_info_udf022");
-        salesOrderDeliveryInfoUdf023 = value("sales_order_delivery_info_udf023");
-        salesOrderDeliveryInfoUdf024 = value("sales_order_delivery_info_udf024");
-        salesOrderDeliveryInfoUdf025 = value("sales_order_delivery_info_udf025");
-        salesOrderDeliveryInfoUdf026 = value("sales_order_delivery_info_udf026");
-        salesOrderDeliveryInfoUdf041 = value("sales_order_delivery_info_udf041");
-        salesOrderDeliveryInfoUdf042 = value("sales_order_delivery_info_udf042");
-        salesOrderInstalmentUdf001 = decimal("sales_order_instalment_udf001");
-        salesOrderInstalmentUdf002 = decimal("sales_order_instalment_udf002");
-        salesOrderInstalmentUdf003 = decimal("sales_order_instalment_udf003");
-        salesOrderInstalmentUdf011 = decimal("sales_order_instalment_udf011");
-        salesOrderInstalmentUdf012 = decimal("sales_order_instalment_udf012");
-        salesOrderInstalmentUdf013 = decimal("sales_order_instalment_udf013");
-        salesOrderInstalmentUdf021 = value("sales_order_instalment_udf021");
-        salesOrderInstalmentUdf022 = value("sales_order_instalment_udf022");
-        salesOrderInstalmentUdf023 = value("sales_order_instalment_udf023");
-        salesOrderInstalmentUdf024 = value("sales_order_instalment_udf024");
-        salesOrderInstalmentUdf025 = value("sales_order_instalment_udf025");
-        salesOrderInstalmentUdf026 = value("sales_order_instalment_udf026");
-        salesOrderInstalmentUdf041 = value("sales_order_instalment_udf041");
-        salesOrderInstalmentUdf042 = value("sales_order_instalment_udf042");
         docTypeNo = value("doc_type_no");
-        inventoryQty = decimal("inventory_qty");
-        secondQty = decimal("second_qty");
-        bigPackageQty = decimal("big_package_qty");
-        mediumPackageQty = decimal("medium_package_qty");
-        smallPackageQty = decimal("small_package_qty");
-        minPackageQty = decimal("min_package_qty");
-        salesOrderDetailLocalCurrNotTaxAmount = decimal("sales_order_detail_local_curr_not_tax_amount");
-        salesOrderDetailTransCurrNotTaxAmount = decimal("sales_order_detail_trans_curr_not_tax_amount");
-        salesOrderDetailLocalCurrTax = decimal("sales_order_detail_local_curr_tax");
-        salesOrderDetailTransCurrTax = decimal("sales_order_detail_trans_curr_tax");
-        planSettlementBusinessQty = decimal("plan_settlement_business_qty");
-        settlementBusinessQty = decimal("settlement_business_qty");
-        standardDiscountRate = decimal("standard_discount_rate");
-        standardPrice = decimal("standard_price");
-        grossWeight = decimal("gross_weight");
-        volume = decimal("volume");
-        salesAmount = decimal("sales_amount");
-        salesLocalCurrNotTaxAmount = decimal("sales_local_curr_not_tax_amount");
-        salesTransCurrNotTaxAmount = decimal("sales_trans_curr_not_tax_amount");
-        salesLocalCurrTax = decimal("sales_local_curr_tax");
-        salesTransCurrTax = decimal("sales_trans_curr_tax");
-        salesOrderInstalmentTaxNo = value("sales_order_instalment_tax_no");
         customerFullName = value("customer_full_name");
-        salesOrderDetailProjectName = value("sales_order_detail_project_name");
-        inPlan = bool("in_plan");
-        createDate = value("create_date");
-        lastModifyDate = value("last_modify_date");
-        modifyDate = value("modify_date");
+        createDate = text("create_date");
+        lastModifyDate = text("last_modify_date");
+        modifyDate = text("modify_date");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        salesOrderDetailSourceDocType = value("sales_order_detail_source_doc_type");
-        salesOrderDetailSourceDocNo = value("sales_order_detail_source_doc_no");
-        salesOrderDetailSourceDocSeq = value("sales_order_detail_source_doc_seq");
-        salesOrderDetailSourceDocSubSeq = integer("sales_order_detail_source_doc_sub_seq");
         priceTermsNo = value("price_terms_no");
         priceTermsName = value("price_terms_name");
         unlimitedRelease = bool("unlimited_release");
@@ -862,7 +257,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
         docOrder = integer("doc_order");
         taxTypeNo = value("tax_type_no");
         taxTypeName = value("tax_type_name");
-        salesOrderDeliveryInfoCloseCode = value("sales_order_delivery_info_close_code");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -875,9 +269,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
 
-    /** 读取单据性质（doc_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocCategory() { return docCategory.deepCopy(); }
-
     /** 读取单据类型（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
 
@@ -885,10 +276,10 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getSoNo() { return soNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取订单日期（order_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrderDate() { return orderDate.deepCopy(); }
+    public String getOrderDate() { return orderDate; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
@@ -929,12 +320,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     /** 读取客户单号（customer_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCustomerDocNo() { return customerDocNo.deepCopy(); }
 
-    /** 读取订金（deposit）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDeposit() { return deposit; }
-
-    /** 读取订金比率（deposit_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDepositRate() { return depositRate; }
-
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
 
@@ -958,15 +343,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
 
     /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNumberOfPieces() { return numberOfPieces; }
-
-    /** 读取预结算无税金额（plan_settlement_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanSettlementTransCurrNotTaxAmount() { return planSettlementTransCurrNotTaxAmount; }
-
-    /** 读取预结算税额（plan_settlement_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanSettlementTransCurrTax() { return planSettlementTransCurrTax; }
-
-    /** 读取打印次数（print_times）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPrintTimes() { return printTimes; }
 
     /** 读取备注-业务（business_remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getBusinessRemark() { return businessRemark.deepCopy(); }
@@ -1034,330 +410,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     /** 读取业务员编号（salesman_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getSalesmanNo() { return salesmanNo.deepCopy(); }
 
-    /** 读取订单明细_序号（so_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSoSeq() { return soSeq; }
-
-    /** 读取订单明细_商品类型（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
-
-    /** 读取订单明细_工程码（engineering_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEngineeringCode() { return engineeringCode.deepCopy(); }
-
-    /** 读取订单明细_品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
-    /** 读取订单明细_品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
-
-    /** 读取订单明细_规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
-
-    /** 读取订单明细_特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取订单明细_特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
-
-    /** 读取订单明细_图号（drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNo() { return drawingNo.deepCopy(); }
-
-    /** 读取订单明细_业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBusinessQty() { return businessQty; }
-
-    /** 读取订单明细_业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
-
-    /** 读取订单明细_业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
-
-    /** 读取订单明细_计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getValuationQty() { return valuationQty; }
-
-    /** 读取订单明细_计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
-
-    /** 读取订单明细_计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
-
-    /** 读取订单明细_包装方式编号（packing_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingMethod() { return packingMethod.deepCopy(); }
-
-    /** 读取订单明细_包装数量描述（packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingQty() { return packingQty.deepCopy(); }
-
-    /** 读取订单明细_预交货日（plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanDeliveryDate() { return planDeliveryDate.deepCopy(); }
-
-    /** 读取订单明细_单价（price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPrice() { return price; }
-
-    /** 读取订单明细_折扣率（discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountRate() { return discountRate; }
-
-    /** 读取订单明细_折扣后单价（discount_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountPrice() { return discountPrice; }
-
-    /** 读取订单明细_金额（amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAmount() { return amount; }
-
-    /** 读取订单明细_折扣额（discount_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDiscountAmount() { return discountAmount; }
-
-    /** 读取订单明细_税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
-
-    /** 读取订单明细_税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTaxRate() { return taxRate; }
-
-    /** 读取订单明细_客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
-
-    /** 读取订单明细_客户品名（customer_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemName() { return customerItemName.deepCopy(); }
-
-    /** 读取订单明细_客户规格（customer_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemSpec() { return customerItemSpec.deepCopy(); }
-
-    /** 读取订单明细_结算状态（settlement_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementStatus() { return settlementStatus.deepCopy(); }
-
-    /** 读取订单明细_零组件配送（kit_distribute）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getKitDistribute() { return kitDistribute; }
-
-    /** 读取订单明细_件数（sales_order_detail_number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSalesOrderDetailNumberOfPieces() { return salesOrderDetailNumberOfPieces; }
-
-    /** 读取订单明细_备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
-
-    /** 读取订单明细_项目编号（sales_order_detail_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailProjectNo() { return salesOrderDetailProjectNo.deepCopy(); }
-
-    /** 读取订单明细_已冲减计价数量（offset_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getOffsetValuationQty() { return offsetValuationQty; }
-
-    /** 读取订单明细_预结算计价数量（plan_settlement_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanSettlementValuationQty() { return planSettlementValuationQty; }
-
-    /** 读取订单明细_预结算无税金额（sales_order_detail_plan_settlement_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailPlanSettlementTransCurrNotTaxAmount() { return salesOrderDetailPlanSettlementTransCurrNotTaxAmount; }
-
-    /** 读取订单明细_预结算税额（sales_order_detail_plan_settlement_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailPlanSettlementTransCurrTax() { return salesOrderDetailPlanSettlementTransCurrTax; }
-
-    /** 读取订单明细_已结算无税金额（settlement_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettlementTransCurrNotTaxAmount() { return settlementTransCurrNotTaxAmount; }
-
-    /** 读取订单明细_已结算计价数量（settlement_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettlementValuationQty() { return settlementValuationQty; }
-
-    /** 读取订单明细_已结算税额（settlement_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettlementTransCurrTax() { return settlementTransCurrTax; }
-
-    /** 读取订单明细_需结算已出库计价数量（settlement_stock_out_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettlementStockOutValuationQty() { return settlementStockOutValuationQty; }
-
-    /** 读取发货计划_次序号（so_sub_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSoSubSeq() { return soSubSeq; }
-
-    /** 读取发货计划_业务数量（sales_order_delivery_info_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoBusinessQty() { return salesOrderDeliveryInfoBusinessQty; }
-
-    /** 读取发货计划_计价数量（sales_order_delivery_info_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoValuationQty() { return salesOrderDeliveryInfoValuationQty; }
-
-    /** 读取发货计划_包装数量描述（sales_order_delivery_info_packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoPackingQty() { return salesOrderDeliveryInfoPackingQty.deepCopy(); }
-
-    /** 读取发货计划_供货类型（delivery_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryType() { return deliveryType.deepCopy(); }
-
-    /** 读取发货计划_直运（direct_delivery）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getDirectDelivery() { return directDelivery; }
-
-    /** 读取发货计划_采购结算公司编号（purchase_settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseSettlementCompanyNo() { return purchaseSettlementCompanyNo.deepCopy(); }
-
-    /** 读取发货计划_采购结算公司名称（purchase_settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseSettlementCompanyName() { return purchaseSettlementCompanyName.deepCopy(); }
-
-    /** 读取发货计划_发货工厂/储运编号（delivery_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlantNo() { return deliveryPlantNo.deepCopy(); }
-
-    /** 读取发货计划_发货工厂/储运名称（delivery_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlantName() { return deliveryPlantName.deepCopy(); }
-
-    /** 读取发货计划_仓库编号（delivery_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryWarehouseNo() { return deliveryWarehouseNo.deepCopy(); }
-
-    /** 读取发货计划_仓库（delivery_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryWarehouseName() { return deliveryWarehouseName.deepCopy(); }
-
-    /** 读取发货计划_协同关系编号（sales_order_delivery_sales_teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliverySalesTeamworkNo() { return salesOrderDeliverySalesTeamworkNo.deepCopy(); }
-
-    /** 读取发货计划_协同关系名称（sales_order_delivery_sales_teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliverySalesTeamworkName() { return salesOrderDeliverySalesTeamworkName.deepCopy(); }
-
-    /** 读取发货计划_零组件接收仓库编号（kit_stock_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getKitStockInWarehouseNo() { return kitStockInWarehouseNo.deepCopy(); }
-
-    /** 读取发货计划_零组件接收仓库（kit_stock_in_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getKitStockInWarehouseName() { return kitStockInWarehouseName.deepCopy(); }
-
-    /** 读取发货计划_库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
-
-    /** 读取发货计划_库位说明（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
-
-    /** 读取发货计划_采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
-
-    /** 读取发货计划_采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
-
-    /** 读取发货计划_预发货日（plan_ship_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanShipDate() { return planShipDate.deepCopy(); }
-
-    /** 读取发货计划_收货客户编号（sales_order_delivery_info_receipt_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoReceiptCustomerNo() { return salesOrderDeliveryInfoReceiptCustomerNo.deepCopy(); }
-
-    /** 读取发货计划_收货客户名称（sales_order_delivery_info_receipt_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoReceiptCustomerName() { return salesOrderDeliveryInfoReceiptCustomerName.deepCopy(); }
-
-    /** 读取发货计划_收货地址（sales_order_delivery_receipt_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryReceiptAddress() { return salesOrderDeliveryReceiptAddress.deepCopy(); }
-
-    /** 读取发货计划_收货联系人（sales_order_delivery_receipt_contact_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryReceiptContactPersonName() { return salesOrderDeliveryReceiptContactPersonName.deepCopy(); }
-
-    /** 读取发货计划_预交货日（sales_order_delivery_info_plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoPlanDeliveryDate() { return salesOrderDeliveryInfoPlanDeliveryDate.deepCopy(); }
-
-    /** 读取发货计划_运输方式编号（sales_order_delivery_info_delivery_term_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoDeliveryTermNo() { return salesOrderDeliveryInfoDeliveryTermNo.deepCopy(); }
-
-    /** 读取发货计划_运输方式（sales_order_delivery_info_delivery_term_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoDeliveryTermDescription() { return salesOrderDeliveryInfoDeliveryTermDescription.deepCopy(); }
-
-    /** 读取发货计划_件数（sales_order_delivery_info_number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSalesOrderDeliveryInfoNumberOfPieces() { return salesOrderDeliveryInfoNumberOfPieces; }
-
-    /** 读取发货计划_计划状态（plan_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanStatus() { return planStatus.deepCopy(); }
-
-    /** 读取发货计划_独立需求（is_independent_demand）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getIsIndependentDemand() { return isIndependentDemand; }
-
-    /** 读取发货计划_结束码（sales_order_delivery_close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryCloseCode() { return salesOrderDeliveryCloseCode.deepCopy(); }
-
-    /** 读取发货计划_已交业务数量（delivery_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDeliveryBusinessQty() { return deliveryBusinessQty; }
-
-    /** 读取发货计划_已交计价数量（delivery_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDeliveryValuationQty() { return deliveryValuationQty; }
-
-    /** 读取发货计划_已配送业务数量（distribute_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDistributeBusinessQty() { return distributeBusinessQty; }
-
-    /** 读取发货计划_已转采业务数量（purchase_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPurchaseBusinessQty() { return purchaseBusinessQty; }
-
-    /** 读取发货计划_已转采计价数量（purchased_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPurchasedValuationQty() { return purchasedValuationQty; }
-
-    /** 读取发货计划_已保留业务数量（reserve_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReserveBusinessQty() { return reserveBusinessQty; }
-
-    /** 读取发货计划_转采码（transfer_purchase_close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPurchaseCloseCode() { return transferPurchaseCloseCode.deepCopy(); }
-
-    /** 读取发货计划_预计付款日（plan_payment_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanPaymentDate() { return planPaymentDate.deepCopy(); }
-
-    /** 读取发货计划_库存单位数量（sales_order_delivery_info_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoInventoryQty() { return salesOrderDeliveryInfoInventoryQty; }
-
-    /** 读取发货计划_备注（sales_order_delivery_info_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoRemark() { return salesOrderDeliveryInfoRemark.deepCopy(); }
-
-    /** 读取发货计划_第二数量（sales_order_delivery_info_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoSecondQty() { return salesOrderDeliveryInfoSecondQty; }
-
-    /** 读取订金/分期明细_期号（instalment_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getInstalmentSeq() { return instalmentSeq; }
-
-    /** 读取订金/分期明细_类型（instalment_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentType() { return instalmentType.deepCopy(); }
-
-    /** 读取订金/分期明细_分期名称（instalment_stage_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentStageName() { return instalmentStageName.deepCopy(); }
-
-    /** 读取订金/分期明细_比率（instalment_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInstalmentRate() { return instalmentRate; }
-
-    /** 读取订金/分期明细_金额（instalment_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInstalmentTransCurrAmount() { return instalmentTransCurrAmount; }
-
-    /** 读取订金/分期明细_执行日期（execute_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExecuteDate() { return executeDate.deepCopy(); }
-
-    /** 读取订金/分期明细_原币预收金额（plan_receive_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanReceiveTransCurrAmount() { return planReceiveTransCurrAmount; }
-
-    /** 读取订金/分期明细_原币已结算金额（settlement_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettlementTransCurrAmount() { return settlementTransCurrAmount; }
-
-    /** 读取订金/分期明细_原币已核销金额（trans_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrVerificationAmount() { return transCurrVerificationAmount; }
-
-    /** 读取订金/分期明细_原币未收余额（trans_curr_not_received_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrNotReceivedAmount() { return transCurrNotReceivedAmount; }
-
-    /** 读取订金/分期明细_基准日来源（payment_base_day_source）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getPaymentBaseDaySource() { return paymentBaseDaySource; }
-
-    /** 读取订金/分期明细_基准日（payment_base_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentBaseDate() { return paymentBaseDate.deepCopy(); }
-
-    /** 读取订金/分期明细_付款条件编号（sales_order_instalment_payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentPaymentConditionNo() { return salesOrderInstalmentPaymentConditionNo.deepCopy(); }
-
-    /** 读取订金/分期明细_付款条件名称（sales_order_instalment_payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentPaymentConditionName() { return salesOrderInstalmentPaymentConditionName.deepCopy(); }
-
-    /** 读取订金/分期明细_付款日（payment_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentDate() { return paymentDate.deepCopy(); }
-
-    /** 读取订金/分期明细_现金折扣方式（cash_discount_mode）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getCashDiscountMode() { return cashDiscountMode; }
-
-    /** 读取订金/分期明细_现金折扣率1（cash_discount_rate1）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashDiscountRate1() { return cashDiscountRate1; }
-
-    /** 读取订金/分期明细_现金折扣到期日1（cash_discount_due_date1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate1() { return cashDiscountDueDate1.deepCopy(); }
-
-    /** 读取订金/分期明细_现金折扣率2（cash_discount_rate2）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashDiscountRate2() { return cashDiscountRate2; }
-
-    /** 读取订金/分期明细_现金折扣到期日2（cash_discount_due_date2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate2() { return cashDiscountDueDate2.deepCopy(); }
-
-    /** 读取订金/分期明细_现金折扣率3（cash_discount_rate3）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCashDiscountRate3() { return cashDiscountRate3; }
-
-    /** 读取订金/分期明细_现金折扣到期日3（cash_discount_due_date3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate3() { return cashDiscountDueDate3.deepCopy(); }
-
-    /** 读取订金/分期明细_含税（sales_order_instalment_tax_included）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getSalesOrderInstalmentTaxIncluded() { return salesOrderInstalmentTaxIncluded; }
-
-    /** 读取订金/分期明细_订金税率（sales_order_instalment_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentTaxRate() { return salesOrderInstalmentTaxRate; }
-
     /** 读取整单协同（whole_teamwork）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getWholeTeamwork() { return wholeTeamwork; }
 
@@ -1382,275 +434,26 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     /** 读取结束码（close_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCloseCode() { return closeCode.deepCopy(); }
 
-    /** 读取订单明细_预测分类编号（forecast_category_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getForecastCategoryDocNo() { return forecastCategoryDocNo.deepCopy(); }
-
-    /** 读取订单明细_预测分类名称（forecast_category_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getForecastCategoryDocName() { return forecastCategoryDocName.deepCopy(); }
-
     /** 读取限用项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProjectNo() { return projectNo.deepCopy(); }
 
     /** 读取限用项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getProjectName() { return projectName.deepCopy(); }
 
-    /** 读取订单明细_群组品号（item_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupNo() { return itemGroupNo.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取自定义字段0（sales_order_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailUdf001() { return salesOrderDetailUdf001; }
-
-    /** 读取自定义字段1（sales_order_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailUdf002() { return salesOrderDetailUdf002; }
-
-    /** 读取自定义字段2（sales_order_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailUdf003() { return salesOrderDetailUdf003; }
-
-    /** 读取自定义字段3（sales_order_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailUdf011() { return salesOrderDetailUdf011; }
-
-    /** 读取自定义字段4（sales_order_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailUdf012() { return salesOrderDetailUdf012; }
-
-    /** 读取自定义字段5（sales_order_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailUdf013() { return salesOrderDetailUdf013; }
-
-    /** 读取自定义字段6（sales_order_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf021() { return salesOrderDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（sales_order_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf022() { return salesOrderDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（sales_order_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf023() { return salesOrderDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（sales_order_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf024() { return salesOrderDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（sales_order_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf025() { return salesOrderDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（sales_order_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf026() { return salesOrderDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（sales_order_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf041() { return salesOrderDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（sales_order_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailUdf042() { return salesOrderDetailUdf042.deepCopy(); }
-
-    /** 读取自定义字段0（sales_order_delivery_info_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoUdf001() { return salesOrderDeliveryInfoUdf001; }
-
-    /** 读取自定义字段1（sales_order_delivery_info_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoUdf002() { return salesOrderDeliveryInfoUdf002; }
-
-    /** 读取自定义字段2（sales_order_delivery_info_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoUdf003() { return salesOrderDeliveryInfoUdf003; }
-
-    /** 读取自定义字段3（sales_order_delivery_info_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoUdf011() { return salesOrderDeliveryInfoUdf011; }
-
-    /** 读取自定义字段4（sales_order_delivery_info_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoUdf012() { return salesOrderDeliveryInfoUdf012; }
-
-    /** 读取自定义字段5（sales_order_delivery_info_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDeliveryInfoUdf013() { return salesOrderDeliveryInfoUdf013; }
-
-    /** 读取自定义字段6（sales_order_delivery_info_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf021() { return salesOrderDeliveryInfoUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（sales_order_delivery_info_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf022() { return salesOrderDeliveryInfoUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（sales_order_delivery_info_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf023() { return salesOrderDeliveryInfoUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（sales_order_delivery_info_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf024() { return salesOrderDeliveryInfoUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（sales_order_delivery_info_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf025() { return salesOrderDeliveryInfoUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（sales_order_delivery_info_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf026() { return salesOrderDeliveryInfoUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（sales_order_delivery_info_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf041() { return salesOrderDeliveryInfoUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（sales_order_delivery_info_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoUdf042() { return salesOrderDeliveryInfoUdf042.deepCopy(); }
-
-    /** 读取自定义字段0（sales_order_instalment_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentUdf001() { return salesOrderInstalmentUdf001; }
-
-    /** 读取自定义字段1（sales_order_instalment_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentUdf002() { return salesOrderInstalmentUdf002; }
-
-    /** 读取自定义字段2（sales_order_instalment_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentUdf003() { return salesOrderInstalmentUdf003; }
-
-    /** 读取自定义字段3（sales_order_instalment_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentUdf011() { return salesOrderInstalmentUdf011; }
-
-    /** 读取自定义字段4（sales_order_instalment_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentUdf012() { return salesOrderInstalmentUdf012; }
-
-    /** 读取自定义字段5（sales_order_instalment_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderInstalmentUdf013() { return salesOrderInstalmentUdf013; }
-
-    /** 读取自定义字段6（sales_order_instalment_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf021() { return salesOrderInstalmentUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（sales_order_instalment_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf022() { return salesOrderInstalmentUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（sales_order_instalment_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf023() { return salesOrderInstalmentUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（sales_order_instalment_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf024() { return salesOrderInstalmentUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（sales_order_instalment_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf025() { return salesOrderInstalmentUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（sales_order_instalment_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf026() { return salesOrderInstalmentUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（sales_order_instalment_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf041() { return salesOrderInstalmentUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（sales_order_instalment_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentUdf042() { return salesOrderInstalmentUdf042.deepCopy(); }
-
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
-
-    /** 读取库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryQty() { return inventoryQty; }
-
-    /** 读取第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSecondQty() { return secondQty; }
-
-    /** 读取大包装数量（big_package_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBigPackageQty() { return bigPackageQty; }
-
-    /** 读取中包装数量（medium_package_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMediumPackageQty() { return mediumPackageQty; }
-
-    /** 读取小包装数量（small_package_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSmallPackageQty() { return smallPackageQty; }
-
-    /** 读取最小包装数量（min_package_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMinPackageQty() { return minPackageQty; }
-
-    /** 读取本币未税金额（sales_order_detail_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailLocalCurrNotTaxAmount() { return salesOrderDetailLocalCurrNotTaxAmount; }
-
-    /** 读取原币未税金额（sales_order_detail_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailTransCurrNotTaxAmount() { return salesOrderDetailTransCurrNotTaxAmount; }
-
-    /** 读取本币税额（sales_order_detail_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailLocalCurrTax() { return salesOrderDetailLocalCurrTax; }
-
-    /** 读取原币税额（sales_order_detail_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesOrderDetailTransCurrTax() { return salesOrderDetailTransCurrTax; }
-
-    /** 读取预结算业务数量（plan_settlement_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPlanSettlementBusinessQty() { return planSettlementBusinessQty; }
-
-    /** 读取已结算业务数量（settlement_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSettlementBusinessQty() { return settlementBusinessQty; }
-
-    /** 读取标准折扣率（standard_discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getStandardDiscountRate() { return standardDiscountRate; }
-
-    /** 读取标准单价（standard_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getStandardPrice() { return standardPrice; }
-
-    /** 读取毛重（gross_weight）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getGrossWeight() { return grossWeight; }
-
-    /** 读取材积（volume）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getVolume() { return volume; }
-
-    /** 读取已销货金额（sales_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesAmount() { return salesAmount; }
-
-    /** 读取已销货本币未税金额（sales_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesLocalCurrNotTaxAmount() { return salesLocalCurrNotTaxAmount; }
-
-    /** 读取已销货原币未税金额（sales_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesTransCurrNotTaxAmount() { return salesTransCurrNotTaxAmount; }
-
-    /** 读取已销货本币税额（sales_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesLocalCurrTax() { return salesLocalCurrTax; }
-
-    /** 读取已销货原币税额（sales_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSalesTransCurrTax() { return salesTransCurrTax; }
-
-    /** 读取税种编号（sales_order_instalment_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderInstalmentTaxNo() { return salesOrderInstalmentTaxNo.deepCopy(); }
 
     /** 读取客户全称（customer_full_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCustomerFullName() { return customerFullName.deepCopy(); }
 
-    /** 读取项目名称（sales_order_detail_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailProjectName() { return salesOrderDetailProjectName.deepCopy(); }
-
-    /** 读取纳入计划（in_plan）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getInPlan() { return inPlan; }
-
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -1659,7 +462,7 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -1678,18 +481,6 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
 
     /** 读取用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
-
-    /** 读取订单明细_来源单据（sales_order_detail_source_doc_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailSourceDocType() { return salesOrderDetailSourceDocType.deepCopy(); }
-
-    /** 读取订单明细_来源单号（sales_order_detail_source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailSourceDocNo() { return salesOrderDetailSourceDocNo.deepCopy(); }
-
-    /** 读取订单明细_来源序号（sales_order_detail_source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDetailSourceDocSeq() { return salesOrderDetailSourceDocSeq.deepCopy(); }
-
-    /** 读取订单明细_来源次序号（sales_order_detail_source_doc_sub_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSalesOrderDetailSourceDocSubSeq() { return salesOrderDetailSourceDocSubSeq; }
 
     /** 读取价格条款编号（price_terms_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPriceTermsNo() { return priceTermsNo.deepCopy(); }
@@ -1714,8 +505,5 @@ public final class SalesOrderDocQueryRow extends E10ObservedRecord {
 
     /** 读取税种名称（tax_type_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxTypeName() { return taxTypeName.deepCopy(); }
-
-    /** 读取结束码（sales_order_delivery_info_close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesOrderDeliveryInfoCloseCode() { return salesOrderDeliveryInfoCloseCode.deepCopy(); }
 
 }

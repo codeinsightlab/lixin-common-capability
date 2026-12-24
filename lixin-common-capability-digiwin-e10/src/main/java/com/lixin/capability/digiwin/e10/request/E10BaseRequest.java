@@ -6,22 +6,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-/** 公共参数；不自动填catalog默认值。Gateway拒绝目标接口不支持的已设置参数。
+/** 数据交换公共参数；不自动填catalog默认值。Gateway拒绝目标接口不支持的已设置参数。
  * Request可变，执行取快照时不要并发修改。业务数据、身份和公共信封不混入此Base。
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public abstract class E10BaseRequest {
-    /** 查询方案标识；catalog未证明其必填，不自动填默认值。 */
-    @JsonProperty("queryProjectID")
-    private String queryProjectId;
-
-    /** 读取查询方案标识（queryProjectID）。 */
-    public String getQueryProjectId() { return queryProjectId; }
-    /** 设置查询方案标识（queryProjectID）；null表示不发送。 */
-    public void setQueryProjectId(String value) { queryProjectId = value; }
-
     /** 数据交换方案标识；由调用方按目标接口显式提供。 */
     @JsonProperty("dataExchangeProjectID")
     private String dataExchangeProjectId;
@@ -30,60 +21,6 @@ public abstract class E10BaseRequest {
     public String getDataExchangeProjectId() { return dataExchangeProjectId; }
     /** 设置数据交换方案标识（dataExchangeProjectID）；null表示不发送。 */
     public void setDataExchangeProjectId(String value) { dataExchangeProjectId = value; }
-
-    /** 每页数量；已验证品号Query使用page_size。 */
-    @JsonProperty("page_size")
-    private Integer pageSize;
-
-    /** 读取每页数量（page_size）。 */
-    public Integer getPageSize() { return pageSize; }
-    /** 设置每页数量（page_size）；null表示不发送。 */
-    public void setPageSize(Integer value) { pageSize = value; }
-
-    /** 页码；已验证品号Query从第1页读取。 */
-    @JsonProperty("page_no")
-    private Integer pageNo;
-
-    /** 读取页码（page_no）。 */
-    public Integer getPageNo() { return pageNo; }
-    /** 设置页码（page_no）；null表示不发送。 */
-    public void setPageNo(Integer value) { pageNo = value; }
-
-    /** 是否请求schema；Boolean保留未提供与false的区别。 */
-    @JsonProperty("is_get_schema")
-    private Boolean isGetSchema;
-
-    /** 读取是否请求schema（is_get_schema）。 */
-    public Boolean getIsGetSchema() { return isGetSchema; }
-    /** 设置是否请求schema（is_get_schema）；null表示不发送。 */
-    public void setIsGetSchema(Boolean value) { isGetSchema = value; }
-
-    /** 是否请求数量；Boolean保留未提供与false的区别。 */
-    @JsonProperty("is_get_count")
-    private Boolean isGetCount;
-
-    /** 读取是否请求数量（is_get_count）。 */
-    public Boolean getIsGetCount() { return isGetCount; }
-    /** 设置是否请求数量（is_get_count）；null表示不发送。 */
-    public void setIsGetCount(Boolean value) { isGetCount = value; }
-
-    /** 查询条件；catalog没有内部字段定义，原样保留JSON。 */
-    @JsonProperty("conditions")
-    private JsonNode conditions;
-
-    /** 读取查询条件（conditions）；返回防御性副本。 */
-    public JsonNode getConditions() { return copy(conditions); }
-    /** 设置查询条件（conditions）；null表示不发送，显式JSON null使用NullNode。 */
-    public void setConditions(JsonNode value) { conditions = copy(value); }
-
-    /** 查询排序；catalog没有内部字段定义，原样保留JSON。 */
-    @JsonProperty("orders")
-    private JsonNode orders;
-
-    /** 读取查询排序（orders）；返回防御性副本。 */
-    public JsonNode getOrders() { return copy(orders); }
-    /** 设置查询排序（orders）；null表示不发送，显式JSON null使用NullNode。 */
-    public void setOrders(JsonNode value) { orders = copy(value); }
 
     /** JSON字段在传入/读出时均复制；未提供与NullNode不混淆。 */
     protected static JsonNode copy(JsonNode value) { return value == null ? null : value.deepCopy(); }

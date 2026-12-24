@@ -7,58 +7,34 @@ import com.lixin.capability.digiwin.e10.gateway.sf.*;
 
 /** OAPI_SF分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiSfGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_SF_ITEM_ROUTING。 */
-    private final ItemRoutingGateway itemRouting;
-    /** Catalog服务类型OAPI_SF_MFG_QC_RESULT。 */
-    private final MfgQcResultGateway mfgQcResult;
-    /** Catalog服务类型OAPI_SF_MO_ROUTING。 */
-    private final MoRoutingGateway moRouting;
-    /** Catalog服务类型OAPI_SF_MO_ROUTING_DISPATCH。 */
-    private final MoRoutingDispatchGateway moRoutingDispatch;
-    /** Catalog服务类型OAPI_SF_OPERATION。 */
-    private final OperationGateway operation;
-    /** Catalog服务类型OAPI_SF_SF_DATA_LIST。 */
-    private final SfDataListGateway sfDataList;
-    /** Catalog服务类型OAPI_SF_SF_DATA_PATTERN。 */
-    private final SfDataPatternGateway sfDataPattern;
-    /** Catalog服务类型OAPI_SF_WIP_TRANSFER_DOC。 */
-    private final WipTransferDocGateway wipTransferDoc;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiSfGateway(E10OapiClient client) {
         super(client, "OAPI_SF");
-        itemRouting = new ItemRoutingGateway(client);
-        mfgQcResult = new MfgQcResultGateway(client);
-        moRouting = new MoRoutingGateway(client);
-        moRoutingDispatch = new MoRoutingDispatchGateway(client);
-        operation = new OperationGateway(client);
-        sfDataList = new SfDataListGateway(client);
-        sfDataPattern = new SfDataPatternGateway(client);
-        wipTransferDoc = new WipTransferDocGateway(client);
     }
 
     /** 选择OAPI_SF_ITEM_ROUTING，其下按catalog操作组织。 */
-    public ItemRoutingGateway itemRouting() { return itemRouting; }
+    public ItemRoutingGateway itemRouting() { return gateway(ItemRoutingGateway.class); }
 
     /** 选择OAPI_SF_MFG_QC_RESULT，其下按catalog操作组织。 */
-    public MfgQcResultGateway mfgQcResult() { return mfgQcResult; }
+    public MfgQcResultGateway mfgQcResult() { return gateway(MfgQcResultGateway.class); }
 
     /** 选择OAPI_SF_MO_ROUTING，其下按catalog操作组织。 */
-    public MoRoutingGateway moRouting() { return moRouting; }
+    public MoRoutingGateway moRouting() { return gateway(MoRoutingGateway.class); }
 
     /** 选择OAPI_SF_MO_ROUTING_DISPATCH，其下按catalog操作组织。 */
-    public MoRoutingDispatchGateway moRoutingDispatch() { return moRoutingDispatch; }
+    public MoRoutingDispatchGateway moRoutingDispatch() { return gateway(MoRoutingDispatchGateway.class); }
 
     /** 选择OAPI_SF_OPERATION，其下按catalog操作组织。 */
-    public OperationGateway operation() { return operation; }
+    public OperationGateway operation() { return gateway(OperationGateway.class); }
 
     /** 选择OAPI_SF_SF_DATA_LIST，其下按catalog操作组织。 */
-    public SfDataListGateway sfDataList() { return sfDataList; }
+    public SfDataListGateway sfDataList() { return gateway(SfDataListGateway.class); }
 
     /** 选择OAPI_SF_SF_DATA_PATTERN，其下按catalog操作组织。 */
-    public SfDataPatternGateway sfDataPattern() { return sfDataPattern; }
+    public SfDataPatternGateway sfDataPattern() { return gateway(SfDataPatternGateway.class); }
 
     /** 选择OAPI_SF_WIP_TRANSFER_DOC，其下按catalog操作组织。 */
-    public WipTransferDocGateway wipTransferDoc() { return wipTransferDoc; }
+    public WipTransferDocGateway wipTransferDoc() { return gateway(WipTransferDocGateway.class); }
 
 }

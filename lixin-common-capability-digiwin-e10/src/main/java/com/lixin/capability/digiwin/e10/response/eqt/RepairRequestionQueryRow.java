@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_EQT_REPAIR_REQUESTION Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_EQT_REPAIR_REQUESTION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class RepairRequestionQueryRow extends E10ObservedRecord {
@@ -20,9 +20,9 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 需求日期；外部字段demand_date。 */
-    @JsonProperty("demand_date") private final JsonNode demandDate;
+    @JsonProperty("demand_date") private final String demandDate;
     /** 已停机；外部字段shutdown。 */
     @JsonProperty("shutdown") private final Boolean shutdown;
     /** 紧急；外部字段is_emergency。 */
@@ -30,9 +30,9 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     /** 内部或委外；外部字段source_type_key。 */
     @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
     /** 预计完成日期；外部字段plan_complete_date。 */
-    @JsonProperty("plan_complete_date") private final JsonNode planCompleteDate;
+    @JsonProperty("plan_complete_date") private final String planCompleteDate;
     /** 实际完成日期；外部字段actual_complete_date。 */
-    @JsonProperty("actual_complete_date") private final JsonNode actualCompleteDate;
+    @JsonProperty("actual_complete_date") private final String actualCompleteDate;
     /** 维修状态；外部字段repair_status。 */
     @JsonProperty("repair_status") private final JsonNode repairStatus;
     /** 备注；外部字段remark。 */
@@ -42,7 +42,7 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     /** 单据类型编号；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
     /** 报修日期；外部字段repair_date。 */
-    @JsonProperty("repair_date") private final JsonNode repairDate;
+    @JsonProperty("repair_date") private final String repairDate;
     /** 处理状态编号；外部字段equipment_status_no。 */
     @JsonProperty("equipment_status_no") private final JsonNode equipmentStatusNo;
     /** 处理状态名称；外部字段equipment_status_name。 */
@@ -59,294 +59,24 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     @JsonProperty("liable_person_no") private final JsonNode liablePersonNo;
     /** 负责人名称；外部字段liable_person_name。 */
     @JsonProperty("liable_person_name") private final JsonNode liablePersonName;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 故障详细描述；外部字段breakdown_description。 */
-    @JsonProperty("breakdown_description") private final JsonNode breakdownDescription;
-    /** 故障编号；外部字段breakdown_no。 */
-    @JsonProperty("breakdown_no") private final JsonNode breakdownNo;
-    /** 故障名称；外部字段breakdown_name。 */
-    @JsonProperty("breakdown_name") private final JsonNode breakdownName;
-    /** 备注；外部字段breakdown_detail_remark。 */
-    @JsonProperty("breakdown_detail_remark") private final JsonNode breakdownDetailRemark;
-    /** 序号；外部字段breakdown_detail_seq。 */
-    @JsonProperty("breakdown_detail_seq") private final BigInteger breakdownDetailSeq;
-    /** 自定义字段0；外部字段breakdown_detail_udf001。 */
-    @JsonProperty("breakdown_detail_udf001") private final BigDecimal breakdownDetailUdf001;
-    /** 自定义字段1；外部字段breakdown_detail_udf002。 */
-    @JsonProperty("breakdown_detail_udf002") private final BigDecimal breakdownDetailUdf002;
-    /** 自定义字段2；外部字段breakdown_detail_udf003。 */
-    @JsonProperty("breakdown_detail_udf003") private final BigDecimal breakdownDetailUdf003;
-    /** 自定义字段3；外部字段breakdown_detail_udf011。 */
-    @JsonProperty("breakdown_detail_udf011") private final BigDecimal breakdownDetailUdf011;
-    /** 自定义字段4；外部字段breakdown_detail_udf012。 */
-    @JsonProperty("breakdown_detail_udf012") private final BigDecimal breakdownDetailUdf012;
-    /** 自定义字段5；外部字段breakdown_detail_udf013。 */
-    @JsonProperty("breakdown_detail_udf013") private final BigDecimal breakdownDetailUdf013;
-    /** 自定义字段6；外部字段breakdown_detail_udf021。 */
-    @JsonProperty("breakdown_detail_udf021") private final JsonNode breakdownDetailUdf021;
-    /** 自定义字段7；外部字段breakdown_detail_udf022。 */
-    @JsonProperty("breakdown_detail_udf022") private final JsonNode breakdownDetailUdf022;
-    /** 自定义字段8；外部字段breakdown_detail_udf023。 */
-    @JsonProperty("breakdown_detail_udf023") private final JsonNode breakdownDetailUdf023;
-    /** 自定义字段9；外部字段breakdown_detail_udf024。 */
-    @JsonProperty("breakdown_detail_udf024") private final JsonNode breakdownDetailUdf024;
-    /** 自定义字段10；外部字段breakdown_detail_udf025。 */
-    @JsonProperty("breakdown_detail_udf025") private final JsonNode breakdownDetailUdf025;
-    /** 自定义字段11；外部字段breakdown_detail_udf026。 */
-    @JsonProperty("breakdown_detail_udf026") private final JsonNode breakdownDetailUdf026;
-    /** 自定义字段12；外部字段breakdown_detail_udf041。 */
-    @JsonProperty("breakdown_detail_udf041") private final JsonNode breakdownDetailUdf041;
-    /** 自定义字段13；外部字段breakdown_detail_udf042。 */
-    @JsonProperty("breakdown_detail_udf042") private final JsonNode breakdownDetailUdf042;
-    /** 需求料件类型；外部字段demand_type。 */
-    @JsonProperty("demand_type") private final JsonNode demandType;
-    /** 料件需求说明；外部字段material_demand_description。 */
-    @JsonProperty("material_demand_description") private final JsonNode materialDemandDescription;
-    /** 特征码；外部字段material_demand_item_feature_no。 */
-    @JsonProperty("material_demand_item_feature_no") private final JsonNode materialDemandItemFeatureNo;
-    /** 特征码规格；外部字段material_demand_item_feature_spec。 */
-    @JsonProperty("material_demand_item_feature_spec") private final JsonNode materialDemandItemFeatureSpec;
-    /** 品号；外部字段material_demand_item_no。 */
-    @JsonProperty("material_demand_item_no") private final JsonNode materialDemandItemNo;
-    /** 品名；外部字段material_demand_item_name。 */
-    @JsonProperty("material_demand_item_name") private final JsonNode materialDemandItemName;
-    /** 规格；外部字段material_demand_item_spec。 */
-    @JsonProperty("material_demand_item_spec") private final JsonNode materialDemandItemSpec;
-    /** 备注；外部字段material_demand_remark。 */
-    @JsonProperty("material_demand_remark") private final JsonNode materialDemandRemark;
-    /** 第二数量；外部字段material_demand_second_qty。 */
-    @JsonProperty("material_demand_second_qty") private final BigDecimal materialDemandSecondQty;
-    /** 序号；外部字段material_demand_seq。 */
-    @JsonProperty("material_demand_seq") private final BigInteger materialDemandSeq;
-    /** 库存数量；外部字段material_demand_inventory_qty。 */
-    @JsonProperty("material_demand_inventory_qty") private final BigDecimal materialDemandInventoryQty;
-    /** 建议业务数量；外部字段suggest_qty。 */
-    @JsonProperty("suggest_qty") private final BigDecimal suggestQty;
-    /** 业务单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
-    /** 业务单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
-    /** 自定义字段0；外部字段material_demand_udf001。 */
-    @JsonProperty("material_demand_udf001") private final BigDecimal materialDemandUdf001;
-    /** 自定义字段1；外部字段material_demand_udf002。 */
-    @JsonProperty("material_demand_udf002") private final BigDecimal materialDemandUdf002;
-    /** 自定义字段2；外部字段material_demand_udf003。 */
-    @JsonProperty("material_demand_udf003") private final BigDecimal materialDemandUdf003;
-    /** 自定义字段3；外部字段material_demand_udf011。 */
-    @JsonProperty("material_demand_udf011") private final BigDecimal materialDemandUdf011;
-    /** 自定义字段4；外部字段material_demand_udf012。 */
-    @JsonProperty("material_demand_udf012") private final BigDecimal materialDemandUdf012;
-    /** 自定义字段5；外部字段material_demand_udf013。 */
-    @JsonProperty("material_demand_udf013") private final BigDecimal materialDemandUdf013;
-    /** 自定义字段6；外部字段material_demand_udf021。 */
-    @JsonProperty("material_demand_udf021") private final JsonNode materialDemandUdf021;
-    /** 自定义字段7；外部字段material_demand_udf022。 */
-    @JsonProperty("material_demand_udf022") private final JsonNode materialDemandUdf022;
-    /** 自定义字段8；外部字段material_demand_udf023。 */
-    @JsonProperty("material_demand_udf023") private final JsonNode materialDemandUdf023;
-    /** 自定义字段9；外部字段material_demand_udf024。 */
-    @JsonProperty("material_demand_udf024") private final JsonNode materialDemandUdf024;
-    /** 自定义字段10；外部字段material_demand_udf025。 */
-    @JsonProperty("material_demand_udf025") private final JsonNode materialDemandUdf025;
-    /** 自定义字段11；外部字段material_demand_udf026。 */
-    @JsonProperty("material_demand_udf026") private final JsonNode materialDemandUdf026;
-    /** 自定义字段12；外部字段material_demand_udf041。 */
-    @JsonProperty("material_demand_udf041") private final JsonNode materialDemandUdf041;
-    /** 自定义字段13；外部字段material_demand_udf042。 */
-    @JsonProperty("material_demand_udf042") private final JsonNode materialDemandUdf042;
-    /** 部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
-    /** 部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
-    /** 人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
-    /** 人员姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
-    /** 反馈日期；外部字段feedback_date。 */
-    @JsonProperty("feedback_date") private final JsonNode feedbackDate;
-    /** 备注；外部字段repair_suggest_remark。 */
-    @JsonProperty("repair_suggest_remark") private final JsonNode repairSuggestRemark;
-    /** 维修建议；外部字段repair_suggest。 */
-    @JsonProperty("repair_suggest") private final JsonNode repairSuggest;
-    /** 序号；外部字段repair_suggest_seq。 */
-    @JsonProperty("repair_suggest_seq") private final BigInteger repairSuggestSeq;
-    /** 自定义字段0；外部字段repair_suggest_udf001。 */
-    @JsonProperty("repair_suggest_udf001") private final BigDecimal repairSuggestUdf001;
-    /** 自定义字段1；外部字段repair_suggest_udf002。 */
-    @JsonProperty("repair_suggest_udf002") private final BigDecimal repairSuggestUdf002;
-    /** 自定义字段2；外部字段repair_suggest_udf003。 */
-    @JsonProperty("repair_suggest_udf003") private final BigDecimal repairSuggestUdf003;
-    /** 自定义字段3；外部字段repair_suggest_udf011。 */
-    @JsonProperty("repair_suggest_udf011") private final BigDecimal repairSuggestUdf011;
-    /** 自定义字段4；外部字段repair_suggest_udf012。 */
-    @JsonProperty("repair_suggest_udf012") private final BigDecimal repairSuggestUdf012;
-    /** 自定义字段5；外部字段repair_suggest_udf013。 */
-    @JsonProperty("repair_suggest_udf013") private final BigDecimal repairSuggestUdf013;
-    /** 自定义字段6；外部字段repair_suggest_udf021。 */
-    @JsonProperty("repair_suggest_udf021") private final JsonNode repairSuggestUdf021;
-    /** 自定义字段7；外部字段repair_suggest_udf022。 */
-    @JsonProperty("repair_suggest_udf022") private final JsonNode repairSuggestUdf022;
-    /** 自定义字段8；外部字段repair_suggest_udf023。 */
-    @JsonProperty("repair_suggest_udf023") private final JsonNode repairSuggestUdf023;
-    /** 自定义字段9；外部字段repair_suggest_udf024。 */
-    @JsonProperty("repair_suggest_udf024") private final JsonNode repairSuggestUdf024;
-    /** 自定义字段10；外部字段repair_suggest_udf025。 */
-    @JsonProperty("repair_suggest_udf025") private final JsonNode repairSuggestUdf025;
-    /** 自定义字段11；外部字段repair_suggest_udf026。 */
-    @JsonProperty("repair_suggest_udf026") private final JsonNode repairSuggestUdf026;
-    /** 自定义字段12；外部字段repair_suggest_udf041。 */
-    @JsonProperty("repair_suggest_udf041") private final JsonNode repairSuggestUdf041;
-    /** 自定义字段13；外部字段repair_suggest_udf042。 */
-    @JsonProperty("repair_suggest_udf042") private final JsonNode repairSuggestUdf042;
-    /** 设备类别编号；外部字段equipment_category_no。 */
-    @JsonProperty("equipment_category_no") private final JsonNode equipmentCategoryNo;
-    /** 设备类别名称；外部字段equipment_category_name。 */
-    @JsonProperty("equipment_category_name") private final JsonNode equipmentCategoryName;
-    /** 设备型号编号；外部字段equipment_model_no。 */
-    @JsonProperty("equipment_model_no") private final JsonNode equipmentModelNo;
-    /** 设备型号名称；外部字段equipment_model_name。 */
-    @JsonProperty("equipment_model_name") private final JsonNode equipmentModelName;
-    /** 子设备编号；外部字段sub_equipment_no。 */
-    @JsonProperty("sub_equipment_no") private final JsonNode subEquipmentNo;
-    /** 子设备名称；外部字段sub_equipment_name。 */
-    @JsonProperty("sub_equipment_name") private final JsonNode subEquipmentName;
-    /** 需求说明；外部字段sub_equipment_demand_demand_description。 */
-    @JsonProperty("sub_equipment_demand_demand_description") private final JsonNode subEquipmentDemandDemandDescription;
-    /** 备注；外部字段sub_equipment_demand_remark。 */
-    @JsonProperty("sub_equipment_demand_remark") private final JsonNode subEquipmentDemandRemark;
-    /** 序号；外部字段sub_equipment_demand_seq。 */
-    @JsonProperty("sub_equipment_demand_seq") private final BigInteger subEquipmentDemandSeq;
-    /** 维修类型；外部字段sub_equipment_demand_repair_type。 */
-    @JsonProperty("sub_equipment_demand_repair_type") private final JsonNode subEquipmentDemandRepairType;
-    /** 自定义字段0；外部字段sub_equipment_demand_udf001。 */
-    @JsonProperty("sub_equipment_demand_udf001") private final BigDecimal subEquipmentDemandUdf001;
-    /** 自定义字段1；外部字段sub_equipment_demand_udf002。 */
-    @JsonProperty("sub_equipment_demand_udf002") private final BigDecimal subEquipmentDemandUdf002;
-    /** 自定义字段2；外部字段sub_equipment_demand_udf003。 */
-    @JsonProperty("sub_equipment_demand_udf003") private final BigDecimal subEquipmentDemandUdf003;
-    /** 自定义字段3；外部字段sub_equipment_demand_udf011。 */
-    @JsonProperty("sub_equipment_demand_udf011") private final BigDecimal subEquipmentDemandUdf011;
-    /** 自定义字段4；外部字段sub_equipment_demand_udf012。 */
-    @JsonProperty("sub_equipment_demand_udf012") private final BigDecimal subEquipmentDemandUdf012;
-    /** 自定义字段5；外部字段sub_equipment_demand_udf013。 */
-    @JsonProperty("sub_equipment_demand_udf013") private final BigDecimal subEquipmentDemandUdf013;
-    /** 自定义字段6；外部字段sub_equipment_demand_udf021。 */
-    @JsonProperty("sub_equipment_demand_udf021") private final JsonNode subEquipmentDemandUdf021;
-    /** 自定义字段7；外部字段sub_equipment_demand_udf022。 */
-    @JsonProperty("sub_equipment_demand_udf022") private final JsonNode subEquipmentDemandUdf022;
-    /** 自定义字段8；外部字段sub_equipment_demand_udf023。 */
-    @JsonProperty("sub_equipment_demand_udf023") private final JsonNode subEquipmentDemandUdf023;
-    /** 自定义字段9；外部字段sub_equipment_demand_udf024。 */
-    @JsonProperty("sub_equipment_demand_udf024") private final JsonNode subEquipmentDemandUdf024;
-    /** 自定义字段10；外部字段sub_equipment_demand_udf025。 */
-    @JsonProperty("sub_equipment_demand_udf025") private final JsonNode subEquipmentDemandUdf025;
-    /** 自定义字段11；外部字段sub_equipment_demand_udf026。 */
-    @JsonProperty("sub_equipment_demand_udf026") private final JsonNode subEquipmentDemandUdf026;
-    /** 自定义字段12；外部字段sub_equipment_demand_udf041。 */
-    @JsonProperty("sub_equipment_demand_udf041") private final JsonNode subEquipmentDemandUdf041;
-    /** 自定义字段13；外部字段sub_equipment_demand_udf042。 */
-    @JsonProperty("sub_equipment_demand_udf042") private final JsonNode subEquipmentDemandUdf042;
-    /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
-    /** 业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
-    /** 需求说明；外部字段component_demand_demand_description。 */
-    @JsonProperty("component_demand_demand_description") private final JsonNode componentDemandDemandDescription;
-    /** 品名；外部字段component_demand_item_name。 */
-    @JsonProperty("component_demand_item_name") private final JsonNode componentDemandItemName;
-    /** 特征码；外部字段component_demand_item_feature_no。 */
-    @JsonProperty("component_demand_item_feature_no") private final JsonNode componentDemandItemFeatureNo;
-    /** 特征码规格；外部字段component_demand_item_feature_spec。 */
-    @JsonProperty("component_demand_item_feature_spec") private final JsonNode componentDemandItemFeatureSpec;
-    /** 品号；外部字段component_demand_item_no。 */
-    @JsonProperty("component_demand_item_no") private final JsonNode componentDemandItemNo;
-    /** 规格；外部字段component_demand_item_spec。 */
-    @JsonProperty("component_demand_item_spec") private final JsonNode componentDemandItemSpec;
-    /** 业务数量；外部字段business_qty。 */
-    @JsonProperty("business_qty") private final BigDecimal businessQty;
-    /** 备注；外部字段component_demand_remark。 */
-    @JsonProperty("component_demand_remark") private final JsonNode componentDemandRemark;
-    /** 第二数量；外部字段component_demand_second_qty。 */
-    @JsonProperty("component_demand_second_qty") private final BigDecimal componentDemandSecondQty;
-    /** 序号；外部字段component_demand_seq。 */
-    @JsonProperty("component_demand_seq") private final BigInteger componentDemandSeq;
-    /** 库存数量；外部字段component_demand_inventory_qty。 */
-    @JsonProperty("component_demand_inventory_qty") private final BigDecimal componentDemandInventoryQty;
-    /** 维修类型；外部字段component_demand_repair_type。 */
-    @JsonProperty("component_demand_repair_type") private final JsonNode componentDemandRepairType;
-    /** 自定义字段0；外部字段component_demand_udf001。 */
-    @JsonProperty("component_demand_udf001") private final BigDecimal componentDemandUdf001;
-    /** 自定义字段1；外部字段component_demand_udf002。 */
-    @JsonProperty("component_demand_udf002") private final BigDecimal componentDemandUdf002;
-    /** 自定义字段2；外部字段component_demand_udf003。 */
-    @JsonProperty("component_demand_udf003") private final BigDecimal componentDemandUdf003;
-    /** 自定义字段3；外部字段component_demand_udf011。 */
-    @JsonProperty("component_demand_udf011") private final BigDecimal componentDemandUdf011;
-    /** 自定义字段4；外部字段component_demand_udf012。 */
-    @JsonProperty("component_demand_udf012") private final BigDecimal componentDemandUdf012;
-    /** 自定义字段5；外部字段component_demand_udf013。 */
-    @JsonProperty("component_demand_udf013") private final BigDecimal componentDemandUdf013;
-    /** 自定义字段6；外部字段component_demand_udf021。 */
-    @JsonProperty("component_demand_udf021") private final JsonNode componentDemandUdf021;
-    /** 自定义字段7；外部字段component_demand_udf022。 */
-    @JsonProperty("component_demand_udf022") private final JsonNode componentDemandUdf022;
-    /** 自定义字段8；外部字段component_demand_udf023。 */
-    @JsonProperty("component_demand_udf023") private final JsonNode componentDemandUdf023;
-    /** 自定义字段9；外部字段component_demand_udf024。 */
-    @JsonProperty("component_demand_udf024") private final JsonNode componentDemandUdf024;
-    /** 自定义字段10；外部字段component_demand_udf025。 */
-    @JsonProperty("component_demand_udf025") private final JsonNode componentDemandUdf025;
-    /** 自定义字段11；外部字段component_demand_udf026。 */
-    @JsonProperty("component_demand_udf026") private final JsonNode componentDemandUdf026;
-    /** 自定义字段12；外部字段component_demand_udf041。 */
-    @JsonProperty("component_demand_udf041") private final JsonNode componentDemandUdf041;
-    /** 自定义字段13；外部字段component_demand_udf042。 */
-    @JsonProperty("component_demand_udf042") private final JsonNode componentDemandUdf042;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
@@ -360,18 +90,18 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
         plantName = value("plant_name");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        demandDate = value("demand_date");
+        docDate = text("doc_date");
+        demandDate = text("demand_date");
         shutdown = bool("shutdown");
         isEmergency = bool("is_emergency");
         sourceTypeKey = value("source_type_key");
-        planCompleteDate = value("plan_complete_date");
-        actualCompleteDate = value("actual_complete_date");
+        planCompleteDate = text("plan_complete_date");
+        actualCompleteDate = text("actual_complete_date");
         repairStatus = value("repair_status");
         remark = value("remark");
         approveStatus = value("approve_status");
         docTypeNo = value("doc_type_no");
-        repairDate = value("repair_date");
+        repairDate = text("repair_date");
         equipmentStatusNo = value("equipment_status_no");
         equipmentStatusName = value("equipment_status_name");
         equipmentNo = value("equipment_no");
@@ -380,150 +110,15 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
         responsibilityDepartmentName = value("responsibility_department_name");
         liablePersonNo = value("liable_person_no");
         liablePersonName = value("liable_person_name");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        breakdownDescription = value("breakdown_description");
-        breakdownNo = value("breakdown_no");
-        breakdownName = value("breakdown_name");
-        breakdownDetailRemark = value("breakdown_detail_remark");
-        breakdownDetailSeq = integer("breakdown_detail_seq");
-        breakdownDetailUdf001 = decimal("breakdown_detail_udf001");
-        breakdownDetailUdf002 = decimal("breakdown_detail_udf002");
-        breakdownDetailUdf003 = decimal("breakdown_detail_udf003");
-        breakdownDetailUdf011 = decimal("breakdown_detail_udf011");
-        breakdownDetailUdf012 = decimal("breakdown_detail_udf012");
-        breakdownDetailUdf013 = decimal("breakdown_detail_udf013");
-        breakdownDetailUdf021 = value("breakdown_detail_udf021");
-        breakdownDetailUdf022 = value("breakdown_detail_udf022");
-        breakdownDetailUdf023 = value("breakdown_detail_udf023");
-        breakdownDetailUdf024 = value("breakdown_detail_udf024");
-        breakdownDetailUdf025 = value("breakdown_detail_udf025");
-        breakdownDetailUdf026 = value("breakdown_detail_udf026");
-        breakdownDetailUdf041 = value("breakdown_detail_udf041");
-        breakdownDetailUdf042 = value("breakdown_detail_udf042");
-        demandType = value("demand_type");
-        materialDemandDescription = value("material_demand_description");
-        materialDemandItemFeatureNo = value("material_demand_item_feature_no");
-        materialDemandItemFeatureSpec = value("material_demand_item_feature_spec");
-        materialDemandItemNo = value("material_demand_item_no");
-        materialDemandItemName = value("material_demand_item_name");
-        materialDemandItemSpec = value("material_demand_item_spec");
-        materialDemandRemark = value("material_demand_remark");
-        materialDemandSecondQty = decimal("material_demand_second_qty");
-        materialDemandSeq = integer("material_demand_seq");
-        materialDemandInventoryQty = decimal("material_demand_inventory_qty");
-        suggestQty = decimal("suggest_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        materialDemandUdf001 = decimal("material_demand_udf001");
-        materialDemandUdf002 = decimal("material_demand_udf002");
-        materialDemandUdf003 = decimal("material_demand_udf003");
-        materialDemandUdf011 = decimal("material_demand_udf011");
-        materialDemandUdf012 = decimal("material_demand_udf012");
-        materialDemandUdf013 = decimal("material_demand_udf013");
-        materialDemandUdf021 = value("material_demand_udf021");
-        materialDemandUdf022 = value("material_demand_udf022");
-        materialDemandUdf023 = value("material_demand_udf023");
-        materialDemandUdf024 = value("material_demand_udf024");
-        materialDemandUdf025 = value("material_demand_udf025");
-        materialDemandUdf026 = value("material_demand_udf026");
-        materialDemandUdf041 = value("material_demand_udf041");
-        materialDemandUdf042 = value("material_demand_udf042");
-        departmentNo = value("department_no");
-        departmentName = value("department_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
-        feedbackDate = value("feedback_date");
-        repairSuggestRemark = value("repair_suggest_remark");
-        repairSuggest = value("repair_suggest");
-        repairSuggestSeq = integer("repair_suggest_seq");
-        repairSuggestUdf001 = decimal("repair_suggest_udf001");
-        repairSuggestUdf002 = decimal("repair_suggest_udf002");
-        repairSuggestUdf003 = decimal("repair_suggest_udf003");
-        repairSuggestUdf011 = decimal("repair_suggest_udf011");
-        repairSuggestUdf012 = decimal("repair_suggest_udf012");
-        repairSuggestUdf013 = decimal("repair_suggest_udf013");
-        repairSuggestUdf021 = value("repair_suggest_udf021");
-        repairSuggestUdf022 = value("repair_suggest_udf022");
-        repairSuggestUdf023 = value("repair_suggest_udf023");
-        repairSuggestUdf024 = value("repair_suggest_udf024");
-        repairSuggestUdf025 = value("repair_suggest_udf025");
-        repairSuggestUdf026 = value("repair_suggest_udf026");
-        repairSuggestUdf041 = value("repair_suggest_udf041");
-        repairSuggestUdf042 = value("repair_suggest_udf042");
-        equipmentCategoryNo = value("equipment_category_no");
-        equipmentCategoryName = value("equipment_category_name");
-        equipmentModelNo = value("equipment_model_no");
-        equipmentModelName = value("equipment_model_name");
-        subEquipmentNo = value("sub_equipment_no");
-        subEquipmentName = value("sub_equipment_name");
-        subEquipmentDemandDemandDescription = value("sub_equipment_demand_demand_description");
-        subEquipmentDemandRemark = value("sub_equipment_demand_remark");
-        subEquipmentDemandSeq = integer("sub_equipment_demand_seq");
-        subEquipmentDemandRepairType = value("sub_equipment_demand_repair_type");
-        subEquipmentDemandUdf001 = decimal("sub_equipment_demand_udf001");
-        subEquipmentDemandUdf002 = decimal("sub_equipment_demand_udf002");
-        subEquipmentDemandUdf003 = decimal("sub_equipment_demand_udf003");
-        subEquipmentDemandUdf011 = decimal("sub_equipment_demand_udf011");
-        subEquipmentDemandUdf012 = decimal("sub_equipment_demand_udf012");
-        subEquipmentDemandUdf013 = decimal("sub_equipment_demand_udf013");
-        subEquipmentDemandUdf021 = value("sub_equipment_demand_udf021");
-        subEquipmentDemandUdf022 = value("sub_equipment_demand_udf022");
-        subEquipmentDemandUdf023 = value("sub_equipment_demand_udf023");
-        subEquipmentDemandUdf024 = value("sub_equipment_demand_udf024");
-        subEquipmentDemandUdf025 = value("sub_equipment_demand_udf025");
-        subEquipmentDemandUdf026 = value("sub_equipment_demand_udf026");
-        subEquipmentDemandUdf041 = value("sub_equipment_demand_udf041");
-        subEquipmentDemandUdf042 = value("sub_equipment_demand_udf042");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        componentDemandDemandDescription = value("component_demand_demand_description");
-        componentDemandItemName = value("component_demand_item_name");
-        componentDemandItemFeatureNo = value("component_demand_item_feature_no");
-        componentDemandItemFeatureSpec = value("component_demand_item_feature_spec");
-        componentDemandItemNo = value("component_demand_item_no");
-        componentDemandItemSpec = value("component_demand_item_spec");
-        businessQty = decimal("business_qty");
-        componentDemandRemark = value("component_demand_remark");
-        componentDemandSecondQty = decimal("component_demand_second_qty");
-        componentDemandSeq = integer("component_demand_seq");
-        componentDemandInventoryQty = decimal("component_demand_inventory_qty");
-        componentDemandRepairType = value("component_demand_repair_type");
-        componentDemandUdf001 = decimal("component_demand_udf001");
-        componentDemandUdf002 = decimal("component_demand_udf002");
-        componentDemandUdf003 = decimal("component_demand_udf003");
-        componentDemandUdf011 = decimal("component_demand_udf011");
-        componentDemandUdf012 = decimal("component_demand_udf012");
-        componentDemandUdf013 = decimal("component_demand_udf013");
-        componentDemandUdf021 = value("component_demand_udf021");
-        componentDemandUdf022 = value("component_demand_udf022");
-        componentDemandUdf023 = value("component_demand_udf023");
-        componentDemandUdf024 = value("component_demand_udf024");
-        componentDemandUdf025 = value("component_demand_udf025");
-        componentDemandUdf026 = value("component_demand_udf026");
-        componentDemandUdf041 = value("component_demand_udf041");
-        componentDemandUdf042 = value("component_demand_udf042");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         lastModifyUserNo = value("last_modify_user_no");
         modifyUserNo = value("modify_user_no");
@@ -546,10 +141,10 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取需求日期（demand_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandDate() { return demandDate.deepCopy(); }
+    public String getDemandDate() { return demandDate; }
 
     /** 读取已停机（shutdown）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getShutdown() { return shutdown; }
@@ -561,10 +156,10 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
 
     /** 读取预计完成日期（plan_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanCompleteDate() { return planCompleteDate.deepCopy(); }
+    public String getPlanCompleteDate() { return planCompleteDate; }
 
     /** 读取实际完成日期（actual_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualCompleteDate() { return actualCompleteDate.deepCopy(); }
+    public String getActualCompleteDate() { return actualCompleteDate; }
 
     /** 读取维修状态（repair_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRepairStatus() { return repairStatus.deepCopy(); }
@@ -579,7 +174,7 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
 
     /** 读取报修日期（repair_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairDate() { return repairDate.deepCopy(); }
+    public String getRepairDate() { return repairDate; }
 
     /** 读取处理状态编号（equipment_status_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEquipmentStatusNo() { return equipmentStatusNo.deepCopy(); }
@@ -605,428 +200,23 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     /** 读取负责人名称（liable_person_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLiablePersonName() { return liablePersonName.deepCopy(); }
 
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取故障详细描述（breakdown_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDescription() { return breakdownDescription.deepCopy(); }
-
-    /** 读取故障编号（breakdown_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownNo() { return breakdownNo.deepCopy(); }
-
-    /** 读取故障名称（breakdown_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownName() { return breakdownName.deepCopy(); }
-
-    /** 读取备注（breakdown_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailRemark() { return breakdownDetailRemark.deepCopy(); }
-
-    /** 读取序号（breakdown_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getBreakdownDetailSeq() { return breakdownDetailSeq; }
-
-    /** 读取自定义字段0（breakdown_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBreakdownDetailUdf001() { return breakdownDetailUdf001; }
-
-    /** 读取自定义字段1（breakdown_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBreakdownDetailUdf002() { return breakdownDetailUdf002; }
-
-    /** 读取自定义字段2（breakdown_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBreakdownDetailUdf003() { return breakdownDetailUdf003; }
-
-    /** 读取自定义字段3（breakdown_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBreakdownDetailUdf011() { return breakdownDetailUdf011; }
-
-    /** 读取自定义字段4（breakdown_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBreakdownDetailUdf012() { return breakdownDetailUdf012; }
-
-    /** 读取自定义字段5（breakdown_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBreakdownDetailUdf013() { return breakdownDetailUdf013; }
-
-    /** 读取自定义字段6（breakdown_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf021() { return breakdownDetailUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（breakdown_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf022() { return breakdownDetailUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（breakdown_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf023() { return breakdownDetailUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（breakdown_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf024() { return breakdownDetailUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（breakdown_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf025() { return breakdownDetailUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（breakdown_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf026() { return breakdownDetailUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（breakdown_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf041() { return breakdownDetailUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（breakdown_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBreakdownDetailUdf042() { return breakdownDetailUdf042.deepCopy(); }
-
-    /** 读取需求料件类型（demand_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandType() { return demandType.deepCopy(); }
-
-    /** 读取料件需求说明（material_demand_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandDescription() { return materialDemandDescription.deepCopy(); }
-
-    /** 读取特征码（material_demand_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandItemFeatureNo() { return materialDemandItemFeatureNo.deepCopy(); }
-
-    /** 读取特征码规格（material_demand_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandItemFeatureSpec() { return materialDemandItemFeatureSpec.deepCopy(); }
-
-    /** 读取品号（material_demand_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandItemNo() { return materialDemandItemNo.deepCopy(); }
-
-    /** 读取品名（material_demand_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandItemName() { return materialDemandItemName.deepCopy(); }
-
-    /** 读取规格（material_demand_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandItemSpec() { return materialDemandItemSpec.deepCopy(); }
-
-    /** 读取备注（material_demand_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandRemark() { return materialDemandRemark.deepCopy(); }
-
-    /** 读取第二数量（material_demand_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandSecondQty() { return materialDemandSecondQty; }
-
-    /** 读取序号（material_demand_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMaterialDemandSeq() { return materialDemandSeq; }
-
-    /** 读取库存数量（material_demand_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandInventoryQty() { return materialDemandInventoryQty; }
-
-    /** 读取建议业务数量（suggest_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSuggestQty() { return suggestQty; }
-
-    /** 读取业务单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
-
-    /** 读取业务单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
-
-    /** 读取自定义字段0（material_demand_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandUdf001() { return materialDemandUdf001; }
-
-    /** 读取自定义字段1（material_demand_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandUdf002() { return materialDemandUdf002; }
-
-    /** 读取自定义字段2（material_demand_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandUdf003() { return materialDemandUdf003; }
-
-    /** 读取自定义字段3（material_demand_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandUdf011() { return materialDemandUdf011; }
-
-    /** 读取自定义字段4（material_demand_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandUdf012() { return materialDemandUdf012; }
-
-    /** 读取自定义字段5（material_demand_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMaterialDemandUdf013() { return materialDemandUdf013; }
-
-    /** 读取自定义字段6（material_demand_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf021() { return materialDemandUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（material_demand_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf022() { return materialDemandUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（material_demand_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf023() { return materialDemandUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（material_demand_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf024() { return materialDemandUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（material_demand_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf025() { return materialDemandUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（material_demand_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf026() { return materialDemandUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（material_demand_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf041() { return materialDemandUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（material_demand_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialDemandUdf042() { return materialDemandUdf042.deepCopy(); }
-
-    /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
-
-    /** 读取部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
-
-    /** 读取人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
-
-    /** 读取人员姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
-
-    /** 读取反馈日期（feedback_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeedbackDate() { return feedbackDate.deepCopy(); }
-
-    /** 读取备注（repair_suggest_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestRemark() { return repairSuggestRemark.deepCopy(); }
-
-    /** 读取维修建议（repair_suggest）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggest() { return repairSuggest.deepCopy(); }
-
-    /** 读取序号（repair_suggest_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getRepairSuggestSeq() { return repairSuggestSeq; }
-
-    /** 读取自定义字段0（repair_suggest_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepairSuggestUdf001() { return repairSuggestUdf001; }
-
-    /** 读取自定义字段1（repair_suggest_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepairSuggestUdf002() { return repairSuggestUdf002; }
-
-    /** 读取自定义字段2（repair_suggest_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepairSuggestUdf003() { return repairSuggestUdf003; }
-
-    /** 读取自定义字段3（repair_suggest_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepairSuggestUdf011() { return repairSuggestUdf011; }
-
-    /** 读取自定义字段4（repair_suggest_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepairSuggestUdf012() { return repairSuggestUdf012; }
-
-    /** 读取自定义字段5（repair_suggest_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRepairSuggestUdf013() { return repairSuggestUdf013; }
-
-    /** 读取自定义字段6（repair_suggest_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf021() { return repairSuggestUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（repair_suggest_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf022() { return repairSuggestUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（repair_suggest_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf023() { return repairSuggestUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（repair_suggest_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf024() { return repairSuggestUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（repair_suggest_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf025() { return repairSuggestUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（repair_suggest_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf026() { return repairSuggestUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（repair_suggest_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf041() { return repairSuggestUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（repair_suggest_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairSuggestUdf042() { return repairSuggestUdf042.deepCopy(); }
-
-    /** 读取设备类别编号（equipment_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentCategoryNo() { return equipmentCategoryNo.deepCopy(); }
-
-    /** 读取设备类别名称（equipment_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentCategoryName() { return equipmentCategoryName.deepCopy(); }
-
-    /** 读取设备型号编号（equipment_model_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentModelNo() { return equipmentModelNo.deepCopy(); }
-
-    /** 读取设备型号名称（equipment_model_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentModelName() { return equipmentModelName.deepCopy(); }
-
-    /** 读取子设备编号（sub_equipment_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentNo() { return subEquipmentNo.deepCopy(); }
-
-    /** 读取子设备名称（sub_equipment_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentName() { return subEquipmentName.deepCopy(); }
-
-    /** 读取需求说明（sub_equipment_demand_demand_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandDemandDescription() { return subEquipmentDemandDemandDescription.deepCopy(); }
-
-    /** 读取备注（sub_equipment_demand_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandRemark() { return subEquipmentDemandRemark.deepCopy(); }
-
-    /** 读取序号（sub_equipment_demand_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSubEquipmentDemandSeq() { return subEquipmentDemandSeq; }
-
-    /** 读取维修类型（sub_equipment_demand_repair_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandRepairType() { return subEquipmentDemandRepairType.deepCopy(); }
-
-    /** 读取自定义字段0（sub_equipment_demand_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSubEquipmentDemandUdf001() { return subEquipmentDemandUdf001; }
-
-    /** 读取自定义字段1（sub_equipment_demand_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSubEquipmentDemandUdf002() { return subEquipmentDemandUdf002; }
-
-    /** 读取自定义字段2（sub_equipment_demand_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSubEquipmentDemandUdf003() { return subEquipmentDemandUdf003; }
-
-    /** 读取自定义字段3（sub_equipment_demand_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSubEquipmentDemandUdf011() { return subEquipmentDemandUdf011; }
-
-    /** 读取自定义字段4（sub_equipment_demand_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSubEquipmentDemandUdf012() { return subEquipmentDemandUdf012; }
-
-    /** 读取自定义字段5（sub_equipment_demand_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSubEquipmentDemandUdf013() { return subEquipmentDemandUdf013; }
-
-    /** 读取自定义字段6（sub_equipment_demand_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf021() { return subEquipmentDemandUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（sub_equipment_demand_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf022() { return subEquipmentDemandUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（sub_equipment_demand_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf023() { return subEquipmentDemandUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（sub_equipment_demand_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf024() { return subEquipmentDemandUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（sub_equipment_demand_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf025() { return subEquipmentDemandUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（sub_equipment_demand_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf026() { return subEquipmentDemandUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（sub_equipment_demand_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf041() { return subEquipmentDemandUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（sub_equipment_demand_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubEquipmentDemandUdf042() { return subEquipmentDemandUdf042.deepCopy(); }
-
-    /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
-
-    /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
-
-    /** 读取需求说明（component_demand_demand_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandDemandDescription() { return componentDemandDemandDescription.deepCopy(); }
-
-    /** 读取品名（component_demand_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandItemName() { return componentDemandItemName.deepCopy(); }
-
-    /** 读取特征码（component_demand_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandItemFeatureNo() { return componentDemandItemFeatureNo.deepCopy(); }
-
-    /** 读取特征码规格（component_demand_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandItemFeatureSpec() { return componentDemandItemFeatureSpec.deepCopy(); }
-
-    /** 读取品号（component_demand_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandItemNo() { return componentDemandItemNo.deepCopy(); }
-
-    /** 读取规格（component_demand_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandItemSpec() { return componentDemandItemSpec.deepCopy(); }
-
-    /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBusinessQty() { return businessQty; }
-
-    /** 读取备注（component_demand_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandRemark() { return componentDemandRemark.deepCopy(); }
-
-    /** 读取第二数量（component_demand_second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandSecondQty() { return componentDemandSecondQty; }
-
-    /** 读取序号（component_demand_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getComponentDemandSeq() { return componentDemandSeq; }
-
-    /** 读取库存数量（component_demand_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandInventoryQty() { return componentDemandInventoryQty; }
-
-    /** 读取维修类型（component_demand_repair_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandRepairType() { return componentDemandRepairType.deepCopy(); }
-
-    /** 读取自定义字段0（component_demand_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandUdf001() { return componentDemandUdf001; }
-
-    /** 读取自定义字段1（component_demand_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandUdf002() { return componentDemandUdf002; }
-
-    /** 读取自定义字段2（component_demand_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandUdf003() { return componentDemandUdf003; }
-
-    /** 读取自定义字段3（component_demand_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandUdf011() { return componentDemandUdf011; }
-
-    /** 读取自定义字段4（component_demand_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandUdf012() { return componentDemandUdf012; }
-
-    /** 读取自定义字段5（component_demand_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getComponentDemandUdf013() { return componentDemandUdf013; }
-
-    /** 读取自定义字段6（component_demand_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf021() { return componentDemandUdf021.deepCopy(); }
-
-    /** 读取自定义字段7（component_demand_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf022() { return componentDemandUdf022.deepCopy(); }
-
-    /** 读取自定义字段8（component_demand_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf023() { return componentDemandUdf023.deepCopy(); }
-
-    /** 读取自定义字段9（component_demand_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf024() { return componentDemandUdf024.deepCopy(); }
-
-    /** 读取自定义字段10（component_demand_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf025() { return componentDemandUdf025.deepCopy(); }
-
-    /** 读取自定义字段11（component_demand_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf026() { return componentDemandUdf026.deepCopy(); }
-
-    /** 读取自定义字段12（component_demand_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf041() { return componentDemandUdf041.deepCopy(); }
-
-    /** 读取自定义字段13（component_demand_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentDemandUdf042() { return componentDemandUdf042.deepCopy(); }
-
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -1035,7 +225,7 @@ public final class RepairRequestionQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }

@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SF_MO_ROUTING Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SF_MO_ROUTING Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingQueryRow extends E10ObservedRecord {
@@ -15,14 +15,12 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     @JsonProperty("om_site_id") private final JsonNode omSiteId;
     /** 工厂名称；外部字段plant_name。 */
     @JsonProperty("plant_name") private final JsonNode plantName;
-    /** 主键；外部字段mo_routing_id。 */
-    @JsonProperty("mo_routing_id") private final JsonNode moRoutingId;
     /** 工单单号；外部字段wo_no。 */
     @JsonProperty("wo_no") private final JsonNode woNo;
     /** 紧急；外部字段urgency_flag。 */
     @JsonProperty("urgency_flag") private final Boolean urgencyFlag;
     /** 单据日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 产品品号；外部字段item_no。 */
     @JsonProperty("item_no") private final JsonNode itemNo;
     /** 产品品名；外部字段item_description。 */
@@ -34,7 +32,7 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     /** BOM版次；外部字段bom_version。 */
     @JsonProperty("bom_version") private final JsonNode bomVersion;
     /** BOM日期；外部字段bom_date。 */
-    @JsonProperty("bom_date") private final JsonNode bomDate;
+    @JsonProperty("bom_date") private final String bomDate;
     /** 状态码；外部字段status。 */
     @JsonProperty("status") private final JsonNode status;
     /** 批工单；外部字段wo_lot。 */
@@ -70,13 +68,13 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     /** 工作中心名称；外部字段workstation_name。 */
     @JsonProperty("workstation_name") private final JsonNode workstationName;
     /** 预计开工日期；外部字段plan_start_date。 */
-    @JsonProperty("plan_start_date") private final JsonNode planStartDate;
+    @JsonProperty("plan_start_date") private final String planStartDate;
     /** 预计完工日期；外部字段plan_complete_date。 */
-    @JsonProperty("plan_complete_date") private final JsonNode planCompleteDate;
+    @JsonProperty("plan_complete_date") private final String planCompleteDate;
     /** 实际开工日期；外部字段actual_start_date。 */
-    @JsonProperty("actual_start_date") private final JsonNode actualStartDate;
+    @JsonProperty("actual_start_date") private final String actualStartDate;
     /** 实际完工日期；外部字段actual_complete_date。 */
-    @JsonProperty("actual_complete_date") private final JsonNode actualCompleteDate;
+    @JsonProperty("actual_complete_date") private final String actualCompleteDate;
     /** 计划批号；外部字段plan_lot_no。 */
     @JsonProperty("plan_lot_no") private final JsonNode planLotNo;
     /** 源工单号；外部字段source_doc_no。 */
@@ -97,271 +95,44 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 特征码规格；外部字段item_feature_spec。 */
     @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
-    /** 序号；外部字段sequencenumber。 */
-    @JsonProperty("sequencenumber") private final BigInteger sequencenumber;
-    /** 工序；外部字段operation_seq。 */
-    @JsonProperty("operation_seq") private final JsonNode operationSeq;
-    /** 工艺编号；外部字段operation_code。 */
-    @JsonProperty("operation_code") private final JsonNode operationCode;
-    /** 工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
-    /** 工艺说明；外部字段operation_comment。 */
-    @JsonProperty("operation_comment") private final JsonNode operationComment;
-    /** 质检模式；外部字段inspect_mode。 */
-    @JsonProperty("inspect_mode") private final JsonNode inspectMode;
-    /** 自动判定；外部字段auto_decide。 */
-    @JsonProperty("auto_decide") private final Boolean autoDecide;
-    /** 性质；外部字段character。 */
-    @JsonProperty("character") private final JsonNode character;
-    /** 工作中心约束；外部字段work_center_constrain。 */
-    @JsonProperty("work_center_constrain") private final Boolean workCenterConstrain;
-    /** 拆并方式；外部字段split_merge。 */
-    @JsonProperty("split_merge") private final JsonNode splitMerge;
-    /** 加工前单位编号；外部字段mo_routing_d_unit_code。 */
-    @JsonProperty("mo_routing_d_unit_code") private final JsonNode moRoutingDUnitCode;
-    /** 加工前单位名称；外部字段mo_routing_d_unit_name。 */
-    @JsonProperty("mo_routing_d_unit_name") private final JsonNode moRoutingDUnitName;
-    /** 加工后单位编号；外部字段mo_routing_d_after_processing_unit_code。 */
-    @JsonProperty("mo_routing_d_after_processing_unit_code") private final JsonNode moRoutingDAfterProcessingUnitCode;
-    /** 加工后单位名称；外部字段mo_routing_d_after_processing_unit_name。 */
-    @JsonProperty("mo_routing_d_after_processing_unit_name") private final JsonNode moRoutingDAfterProcessingUnitName;
-    /** 转换率；外部字段mo_routing_d_conversion_rate。 */
-    @JsonProperty("mo_routing_d_conversion_rate") private final BigDecimal moRoutingDConversionRate;
-    /** 底数；外部字段denominator。 */
-    @JsonProperty("denominator") private final BigInteger denominator;
-    /** 超入率；外部字段mo_routing_d_receipt_overrun_rate。 */
-    @JsonProperty("mo_routing_d_receipt_overrun_rate") private final BigDecimal moRoutingDReceiptOverrunRate;
-    /** 标准机时(秒)；外部字段standard_machine_hour。 */
-    @JsonProperty("standard_machine_hour") private final BigInteger standardMachineHour;
-    /** 标准人时(秒)；外部字段standard_man_hour。 */
-    @JsonProperty("standard_man_hour") private final BigInteger standardManHour;
-    /** 实际机时(秒)；外部字段act_machine_hours。 */
-    @JsonProperty("act_machine_hours") private final BigInteger actMachineHours;
-    /** 实际人时(秒)；外部字段act_man_hours。 */
-    @JsonProperty("act_man_hours") private final BigInteger actManHours;
-    /** 工时批量；外部字段hour_batch_qty。 */
-    @JsonProperty("hour_batch_qty") private final BigDecimal hourBatchQty;
-    /** 计件单价；外部字段piece_price。 */
-    @JsonProperty("piece_price") private final BigDecimal piecePrice;
-    /** 每小时工资；外部字段labor_ratio。 */
-    @JsonProperty("labor_ratio") private final BigDecimal laborRatio;
-    /** 待投入量；外部字段to_issue_qty。 */
-    @JsonProperty("to_issue_qty") private final BigDecimal toIssueQty;
-    /** 正常投入；外部字段issued_qty。 */
-    @JsonProperty("issued_qty") private final BigDecimal issuedQty;
-    /** 返工投入；外部字段rework_issue_qty。 */
-    @JsonProperty("rework_issue_qty") private final BigDecimal reworkIssueQty;
-    /** 投入调整量；外部字段transfer_in_qty。 */
-    @JsonProperty("transfer_in_qty") private final BigDecimal transferInQty;
-    /** 待上线量；外部字段to_check_in_qty。 */
-    @JsonProperty("to_check_in_qty") private final BigDecimal toCheckInQty;
-    /** 跳站转出；外部字段skip_transfer_qty。 */
-    @JsonProperty("skip_transfer_qty") private final BigDecimal skipTransferQty;
-    /** 转出调整量；外部字段transfer_out_qty。 */
-    @JsonProperty("transfer_out_qty") private final BigDecimal transferOutQty;
-    /** 预计开工日期；外部字段mo_routing_d_plan_start_date。 */
-    @JsonProperty("mo_routing_d_plan_start_date") private final JsonNode moRoutingDPlanStartDate;
-    /** 预计完工日期；外部字段mo_routing_d_plan_complete_date。 */
-    @JsonProperty("mo_routing_d_plan_complete_date") private final JsonNode moRoutingDPlanCompleteDate;
-    /** 实际开工日期；外部字段act_start_date。 */
-    @JsonProperty("act_start_date") private final JsonNode actStartDate;
-    /** 实际完工日期；外部字段act_complete_date。 */
-    @JsonProperty("act_complete_date") private final JsonNode actCompleteDate;
-    /** 备注；外部字段mo_routing_d_remark。 */
-    @JsonProperty("mo_routing_d_remark") private final JsonNode moRoutingDRemark;
-    /** 后工序；外部字段to_seq。 */
-    @JsonProperty("to_seq") private final JsonNode toSeq;
-    /** 加工后单位编号；外部字段mo_routing_path_unit_code。 */
-    @JsonProperty("mo_routing_path_unit_code") private final JsonNode moRoutingPathUnitCode;
-    /** 加工后单位名称；外部字段mo_routing_path_unit_name。 */
-    @JsonProperty("mo_routing_path_unit_name") private final JsonNode moRoutingPathUnitName;
-    /** 转换率；外部字段mo_routing_path_conversion_rate。 */
-    @JsonProperty("mo_routing_path_conversion_rate") private final BigDecimal moRoutingPathConversionRate;
-    /** 底数；外部字段mo_routing_path_denominator。 */
-    @JsonProperty("mo_routing_path_denominator") private final BigInteger moRoutingPathDenominator;
-    /** 组成用量；外部字段mo_routing_path_qty_per。 */
-    @JsonProperty("mo_routing_path_qty_per") private final BigDecimal moRoutingPathQtyPer;
-    /** 备注；外部字段mo_routing_path_remark。 */
-    @JsonProperty("mo_routing_path_remark") private final JsonNode moRoutingPathRemark;
-    /** 性质；外部字段mo_routing_path_rtk。 */
-    @JsonProperty("mo_routing_path_rtk") private final JsonNode moRoutingPathRtk;
-    /** 工作中心编号；外部字段routing_wip_source_id_code。 */
-    @JsonProperty("routing_wip_source_id_code") private final JsonNode routingWipSourceIdCode;
-    /** 工作中心名称；外部字段routing_wip_source_id_name。 */
-    @JsonProperty("routing_wip_source_id_name") private final JsonNode routingWipSourceIdName;
-    /** 委外待收货量；外部字段to_arrival_qty。 */
-    @JsonProperty("to_arrival_qty") private final BigDecimal toArrivalQty;
-    /** 待上线量；外部字段mo_routing_wip_to_check_in_qty。 */
-    @JsonProperty("mo_routing_wip_to_check_in_qty") private final BigDecimal moRoutingWipToCheckInQty;
-    /** 待下线量；外部字段to_check_out_qty。 */
-    @JsonProperty("to_check_out_qty") private final BigDecimal toCheckOutQty;
-    /** 待判定量；外部字段to_decide_qty。 */
-    @JsonProperty("to_decide_qty") private final BigDecimal toDecideQty;
-    /** 待检验量；外部字段to_qc_qty。 */
-    @JsonProperty("to_qc_qty") private final BigDecimal toQcQty;
-    /** 待转移量；外部字段to_transfer_qty。 */
-    @JsonProperty("to_transfer_qty") private final BigDecimal toTransferQty;
-    /** 投入调整量；外部字段mo_routing_wip_transfer_in_qty。 */
-    @JsonProperty("mo_routing_wip_transfer_in_qty") private final BigDecimal moRoutingWipTransferInQty;
-    /** 投入量；外部字段mo_routing_wip_issued_qty。 */
-    @JsonProperty("mo_routing_wip_issued_qty") private final BigDecimal moRoutingWipIssuedQty;
-    /** 待派工量；外部字段to_dispatch_qty。 */
-    @JsonProperty("to_dispatch_qty") private final BigDecimal toDispatchQty;
-    /** 超入量；外部字段bonus_qty。 */
-    @JsonProperty("bonus_qty") private final BigDecimal bonusQty;
-    /** 完成数量；外部字段completed_qty。 */
-    @JsonProperty("completed_qty") private final BigDecimal completedQty;
-    /** 返工数量；外部字段rework_qty。 */
-    @JsonProperty("rework_qty") private final BigDecimal reworkQty;
-    /** 跳站转出；外部字段mo_routing_wip_skip_transfer_qty。 */
-    @JsonProperty("mo_routing_wip_skip_transfer_qty") private final BigDecimal moRoutingWipSkipTransferQty;
-    /** 转出调整量；外部字段mo_routing_wip_transfer_out_qty。 */
-    @JsonProperty("mo_routing_wip_transfer_out_qty") private final BigDecimal moRoutingWipTransferOutQty;
-    /** 破坏数量；外部字段destroyed_qty。 */
-    @JsonProperty("destroyed_qty") private final BigDecimal destroyedQty;
-    /** 暂存数量；外部字段hold_qty。 */
-    @JsonProperty("hold_qty") private final BigDecimal holdQty;
-    /** 报废数量；外部字段mo_routing_wip_scrap_qty。 */
-    @JsonProperty("mo_routing_wip_scrap_qty") private final BigDecimal moRoutingWipScrapQty;
-    /** 允收量；外部字段accepted_qty。 */
-    @JsonProperty("accepted_qty") private final BigDecimal acceptedQty;
-    /** 让步接收量；外部字段concession_qty。 */
-    @JsonProperty("concession_qty") private final BigDecimal concessionQty;
-    /** 检验破坏量；外部字段qc_destroyed_qty。 */
-    @JsonProperty("qc_destroyed_qty") private final BigDecimal qcDestroyedQty;
-    /** 检验报废量；外部字段qc_scrap_qty。 */
-    @JsonProperty("qc_scrap_qty") private final BigDecimal qcScrapQty;
-    /** 拒收量；外部字段reject_qty。 */
-    @JsonProperty("reject_qty") private final BigDecimal rejectQty;
-    /** 盘盈亏量；外部字段inventory_profit_loss_qty。 */
-    @JsonProperty("inventory_profit_loss_qty") private final BigDecimal inventoryProfitLossQty;
-    /** 备注；外部字段mo_routing_wip_remark。 */
-    @JsonProperty("mo_routing_wip_remark") private final JsonNode moRoutingWipRemark;
-    /** 预计完工日期；外部字段mo_routing_wip_plan_complete_date。 */
-    @JsonProperty("mo_routing_wip_plan_complete_date") private final JsonNode moRoutingWipPlanCompleteDate;
-    /** 性质；外部字段mo_routing_work_center_source_id_rtk。 */
-    @JsonProperty("mo_routing_work_center_source_id_rtk") private final JsonNode moRoutingWorkCenterSourceIdRtk;
-    /** 工作中心编号；外部字段mo_routing_work_center_source_id_code。 */
-    @JsonProperty("mo_routing_work_center_source_id_code") private final JsonNode moRoutingWorkCenterSourceIdCode;
-    /** 工作中心名称；外部字段mo_routing_work_center_source_id_name。 */
-    @JsonProperty("mo_routing_work_center_source_id_name") private final JsonNode moRoutingWorkCenterSourceIdName;
-    /** 主要；外部字段main_station。 */
-    @JsonProperty("main_station") private final Boolean mainStation;
-    /** 备注；外部字段mo_routing_work_center_remark。 */
-    @JsonProperty("mo_routing_work_center_remark") private final JsonNode moRoutingWorkCenterRemark;
-    /** 子工序；外部字段sub_operation_seq。 */
-    @JsonProperty("sub_operation_seq") private final JsonNode subOperationSeq;
-    /** 子工艺编号；外部字段mo_routing_sub_operation_sub_operation_id_operation_code。 */
-    @JsonProperty("mo_routing_sub_operation_sub_operation_id_operation_code") private final JsonNode moRoutingSubOperationSubOperationIdOperationCode;
-    /** 子工艺名称；外部字段mo_routing_sub_operation_sub_operation_id_operation_name。 */
-    @JsonProperty("mo_routing_sub_operation_sub_operation_id_operation_name") private final JsonNode moRoutingSubOperationSubOperationIdOperationName;
-    /** 实际人时(秒)；外部字段act_man_hour。 */
-    @JsonProperty("act_man_hour") private final BigInteger actManHour;
-    /** 标准人时(秒)；外部字段mo_routing_sub_operation_standard_man_hour。 */
-    @JsonProperty("mo_routing_sub_operation_standard_man_hour") private final BigInteger moRoutingSubOperationStandardManHour;
-    /** 标准机时(秒)；外部字段mo_routing_sub_operation_standard_machine_hour。 */
-    @JsonProperty("mo_routing_sub_operation_standard_machine_hour") private final BigInteger moRoutingSubOperationStandardMachineHour;
-    /** 实际机时(秒)；外部字段act_machine_hour。 */
-    @JsonProperty("act_machine_hour") private final BigInteger actMachineHour;
-    /** 工时批量；外部字段mo_routing_sub_operation_hour_batch_qty。 */
-    @JsonProperty("mo_routing_sub_operation_hour_batch_qty") private final BigDecimal moRoutingSubOperationHourBatchQty;
-    /** 每小时工资；外部字段mo_routing_sub_operation_labor_ratio。 */
-    @JsonProperty("mo_routing_sub_operation_labor_ratio") private final BigDecimal moRoutingSubOperationLaborRatio;
-    /** 计件单价；外部字段mo_routing_sub_operation_piece_price。 */
-    @JsonProperty("mo_routing_sub_operation_piece_price") private final BigDecimal moRoutingSubOperationPiecePrice;
-    /** 备注；外部字段mo_routing_sub_operation_remark。 */
-    @JsonProperty("mo_routing_sub_operation_remark") private final JsonNode moRoutingSubOperationRemark;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 登录名；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 用户名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 用户名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 登录名；外部字段wo_op_production_detail_approver_no。 */
-    @JsonProperty("wo_op_production_detail_approver_no") private final JsonNode woOpProductionDetailApproverNo;
-    /** 用户名；外部字段wo_op_production_detail_approver_name。 */
-    @JsonProperty("wo_op_production_detail_approver_name") private final JsonNode woOpProductionDetailApproverName;
-    /** 修改日期；外部字段wo_op_production_detail_approve_date。 */
-    @JsonProperty("wo_op_production_detail_approve_date") private final JsonNode woOpProductionDetailApproveDate;
-    /** 登录名；外部字段wo_op_production_detail_create_user_no。 */
-    @JsonProperty("wo_op_production_detail_create_user_no") private final JsonNode woOpProductionDetailCreateUserNo;
-    /** 用户名；外部字段wo_op_production_detail_create_user_name。 */
-    @JsonProperty("wo_op_production_detail_create_user_name") private final JsonNode woOpProductionDetailCreateUserName;
-    /** 创建日期；外部字段wo_op_production_detail_create_date。 */
-    @JsonProperty("wo_op_production_detail_create_date") private final JsonNode woOpProductionDetailCreateDate;
-    /** 登录名；外部字段wo_op_production_detail_last_modify_user_no。 */
-    @JsonProperty("wo_op_production_detail_last_modify_user_no") private final JsonNode woOpProductionDetailLastModifyUserNo;
-    /** 用户名；外部字段wo_op_production_detail_last_modify_user_name。 */
-    @JsonProperty("wo_op_production_detail_last_modify_user_name") private final JsonNode woOpProductionDetailLastModifyUserName;
-    /** 最后修改日期；外部字段wo_op_production_detail_last_modify_date。 */
-    @JsonProperty("wo_op_production_detail_last_modify_date") private final JsonNode woOpProductionDetailLastModifyDate;
-    /** 登录名；外部字段wo_op_production_detail_modify_user_no。 */
-    @JsonProperty("wo_op_production_detail_modify_user_no") private final JsonNode woOpProductionDetailModifyUserNo;
-    /** 用户名；外部字段wo_op_production_detail_modify_user_name。 */
-    @JsonProperty("wo_op_production_detail_modify_user_name") private final JsonNode woOpProductionDetailModifyUserName;
-    /** 修改日期；外部字段wo_op_production_detail_modify_date。 */
-    @JsonProperty("wo_op_production_detail_modify_date") private final JsonNode woOpProductionDetailModifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private MoRoutingQueryRow(JsonNode node) {
         super(node);
         omSiteId = value("om_site_id");
         plantName = value("plant_name");
-        moRoutingId = value("mo_routing_id");
         woNo = value("wo_no");
         urgencyFlag = bool("urgency_flag");
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         itemNo = value("item_no");
         itemDescription = value("item_description");
         itemSpec = value("item_spec");
         itemFeatureNo = value("item_feature_no");
         bomVersion = value("bom_version");
-        bomDate = value("bom_date");
+        bomDate = text("bom_date");
         status = value("status");
         woLot = bool("wo_lot");
         opControl = value("op_control");
@@ -379,10 +150,10 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
         sourceTypeKey = value("source_type_key");
         workstationNo = value("workstation_no");
         workstationName = value("workstation_name");
-        planStartDate = value("plan_start_date");
-        planCompleteDate = value("plan_complete_date");
-        actualStartDate = value("actual_start_date");
-        actualCompleteDate = value("actual_complete_date");
+        planStartDate = text("plan_start_date");
+        planCompleteDate = text("plan_complete_date");
+        actualStartDate = text("actual_start_date");
+        actualCompleteDate = text("actual_complete_date");
         planLotNo = value("plan_lot_no");
         sourceDocNo = value("source_doc_no");
         upperLevelWoNo = value("upper_level_wo_no");
@@ -393,131 +164,18 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
         administrationUnitName = value("administration_unit_name");
         approveStatus = value("approve_status");
         itemFeatureSpec = value("item_feature_spec");
-        sequencenumber = integer("sequencenumber");
-        operationSeq = value("operation_seq");
-        operationCode = value("operation_code");
-        operationName = value("operation_name");
-        operationComment = value("operation_comment");
-        inspectMode = value("inspect_mode");
-        autoDecide = bool("auto_decide");
-        character = value("character");
-        workCenterConstrain = bool("work_center_constrain");
-        splitMerge = value("split_merge");
-        moRoutingDUnitCode = value("mo_routing_d_unit_code");
-        moRoutingDUnitName = value("mo_routing_d_unit_name");
-        moRoutingDAfterProcessingUnitCode = value("mo_routing_d_after_processing_unit_code");
-        moRoutingDAfterProcessingUnitName = value("mo_routing_d_after_processing_unit_name");
-        moRoutingDConversionRate = decimal("mo_routing_d_conversion_rate");
-        denominator = integer("denominator");
-        moRoutingDReceiptOverrunRate = decimal("mo_routing_d_receipt_overrun_rate");
-        standardMachineHour = integer("standard_machine_hour");
-        standardManHour = integer("standard_man_hour");
-        actMachineHours = integer("act_machine_hours");
-        actManHours = integer("act_man_hours");
-        hourBatchQty = decimal("hour_batch_qty");
-        piecePrice = decimal("piece_price");
-        laborRatio = decimal("labor_ratio");
-        toIssueQty = decimal("to_issue_qty");
-        issuedQty = decimal("issued_qty");
-        reworkIssueQty = decimal("rework_issue_qty");
-        transferInQty = decimal("transfer_in_qty");
-        toCheckInQty = decimal("to_check_in_qty");
-        skipTransferQty = decimal("skip_transfer_qty");
-        transferOutQty = decimal("transfer_out_qty");
-        moRoutingDPlanStartDate = value("mo_routing_d_plan_start_date");
-        moRoutingDPlanCompleteDate = value("mo_routing_d_plan_complete_date");
-        actStartDate = value("act_start_date");
-        actCompleteDate = value("act_complete_date");
-        moRoutingDRemark = value("mo_routing_d_remark");
-        toSeq = value("to_seq");
-        moRoutingPathUnitCode = value("mo_routing_path_unit_code");
-        moRoutingPathUnitName = value("mo_routing_path_unit_name");
-        moRoutingPathConversionRate = decimal("mo_routing_path_conversion_rate");
-        moRoutingPathDenominator = integer("mo_routing_path_denominator");
-        moRoutingPathQtyPer = decimal("mo_routing_path_qty_per");
-        moRoutingPathRemark = value("mo_routing_path_remark");
-        moRoutingPathRtk = value("mo_routing_path_rtk");
-        routingWipSourceIdCode = value("routing_wip_source_id_code");
-        routingWipSourceIdName = value("routing_wip_source_id_name");
-        toArrivalQty = decimal("to_arrival_qty");
-        moRoutingWipToCheckInQty = decimal("mo_routing_wip_to_check_in_qty");
-        toCheckOutQty = decimal("to_check_out_qty");
-        toDecideQty = decimal("to_decide_qty");
-        toQcQty = decimal("to_qc_qty");
-        toTransferQty = decimal("to_transfer_qty");
-        moRoutingWipTransferInQty = decimal("mo_routing_wip_transfer_in_qty");
-        moRoutingWipIssuedQty = decimal("mo_routing_wip_issued_qty");
-        toDispatchQty = decimal("to_dispatch_qty");
-        bonusQty = decimal("bonus_qty");
-        completedQty = decimal("completed_qty");
-        reworkQty = decimal("rework_qty");
-        moRoutingWipSkipTransferQty = decimal("mo_routing_wip_skip_transfer_qty");
-        moRoutingWipTransferOutQty = decimal("mo_routing_wip_transfer_out_qty");
-        destroyedQty = decimal("destroyed_qty");
-        holdQty = decimal("hold_qty");
-        moRoutingWipScrapQty = decimal("mo_routing_wip_scrap_qty");
-        acceptedQty = decimal("accepted_qty");
-        concessionQty = decimal("concession_qty");
-        qcDestroyedQty = decimal("qc_destroyed_qty");
-        qcScrapQty = decimal("qc_scrap_qty");
-        rejectQty = decimal("reject_qty");
-        inventoryProfitLossQty = decimal("inventory_profit_loss_qty");
-        moRoutingWipRemark = value("mo_routing_wip_remark");
-        moRoutingWipPlanCompleteDate = value("mo_routing_wip_plan_complete_date");
-        moRoutingWorkCenterSourceIdRtk = value("mo_routing_work_center_source_id_rtk");
-        moRoutingWorkCenterSourceIdCode = value("mo_routing_work_center_source_id_code");
-        moRoutingWorkCenterSourceIdName = value("mo_routing_work_center_source_id_name");
-        mainStation = bool("main_station");
-        moRoutingWorkCenterRemark = value("mo_routing_work_center_remark");
-        subOperationSeq = value("sub_operation_seq");
-        moRoutingSubOperationSubOperationIdOperationCode = value("mo_routing_sub_operation_sub_operation_id_operation_code");
-        moRoutingSubOperationSubOperationIdOperationName = value("mo_routing_sub_operation_sub_operation_id_operation_name");
-        actManHour = integer("act_man_hour");
-        moRoutingSubOperationStandardManHour = integer("mo_routing_sub_operation_standard_man_hour");
-        moRoutingSubOperationStandardMachineHour = integer("mo_routing_sub_operation_standard_machine_hour");
-        actMachineHour = integer("act_machine_hour");
-        moRoutingSubOperationHourBatchQty = decimal("mo_routing_sub_operation_hour_batch_qty");
-        moRoutingSubOperationLaborRatio = decimal("mo_routing_sub_operation_labor_ratio");
-        moRoutingSubOperationPiecePrice = decimal("mo_routing_sub_operation_piece_price");
-        moRoutingSubOperationRemark = value("mo_routing_sub_operation_remark");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        woOpProductionDetailApproverNo = value("wo_op_production_detail_approver_no");
-        woOpProductionDetailApproverName = value("wo_op_production_detail_approver_name");
-        woOpProductionDetailApproveDate = value("wo_op_production_detail_approve_date");
-        woOpProductionDetailCreateUserNo = value("wo_op_production_detail_create_user_no");
-        woOpProductionDetailCreateUserName = value("wo_op_production_detail_create_user_name");
-        woOpProductionDetailCreateDate = value("wo_op_production_detail_create_date");
-        woOpProductionDetailLastModifyUserNo = value("wo_op_production_detail_last_modify_user_no");
-        woOpProductionDetailLastModifyUserName = value("wo_op_production_detail_last_modify_user_name");
-        woOpProductionDetailLastModifyDate = value("wo_op_production_detail_last_modify_date");
-        woOpProductionDetailModifyUserNo = value("wo_op_production_detail_modify_user_no");
-        woOpProductionDetailModifyUserName = value("wo_op_production_detail_modify_user_name");
-        woOpProductionDetailModifyDate = value("wo_op_production_detail_modify_date");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -530,9 +188,6 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlantName() { return plantName.deepCopy(); }
 
-    /** 读取主键（mo_routing_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingId() { return moRoutingId.deepCopy(); }
-
     /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getWoNo() { return woNo.deepCopy(); }
 
@@ -540,7 +195,7 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public Boolean getUrgencyFlag() { return urgencyFlag; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取产品品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
@@ -558,7 +213,7 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public JsonNode getBomVersion() { return bomVersion.deepCopy(); }
 
     /** 读取BOM日期（bom_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBomDate() { return bomDate.deepCopy(); }
+    public String getBomDate() { return bomDate; }
 
     /** 读取状态码（status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getStatus() { return status.deepCopy(); }
@@ -612,16 +267,16 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
 
     /** 读取预计开工日期（plan_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanStartDate() { return planStartDate.deepCopy(); }
+    public String getPlanStartDate() { return planStartDate; }
 
     /** 读取预计完工日期（plan_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanCompleteDate() { return planCompleteDate.deepCopy(); }
+    public String getPlanCompleteDate() { return planCompleteDate; }
 
     /** 读取实际开工日期（actual_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualStartDate() { return actualStartDate.deepCopy(); }
+    public String getActualStartDate() { return actualStartDate; }
 
     /** 读取实际完工日期（actual_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualCompleteDate() { return actualCompleteDate.deepCopy(); }
+    public String getActualCompleteDate() { return actualCompleteDate; }
 
     /** 读取计划批号（plan_lot_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPlanLotNo() { return planLotNo.deepCopy(); }
@@ -653,309 +308,6 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
 
-    /** 读取序号（sequencenumber）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSequencenumber() { return sequencenumber; }
-
-    /** 读取工序（operation_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationSeq() { return operationSeq.deepCopy(); }
-
-    /** 读取工艺编号（operation_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationCode() { return operationCode.deepCopy(); }
-
-    /** 读取工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
-
-    /** 读取工艺说明（operation_comment）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationComment() { return operationComment.deepCopy(); }
-
-    /** 读取质检模式（inspect_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectMode() { return inspectMode.deepCopy(); }
-
-    /** 读取自动判定（auto_decide）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getAutoDecide() { return autoDecide; }
-
-    /** 读取性质（character）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCharacter() { return character.deepCopy(); }
-
-    /** 读取工作中心约束（work_center_constrain）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getWorkCenterConstrain() { return workCenterConstrain; }
-
-    /** 读取拆并方式（split_merge）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSplitMerge() { return splitMerge.deepCopy(); }
-
-    /** 读取加工前单位编号（mo_routing_d_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDUnitCode() { return moRoutingDUnitCode.deepCopy(); }
-
-    /** 读取加工前单位名称（mo_routing_d_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDUnitName() { return moRoutingDUnitName.deepCopy(); }
-
-    /** 读取加工后单位编号（mo_routing_d_after_processing_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDAfterProcessingUnitCode() { return moRoutingDAfterProcessingUnitCode.deepCopy(); }
-
-    /** 读取加工后单位名称（mo_routing_d_after_processing_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDAfterProcessingUnitName() { return moRoutingDAfterProcessingUnitName.deepCopy(); }
-
-    /** 读取转换率（mo_routing_d_conversion_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingDConversionRate() { return moRoutingDConversionRate; }
-
-    /** 读取底数（denominator）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getDenominator() { return denominator; }
-
-    /** 读取超入率（mo_routing_d_receipt_overrun_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingDReceiptOverrunRate() { return moRoutingDReceiptOverrunRate; }
-
-    /** 读取标准机时(秒)（standard_machine_hour）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getStandardMachineHour() { return standardMachineHour; }
-
-    /** 读取标准人时(秒)（standard_man_hour）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getStandardManHour() { return standardManHour; }
-
-    /** 读取实际机时(秒)（act_machine_hours）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getActMachineHours() { return actMachineHours; }
-
-    /** 读取实际人时(秒)（act_man_hours）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getActManHours() { return actManHours; }
-
-    /** 读取工时批量（hour_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getHourBatchQty() { return hourBatchQty; }
-
-    /** 读取计件单价（piece_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getPiecePrice() { return piecePrice; }
-
-    /** 读取每小时工资（labor_ratio）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLaborRatio() { return laborRatio; }
-
-    /** 读取待投入量（to_issue_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToIssueQty() { return toIssueQty; }
-
-    /** 读取正常投入（issued_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getIssuedQty() { return issuedQty; }
-
-    /** 读取返工投入（rework_issue_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReworkIssueQty() { return reworkIssueQty; }
-
-    /** 读取投入调整量（transfer_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferInQty() { return transferInQty; }
-
-    /** 读取待上线量（to_check_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToCheckInQty() { return toCheckInQty; }
-
-    /** 读取跳站转出（skip_transfer_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getSkipTransferQty() { return skipTransferQty; }
-
-    /** 读取转出调整量（transfer_out_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransferOutQty() { return transferOutQty; }
-
-    /** 读取预计开工日期（mo_routing_d_plan_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDPlanStartDate() { return moRoutingDPlanStartDate.deepCopy(); }
-
-    /** 读取预计完工日期（mo_routing_d_plan_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDPlanCompleteDate() { return moRoutingDPlanCompleteDate.deepCopy(); }
-
-    /** 读取实际开工日期（act_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActStartDate() { return actStartDate.deepCopy(); }
-
-    /** 读取实际完工日期（act_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActCompleteDate() { return actCompleteDate.deepCopy(); }
-
-    /** 读取备注（mo_routing_d_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingDRemark() { return moRoutingDRemark.deepCopy(); }
-
-    /** 读取后工序（to_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getToSeq() { return toSeq.deepCopy(); }
-
-    /** 读取加工后单位编号（mo_routing_path_unit_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingPathUnitCode() { return moRoutingPathUnitCode.deepCopy(); }
-
-    /** 读取加工后单位名称（mo_routing_path_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingPathUnitName() { return moRoutingPathUnitName.deepCopy(); }
-
-    /** 读取转换率（mo_routing_path_conversion_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingPathConversionRate() { return moRoutingPathConversionRate; }
-
-    /** 读取底数（mo_routing_path_denominator）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMoRoutingPathDenominator() { return moRoutingPathDenominator; }
-
-    /** 读取组成用量（mo_routing_path_qty_per）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingPathQtyPer() { return moRoutingPathQtyPer; }
-
-    /** 读取备注（mo_routing_path_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingPathRemark() { return moRoutingPathRemark.deepCopy(); }
-
-    /** 读取性质（mo_routing_path_rtk）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingPathRtk() { return moRoutingPathRtk.deepCopy(); }
-
-    /** 读取工作中心编号（routing_wip_source_id_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRoutingWipSourceIdCode() { return routingWipSourceIdCode.deepCopy(); }
-
-    /** 读取工作中心名称（routing_wip_source_id_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRoutingWipSourceIdName() { return routingWipSourceIdName.deepCopy(); }
-
-    /** 读取委外待收货量（to_arrival_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToArrivalQty() { return toArrivalQty; }
-
-    /** 读取待上线量（mo_routing_wip_to_check_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingWipToCheckInQty() { return moRoutingWipToCheckInQty; }
-
-    /** 读取待下线量（to_check_out_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToCheckOutQty() { return toCheckOutQty; }
-
-    /** 读取待判定量（to_decide_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToDecideQty() { return toDecideQty; }
-
-    /** 读取待检验量（to_qc_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToQcQty() { return toQcQty; }
-
-    /** 读取待转移量（to_transfer_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToTransferQty() { return toTransferQty; }
-
-    /** 读取投入调整量（mo_routing_wip_transfer_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingWipTransferInQty() { return moRoutingWipTransferInQty; }
-
-    /** 读取投入量（mo_routing_wip_issued_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingWipIssuedQty() { return moRoutingWipIssuedQty; }
-
-    /** 读取待派工量（to_dispatch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getToDispatchQty() { return toDispatchQty; }
-
-    /** 读取超入量（bonus_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getBonusQty() { return bonusQty; }
-
-    /** 读取完成数量（completed_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getCompletedQty() { return completedQty; }
-
-    /** 读取返工数量（rework_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getReworkQty() { return reworkQty; }
-
-    /** 读取跳站转出（mo_routing_wip_skip_transfer_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingWipSkipTransferQty() { return moRoutingWipSkipTransferQty; }
-
-    /** 读取转出调整量（mo_routing_wip_transfer_out_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingWipTransferOutQty() { return moRoutingWipTransferOutQty; }
-
-    /** 读取破坏数量（destroyed_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getDestroyedQty() { return destroyedQty; }
-
-    /** 读取暂存数量（hold_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getHoldQty() { return holdQty; }
-
-    /** 读取报废数量（mo_routing_wip_scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingWipScrapQty() { return moRoutingWipScrapQty; }
-
-    /** 读取允收量（accepted_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAcceptedQty() { return acceptedQty; }
-
-    /** 读取让步接收量（concession_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getConcessionQty() { return concessionQty; }
-
-    /** 读取检验破坏量（qc_destroyed_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQcDestroyedQty() { return qcDestroyedQty; }
-
-    /** 读取检验报废量（qc_scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getQcScrapQty() { return qcScrapQty; }
-
-    /** 读取拒收量（reject_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getRejectQty() { return rejectQty; }
-
-    /** 读取盘盈亏量（inventory_profit_loss_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getInventoryProfitLossQty() { return inventoryProfitLossQty; }
-
-    /** 读取备注（mo_routing_wip_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingWipRemark() { return moRoutingWipRemark.deepCopy(); }
-
-    /** 读取预计完工日期（mo_routing_wip_plan_complete_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingWipPlanCompleteDate() { return moRoutingWipPlanCompleteDate.deepCopy(); }
-
-    /** 读取性质（mo_routing_work_center_source_id_rtk）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingWorkCenterSourceIdRtk() { return moRoutingWorkCenterSourceIdRtk.deepCopy(); }
-
-    /** 读取工作中心编号（mo_routing_work_center_source_id_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingWorkCenterSourceIdCode() { return moRoutingWorkCenterSourceIdCode.deepCopy(); }
-
-    /** 读取工作中心名称（mo_routing_work_center_source_id_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingWorkCenterSourceIdName() { return moRoutingWorkCenterSourceIdName.deepCopy(); }
-
-    /** 读取主要（main_station）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getMainStation() { return mainStation; }
-
-    /** 读取备注（mo_routing_work_center_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingWorkCenterRemark() { return moRoutingWorkCenterRemark.deepCopy(); }
-
-    /** 读取子工序（sub_operation_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubOperationSeq() { return subOperationSeq.deepCopy(); }
-
-    /** 读取子工艺编号（mo_routing_sub_operation_sub_operation_id_operation_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingSubOperationSubOperationIdOperationCode() { return moRoutingSubOperationSubOperationIdOperationCode.deepCopy(); }
-
-    /** 读取子工艺名称（mo_routing_sub_operation_sub_operation_id_operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingSubOperationSubOperationIdOperationName() { return moRoutingSubOperationSubOperationIdOperationName.deepCopy(); }
-
-    /** 读取实际人时(秒)（act_man_hour）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getActManHour() { return actManHour; }
-
-    /** 读取标准人时(秒)（mo_routing_sub_operation_standard_man_hour）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMoRoutingSubOperationStandardManHour() { return moRoutingSubOperationStandardManHour; }
-
-    /** 读取标准机时(秒)（mo_routing_sub_operation_standard_machine_hour）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getMoRoutingSubOperationStandardMachineHour() { return moRoutingSubOperationStandardMachineHour; }
-
-    /** 读取实际机时(秒)（act_machine_hour）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getActMachineHour() { return actMachineHour; }
-
-    /** 读取工时批量（mo_routing_sub_operation_hour_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingSubOperationHourBatchQty() { return moRoutingSubOperationHourBatchQty; }
-
-    /** 读取每小时工资（mo_routing_sub_operation_labor_ratio）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingSubOperationLaborRatio() { return moRoutingSubOperationLaborRatio; }
-
-    /** 读取计件单价（mo_routing_sub_operation_piece_price）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getMoRoutingSubOperationPiecePrice() { return moRoutingSubOperationPiecePrice; }
-
-    /** 读取备注（mo_routing_sub_operation_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoRoutingSubOperationRemark() { return moRoutingSubOperationRemark.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
 
@@ -963,7 +315,7 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -972,7 +324,7 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -981,7 +333,7 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -990,42 +342,6 @@ public final class MoRoutingQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取登录名（wo_op_production_detail_approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailApproverNo() { return woOpProductionDetailApproverNo.deepCopy(); }
-
-    /** 读取用户名（wo_op_production_detail_approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailApproverName() { return woOpProductionDetailApproverName.deepCopy(); }
-
-    /** 读取修改日期（wo_op_production_detail_approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailApproveDate() { return woOpProductionDetailApproveDate.deepCopy(); }
-
-    /** 读取登录名（wo_op_production_detail_create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailCreateUserNo() { return woOpProductionDetailCreateUserNo.deepCopy(); }
-
-    /** 读取用户名（wo_op_production_detail_create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailCreateUserName() { return woOpProductionDetailCreateUserName.deepCopy(); }
-
-    /** 读取创建日期（wo_op_production_detail_create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailCreateDate() { return woOpProductionDetailCreateDate.deepCopy(); }
-
-    /** 读取登录名（wo_op_production_detail_last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailLastModifyUserNo() { return woOpProductionDetailLastModifyUserNo.deepCopy(); }
-
-    /** 读取用户名（wo_op_production_detail_last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailLastModifyUserName() { return woOpProductionDetailLastModifyUserName.deepCopy(); }
-
-    /** 读取最后修改日期（wo_op_production_detail_last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailLastModifyDate() { return woOpProductionDetailLastModifyDate.deepCopy(); }
-
-    /** 读取登录名（wo_op_production_detail_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailModifyUserNo() { return woOpProductionDetailModifyUserNo.deepCopy(); }
-
-    /** 读取用户名（wo_op_production_detail_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailModifyUserName() { return woOpProductionDetailModifyUserName.deepCopy(); }
-
-    /** 读取修改日期（wo_op_production_detail_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoOpProductionDetailModifyDate() { return woOpProductionDetailModifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

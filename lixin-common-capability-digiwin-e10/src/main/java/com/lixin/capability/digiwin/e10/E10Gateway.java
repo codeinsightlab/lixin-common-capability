@@ -2,6 +2,8 @@ package com.lixin.capability.digiwin.e10;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.lixin.capability.digiwin.e10.request.E10BaseRequest;
 import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
 import com.lixin.capability.digiwin.e10.request.E10DataRequest;
@@ -10,6 +12,7 @@ import com.lixin.capability.digiwin.e10.response.*;
 import java.util.function.Function;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
@@ -20,10 +23,8 @@ import java.util.Set;
  */
 public abstract class E10Gateway {
     /** 初始化后只读共享的参数映射器，不改变底座传输序列化。 */
-    private static final ObjectMapper JSON = new ObjectMapper();
-    /** Catalog Query允许的外部别名。 */
-    private static final Set<String> QUERY_FIELDS = fields("queryProjectID", "page_size", "page_no",
-            "is_get_schema", "is_get_count", "conditions", "orders");
+    private static final ObjectMapper JSON = new ObjectMapper()
+            .setNodeFactory(JsonNodeFactory.withExactBigDecimals(true));
     /** Catalog键值操作允许的外部别名。 */
     private static final Set<String> KEY_FIELDS = fields("data_keys", "dataExchangeProjectID");
     /** Catalog数据操作允许的外部别名。 */
@@ -40,57 +41,72 @@ public abstract class E10Gateway {
         this.group = group;
     }
 
+    /** 分组链式访问与 Registry.get 共用同一业务 Gateway。 */
+    protected final <T extends E10Gateway> T gateway(Class<T> type) {
+        return client.gateways.get(type);
+    }
+
     /** 返回鼎捷原始OAPI分组名。 */
     public final String getGroup() { return group; }
 
     /** 按DCXML/样本定义映射Query；返回前完成数据结构检查。 */
     protected final <T> E10QueryBusinessResponse<T> executeTypedQuery(
             String serviceName, E10QueryRequest request, Function<JsonNode, T> mapper) {
-        E10Response received = execute(serviceName, request, QUERY_FIELDS);
-        try { return new E10QueryBusinessResponse<T>(received, mapper); }
-        catch (IllegalArgumentException cause) { throw protocol(received, cause); }
+        try {
+            if (request == null) throw E10Exception.invalidRequest();
+            E10Response received = client.execute(serviceName, request.toParameterNode());
+            return new E10QueryBusinessResponse<>(received, mapper);
+        } catch (E10Exception e) { throw e.forService(serviceName); }
+    }
+
+    /** 仅在调用时将业务项映射到服务默认项目。空列表按原协议发送，拒绝空引用及混用其他操作的项。 */
+    protected final <R, T> E10OperationBusinessResponse<T> executeExchange(
+            String service, String project, String alias, Class<R> type, List<R> items, Function<JsonNode, T> mapper) {
+        try {
+            if (items == null) throw E10Exception.invalidRequest();
+            for (Object item : items) if (!type.isInstance(item)) throw E10Exception.invalidRequest();
+            ObjectNode parameter = JSON.createObjectNode().put("dataExchangeProjectID", project);
+            try {
+                parameter.set(alias, JSON.valueToTree(items));
+            } catch (IllegalArgumentException e) {
+                throw new E10Exception(E10Exception.Reason.INVALID_REQUEST, E10Exception.Outcome.NOT_SENT,
+                        null, null, null, null, e);
+            }
+            return new E10OperationBusinessResponse<>(client.execute(service, parameter), mapper);
+        } catch (E10Exception e) { throw e.forService(service); }
     }
 
     /** 键值操作直接返回已验证的项目业务数据，失败/部分成功仍保留在原异常。 */
     protected final <T> E10OperationBusinessResponse<T> executeTypedKeys(
             String serviceName, E10DataKeysRequest request, Function<JsonNode, T> mapper) {
-        return operation(execute(serviceName, request, KEY_FIELDS), mapper);
+        try {
+            return new E10OperationBusinessResponse<>(execute(serviceName, request, KEY_FIELDS), mapper);
+        } catch (E10Exception e) { throw e.forService(serviceName); }
     }
 
     /** 数据操作直接返回成功业务数据，不引入自动重试或业务幂等。 */
     protected final <T> E10OperationBusinessResponse<T> executeTypedData(
             String serviceName, E10DataRequest request, Function<JsonNode, T> mapper) {
-        return operation(execute(serviceName, request, DATA_FIELDS), mapper);
-    }
-
-    /** 在网关边界完成已知项目成功数据校验，避免正常返回后才发现协议错误。 */
-    private static <T> E10OperationBusinessResponse<T> operation(E10Response source, Function<JsonNode, T> mapper) {
-        return new E10OperationBusinessResponse<T>(source, mapper);
-    }
-
-    /** 只转换结构映射错误，保留已收到的HTTP/完整响应及本地cause。 */
-    private static E10Exception protocol(E10Response source, IllegalArgumentException cause) {
-        return new E10Exception(E10Exception.Reason.PROTOCOL, E10Exception.Outcome.RESPONSE_RECEIVED,
-                source.getHttpStatus(), source.getRawResponse(), source.getCorrelationId(), source, cause);
+        try {
+            return new E10OperationBusinessResponse<>(execute(serviceName, request, DATA_FIELDS), mapper);
+        } catch (E10Exception e) { throw e.forService(serviceName); }
     }
 
     private E10Response execute(String serviceName, E10BaseRequest request, Set<String> allowedFields) {
-        if (request == null) throw invalid(null);
+        if (request == null) throw E10Exception.invalidRequest();
         JsonNode parameter;
         try { parameter = JSON.valueToTree(request); }
-        catch (IllegalArgumentException e) { throw invalid(e); }
-        if (parameter == null || !parameter.isObject()) throw invalid(null);
+        catch (IllegalArgumentException e) {
+            throw new E10Exception(E10Exception.Reason.INVALID_REQUEST, E10Exception.Outcome.NOT_SENT,
+                    null, null, null, null, e);
+        }
+        if (parameter == null || !parameter.isObject()) throw E10Exception.invalidRequest();
         Iterator<String> names = parameter.fieldNames();
         while (names.hasNext()) {
-            if (!allowedFields.contains(names.next())) throw invalid(null);
+            if (!allowedFields.contains(names.next())) throw E10Exception.invalidRequest();
         }
         // execute负责唯一的std_data包装；不猜默认值、必填业务字段或操作幂等性。
         return client.execute(serviceName, parameter);
-    }
-
-    private static E10Exception invalid(Throwable cause) {
-        return new E10Exception(E10Exception.Reason.INVALID_REQUEST, E10Exception.Outcome.NOT_SENT,
-                null, null, null, null, cause);
     }
 
     private static Set<String> fields(String... names) { return new HashSet<>(Arrays.asList(names)); }

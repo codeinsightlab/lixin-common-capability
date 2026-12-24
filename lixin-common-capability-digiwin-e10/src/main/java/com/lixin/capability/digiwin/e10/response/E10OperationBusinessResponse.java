@@ -13,9 +13,12 @@ public final class E10OperationBusinessResponse<T> extends E10BusinessResponse {
 
     /** 验证result并映射全部成功项，不重发HTTP或猜测success[].data包装。 */
     public E10OperationBusinessResponse(E10Response response, Function<JsonNode, T> mapper) {
-        super(response);
-        if (mapper == null) throw new IllegalArgumentException("operation mapper is required");
-        this.records = E10OperationResult.from(response).requireSuccess(mapper);
+        this(E10OperationResult.from(response), mapper);
+    }
+
+    private E10OperationBusinessResponse(E10OperationResult result, Function<JsonNode, T> mapper) {
+        super(result.getResponse(), result.getMetadata());
+        records = result.requireSuccess(mapper);
     }
 
     /** 直接读取成功记录；结构已校验，列表不可修改。 */

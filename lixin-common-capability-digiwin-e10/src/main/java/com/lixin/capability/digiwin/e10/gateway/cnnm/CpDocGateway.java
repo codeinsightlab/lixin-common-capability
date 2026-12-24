@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cnnm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cnnm.*;
-import com.lixin.capability.digiwin.e10.contract.cnnm.*;
 
 /** OAPI_CNNM_CP_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC")
@@ -27,57 +29,105 @@ public final class CpDocGateway extends E10Gateway {
     }
 
     /** 审核收支单。分组OAPI_CNNM；类型OAPI_CNNM_CP_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Confirm",
             serviceName = "e10.oapi.expense.receipt.doc.data.approve", description = "审核收支单")
-    public E10OperationBusinessResponse<CpDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.expense.receipt.doc.data.approve", request, CpDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<CpDocConfirmResponseData> confirm(CpDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核收支单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.expense.receipt.doc.data.approve", description = "审核收支单")
+    public E10OperationBusinessResponse<CpDocConfirmResponseData> confirm(List<CpDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.expense.receipt.doc.data.approve", "Confirm_0001", "data_keys",
+                CpDocConfirmRequest.class, requests, CpDocConfirmResponseData::from);
     }
 
     /** 撤销审核收支单。分组OAPI_CNNM；类型OAPI_CNNM_CP_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.expense.receipt.doc.data.disapprove", description = "撤销审核收支单")
-    public E10OperationBusinessResponse<CpDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.expense.receipt.doc.data.disapprove", request, CpDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<CpDocDisConfirmResponseData> disConfirm(CpDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核收支单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.expense.receipt.doc.data.disapprove", description = "撤销审核收支单")
+    public E10OperationBusinessResponse<CpDocDisConfirmResponseData> disConfirm(List<CpDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.expense.receipt.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                CpDocDisConfirmRequest.class, requests, CpDocDisConfirmResponseData::from);
     }
 
     /** 删除收支单。分组OAPI_CNNM；类型OAPI_CNNM_CP_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Delete",
             serviceName = "e10.oapi.expense.receipt.doc.data.delete", description = "删除收支单")
-    public E10OperationBusinessResponse<CpDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.expense.receipt.doc.data.delete", request, CpDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<CpDocDeleteResponseData> delete(CpDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除收支单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Delete",
+            serviceName = "e10.oapi.expense.receipt.doc.data.delete", description = "删除收支单")
+    public E10OperationBusinessResponse<CpDocDeleteResponseData> delete(List<CpDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.expense.receipt.doc.data.delete", "Delete_0001", "data_keys",
+                CpDocDeleteRequest.class, requests, CpDocDeleteResponseData::from);
     }
 
     /** 读取收支单。分组OAPI_CNNM；类型OAPI_CNNM_CP_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Read",
             serviceName = "e10.oapi.expense.receipt.doc.details.data.read.get", description = "读取收支单")
-    public E10OperationBusinessResponse<CpDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.expense.receipt.doc.details.data.read.get", request, CpDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<CpDocReadResponseData> read(CpDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取收支单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Read",
+            serviceName = "e10.oapi.expense.receipt.doc.details.data.read.get", description = "读取收支单")
+    public E10OperationBusinessResponse<CpDocReadResponseData> read(List<CpDocReadRequest> requests) {
+        return executeExchange("e10.oapi.expense.receipt.doc.details.data.read.get", "Read_0001", "data_keys",
+                CpDocReadRequest.class, requests, CpDocReadResponseData::from);
     }
 
     /** 作废收支单。分组OAPI_CNNM；类型OAPI_CNNM_CP_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Void",
             serviceName = "e10.oapi.expense.receipt.doc.data.invalid", description = "作废收支单")
-    public E10OperationBusinessResponse<CpDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.expense.receipt.doc.data.invalid", request, CpDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<CpDocVoidResponseData> voidOperation(CpDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废收支单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Void",
+            serviceName = "e10.oapi.expense.receipt.doc.data.invalid", description = "作废收支单")
+    public E10OperationBusinessResponse<CpDocVoidResponseData> voidOperation(List<CpDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.expense.receipt.doc.data.invalid", "Void_0001", "data_keys",
+                CpDocVoidRequest.class, requests, CpDocVoidResponseData::from);
     }
 
     /** 创建收支单。分组OAPI_CNNM；类型OAPI_CNNM_CP_DOC；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Create",
             serviceName = "e10.oapi.expense.receipt.doc.data.create", description = "创建收支单")
-    public E10OperationBusinessResponse<CpDocContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.expense.receipt.doc.data.create", request, CpDocContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<CpDocCreateResponseData> create(CpDocCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建收支单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CNNM", type = "OAPI_CNNM_CP_DOC", operation = "Create",
+            serviceName = "e10.oapi.expense.receipt.doc.data.create", description = "创建收支单")
+    public E10OperationBusinessResponse<CpDocCreateResponseData> create(List<CpDocCreateRequest> requests) {
+        return executeExchange("e10.oapi.expense.receipt.doc.data.create", "Create_0001", "datas",
+                CpDocCreateRequest.class, requests, CpDocCreateResponseData::from);
     }
 
 }

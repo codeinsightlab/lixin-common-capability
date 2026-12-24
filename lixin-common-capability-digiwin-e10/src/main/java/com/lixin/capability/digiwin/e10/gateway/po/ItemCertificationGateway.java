@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_ITEM_CERTIFICATION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION")
@@ -27,39 +29,71 @@ public final class ItemCertificationGateway extends E10Gateway {
     }
 
     /** 读取品号认可信息。分组OAPI_PO；类型OAPI_PO_ITEM_CERTIFICATION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "Read",
             serviceName = "e10.oapi.item.certification.details.data.read.get", description = "读取品号认可信息")
-    public E10OperationBusinessResponse<ItemCertificationContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.certification.details.data.read.get", request, ItemCertificationContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemCertificationReadResponseData> read(ItemCertificationReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号认可信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "Read",
+            serviceName = "e10.oapi.item.certification.details.data.read.get", description = "读取品号认可信息")
+    public E10OperationBusinessResponse<ItemCertificationReadResponseData> read(List<ItemCertificationReadRequest> requests) {
+        return executeExchange("e10.oapi.item.certification.details.data.read.get", "Read_0001", "data_keys",
+                ItemCertificationReadRequest.class, requests, ItemCertificationReadResponseData::from);
     }
 
     /** 删除品号认可信息。分组OAPI_PO；类型OAPI_PO_ITEM_CERTIFICATION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "Delete",
             serviceName = "e10.oapi.item.certification.data.delete", description = "删除品号认可信息")
-    public E10OperationBusinessResponse<ItemCertificationContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.certification.data.delete", request, ItemCertificationContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemCertificationDeleteResponseData> delete(ItemCertificationDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除品号认可信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "Delete",
+            serviceName = "e10.oapi.item.certification.data.delete", description = "删除品号认可信息")
+    public E10OperationBusinessResponse<ItemCertificationDeleteResponseData> delete(List<ItemCertificationDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.certification.data.delete", "Delete_0001", "data_keys",
+                ItemCertificationDeleteRequest.class, requests, ItemCertificationDeleteResponseData::from);
     }
 
     /** 生效品号认可信息。分组OAPI_PO；类型OAPI_PO_ITEM_CERTIFICATION；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "Available",
             serviceName = "e10.oapi.item.certification.data.available", description = "生效品号认可信息")
-    public E10OperationBusinessResponse<ItemCertificationContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.certification.data.available", request, ItemCertificationContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemCertificationAvailableResponseData> available(ItemCertificationAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效品号认可信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "Available",
+            serviceName = "e10.oapi.item.certification.data.available", description = "生效品号认可信息")
+    public E10OperationBusinessResponse<ItemCertificationAvailableResponseData> available(List<ItemCertificationAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.certification.data.available", "Available_0001", "data_keys",
+                ItemCertificationAvailableRequest.class, requests, ItemCertificationAvailableResponseData::from);
     }
 
     /** 失效品号认可信息。分组OAPI_PO；类型OAPI_PO_ITEM_CERTIFICATION；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "UnAvailable",
             serviceName = "e10.oapi.item.certification.data.unavailable", description = "失效品号认可信息")
-    public E10OperationBusinessResponse<ItemCertificationContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.certification.data.unavailable", request, ItemCertificationContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemCertificationUnAvailableResponseData> unAvailable(ItemCertificationUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效品号认可信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_ITEM_CERTIFICATION", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.certification.data.unavailable", description = "失效品号认可信息")
+    public E10OperationBusinessResponse<ItemCertificationUnAvailableResponseData> unAvailable(List<ItemCertificationUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.certification.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemCertificationUnAvailableRequest.class, requests, ItemCertificationUnAvailableResponseData::from);
     }
 
 }

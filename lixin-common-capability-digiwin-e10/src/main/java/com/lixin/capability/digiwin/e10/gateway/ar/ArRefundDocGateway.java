@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ar.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ar.*;
-import com.lixin.capability.digiwin.e10.contract.ar.*;
 
 /** OAPI_AR_AR_REFUND_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC")
@@ -18,30 +20,54 @@ public final class ArRefundDocGateway extends E10Gateway {
     public ArRefundDocGateway(E10OapiClient client) { super(client, "OAPI_AR"); }
 
     /** 审核应收退款单。分组OAPI_AR；类型OAPI_AR_AR_REFUND_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Confirm",
             serviceName = "e10.oapi.ar.refund.doc.data.approve", description = "审核应收退款单")
-    public E10OperationBusinessResponse<ArRefundDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ar.refund.doc.data.approve", request, ArRefundDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ArRefundDocConfirmResponseData> confirm(ArRefundDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核应收退款单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.ar.refund.doc.data.approve", description = "审核应收退款单")
+    public E10OperationBusinessResponse<ArRefundDocConfirmResponseData> confirm(List<ArRefundDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ar.refund.doc.data.approve", "Confirm_0001", "data_keys",
+                ArRefundDocConfirmRequest.class, requests, ArRefundDocConfirmResponseData::from);
     }
 
     /** 撤销审核应收退款单。分组OAPI_AR；类型OAPI_AR_AR_REFUND_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.ar.refund.doc.data.disapprove", description = "撤销审核应收退款单")
-    public E10OperationBusinessResponse<ArRefundDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ar.refund.doc.data.disapprove", request, ArRefundDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ArRefundDocDisConfirmResponseData> disConfirm(ArRefundDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核应收退款单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.ar.refund.doc.data.disapprove", description = "撤销审核应收退款单")
+    public E10OperationBusinessResponse<ArRefundDocDisConfirmResponseData> disConfirm(List<ArRefundDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.ar.refund.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                ArRefundDocDisConfirmRequest.class, requests, ArRefundDocDisConfirmResponseData::from);
     }
 
     /** 删除应收退款单。分组OAPI_AR；类型OAPI_AR_AR_REFUND_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Delete",
             serviceName = "e10.oapi.ar.refund.doc.data.delete", description = "删除应收退款单")
-    public E10OperationBusinessResponse<ArRefundDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ar.refund.doc.data.delete", request, ArRefundDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ArRefundDocDeleteResponseData> delete(ArRefundDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除应收退款单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Delete",
+            serviceName = "e10.oapi.ar.refund.doc.data.delete", description = "删除应收退款单")
+    public E10OperationBusinessResponse<ArRefundDocDeleteResponseData> delete(List<ArRefundDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.ar.refund.doc.data.delete", "Delete_0001", "data_keys",
+                ArRefundDocDeleteRequest.class, requests, ArRefundDocDeleteResponseData::from);
     }
 
     /** 查询应收退款单。分组OAPI_AR；类型OAPI_AR_AR_REFUND_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class ArRefundDocGateway extends E10Gateway {
     }
 
     /** 读取应收退款单。分组OAPI_AR；类型OAPI_AR_AR_REFUND_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Read",
             serviceName = "e10.oapi.ar.refund.doc.details.data.read.get", description = "读取应收退款单")
-    public E10OperationBusinessResponse<ArRefundDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ar.refund.doc.details.data.read.get", request, ArRefundDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ArRefundDocReadResponseData> read(ArRefundDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取应收退款单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Read",
+            serviceName = "e10.oapi.ar.refund.doc.details.data.read.get", description = "读取应收退款单")
+    public E10OperationBusinessResponse<ArRefundDocReadResponseData> read(List<ArRefundDocReadRequest> requests) {
+        return executeExchange("e10.oapi.ar.refund.doc.details.data.read.get", "Read_0001", "data_keys",
+                ArRefundDocReadRequest.class, requests, ArRefundDocReadResponseData::from);
     }
 
     /** 作废应收退款单。分组OAPI_AR；类型OAPI_AR_AR_REFUND_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Void",
             serviceName = "e10.oapi.ar.refund.doc.data.invalid", description = "作废应收退款单")
-    public E10OperationBusinessResponse<ArRefundDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.ar.refund.doc.data.invalid", request, ArRefundDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ArRefundDocVoidResponseData> voidOperation(ArRefundDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废应收退款单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_AR_REFUND_DOC", operation = "Void",
+            serviceName = "e10.oapi.ar.refund.doc.data.invalid", description = "作废应收退款单")
+    public E10OperationBusinessResponse<ArRefundDocVoidResponseData> voidOperation(List<ArRefundDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.ar.refund.doc.data.invalid", "Void_0001", "data_keys",
+                ArRefundDocVoidRequest.class, requests, ArRefundDocVoidResponseData::from);
     }
 
 }

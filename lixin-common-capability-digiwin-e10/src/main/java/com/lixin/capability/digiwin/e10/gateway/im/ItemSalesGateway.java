@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_ITEM_SALES服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES")
@@ -27,39 +29,71 @@ public final class ItemSalesGateway extends E10Gateway {
     }
 
     /** 创建品号销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_SALES；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "Create",
             serviceName = "e10.oapi.item.sales.data.create", description = "创建品号销售信息")
-    public E10OperationBusinessResponse<ItemSalesContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.item.sales.data.create", request, ItemSalesContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ItemSalesCreateResponseData> create(ItemSalesCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建品号销售信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "Create",
+            serviceName = "e10.oapi.item.sales.data.create", description = "创建品号销售信息")
+    public E10OperationBusinessResponse<ItemSalesCreateResponseData> create(List<ItemSalesCreateRequest> requests) {
+        return executeExchange("e10.oapi.item.sales.data.create", "Create_0001", "datas",
+                ItemSalesCreateRequest.class, requests, ItemSalesCreateResponseData::from);
     }
 
     /** 读取品号销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_SALES；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "Read",
             serviceName = "e10.oapi.item.sales.details.data.read.get", description = "读取品号销售信息")
-    public E10OperationBusinessResponse<ItemSalesContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.sales.details.data.read.get", request, ItemSalesContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemSalesReadResponseData> read(ItemSalesReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号销售信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "Read",
+            serviceName = "e10.oapi.item.sales.details.data.read.get", description = "读取品号销售信息")
+    public E10OperationBusinessResponse<ItemSalesReadResponseData> read(List<ItemSalesReadRequest> requests) {
+        return executeExchange("e10.oapi.item.sales.details.data.read.get", "Read_0001", "data_keys",
+                ItemSalesReadRequest.class, requests, ItemSalesReadResponseData::from);
     }
 
     /** 生效品号销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_SALES；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "Available",
             serviceName = "e10.oapi.item.sales.data.available", description = "生效品号销售信息")
-    public E10OperationBusinessResponse<ItemSalesContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.sales.data.available", request, ItemSalesContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemSalesAvailableResponseData> available(ItemSalesAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效品号销售信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "Available",
+            serviceName = "e10.oapi.item.sales.data.available", description = "生效品号销售信息")
+    public E10OperationBusinessResponse<ItemSalesAvailableResponseData> available(List<ItemSalesAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.sales.data.available", "Available_0001", "data_keys",
+                ItemSalesAvailableRequest.class, requests, ItemSalesAvailableResponseData::from);
     }
 
     /** 失效品号销售信息。分组OAPI_IM；类型OAPI_IM_ITEM_SALES；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "UnAvailable",
             serviceName = "e10.oapi.item.sales.data.unavailable", description = "失效品号销售信息")
-    public E10OperationBusinessResponse<ItemSalesContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.sales.data.unavailable", request, ItemSalesContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemSalesUnAvailableResponseData> unAvailable(ItemSalesUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效品号销售信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_SALES", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.sales.data.unavailable", description = "失效品号销售信息")
+    public E10OperationBusinessResponse<ItemSalesUnAvailableResponseData> unAvailable(List<ItemSalesUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.sales.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemSalesUnAvailableRequest.class, requests, ItemSalesUnAvailableResponseData::from);
     }
 
 }

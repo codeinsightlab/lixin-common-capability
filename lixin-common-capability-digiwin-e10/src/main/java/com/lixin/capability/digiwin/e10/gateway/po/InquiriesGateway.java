@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_INQUIRIES服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES")
@@ -18,30 +20,54 @@ public final class InquiriesGateway extends E10Gateway {
     public InquiriesGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Confirm",
             serviceName = "e10.oapi.inquiry.data.approve", description = "审核询价单")
-    public E10OperationBusinessResponse<InquiriesContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inquiry.data.approve", request, InquiriesContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<InquiriesConfirmResponseData> confirm(InquiriesConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核询价单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Confirm",
+            serviceName = "e10.oapi.inquiry.data.approve", description = "审核询价单")
+    public E10OperationBusinessResponse<InquiriesConfirmResponseData> confirm(List<InquiriesConfirmRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.data.approve", "Confirm_0001", "data_keys",
+                InquiriesConfirmRequest.class, requests, InquiriesConfirmResponseData::from);
     }
 
     /** 撤销审核询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "DisConfirm",
             serviceName = "e10.oapi.inquiry.data.disapprove", description = "撤销审核询价单")
-    public E10OperationBusinessResponse<InquiriesContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inquiry.data.disapprove", request, InquiriesContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<InquiriesDisConfirmResponseData> disConfirm(InquiriesDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核询价单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "DisConfirm",
+            serviceName = "e10.oapi.inquiry.data.disapprove", description = "撤销审核询价单")
+    public E10OperationBusinessResponse<InquiriesDisConfirmResponseData> disConfirm(List<InquiriesDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.data.disapprove", "DisConfirm_0001", "data_keys",
+                InquiriesDisConfirmRequest.class, requests, InquiriesDisConfirmResponseData::from);
     }
 
     /** 删除询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Delete",
             serviceName = "e10.oapi.inquiry.data.delete", description = "删除询价单")
-    public E10OperationBusinessResponse<InquiriesContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inquiry.data.delete", request, InquiriesContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<InquiriesDeleteResponseData> delete(InquiriesDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除询价单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Delete",
+            serviceName = "e10.oapi.inquiry.data.delete", description = "删除询价单")
+    public E10OperationBusinessResponse<InquiriesDeleteResponseData> delete(List<InquiriesDeleteRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.data.delete", "Delete_0001", "data_keys",
+                InquiriesDeleteRequest.class, requests, InquiriesDeleteResponseData::from);
     }
 
     /** 查询询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Query。
@@ -54,39 +80,71 @@ public final class InquiriesGateway extends E10Gateway {
     }
 
     /** 读取询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Read",
             serviceName = "e10.oapi.inquiry.details.data.read.get", description = "读取询价单")
-    public E10OperationBusinessResponse<InquiriesContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inquiry.details.data.read.get", request, InquiriesContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<InquiriesReadResponseData> read(InquiriesReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取询价单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Read",
+            serviceName = "e10.oapi.inquiry.details.data.read.get", description = "读取询价单")
+    public E10OperationBusinessResponse<InquiriesReadResponseData> read(List<InquiriesReadRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.details.data.read.get", "Read_0001", "data_keys",
+                InquiriesReadRequest.class, requests, InquiriesReadResponseData::from);
     }
 
     /** 作废询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Void",
             serviceName = "e10.oapi.inquiry.data.invalid", description = "作废询价单")
-    public E10OperationBusinessResponse<InquiriesContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inquiry.data.invalid", request, InquiriesContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<InquiriesVoidResponseData> voidOperation(InquiriesVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废询价单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Void",
+            serviceName = "e10.oapi.inquiry.data.invalid", description = "作废询价单")
+    public E10OperationBusinessResponse<InquiriesVoidResponseData> voidOperation(List<InquiriesVoidRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.data.invalid", "Void_0001", "data_keys",
+                InquiriesVoidRequest.class, requests, InquiriesVoidResponseData::from);
     }
 
     /** 创建询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Create",
             serviceName = "e10.oapi.inquiry.data.create", description = "创建询价单")
-    public E10OperationBusinessResponse<InquiriesContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.inquiry.data.create", request, InquiriesContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<InquiriesCreateResponseData> create(InquiriesCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建询价单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Create",
+            serviceName = "e10.oapi.inquiry.data.create", description = "创建询价单")
+    public E10OperationBusinessResponse<InquiriesCreateResponseData> create(List<InquiriesCreateRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.data.create", "Create_0001", "datas",
+                InquiriesCreateRequest.class, requests, InquiriesCreateResponseData::from);
     }
 
     /** 更新询价单。分组OAPI_PO；类型OAPI_PO_INQUIRIES；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0002。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Update",
             serviceName = "e10.oapi.inquiry.data.update", description = "更新询价单")
-    public E10OperationBusinessResponse<InquiriesContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.inquiry.data.update", request, InquiriesContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<InquiriesUpdateResponseData> update(InquiriesUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新询价单。项目 Update_0002，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INQUIRIES", operation = "Update",
+            serviceName = "e10.oapi.inquiry.data.update", description = "更新询价单")
+    public E10OperationBusinessResponse<InquiriesUpdateResponseData> update(List<InquiriesUpdateRequest> requests) {
+        return executeExchange("e10.oapi.inquiry.data.update", "Update_0002", "datas",
+                InquiriesUpdateRequest.class, requests, InquiriesUpdateResponseData::from);
     }
 
 }

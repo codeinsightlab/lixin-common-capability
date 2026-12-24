@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.qm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.qm.*;
-import com.lixin.capability.digiwin.e10.contract.qm.*;
 
 /** OAPI_QM_MO_R_INSPECTION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION")
@@ -18,30 +20,54 @@ public final class MoRInspectionGateway extends E10Gateway {
     public MoRInspectionGateway(E10OapiClient client) { super(client, "OAPI_QM"); }
 
     /** 审核工艺检验单。分组OAPI_QM；类型OAPI_QM_MO_R_INSPECTION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "Confirm",
             serviceName = "e10.oapi.mo.r.inspection.data.approve", description = "审核工艺检验单")
-    public E10OperationBusinessResponse<MoRInspectionContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.mo.r.inspection.data.approve", request, MoRInspectionContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<MoRInspectionConfirmResponseData> confirm(MoRInspectionConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核工艺检验单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "Confirm",
+            serviceName = "e10.oapi.mo.r.inspection.data.approve", description = "审核工艺检验单")
+    public E10OperationBusinessResponse<MoRInspectionConfirmResponseData> confirm(List<MoRInspectionConfirmRequest> requests) {
+        return executeExchange("e10.oapi.mo.r.inspection.data.approve", "Confirm_0001", "data_keys",
+                MoRInspectionConfirmRequest.class, requests, MoRInspectionConfirmResponseData::from);
     }
 
     /** 撤销审核工艺检验单。分组OAPI_QM；类型OAPI_QM_MO_R_INSPECTION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "DisConfirm",
             serviceName = "e10.oapi.mo.r.inspection.data.disapprove", description = "撤销审核工艺检验单")
-    public E10OperationBusinessResponse<MoRInspectionContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.mo.r.inspection.data.disapprove", request, MoRInspectionContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<MoRInspectionDisConfirmResponseData> disConfirm(MoRInspectionDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核工艺检验单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "DisConfirm",
+            serviceName = "e10.oapi.mo.r.inspection.data.disapprove", description = "撤销审核工艺检验单")
+    public E10OperationBusinessResponse<MoRInspectionDisConfirmResponseData> disConfirm(List<MoRInspectionDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.mo.r.inspection.data.disapprove", "DisConfirm_0001", "data_keys",
+                MoRInspectionDisConfirmRequest.class, requests, MoRInspectionDisConfirmResponseData::from);
     }
 
     /** 删除工艺检验单。分组OAPI_QM；类型OAPI_QM_MO_R_INSPECTION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "Delete",
             serviceName = "e10.oapi.mo.r.inspection.data.delete", description = "删除工艺检验单")
-    public E10OperationBusinessResponse<MoRInspectionContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.mo.r.inspection.data.delete", request, MoRInspectionContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<MoRInspectionDeleteResponseData> delete(MoRInspectionDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除工艺检验单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "Delete",
+            serviceName = "e10.oapi.mo.r.inspection.data.delete", description = "删除工艺检验单")
+    public E10OperationBusinessResponse<MoRInspectionDeleteResponseData> delete(List<MoRInspectionDeleteRequest> requests) {
+        return executeExchange("e10.oapi.mo.r.inspection.data.delete", "Delete_0001", "data_keys",
+                MoRInspectionDeleteRequest.class, requests, MoRInspectionDeleteResponseData::from);
     }
 
     /** 查询工艺检验单。分组OAPI_QM；类型OAPI_QM_MO_R_INSPECTION；操作Query。
@@ -54,12 +80,20 @@ public final class MoRInspectionGateway extends E10Gateway {
     }
 
     /** 读取工艺检验单。分组OAPI_QM；类型OAPI_QM_MO_R_INSPECTION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "Read",
             serviceName = "e10.oapi.mo.r.inspection.details.data.read.get", description = "读取工艺检验单")
-    public E10OperationBusinessResponse<MoRInspectionContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.mo.r.inspection.details.data.read.get", request, MoRInspectionContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MoRInspectionReadResponseData> read(MoRInspectionReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工艺检验单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_MO_R_INSPECTION", operation = "Read",
+            serviceName = "e10.oapi.mo.r.inspection.details.data.read.get", description = "读取工艺检验单")
+    public E10OperationBusinessResponse<MoRInspectionReadResponseData> read(List<MoRInspectionReadRequest> requests) {
+        return executeExchange("e10.oapi.mo.r.inspection.details.data.read.get", "Read_0001", "data_keys",
+                MoRInspectionReadRequest.class, requests, MoRInspectionReadResponseData::from);
     }
 
 }

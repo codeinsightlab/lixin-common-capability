@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ar.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ar.*;
-import com.lixin.capability.digiwin.e10.contract.ar.*;
 
 /** OAPI_AR_OFFSET_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC")
@@ -18,30 +20,54 @@ public final class OffsetDocGateway extends E10Gateway {
     public OffsetDocGateway(E10OapiClient client) { super(client, "OAPI_AR"); }
 
     /** 审核往来冲账单。分组OAPI_AR；类型OAPI_AR_OFFSET_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Confirm",
             serviceName = "e10.oapi.offset.doc.data.approve", description = "审核往来冲账单")
-    public E10OperationBusinessResponse<OffsetDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.offset.doc.data.approve", request, OffsetDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<OffsetDocConfirmResponseData> confirm(OffsetDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核往来冲账单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.offset.doc.data.approve", description = "审核往来冲账单")
+    public E10OperationBusinessResponse<OffsetDocConfirmResponseData> confirm(List<OffsetDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.offset.doc.data.approve", "Confirm_0001", "data_keys",
+                OffsetDocConfirmRequest.class, requests, OffsetDocConfirmResponseData::from);
     }
 
     /** 撤销审核往来冲账单。分组OAPI_AR；类型OAPI_AR_OFFSET_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.offset.doc.data.disapprove", description = "撤销审核往来冲账单")
-    public E10OperationBusinessResponse<OffsetDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.offset.doc.data.disapprove", request, OffsetDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<OffsetDocDisConfirmResponseData> disConfirm(OffsetDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核往来冲账单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.offset.doc.data.disapprove", description = "撤销审核往来冲账单")
+    public E10OperationBusinessResponse<OffsetDocDisConfirmResponseData> disConfirm(List<OffsetDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.offset.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                OffsetDocDisConfirmRequest.class, requests, OffsetDocDisConfirmResponseData::from);
     }
 
     /** 删除往来冲账单。分组OAPI_AR；类型OAPI_AR_OFFSET_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Delete",
             serviceName = "e10.oapi.offset.doc.data.delete", description = "删除往来冲账单")
-    public E10OperationBusinessResponse<OffsetDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.offset.doc.data.delete", request, OffsetDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<OffsetDocDeleteResponseData> delete(OffsetDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除往来冲账单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Delete",
+            serviceName = "e10.oapi.offset.doc.data.delete", description = "删除往来冲账单")
+    public E10OperationBusinessResponse<OffsetDocDeleteResponseData> delete(List<OffsetDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.offset.doc.data.delete", "Delete_0001", "data_keys",
+                OffsetDocDeleteRequest.class, requests, OffsetDocDeleteResponseData::from);
     }
 
     /** 查询往来冲账单。分组OAPI_AR；类型OAPI_AR_OFFSET_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class OffsetDocGateway extends E10Gateway {
     }
 
     /** 读取往来冲账单。分组OAPI_AR；类型OAPI_AR_OFFSET_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Read",
             serviceName = "e10.oapi.offset.doc.details.data.read.get", description = "读取往来冲账单")
-    public E10OperationBusinessResponse<OffsetDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.offset.doc.details.data.read.get", request, OffsetDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<OffsetDocReadResponseData> read(OffsetDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取往来冲账单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Read",
+            serviceName = "e10.oapi.offset.doc.details.data.read.get", description = "读取往来冲账单")
+    public E10OperationBusinessResponse<OffsetDocReadResponseData> read(List<OffsetDocReadRequest> requests) {
+        return executeExchange("e10.oapi.offset.doc.details.data.read.get", "Read_0001", "data_keys",
+                OffsetDocReadRequest.class, requests, OffsetDocReadResponseData::from);
     }
 
     /** 作废往来冲账单。分组OAPI_AR；类型OAPI_AR_OFFSET_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Void",
             serviceName = "e10.oapi.offset.doc.data.invalid", description = "作废往来冲账单")
-    public E10OperationBusinessResponse<OffsetDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.offset.doc.data.invalid", request, OffsetDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<OffsetDocVoidResponseData> voidOperation(OffsetDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废往来冲账单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_OFFSET_DOC", operation = "Void",
+            serviceName = "e10.oapi.offset.doc.data.invalid", description = "作废往来冲账单")
+    public E10OperationBusinessResponse<OffsetDocVoidResponseData> voidOperation(List<OffsetDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.offset.doc.data.invalid", "Void_0001", "data_keys",
+                OffsetDocVoidRequest.class, requests, OffsetDocVoidResponseData::from);
     }
 
 }

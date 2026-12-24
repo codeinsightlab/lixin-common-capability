@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_BP_CLUSTER服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER")
@@ -27,39 +29,71 @@ public final class BpClusterGateway extends E10Gateway {
     }
 
     /** 生效交易对象群组信息。分组OAPI_CMS；类型OAPI_CMS_BP_CLUSTER；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "Available",
             serviceName = "e10.oapi.bp.cluster.data.available", description = "生效交易对象群组信息")
-    public E10OperationBusinessResponse<BpClusterContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.cluster.data.available", request, BpClusterContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<BpClusterAvailableResponseData> available(BpClusterAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效交易对象群组信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "Available",
+            serviceName = "e10.oapi.bp.cluster.data.available", description = "生效交易对象群组信息")
+    public E10OperationBusinessResponse<BpClusterAvailableResponseData> available(List<BpClusterAvailableRequest> requests) {
+        return executeExchange("e10.oapi.bp.cluster.data.available", "Available_0001", "data_keys",
+                BpClusterAvailableRequest.class, requests, BpClusterAvailableResponseData::from);
     }
 
     /** 失效交易对象群组信息。分组OAPI_CMS；类型OAPI_CMS_BP_CLUSTER；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "UnAvailable",
             serviceName = "e10.oapi.bp.cluster.data.unavailable", description = "失效交易对象群组信息")
-    public E10OperationBusinessResponse<BpClusterContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.cluster.data.unavailable", request, BpClusterContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<BpClusterUnAvailableResponseData> unAvailable(BpClusterUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效交易对象群组信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "UnAvailable",
+            serviceName = "e10.oapi.bp.cluster.data.unavailable", description = "失效交易对象群组信息")
+    public E10OperationBusinessResponse<BpClusterUnAvailableResponseData> unAvailable(List<BpClusterUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.bp.cluster.data.unavailable", "UnAvailable_0001", "data_keys",
+                BpClusterUnAvailableRequest.class, requests, BpClusterUnAvailableResponseData::from);
     }
 
     /** 删除交易对象群组信息。分组OAPI_CMS；类型OAPI_CMS_BP_CLUSTER；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "Delete",
             serviceName = "e10.oapi.bp.cluster.data.delete", description = "删除交易对象群组信息")
-    public E10OperationBusinessResponse<BpClusterContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.cluster.data.delete", request, BpClusterContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<BpClusterDeleteResponseData> delete(BpClusterDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除交易对象群组信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "Delete",
+            serviceName = "e10.oapi.bp.cluster.data.delete", description = "删除交易对象群组信息")
+    public E10OperationBusinessResponse<BpClusterDeleteResponseData> delete(List<BpClusterDeleteRequest> requests) {
+        return executeExchange("e10.oapi.bp.cluster.data.delete", "Delete_0001", "data_keys",
+                BpClusterDeleteRequest.class, requests, BpClusterDeleteResponseData::from);
     }
 
     /** 读取交易对象群组信息。分组OAPI_CMS；类型OAPI_CMS_BP_CLUSTER；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "Read",
             serviceName = "e10.oapi.bp.cluster.details.data.read.get", description = "读取交易对象群组信息")
-    public E10OperationBusinessResponse<BpClusterContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.cluster.details.data.read.get", request, BpClusterContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<BpClusterReadResponseData> read(BpClusterReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取交易对象群组信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_CLUSTER", operation = "Read",
+            serviceName = "e10.oapi.bp.cluster.details.data.read.get", description = "读取交易对象群组信息")
+    public E10OperationBusinessResponse<BpClusterReadResponseData> read(List<BpClusterReadRequest> requests) {
+        return executeExchange("e10.oapi.bp.cluster.details.data.read.get", "Read_0001", "data_keys",
+                BpClusterReadRequest.class, requests, BpClusterReadResponseData::from);
     }
 
 }

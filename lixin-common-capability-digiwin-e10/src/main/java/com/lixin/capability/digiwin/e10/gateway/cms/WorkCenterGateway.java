@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_WORK_CENTER服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER")
@@ -27,48 +29,88 @@ public final class WorkCenterGateway extends E10Gateway {
     }
 
     /** 创建工作中心信息。分组OAPI_CMS；类型OAPI_CMS_WORK_CENTER；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Create",
             serviceName = "e10.oapi.workstation.data.create", description = "创建工作中心信息")
-    public E10OperationBusinessResponse<WorkCenterContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.workstation.data.create", request, WorkCenterContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<WorkCenterCreateResponseData> create(WorkCenterCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建工作中心信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Create",
+            serviceName = "e10.oapi.workstation.data.create", description = "创建工作中心信息")
+    public E10OperationBusinessResponse<WorkCenterCreateResponseData> create(List<WorkCenterCreateRequest> requests) {
+        return executeExchange("e10.oapi.workstation.data.create", "Create_0001", "datas",
+                WorkCenterCreateRequest.class, requests, WorkCenterCreateResponseData::from);
     }
 
     /** 生效工作中心信息。分组OAPI_CMS；类型OAPI_CMS_WORK_CENTER；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Available",
             serviceName = "e10.oapi.workstation.data.available", description = "生效工作中心信息")
-    public E10OperationBusinessResponse<WorkCenterContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.workstation.data.available", request, WorkCenterContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<WorkCenterAvailableResponseData> available(WorkCenterAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效工作中心信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Available",
+            serviceName = "e10.oapi.workstation.data.available", description = "生效工作中心信息")
+    public E10OperationBusinessResponse<WorkCenterAvailableResponseData> available(List<WorkCenterAvailableRequest> requests) {
+        return executeExchange("e10.oapi.workstation.data.available", "Available_0001", "data_keys",
+                WorkCenterAvailableRequest.class, requests, WorkCenterAvailableResponseData::from);
     }
 
     /** 失效工作中心信息。分组OAPI_CMS；类型OAPI_CMS_WORK_CENTER；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "UnAvailable",
             serviceName = "e10.oapi.workstation.data.unavailable", description = "失效工作中心信息")
-    public E10OperationBusinessResponse<WorkCenterContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.workstation.data.unavailable", request, WorkCenterContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<WorkCenterUnAvailableResponseData> unAvailable(WorkCenterUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效工作中心信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "UnAvailable",
+            serviceName = "e10.oapi.workstation.data.unavailable", description = "失效工作中心信息")
+    public E10OperationBusinessResponse<WorkCenterUnAvailableResponseData> unAvailable(List<WorkCenterUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.workstation.data.unavailable", "UnAvailable_0001", "data_keys",
+                WorkCenterUnAvailableRequest.class, requests, WorkCenterUnAvailableResponseData::from);
     }
 
     /** 删除工作中心信息。分组OAPI_CMS；类型OAPI_CMS_WORK_CENTER；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Delete",
             serviceName = "e10.oapi.workstation.data.delete", description = "删除工作中心信息")
-    public E10OperationBusinessResponse<WorkCenterContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.workstation.data.delete", request, WorkCenterContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<WorkCenterDeleteResponseData> delete(WorkCenterDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除工作中心信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Delete",
+            serviceName = "e10.oapi.workstation.data.delete", description = "删除工作中心信息")
+    public E10OperationBusinessResponse<WorkCenterDeleteResponseData> delete(List<WorkCenterDeleteRequest> requests) {
+        return executeExchange("e10.oapi.workstation.data.delete", "Delete_0001", "data_keys",
+                WorkCenterDeleteRequest.class, requests, WorkCenterDeleteResponseData::from);
     }
 
     /** 读取工作中心信息。分组OAPI_CMS；类型OAPI_CMS_WORK_CENTER；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Read",
             serviceName = "e10.oapi.workstation.details.data.read.get", description = "读取工作中心信息")
-    public E10OperationBusinessResponse<WorkCenterContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.workstation.details.data.read.get", request, WorkCenterContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<WorkCenterReadResponseData> read(WorkCenterReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取工作中心信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_WORK_CENTER", operation = "Read",
+            serviceName = "e10.oapi.workstation.details.data.read.get", description = "读取工作中心信息")
+    public E10OperationBusinessResponse<WorkCenterReadResponseData> read(List<WorkCenterReadRequest> requests) {
+        return executeExchange("e10.oapi.workstation.details.data.read.get", "Read_0001", "data_keys",
+                WorkCenterReadRequest.class, requests, WorkCenterReadResponseData::from);
     }
 
 }

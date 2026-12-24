@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AM_ASSET_OUTSIDE Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AM_ASSET_OUTSIDE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetOutsideQueryRow extends E10ObservedRecord {
@@ -22,7 +22,7 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 外送日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 外送数量；外部字段delivery_qty。 */
     @JsonProperty("delivery_qty") private final BigDecimal deliveryQty;
     /** 不需收回数量；外部字段no_need_return_qty。 */
@@ -34,119 +34,31 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 业务日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
-    /** 资产外送单单身_备注2；外部字段asset_delivery_detail_remark2。 */
-    @JsonProperty("asset_delivery_detail_remark2") private final JsonNode assetDeliveryDetailRemark2;
-    /** 资产外送单单身_责任部门编号；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
-    /** 资产外送单单身_责任部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
-    /** 资产外送单单身_资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
-    /** 资产外送单单身_资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
-    /** 资产外送单单身_资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
-    /** 资产外送单单身_资产状态；外部字段asset_status。 */
-    @JsonProperty("asset_status") private final BigInteger assetStatus;
-    /** 资产外送单单身_责任人编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private final JsonNode responsibilityEmployeeNo;
-    /** 资产外送单单身_责任人姓名；外部字段responsibility_employee_name。 */
-    @JsonProperty("responsibility_employee_name") private final JsonNode responsibilityEmployeeName;
-    /** 资产外送单单身_备注；外部字段asset_delivery_detail_remark。 */
-    @JsonProperty("asset_delivery_detail_remark") private final JsonNode assetDeliveryDetailRemark;
-    /** 资产外送单单身_序号；外部字段seq。 */
-    @JsonProperty("seq") private final BigInteger seq;
-    /** 资产外送单单身_上次外送收回日期；外部字段previous_delivery_return_date。 */
-    @JsonProperty("previous_delivery_return_date") private final JsonNode previousDeliveryReturnDate;
-    /** 资产外送单单身_资产收回单；外部字段asset_return_no。 */
-    @JsonProperty("asset_return_no") private final JsonNode assetReturnNo;
-    /** 资产外送单单身_预计收回日期；外部字段plan_return_date。 */
-    @JsonProperty("plan_return_date") private final JsonNode planReturnDate;
-    /** 资产外送单单身_外送地点；外部字段delivery_place。 */
-    @JsonProperty("delivery_place") private final JsonNode deliveryPlace;
-    /** 资产外送单单身_收回状态；外部字段return_status。 */
-    @JsonProperty("return_status") private final BigInteger returnStatus;
-    /** 资产外送单单身_自定义字段0；外部字段asset_delivery_detail_udf001。 */
-    @JsonProperty("asset_delivery_detail_udf001") private final BigDecimal assetDeliveryDetailUdf001;
-    /** 资产外送单单身_自定义字段1；外部字段asset_delivery_detail_udf002。 */
-    @JsonProperty("asset_delivery_detail_udf002") private final BigDecimal assetDeliveryDetailUdf002;
-    /** 资产外送单单身_自定义字段2；外部字段asset_delivery_detail_udf003。 */
-    @JsonProperty("asset_delivery_detail_udf003") private final BigDecimal assetDeliveryDetailUdf003;
-    /** 资产外送单单身_自定义字段3；外部字段asset_delivery_detail_udf011。 */
-    @JsonProperty("asset_delivery_detail_udf011") private final BigDecimal assetDeliveryDetailUdf011;
-    /** 资产外送单单身_自定义字段4；外部字段asset_delivery_detail_udf012。 */
-    @JsonProperty("asset_delivery_detail_udf012") private final BigDecimal assetDeliveryDetailUdf012;
-    /** 资产外送单单身_自定义字段5；外部字段asset_delivery_detail_udf013。 */
-    @JsonProperty("asset_delivery_detail_udf013") private final BigDecimal assetDeliveryDetailUdf013;
-    /** 资产外送单单身_自定义字段6；外部字段asset_delivery_detail_udf021。 */
-    @JsonProperty("asset_delivery_detail_udf021") private final JsonNode assetDeliveryDetailUdf021;
-    /** 资产外送单单身_自定义字段7；外部字段asset_delivery_detail_udf022。 */
-    @JsonProperty("asset_delivery_detail_udf022") private final JsonNode assetDeliveryDetailUdf022;
-    /** 资产外送单单身_自定义字段8；外部字段asset_delivery_detail_udf023。 */
-    @JsonProperty("asset_delivery_detail_udf023") private final JsonNode assetDeliveryDetailUdf023;
-    /** 资产外送单单身_自定义字段9；外部字段asset_delivery_detail_udf024。 */
-    @JsonProperty("asset_delivery_detail_udf024") private final JsonNode assetDeliveryDetailUdf024;
-    /** 资产外送单单身_自定义字段10；外部字段asset_delivery_detail_udf025。 */
-    @JsonProperty("asset_delivery_detail_udf025") private final JsonNode assetDeliveryDetailUdf025;
-    /** 资产外送单单身_自定义字段11；外部字段asset_delivery_detail_udf026。 */
-    @JsonProperty("asset_delivery_detail_udf026") private final JsonNode assetDeliveryDetailUdf026;
-    /** 资产外送单单身_自定义字段12；外部字段asset_delivery_detail_udf041。 */
-    @JsonProperty("asset_delivery_detail_udf041") private final JsonNode assetDeliveryDetailUdf041;
-    /** 资产外送单单身_自定义字段13；外部字段asset_delivery_detail_udf042。 */
-    @JsonProperty("asset_delivery_detail_udf042") private final JsonNode assetDeliveryDetailUdf042;
+    @JsonProperty("modify_date") private final String modifyDate;
 
     private AssetOutsideQueryRow(JsonNode node) {
         super(node);
@@ -155,69 +67,25 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        bookkeepingDate = value("bookkeeping_date");
+        bookkeepingDate = text("bookkeeping_date");
         deliveryQty = decimal("delivery_qty");
         noNeedReturnQty = decimal("no_need_return_qty");
         returnQty = decimal("return_qty");
         remark = value("remark");
         approveStatus = value("approve_status");
-        docDate = value("doc_date");
+        docDate = text("doc_date");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        assetDeliveryDetailRemark2 = value("asset_delivery_detail_remark2");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsibilityDepartmentName = value("responsibility_department_name");
-        assetNo = value("asset_no");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
-        assetStatus = integer("asset_status");
-        responsibilityEmployeeNo = value("responsibility_employee_no");
-        responsibilityEmployeeName = value("responsibility_employee_name");
-        assetDeliveryDetailRemark = value("asset_delivery_detail_remark");
-        seq = integer("seq");
-        previousDeliveryReturnDate = value("previous_delivery_return_date");
-        assetReturnNo = value("asset_return_no");
-        planReturnDate = value("plan_return_date");
-        deliveryPlace = value("delivery_place");
-        returnStatus = integer("return_status");
-        assetDeliveryDetailUdf001 = decimal("asset_delivery_detail_udf001");
-        assetDeliveryDetailUdf002 = decimal("asset_delivery_detail_udf002");
-        assetDeliveryDetailUdf003 = decimal("asset_delivery_detail_udf003");
-        assetDeliveryDetailUdf011 = decimal("asset_delivery_detail_udf011");
-        assetDeliveryDetailUdf012 = decimal("asset_delivery_detail_udf012");
-        assetDeliveryDetailUdf013 = decimal("asset_delivery_detail_udf013");
-        assetDeliveryDetailUdf021 = value("asset_delivery_detail_udf021");
-        assetDeliveryDetailUdf022 = value("asset_delivery_detail_udf022");
-        assetDeliveryDetailUdf023 = value("asset_delivery_detail_udf023");
-        assetDeliveryDetailUdf024 = value("asset_delivery_detail_udf024");
-        assetDeliveryDetailUdf025 = value("asset_delivery_detail_udf025");
-        assetDeliveryDetailUdf026 = value("asset_delivery_detail_udf026");
-        assetDeliveryDetailUdf041 = value("asset_delivery_detail_udf041");
-        assetDeliveryDetailUdf042 = value("asset_delivery_detail_udf042");
+        modifyDate = text("modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -240,7 +108,7 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取外送日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取外送数量（delivery_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDeliveryQty() { return deliveryQty; }
@@ -258,7 +126,7 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -267,7 +135,7 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -276,7 +144,7 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -285,7 +153,7 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -294,138 +162,6 @@ public final class AssetOutsideQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
-
-    /** 读取资产外送单单身_备注2（asset_delivery_detail_remark2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailRemark2() { return assetDeliveryDetailRemark2.deepCopy(); }
-
-    /** 读取资产外送单单身_责任部门编号（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
-
-    /** 读取资产外送单单身_责任部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
-
-    /** 读取资产外送单单身_资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
-
-    /** 读取资产外送单单身_资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
-
-    /** 读取资产外送单单身_资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
-
-    /** 读取资产外送单单身_资产状态（asset_status）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getAssetStatus() { return assetStatus; }
-
-    /** 读取资产外送单单身_责任人编号（responsibility_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo.deepCopy(); }
-
-    /** 读取资产外送单单身_责任人姓名（responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeName() { return responsibilityEmployeeName.deepCopy(); }
-
-    /** 读取资产外送单单身_备注（asset_delivery_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailRemark() { return assetDeliveryDetailRemark.deepCopy(); }
-
-    /** 读取资产外送单单身_序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getSeq() { return seq; }
-
-    /** 读取资产外送单单身_上次外送收回日期（previous_delivery_return_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPreviousDeliveryReturnDate() { return previousDeliveryReturnDate.deepCopy(); }
-
-    /** 读取资产外送单单身_资产收回单（asset_return_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetReturnNo() { return assetReturnNo.deepCopy(); }
-
-    /** 读取资产外送单单身_预计收回日期（plan_return_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanReturnDate() { return planReturnDate.deepCopy(); }
-
-    /** 读取资产外送单单身_外送地点（delivery_place）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlace() { return deliveryPlace.deepCopy(); }
-
-    /** 读取资产外送单单身_收回状态（return_status）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getReturnStatus() { return returnStatus; }
-
-    /** 读取资产外送单单身_自定义字段0（asset_delivery_detail_udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetDeliveryDetailUdf001() { return assetDeliveryDetailUdf001; }
-
-    /** 读取资产外送单单身_自定义字段1（asset_delivery_detail_udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetDeliveryDetailUdf002() { return assetDeliveryDetailUdf002; }
-
-    /** 读取资产外送单单身_自定义字段2（asset_delivery_detail_udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetDeliveryDetailUdf003() { return assetDeliveryDetailUdf003; }
-
-    /** 读取资产外送单单身_自定义字段3（asset_delivery_detail_udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetDeliveryDetailUdf011() { return assetDeliveryDetailUdf011; }
-
-    /** 读取资产外送单单身_自定义字段4（asset_delivery_detail_udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetDeliveryDetailUdf012() { return assetDeliveryDetailUdf012; }
-
-    /** 读取资产外送单单身_自定义字段5（asset_delivery_detail_udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getAssetDeliveryDetailUdf013() { return assetDeliveryDetailUdf013; }
-
-    /** 读取资产外送单单身_自定义字段6（asset_delivery_detail_udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf021() { return assetDeliveryDetailUdf021.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段7（asset_delivery_detail_udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf022() { return assetDeliveryDetailUdf022.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段8（asset_delivery_detail_udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf023() { return assetDeliveryDetailUdf023.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段9（asset_delivery_detail_udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf024() { return assetDeliveryDetailUdf024.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段10（asset_delivery_detail_udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf025() { return assetDeliveryDetailUdf025.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段11（asset_delivery_detail_udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf026() { return assetDeliveryDetailUdf026.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段12（asset_delivery_detail_udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf041() { return assetDeliveryDetailUdf041.deepCopy(); }
-
-    /** 读取资产外送单单身_自定义字段13（asset_delivery_detail_udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetDeliveryDetailUdf042() { return assetDeliveryDetailUdf042.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
 }

@@ -7,58 +7,34 @@ import com.lixin.capability.digiwin.e10.gateway.ar.*;
 
 /** OAPI_AR分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiArGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_AR_AR_REFUND_DOC。 */
-    private final ArRefundDocGateway arRefundDoc;
-    /** Catalog服务类型OAPI_AR_AR_TRANSFER_DOC。 */
-    private final ArTransferDocGateway arTransferDoc;
-    /** Catalog服务类型OAPI_AR_COLLECTION_DOC。 */
-    private final CollectionDocGateway collectionDoc;
-    /** Catalog服务类型OAPI_AR_ITEM_TAX_CLASSIFICATION。 */
-    private final ItemTaxClassificationGateway itemTaxClassification;
-    /** Catalog服务类型OAPI_AR_OFFSET_DOC。 */
-    private final OffsetDocGateway offsetDoc;
-    /** Catalog服务类型OAPI_AR_OTHER_RECEIVABLE_DOC。 */
-    private final OtherReceivableDocGateway otherReceivableDoc;
-    /** Catalog服务类型OAPI_AR_RECEIVABLE_DOC。 */
-    private final ReceivableDocGateway receivableDoc;
-    /** Catalog服务类型OAPI_AR_RECEIVABLE_OBJECT。 */
-    private final ReceivableObjectGateway receivableObject;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiArGateway(E10OapiClient client) {
         super(client, "OAPI_AR");
-        arRefundDoc = new ArRefundDocGateway(client);
-        arTransferDoc = new ArTransferDocGateway(client);
-        collectionDoc = new CollectionDocGateway(client);
-        itemTaxClassification = new ItemTaxClassificationGateway(client);
-        offsetDoc = new OffsetDocGateway(client);
-        otherReceivableDoc = new OtherReceivableDocGateway(client);
-        receivableDoc = new ReceivableDocGateway(client);
-        receivableObject = new ReceivableObjectGateway(client);
     }
 
     /** 选择OAPI_AR_AR_REFUND_DOC，其下按catalog操作组织。 */
-    public ArRefundDocGateway arRefundDoc() { return arRefundDoc; }
+    public ArRefundDocGateway arRefundDoc() { return gateway(ArRefundDocGateway.class); }
 
     /** 选择OAPI_AR_AR_TRANSFER_DOC，其下按catalog操作组织。 */
-    public ArTransferDocGateway arTransferDoc() { return arTransferDoc; }
+    public ArTransferDocGateway arTransferDoc() { return gateway(ArTransferDocGateway.class); }
 
     /** 选择OAPI_AR_COLLECTION_DOC，其下按catalog操作组织。 */
-    public CollectionDocGateway collectionDoc() { return collectionDoc; }
+    public CollectionDocGateway collectionDoc() { return gateway(CollectionDocGateway.class); }
 
     /** 选择OAPI_AR_ITEM_TAX_CLASSIFICATION，其下按catalog操作组织。 */
-    public ItemTaxClassificationGateway itemTaxClassification() { return itemTaxClassification; }
+    public ItemTaxClassificationGateway itemTaxClassification() { return gateway(ItemTaxClassificationGateway.class); }
 
     /** 选择OAPI_AR_OFFSET_DOC，其下按catalog操作组织。 */
-    public OffsetDocGateway offsetDoc() { return offsetDoc; }
+    public OffsetDocGateway offsetDoc() { return gateway(OffsetDocGateway.class); }
 
     /** 选择OAPI_AR_OTHER_RECEIVABLE_DOC，其下按catalog操作组织。 */
-    public OtherReceivableDocGateway otherReceivableDoc() { return otherReceivableDoc; }
+    public OtherReceivableDocGateway otherReceivableDoc() { return gateway(OtherReceivableDocGateway.class); }
 
     /** 选择OAPI_AR_RECEIVABLE_DOC，其下按catalog操作组织。 */
-    public ReceivableDocGateway receivableDoc() { return receivableDoc; }
+    public ReceivableDocGateway receivableDoc() { return gateway(ReceivableDocGateway.class); }
 
     /** 选择OAPI_AR_RECEIVABLE_OBJECT，其下按catalog操作组织。 */
-    public ReceivableObjectGateway receivableObject() { return receivableObject; }
+    public ReceivableObjectGateway receivableObject() { return gateway(ReceivableObjectGateway.class); }
 
 }

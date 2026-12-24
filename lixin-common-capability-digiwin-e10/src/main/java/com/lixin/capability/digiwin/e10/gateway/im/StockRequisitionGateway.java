@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_STOCK_REQUISITION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION")
@@ -18,39 +20,71 @@ public final class StockRequisitionGateway extends E10Gateway {
     public StockRequisitionGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 审核出库申请单。分组OAPI_IM；类型OAPI_IM_STOCK_REQUISITION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Confirm",
             serviceName = "e10.oapi.stock.requisition.data.approve", description = "审核出库申请单")
-    public E10OperationBusinessResponse<StockRequisitionContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.requisition.data.approve", request, StockRequisitionContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<StockRequisitionConfirmResponseData> confirm(StockRequisitionConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核出库申请单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Confirm",
+            serviceName = "e10.oapi.stock.requisition.data.approve", description = "审核出库申请单")
+    public E10OperationBusinessResponse<StockRequisitionConfirmResponseData> confirm(List<StockRequisitionConfirmRequest> requests) {
+        return executeExchange("e10.oapi.stock.requisition.data.approve", "Confirm_0001", "data_keys",
+                StockRequisitionConfirmRequest.class, requests, StockRequisitionConfirmResponseData::from);
     }
 
     /** 撤销审核出库申请单。分组OAPI_IM；类型OAPI_IM_STOCK_REQUISITION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "DisConfirm",
             serviceName = "e10.oapi.stock.requisition.data.disapprove", description = "撤销审核出库申请单")
-    public E10OperationBusinessResponse<StockRequisitionContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.requisition.data.disapprove", request, StockRequisitionContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<StockRequisitionDisConfirmResponseData> disConfirm(StockRequisitionDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核出库申请单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "DisConfirm",
+            serviceName = "e10.oapi.stock.requisition.data.disapprove", description = "撤销审核出库申请单")
+    public E10OperationBusinessResponse<StockRequisitionDisConfirmResponseData> disConfirm(List<StockRequisitionDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.stock.requisition.data.disapprove", "DisConfirm_0001", "data_keys",
+                StockRequisitionDisConfirmRequest.class, requests, StockRequisitionDisConfirmResponseData::from);
     }
 
     /** 删除出库申请单。分组OAPI_IM；类型OAPI_IM_STOCK_REQUISITION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Delete",
             serviceName = "e10.oapi.stock.requisition.data.delete", description = "删除出库申请单")
-    public E10OperationBusinessResponse<StockRequisitionContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.requisition.data.delete", request, StockRequisitionContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<StockRequisitionDeleteResponseData> delete(StockRequisitionDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除出库申请单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Delete",
+            serviceName = "e10.oapi.stock.requisition.data.delete", description = "删除出库申请单")
+    public E10OperationBusinessResponse<StockRequisitionDeleteResponseData> delete(List<StockRequisitionDeleteRequest> requests) {
+        return executeExchange("e10.oapi.stock.requisition.data.delete", "Delete_0001", "data_keys",
+                StockRequisitionDeleteRequest.class, requests, StockRequisitionDeleteResponseData::from);
     }
 
     /** 作废出库申请单。分组OAPI_IM；类型OAPI_IM_STOCK_REQUISITION；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Void",
             serviceName = "e10.oapi.stock.requisition.data.invalid", description = "作废出库申请单")
-    public E10OperationBusinessResponse<StockRequisitionContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.requisition.data.invalid", request, StockRequisitionContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<StockRequisitionVoidResponseData> voidOperation(StockRequisitionVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废出库申请单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Void",
+            serviceName = "e10.oapi.stock.requisition.data.invalid", description = "作废出库申请单")
+    public E10OperationBusinessResponse<StockRequisitionVoidResponseData> voidOperation(List<StockRequisitionVoidRequest> requests) {
+        return executeExchange("e10.oapi.stock.requisition.data.invalid", "Void_0001", "data_keys",
+                StockRequisitionVoidRequest.class, requests, StockRequisitionVoidResponseData::from);
     }
 
     /** 查询出库申请单。分组OAPI_IM；类型OAPI_IM_STOCK_REQUISITION；操作Query。
@@ -63,12 +97,20 @@ public final class StockRequisitionGateway extends E10Gateway {
     }
 
     /** 读取出库申请单。分组OAPI_IM；类型OAPI_IM_STOCK_REQUISITION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Read",
             serviceName = "e10.oapi.stock.requisition.details.data.read.get", description = "读取出库申请单")
-    public E10OperationBusinessResponse<StockRequisitionContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.stock.requisition.details.data.read.get", request, StockRequisitionContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<StockRequisitionReadResponseData> read(StockRequisitionReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取出库申请单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_STOCK_REQUISITION", operation = "Read",
+            serviceName = "e10.oapi.stock.requisition.details.data.read.get", description = "读取出库申请单")
+    public E10OperationBusinessResponse<StockRequisitionReadResponseData> read(List<StockRequisitionReadRequest> requests) {
+        return executeExchange("e10.oapi.stock.requisition.details.data.read.get", "Read_0001", "data_keys",
+                StockRequisitionReadRequest.class, requests, StockRequisitionReadResponseData::from);
     }
 
 }

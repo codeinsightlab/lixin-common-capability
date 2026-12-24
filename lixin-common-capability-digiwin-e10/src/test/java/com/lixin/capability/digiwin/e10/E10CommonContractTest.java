@@ -1,6 +1,8 @@
 package com.lixin.capability.digiwin.e10;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
+import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -17,7 +19,7 @@ class E10CommonContractTest {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     @Test void queryDefaultsMatchObservedWireAliasesWithoutExtraEnvelopeOrProject() throws Exception {
-        E10QueryParameter query = E10QueryParameter.builder().build();
+        E10QueryRequest query = E10QueryRequest.builder().build();
         assertEquals(JSON.readTree("{\"page_size\":20,\"page_no\":1,\"is_get_schema\":false,"
                 + "\"is_get_count\":false,\"conditions\":[],\"orders\":[]}"), query.toParameterNode());
         assertEquals(query.toParameterNode(), JSON.valueToTree(query));
@@ -25,33 +27,61 @@ class E10CommonContractTest {
         assertFalse(query.toParameterNode().has("queryProjectID"));
     }
 
-    @Test void queryIsImmutableAcrossBuilderInputsGettersAndParameterNodes() throws Exception {
+    @Test void queryIsImmutableAcrossBuilderInputsAndParameterNodes() throws Exception {
         ArrayNode input = (ArrayNode) JSON.readTree("[{\"custom_operator\":\"not-an-enum\",\"value\":[\"001\",true,null]}]");
         JsonNode expected = input.deepCopy();
-        E10QueryParameter.Builder builder = E10QueryParameter.builder().pageSize(71).pageNo(3)
-                .isGetSchema(true).isGetCount(true).conditions(input).orders(input);
+        E10QueryRequest.Builder builder = E10QueryRequest.builder().pageSize(71).pageNo(3)
+                .getSchema(true).getCount(true).conditions(input).orders(input);
         input.removeAll();
-        E10QueryParameter query = builder.build();
+        E10QueryRequest query = builder.build();
         builder.pageSize(2).conditions(JSON.createArrayNode());
-        ((ArrayNode) query.getConditions()).removeAll();
+        ((ArrayNode) query.toParameterNode().get("conditions")).removeAll();
         ((ObjectNode) query.toParameterNode()).put("page_size", 999);
-        assertEquals(71, query.getPageSize());
-        assertEquals(3, query.getPageNo());
-        assertTrue(query.getIsGetSchema()); assertTrue(query.getIsGetCount());
-        assertEquals(expected, query.getConditions());
-        assertEquals(expected, query.getOrders());
+        assertEquals(71, query.toParameterNode().get("page_size").intValue());
+        assertEquals(3, query.toParameterNode().get("page_no").intValue());
+        assertTrue(query.toParameterNode().get("is_get_schema").booleanValue()); assertTrue(query.toParameterNode().get("is_get_count").booleanValue());
         assertEquals(expected, query.toParameterNode().get("conditions"));
+        assertEquals(expected, query.toParameterNode().get("orders"));
     }
 
     @Test void queryRejectsNonpositiveLocalPaginationAndJavaNullWithoutClaimingErpLimits() {
         for (int invalid : new int[]{0, -1}) {
             assertEquals(E10Exception.Outcome.NOT_SENT, assertThrows(E10Exception.class,
-                    () -> E10QueryParameter.builder().pageSize(invalid).build()).getOutcome());
+                    () -> E10QueryRequest.builder().pageSize(invalid).build()).getOutcome());
             assertEquals(E10Exception.Reason.INVALID_REQUEST, assertThrows(E10Exception.class,
-                    () -> E10QueryParameter.builder().pageNo(invalid).build()).getReason());
+                    () -> E10QueryRequest.builder().pageNo(invalid).build()).getReason());
         }
-        assertThrows(E10Exception.class, () -> E10QueryParameter.builder().conditions(null).build());
-        assertEquals(Integer.MAX_VALUE, E10QueryParameter.builder().pageSize(Integer.MAX_VALUE).build().getPageSize());
+        assertThrows(E10Exception.class, () -> E10QueryRequest.builder().conditions(null).build());
+        assertEquals(Integer.MAX_VALUE, E10QueryRequest.builder().pageSize(Integer.MAX_VALUE).build().toParameterNode().get("page_size").intValue());
+    }
+
+    @Test void typedMappingAndCountNeverCopyTheEntireRowsArray() {
+        ArrayNode rows = new ArrayNode(JSON.getNodeFactory()) {
+            @Override public ArrayNode deepCopy() { throw new AssertionError("unexpected full page copy"); }
+        };
+        rows.addObject().put("doc_no", "fixture");
+        ObjectNode parameter = JSON.createObjectNode();
+        parameter.set("rows", rows);
+        parameter.putObject("cnt").put("value", 1);
+        E10Response source = new E10Response(200, new E10Execution("0", null, null, null),
+                parameter, null, "fixture", E10Response.ExecutionStatus.SUCCESS, E10Response.ItemStatus.NOT_APPLICABLE);
+        E10QueryBusinessResponse<String> result =
+                new E10QueryBusinessResponse<>(source,
+                        row -> ((ObjectNode) row).remove("doc_no").textValue());
+        assertEquals("fixture", result.getRows().get(0));
+        assertEquals("fixture", rows.get(0).get("doc_no").textValue());
+        ((ObjectNode) result.getCnt()).removeAll();
+        assertEquals(1, result.getCnt().get("value").intValue());
+    }
+
+    @Test void mappingFailureRetainsOriginalResponseAndZeroBasedIndex() throws Exception {
+        E10Response source = received(envelope("0", "{\"rows\":[{},{}]}"));
+        AtomicInteger calls = new AtomicInteger();
+        E10Exception failure = assertThrows(E10Exception.class, () ->
+                E10QueryResult.from(source).mapRows(row -> calls.incrementAndGet() == 1 ? "ok" : null));
+        assertSame(source, failure.getResponse());
+        assertEquals(E10Exception.Reason.PROTOCOL, failure.getReason());
+        assertTrue(failure.getCause().getMessage().contains("rows[1]"));
     }
 
     @Test void realDerivedQueryFixturePreservesRowsUnknownFieldsAndMissingCount() throws Exception {
@@ -200,7 +230,7 @@ class E10CommonContractTest {
                 .host(new E10Host("5.7", "fixture", "+8", "127.0.0.1", "", "zh_CN", "fixture"))
                 .service(new E10Service("fixture", "fixture", "fixture")).requestTimeoutMillis(3000).build()) {
             E10Response result;
-            try { result = client.execute("fixture.contract", E10QueryParameter.builder().build().toParameterNode()); }
+            try { result = client.execute("fixture.contract", E10QueryRequest.builder().build().toParameterNode()); }
             catch (E10Exception e) {
                 if (e.getResponse() == null) throw e;
                 assertTrue(e.getReason() == E10Exception.Reason.PROTOCOL || e.getReason() == E10Exception.Reason.EXECUTION

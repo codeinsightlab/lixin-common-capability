@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AR_RECEIVABLE_OBJECT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AR_RECEIVABLE_OBJECT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ReceivableObjectQueryRow extends E10ObservedRecord {
@@ -18,7 +18,7 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 调整汇率；外部字段adjust_exchange_rate。 */
     @JsonProperty("adjust_exchange_rate") private final BigDecimal adjustExchangeRate;
     /** 附件；外部字段attachment。 */
-    @JsonProperty("attachment") private final JsonNode attachment;
+    @JsonProperty("attachment") private final String attachment;
     /** 坏账金额(功能币)；外部字段bad_debt_function_currency。 */
     @JsonProperty("bad_debt_function_currency") private final BigDecimal badDebtFunctionCurrency;
     /** 坏账金额(原币)；外部字段bad_debt_trans_curr_amount。 */
@@ -28,15 +28,15 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 应收余额(原币)；外部字段receivable_trans_curr_amount。 */
     @JsonProperty("receivable_trans_curr_amount") private final BigDecimal receivableTransCurrAmount;
     /** 记账日期；外部字段accounting_date。 */
-    @JsonProperty("accounting_date") private final JsonNode accountingDate;
+    @JsonProperty("accounting_date") private final String accountingDate;
     /** 现金折扣基准日；外部字段cash_discount_base_date。 */
-    @JsonProperty("cash_discount_base_date") private final JsonNode cashDiscountBaseDate;
+    @JsonProperty("cash_discount_base_date") private final String cashDiscountBaseDate;
     /** 现金折扣到期日1；外部字段cash_discount_due_date1。 */
-    @JsonProperty("cash_discount_due_date1") private final JsonNode cashDiscountDueDate1;
+    @JsonProperty("cash_discount_due_date1") private final String cashDiscountDueDate1;
     /** 现金折扣到期日2；外部字段cash_discount_due_date2。 */
-    @JsonProperty("cash_discount_due_date2") private final JsonNode cashDiscountDueDate2;
+    @JsonProperty("cash_discount_due_date2") private final String cashDiscountDueDate2;
     /** 现金折扣到期日3；外部字段cash_discount_due_date3。 */
-    @JsonProperty("cash_discount_due_date3") private final JsonNode cashDiscountDueDate3;
+    @JsonProperty("cash_discount_due_date3") private final String cashDiscountDueDate3;
     /** 现金折扣方式；外部字段cash_discount_mode。 */
     @JsonProperty("cash_discount_mode") private final BigInteger cashDiscountMode;
     /** 现金折扣率1；外部字段cash_discount_rate1。 */
@@ -46,13 +46,11 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 现金折扣率3；外部字段cash_discount_rate3。 */
     @JsonProperty("cash_discount_rate3") private final BigDecimal cashDiscountRate3;
     /** 兑现日；外部字段cashing_date。 */
-    @JsonProperty("cashing_date") private final JsonNode cashingDate;
+    @JsonProperty("cashing_date") private final String cashingDate;
     /** 贷项标识-应收/其他应收款；外部字段credit_indicator。 */
     @JsonProperty("credit_indicator") private final Boolean creditIndicator;
     /** 现行汇率；外部字段curr_exchange_rate。 */
     @JsonProperty("curr_exchange_rate") private final BigDecimal currExchangeRate;
-    /** 货币；外部字段currency_id。 */
-    @JsonProperty("currency_id") private final JsonNode currencyId;
     /** 客户单号；外部字段customer_doc_no。 */
     @JsonProperty("customer_doc_no") private final JsonNode customerDocNo;
     /** 定金税额余额(本币)；外部字段deposit_trans_local_tax。 */
@@ -77,10 +75,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     @JsonProperty("receivable_original_function_currency") private final BigDecimal receivableOriginalFunctionCurrency;
     /** 应收原始金额(原币)；外部字段receivable_original_trans_curr_amount。 */
     @JsonProperty("receivable_original_trans_curr_amount") private final BigDecimal receivableOriginalTransCurrAmount;
-    /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
-    /** 品号(作废)；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
     /** 品名；外部字段item_name。 */
     @JsonProperty("item_name") private final JsonNode itemName;
     /** 规格；外部字段item_spec。 */
@@ -88,29 +82,15 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 应收对象-分期源单单号；外部字段receivable_instal_sourdoc_no。 */
     @JsonProperty("receivable_instal_sourdoc_no") private final JsonNode receivableInstalSourdocNo;
     /** 应收对象-业务单据日期；外部字段receivable_transdoc_date。 */
-    @JsonProperty("receivable_transdoc_date") private final JsonNode receivableTransdocDate;
-    /** 应收对象-业务单据类型；外部字段receivable_transdoc_type。 */
-    @JsonProperty("receivable_transdoc_type") private final JsonNode receivableTransdocType;
-    /** 应收对象-业务单据行；外部字段receivable_transdoc_line_no。 */
-    @JsonProperty("receivable_transdoc_line_no") private final JsonNode receivableTransdocLineNo;
+    @JsonProperty("receivable_transdoc_date") private final String receivableTransdocDate;
     /** 应收对象-业务单据单号；外部字段receivable_transdoc_no。 */
     @JsonProperty("receivable_transdoc_no") private final JsonNode receivableTransdocNo;
-    /** 关联部门；外部字段department。 */
-    @JsonProperty("department") private final JsonNode department;
-    /** 关联员工；外部字段employee。 */
-    @JsonProperty("employee") private final JsonNode employee;
     /** 基准日；外部字段base_date。 */
-    @JsonProperty("base_date") private final JsonNode baseDate;
+    @JsonProperty("base_date") private final String baseDate;
     /** 基准日来源；外部字段base_date_source。 */
     @JsonProperty("base_date_source") private final BigInteger baseDateSource;
     /** 付款日；外部字段payment_date。 */
-    @JsonProperty("payment_date") private final JsonNode paymentDate;
-    /** 付款条件；外部字段payment_condition。 */
-    @JsonProperty("payment_condition") private final JsonNode paymentCondition;
-    /** 表单所在的流程实例的编号；外部字段process_instance_id。 */
-    @JsonProperty("process_instance_id") private final JsonNode processInstanceId;
-    /** 项目；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("payment_date") private final String paymentDate;
     /** 坏账准备-补提金额；外部字段bad_debt_added_amt。 */
     @JsonProperty("bad_debt_added_amt") private final BigDecimal badDebtAddedAmt;
     /** 坏账准备-坏账金额；外部字段bad_debt_bad_amt。 */
@@ -119,8 +99,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     @JsonProperty("bad_debt_balance_amt") private final BigDecimal badDebtBalanceAmt;
     /** 坏账准备-坏账收回金额；外部字段bad_debt_recovery_amt。 */
     @JsonProperty("bad_debt_recovery_amt") private final BigDecimal badDebtRecoveryAmt;
-    /** 主键；外部字段primary_key。 */
-    @JsonProperty("primary_key") private final JsonNode primaryKey;
     /** 应收款类型；外部字段receivable_type。 */
     @JsonProperty("receivable_type") private final BigInteger receivableType;
     /** 坏账收回金额(功能币)；外部字段recovery_function_currency。 */
@@ -128,37 +106,27 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 坏账收回金额(原币)；外部字段recovery_trans_curr_amount。 */
     @JsonProperty("recovery_trans_curr_amount") private final BigDecimal recoveryTransCurrAmount;
     /** 参考单据1_日期；外部字段reference_doc_date。 */
-    @JsonProperty("reference_doc_date") private final JsonNode referenceDocDate;
-    /** 参考单据1_类型；外部字段reference_doc_type_no。 */
-    @JsonProperty("reference_doc_type_no") private final JsonNode referenceDocTypeNo;
+    @JsonProperty("reference_doc_date") private final String referenceDocDate;
     /** 参考单据1_单号；外部字段reference_doc_no。 */
     @JsonProperty("reference_doc_no") private final JsonNode referenceDocNo;
     /** 参考单据2_日期；外部字段reference2_doc_date。 */
-    @JsonProperty("reference2_doc_date") private final JsonNode reference2DocDate;
-    /** 参考单据2_类型；外部字段reference2_doc_type_no。 */
-    @JsonProperty("reference2_doc_type_no") private final JsonNode reference2DocTypeNo;
+    @JsonProperty("reference2_doc_date") private final String reference2DocDate;
     /** 参考单据2_单号；外部字段reference2_doc_no。 */
     @JsonProperty("reference2_doc_no") private final JsonNode reference2DocNo;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final JsonNode remark;
     /** 行备注；外部字段remark2。 */
     @JsonProperty("remark2") private final JsonNode remark2;
-    /** 责任部门；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
-    /** 责任人员；外部字段responsible_person_no。 */
-    @JsonProperty("responsible_person_no") private final JsonNode responsiblePersonNo;
     /** 红冲标识；外部字段reverse_indicator。 */
     @JsonProperty("reverse_indicator") private final Boolean reverseIndicator;
     /** 标准应收/预收标识；外部字段std_payable_indicator。 */
     @JsonProperty("std_payable_indicator") private final Boolean stdPayableIndicator;
     /** 税务发票日期；外部字段tax_invoice_date。 */
-    @JsonProperty("tax_invoice_date") private final JsonNode taxInvoiceDate;
+    @JsonProperty("tax_invoice_date") private final String taxInvoiceDate;
     /** 税务发票号码；外部字段tax_invoice_doc_no。 */
     @JsonProperty("tax_invoice_doc_no") private final JsonNode taxInvoiceDocNo;
     /** 业务日期；外部字段business_date。 */
-    @JsonProperty("business_date") private final JsonNode businessDate;
-    /** 交易单据类型；外部字段transaction_doc_tyep。 */
-    @JsonProperty("transaction_doc_tyep") private final JsonNode transactionDocTyep;
+    @JsonProperty("business_date") private final String businessDate;
     /** 交易单据行序号；外部字段transaction_doc_line_seq。 */
     @JsonProperty("transaction_doc_line_seq") private final BigInteger transactionDocLineSeq;
     /** 交易单据单号；外部字段trans_doc_no。 */
@@ -167,34 +135,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     @JsonProperty("transfer_sales_function_currency") private final BigDecimal transferSalesFunctionCurrency;
     /** 转销金额(原币)；外部字段transfer_sales_curr_amount。 */
     @JsonProperty("transfer_sales_curr_amount") private final BigDecimal transferSalesCurrAmount;
-    /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final BigDecimal udf001;
-    /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final BigDecimal udf002;
-    /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final BigDecimal udf003;
-    /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final BigDecimal udf011;
-    /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final BigDecimal udf012;
-    /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final BigDecimal udf013;
-    /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
-    /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
-    /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
-    /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
-    /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
-    /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
-    /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
-    /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
     /** 已核销金额(功能币)；外部字段cancelled_function_currency。 */
     @JsonProperty("cancelled_function_currency") private final BigDecimal cancelledFunctionCurrency;
     /** 已核销金额(原币)；外部字段cancelled_curr_amount。 */
@@ -206,19 +146,19 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_no。 */
     @JsonProperty("last_modify_no") private final JsonNode lastModifyNo;
     /** 最后修改人姓名；外部字段last_modify_name。 */
     @JsonProperty("last_modify_name") private final JsonNode lastModifyName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 历史汇率；外部字段history_exchange_rate。 */
     @JsonProperty("history_exchange_rate") private final BigDecimal historyExchangeRate;
 
@@ -227,24 +167,23 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
         accountingPeriodPeriodNo = integer("accounting_period_period_no");
         accountingYear = value("accounting_year");
         adjustExchangeRate = decimal("adjust_exchange_rate");
-        attachment = value("attachment");
+        attachment = text("attachment");
         badDebtFunctionCurrency = decimal("bad_debt_function_currency");
         badDebtTransCurrAmount = decimal("bad_debt_trans_curr_amount");
         receivableFunctionCurrency = decimal("receivable_function_currency");
         receivableTransCurrAmount = decimal("receivable_trans_curr_amount");
-        accountingDate = value("accounting_date");
-        cashDiscountBaseDate = value("cash_discount_base_date");
-        cashDiscountDueDate1 = value("cash_discount_due_date1");
-        cashDiscountDueDate2 = value("cash_discount_due_date2");
-        cashDiscountDueDate3 = value("cash_discount_due_date3");
+        accountingDate = text("accounting_date");
+        cashDiscountBaseDate = text("cash_discount_base_date");
+        cashDiscountDueDate1 = text("cash_discount_due_date1");
+        cashDiscountDueDate2 = text("cash_discount_due_date2");
+        cashDiscountDueDate3 = text("cash_discount_due_date3");
         cashDiscountMode = integer("cash_discount_mode");
         cashDiscountRate1 = decimal("cash_discount_rate1");
         cashDiscountRate2 = decimal("cash_discount_rate2");
         cashDiscountRate3 = decimal("cash_discount_rate3");
-        cashingDate = value("cashing_date");
+        cashingDate = text("cashing_date");
         creditIndicator = bool("credit_indicator");
         currExchangeRate = decimal("curr_exchange_rate");
-        currencyId = value("currency_id");
         customerDocNo = value("customer_doc_no");
         depositTransLocalTax = decimal("deposit_trans_local_tax");
         depositTransCurrTax = decimal("deposit_trans_curr_tax");
@@ -257,77 +196,48 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
         freezeTransCurrAmount = decimal("freeze_trans_curr_amount");
         receivableOriginalFunctionCurrency = decimal("receivable_original_function_currency");
         receivableOriginalTransCurrAmount = decimal("receivable_original_trans_curr_amount");
-        itemFeatureNo = value("item_feature_no");
-        itemNo = value("item_no");
         itemName = value("item_name");
         itemSpec = value("item_spec");
         receivableInstalSourdocNo = value("receivable_instal_sourdoc_no");
-        receivableTransdocDate = value("receivable_transdoc_date");
-        receivableTransdocType = value("receivable_transdoc_type");
-        receivableTransdocLineNo = value("receivable_transdoc_line_no");
+        receivableTransdocDate = text("receivable_transdoc_date");
         receivableTransdocNo = value("receivable_transdoc_no");
-        department = value("department");
-        employee = value("employee");
-        baseDate = value("base_date");
+        baseDate = text("base_date");
         baseDateSource = integer("base_date_source");
-        paymentDate = value("payment_date");
-        paymentCondition = value("payment_condition");
-        processInstanceId = value("process_instance_id");
-        projectNo = value("project_no");
+        paymentDate = text("payment_date");
         badDebtAddedAmt = decimal("bad_debt_added_amt");
         badDebtBadAmt = decimal("bad_debt_bad_amt");
         badDebtBalanceAmt = decimal("bad_debt_balance_amt");
         badDebtRecoveryAmt = decimal("bad_debt_recovery_amt");
-        primaryKey = value("primary_key");
         receivableType = integer("receivable_type");
         recoveryFunctionCurrency = decimal("recovery_function_currency");
         recoveryTransCurrAmount = decimal("recovery_trans_curr_amount");
-        referenceDocDate = value("reference_doc_date");
-        referenceDocTypeNo = value("reference_doc_type_no");
+        referenceDocDate = text("reference_doc_date");
         referenceDocNo = value("reference_doc_no");
-        reference2DocDate = value("reference2_doc_date");
-        reference2DocTypeNo = value("reference2_doc_type_no");
+        reference2DocDate = text("reference2_doc_date");
         reference2DocNo = value("reference2_doc_no");
         remark = value("remark");
         remark2 = value("remark2");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsiblePersonNo = value("responsible_person_no");
         reverseIndicator = bool("reverse_indicator");
         stdPayableIndicator = bool("std_payable_indicator");
-        taxInvoiceDate = value("tax_invoice_date");
+        taxInvoiceDate = text("tax_invoice_date");
         taxInvoiceDocNo = value("tax_invoice_doc_no");
-        businessDate = value("business_date");
-        transactionDocTyep = value("transaction_doc_tyep");
+        businessDate = text("business_date");
         transactionDocLineSeq = integer("transaction_doc_line_seq");
         transDocNo = value("trans_doc_no");
         transferSalesFunctionCurrency = decimal("transfer_sales_function_currency");
         transferSalesCurrAmount = decimal("transfer_sales_curr_amount");
-        udf001 = decimal("udf001");
-        udf002 = decimal("udf002");
-        udf003 = decimal("udf003");
-        udf011 = decimal("udf011");
-        udf012 = decimal("udf012");
-        udf013 = decimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
         cancelledFunctionCurrency = decimal("cancelled_function_currency");
         cancelledCurrAmount = decimal("cancelled_curr_amount");
         verificationMode = integer("verification_mode");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyNo = value("last_modify_no");
         lastModifyName = value("last_modify_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         historyExchangeRate = decimal("history_exchange_rate");
     }
 
@@ -345,7 +255,7 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public BigDecimal getAdjustExchangeRate() { return adjustExchangeRate; }
 
     /** 读取附件（attachment）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttachment() { return attachment.deepCopy(); }
+    public String getAttachment() { return attachment; }
 
     /** 读取坏账金额(功能币)（bad_debt_function_currency）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBadDebtFunctionCurrency() { return badDebtFunctionCurrency; }
@@ -360,19 +270,19 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public BigDecimal getReceivableTransCurrAmount() { return receivableTransCurrAmount; }
 
     /** 读取记账日期（accounting_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingDate() { return accountingDate.deepCopy(); }
+    public String getAccountingDate() { return accountingDate; }
 
     /** 读取现金折扣基准日（cash_discount_base_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountBaseDate() { return cashDiscountBaseDate.deepCopy(); }
+    public String getCashDiscountBaseDate() { return cashDiscountBaseDate; }
 
     /** 读取现金折扣到期日1（cash_discount_due_date1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate1() { return cashDiscountDueDate1.deepCopy(); }
+    public String getCashDiscountDueDate1() { return cashDiscountDueDate1; }
 
     /** 读取现金折扣到期日2（cash_discount_due_date2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate2() { return cashDiscountDueDate2.deepCopy(); }
+    public String getCashDiscountDueDate2() { return cashDiscountDueDate2; }
 
     /** 读取现金折扣到期日3（cash_discount_due_date3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate3() { return cashDiscountDueDate3.deepCopy(); }
+    public String getCashDiscountDueDate3() { return cashDiscountDueDate3; }
 
     /** 读取现金折扣方式（cash_discount_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getCashDiscountMode() { return cashDiscountMode; }
@@ -387,16 +297,13 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public BigDecimal getCashDiscountRate3() { return cashDiscountRate3; }
 
     /** 读取兑现日（cashing_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashingDate() { return cashingDate.deepCopy(); }
+    public String getCashingDate() { return cashingDate; }
 
     /** 读取贷项标识-应收/其他应收款（credit_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCreditIndicator() { return creditIndicator; }
 
     /** 读取现行汇率（curr_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getCurrExchangeRate() { return currExchangeRate; }
-
-    /** 读取货币（currency_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyId() { return currencyId.deepCopy(); }
 
     /** 读取客户单号（customer_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCustomerDocNo() { return customerDocNo.deepCopy(); }
@@ -434,12 +341,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 读取应收原始金额(原币)（receivable_original_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getReceivableOriginalTransCurrAmount() { return receivableOriginalTransCurrAmount; }
 
-    /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
-
-    /** 读取品号(作废)（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
-
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemName() { return itemName.deepCopy(); }
 
@@ -450,40 +351,19 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public JsonNode getReceivableInstalSourdocNo() { return receivableInstalSourdocNo.deepCopy(); }
 
     /** 读取应收对象-业务单据日期（receivable_transdoc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableTransdocDate() { return receivableTransdocDate.deepCopy(); }
-
-    /** 读取应收对象-业务单据类型（receivable_transdoc_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableTransdocType() { return receivableTransdocType.deepCopy(); }
-
-    /** 读取应收对象-业务单据行（receivable_transdoc_line_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableTransdocLineNo() { return receivableTransdocLineNo.deepCopy(); }
+    public String getReceivableTransdocDate() { return receivableTransdocDate; }
 
     /** 读取应收对象-业务单据单号（receivable_transdoc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReceivableTransdocNo() { return receivableTransdocNo.deepCopy(); }
 
-    /** 读取关联部门（department）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartment() { return department.deepCopy(); }
-
-    /** 读取关联员工（employee）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployee() { return employee.deepCopy(); }
-
     /** 读取基准日（base_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBaseDate() { return baseDate.deepCopy(); }
+    public String getBaseDate() { return baseDate; }
 
     /** 读取基准日来源（base_date_source）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getBaseDateSource() { return baseDateSource; }
 
     /** 读取付款日（payment_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentDate() { return paymentDate.deepCopy(); }
-
-    /** 读取付款条件（payment_condition）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentCondition() { return paymentCondition.deepCopy(); }
-
-    /** 读取表单所在的流程实例的编号（process_instance_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessInstanceId() { return processInstanceId.deepCopy(); }
-
-    /** 读取项目（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getPaymentDate() { return paymentDate; }
 
     /** 读取坏账准备-补提金额（bad_debt_added_amt）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBadDebtAddedAmt() { return badDebtAddedAmt; }
@@ -497,9 +377,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 读取坏账准备-坏账收回金额（bad_debt_recovery_amt）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBadDebtRecoveryAmt() { return badDebtRecoveryAmt; }
 
-    /** 读取主键（primary_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPrimaryKey() { return primaryKey.deepCopy(); }
-
     /** 读取应收款类型（receivable_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getReceivableType() { return receivableType; }
 
@@ -510,19 +387,13 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public BigDecimal getRecoveryTransCurrAmount() { return recoveryTransCurrAmount; }
 
     /** 读取参考单据1_日期（reference_doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceDocDate() { return referenceDocDate.deepCopy(); }
-
-    /** 读取参考单据1_类型（reference_doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceDocTypeNo() { return referenceDocTypeNo.deepCopy(); }
+    public String getReferenceDocDate() { return referenceDocDate; }
 
     /** 读取参考单据1_单号（reference_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReferenceDocNo() { return referenceDocNo.deepCopy(); }
 
     /** 读取参考单据2_日期（reference2_doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReference2DocDate() { return reference2DocDate.deepCopy(); }
-
-    /** 读取参考单据2_类型（reference2_doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReference2DocTypeNo() { return reference2DocTypeNo.deepCopy(); }
+    public String getReference2DocDate() { return reference2DocDate; }
 
     /** 读取参考单据2_单号（reference2_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getReference2DocNo() { return reference2DocNo.deepCopy(); }
@@ -533,12 +404,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     /** 读取行备注（remark2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark2() { return remark2.deepCopy(); }
 
-    /** 读取责任部门（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
-
-    /** 读取责任人员（responsible_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsiblePersonNo() { return responsiblePersonNo.deepCopy(); }
-
     /** 读取红冲标识（reverse_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReverseIndicator() { return reverseIndicator; }
 
@@ -546,16 +411,13 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public Boolean getStdPayableIndicator() { return stdPayableIndicator; }
 
     /** 读取税务发票日期（tax_invoice_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceDate() { return taxInvoiceDate.deepCopy(); }
+    public String getTaxInvoiceDate() { return taxInvoiceDate; }
 
     /** 读取税务发票号码（tax_invoice_doc_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTaxInvoiceDocNo() { return taxInvoiceDocNo.deepCopy(); }
 
     /** 读取业务日期（business_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessDate() { return businessDate.deepCopy(); }
-
-    /** 读取交易单据类型（transaction_doc_tyep）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransactionDocTyep() { return transactionDocTyep.deepCopy(); }
+    public String getBusinessDate() { return businessDate; }
 
     /** 读取交易单据行序号（transaction_doc_line_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTransactionDocLineSeq() { return transactionDocLineSeq; }
@@ -568,48 +430,6 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
 
     /** 读取转销金额(原币)（transfer_sales_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransferSalesCurrAmount() { return transferSalesCurrAmount; }
-
-    /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf001() { return udf001; }
-
-    /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf002() { return udf002; }
-
-    /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf003() { return udf003; }
-
-    /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf011() { return udf011; }
-
-    /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf012() { return udf012; }
-
-    /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getUdf013() { return udf013; }
-
-    /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
-
-    /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
-
-    /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
-
-    /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
-
-    /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
-
-    /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
-
-    /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
-
-    /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
 
     /** 读取已核销金额(功能币)（cancelled_function_currency）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getCancelledFunctionCurrency() { return cancelledFunctionCurrency; }
@@ -627,7 +447,7 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyNo() { return lastModifyNo.deepCopy(); }
@@ -636,7 +456,7 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyName() { return lastModifyName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -645,7 +465,7 @@ public final class ReceivableObjectQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取历史汇率（history_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getHistoryExchangeRate() { return historyExchangeRate; }

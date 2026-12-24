@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_PROJECT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_PROJECT")
@@ -18,30 +20,54 @@ public final class ProjectGateway extends E10Gateway {
     public ProjectGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 创建项目信息。分组OAPI_IM；类型OAPI_IM_PROJECT；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Create",
             serviceName = "e10.oapi.project.data.create", description = "创建项目信息")
-    public E10OperationBusinessResponse<ProjectContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.project.data.create", request, ProjectContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ProjectCreateResponseData> create(ProjectCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建项目信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Create",
+            serviceName = "e10.oapi.project.data.create", description = "创建项目信息")
+    public E10OperationBusinessResponse<ProjectCreateResponseData> create(List<ProjectCreateRequest> requests) {
+        return executeExchange("e10.oapi.project.data.create", "Create_0001", "datas",
+                ProjectCreateRequest.class, requests, ProjectCreateResponseData::from);
     }
 
     /** 更新项目信息。分组OAPI_IM；类型OAPI_IM_PROJECT；操作Update。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Update_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Update",
             serviceName = "e10.oapi.project.data.update", description = "更新项目信息")
-    public E10OperationBusinessResponse<ProjectContract.UpdateResponseData> update(E10DataRequest request) {
-        return executeTypedData("e10.oapi.project.data.update", request, ProjectContract.UpdateResponseData::from);
+    public E10OperationBusinessResponse<ProjectUpdateResponseData> update(ProjectUpdateRequest request) {
+        return update(Collections.singletonList(request));
+    }
+
+    /** 批量更新项目信息。项目 Update_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Update",
+            serviceName = "e10.oapi.project.data.update", description = "更新项目信息")
+    public E10OperationBusinessResponse<ProjectUpdateResponseData> update(List<ProjectUpdateRequest> requests) {
+        return executeExchange("e10.oapi.project.data.update", "Update_0001", "datas",
+                ProjectUpdateRequest.class, requests, ProjectUpdateResponseData::from);
     }
 
     /** 删除项目信息。分组OAPI_IM；类型OAPI_IM_PROJECT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Delete",
             serviceName = "e10.oapi.project.data.delete", description = "删除项目信息")
-    public E10OperationBusinessResponse<ProjectContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.project.data.delete", request, ProjectContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ProjectDeleteResponseData> delete(ProjectDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除项目信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Delete",
+            serviceName = "e10.oapi.project.data.delete", description = "删除项目信息")
+    public E10OperationBusinessResponse<ProjectDeleteResponseData> delete(List<ProjectDeleteRequest> requests) {
+        return executeExchange("e10.oapi.project.data.delete", "Delete_0001", "data_keys",
+                ProjectDeleteRequest.class, requests, ProjectDeleteResponseData::from);
     }
 
     /** 查询项目信息。分组OAPI_IM；类型OAPI_IM_PROJECT；操作Query。
@@ -54,12 +80,20 @@ public final class ProjectGateway extends E10Gateway {
     }
 
     /** 读取项目信息。分组OAPI_IM；类型OAPI_IM_PROJECT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Read",
             serviceName = "e10.oapi.project.details.data.read.get", description = "读取项目信息")
-    public E10OperationBusinessResponse<ProjectContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.project.details.data.read.get", request, ProjectContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ProjectReadResponseData> read(ProjectReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取项目信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_PROJECT", operation = "Read",
+            serviceName = "e10.oapi.project.details.data.read.get", description = "读取项目信息")
+    public E10OperationBusinessResponse<ProjectReadResponseData> read(List<ProjectReadRequest> requests) {
+        return executeExchange("e10.oapi.project.details.data.read.get", "Read_0001", "data_keys",
+                ProjectReadRequest.class, requests, ProjectReadResponseData::from);
     }
 
 }

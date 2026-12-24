@@ -14,9 +14,10 @@ public final class E10Response {
     private final String rawResponse, correlationId;
     private final ExecutionStatus executionStatus;
     private final ItemStatus itemStatus;
+    /** 仅由协议解析器创建，接管新解析且未对外暴露的 parameter 树。 */
     E10Response(int httpStatus, E10Execution execution, JsonNode parameter,
                 String rawResponse, String correlationId, ExecutionStatus executionStatus, ItemStatus itemStatus) {
-        this.httpStatus = httpStatus; this.execution = execution; this.parameter = parameter.deepCopy();
+        this.httpStatus = httpStatus; this.execution = execution; this.parameter = parameter;
         this.rawResponse = rawResponse; this.correlationId = correlationId;
         this.executionStatus = executionStatus; this.itemStatus = itemStatus;
     }
@@ -24,6 +25,8 @@ public final class E10Response {
     public E10Execution getExecution() { return execution; }
     /** MissingNode means the response did not contain parameter. No synthetic parameter is invented. */
     public JsonNode getParameter() { return parameter.deepCopy(); }
+    /** 仅供同包协议提取器只读检查。向外返回或传给调用方映射函数前复制目标子树。 */
+    JsonNode parameterView() { return parameter; }
     public String getRawResponse() { return rawResponse; }
     public String getCorrelationId() { return correlationId; }
     public ExecutionStatus getExecutionStatus() { return executionStatus; }

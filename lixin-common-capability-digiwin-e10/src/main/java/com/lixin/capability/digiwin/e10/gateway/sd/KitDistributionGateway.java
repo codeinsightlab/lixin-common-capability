@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_KIT_DISTRIBUTION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION")
@@ -18,12 +20,20 @@ public final class KitDistributionGateway extends E10Gateway {
     public KitDistributionGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 读取零组件配送单。分组OAPI_SD；类型OAPI_SD_KIT_DISTRIBUTION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Read",
             serviceName = "e10.oapi.kit.distribution.details.data.read.get", description = "读取零组件配送单")
-    public E10OperationBusinessResponse<KitDistributionContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.kit.distribution.details.data.read.get", request, KitDistributionContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<KitDistributionReadResponseData> read(KitDistributionReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取零组件配送单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Read",
+            serviceName = "e10.oapi.kit.distribution.details.data.read.get", description = "读取零组件配送单")
+    public E10OperationBusinessResponse<KitDistributionReadResponseData> read(List<KitDistributionReadRequest> requests) {
+        return executeExchange("e10.oapi.kit.distribution.details.data.read.get", "Read_0001", "data_keys",
+                KitDistributionReadRequest.class, requests, KitDistributionReadResponseData::from);
     }
 
     /** 查询零组件配送单。分组OAPI_SD；类型OAPI_SD_KIT_DISTRIBUTION；操作Query。
@@ -36,39 +46,71 @@ public final class KitDistributionGateway extends E10Gateway {
     }
 
     /** 删除零组件配送单。分组OAPI_SD；类型OAPI_SD_KIT_DISTRIBUTION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Delete",
             serviceName = "e10.oapi.kit.distribution.data.delete", description = "删除零组件配送单")
-    public E10OperationBusinessResponse<KitDistributionContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.kit.distribution.data.delete", request, KitDistributionContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<KitDistributionDeleteResponseData> delete(KitDistributionDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除零组件配送单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Delete",
+            serviceName = "e10.oapi.kit.distribution.data.delete", description = "删除零组件配送单")
+    public E10OperationBusinessResponse<KitDistributionDeleteResponseData> delete(List<KitDistributionDeleteRequest> requests) {
+        return executeExchange("e10.oapi.kit.distribution.data.delete", "Delete_0001", "data_keys",
+                KitDistributionDeleteRequest.class, requests, KitDistributionDeleteResponseData::from);
     }
 
     /** 审核零组件配送单。分组OAPI_SD；类型OAPI_SD_KIT_DISTRIBUTION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Confirm",
             serviceName = "e10.oapi.kit.distribution.data.approve", description = "审核零组件配送单")
-    public E10OperationBusinessResponse<KitDistributionContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.kit.distribution.data.approve", request, KitDistributionContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<KitDistributionConfirmResponseData> confirm(KitDistributionConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核零组件配送单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Confirm",
+            serviceName = "e10.oapi.kit.distribution.data.approve", description = "审核零组件配送单")
+    public E10OperationBusinessResponse<KitDistributionConfirmResponseData> confirm(List<KitDistributionConfirmRequest> requests) {
+        return executeExchange("e10.oapi.kit.distribution.data.approve", "Confirm_0001", "data_keys",
+                KitDistributionConfirmRequest.class, requests, KitDistributionConfirmResponseData::from);
     }
 
     /** 撤销审核零组件配送单。分组OAPI_SD；类型OAPI_SD_KIT_DISTRIBUTION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "DisConfirm",
             serviceName = "e10.oapi.kit.distribution.data.disapprove", description = "撤销审核零组件配送单")
-    public E10OperationBusinessResponse<KitDistributionContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.kit.distribution.data.disapprove", request, KitDistributionContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<KitDistributionDisConfirmResponseData> disConfirm(KitDistributionDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核零组件配送单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "DisConfirm",
+            serviceName = "e10.oapi.kit.distribution.data.disapprove", description = "撤销审核零组件配送单")
+    public E10OperationBusinessResponse<KitDistributionDisConfirmResponseData> disConfirm(List<KitDistributionDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.kit.distribution.data.disapprove", "DisConfirm_0001", "data_keys",
+                KitDistributionDisConfirmRequest.class, requests, KitDistributionDisConfirmResponseData::from);
     }
 
     /** 作废零组件配送单。分组OAPI_SD；类型OAPI_SD_KIT_DISTRIBUTION；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Void",
             serviceName = "e10.oapi.kit.distribution.data.invalid", description = "作废零组件配送单")
-    public E10OperationBusinessResponse<KitDistributionContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.kit.distribution.data.invalid", request, KitDistributionContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<KitDistributionVoidResponseData> voidOperation(KitDistributionVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废零组件配送单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_KIT_DISTRIBUTION", operation = "Void",
+            serviceName = "e10.oapi.kit.distribution.data.invalid", description = "作废零组件配送单")
+    public E10OperationBusinessResponse<KitDistributionVoidResponseData> voidOperation(List<KitDistributionVoidRequest> requests) {
+        return executeExchange("e10.oapi.kit.distribution.data.invalid", "Void_0001", "data_keys",
+                KitDistributionVoidRequest.class, requests, KitDistributionVoidResponseData::from);
     }
 
 }

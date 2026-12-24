@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CNNM_CP_DOC Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CNNM_CP_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CpDocQueryRow extends E10ObservedRecord {
@@ -22,9 +22,9 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final JsonNode docNo;
     /** 业务日期；外部字段doc_date。 */
-    @JsonProperty("doc_date") private final JsonNode docDate;
+    @JsonProperty("doc_date") private final String docDate;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 期间；外部字段period。 */
     @JsonProperty("period") private final JsonNode period;
     /** 收付类型；外部字段payment_type。 */
@@ -66,145 +66,31 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     /** 群组标识；外部字段group_flag。 */
     @JsonProperty("group_flag") private final Boolean groupFlag;
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
+    @JsonProperty("settlement_date") private final String settlementDate;
     /** 审核人编号；外部字段approver_no。 */
     @JsonProperty("approver_no") private final JsonNode approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 修改日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
-    /** 往来系统业务单据类型；外部字段transaction_system_business_doc_type。 */
-    @JsonProperty("transaction_system_business_doc_type") private final BigInteger transactionSystemBusinessDocType;
-    /** 往来系统已核销标识；外部字段transaction_system_verify_flag。 */
-    @JsonProperty("transaction_system_verify_flag") private final Boolean transactionSystemVerifyFlag;
-    /** 往来系统可手动核销标识；外部字段transaction_system_manual_verification_flag。 */
-    @JsonProperty("transaction_system_manual_verification_flag") private final Boolean transactionSystemManualVerificationFlag;
-    /** 无税金额合计(本币)；外部字段total_local_curr_not_tax_amount。 */
-    @JsonProperty("total_local_curr_not_tax_amount") private final BigDecimal totalLocalCurrNotTaxAmount;
-    /** 无税金额合计(原币)；外部字段total_trans_curr_not_tax_amount。 */
-    @JsonProperty("total_trans_curr_not_tax_amount") private final BigDecimal totalTransCurrNotTaxAmount;
-    /** 价税合计(本币)；外部字段total_local_curr_price_tax。 */
-    @JsonProperty("total_local_curr_price_tax") private final BigDecimal totalLocalCurrPriceTax;
-    /** 价税合计(原币)；外部字段total_trans_curr_price_tax。 */
-    @JsonProperty("total_trans_curr_price_tax") private final BigDecimal totalTransCurrPriceTax;
-    /** 工作批批号；外部字段job_batch_no。 */
-    @JsonProperty("job_batch_no") private final JsonNode jobBatchNo;
-    /** 工作批类型；外部字段job_batch_type。 */
-    @JsonProperty("job_batch_type") private final BigInteger jobBatchType;
-    /** 初始化标识；外部字段initialization_flag。 */
-    @JsonProperty("initialization_flag") private final Boolean initializationFlag;
-    /** 其他收付项目编号；外部字段payment_project_no。 */
-    @JsonProperty("payment_project_no") private final JsonNode paymentProjectNo;
-    /** 其他收付项目名称；外部字段payment_project_name。 */
-    @JsonProperty("payment_project_name") private final JsonNode paymentProjectName;
-    /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
-    /** 核销金额合计(本币)；外部字段local_curr_verification_amount。 */
-    @JsonProperty("local_curr_verification_amount") private final BigDecimal localCurrVerificationAmount;
-    /** 核销金额合计(原币)；外部字段trans_curr_verification_amount。 */
-    @JsonProperty("trans_curr_verification_amount") private final BigDecimal transCurrVerificationAmount;
-    /** 需核销申请单据标识；外部字段verification_application_doc_flag。 */
-    @JsonProperty("verification_application_doc_flag") private final Boolean verificationApplicationDocFlag;
-    /** 费用金额(本币)；外部字段expense_receipt_doc_detail_expense_local_curr_amount。 */
-    @JsonProperty("expense_receipt_doc_detail_expense_local_curr_amount") private final BigDecimal expenseReceiptDocDetailExpenseLocalCurrAmount;
-    /** 费用金额(原币)；外部字段expense_receipt_doc_detail_expense_trans_curr_amount。 */
-    @JsonProperty("expense_receipt_doc_detail_expense_trans_curr_amount") private final BigDecimal expenseReceiptDocDetailExpenseTransCurrAmount;
-    /** 户名；外部字段expense_receipt_doc_detail_bank_account_name。 */
-    @JsonProperty("expense_receipt_doc_detail_bank_account_name") private final JsonNode expenseReceiptDocDetailBankAccountName;
-    /** 银行账号；外部字段expense_receipt_doc_detail_bank_account_no。 */
-    @JsonProperty("expense_receipt_doc_detail_bank_account_no") private final JsonNode expenseReceiptDocDetailBankAccountNo;
-    /** 汇率；外部字段expense_receipt_doc_detail_exchange_rate。 */
-    @JsonProperty("expense_receipt_doc_detail_exchange_rate") private final BigDecimal expenseReceiptDocDetailExchangeRate;
-    /** 备注；外部字段expense_receipt_doc_detail_remark。 */
-    @JsonProperty("expense_receipt_doc_detail_remark") private final JsonNode expenseReceiptDocDetailRemark;
-    /** 序号；外部字段expense_receipt_doc_detail_seq。 */
-    @JsonProperty("expense_receipt_doc_detail_seq") private final BigInteger expenseReceiptDocDetailSeq;
-    /** 费用编号；外部字段expense_receipt_doc_detail_expense_project_no。 */
-    @JsonProperty("expense_receipt_doc_detail_expense_project_no") private final JsonNode expenseReceiptDocDetailExpenseProjectNo;
-    /** 费用名称；外部字段expense_receipt_doc_detail_expense_project_name。 */
-    @JsonProperty("expense_receipt_doc_detail_expense_project_name") private final JsonNode expenseReceiptDocDetailExpenseProjectName;
-    /** 结算方式编号；外部字段expense_receipt_doc_detail_settlement_method_no。 */
-    @JsonProperty("expense_receipt_doc_detail_settlement_method_no") private final JsonNode expenseReceiptDocDetailSettlementMethodNo;
-    /** 结算方式名称；外部字段expense_receipt_doc_detail_settlement_method_name。 */
-    @JsonProperty("expense_receipt_doc_detail_settlement_method_name") private final JsonNode expenseReceiptDocDetailSettlementMethodName;
-    /** 结算号；外部字段expense_receipt_doc_detail_settlement_no。 */
-    @JsonProperty("expense_receipt_doc_detail_settlement_no") private final JsonNode expenseReceiptDocDetailSettlementNo;
-    /** 行政单元编码；外部字段expense_receipt_doc_payment_project_attribution_department_no。 */
-    @JsonProperty("expense_receipt_doc_payment_project_attribution_department_no") private final JsonNode expenseReceiptDocPaymentProjectAttributionDepartmentNo;
-    /** 行政单元名称；外部字段expense_receipt_doc_payment_project_attribution_department_name。 */
-    @JsonProperty("expense_receipt_doc_payment_project_attribution_department_name") private final JsonNode expenseReceiptDocPaymentProjectAttributionDepartmentName;
-    /** 价税合计(本币)；外部字段expense_receipt_doc_payment_project_total_local_curr_tax。 */
-    @JsonProperty("expense_receipt_doc_payment_project_total_local_curr_tax") private final BigDecimal expenseReceiptDocPaymentProjectTotalLocalCurrTax;
-    /** 价税合计(原币)；外部字段expense_receipt_doc_payment_project_total_trans_curr_tax。 */
-    @JsonProperty("expense_receipt_doc_payment_project_total_trans_curr_tax") private final BigDecimal expenseReceiptDocPaymentProjectTotalTransCurrTax;
-    /** 无税金额(本币)；外部字段expense_receipt_doc_payment_project_local_curr_not_tax_amount。 */
-    @JsonProperty("expense_receipt_doc_payment_project_local_curr_not_tax_amount") private final BigDecimal expenseReceiptDocPaymentProjectLocalCurrNotTaxAmount;
-    /** 无税金额(原币)；外部字段expense_receipt_doc_payment_project_trans_curr_not_tax_amount。 */
-    @JsonProperty("expense_receipt_doc_payment_project_trans_curr_not_tax_amount") private final BigDecimal expenseReceiptDocPaymentProjectTransCurrNotTaxAmount;
-    /** 员工编号；外部字段expense_receipt_doc_payment_project_attribution_employee_no。 */
-    @JsonProperty("expense_receipt_doc_payment_project_attribution_employee_no") private final JsonNode expenseReceiptDocPaymentProjectAttributionEmployeeNo;
-    /** 员工姓名；外部字段expense_receipt_doc_payment_project_attribution_employee_name。 */
-    @JsonProperty("expense_receipt_doc_payment_project_attribution_employee_name") private final JsonNode expenseReceiptDocPaymentProjectAttributionEmployeeName;
-    /** 其他收付项目编号；外部字段expense_receipt_doc_payment_project_payment_project_no。 */
-    @JsonProperty("expense_receipt_doc_payment_project_payment_project_no") private final JsonNode expenseReceiptDocPaymentProjectPaymentProjectNo;
-    /** 其他收付项目名称；外部字段expense_receipt_doc_payment_project_payment_project_name。 */
-    @JsonProperty("expense_receipt_doc_payment_project_payment_project_name") private final JsonNode expenseReceiptDocPaymentProjectPaymentProjectName;
-    /** 项目编号；外部字段expense_receipt_doc_payment_project_project_no。 */
-    @JsonProperty("expense_receipt_doc_payment_project_project_no") private final JsonNode expenseReceiptDocPaymentProjectProjectNo;
-    /** 项目名称；外部字段expense_receipt_doc_payment_project_project_name。 */
-    @JsonProperty("expense_receipt_doc_payment_project_project_name") private final JsonNode expenseReceiptDocPaymentProjectProjectName;
-    /** 备注；外部字段expense_receipt_doc_payment_project_remark。 */
-    @JsonProperty("expense_receipt_doc_payment_project_remark") private final JsonNode expenseReceiptDocPaymentProjectRemark;
-    /** 序号；外部字段expense_receipt_doc_payment_project_seq。 */
-    @JsonProperty("expense_receipt_doc_payment_project_seq") private final BigInteger expenseReceiptDocPaymentProjectSeq;
-    /** 税额(本币)；外部字段expense_receipt_doc_payment_project_local_curr_tax_amount。 */
-    @JsonProperty("expense_receipt_doc_payment_project_local_curr_tax_amount") private final BigDecimal expenseReceiptDocPaymentProjectLocalCurrTaxAmount;
-    /** 税种编号；外部字段expense_receipt_doc_payment_project_tax_no。 */
-    @JsonProperty("expense_receipt_doc_payment_project_tax_no") private final JsonNode expenseReceiptDocPaymentProjectTaxNo;
-    /** 税种名称；外部字段expense_receipt_doc_payment_project_tax_name。 */
-    @JsonProperty("expense_receipt_doc_payment_project_tax_name") private final JsonNode expenseReceiptDocPaymentProjectTaxName;
-    /** 含税标识；外部字段expense_receipt_doc_payment_project_is_tax_included。 */
-    @JsonProperty("expense_receipt_doc_payment_project_is_tax_included") private final Boolean expenseReceiptDocPaymentProjectIsTaxIncluded;
-    /** 税务发票号码；外部字段expense_receipt_doc_payment_project_tax_invoice_no。 */
-    @JsonProperty("expense_receipt_doc_payment_project_tax_invoice_no") private final JsonNode expenseReceiptDocPaymentProjectTaxInvoiceNo;
-    /** 税务发票类型；外部字段expense_receipt_doc_payment_project_tax_invoice_type。 */
-    @JsonProperty("expense_receipt_doc_payment_project_tax_invoice_type") private final BigInteger expenseReceiptDocPaymentProjectTaxInvoiceType;
-    /** 税率；外部字段expense_receipt_doc_payment_project_tax_rate。 */
-    @JsonProperty("expense_receipt_doc_payment_project_tax_rate") private final BigDecimal expenseReceiptDocPaymentProjectTaxRate;
-    /** 税额(原币)；外部字段expense_receipt_doc_payment_project_trans_curr_tax_amount。 */
-    @JsonProperty("expense_receipt_doc_payment_project_trans_curr_tax_amount") private final BigDecimal expenseReceiptDocPaymentProjectTransCurrTaxAmount;
-    /** 余额(原币)；外部字段expense_receipt_doc_application_verification_trans_curr_balance。 */
-    @JsonProperty("expense_receipt_doc_application_verification_trans_curr_balance") private final BigDecimal expenseReceiptDocApplicationVerificationTransCurrBalance;
-    /** 备注；外部字段expense_receipt_doc_application_verification_remark。 */
-    @JsonProperty("expense_receipt_doc_application_verification_remark") private final JsonNode expenseReceiptDocApplicationVerificationRemark;
-    /** 序号；外部字段expense_receipt_doc_application_verification_seq。 */
-    @JsonProperty("expense_receipt_doc_application_verification_seq") private final BigInteger expenseReceiptDocApplicationVerificationSeq;
-    /** 单号；外部字段expense_receipt_doc_application_verification_application_doc_no。 */
-    @JsonProperty("expense_receipt_doc_application_verification_application_doc_no") private final JsonNode expenseReceiptDocApplicationVerificationApplicationDocNo;
-    /** 批复日期；外部字段expense_receipt_doc_application_verification_approve_date。 */
-    @JsonProperty("expense_receipt_doc_application_verification_approve_date") private final JsonNode expenseReceiptDocApplicationVerificationApproveDate;
-    /** 核销金额(本币)；外部字段expense_receipt_doc_application_verification_local_curr_verification_amount。 */
-    @JsonProperty("expense_receipt_doc_application_verification_local_curr_verification_amount") private final BigDecimal expenseReceiptDocApplicationVerificationLocalCurrVerificationAmount;
-    /** 核销金额(原币)；外部字段expense_receipt_doc_application_verification_trans_curr_verification_amount。 */
-    @JsonProperty("expense_receipt_doc_application_verification_trans_curr_verification_amount") private final BigDecimal expenseReceiptDocApplicationVerificationTransCurrVerificationAmount;
+    @JsonProperty("create_date") private final String createDate;
 
     private CpDocQueryRow(JsonNode node) {
         super(node);
@@ -213,8 +99,8 @@ public final class CpDocQueryRow extends E10ObservedRecord {
         docTypeNo = value("doc_type_no");
         docTypeName = value("doc_type_name");
         docNo = value("doc_no");
-        docDate = value("doc_date");
-        bookkeepingDate = value("bookkeeping_date");
+        docDate = text("doc_date");
+        bookkeepingDate = text("bookkeeping_date");
         period = value("period");
         paymentType = integer("payment_type");
         settlementObjectType = integer("settlement_object_type");
@@ -235,76 +121,19 @@ public final class CpDocQueryRow extends E10ObservedRecord {
         remark = value("remark");
         settleMethodCategoryDetail = integer("settle_method_category_detail");
         groupFlag = bool("group_flag");
-        settlementDate = value("settlement_date");
+        settlementDate = text("settlement_date");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
-        transactionSystemBusinessDocType = integer("transaction_system_business_doc_type");
-        transactionSystemVerifyFlag = bool("transaction_system_verify_flag");
-        transactionSystemManualVerificationFlag = bool("transaction_system_manual_verification_flag");
-        totalLocalCurrNotTaxAmount = decimal("total_local_curr_not_tax_amount");
-        totalTransCurrNotTaxAmount = decimal("total_trans_curr_not_tax_amount");
-        totalLocalCurrPriceTax = decimal("total_local_curr_price_tax");
-        totalTransCurrPriceTax = decimal("total_trans_curr_price_tax");
-        jobBatchNo = value("job_batch_no");
-        jobBatchType = integer("job_batch_type");
-        initializationFlag = bool("initialization_flag");
-        paymentProjectNo = value("payment_project_no");
-        paymentProjectName = value("payment_project_name");
-        settlementNo = value("settlement_no");
-        localCurrVerificationAmount = decimal("local_curr_verification_amount");
-        transCurrVerificationAmount = decimal("trans_curr_verification_amount");
-        verificationApplicationDocFlag = bool("verification_application_doc_flag");
-        expenseReceiptDocDetailExpenseLocalCurrAmount = decimal("expense_receipt_doc_detail_expense_local_curr_amount");
-        expenseReceiptDocDetailExpenseTransCurrAmount = decimal("expense_receipt_doc_detail_expense_trans_curr_amount");
-        expenseReceiptDocDetailBankAccountName = value("expense_receipt_doc_detail_bank_account_name");
-        expenseReceiptDocDetailBankAccountNo = value("expense_receipt_doc_detail_bank_account_no");
-        expenseReceiptDocDetailExchangeRate = decimal("expense_receipt_doc_detail_exchange_rate");
-        expenseReceiptDocDetailRemark = value("expense_receipt_doc_detail_remark");
-        expenseReceiptDocDetailSeq = integer("expense_receipt_doc_detail_seq");
-        expenseReceiptDocDetailExpenseProjectNo = value("expense_receipt_doc_detail_expense_project_no");
-        expenseReceiptDocDetailExpenseProjectName = value("expense_receipt_doc_detail_expense_project_name");
-        expenseReceiptDocDetailSettlementMethodNo = value("expense_receipt_doc_detail_settlement_method_no");
-        expenseReceiptDocDetailSettlementMethodName = value("expense_receipt_doc_detail_settlement_method_name");
-        expenseReceiptDocDetailSettlementNo = value("expense_receipt_doc_detail_settlement_no");
-        expenseReceiptDocPaymentProjectAttributionDepartmentNo = value("expense_receipt_doc_payment_project_attribution_department_no");
-        expenseReceiptDocPaymentProjectAttributionDepartmentName = value("expense_receipt_doc_payment_project_attribution_department_name");
-        expenseReceiptDocPaymentProjectTotalLocalCurrTax = decimal("expense_receipt_doc_payment_project_total_local_curr_tax");
-        expenseReceiptDocPaymentProjectTotalTransCurrTax = decimal("expense_receipt_doc_payment_project_total_trans_curr_tax");
-        expenseReceiptDocPaymentProjectLocalCurrNotTaxAmount = decimal("expense_receipt_doc_payment_project_local_curr_not_tax_amount");
-        expenseReceiptDocPaymentProjectTransCurrNotTaxAmount = decimal("expense_receipt_doc_payment_project_trans_curr_not_tax_amount");
-        expenseReceiptDocPaymentProjectAttributionEmployeeNo = value("expense_receipt_doc_payment_project_attribution_employee_no");
-        expenseReceiptDocPaymentProjectAttributionEmployeeName = value("expense_receipt_doc_payment_project_attribution_employee_name");
-        expenseReceiptDocPaymentProjectPaymentProjectNo = value("expense_receipt_doc_payment_project_payment_project_no");
-        expenseReceiptDocPaymentProjectPaymentProjectName = value("expense_receipt_doc_payment_project_payment_project_name");
-        expenseReceiptDocPaymentProjectProjectNo = value("expense_receipt_doc_payment_project_project_no");
-        expenseReceiptDocPaymentProjectProjectName = value("expense_receipt_doc_payment_project_project_name");
-        expenseReceiptDocPaymentProjectRemark = value("expense_receipt_doc_payment_project_remark");
-        expenseReceiptDocPaymentProjectSeq = integer("expense_receipt_doc_payment_project_seq");
-        expenseReceiptDocPaymentProjectLocalCurrTaxAmount = decimal("expense_receipt_doc_payment_project_local_curr_tax_amount");
-        expenseReceiptDocPaymentProjectTaxNo = value("expense_receipt_doc_payment_project_tax_no");
-        expenseReceiptDocPaymentProjectTaxName = value("expense_receipt_doc_payment_project_tax_name");
-        expenseReceiptDocPaymentProjectIsTaxIncluded = bool("expense_receipt_doc_payment_project_is_tax_included");
-        expenseReceiptDocPaymentProjectTaxInvoiceNo = value("expense_receipt_doc_payment_project_tax_invoice_no");
-        expenseReceiptDocPaymentProjectTaxInvoiceType = integer("expense_receipt_doc_payment_project_tax_invoice_type");
-        expenseReceiptDocPaymentProjectTaxRate = decimal("expense_receipt_doc_payment_project_tax_rate");
-        expenseReceiptDocPaymentProjectTransCurrTaxAmount = decimal("expense_receipt_doc_payment_project_trans_curr_tax_amount");
-        expenseReceiptDocApplicationVerificationTransCurrBalance = decimal("expense_receipt_doc_application_verification_trans_curr_balance");
-        expenseReceiptDocApplicationVerificationRemark = value("expense_receipt_doc_application_verification_remark");
-        expenseReceiptDocApplicationVerificationSeq = integer("expense_receipt_doc_application_verification_seq");
-        expenseReceiptDocApplicationVerificationApplicationDocNo = value("expense_receipt_doc_application_verification_application_doc_no");
-        expenseReceiptDocApplicationVerificationApproveDate = value("expense_receipt_doc_application_verification_approve_date");
-        expenseReceiptDocApplicationVerificationLocalCurrVerificationAmount = decimal("expense_receipt_doc_application_verification_local_curr_verification_amount");
-        expenseReceiptDocApplicationVerificationTransCurrVerificationAmount = decimal("expense_receipt_doc_application_verification_trans_curr_verification_amount");
+        createDate = text("create_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -327,10 +156,10 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     public JsonNode getDocNo() { return docNo.deepCopy(); }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocDate() { return docDate.deepCopy(); }
+    public String getDocDate() { return docDate; }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取期间（period）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getPeriod() { return period.deepCopy(); }
@@ -393,7 +222,7 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     public Boolean getGroupFlag() { return groupFlag; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproverNo() { return approverNo.deepCopy(); }
@@ -402,7 +231,7 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -411,7 +240,7 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -420,7 +249,7 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -429,177 +258,6 @@ public final class CpDocQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
-
-    /** 读取往来系统业务单据类型（transaction_system_business_doc_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getTransactionSystemBusinessDocType() { return transactionSystemBusinessDocType; }
-
-    /** 读取往来系统已核销标识（transaction_system_verify_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getTransactionSystemVerifyFlag() { return transactionSystemVerifyFlag; }
-
-    /** 读取往来系统可手动核销标识（transaction_system_manual_verification_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getTransactionSystemManualVerificationFlag() { return transactionSystemManualVerificationFlag; }
-
-    /** 读取无税金额合计(本币)（total_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTotalLocalCurrNotTaxAmount() { return totalLocalCurrNotTaxAmount; }
-
-    /** 读取无税金额合计(原币)（total_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTotalTransCurrNotTaxAmount() { return totalTransCurrNotTaxAmount; }
-
-    /** 读取价税合计(本币)（total_local_curr_price_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTotalLocalCurrPriceTax() { return totalLocalCurrPriceTax; }
-
-    /** 读取价税合计(原币)（total_trans_curr_price_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTotalTransCurrPriceTax() { return totalTransCurrPriceTax; }
-
-    /** 读取工作批批号（job_batch_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJobBatchNo() { return jobBatchNo.deepCopy(); }
-
-    /** 读取工作批类型（job_batch_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getJobBatchType() { return jobBatchType; }
-
-    /** 读取初始化标识（initialization_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getInitializationFlag() { return initializationFlag; }
-
-    /** 读取其他收付项目编号（payment_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentProjectNo() { return paymentProjectNo.deepCopy(); }
-
-    /** 读取其他收付项目名称（payment_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentProjectName() { return paymentProjectName.deepCopy(); }
-
-    /** 读取结算号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
-
-    /** 读取核销金额合计(本币)（local_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getLocalCurrVerificationAmount() { return localCurrVerificationAmount; }
-
-    /** 读取核销金额合计(原币)（trans_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getTransCurrVerificationAmount() { return transCurrVerificationAmount; }
-
-    /** 读取需核销申请单据标识（verification_application_doc_flag）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getVerificationApplicationDocFlag() { return verificationApplicationDocFlag; }
-
-    /** 读取费用金额(本币)（expense_receipt_doc_detail_expense_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocDetailExpenseLocalCurrAmount() { return expenseReceiptDocDetailExpenseLocalCurrAmount; }
-
-    /** 读取费用金额(原币)（expense_receipt_doc_detail_expense_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocDetailExpenseTransCurrAmount() { return expenseReceiptDocDetailExpenseTransCurrAmount; }
-
-    /** 读取户名（expense_receipt_doc_detail_bank_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailBankAccountName() { return expenseReceiptDocDetailBankAccountName.deepCopy(); }
-
-    /** 读取银行账号（expense_receipt_doc_detail_bank_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailBankAccountNo() { return expenseReceiptDocDetailBankAccountNo.deepCopy(); }
-
-    /** 读取汇率（expense_receipt_doc_detail_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocDetailExchangeRate() { return expenseReceiptDocDetailExchangeRate; }
-
-    /** 读取备注（expense_receipt_doc_detail_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailRemark() { return expenseReceiptDocDetailRemark.deepCopy(); }
-
-    /** 读取序号（expense_receipt_doc_detail_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getExpenseReceiptDocDetailSeq() { return expenseReceiptDocDetailSeq; }
-
-    /** 读取费用编号（expense_receipt_doc_detail_expense_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailExpenseProjectNo() { return expenseReceiptDocDetailExpenseProjectNo.deepCopy(); }
-
-    /** 读取费用名称（expense_receipt_doc_detail_expense_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailExpenseProjectName() { return expenseReceiptDocDetailExpenseProjectName.deepCopy(); }
-
-    /** 读取结算方式编号（expense_receipt_doc_detail_settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailSettlementMethodNo() { return expenseReceiptDocDetailSettlementMethodNo.deepCopy(); }
-
-    /** 读取结算方式名称（expense_receipt_doc_detail_settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailSettlementMethodName() { return expenseReceiptDocDetailSettlementMethodName.deepCopy(); }
-
-    /** 读取结算号（expense_receipt_doc_detail_settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocDetailSettlementNo() { return expenseReceiptDocDetailSettlementNo.deepCopy(); }
-
-    /** 读取行政单元编码（expense_receipt_doc_payment_project_attribution_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectAttributionDepartmentNo() { return expenseReceiptDocPaymentProjectAttributionDepartmentNo.deepCopy(); }
-
-    /** 读取行政单元名称（expense_receipt_doc_payment_project_attribution_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectAttributionDepartmentName() { return expenseReceiptDocPaymentProjectAttributionDepartmentName.deepCopy(); }
-
-    /** 读取价税合计(本币)（expense_receipt_doc_payment_project_total_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectTotalLocalCurrTax() { return expenseReceiptDocPaymentProjectTotalLocalCurrTax; }
-
-    /** 读取价税合计(原币)（expense_receipt_doc_payment_project_total_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectTotalTransCurrTax() { return expenseReceiptDocPaymentProjectTotalTransCurrTax; }
-
-    /** 读取无税金额(本币)（expense_receipt_doc_payment_project_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectLocalCurrNotTaxAmount() { return expenseReceiptDocPaymentProjectLocalCurrNotTaxAmount; }
-
-    /** 读取无税金额(原币)（expense_receipt_doc_payment_project_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectTransCurrNotTaxAmount() { return expenseReceiptDocPaymentProjectTransCurrNotTaxAmount; }
-
-    /** 读取员工编号（expense_receipt_doc_payment_project_attribution_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectAttributionEmployeeNo() { return expenseReceiptDocPaymentProjectAttributionEmployeeNo.deepCopy(); }
-
-    /** 读取员工姓名（expense_receipt_doc_payment_project_attribution_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectAttributionEmployeeName() { return expenseReceiptDocPaymentProjectAttributionEmployeeName.deepCopy(); }
-
-    /** 读取其他收付项目编号（expense_receipt_doc_payment_project_payment_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectPaymentProjectNo() { return expenseReceiptDocPaymentProjectPaymentProjectNo.deepCopy(); }
-
-    /** 读取其他收付项目名称（expense_receipt_doc_payment_project_payment_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectPaymentProjectName() { return expenseReceiptDocPaymentProjectPaymentProjectName.deepCopy(); }
-
-    /** 读取项目编号（expense_receipt_doc_payment_project_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectProjectNo() { return expenseReceiptDocPaymentProjectProjectNo.deepCopy(); }
-
-    /** 读取项目名称（expense_receipt_doc_payment_project_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectProjectName() { return expenseReceiptDocPaymentProjectProjectName.deepCopy(); }
-
-    /** 读取备注（expense_receipt_doc_payment_project_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectRemark() { return expenseReceiptDocPaymentProjectRemark.deepCopy(); }
-
-    /** 读取序号（expense_receipt_doc_payment_project_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getExpenseReceiptDocPaymentProjectSeq() { return expenseReceiptDocPaymentProjectSeq; }
-
-    /** 读取税额(本币)（expense_receipt_doc_payment_project_local_curr_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectLocalCurrTaxAmount() { return expenseReceiptDocPaymentProjectLocalCurrTaxAmount; }
-
-    /** 读取税种编号（expense_receipt_doc_payment_project_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectTaxNo() { return expenseReceiptDocPaymentProjectTaxNo.deepCopy(); }
-
-    /** 读取税种名称（expense_receipt_doc_payment_project_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectTaxName() { return expenseReceiptDocPaymentProjectTaxName.deepCopy(); }
-
-    /** 读取含税标识（expense_receipt_doc_payment_project_is_tax_included）；缺失/null和未知字段可由getSource区分。 */
-    public Boolean getExpenseReceiptDocPaymentProjectIsTaxIncluded() { return expenseReceiptDocPaymentProjectIsTaxIncluded; }
-
-    /** 读取税务发票号码（expense_receipt_doc_payment_project_tax_invoice_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocPaymentProjectTaxInvoiceNo() { return expenseReceiptDocPaymentProjectTaxInvoiceNo.deepCopy(); }
-
-    /** 读取税务发票类型（expense_receipt_doc_payment_project_tax_invoice_type）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getExpenseReceiptDocPaymentProjectTaxInvoiceType() { return expenseReceiptDocPaymentProjectTaxInvoiceType; }
-
-    /** 读取税率（expense_receipt_doc_payment_project_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectTaxRate() { return expenseReceiptDocPaymentProjectTaxRate; }
-
-    /** 读取税额(原币)（expense_receipt_doc_payment_project_trans_curr_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocPaymentProjectTransCurrTaxAmount() { return expenseReceiptDocPaymentProjectTransCurrTaxAmount; }
-
-    /** 读取余额(原币)（expense_receipt_doc_application_verification_trans_curr_balance）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocApplicationVerificationTransCurrBalance() { return expenseReceiptDocApplicationVerificationTransCurrBalance; }
-
-    /** 读取备注（expense_receipt_doc_application_verification_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocApplicationVerificationRemark() { return expenseReceiptDocApplicationVerificationRemark.deepCopy(); }
-
-    /** 读取序号（expense_receipt_doc_application_verification_seq）；缺失/null和未知字段可由getSource区分。 */
-    public BigInteger getExpenseReceiptDocApplicationVerificationSeq() { return expenseReceiptDocApplicationVerificationSeq; }
-
-    /** 读取单号（expense_receipt_doc_application_verification_application_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocApplicationVerificationApplicationDocNo() { return expenseReceiptDocApplicationVerificationApplicationDocNo.deepCopy(); }
-
-    /** 读取批复日期（expense_receipt_doc_application_verification_approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseReceiptDocApplicationVerificationApproveDate() { return expenseReceiptDocApplicationVerificationApproveDate.deepCopy(); }
-
-    /** 读取核销金额(本币)（expense_receipt_doc_application_verification_local_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocApplicationVerificationLocalCurrVerificationAmount() { return expenseReceiptDocApplicationVerificationLocalCurrVerificationAmount; }
-
-    /** 读取核销金额(原币)（expense_receipt_doc_application_verification_trans_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public BigDecimal getExpenseReceiptDocApplicationVerificationTransCurrVerificationAmount() { return expenseReceiptDocApplicationVerificationTransCurrVerificationAmount; }
+    public String getCreateDate() { return createDate; }
 
 }

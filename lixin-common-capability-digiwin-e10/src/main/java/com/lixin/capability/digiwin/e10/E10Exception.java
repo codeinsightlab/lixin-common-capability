@@ -13,11 +13,24 @@ public final class E10Exception extends RuntimeException {
     private final Integer httpStatus;
     private final String rawResponse, correlationId;
     private final E10Response response;
+    private String serviceName;
+
+    /** 已知的 OAPI 操作别名。构建请求前或非法操作名失败时可能为空。 */
+    public String getServiceName() { return serviceName; }
+
+    E10Exception forService(String name) {
+        if (serviceName == null && name != null && name.matches("[A-Za-z0-9_.-]{1,200}")) serviceName = name;
+        return this;
+    }
     E10Exception(Reason reason, Outcome outcome, Integer httpStatus, String rawResponse,
                  String correlationId, E10Response response, Throwable cause) {
         super("E10 OAPI " + reason + (correlationId == null ? "" : " [" + correlationId + "]"), cause);
         this.reason = reason; this.outcome = outcome; this.httpStatus = httpStatus;
         this.rawResponse = rawResponse; this.correlationId = correlationId; this.response = response;
+    }
+    /** 本地请求校验未通过，尚未发送。 */
+    public static E10Exception invalidRequest() {
+        return new E10Exception(Reason.INVALID_REQUEST, Outcome.NOT_SENT, null, null, null, null, null);
     }
     public Reason getReason() { return reason; }
     public Outcome getOutcome() { return outcome; }

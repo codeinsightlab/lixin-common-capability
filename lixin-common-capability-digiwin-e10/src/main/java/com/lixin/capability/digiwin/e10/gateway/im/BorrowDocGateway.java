@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_BORROW_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC")
@@ -27,48 +29,88 @@ public final class BorrowDocGateway extends E10Gateway {
     }
 
     /** 读取借出/入单。分组OAPI_IM；类型OAPI_IM_BORROW_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Read",
             serviceName = "e10.oapi.borrow.doc.details.data.read.get", description = "读取借出/入单")
-    public E10OperationBusinessResponse<BorrowDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.borrow.doc.details.data.read.get", request, BorrowDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<BorrowDocReadResponseData> read(BorrowDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取借出/入单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Read",
+            serviceName = "e10.oapi.borrow.doc.details.data.read.get", description = "读取借出/入单")
+    public E10OperationBusinessResponse<BorrowDocReadResponseData> read(List<BorrowDocReadRequest> requests) {
+        return executeExchange("e10.oapi.borrow.doc.details.data.read.get", "Read_0001", "data_keys",
+                BorrowDocReadRequest.class, requests, BorrowDocReadResponseData::from);
     }
 
     /** 删除借出/入单。分组OAPI_IM；类型OAPI_IM_BORROW_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Delete",
             serviceName = "e10.oapi.borrow.doc.data.delete", description = "删除借出/入单")
-    public E10OperationBusinessResponse<BorrowDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.borrow.doc.data.delete", request, BorrowDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<BorrowDocDeleteResponseData> delete(BorrowDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除借出/入单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Delete",
+            serviceName = "e10.oapi.borrow.doc.data.delete", description = "删除借出/入单")
+    public E10OperationBusinessResponse<BorrowDocDeleteResponseData> delete(List<BorrowDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.borrow.doc.data.delete", "Delete_0001", "data_keys",
+                BorrowDocDeleteRequest.class, requests, BorrowDocDeleteResponseData::from);
     }
 
     /** 审核借出/入单。分组OAPI_IM；类型OAPI_IM_BORROW_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Confirm",
             serviceName = "e10.oapi.borrow.doc.data.approve", description = "审核借出/入单")
-    public E10OperationBusinessResponse<BorrowDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.borrow.doc.data.approve", request, BorrowDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<BorrowDocConfirmResponseData> confirm(BorrowDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核借出/入单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.borrow.doc.data.approve", description = "审核借出/入单")
+    public E10OperationBusinessResponse<BorrowDocConfirmResponseData> confirm(List<BorrowDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.borrow.doc.data.approve", "Confirm_0001", "data_keys",
+                BorrowDocConfirmRequest.class, requests, BorrowDocConfirmResponseData::from);
     }
 
     /** 撤销审核借出/入单。分组OAPI_IM；类型OAPI_IM_BORROW_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.borrow.doc.data.disapprove", description = "撤销审核借出/入单")
-    public E10OperationBusinessResponse<BorrowDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.borrow.doc.data.disapprove", request, BorrowDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<BorrowDocDisConfirmResponseData> disConfirm(BorrowDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核借出/入单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.borrow.doc.data.disapprove", description = "撤销审核借出/入单")
+    public E10OperationBusinessResponse<BorrowDocDisConfirmResponseData> disConfirm(List<BorrowDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.borrow.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                BorrowDocDisConfirmRequest.class, requests, BorrowDocDisConfirmResponseData::from);
     }
 
     /** 作废借出/入单。分组OAPI_IM；类型OAPI_IM_BORROW_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Void",
             serviceName = "e10.oapi.borrow.doc.data.invalid", description = "作废借出/入单")
-    public E10OperationBusinessResponse<BorrowDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.borrow.doc.data.invalid", request, BorrowDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<BorrowDocVoidResponseData> voidOperation(BorrowDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废借出/入单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_BORROW_DOC", operation = "Void",
+            serviceName = "e10.oapi.borrow.doc.data.invalid", description = "作废借出/入单")
+    public E10OperationBusinessResponse<BorrowDocVoidResponseData> voidOperation(List<BorrowDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.borrow.doc.data.invalid", "Void_0001", "data_keys",
+                BorrowDocVoidRequest.class, requests, BorrowDocVoidResponseData::from);
     }
 
 }

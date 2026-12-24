@@ -7,238 +7,124 @@ import com.lixin.capability.digiwin.e10.gateway.im.*;
 
 /** OAPI_IM分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiImGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_IM_APPLY_FEATURE_COST_INFO。 */
-    private final ApplyFeatureCostInfoGateway applyFeatureCostInfo;
-    /** Catalog服务类型OAPI_IM_APPLY_ITEM。 */
-    private final ApplyItemGateway applyItem;
-    /** Catalog服务类型OAPI_IM_APPLY_ITEM_FINANCIAL。 */
-    private final ApplyItemFinancialGateway applyItemFinancial;
-    /** Catalog服务类型OAPI_IM_APPLY_ITEM_PLANT。 */
-    private final ApplyItemPlantGateway applyItemPlant;
-    /** Catalog服务类型OAPI_IM_APPLY_ITEM_PURCHASE。 */
-    private final ApplyItemPurchaseGateway applyItemPurchase;
-    /** Catalog服务类型OAPI_IM_APPLY_ITEM_SALES。 */
-    private final ApplyItemSalesGateway applyItemSales;
-    /** Catalog服务类型OAPI_IM_BORROW_DOC。 */
-    private final BorrowDocGateway borrowDoc;
-    /** Catalog服务类型OAPI_IM_BORROW_RETURN_DOC。 */
-    private final BorrowReturnDocGateway borrowReturnDoc;
-    /** Catalog服务类型OAPI_IM_FEATURE。 */
-    private final FeatureGateway feature;
-    /** Catalog服务类型OAPI_IM_FEATURE_GROUP。 */
-    private final FeatureGroupGateway featureGroup;
-    /** Catalog服务类型OAPI_IM_INNER_TRANSFER_DOC。 */
-    private final InnerTransferDocGateway innerTransferDoc;
-    /** Catalog服务类型OAPI_IM_INV_OPENING_COST。 */
-    private final InvOpeningCostGateway invOpeningCost;
-    /** Catalog服务类型OAPI_IM_INV_OPENING_COST_DETAIL。 */
-    private final InvOpeningCostDetailGateway invOpeningCostDetail;
-    /** Catalog服务类型OAPI_IM_INV_UNIT_COST。 */
-    private final InvUnitCostGateway invUnitCost;
-    /** Catalog服务类型OAPI_IM_ITEM。 */
-    private final ItemGateway item;
-    /** Catalog服务类型OAPI_IM_ITEM_ALIAS_GROUP。 */
-    private final ItemAliasGroupGateway itemAliasGroup;
-    /** Catalog服务类型OAPI_IM_ITEM_FINANCIAL。 */
-    private final ItemFinancialGateway itemFinancial;
-    /** Catalog服务类型OAPI_IM_ITEM_GROUP。 */
-    private final ItemGroupGateway itemGroup;
-    /** Catalog服务类型OAPI_IM_ITEM_GROUP_FINANCIAL。 */
-    private final ItemGroupFinancialGateway itemGroupFinancial;
-    /** Catalog服务类型OAPI_IM_ITEM_GROUP_PLANT。 */
-    private final ItemGroupPlantGateway itemGroupPlant;
-    /** Catalog服务类型OAPI_IM_ITEM_GROUP_PURCHASE。 */
-    private final ItemGroupPurchaseGateway itemGroupPurchase;
-    /** Catalog服务类型OAPI_IM_ITEM_GROUP_SALES。 */
-    private final ItemGroupSalesGateway itemGroupSales;
-    /** Catalog服务类型OAPI_IM_ITEM_LOT。 */
-    private final ItemLotGateway itemLot;
-    /** Catalog服务类型OAPI_IM_ITEM_PLANT。 */
-    private final ItemPlantGateway itemPlant;
-    /** Catalog服务类型OAPI_IM_ITEM_PURCHASE。 */
-    private final ItemPurchaseGateway itemPurchase;
-    /** Catalog服务类型OAPI_IM_ITEM_SALES。 */
-    private final ItemSalesGateway itemSales;
-    /** Catalog服务类型OAPI_IM_ITEM_WAREHOUSE。 */
-    private final ItemWarehouseGateway itemWarehouse;
-    /** Catalog服务类型OAPI_IM_ITEM_WAREHOUSE_BIN。 */
-    private final ItemWarehouseBinGateway itemWarehouseBin;
-    /** Catalog服务类型OAPI_IM_PROJECT。 */
-    private final ProjectGateway project;
-    /** Catalog服务类型OAPI_IM_RESERVATION_RELEASE_DOC。 */
-    private final ReservationReleaseDocGateway reservationReleaseDoc;
-    /** Catalog服务类型OAPI_IM_SCRAP_DOC。 */
-    private final ScrapDocGateway scrapDoc;
-    /** Catalog服务类型OAPI_IM_STOCK_QC_REQUISTION。 */
-    private final StockQcRequistionGateway stockQcRequistion;
-    /** Catalog服务类型OAPI_IM_STOCK_REQUISITION。 */
-    private final StockRequisitionGateway stockRequisition;
-    /** Catalog服务类型OAPI_IM_TRANSACTION_DOC。 */
-    private final TransactionDocGateway transactionDoc;
-    /** Catalog服务类型OAPI_IM_TRANSACTION_LINE。 */
-    private final TransactionLineGateway transactionLine;
-    /** Catalog服务类型OAPI_IM_TRANSFER_DOC。 */
-    private final TransferDocGateway transferDoc;
-    /** Catalog服务类型OAPI_IM_TRANSFER_IN_DOC。 */
-    private final TransferInDocGateway transferInDoc;
-    /** Catalog服务类型OAPI_IM_TRANSFER_REQUISITION。 */
-    private final TransferRequisitionGateway transferRequisition;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiImGateway(E10OapiClient client) {
         super(client, "OAPI_IM");
-        applyFeatureCostInfo = new ApplyFeatureCostInfoGateway(client);
-        applyItem = new ApplyItemGateway(client);
-        applyItemFinancial = new ApplyItemFinancialGateway(client);
-        applyItemPlant = new ApplyItemPlantGateway(client);
-        applyItemPurchase = new ApplyItemPurchaseGateway(client);
-        applyItemSales = new ApplyItemSalesGateway(client);
-        borrowDoc = new BorrowDocGateway(client);
-        borrowReturnDoc = new BorrowReturnDocGateway(client);
-        feature = new FeatureGateway(client);
-        featureGroup = new FeatureGroupGateway(client);
-        innerTransferDoc = new InnerTransferDocGateway(client);
-        invOpeningCost = new InvOpeningCostGateway(client);
-        invOpeningCostDetail = new InvOpeningCostDetailGateway(client);
-        invUnitCost = new InvUnitCostGateway(client);
-        item = new ItemGateway(client);
-        itemAliasGroup = new ItemAliasGroupGateway(client);
-        itemFinancial = new ItemFinancialGateway(client);
-        itemGroup = new ItemGroupGateway(client);
-        itemGroupFinancial = new ItemGroupFinancialGateway(client);
-        itemGroupPlant = new ItemGroupPlantGateway(client);
-        itemGroupPurchase = new ItemGroupPurchaseGateway(client);
-        itemGroupSales = new ItemGroupSalesGateway(client);
-        itemLot = new ItemLotGateway(client);
-        itemPlant = new ItemPlantGateway(client);
-        itemPurchase = new ItemPurchaseGateway(client);
-        itemSales = new ItemSalesGateway(client);
-        itemWarehouse = new ItemWarehouseGateway(client);
-        itemWarehouseBin = new ItemWarehouseBinGateway(client);
-        project = new ProjectGateway(client);
-        reservationReleaseDoc = new ReservationReleaseDocGateway(client);
-        scrapDoc = new ScrapDocGateway(client);
-        stockQcRequistion = new StockQcRequistionGateway(client);
-        stockRequisition = new StockRequisitionGateway(client);
-        transactionDoc = new TransactionDocGateway(client);
-        transactionLine = new TransactionLineGateway(client);
-        transferDoc = new TransferDocGateway(client);
-        transferInDoc = new TransferInDocGateway(client);
-        transferRequisition = new TransferRequisitionGateway(client);
     }
 
     /** 选择OAPI_IM_APPLY_FEATURE_COST_INFO，其下按catalog操作组织。 */
-    public ApplyFeatureCostInfoGateway applyFeatureCostInfo() { return applyFeatureCostInfo; }
+    public ApplyFeatureCostInfoGateway applyFeatureCostInfo() { return gateway(ApplyFeatureCostInfoGateway.class); }
 
     /** 选择OAPI_IM_APPLY_ITEM，其下按catalog操作组织。 */
-    public ApplyItemGateway applyItem() { return applyItem; }
+    public ApplyItemGateway applyItem() { return gateway(ApplyItemGateway.class); }
 
     /** 选择OAPI_IM_APPLY_ITEM_FINANCIAL，其下按catalog操作组织。 */
-    public ApplyItemFinancialGateway applyItemFinancial() { return applyItemFinancial; }
+    public ApplyItemFinancialGateway applyItemFinancial() { return gateway(ApplyItemFinancialGateway.class); }
 
     /** 选择OAPI_IM_APPLY_ITEM_PLANT，其下按catalog操作组织。 */
-    public ApplyItemPlantGateway applyItemPlant() { return applyItemPlant; }
+    public ApplyItemPlantGateway applyItemPlant() { return gateway(ApplyItemPlantGateway.class); }
 
     /** 选择OAPI_IM_APPLY_ITEM_PURCHASE，其下按catalog操作组织。 */
-    public ApplyItemPurchaseGateway applyItemPurchase() { return applyItemPurchase; }
+    public ApplyItemPurchaseGateway applyItemPurchase() { return gateway(ApplyItemPurchaseGateway.class); }
 
     /** 选择OAPI_IM_APPLY_ITEM_SALES，其下按catalog操作组织。 */
-    public ApplyItemSalesGateway applyItemSales() { return applyItemSales; }
+    public ApplyItemSalesGateway applyItemSales() { return gateway(ApplyItemSalesGateway.class); }
 
     /** 选择OAPI_IM_BORROW_DOC，其下按catalog操作组织。 */
-    public BorrowDocGateway borrowDoc() { return borrowDoc; }
+    public BorrowDocGateway borrowDoc() { return gateway(BorrowDocGateway.class); }
 
     /** 选择OAPI_IM_BORROW_RETURN_DOC，其下按catalog操作组织。 */
-    public BorrowReturnDocGateway borrowReturnDoc() { return borrowReturnDoc; }
+    public BorrowReturnDocGateway borrowReturnDoc() { return gateway(BorrowReturnDocGateway.class); }
 
     /** 选择OAPI_IM_FEATURE，其下按catalog操作组织。 */
-    public FeatureGateway feature() { return feature; }
+    public FeatureGateway feature() { return gateway(FeatureGateway.class); }
 
     /** 选择OAPI_IM_FEATURE_GROUP，其下按catalog操作组织。 */
-    public FeatureGroupGateway featureGroup() { return featureGroup; }
+    public FeatureGroupGateway featureGroup() { return gateway(FeatureGroupGateway.class); }
 
     /** 选择OAPI_IM_INNER_TRANSFER_DOC，其下按catalog操作组织。 */
-    public InnerTransferDocGateway innerTransferDoc() { return innerTransferDoc; }
+    public InnerTransferDocGateway innerTransferDoc() { return gateway(InnerTransferDocGateway.class); }
 
     /** 选择OAPI_IM_INV_OPENING_COST，其下按catalog操作组织。 */
-    public InvOpeningCostGateway invOpeningCost() { return invOpeningCost; }
+    public InvOpeningCostGateway invOpeningCost() { return gateway(InvOpeningCostGateway.class); }
 
     /** 选择OAPI_IM_INV_OPENING_COST_DETAIL，其下按catalog操作组织。 */
-    public InvOpeningCostDetailGateway invOpeningCostDetail() { return invOpeningCostDetail; }
+    public InvOpeningCostDetailGateway invOpeningCostDetail() { return gateway(InvOpeningCostDetailGateway.class); }
 
     /** 选择OAPI_IM_INV_UNIT_COST，其下按catalog操作组织。 */
-    public InvUnitCostGateway invUnitCost() { return invUnitCost; }
+    public InvUnitCostGateway invUnitCost() { return gateway(InvUnitCostGateway.class); }
 
     /** 选择OAPI_IM_ITEM，其下按catalog操作组织。 */
-    public ItemGateway item() { return item; }
+    public ItemGateway item() { return gateway(ItemGateway.class); }
 
     /** 选择OAPI_IM_ITEM_ALIAS_GROUP，其下按catalog操作组织。 */
-    public ItemAliasGroupGateway itemAliasGroup() { return itemAliasGroup; }
+    public ItemAliasGroupGateway itemAliasGroup() { return gateway(ItemAliasGroupGateway.class); }
 
     /** 选择OAPI_IM_ITEM_FINANCIAL，其下按catalog操作组织。 */
-    public ItemFinancialGateway itemFinancial() { return itemFinancial; }
+    public ItemFinancialGateway itemFinancial() { return gateway(ItemFinancialGateway.class); }
 
     /** 选择OAPI_IM_ITEM_GROUP，其下按catalog操作组织。 */
-    public ItemGroupGateway itemGroup() { return itemGroup; }
+    public ItemGroupGateway itemGroup() { return gateway(ItemGroupGateway.class); }
 
     /** 选择OAPI_IM_ITEM_GROUP_FINANCIAL，其下按catalog操作组织。 */
-    public ItemGroupFinancialGateway itemGroupFinancial() { return itemGroupFinancial; }
+    public ItemGroupFinancialGateway itemGroupFinancial() { return gateway(ItemGroupFinancialGateway.class); }
 
     /** 选择OAPI_IM_ITEM_GROUP_PLANT，其下按catalog操作组织。 */
-    public ItemGroupPlantGateway itemGroupPlant() { return itemGroupPlant; }
+    public ItemGroupPlantGateway itemGroupPlant() { return gateway(ItemGroupPlantGateway.class); }
 
     /** 选择OAPI_IM_ITEM_GROUP_PURCHASE，其下按catalog操作组织。 */
-    public ItemGroupPurchaseGateway itemGroupPurchase() { return itemGroupPurchase; }
+    public ItemGroupPurchaseGateway itemGroupPurchase() { return gateway(ItemGroupPurchaseGateway.class); }
 
     /** 选择OAPI_IM_ITEM_GROUP_SALES，其下按catalog操作组织。 */
-    public ItemGroupSalesGateway itemGroupSales() { return itemGroupSales; }
+    public ItemGroupSalesGateway itemGroupSales() { return gateway(ItemGroupSalesGateway.class); }
 
     /** 选择OAPI_IM_ITEM_LOT，其下按catalog操作组织。 */
-    public ItemLotGateway itemLot() { return itemLot; }
+    public ItemLotGateway itemLot() { return gateway(ItemLotGateway.class); }
 
     /** 选择OAPI_IM_ITEM_PLANT，其下按catalog操作组织。 */
-    public ItemPlantGateway itemPlant() { return itemPlant; }
+    public ItemPlantGateway itemPlant() { return gateway(ItemPlantGateway.class); }
 
     /** 选择OAPI_IM_ITEM_PURCHASE，其下按catalog操作组织。 */
-    public ItemPurchaseGateway itemPurchase() { return itemPurchase; }
+    public ItemPurchaseGateway itemPurchase() { return gateway(ItemPurchaseGateway.class); }
 
     /** 选择OAPI_IM_ITEM_SALES，其下按catalog操作组织。 */
-    public ItemSalesGateway itemSales() { return itemSales; }
+    public ItemSalesGateway itemSales() { return gateway(ItemSalesGateway.class); }
 
     /** 选择OAPI_IM_ITEM_WAREHOUSE，其下按catalog操作组织。 */
-    public ItemWarehouseGateway itemWarehouse() { return itemWarehouse; }
+    public ItemWarehouseGateway itemWarehouse() { return gateway(ItemWarehouseGateway.class); }
 
     /** 选择OAPI_IM_ITEM_WAREHOUSE_BIN，其下按catalog操作组织。 */
-    public ItemWarehouseBinGateway itemWarehouseBin() { return itemWarehouseBin; }
+    public ItemWarehouseBinGateway itemWarehouseBin() { return gateway(ItemWarehouseBinGateway.class); }
 
     /** 选择OAPI_IM_PROJECT，其下按catalog操作组织。 */
-    public ProjectGateway project() { return project; }
+    public ProjectGateway project() { return gateway(ProjectGateway.class); }
 
     /** 选择OAPI_IM_RESERVATION_RELEASE_DOC，其下按catalog操作组织。 */
-    public ReservationReleaseDocGateway reservationReleaseDoc() { return reservationReleaseDoc; }
+    public ReservationReleaseDocGateway reservationReleaseDoc() { return gateway(ReservationReleaseDocGateway.class); }
 
     /** 选择OAPI_IM_SCRAP_DOC，其下按catalog操作组织。 */
-    public ScrapDocGateway scrapDoc() { return scrapDoc; }
+    public ScrapDocGateway scrapDoc() { return gateway(ScrapDocGateway.class); }
 
     /** 选择OAPI_IM_STOCK_QC_REQUISTION，其下按catalog操作组织。 */
-    public StockQcRequistionGateway stockQcRequistion() { return stockQcRequistion; }
+    public StockQcRequistionGateway stockQcRequistion() { return gateway(StockQcRequistionGateway.class); }
 
     /** 选择OAPI_IM_STOCK_REQUISITION，其下按catalog操作组织。 */
-    public StockRequisitionGateway stockRequisition() { return stockRequisition; }
+    public StockRequisitionGateway stockRequisition() { return gateway(StockRequisitionGateway.class); }
 
     /** 选择OAPI_IM_TRANSACTION_DOC，其下按catalog操作组织。 */
-    public TransactionDocGateway transactionDoc() { return transactionDoc; }
+    public TransactionDocGateway transactionDoc() { return gateway(TransactionDocGateway.class); }
 
     /** 选择OAPI_IM_TRANSACTION_LINE，其下按catalog操作组织。 */
-    public TransactionLineGateway transactionLine() { return transactionLine; }
+    public TransactionLineGateway transactionLine() { return gateway(TransactionLineGateway.class); }
 
     /** 选择OAPI_IM_TRANSFER_DOC，其下按catalog操作组织。 */
-    public TransferDocGateway transferDoc() { return transferDoc; }
+    public TransferDocGateway transferDoc() { return gateway(TransferDocGateway.class); }
 
     /** 选择OAPI_IM_TRANSFER_IN_DOC，其下按catalog操作组织。 */
-    public TransferInDocGateway transferInDoc() { return transferInDoc; }
+    public TransferInDocGateway transferInDoc() { return gateway(TransferInDocGateway.class); }
 
     /** 选择OAPI_IM_TRANSFER_REQUISITION，其下按catalog操作组织。 */
-    public TransferRequisitionGateway transferRequisition() { return transferRequisition; }
+    public TransferRequisitionGateway transferRequisition() { return gateway(TransferRequisitionGateway.class); }
 
 }

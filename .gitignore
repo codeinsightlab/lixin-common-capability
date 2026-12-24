@@ -12,9 +12,13 @@ scripts/*
 
 !scripts/generate-e10-gateways.py
 !scripts/e10_contracts.py
+!scripts/e10_field_types.py
 !scripts/import-e10-integration-objects.py
 !scripts/e10-generated-contracts.json
 !scripts/e10-mo-generated-contracts.json
 !scripts/e10-item-response-fields.json
 !scripts/e10-mo-read-observed-schema.json
 !scripts/check-e10-doc-examples.py
+
+!scripts/find-e10.py
+!scripts/E10MemoryProbe.java

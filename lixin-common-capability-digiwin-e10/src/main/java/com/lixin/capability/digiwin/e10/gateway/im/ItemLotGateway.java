@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_ITEM_LOT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT")
@@ -18,21 +20,37 @@ public final class ItemLotGateway extends E10Gateway {
     public ItemLotGateway(E10OapiClient client) { super(client, "OAPI_IM"); }
 
     /** 生效品号批号信息。分组OAPI_IM；类型OAPI_IM_ITEM_LOT；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "Available",
             serviceName = "e10.oapi.item.lot.data.available", description = "生效品号批号信息")
-    public E10OperationBusinessResponse<ItemLotContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.lot.data.available", request, ItemLotContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemLotAvailableResponseData> available(ItemLotAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效品号批号信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "Available",
+            serviceName = "e10.oapi.item.lot.data.available", description = "生效品号批号信息")
+    public E10OperationBusinessResponse<ItemLotAvailableResponseData> available(List<ItemLotAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.lot.data.available", "Available_0001", "data_keys",
+                ItemLotAvailableRequest.class, requests, ItemLotAvailableResponseData::from);
     }
 
     /** 失效品号批号信息。分组OAPI_IM；类型OAPI_IM_ITEM_LOT；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "UnAvailable",
             serviceName = "e10.oapi.item.lot.data.unavailable", description = "失效品号批号信息")
-    public E10OperationBusinessResponse<ItemLotContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.lot.data.unavailable", request, ItemLotContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemLotUnAvailableResponseData> unAvailable(ItemLotUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效品号批号信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.lot.data.unavailable", description = "失效品号批号信息")
+    public E10OperationBusinessResponse<ItemLotUnAvailableResponseData> unAvailable(List<ItemLotUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.lot.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemLotUnAvailableRequest.class, requests, ItemLotUnAvailableResponseData::from);
     }
 
     /** 查询品号批号信息。分组OAPI_IM；类型OAPI_IM_ITEM_LOT；操作Query。
@@ -45,21 +63,37 @@ public final class ItemLotGateway extends E10Gateway {
     }
 
     /** 创建品号批号信息。分组OAPI_IM；类型OAPI_IM_ITEM_LOT；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "Create",
             serviceName = "e10.oapi.item.lot.data.create", description = "创建品号批号信息")
-    public E10OperationBusinessResponse<ItemLotContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.item.lot.data.create", request, ItemLotContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<ItemLotCreateResponseData> create(ItemLotCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建品号批号信息。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "Create",
+            serviceName = "e10.oapi.item.lot.data.create", description = "创建品号批号信息")
+    public E10OperationBusinessResponse<ItemLotCreateResponseData> create(List<ItemLotCreateRequest> requests) {
+        return executeExchange("e10.oapi.item.lot.data.create", "Create_0001", "datas",
+                ItemLotCreateRequest.class, requests, ItemLotCreateResponseData::from);
     }
 
     /** 删除品号批号信息。分组OAPI_IM；类型OAPI_IM_ITEM_LOT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "Delete",
             serviceName = "e10.oapi.item.lot.data.delete", description = "删除品号批号信息")
-    public E10OperationBusinessResponse<ItemLotContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.lot.data.delete", request, ItemLotContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemLotDeleteResponseData> delete(ItemLotDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除品号批号信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_LOT", operation = "Delete",
+            serviceName = "e10.oapi.item.lot.data.delete", description = "删除品号批号信息")
+    public E10OperationBusinessResponse<ItemLotDeleteResponseData> delete(List<ItemLotDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.lot.data.delete", "Delete_0001", "data_keys",
+                ItemLotDeleteRequest.class, requests, ItemLotDeleteResponseData::from);
     }
 
 }

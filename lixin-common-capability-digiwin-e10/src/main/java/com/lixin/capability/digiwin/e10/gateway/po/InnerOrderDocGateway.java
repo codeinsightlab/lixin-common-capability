@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_INNER_ORDER_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC")
@@ -18,30 +20,54 @@ public final class InnerOrderDocGateway extends E10Gateway {
     public InnerOrderDocGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核内部订单。分组OAPI_PO；类型OAPI_PO_INNER_ORDER_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Confirm",
             serviceName = "e10.oapi.inner.order.doc.data.approve", description = "审核内部订单")
-    public E10OperationBusinessResponse<InnerOrderDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.order.doc.data.approve", request, InnerOrderDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<InnerOrderDocConfirmResponseData> confirm(InnerOrderDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核内部订单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.inner.order.doc.data.approve", description = "审核内部订单")
+    public E10OperationBusinessResponse<InnerOrderDocConfirmResponseData> confirm(List<InnerOrderDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.inner.order.doc.data.approve", "Confirm_0001", "data_keys",
+                InnerOrderDocConfirmRequest.class, requests, InnerOrderDocConfirmResponseData::from);
     }
 
     /** 撤销审核内部订单。分组OAPI_PO；类型OAPI_PO_INNER_ORDER_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.inner.order.doc.data.disapprove", description = "撤销审核内部订单")
-    public E10OperationBusinessResponse<InnerOrderDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.order.doc.data.disapprove", request, InnerOrderDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<InnerOrderDocDisConfirmResponseData> disConfirm(InnerOrderDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核内部订单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.inner.order.doc.data.disapprove", description = "撤销审核内部订单")
+    public E10OperationBusinessResponse<InnerOrderDocDisConfirmResponseData> disConfirm(List<InnerOrderDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.inner.order.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                InnerOrderDocDisConfirmRequest.class, requests, InnerOrderDocDisConfirmResponseData::from);
     }
 
     /** 删除内部订单。分组OAPI_PO；类型OAPI_PO_INNER_ORDER_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Delete",
             serviceName = "e10.oapi.inner.order.doc.data.delete", description = "删除内部订单")
-    public E10OperationBusinessResponse<InnerOrderDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.order.doc.data.delete", request, InnerOrderDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<InnerOrderDocDeleteResponseData> delete(InnerOrderDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除内部订单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Delete",
+            serviceName = "e10.oapi.inner.order.doc.data.delete", description = "删除内部订单")
+    public E10OperationBusinessResponse<InnerOrderDocDeleteResponseData> delete(List<InnerOrderDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.inner.order.doc.data.delete", "Delete_0001", "data_keys",
+                InnerOrderDocDeleteRequest.class, requests, InnerOrderDocDeleteResponseData::from);
     }
 
     /** 查询内部订单。分组OAPI_PO；类型OAPI_PO_INNER_ORDER_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class InnerOrderDocGateway extends E10Gateway {
     }
 
     /** 读取内部订单。分组OAPI_PO；类型OAPI_PO_INNER_ORDER_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Read",
             serviceName = "e10.oapi.inner.order.doc.details.data.read.get", description = "读取内部订单")
-    public E10OperationBusinessResponse<InnerOrderDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.order.doc.details.data.read.get", request, InnerOrderDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<InnerOrderDocReadResponseData> read(InnerOrderDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取内部订单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Read",
+            serviceName = "e10.oapi.inner.order.doc.details.data.read.get", description = "读取内部订单")
+    public E10OperationBusinessResponse<InnerOrderDocReadResponseData> read(List<InnerOrderDocReadRequest> requests) {
+        return executeExchange("e10.oapi.inner.order.doc.details.data.read.get", "Read_0001", "data_keys",
+                InnerOrderDocReadRequest.class, requests, InnerOrderDocReadResponseData::from);
     }
 
     /** 作废内部订单。分组OAPI_PO；类型OAPI_PO_INNER_ORDER_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Void",
             serviceName = "e10.oapi.inner.order.doc.data.invalid", description = "作废内部订单")
-    public E10OperationBusinessResponse<InnerOrderDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.inner.order.doc.data.invalid", request, InnerOrderDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<InnerOrderDocVoidResponseData> voidOperation(InnerOrderDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废内部订单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_INNER_ORDER_DOC", operation = "Void",
+            serviceName = "e10.oapi.inner.order.doc.data.invalid", description = "作废内部订单")
+    public E10OperationBusinessResponse<InnerOrderDocVoidResponseData> voidOperation(List<InnerOrderDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.inner.order.doc.data.invalid", "Void_0001", "data_keys",
+                InnerOrderDocVoidRequest.class, requests, InnerOrderDocVoidResponseData::from);
     }
 
 }

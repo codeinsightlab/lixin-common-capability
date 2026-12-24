@@ -7,70 +7,40 @@ import com.lixin.capability.digiwin.e10.gateway.am.*;
 
 /** OAPI_AM分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiAmGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_AM_ASSET。 */
-    private final AssetGateway asset;
-    /** Catalog服务类型OAPI_AM_ASSET_ADJUST。 */
-    private final AssetAdjustGateway assetAdjust;
-    /** Catalog服务类型OAPI_AM_ASSET_IMPAIRMENT。 */
-    private final AssetImpairmentGateway assetImpairment;
-    /** Catalog服务类型OAPI_AM_ASSET_IMPROVE。 */
-    private final AssetImproveGateway assetImprove;
-    /** Catalog服务类型OAPI_AM_ASSET_OUTSIDE。 */
-    private final AssetOutsideGateway assetOutside;
-    /** Catalog服务类型OAPI_AM_ASSET_RETURN。 */
-    private final AssetReturnGateway assetReturn;
-    /** Catalog服务类型OAPI_AM_ASSET_REVALUE。 */
-    private final AssetRevalueGateway assetRevalue;
-    /** Catalog服务类型OAPI_AM_ASSET_SCRAP。 */
-    private final AssetScrapGateway assetScrap;
-    /** Catalog服务类型OAPI_AM_ASSET_SELL。 */
-    private final AssetSellGateway assetSell;
-    /** Catalog服务类型OAPI_AM_ASSET_TRANSFER。 */
-    private final AssetTransferGateway assetTransfer;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiAmGateway(E10OapiClient client) {
         super(client, "OAPI_AM");
-        asset = new AssetGateway(client);
-        assetAdjust = new AssetAdjustGateway(client);
-        assetImpairment = new AssetImpairmentGateway(client);
-        assetImprove = new AssetImproveGateway(client);
-        assetOutside = new AssetOutsideGateway(client);
-        assetReturn = new AssetReturnGateway(client);
-        assetRevalue = new AssetRevalueGateway(client);
-        assetScrap = new AssetScrapGateway(client);
-        assetSell = new AssetSellGateway(client);
-        assetTransfer = new AssetTransferGateway(client);
     }
 
     /** 选择OAPI_AM_ASSET，其下按catalog操作组织。 */
-    public AssetGateway asset() { return asset; }
+    public AssetGateway asset() { return gateway(AssetGateway.class); }
 
     /** 选择OAPI_AM_ASSET_ADJUST，其下按catalog操作组织。 */
-    public AssetAdjustGateway assetAdjust() { return assetAdjust; }
+    public AssetAdjustGateway assetAdjust() { return gateway(AssetAdjustGateway.class); }
 
     /** 选择OAPI_AM_ASSET_IMPAIRMENT，其下按catalog操作组织。 */
-    public AssetImpairmentGateway assetImpairment() { return assetImpairment; }
+    public AssetImpairmentGateway assetImpairment() { return gateway(AssetImpairmentGateway.class); }
 
     /** 选择OAPI_AM_ASSET_IMPROVE，其下按catalog操作组织。 */
-    public AssetImproveGateway assetImprove() { return assetImprove; }
+    public AssetImproveGateway assetImprove() { return gateway(AssetImproveGateway.class); }
 
     /** 选择OAPI_AM_ASSET_OUTSIDE，其下按catalog操作组织。 */
-    public AssetOutsideGateway assetOutside() { return assetOutside; }
+    public AssetOutsideGateway assetOutside() { return gateway(AssetOutsideGateway.class); }
 
     /** 选择OAPI_AM_ASSET_RETURN，其下按catalog操作组织。 */
-    public AssetReturnGateway assetReturn() { return assetReturn; }
+    public AssetReturnGateway assetReturn() { return gateway(AssetReturnGateway.class); }
 
     /** 选择OAPI_AM_ASSET_REVALUE，其下按catalog操作组织。 */
-    public AssetRevalueGateway assetRevalue() { return assetRevalue; }
+    public AssetRevalueGateway assetRevalue() { return gateway(AssetRevalueGateway.class); }
 
     /** 选择OAPI_AM_ASSET_SCRAP，其下按catalog操作组织。 */
-    public AssetScrapGateway assetScrap() { return assetScrap; }
+    public AssetScrapGateway assetScrap() { return gateway(AssetScrapGateway.class); }
 
     /** 选择OAPI_AM_ASSET_SELL，其下按catalog操作组织。 */
-    public AssetSellGateway assetSell() { return assetSell; }
+    public AssetSellGateway assetSell() { return gateway(AssetSellGateway.class); }
 
     /** 选择OAPI_AM_ASSET_TRANSFER，其下按catalog操作组织。 */
-    public AssetTransferGateway assetTransfer() { return assetTransfer; }
+    public AssetTransferGateway assetTransfer() { return gateway(AssetTransferGateway.class); }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.po.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.po.*;
-import com.lixin.capability.digiwin.e10.contract.po.*;
 
 /** OAPI_PO_PO_QC_RESULT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT")
@@ -18,30 +20,54 @@ public final class PoQcResultGateway extends E10Gateway {
     public PoQcResultGateway(E10OapiClient client) { super(client, "OAPI_PO"); }
 
     /** 审核维护质检业务。分组OAPI_PO；类型OAPI_PO_PO_QC_RESULT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT", operation = "Confirm",
             serviceName = "e10.oapi.po.qc.result.data.approve", description = "审核维护质检业务")
-    public E10OperationBusinessResponse<PoQcResultContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.qc.result.data.approve", request, PoQcResultContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<PoQcResultConfirmResponseData> confirm(PoQcResultConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核维护质检业务。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT", operation = "Confirm",
+            serviceName = "e10.oapi.po.qc.result.data.approve", description = "审核维护质检业务")
+    public E10OperationBusinessResponse<PoQcResultConfirmResponseData> confirm(List<PoQcResultConfirmRequest> requests) {
+        return executeExchange("e10.oapi.po.qc.result.data.approve", "Confirm_0001", "data_keys",
+                PoQcResultConfirmRequest.class, requests, PoQcResultConfirmResponseData::from);
     }
 
     /** 撤销审核维护质检业务。分组OAPI_PO；类型OAPI_PO_PO_QC_RESULT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT", operation = "DisConfirm",
             serviceName = "e10.oapi.po.qc.result.data.disapprove", description = "撤销审核维护质检业务")
-    public E10OperationBusinessResponse<PoQcResultContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.qc.result.data.disapprove", request, PoQcResultContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<PoQcResultDisConfirmResponseData> disConfirm(PoQcResultDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核维护质检业务。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT", operation = "DisConfirm",
+            serviceName = "e10.oapi.po.qc.result.data.disapprove", description = "撤销审核维护质检业务")
+    public E10OperationBusinessResponse<PoQcResultDisConfirmResponseData> disConfirm(List<PoQcResultDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.po.qc.result.data.disapprove", "DisConfirm_0001", "data_keys",
+                PoQcResultDisConfirmRequest.class, requests, PoQcResultDisConfirmResponseData::from);
     }
 
     /** 读取维护质检业务。分组OAPI_PO；类型OAPI_PO_PO_QC_RESULT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT", operation = "Read",
             serviceName = "e10.oapi.po.qc.result.details.data.read.get", description = "读取维护质检业务")
-    public E10OperationBusinessResponse<PoQcResultContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.po.qc.result.details.data.read.get", request, PoQcResultContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<PoQcResultReadResponseData> read(PoQcResultReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取维护质检业务。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_PO", type = "OAPI_PO_PO_QC_RESULT", operation = "Read",
+            serviceName = "e10.oapi.po.qc.result.details.data.read.get", description = "读取维护质检业务")
+    public E10OperationBusinessResponse<PoQcResultReadResponseData> read(List<PoQcResultReadRequest> requests) {
+        return executeExchange("e10.oapi.po.qc.result.details.data.read.get", "Read_0001", "data_keys",
+                PoQcResultReadRequest.class, requests, PoQcResultReadResponseData::from);
     }
 
     /** 查询维护质检业务。分组OAPI_PO；类型OAPI_PO_PO_QC_RESULT；操作Query。

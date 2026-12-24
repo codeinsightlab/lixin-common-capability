@@ -7,7 +7,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_PARA_COMPANY Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_PARA_COMPANY Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ParaCompanyQueryRow extends E10ObservedRecord {
@@ -26,25 +26,25 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 记账本位币编号；外部字段function_currency_no。 */
@@ -120,25 +120,25 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 现行期间_期号—存货；外部字段current_period_period_no_inventory。 */
     @JsonProperty("current_period_period_no_inventory") private final JsonNode currentPeriodPeriodNoInventory;
     /** 开放日期范围起—运营账簿；外部字段open_date_range_start_operating_ledger。 */
-    @JsonProperty("open_date_range_start_operating_ledger") private final JsonNode openDateRangeStartOperatingLedger;
+    @JsonProperty("open_date_range_start_operating_ledger") private final String openDateRangeStartOperatingLedger;
     /** 开放日期范围止—运营账簿；外部字段open_date_range_end_operating_ledger。 */
-    @JsonProperty("open_date_range_end_operating_ledger") private final JsonNode openDateRangeEndOperatingLedger;
+    @JsonProperty("open_date_range_end_operating_ledger") private final String openDateRangeEndOperatingLedger;
     /** 开放日期范围起—管理账簿；外部字段open_date_range_start_management_ledger。 */
-    @JsonProperty("open_date_range_start_management_ledger") private final JsonNode openDateRangeStartManagementLedger;
+    @JsonProperty("open_date_range_start_management_ledger") private final String openDateRangeStartManagementLedger;
     /** 开放日期范围止—管理账簿；外部字段open_date_range_end_management_ledger。 */
-    @JsonProperty("open_date_range_end_management_ledger") private final JsonNode openDateRangeEndManagementLedger;
+    @JsonProperty("open_date_range_end_management_ledger") private final String openDateRangeEndManagementLedger;
     /** 开放日期范围起—应收；外部字段open_date_range_start_receivable。 */
-    @JsonProperty("open_date_range_start_receivable") private final JsonNode openDateRangeStartReceivable;
+    @JsonProperty("open_date_range_start_receivable") private final String openDateRangeStartReceivable;
     /** 开放日期范围止—应收；外部字段open_date_range_end_receivable。 */
-    @JsonProperty("open_date_range_end_receivable") private final JsonNode openDateRangeEndReceivable;
+    @JsonProperty("open_date_range_end_receivable") private final String openDateRangeEndReceivable;
     /** 开放日期范围起—应付；外部字段open_date_range_start_payable。 */
-    @JsonProperty("open_date_range_start_payable") private final JsonNode openDateRangeStartPayable;
+    @JsonProperty("open_date_range_start_payable") private final String openDateRangeStartPayable;
     /** 开放日期范围止—应付；外部字段open_date_range_end_payable。 */
-    @JsonProperty("open_date_range_end_payable") private final JsonNode openDateRangeEndPayable;
+    @JsonProperty("open_date_range_end_payable") private final String openDateRangeEndPayable;
     /** 开放日期范围起—存货；外部字段open_date_range_start_inventory。 */
-    @JsonProperty("open_date_range_start_inventory") private final JsonNode openDateRangeStartInventory;
+    @JsonProperty("open_date_range_start_inventory") private final String openDateRangeStartInventory;
     /** 开放日期范围止—存货；外部字段open_date_range_end_inventory。 */
-    @JsonProperty("open_date_range_end_inventory") private final JsonNode openDateRangeEndInventory;
+    @JsonProperty("open_date_range_end_inventory") private final String openDateRangeEndInventory;
     /** 启用期间_年—运营账簿；外部字段enable_period_year_operating_ledger。 */
     @JsonProperty("enable_period_year_operating_ledger") private final JsonNode enablePeriodYearOperatingLedger;
     /** 启用期间_期号—运营账簿；外部字段enable_period_period_no_operating_ledger。 */
@@ -160,7 +160,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 启用期间_期号—存货；外部字段enable_period_period_no_inventory。 */
     @JsonProperty("enable_period_period_no_inventory") private final JsonNode enablePeriodPeriodNoInventory;
     /** 存货冻结至-日期；外部字段inventory_freeze_until_date。 */
-    @JsonProperty("inventory_freeze_until_date") private final JsonNode inventoryFreezeUntilDate;
+    @JsonProperty("inventory_freeze_until_date") private final String inventoryFreezeUntilDate;
     /** 应收-按业务单据逐张生成分录；外部字段generate_entry_per_document_receivable。 */
     @JsonProperty("generate_entry_per_document_receivable") private final Boolean generateEntryPerDocumentReceivable;
     /** 应付-按业务单据逐张生成分录；外部字段generate_entry_per_document_payable。 */
@@ -204,9 +204,9 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 现行期间_年—总账报告账簿1；外部字段current_period_year_general_ledger_report_ledger_1。 */
     @JsonProperty("current_period_year_general_ledger_report_ledger_1") private final JsonNode currentPeriodYearGeneralLedgerReportLedger1;
     /** 开放日期范围止—总账报告账簿1；外部字段open_date_range_end_general_ledger_report_ledger_1。 */
-    @JsonProperty("open_date_range_end_general_ledger_report_ledger_1") private final JsonNode openDateRangeEndGeneralLedgerReportLedger1;
+    @JsonProperty("open_date_range_end_general_ledger_report_ledger_1") private final String openDateRangeEndGeneralLedgerReportLedger1;
     /** 开放日期范围起—总账报告账簿1；外部字段open_date_range_start_general_ledger_report_ledger_1。 */
-    @JsonProperty("open_date_range_start_general_ledger_report_ledger_1") private final JsonNode openDateRangeStartGeneralLedgerReportLedger1;
+    @JsonProperty("open_date_range_start_general_ledger_report_ledger_1") private final String openDateRangeStartGeneralLedgerReportLedger1;
     /** 启用期间_期号—总账报告账簿1；外部字段enable_period_period_no_general_ledger_report_ledger_1。 */
     @JsonProperty("enable_period_period_no_general_ledger_report_ledger_1") private final JsonNode enablePeriodPeriodNoGeneralLedgerReportLedger1;
     /** 启用期间_年—总账报告账簿1；外部字段enable_period_year_general_ledger_report_ledger_1。 */
@@ -216,9 +216,9 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 现行期间_年—总账报告账簿2；外部字段current_period_year_general_ledger_report_ledger_2。 */
     @JsonProperty("current_period_year_general_ledger_report_ledger_2") private final JsonNode currentPeriodYearGeneralLedgerReportLedger2;
     /** 开放日期范围止—总账报告账簿2；外部字段open_date_range_end_general_ledger_report_ledger_2。 */
-    @JsonProperty("open_date_range_end_general_ledger_report_ledger_2") private final JsonNode openDateRangeEndGeneralLedgerReportLedger2;
+    @JsonProperty("open_date_range_end_general_ledger_report_ledger_2") private final String openDateRangeEndGeneralLedgerReportLedger2;
     /** 开放日期范围起—总账报告账簿2；外部字段open_date_range_start_general_ledger_report_ledger_2。 */
-    @JsonProperty("open_date_range_start_general_ledger_report_ledger_2") private final JsonNode openDateRangeStartGeneralLedgerReportLedger2;
+    @JsonProperty("open_date_range_start_general_ledger_report_ledger_2") private final String openDateRangeStartGeneralLedgerReportLedger2;
     /** 启用期间_期号—总账报告账簿2；外部字段enable_period_period_no_general_ledger_report_ledger_2。 */
     @JsonProperty("enable_period_period_no_general_ledger_report_ledger_2") private final JsonNode enablePeriodPeriodNoGeneralLedgerReportLedger2;
     /** 启用期间_年—总账报告账簿2；外部字段enable_period_year_general_ledger_report_ledger_2。 */
@@ -264,17 +264,17 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 现行期间_期号—出纳；外部字段cnnm_current_period_code。 */
     @JsonProperty("cnnm_current_period_code") private final JsonNode cnnmCurrentPeriodCode;
     /** 开放日期范围止—票据；外部字段twnm_open_cutoff_date。 */
-    @JsonProperty("twnm_open_cutoff_date") private final JsonNode twnmOpenCutoffDate;
+    @JsonProperty("twnm_open_cutoff_date") private final String twnmOpenCutoffDate;
     /** 开放日期范围起—票据；外部字段twnm_open_start_date。 */
-    @JsonProperty("twnm_open_start_date") private final JsonNode twnmOpenStartDate;
+    @JsonProperty("twnm_open_start_date") private final String twnmOpenStartDate;
     /** 开放日期范围止—资产；外部字段am_open_cutoff_date。 */
-    @JsonProperty("am_open_cutoff_date") private final JsonNode amOpenCutoffDate;
+    @JsonProperty("am_open_cutoff_date") private final String amOpenCutoffDate;
     /** 开放日期范围起—资产；外部字段am_open_start_date。 */
-    @JsonProperty("am_open_start_date") private final JsonNode amOpenStartDate;
+    @JsonProperty("am_open_start_date") private final String amOpenStartDate;
     /** 开放日期范围止—出纳；外部字段cnnm_open_cutoff_date。 */
-    @JsonProperty("cnnm_open_cutoff_date") private final JsonNode cnnmOpenCutoffDate;
+    @JsonProperty("cnnm_open_cutoff_date") private final String cnnmOpenCutoffDate;
     /** 开放日期范围起—出纳；外部字段cnnm_open_start_date。 */
-    @JsonProperty("cnnm_open_start_date") private final JsonNode cnnmOpenStartDate;
+    @JsonProperty("cnnm_open_start_date") private final String cnnmOpenStartDate;
     /** 启用期间_期号—票据；外部字段twnm_start_period_code。 */
     @JsonProperty("twnm_start_period_code") private final JsonNode twnmStartPeriodCode;
     /** 启用期间_年—票据；外部字段twnm_start_year。 */
@@ -315,16 +315,16 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         standardCostGroupNo = value("standard_cost_group_no");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         approveStatus = value("approve_status");
         functionCurrencyNo = value("function_currency_no");
         belongTaxAreaNo = value("belong_tax_area_no");
@@ -362,16 +362,16 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         currentPeriodPeriodNoPayable = value("current_period_period_no_payable");
         currentPeriodYearInventory = value("current_period_year_inventory");
         currentPeriodPeriodNoInventory = value("current_period_period_no_inventory");
-        openDateRangeStartOperatingLedger = value("open_date_range_start_operating_ledger");
-        openDateRangeEndOperatingLedger = value("open_date_range_end_operating_ledger");
-        openDateRangeStartManagementLedger = value("open_date_range_start_management_ledger");
-        openDateRangeEndManagementLedger = value("open_date_range_end_management_ledger");
-        openDateRangeStartReceivable = value("open_date_range_start_receivable");
-        openDateRangeEndReceivable = value("open_date_range_end_receivable");
-        openDateRangeStartPayable = value("open_date_range_start_payable");
-        openDateRangeEndPayable = value("open_date_range_end_payable");
-        openDateRangeStartInventory = value("open_date_range_start_inventory");
-        openDateRangeEndInventory = value("open_date_range_end_inventory");
+        openDateRangeStartOperatingLedger = text("open_date_range_start_operating_ledger");
+        openDateRangeEndOperatingLedger = text("open_date_range_end_operating_ledger");
+        openDateRangeStartManagementLedger = text("open_date_range_start_management_ledger");
+        openDateRangeEndManagementLedger = text("open_date_range_end_management_ledger");
+        openDateRangeStartReceivable = text("open_date_range_start_receivable");
+        openDateRangeEndReceivable = text("open_date_range_end_receivable");
+        openDateRangeStartPayable = text("open_date_range_start_payable");
+        openDateRangeEndPayable = text("open_date_range_end_payable");
+        openDateRangeStartInventory = text("open_date_range_start_inventory");
+        openDateRangeEndInventory = text("open_date_range_end_inventory");
         enablePeriodYearOperatingLedger = value("enable_period_year_operating_ledger");
         enablePeriodPeriodNoOperatingLedger = value("enable_period_period_no_operating_ledger");
         enablePeriodYearManagementLedger = value("enable_period_year_management_ledger");
@@ -382,7 +382,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         enablePeriodPeriodNoPayable = value("enable_period_period_no_payable");
         enablePeriodYearInventory = value("enable_period_year_inventory");
         enablePeriodPeriodNoInventory = value("enable_period_period_no_inventory");
-        inventoryFreezeUntilDate = value("inventory_freeze_until_date");
+        inventoryFreezeUntilDate = text("inventory_freeze_until_date");
         generateEntryPerDocumentReceivable = bool("generate_entry_per_document_receivable");
         generateEntryPerDocumentPayable = bool("generate_entry_per_document_payable");
         generateEntryPerDocumentInventory = bool("generate_entry_per_document_inventory");
@@ -404,14 +404,14 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         reportLedger2CashFlowStatement = value("report_ledger_2_cash_flow_statement");
         currentPeriodPeriodNoGeneralLedgerReportLedger1 = value("current_period_period_no_general_ledger_report_ledger_1");
         currentPeriodYearGeneralLedgerReportLedger1 = value("current_period_year_general_ledger_report_ledger_1");
-        openDateRangeEndGeneralLedgerReportLedger1 = value("open_date_range_end_general_ledger_report_ledger_1");
-        openDateRangeStartGeneralLedgerReportLedger1 = value("open_date_range_start_general_ledger_report_ledger_1");
+        openDateRangeEndGeneralLedgerReportLedger1 = text("open_date_range_end_general_ledger_report_ledger_1");
+        openDateRangeStartGeneralLedgerReportLedger1 = text("open_date_range_start_general_ledger_report_ledger_1");
         enablePeriodPeriodNoGeneralLedgerReportLedger1 = value("enable_period_period_no_general_ledger_report_ledger_1");
         enablePeriodYearGeneralLedgerReportLedger1 = value("enable_period_year_general_ledger_report_ledger_1");
         currentPeriodPeriodNoGeneralLedgerReportLedger2 = value("current_period_period_no_general_ledger_report_ledger_2");
         currentPeriodYearGeneralLedgerReportLedger2 = value("current_period_year_general_ledger_report_ledger_2");
-        openDateRangeEndGeneralLedgerReportLedger2 = value("open_date_range_end_general_ledger_report_ledger_2");
-        openDateRangeStartGeneralLedgerReportLedger2 = value("open_date_range_start_general_ledger_report_ledger_2");
+        openDateRangeEndGeneralLedgerReportLedger2 = text("open_date_range_end_general_ledger_report_ledger_2");
+        openDateRangeStartGeneralLedgerReportLedger2 = text("open_date_range_start_general_ledger_report_ledger_2");
         enablePeriodPeriodNoGeneralLedgerReportLedger2 = value("enable_period_period_no_general_ledger_report_ledger_2");
         enablePeriodYearGeneralLedgerReportLedger2 = value("enable_period_year_general_ledger_report_ledger_2");
         reportLedger1EnableAlternateAccount = bool("report_ledger_1_enable_alternate_account");
@@ -434,12 +434,12 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         amCurrentYear = value("am_current_year");
         cnnmCurrentYear = value("cnnm_current_year");
         cnnmCurrentPeriodCode = value("cnnm_current_period_code");
-        twnmOpenCutoffDate = value("twnm_open_cutoff_date");
-        twnmOpenStartDate = value("twnm_open_start_date");
-        amOpenCutoffDate = value("am_open_cutoff_date");
-        amOpenStartDate = value("am_open_start_date");
-        cnnmOpenCutoffDate = value("cnnm_open_cutoff_date");
-        cnnmOpenStartDate = value("cnnm_open_start_date");
+        twnmOpenCutoffDate = text("twnm_open_cutoff_date");
+        twnmOpenStartDate = text("twnm_open_start_date");
+        amOpenCutoffDate = text("am_open_cutoff_date");
+        amOpenStartDate = text("am_open_start_date");
+        cnnmOpenCutoffDate = text("cnnm_open_cutoff_date");
+        cnnmOpenStartDate = text("cnnm_open_start_date");
         twnmStartPeriodCode = value("twnm_start_period_code");
         twnmStartYear = value("twnm_start_year");
         amStartPeriodCode = value("am_start_period_code");
@@ -483,7 +483,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -492,7 +492,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -501,7 +501,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -510,7 +510,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
@@ -624,34 +624,34 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getCurrentPeriodPeriodNoInventory() { return currentPeriodPeriodNoInventory.deepCopy(); }
 
     /** 读取开放日期范围起—运营账簿（open_date_range_start_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartOperatingLedger() { return openDateRangeStartOperatingLedger.deepCopy(); }
+    public String getOpenDateRangeStartOperatingLedger() { return openDateRangeStartOperatingLedger; }
 
     /** 读取开放日期范围止—运营账簿（open_date_range_end_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndOperatingLedger() { return openDateRangeEndOperatingLedger.deepCopy(); }
+    public String getOpenDateRangeEndOperatingLedger() { return openDateRangeEndOperatingLedger; }
 
     /** 读取开放日期范围起—管理账簿（open_date_range_start_management_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartManagementLedger() { return openDateRangeStartManagementLedger.deepCopy(); }
+    public String getOpenDateRangeStartManagementLedger() { return openDateRangeStartManagementLedger; }
 
     /** 读取开放日期范围止—管理账簿（open_date_range_end_management_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndManagementLedger() { return openDateRangeEndManagementLedger.deepCopy(); }
+    public String getOpenDateRangeEndManagementLedger() { return openDateRangeEndManagementLedger; }
 
     /** 读取开放日期范围起—应收（open_date_range_start_receivable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartReceivable() { return openDateRangeStartReceivable.deepCopy(); }
+    public String getOpenDateRangeStartReceivable() { return openDateRangeStartReceivable; }
 
     /** 读取开放日期范围止—应收（open_date_range_end_receivable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndReceivable() { return openDateRangeEndReceivable.deepCopy(); }
+    public String getOpenDateRangeEndReceivable() { return openDateRangeEndReceivable; }
 
     /** 读取开放日期范围起—应付（open_date_range_start_payable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartPayable() { return openDateRangeStartPayable.deepCopy(); }
+    public String getOpenDateRangeStartPayable() { return openDateRangeStartPayable; }
 
     /** 读取开放日期范围止—应付（open_date_range_end_payable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndPayable() { return openDateRangeEndPayable.deepCopy(); }
+    public String getOpenDateRangeEndPayable() { return openDateRangeEndPayable; }
 
     /** 读取开放日期范围起—存货（open_date_range_start_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartInventory() { return openDateRangeStartInventory.deepCopy(); }
+    public String getOpenDateRangeStartInventory() { return openDateRangeStartInventory; }
 
     /** 读取开放日期范围止—存货（open_date_range_end_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndInventory() { return openDateRangeEndInventory.deepCopy(); }
+    public String getOpenDateRangeEndInventory() { return openDateRangeEndInventory; }
 
     /** 读取启用期间_年—运营账簿（enable_period_year_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodYearOperatingLedger() { return enablePeriodYearOperatingLedger.deepCopy(); }
@@ -684,7 +684,7 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getEnablePeriodPeriodNoInventory() { return enablePeriodPeriodNoInventory.deepCopy(); }
 
     /** 读取存货冻结至-日期（inventory_freeze_until_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryFreezeUntilDate() { return inventoryFreezeUntilDate.deepCopy(); }
+    public String getInventoryFreezeUntilDate() { return inventoryFreezeUntilDate; }
 
     /** 读取应收-按业务单据逐张生成分录（generate_entry_per_document_receivable）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateEntryPerDocumentReceivable() { return generateEntryPerDocumentReceivable; }
@@ -750,10 +750,10 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getCurrentPeriodYearGeneralLedgerReportLedger1() { return currentPeriodYearGeneralLedgerReportLedger1.deepCopy(); }
 
     /** 读取开放日期范围止—总账报告账簿1（open_date_range_end_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndGeneralLedgerReportLedger1() { return openDateRangeEndGeneralLedgerReportLedger1.deepCopy(); }
+    public String getOpenDateRangeEndGeneralLedgerReportLedger1() { return openDateRangeEndGeneralLedgerReportLedger1; }
 
     /** 读取开放日期范围起—总账报告账簿1（open_date_range_start_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartGeneralLedgerReportLedger1() { return openDateRangeStartGeneralLedgerReportLedger1.deepCopy(); }
+    public String getOpenDateRangeStartGeneralLedgerReportLedger1() { return openDateRangeStartGeneralLedgerReportLedger1; }
 
     /** 读取启用期间_期号—总账报告账簿1（enable_period_period_no_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoGeneralLedgerReportLedger1() { return enablePeriodPeriodNoGeneralLedgerReportLedger1.deepCopy(); }
@@ -768,10 +768,10 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getCurrentPeriodYearGeneralLedgerReportLedger2() { return currentPeriodYearGeneralLedgerReportLedger2.deepCopy(); }
 
     /** 读取开放日期范围止—总账报告账簿2（open_date_range_end_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeEndGeneralLedgerReportLedger2() { return openDateRangeEndGeneralLedgerReportLedger2.deepCopy(); }
+    public String getOpenDateRangeEndGeneralLedgerReportLedger2() { return openDateRangeEndGeneralLedgerReportLedger2; }
 
     /** 读取开放日期范围起—总账报告账簿2（open_date_range_start_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpenDateRangeStartGeneralLedgerReportLedger2() { return openDateRangeStartGeneralLedgerReportLedger2.deepCopy(); }
+    public String getOpenDateRangeStartGeneralLedgerReportLedger2() { return openDateRangeStartGeneralLedgerReportLedger2; }
 
     /** 读取启用期间_期号—总账报告账簿2（enable_period_period_no_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getEnablePeriodPeriodNoGeneralLedgerReportLedger2() { return enablePeriodPeriodNoGeneralLedgerReportLedger2.deepCopy(); }
@@ -840,22 +840,22 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public JsonNode getCnnmCurrentPeriodCode() { return cnnmCurrentPeriodCode.deepCopy(); }
 
     /** 读取开放日期范围止—票据（twnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmOpenCutoffDate() { return twnmOpenCutoffDate.deepCopy(); }
+    public String getTwnmOpenCutoffDate() { return twnmOpenCutoffDate; }
 
     /** 读取开放日期范围起—票据（twnm_open_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmOpenStartDate() { return twnmOpenStartDate.deepCopy(); }
+    public String getTwnmOpenStartDate() { return twnmOpenStartDate; }
 
     /** 读取开放日期范围止—资产（am_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmOpenCutoffDate() { return amOpenCutoffDate.deepCopy(); }
+    public String getAmOpenCutoffDate() { return amOpenCutoffDate; }
 
     /** 读取开放日期范围起—资产（am_open_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmOpenStartDate() { return amOpenStartDate.deepCopy(); }
+    public String getAmOpenStartDate() { return amOpenStartDate; }
 
     /** 读取开放日期范围止—出纳（cnnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmOpenCutoffDate() { return cnnmOpenCutoffDate.deepCopy(); }
+    public String getCnnmOpenCutoffDate() { return cnnmOpenCutoffDate; }
 
     /** 读取开放日期范围起—出纳（cnnm_open_start_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmOpenStartDate() { return cnnmOpenStartDate.deepCopy(); }
+    public String getCnnmOpenStartDate() { return cnnmOpenStartDate; }
 
     /** 读取启用期间_期号—票据（twnm_start_period_code）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getTwnmStartPeriodCode() { return twnmStartPeriodCode.deepCopy(); }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_BP_PROPERTY服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY")
@@ -18,30 +20,54 @@ public final class BpPropertyGateway extends E10Gateway {
     public BpPropertyGateway(E10OapiClient client) { super(client, "OAPI_CMS"); }
 
     /** 生效交易对象属性信息。分组OAPI_CMS；类型OAPI_CMS_BP_PROPERTY；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "Available",
             serviceName = "e10.oapi.bp.property.data.available", description = "生效交易对象属性信息")
-    public E10OperationBusinessResponse<BpPropertyContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.property.data.available", request, BpPropertyContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<BpPropertyAvailableResponseData> available(BpPropertyAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效交易对象属性信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "Available",
+            serviceName = "e10.oapi.bp.property.data.available", description = "生效交易对象属性信息")
+    public E10OperationBusinessResponse<BpPropertyAvailableResponseData> available(List<BpPropertyAvailableRequest> requests) {
+        return executeExchange("e10.oapi.bp.property.data.available", "Available_0001", "data_keys",
+                BpPropertyAvailableRequest.class, requests, BpPropertyAvailableResponseData::from);
     }
 
     /** 失效交易对象属性信息。分组OAPI_CMS；类型OAPI_CMS_BP_PROPERTY；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "UnAvailable",
             serviceName = "e10.oapi.bp.property.data.unavailable", description = "失效交易对象属性信息")
-    public E10OperationBusinessResponse<BpPropertyContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.property.data.unavailable", request, BpPropertyContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<BpPropertyUnAvailableResponseData> unAvailable(BpPropertyUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效交易对象属性信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "UnAvailable",
+            serviceName = "e10.oapi.bp.property.data.unavailable", description = "失效交易对象属性信息")
+    public E10OperationBusinessResponse<BpPropertyUnAvailableResponseData> unAvailable(List<BpPropertyUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.bp.property.data.unavailable", "UnAvailable_0001", "data_keys",
+                BpPropertyUnAvailableRequest.class, requests, BpPropertyUnAvailableResponseData::from);
     }
 
     /** 删除交易对象属性信息。分组OAPI_CMS；类型OAPI_CMS_BP_PROPERTY；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "Delete",
             serviceName = "e10.oapi.bp.property.data.delete", description = "删除交易对象属性信息")
-    public E10OperationBusinessResponse<BpPropertyContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.property.data.delete", request, BpPropertyContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<BpPropertyDeleteResponseData> delete(BpPropertyDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除交易对象属性信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "Delete",
+            serviceName = "e10.oapi.bp.property.data.delete", description = "删除交易对象属性信息")
+    public E10OperationBusinessResponse<BpPropertyDeleteResponseData> delete(List<BpPropertyDeleteRequest> requests) {
+        return executeExchange("e10.oapi.bp.property.data.delete", "Delete_0001", "data_keys",
+                BpPropertyDeleteRequest.class, requests, BpPropertyDeleteResponseData::from);
     }
 
     /** 查询交易对象属性信息。分组OAPI_CMS；类型OAPI_CMS_BP_PROPERTY；操作Query。
@@ -54,12 +80,20 @@ public final class BpPropertyGateway extends E10Gateway {
     }
 
     /** 读取交易对象属性信息。分组OAPI_CMS；类型OAPI_CMS_BP_PROPERTY；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "Read",
             serviceName = "e10.oapi.bp.property.details.data.read.get", description = "读取交易对象属性信息")
-    public E10OperationBusinessResponse<BpPropertyContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.bp.property.details.data.read.get", request, BpPropertyContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<BpPropertyReadResponseData> read(BpPropertyReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取交易对象属性信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_BP_PROPERTY", operation = "Read",
+            serviceName = "e10.oapi.bp.property.details.data.read.get", description = "读取交易对象属性信息")
+    public E10OperationBusinessResponse<BpPropertyReadResponseData> read(List<BpPropertyReadRequest> requests) {
+        return executeExchange("e10.oapi.bp.property.details.data.read.get", "Read_0001", "data_keys",
+                BpPropertyReadRequest.class, requests, BpPropertyReadResponseData::from);
     }
 
 }

@@ -7,94 +7,52 @@ import com.lixin.capability.digiwin.e10.gateway.ap.*;
 
 /** OAPI_AP分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiApGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_AP_AP_REFUND_DOC。 */
-    private final ApRefundDocGateway apRefundDoc;
-    /** Catalog服务类型OAPI_AP_AP_TRANSFER_DOC。 */
-    private final ApTransferDocGateway apTransferDoc;
-    /** Catalog服务类型OAPI_AP_EMP_ARAP_DOC。 */
-    private final EmpArapDocGateway empArapDoc;
-    /** Catalog服务类型OAPI_AP_EMP_CLAIM_DOC。 */
-    private final EmpClaimDocGateway empClaimDoc;
-    /** Catalog服务类型OAPI_AP_EMP_COLL_DOC。 */
-    private final EmpCollDocGateway empCollDoc;
-    /** Catalog服务类型OAPI_AP_EMP_LOAN_DOC。 */
-    private final EmpLoanDocGateway empLoanDoc;
-    /** Catalog服务类型OAPI_AP_EMP_PAYMENT_DOC。 */
-    private final EmpPaymentDocGateway empPaymentDoc;
-    /** Catalog服务类型OAPI_AP_ESTIMATE_DOC。 */
-    private final EstimateDocGateway estimateDoc;
-    /** Catalog服务类型OAPI_AP_EXP_PAYABLE_DOC。 */
-    private final ExpPayableDocGateway expPayableDoc;
-    /** Catalog服务类型OAPI_AP_OTHER_PAYABLE_DOC。 */
-    private final OtherPayableDocGateway otherPayableDoc;
-    /** Catalog服务类型OAPI_AP_PAYABLE_DOC。 */
-    private final PayableDocGateway payableDoc;
-    /** Catalog服务类型OAPI_AP_PAYABLE_OBJECT。 */
-    private final PayableObjectGateway payableObject;
-    /** Catalog服务类型OAPI_AP_PAYMENT_DOC。 */
-    private final PaymentDocGateway paymentDoc;
-    /** Catalog服务类型OAPI_AP_PAYMENT_REQ_DOC。 */
-    private final PaymentReqDocGateway paymentReqDoc;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiApGateway(E10OapiClient client) {
         super(client, "OAPI_AP");
-        apRefundDoc = new ApRefundDocGateway(client);
-        apTransferDoc = new ApTransferDocGateway(client);
-        empArapDoc = new EmpArapDocGateway(client);
-        empClaimDoc = new EmpClaimDocGateway(client);
-        empCollDoc = new EmpCollDocGateway(client);
-        empLoanDoc = new EmpLoanDocGateway(client);
-        empPaymentDoc = new EmpPaymentDocGateway(client);
-        estimateDoc = new EstimateDocGateway(client);
-        expPayableDoc = new ExpPayableDocGateway(client);
-        otherPayableDoc = new OtherPayableDocGateway(client);
-        payableDoc = new PayableDocGateway(client);
-        payableObject = new PayableObjectGateway(client);
-        paymentDoc = new PaymentDocGateway(client);
-        paymentReqDoc = new PaymentReqDocGateway(client);
     }
 
     /** 选择OAPI_AP_AP_REFUND_DOC，其下按catalog操作组织。 */
-    public ApRefundDocGateway apRefundDoc() { return apRefundDoc; }
+    public ApRefundDocGateway apRefundDoc() { return gateway(ApRefundDocGateway.class); }
 
     /** 选择OAPI_AP_AP_TRANSFER_DOC，其下按catalog操作组织。 */
-    public ApTransferDocGateway apTransferDoc() { return apTransferDoc; }
+    public ApTransferDocGateway apTransferDoc() { return gateway(ApTransferDocGateway.class); }
 
     /** 选择OAPI_AP_EMP_ARAP_DOC，其下按catalog操作组织。 */
-    public EmpArapDocGateway empArapDoc() { return empArapDoc; }
+    public EmpArapDocGateway empArapDoc() { return gateway(EmpArapDocGateway.class); }
 
     /** 选择OAPI_AP_EMP_CLAIM_DOC，其下按catalog操作组织。 */
-    public EmpClaimDocGateway empClaimDoc() { return empClaimDoc; }
+    public EmpClaimDocGateway empClaimDoc() { return gateway(EmpClaimDocGateway.class); }
 
     /** 选择OAPI_AP_EMP_COLL_DOC，其下按catalog操作组织。 */
-    public EmpCollDocGateway empCollDoc() { return empCollDoc; }
+    public EmpCollDocGateway empCollDoc() { return gateway(EmpCollDocGateway.class); }
 
     /** 选择OAPI_AP_EMP_LOAN_DOC，其下按catalog操作组织。 */
-    public EmpLoanDocGateway empLoanDoc() { return empLoanDoc; }
+    public EmpLoanDocGateway empLoanDoc() { return gateway(EmpLoanDocGateway.class); }
 
     /** 选择OAPI_AP_EMP_PAYMENT_DOC，其下按catalog操作组织。 */
-    public EmpPaymentDocGateway empPaymentDoc() { return empPaymentDoc; }
+    public EmpPaymentDocGateway empPaymentDoc() { return gateway(EmpPaymentDocGateway.class); }
 
     /** 选择OAPI_AP_ESTIMATE_DOC，其下按catalog操作组织。 */
-    public EstimateDocGateway estimateDoc() { return estimateDoc; }
+    public EstimateDocGateway estimateDoc() { return gateway(EstimateDocGateway.class); }
 
     /** 选择OAPI_AP_EXP_PAYABLE_DOC，其下按catalog操作组织。 */
-    public ExpPayableDocGateway expPayableDoc() { return expPayableDoc; }
+    public ExpPayableDocGateway expPayableDoc() { return gateway(ExpPayableDocGateway.class); }
 
     /** 选择OAPI_AP_OTHER_PAYABLE_DOC，其下按catalog操作组织。 */
-    public OtherPayableDocGateway otherPayableDoc() { return otherPayableDoc; }
+    public OtherPayableDocGateway otherPayableDoc() { return gateway(OtherPayableDocGateway.class); }
 
     /** 选择OAPI_AP_PAYABLE_DOC，其下按catalog操作组织。 */
-    public PayableDocGateway payableDoc() { return payableDoc; }
+    public PayableDocGateway payableDoc() { return gateway(PayableDocGateway.class); }
 
     /** 选择OAPI_AP_PAYABLE_OBJECT，其下按catalog操作组织。 */
-    public PayableObjectGateway payableObject() { return payableObject; }
+    public PayableObjectGateway payableObject() { return gateway(PayableObjectGateway.class); }
 
     /** 选择OAPI_AP_PAYMENT_DOC，其下按catalog操作组织。 */
-    public PaymentDocGateway paymentDoc() { return paymentDoc; }
+    public PaymentDocGateway paymentDoc() { return gateway(PaymentDocGateway.class); }
 
     /** 选择OAPI_AP_PAYMENT_REQ_DOC，其下按catalog操作组织。 */
-    public PaymentReqDocGateway paymentReqDoc() { return paymentReqDoc; }
+    public PaymentReqDocGateway paymentReqDoc() { return gateway(PaymentReqDocGateway.class); }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.bm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.bm.*;
-import com.lixin.capability.digiwin.e10.contract.bm.*;
 
 /** OAPI_BM_REPLACE_ITEM服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM")
@@ -18,12 +20,20 @@ public final class ReplaceItemGateway extends E10Gateway {
     public ReplaceItemGateway(E10OapiClient client) { super(client, "OAPI_BM"); }
 
     /** 删除取替代料。分组OAPI_BM；类型OAPI_BM_REPLACE_ITEM；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "Delete",
             serviceName = "e10.oapi.replace.item.data.delete", description = "删除取替代料")
-    public E10OperationBusinessResponse<ReplaceItemContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.replace.item.data.delete", request, ReplaceItemContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ReplaceItemDeleteResponseData> delete(ReplaceItemDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除取替代料。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "Delete",
+            serviceName = "e10.oapi.replace.item.data.delete", description = "删除取替代料")
+    public E10OperationBusinessResponse<ReplaceItemDeleteResponseData> delete(List<ReplaceItemDeleteRequest> requests) {
+        return executeExchange("e10.oapi.replace.item.data.delete", "Delete_0001", "data_keys",
+                ReplaceItemDeleteRequest.class, requests, ReplaceItemDeleteResponseData::from);
     }
 
     /** 查询取替代料。分组OAPI_BM；类型OAPI_BM_REPLACE_ITEM；操作Query。
@@ -36,30 +46,54 @@ public final class ReplaceItemGateway extends E10Gateway {
     }
 
     /** 读取取替代料。分组OAPI_BM；类型OAPI_BM_REPLACE_ITEM；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "Read",
             serviceName = "e10.oapi.replace.item.details.data.read.get", description = "读取取替代料")
-    public E10OperationBusinessResponse<ReplaceItemContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.replace.item.details.data.read.get", request, ReplaceItemContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ReplaceItemReadResponseData> read(ReplaceItemReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取取替代料。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "Read",
+            serviceName = "e10.oapi.replace.item.details.data.read.get", description = "读取取替代料")
+    public E10OperationBusinessResponse<ReplaceItemReadResponseData> read(List<ReplaceItemReadRequest> requests) {
+        return executeExchange("e10.oapi.replace.item.details.data.read.get", "Read_0001", "data_keys",
+                ReplaceItemReadRequest.class, requests, ReplaceItemReadResponseData::from);
     }
 
     /** 生效取替代料。分组OAPI_BM；类型OAPI_BM_REPLACE_ITEM；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "Available",
             serviceName = "e10.oapi.replace.item.data.available", description = "生效取替代料")
-    public E10OperationBusinessResponse<ReplaceItemContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.replace.item.data.available", request, ReplaceItemContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ReplaceItemAvailableResponseData> available(ReplaceItemAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效取替代料。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "Available",
+            serviceName = "e10.oapi.replace.item.data.available", description = "生效取替代料")
+    public E10OperationBusinessResponse<ReplaceItemAvailableResponseData> available(List<ReplaceItemAvailableRequest> requests) {
+        return executeExchange("e10.oapi.replace.item.data.available", "Available_0001", "data_keys",
+                ReplaceItemAvailableRequest.class, requests, ReplaceItemAvailableResponseData::from);
     }
 
     /** 失效取替代料。分组OAPI_BM；类型OAPI_BM_REPLACE_ITEM；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "UnAvailable",
             serviceName = "e10.oapi.replace.item.data.unavailable", description = "失效取替代料")
-    public E10OperationBusinessResponse<ReplaceItemContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.replace.item.data.unavailable", request, ReplaceItemContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ReplaceItemUnAvailableResponseData> unAvailable(ReplaceItemUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效取替代料。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_BM", type = "OAPI_BM_REPLACE_ITEM", operation = "UnAvailable",
+            serviceName = "e10.oapi.replace.item.data.unavailable", description = "失效取替代料")
+    public E10OperationBusinessResponse<ReplaceItemUnAvailableResponseData> unAvailable(List<ReplaceItemUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.replace.item.data.unavailable", "UnAvailable_0001", "data_keys",
+                ReplaceItemUnAvailableRequest.class, requests, ReplaceItemUnAvailableResponseData::from);
     }
 
 }

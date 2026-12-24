@@ -2,9 +2,9 @@ package com.lixin.capability.digiwin.e10;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
-import com.lixin.capability.digiwin.e10.request.E10DataKeysRequest;
-import com.lixin.capability.digiwin.e10.request.E10DataRequest;
+import com.lixin.capability.digiwin.e10.request.mo.*;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
 import com.sun.net.httpserver.Headers;
@@ -34,44 +34,79 @@ import static org.junit.jupiter.api.Assertions.*;
  * The finite chains demonstrate caller composition, not a library-provided business workflow.
  */
 class E10MoGatewayChainTest {
-    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final ObjectMapper JSON = new ObjectMapper().enable(com.fasterxml.jackson.databind.DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
+
+    @Test void typedWorkOrderCreateReadUsesDocumentStringsAndDifferentFlagRepresentations() throws Exception {
+        String create = "{\"dataExchangeProjectID\":\"Create_0001\",\"datas\":[{\"item_no\":\"0007\","
+                + "\"stock_in_application\":\"True\",\"plan_qty\":12.125,\"wo_product_info\":[{"
+                + "\"output_type\":\"1\",\"plan_qty\":12.125}]}]}";
+        String read = "{\"dataExchangeProjectID\":\"Read_0001\",\"data_keys\":[{\"DOC_NO\":\"00042\"}]}";
+        try (Fixture f = new Fixture(
+                ok("e10.oapi.wo.data.create", create, "{\"result\":{\"success\":[{\"doc_no\":\"00042\"}]}}"),
+                ok("e10.oapi.wo.details.data.read.get", read, "{\"result\":{\"success\":[{\"item_no\":\"0007\","
+                        + "\"stock_in_application\":\"True\",\"plan_qty\":\"12.125\"}]}}"))) {
+            com.lixin.capability.digiwin.e10.gateway.mo.MoGateway gateway = new OapiMoGateway(f.client).mo();
+            MoCreateRequest request = new MoCreateRequest();
+            request.setItemNo("0007");
+            request.setStockInApplication("True");
+            request.setPlanQty(new java.math.BigDecimal("12.125"));
+            MoCreateRequestMoProduct product = new MoCreateRequestMoProduct();
+            product.setOutputType("1");
+            product.setPlanQty(request.getPlanQty());
+            request.setWoProductInfo(Arrays.asList(product));
+            MoReadRequest key = new MoReadRequest();
+            key.setDocNo(gateway.create(request).getRecords().get(0).getDocNo());
+            com.lixin.capability.digiwin.e10.response.mo.MoReadResponseData row = gateway.read(key).getRecords().get(0);
+            assertEquals("0007", row.getItemNo());
+            assertEquals(Boolean.TRUE, row.getStockInApplication());
+            assertEquals(request.getPlanQty(), row.getPlanQty());
+            assertEquals("True", row.toJson().get("stock_in_application").textValue());
+            f.verify();
+        }
+    }
 
     @Test void workOrderCreateReadConfirmUsesReturnedOpaqueKeysAndExactProtocol() throws Exception {
         try (Fixture f = new Fixture(
                 ok("e10.oapi.wo.data.create", dataBody(), created()),
-                ok("e10.oapi.wo.details.data.read.get", keysBody(), "{\"fixture_detail\":{\"unknown\":[true,null]},\"result\":{\"success\":[{}],\"error\":[]}}"),
-                ok("e10.oapi.wo.data.approve", keysBody(), allSuccess()))) {
+                ok("e10.oapi.wo.details.data.read.get", keysBody("Read"), "{\"fixture_detail\":{\"unknown\":[true,null]},\"result\":{\"success\":[{}],\"error\":[]}}"),
+                ok("e10.oapi.wo.data.approve", keysBody("Confirm"), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
             E10BusinessResponse created = gateway.mo().create(dataRequest());
             assertEquals(E10Response.ItemStatus.ALL_SUCCESS, created.getItemStatus());
-            E10DataKeysRequest keys = returnedKeys(created);
-            E10BusinessResponse detail = gateway.mo().read(keys);
-            assertTrue(detail.getParameter().path("fixture_detail").path("unknown").get(1).isNull());
-            assertTrue(gateway.mo().confirm(keys).isSuccess());
+            JsonNode keys = returnedKeys(created);
+            E10BusinessResponse detail = gateway.mo().read(JSON.treeToValue(keys, MoReadRequest.class));
+            assertTrue(detail.getMetadata().path("fixture_detail").path("unknown").get(1).isNull());
+            assertEquals("0", gateway.mo().confirm(JSON.treeToValue(keys, MoConfirmRequest.class)).getExecution().getCode());
             f.verify();
         }
     }
 
     @Test void receiptCreateReadConfirmStaysInReceiptServiceType() throws Exception {
         try (Fixture f = new Fixture(
-                ok("e10.oapi.wo.receipt.data.create", dataBody(), created()),
-                ok("e10.oapi.wo.receipt.details.data.read.get", keysBody(), "{\"fixture_detail\":{},\"result\":{\"success\":[{}],\"error\":[]}}"),
-                ok("e10.oapi.wo.receipt.data.approve", keysBody(), allSuccess()))) {
+                ok("e10.oapi.wo.receipt.data.create", nullableBody(), created()),
+                ok("e10.oapi.wo.receipt.details.data.read.get", keysBody("Read"), "{\"fixture_detail\":{},\"result\":{\"success\":[{}],\"error\":[]}}"),
+                ok("e10.oapi.wo.receipt.data.approve", keysBody("Confirm"), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
-            E10DataKeysRequest keys = returnedKeys(gateway.moReceipt().create(dataRequest()));
-            assertTrue(gateway.moReceipt().read(keys).isSuccess());
-            assertTrue(gateway.moReceipt().confirm(keys).isSuccess());
+            MoReceiptCreateRequest data = new MoReceiptCreateRequest();
+            data.setDocTypeNo(tree("null"));
+            data.setDocDate("中文");
+            JsonNode keys = returnedKeys(gateway.moReceipt().create(data));
+            assertEquals("0", gateway.moReceipt().read(JSON.treeToValue(keys, MoReceiptReadRequest.class)).getExecution().getCode());
+            assertEquals("0", gateway.moReceipt().confirm(JSON.treeToValue(keys, MoReceiptConfirmRequest.class)).getExecution().getCode());
             f.verify();
         }
     }
 
     @Test void issueReceiptCreateConfirmRetainsUtf8AndExplicitNull() throws Exception {
         try (Fixture f = new Fixture(
-                ok("e10.oapi.picking.return.data.create", dataBody(), created()),
-                ok("e10.oapi.picking.return.data.approve", keysBody(), allSuccess()))) {
+                ok("e10.oapi.picking.return.data.create", nullableBody(), created()),
+                ok("e10.oapi.picking.return.data.approve", keysBody("Confirm"), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
-            E10DataKeysRequest keys = returnedKeys(gateway.issueReceipt().create(dataRequest()));
-            assertTrue(gateway.issueReceipt().confirm(keys).isSuccess());
+            IssueReceiptCreateRequest data = new IssueReceiptCreateRequest();
+            data.setDocTypeNo(tree("null"));
+            data.setDocDate("中文");
+            JsonNode keys = returnedKeys(gateway.issueReceipt().create(data));
+            assertEquals("0", gateway.issueReceipt().confirm(JSON.treeToValue(keys, IssueReceiptConfirmRequest.class)).getExecution().getCode());
             f.verify();
         }
     }
@@ -80,10 +115,12 @@ class E10MoGatewayChainTest {
         String parameter = "{\"rows\":[{\"fixture_key\":\"opaque-key\"}],\"fixture_count\":200,\"extra\":null}";
         try (Fixture f = new Fixture(ok("e10.oapi.wo.list.data.query.get", queryBody(), parameter))) {
             E10BusinessResponse response = new OapiMoGateway(f.client).mo().query(queryRequest());
-            assertEquals(JSON.readTree(parameter), response.getParameter());
+            ObjectNode expected = (ObjectNode) JSON.readTree(parameter);
+            expected.remove("rows");
+            assertEquals(expected, response.getMetadata());
             assertEquals(E10Response.ItemStatus.NOT_APPLICABLE, response.getItemStatus());
-            assertEquals(E10Response.ExecutionStatus.SUCCESS, response.getExecutionStatus());
-            assertEquals(f.plans.get(0).body, response.getRawResponse());
+            assertEquals("0", response.getExecution().getCode());
+            assertEquals(200, response.getHttpStatus());
             assertNotNull(response.getCorrelationId());
             f.verify();
         }
@@ -94,10 +131,21 @@ class E10MoGatewayChainTest {
         for (String code : Arrays.asList("0", "-1", "unrecognized")) {
             String parameter = "{\"result\":{\"success\":[{\"fixture_key\":\"ok\"}],"
                     + "\"error\":[{\"fixture_key\":\"failed\"}]},\"extra\":null}";
-            Plan plan = new Plan("e10.oapi.wo.data.create", dataBody(), 200, envelope(code, parameter));
+            String batch = "{\"datas\":[{\"plan_qty\":123456789.123456789123,\"doc_date\":\"2026-01-01\","
+                    + "\"wo_detail\":[{\"item_no\":\"\"}]},{\"workstation_source_type_key\":null}],\"dataExchangeProjectID\":\"Create_0001\"}";
+            MoCreateRequest first = new MoCreateRequest();
+            first.setPlanQty(new java.math.BigDecimal("123456789.123456789123"));
+            first.setDocDate("2026-01-01");
+            MoCreateDetail detail = new MoCreateDetail();
+            detail.setItemNo("");
+            first.setWoDetail(Arrays.asList(detail));
+            MoCreateRequest second = new MoCreateRequest();
+            second.setDocDate(null);
+            second.setWorkstationSourceTypeKey(tree("null"));
+            Plan plan = new Plan("e10.oapi.wo.data.create", batch, 200, envelope(code, parameter));
             try (Fixture f = new Fixture(plan)) {
                 E10Exception e = assertThrows(E10Exception.class,
-                        () -> new OapiMoGateway(f.client).mo().create(dataRequest()));
+                        () -> new OapiMoGateway(f.client).mo().create(Arrays.asList(first, second)));
                 assertEquals("0".equals(code) ? E10Exception.Reason.RESULT_ERROR : E10Exception.Reason.EXECUTION, e.getReason());
                 E10Response.ExecutionStatus overall = "0".equals(code) ? E10Response.ExecutionStatus.SUCCESS
                         : "-1".equals(code) ? E10Response.ExecutionStatus.FAILURE : E10Response.ExecutionStatus.UNKNOWN;
@@ -114,9 +162,9 @@ class E10MoGatewayChainTest {
     }
 
     @Test void confirmHttpFailureKeepsStatusAndDoesNotRetry() throws Exception {
-        try (Fixture f = new Fixture(new Plan("e10.oapi.wo.data.approve", keysBody(), 503, "not-json"))) {
+        try (Fixture f = new Fixture(new Plan("e10.oapi.wo.data.approve", keysBody("Confirm"), 503, "not-json"))) {
             E10Exception e = assertThrows(E10Exception.class,
-                    () -> new OapiMoGateway(f.client).mo().confirm(keysRequest()));
+                    () -> new OapiMoGateway(f.client).mo().confirm(JSON.treeToValue(tree("{\"DOC_NO\":\"opaque-key\"}"), MoConfirmRequest.class)));
             assertEquals(E10Exception.Reason.HTTP_STATUS, e.getReason());
             assertEquals(Integer.valueOf(503), e.getHttpStatus());
             assertEquals("not-json", e.getRawResponse());
@@ -150,46 +198,36 @@ class E10MoGatewayChainTest {
             // Server received the complete create, but has not responded. A timeout cannot prove non-execution.
             assertEquals(1, f.captures.size());
             assertEquals(1, slow.release.getCount());
-            assertTrue(gateway.mo().query(queryRequest()).isSuccess());
+            assertEquals("0", gateway.mo().query(queryRequest()).getExecution().getCode());
             f.verify();
         }
     }
 
-    private static E10DataRequest dataRequest() {
-        E10DataRequest request = new E10DataRequest();
-        request.setDatas(tree("[{\"fixture_value\":\"中文\\\"转义\",\"fixture_null\":null}]"));
-        request.setDataExchangeProjectId("fixture-exchange");
+    private static MoCreateRequest dataRequest() {
+        MoCreateRequest request = new MoCreateRequest();
+        request.setDocTypeNo("001");
+        request.setDocDate("中文");
         return request;
     }
 
     private static String dataBody() {
-        return "{\"datas\":[{\"fixture_value\":\"中文\\\"转义\",\"fixture_null\":null}],\"dataExchangeProjectID\":\"fixture-exchange\"}";
+        return "{\"datas\":[{\"doc_type_no\":\"001\",\"doc_date\":\"中文\"}],\"dataExchangeProjectID\":\"Create_0001\"}";
     }
 
-    private static E10DataKeysRequest returnedKeys(E10BusinessResponse response) {
-        E10DataKeysRequest request = new E10DataKeysRequest();
-        request.setDataKeys(response.getParameter().path("fixture_keys"));
-        request.setDataExchangeProjectId("fixture-exchange");
-        return request;
+    private static String nullableBody() {
+        return "{\"datas\":[{\"doc_type_no\":null,\"doc_date\":\"中文\"}],\"dataExchangeProjectID\":\"Create_0001\"}";
     }
 
-    private static E10DataKeysRequest keysRequest() {
-        E10DataKeysRequest request = new E10DataKeysRequest();
-        request.setDataKeys(tree("[{\"fixture_key\":\"opaque-key\"}]"));
-        request.setDataExchangeProjectId("fixture-exchange");
-        return request;
+    private static JsonNode returnedKeys(E10BusinessResponse response) {
+        return response.getMetadata().path("fixture_keys").get(0);
     }
 
-    private static String keysBody() {
-        return "{\"data_keys\":[{\"fixture_key\":\"opaque-key\"}],\"dataExchangeProjectID\":\"fixture-exchange\"}";
+    private static String keysBody(String op) {
+        return "{\"data_keys\":[{\"DOC_NO\":\"opaque-key\"}],\"dataExchangeProjectID\":\"" + op + "_0001\"}";
     }
 
     private static E10QueryRequest queryRequest() {
-        E10QueryRequest request = new E10QueryRequest();
-        request.setPageSize(5); request.setPageNo(1);
-        request.setIsGetSchema(false); request.setIsGetCount(false);
-        request.setConditions(JSON.createArrayNode()); request.setOrders(JSON.createArrayNode());
-        return request;
+        return E10QueryRequest.builder().pageSize(5).build();
     }
 
     private static String queryBody() {
@@ -197,7 +235,7 @@ class E10MoGatewayChainTest {
     }
 
     private static String created() {
-        return "{\"fixture_keys\":[{\"fixture_key\":\"opaque-key\"}],\"result\":{\"success\":[{}],\"error\":[]}}";
+        return "{\"fixture_keys\":[{\"DOC_NO\":\"opaque-key\"}],\"result\":{\"success\":[{}],\"error\":[]}}";
     }
 
     private static String allSuccess() { return "{\"result\":{\"success\":[{}],\"error\":[]}}"; }

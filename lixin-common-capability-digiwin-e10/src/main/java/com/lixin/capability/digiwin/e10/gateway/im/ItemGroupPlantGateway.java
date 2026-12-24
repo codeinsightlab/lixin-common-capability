@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.im.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.im.*;
-import com.lixin.capability.digiwin.e10.contract.im.*;
 
 /** OAPI_IM_ITEM_GROUP_PLANT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT")
@@ -27,39 +29,71 @@ public final class ItemGroupPlantGateway extends E10Gateway {
     }
 
     /** 读取品号群组工厂信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_PLANT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "Read",
             serviceName = "e10.oapi.item.group.plant.details.data.read.get", description = "读取品号群组工厂信息")
-    public E10OperationBusinessResponse<ItemGroupPlantContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.plant.details.data.read.get", request, ItemGroupPlantContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupPlantReadResponseData> read(ItemGroupPlantReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取品号群组工厂信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "Read",
+            serviceName = "e10.oapi.item.group.plant.details.data.read.get", description = "读取品号群组工厂信息")
+    public E10OperationBusinessResponse<ItemGroupPlantReadResponseData> read(List<ItemGroupPlantReadRequest> requests) {
+        return executeExchange("e10.oapi.item.group.plant.details.data.read.get", "Read_0001", "data_keys",
+                ItemGroupPlantReadRequest.class, requests, ItemGroupPlantReadResponseData::from);
     }
 
     /** 删除品号群组工厂信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_PLANT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "Delete",
             serviceName = "e10.oapi.item.group.plant.data.delete", description = "删除品号群组工厂信息")
-    public E10OperationBusinessResponse<ItemGroupPlantContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.plant.data.delete", request, ItemGroupPlantContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupPlantDeleteResponseData> delete(ItemGroupPlantDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除品号群组工厂信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "Delete",
+            serviceName = "e10.oapi.item.group.plant.data.delete", description = "删除品号群组工厂信息")
+    public E10OperationBusinessResponse<ItemGroupPlantDeleteResponseData> delete(List<ItemGroupPlantDeleteRequest> requests) {
+        return executeExchange("e10.oapi.item.group.plant.data.delete", "Delete_0001", "data_keys",
+                ItemGroupPlantDeleteRequest.class, requests, ItemGroupPlantDeleteResponseData::from);
     }
 
     /** 生效品号群组工厂信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_PLANT；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "Available",
             serviceName = "e10.oapi.item.group.plant.data.available", description = "生效品号群组工厂信息")
-    public E10OperationBusinessResponse<ItemGroupPlantContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.plant.data.available", request, ItemGroupPlantContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupPlantAvailableResponseData> available(ItemGroupPlantAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效品号群组工厂信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "Available",
+            serviceName = "e10.oapi.item.group.plant.data.available", description = "生效品号群组工厂信息")
+    public E10OperationBusinessResponse<ItemGroupPlantAvailableResponseData> available(List<ItemGroupPlantAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.group.plant.data.available", "Available_0001", "data_keys",
+                ItemGroupPlantAvailableRequest.class, requests, ItemGroupPlantAvailableResponseData::from);
     }
 
     /** 失效品号群组工厂信息。分组OAPI_IM；类型OAPI_IM_ITEM_GROUP_PLANT；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "UnAvailable",
             serviceName = "e10.oapi.item.group.plant.data.unavailable", description = "失效品号群组工厂信息")
-    public E10OperationBusinessResponse<ItemGroupPlantContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.item.group.plant.data.unavailable", request, ItemGroupPlantContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<ItemGroupPlantUnAvailableResponseData> unAvailable(ItemGroupPlantUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效品号群组工厂信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_IM", type = "OAPI_IM_ITEM_GROUP_PLANT", operation = "UnAvailable",
+            serviceName = "e10.oapi.item.group.plant.data.unavailable", description = "失效品号群组工厂信息")
+    public E10OperationBusinessResponse<ItemGroupPlantUnAvailableResponseData> unAvailable(List<ItemGroupPlantUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.item.group.plant.data.unavailable", "UnAvailable_0001", "data_keys",
+                ItemGroupPlantUnAvailableRequest.class, requests, ItemGroupPlantUnAvailableResponseData::from);
     }
 
 }

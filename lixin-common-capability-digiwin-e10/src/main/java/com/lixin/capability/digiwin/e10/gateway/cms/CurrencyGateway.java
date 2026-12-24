@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.cms.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.cms.*;
-import com.lixin.capability.digiwin.e10.contract.cms.*;
 
 /** OAPI_CMS_CURRENCY服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_CMS", type = "OAPI_CMS_CURRENCY")
@@ -18,12 +20,20 @@ public final class CurrencyGateway extends E10Gateway {
     public CurrencyGateway(E10OapiClient client) { super(client, "OAPI_CMS"); }
 
     /** 创建货币。分组OAPI_CMS；类型OAPI_CMS_CURRENCY；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_CURRENCY", operation = "Create",
             serviceName = "e10.oapi.currency.data.create", description = "创建货币")
-    public E10OperationBusinessResponse<CurrencyContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.currency.data.create", request, CurrencyContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<CurrencyCreateResponseData> create(CurrencyCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建货币。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_CURRENCY", operation = "Create",
+            serviceName = "e10.oapi.currency.data.create", description = "创建货币")
+    public E10OperationBusinessResponse<CurrencyCreateResponseData> create(List<CurrencyCreateRequest> requests) {
+        return executeExchange("e10.oapi.currency.data.create", "Create_0001", "datas",
+                CurrencyCreateRequest.class, requests, CurrencyCreateResponseData::from);
     }
 
     /** 查询货币信息。分组OAPI_CMS；类型OAPI_CMS_CURRENCY；操作Query。
@@ -36,12 +46,20 @@ public final class CurrencyGateway extends E10Gateway {
     }
 
     /** 删除货币。分组OAPI_CMS；类型OAPI_CMS_CURRENCY；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_CURRENCY", operation = "Delete",
             serviceName = "e10.oapi.currency.data.delete", description = "删除货币")
-    public E10OperationBusinessResponse<CurrencyContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.currency.data.delete", request, CurrencyContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<CurrencyDeleteResponseData> delete(CurrencyDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除货币。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_CMS", type = "OAPI_CMS_CURRENCY", operation = "Delete",
+            serviceName = "e10.oapi.currency.data.delete", description = "删除货币")
+    public E10OperationBusinessResponse<CurrencyDeleteResponseData> delete(List<CurrencyDeleteRequest> requests) {
+        return executeExchange("e10.oapi.currency.data.delete", "Delete_0001", "data_keys",
+                CurrencyDeleteRequest.class, requests, CurrencyDeleteResponseData::from);
     }
 
 }

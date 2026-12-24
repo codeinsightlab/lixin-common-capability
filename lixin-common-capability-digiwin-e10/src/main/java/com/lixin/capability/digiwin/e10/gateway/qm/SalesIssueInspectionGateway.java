@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.qm.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.qm.*;
-import com.lixin.capability.digiwin.e10.contract.qm.*;
 
 /** OAPI_QM_SALES_ISSUE_INSPECTION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION")
@@ -27,39 +29,71 @@ public final class SalesIssueInspectionGateway extends E10Gateway {
     }
 
     /** 读取销货出库检验单。分组OAPI_QM；类型OAPI_QM_SALES_ISSUE_INSPECTION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "Read",
             serviceName = "e10.oapi.sales.issue.inspection.data.read.get", description = "读取销货出库检验单")
-    public E10OperationBusinessResponse<SalesIssueInspectionContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.issue.inspection.data.read.get", request, SalesIssueInspectionContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SalesIssueInspectionReadResponseData> read(SalesIssueInspectionReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取销货出库检验单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "Read",
+            serviceName = "e10.oapi.sales.issue.inspection.data.read.get", description = "读取销货出库检验单")
+    public E10OperationBusinessResponse<SalesIssueInspectionReadResponseData> read(List<SalesIssueInspectionReadRequest> requests) {
+        return executeExchange("e10.oapi.sales.issue.inspection.data.read.get", "Read_0001", "data_keys",
+                SalesIssueInspectionReadRequest.class, requests, SalesIssueInspectionReadResponseData::from);
     }
 
     /** 审核销货出库检验单。分组OAPI_QM；类型OAPI_QM_SALES_ISSUE_INSPECTION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0002。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "Confirm",
             serviceName = "e10.oapi.sales.issue.inspection.data.approve", description = "审核销货出库检验单")
-    public E10OperationBusinessResponse<SalesIssueInspectionContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.issue.inspection.data.approve", request, SalesIssueInspectionContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<SalesIssueInspectionConfirmResponseData> confirm(SalesIssueInspectionConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核销货出库检验单。项目 Confirm_0002，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "Confirm",
+            serviceName = "e10.oapi.sales.issue.inspection.data.approve", description = "审核销货出库检验单")
+    public E10OperationBusinessResponse<SalesIssueInspectionConfirmResponseData> confirm(List<SalesIssueInspectionConfirmRequest> requests) {
+        return executeExchange("e10.oapi.sales.issue.inspection.data.approve", "Confirm_0002", "data_keys",
+                SalesIssueInspectionConfirmRequest.class, requests, SalesIssueInspectionConfirmResponseData::from);
     }
 
     /** 撤销审核销货出库检验单。分组OAPI_QM；类型OAPI_QM_SALES_ISSUE_INSPECTION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0002。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "DisConfirm",
             serviceName = "e10.oapi.sales.issue.inspection.data.disapprove", description = "撤销审核销货出库检验单")
-    public E10OperationBusinessResponse<SalesIssueInspectionContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.issue.inspection.data.disapprove", request, SalesIssueInspectionContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<SalesIssueInspectionDisConfirmResponseData> disConfirm(SalesIssueInspectionDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核销货出库检验单。项目 DisConfirm_0002，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "DisConfirm",
+            serviceName = "e10.oapi.sales.issue.inspection.data.disapprove", description = "撤销审核销货出库检验单")
+    public E10OperationBusinessResponse<SalesIssueInspectionDisConfirmResponseData> disConfirm(List<SalesIssueInspectionDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.sales.issue.inspection.data.disapprove", "DisConfirm_0002", "data_keys",
+                SalesIssueInspectionDisConfirmRequest.class, requests, SalesIssueInspectionDisConfirmResponseData::from);
     }
 
     /** 删除销货出库检验单。分组OAPI_QM；类型OAPI_QM_SALES_ISSUE_INSPECTION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0002。
      */
     @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "Delete",
             serviceName = "e10.oapi.sales.issue.inspection.data.delete", description = "删除销货出库检验单")
-    public E10OperationBusinessResponse<SalesIssueInspectionContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.issue.inspection.data.delete", request, SalesIssueInspectionContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SalesIssueInspectionDeleteResponseData> delete(SalesIssueInspectionDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除销货出库检验单。项目 Delete_0002，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_QM", type = "OAPI_QM_SALES_ISSUE_INSPECTION", operation = "Delete",
+            serviceName = "e10.oapi.sales.issue.inspection.data.delete", description = "删除销货出库检验单")
+    public E10OperationBusinessResponse<SalesIssueInspectionDeleteResponseData> delete(List<SalesIssueInspectionDeleteRequest> requests) {
+        return executeExchange("e10.oapi.sales.issue.inspection.data.delete", "Delete_0002", "data_keys",
+                SalesIssueInspectionDeleteRequest.class, requests, SalesIssueInspectionDeleteResponseData::from);
     }
 
 }

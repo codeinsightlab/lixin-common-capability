@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_QUOTATION服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_QUOTATION")
@@ -18,30 +20,54 @@ public final class QuotationGateway extends E10Gateway {
     public QuotationGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 审核报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Confirm",
             serviceName = "e10.oapi.quotation.data.approve", description = "审核报价单")
-    public E10OperationBusinessResponse<QuotationContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.quotation.data.approve", request, QuotationContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<QuotationConfirmResponseData> confirm(QuotationConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核报价单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Confirm",
+            serviceName = "e10.oapi.quotation.data.approve", description = "审核报价单")
+    public E10OperationBusinessResponse<QuotationConfirmResponseData> confirm(List<QuotationConfirmRequest> requests) {
+        return executeExchange("e10.oapi.quotation.data.approve", "Confirm_0001", "data_keys",
+                QuotationConfirmRequest.class, requests, QuotationConfirmResponseData::from);
     }
 
     /** 撤销审核报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "DisConfirm",
             serviceName = "e10.oapi.quotation.data.disapprove", description = "撤销审核报价单")
-    public E10OperationBusinessResponse<QuotationContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.quotation.data.disapprove", request, QuotationContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<QuotationDisConfirmResponseData> disConfirm(QuotationDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核报价单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "DisConfirm",
+            serviceName = "e10.oapi.quotation.data.disapprove", description = "撤销审核报价单")
+    public E10OperationBusinessResponse<QuotationDisConfirmResponseData> disConfirm(List<QuotationDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.quotation.data.disapprove", "DisConfirm_0001", "data_keys",
+                QuotationDisConfirmRequest.class, requests, QuotationDisConfirmResponseData::from);
     }
 
     /** 删除报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Delete",
             serviceName = "e10.oapi.quotation.data.delete", description = "删除报价单")
-    public E10OperationBusinessResponse<QuotationContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.quotation.data.delete", request, QuotationContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<QuotationDeleteResponseData> delete(QuotationDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除报价单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Delete",
+            serviceName = "e10.oapi.quotation.data.delete", description = "删除报价单")
+    public E10OperationBusinessResponse<QuotationDeleteResponseData> delete(List<QuotationDeleteRequest> requests) {
+        return executeExchange("e10.oapi.quotation.data.delete", "Delete_0001", "data_keys",
+                QuotationDeleteRequest.class, requests, QuotationDeleteResponseData::from);
     }
 
     /** 查询报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作Query。
@@ -54,30 +80,54 @@ public final class QuotationGateway extends E10Gateway {
     }
 
     /** 读取报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Read",
             serviceName = "e10.oapi.quotation.details.data.read.get", description = "读取报价单")
-    public E10OperationBusinessResponse<QuotationContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.quotation.details.data.read.get", request, QuotationContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<QuotationReadResponseData> read(QuotationReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取报价单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Read",
+            serviceName = "e10.oapi.quotation.details.data.read.get", description = "读取报价单")
+    public E10OperationBusinessResponse<QuotationReadResponseData> read(List<QuotationReadRequest> requests) {
+        return executeExchange("e10.oapi.quotation.details.data.read.get", "Read_0001", "data_keys",
+                QuotationReadRequest.class, requests, QuotationReadResponseData::from);
     }
 
     /** 作废报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Void",
             serviceName = "e10.oapi.quotation.data.invalid", description = "作废报价单")
-    public E10OperationBusinessResponse<QuotationContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.quotation.data.invalid", request, QuotationContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<QuotationVoidResponseData> voidOperation(QuotationVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废报价单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Void",
+            serviceName = "e10.oapi.quotation.data.invalid", description = "作废报价单")
+    public E10OperationBusinessResponse<QuotationVoidResponseData> voidOperation(List<QuotationVoidRequest> requests) {
+        return executeExchange("e10.oapi.quotation.data.invalid", "Void_0001", "data_keys",
+                QuotationVoidRequest.class, requests, QuotationVoidResponseData::from);
     }
 
     /** 创建报价单。分组OAPI_SD；类型OAPI_SD_QUOTATION；操作Create。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Create_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Create",
             serviceName = "e10.oapi.quotation.data.create", description = "创建报价单")
-    public E10OperationBusinessResponse<QuotationContract.CreateResponseData> create(E10DataRequest request) {
-        return executeTypedData("e10.oapi.quotation.data.create", request, QuotationContract.CreateResponseData::from);
+    public E10OperationBusinessResponse<QuotationCreateResponseData> create(QuotationCreateRequest request) {
+        return create(Collections.singletonList(request));
+    }
+
+    /** 批量创建报价单。项目 Create_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_QUOTATION", operation = "Create",
+            serviceName = "e10.oapi.quotation.data.create", description = "创建报价单")
+    public E10OperationBusinessResponse<QuotationCreateResponseData> create(List<QuotationCreateRequest> requests) {
+        return executeExchange("e10.oapi.quotation.data.create", "Create_0001", "datas",
+                QuotationCreateRequest.class, requests, QuotationCreateResponseData::from);
     }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ar.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ar.*;
-import com.lixin.capability.digiwin.e10.contract.ar.*;
 
 /** OAPI_AR_RECEIVABLE_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC")
@@ -18,30 +20,54 @@ public final class ReceivableDocGateway extends E10Gateway {
     public ReceivableDocGateway(E10OapiClient client) { super(client, "OAPI_AR"); }
 
     /** 审核应收单。分组OAPI_AR；类型OAPI_AR_RECEIVABLE_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Confirm",
             serviceName = "e10.oapi.receivable.doc.data.approve", description = "审核应收单")
-    public E10OperationBusinessResponse<ReceivableDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.receivable.doc.data.approve", request, ReceivableDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ReceivableDocConfirmResponseData> confirm(ReceivableDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核应收单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.receivable.doc.data.approve", description = "审核应收单")
+    public E10OperationBusinessResponse<ReceivableDocConfirmResponseData> confirm(List<ReceivableDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.receivable.doc.data.approve", "Confirm_0001", "data_keys",
+                ReceivableDocConfirmRequest.class, requests, ReceivableDocConfirmResponseData::from);
     }
 
     /** 撤销审核应收单。分组OAPI_AR；类型OAPI_AR_RECEIVABLE_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.receivable.doc.data.disapprove", description = "撤销审核应收单")
-    public E10OperationBusinessResponse<ReceivableDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.receivable.doc.data.disapprove", request, ReceivableDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ReceivableDocDisConfirmResponseData> disConfirm(ReceivableDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核应收单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.receivable.doc.data.disapprove", description = "撤销审核应收单")
+    public E10OperationBusinessResponse<ReceivableDocDisConfirmResponseData> disConfirm(List<ReceivableDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.receivable.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                ReceivableDocDisConfirmRequest.class, requests, ReceivableDocDisConfirmResponseData::from);
     }
 
     /** 删除应收单。分组OAPI_AR；类型OAPI_AR_RECEIVABLE_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Delete",
             serviceName = "e10.oapi.receivable.doc.data.delete", description = "删除应收单")
-    public E10OperationBusinessResponse<ReceivableDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.receivable.doc.data.delete", request, ReceivableDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ReceivableDocDeleteResponseData> delete(ReceivableDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除应收单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Delete",
+            serviceName = "e10.oapi.receivable.doc.data.delete", description = "删除应收单")
+    public E10OperationBusinessResponse<ReceivableDocDeleteResponseData> delete(List<ReceivableDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.receivable.doc.data.delete", "Delete_0001", "data_keys",
+                ReceivableDocDeleteRequest.class, requests, ReceivableDocDeleteResponseData::from);
     }
 
     /** 查询应收单。分组OAPI_AR；类型OAPI_AR_RECEIVABLE_DOC；操作Query。
@@ -54,21 +80,37 @@ public final class ReceivableDocGateway extends E10Gateway {
     }
 
     /** 读取应收单。分组OAPI_AR；类型OAPI_AR_RECEIVABLE_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Read",
             serviceName = "e10.oapi.receivable.doc.details.data.read.get", description = "读取应收单")
-    public E10OperationBusinessResponse<ReceivableDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.receivable.doc.details.data.read.get", request, ReceivableDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ReceivableDocReadResponseData> read(ReceivableDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取应收单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Read",
+            serviceName = "e10.oapi.receivable.doc.details.data.read.get", description = "读取应收单")
+    public E10OperationBusinessResponse<ReceivableDocReadResponseData> read(List<ReceivableDocReadRequest> requests) {
+        return executeExchange("e10.oapi.receivable.doc.details.data.read.get", "Read_0001", "data_keys",
+                ReceivableDocReadRequest.class, requests, ReceivableDocReadResponseData::from);
     }
 
     /** 作废应收单。分组OAPI_AR；类型OAPI_AR_RECEIVABLE_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Void",
             serviceName = "e10.oapi.receivable.doc.data.invalid", description = "作废应收单")
-    public E10OperationBusinessResponse<ReceivableDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.receivable.doc.data.invalid", request, ReceivableDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ReceivableDocVoidResponseData> voidOperation(ReceivableDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废应收单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_AR", type = "OAPI_AR_RECEIVABLE_DOC", operation = "Void",
+            serviceName = "e10.oapi.receivable.doc.data.invalid", description = "作废应收单")
+    public E10OperationBusinessResponse<ReceivableDocVoidResponseData> voidOperation(List<ReceivableDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.receivable.doc.data.invalid", "Void_0001", "data_keys",
+                ReceivableDocVoidRequest.class, requests, ReceivableDocVoidResponseData::from);
     }
 
 }

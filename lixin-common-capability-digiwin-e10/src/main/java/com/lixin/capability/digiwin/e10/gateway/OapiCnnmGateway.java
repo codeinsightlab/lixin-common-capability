@@ -7,28 +7,19 @@ import com.lixin.capability.digiwin.e10.gateway.cnnm.*;
 
 /** OAPI_CNNM分组入口：先选择catalog服务类型，再调用其操作。 */
 public final class OapiCnnmGateway extends E10Gateway {
-    /** Catalog服务类型OAPI_CNNM_BANK_TRANSFER_DOC。 */
-    private final BankTransferDocGateway bankTransferDoc;
-    /** Catalog服务类型OAPI_CNNM_CASH_RECYCLING_DOC。 */
-    private final CashRecyclingDocGateway cashRecyclingDoc;
-    /** Catalog服务类型OAPI_CNNM_CP_DOC。 */
-    private final CpDocGateway cpDoc;
 
-    /** 复用调用方的Client，资源仍由调用方关闭。 */
+    /** 复用同一个Client的注册表，不预先创建业务Gateway。 */
     public OapiCnnmGateway(E10OapiClient client) {
         super(client, "OAPI_CNNM");
-        bankTransferDoc = new BankTransferDocGateway(client);
-        cashRecyclingDoc = new CashRecyclingDocGateway(client);
-        cpDoc = new CpDocGateway(client);
     }
 
     /** 选择OAPI_CNNM_BANK_TRANSFER_DOC，其下按catalog操作组织。 */
-    public BankTransferDocGateway bankTransferDoc() { return bankTransferDoc; }
+    public BankTransferDocGateway bankTransferDoc() { return gateway(BankTransferDocGateway.class); }
 
     /** 选择OAPI_CNNM_CASH_RECYCLING_DOC，其下按catalog操作组织。 */
-    public CashRecyclingDocGateway cashRecyclingDoc() { return cashRecyclingDoc; }
+    public CashRecyclingDocGateway cashRecyclingDoc() { return gateway(CashRecyclingDocGateway.class); }
 
     /** 选择OAPI_CNNM_CP_DOC，其下按catalog操作组织。 */
-    public CpDocGateway cpDoc() { return cpDoc; }
+    public CpDocGateway cpDoc() { return gateway(CpDocGateway.class); }
 
 }

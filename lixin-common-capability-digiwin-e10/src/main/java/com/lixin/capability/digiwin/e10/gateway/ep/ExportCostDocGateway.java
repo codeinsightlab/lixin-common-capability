@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.ep.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.ep.*;
-import com.lixin.capability.digiwin.e10.contract.ep.*;
 
 /** OAPI_EP_EXPORT_COST_DOC服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC")
@@ -27,48 +29,88 @@ public final class ExportCostDocGateway extends E10Gateway {
     }
 
     /** 读取出口费用单。分组OAPI_EP；类型OAPI_EP_EXPORT_COST_DOC；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Read",
             serviceName = "e10.oapi.export.cost.doc.details.data.read.get", description = "读取出口费用单")
-    public E10OperationBusinessResponse<ExportCostDocContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.cost.doc.details.data.read.get", request, ExportCostDocContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<ExportCostDocReadResponseData> read(ExportCostDocReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取出口费用单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Read",
+            serviceName = "e10.oapi.export.cost.doc.details.data.read.get", description = "读取出口费用单")
+    public E10OperationBusinessResponse<ExportCostDocReadResponseData> read(List<ExportCostDocReadRequest> requests) {
+        return executeExchange("e10.oapi.export.cost.doc.details.data.read.get", "Read_0001", "data_keys",
+                ExportCostDocReadRequest.class, requests, ExportCostDocReadResponseData::from);
     }
 
     /** 删除出口费用单。分组OAPI_EP；类型OAPI_EP_EXPORT_COST_DOC；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Delete",
             serviceName = "e10.oapi.export.cost.doc.data.delete", description = "删除出口费用单")
-    public E10OperationBusinessResponse<ExportCostDocContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.cost.doc.data.delete", request, ExportCostDocContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<ExportCostDocDeleteResponseData> delete(ExportCostDocDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除出口费用单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Delete",
+            serviceName = "e10.oapi.export.cost.doc.data.delete", description = "删除出口费用单")
+    public E10OperationBusinessResponse<ExportCostDocDeleteResponseData> delete(List<ExportCostDocDeleteRequest> requests) {
+        return executeExchange("e10.oapi.export.cost.doc.data.delete", "Delete_0001", "data_keys",
+                ExportCostDocDeleteRequest.class, requests, ExportCostDocDeleteResponseData::from);
     }
 
     /** 审核出口费用单。分组OAPI_EP；类型OAPI_EP_EXPORT_COST_DOC；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Confirm",
             serviceName = "e10.oapi.export.cost.doc.data.approve", description = "审核出口费用单")
-    public E10OperationBusinessResponse<ExportCostDocContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.cost.doc.data.approve", request, ExportCostDocContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<ExportCostDocConfirmResponseData> confirm(ExportCostDocConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核出口费用单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Confirm",
+            serviceName = "e10.oapi.export.cost.doc.data.approve", description = "审核出口费用单")
+    public E10OperationBusinessResponse<ExportCostDocConfirmResponseData> confirm(List<ExportCostDocConfirmRequest> requests) {
+        return executeExchange("e10.oapi.export.cost.doc.data.approve", "Confirm_0001", "data_keys",
+                ExportCostDocConfirmRequest.class, requests, ExportCostDocConfirmResponseData::from);
     }
 
     /** 撤销审核出口费用单。分组OAPI_EP；类型OAPI_EP_EXPORT_COST_DOC；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "DisConfirm",
             serviceName = "e10.oapi.export.cost.doc.data.disapprove", description = "撤销审核出口费用单")
-    public E10OperationBusinessResponse<ExportCostDocContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.cost.doc.data.disapprove", request, ExportCostDocContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<ExportCostDocDisConfirmResponseData> disConfirm(ExportCostDocDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核出口费用单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "DisConfirm",
+            serviceName = "e10.oapi.export.cost.doc.data.disapprove", description = "撤销审核出口费用单")
+    public E10OperationBusinessResponse<ExportCostDocDisConfirmResponseData> disConfirm(List<ExportCostDocDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.export.cost.doc.data.disapprove", "DisConfirm_0001", "data_keys",
+                ExportCostDocDisConfirmRequest.class, requests, ExportCostDocDisConfirmResponseData::from);
     }
 
     /** 作废出口费用单。分组OAPI_EP；类型OAPI_EP_EXPORT_COST_DOC；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Void",
             serviceName = "e10.oapi.export.cost.doc.data.invalid", description = "作废出口费用单")
-    public E10OperationBusinessResponse<ExportCostDocContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.export.cost.doc.data.invalid", request, ExportCostDocContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<ExportCostDocVoidResponseData> voidOperation(ExportCostDocVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废出口费用单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_EP", type = "OAPI_EP_EXPORT_COST_DOC", operation = "Void",
+            serviceName = "e10.oapi.export.cost.doc.data.invalid", description = "作废出口费用单")
+    public E10OperationBusinessResponse<ExportCostDocVoidResponseData> voidOperation(List<ExportCostDocVoidRequest> requests) {
+        return executeExchange("e10.oapi.export.cost.doc.data.invalid", "Void_0001", "data_keys",
+                ExportCostDocVoidRequest.class, requests, ExportCostDocVoidResponseData::from);
     }
 
 }

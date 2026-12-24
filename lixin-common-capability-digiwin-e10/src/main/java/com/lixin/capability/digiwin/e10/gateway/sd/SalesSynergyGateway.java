@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.sd.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.sd.*;
-import com.lixin.capability.digiwin.e10.contract.sd.*;
 
 /** OAPI_SD_SALES_SYNERGY服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY")
@@ -18,30 +20,54 @@ public final class SalesSynergyGateway extends E10Gateway {
     public SalesSynergyGateway(E10OapiClient client) { super(client, "OAPI_SD"); }
 
     /** 生效销售协同关系信息。分组OAPI_SD；类型OAPI_SD_SALES_SYNERGY；操作Available。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Available_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "Available",
             serviceName = "e10.oapi.sales.synergy.data.available", description = "生效销售协同关系信息")
-    public E10OperationBusinessResponse<SalesSynergyContract.AvailableResponseData> available(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.synergy.data.available", request, SalesSynergyContract.AvailableResponseData::from);
+    public E10OperationBusinessResponse<SalesSynergyAvailableResponseData> available(SalesSynergyAvailableRequest request) {
+        return available(Collections.singletonList(request));
+    }
+
+    /** 批量生效销售协同关系信息。项目 Available_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "Available",
+            serviceName = "e10.oapi.sales.synergy.data.available", description = "生效销售协同关系信息")
+    public E10OperationBusinessResponse<SalesSynergyAvailableResponseData> available(List<SalesSynergyAvailableRequest> requests) {
+        return executeExchange("e10.oapi.sales.synergy.data.available", "Available_0001", "data_keys",
+                SalesSynergyAvailableRequest.class, requests, SalesSynergyAvailableResponseData::from);
     }
 
     /** 失效销售协同关系信息。分组OAPI_SD；类型OAPI_SD_SALES_SYNERGY；操作UnAvailable。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 UnAvailable_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "UnAvailable",
             serviceName = "e10.oapi.sales.synergy.data.unavailable", description = "失效销售协同关系信息")
-    public E10OperationBusinessResponse<SalesSynergyContract.UnAvailableResponseData> unAvailable(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.synergy.data.unavailable", request, SalesSynergyContract.UnAvailableResponseData::from);
+    public E10OperationBusinessResponse<SalesSynergyUnAvailableResponseData> unAvailable(SalesSynergyUnAvailableRequest request) {
+        return unAvailable(Collections.singletonList(request));
+    }
+
+    /** 批量失效销售协同关系信息。项目 UnAvailable_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "UnAvailable",
+            serviceName = "e10.oapi.sales.synergy.data.unavailable", description = "失效销售协同关系信息")
+    public E10OperationBusinessResponse<SalesSynergyUnAvailableResponseData> unAvailable(List<SalesSynergyUnAvailableRequest> requests) {
+        return executeExchange("e10.oapi.sales.synergy.data.unavailable", "UnAvailable_0001", "data_keys",
+                SalesSynergyUnAvailableRequest.class, requests, SalesSynergyUnAvailableResponseData::from);
     }
 
     /** 删除销售协同关系信息。分组OAPI_SD；类型OAPI_SD_SALES_SYNERGY；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "Delete",
             serviceName = "e10.oapi.sales.synergy.data.delete", description = "删除销售协同关系信息")
-    public E10OperationBusinessResponse<SalesSynergyContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.synergy.data.delete", request, SalesSynergyContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<SalesSynergyDeleteResponseData> delete(SalesSynergyDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除销售协同关系信息。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "Delete",
+            serviceName = "e10.oapi.sales.synergy.data.delete", description = "删除销售协同关系信息")
+    public E10OperationBusinessResponse<SalesSynergyDeleteResponseData> delete(List<SalesSynergyDeleteRequest> requests) {
+        return executeExchange("e10.oapi.sales.synergy.data.delete", "Delete_0001", "data_keys",
+                SalesSynergyDeleteRequest.class, requests, SalesSynergyDeleteResponseData::from);
     }
 
     /** 查询销售协同关系信息。分组OAPI_SD；类型OAPI_SD_SALES_SYNERGY；操作Query。
@@ -54,12 +80,20 @@ public final class SalesSynergyGateway extends E10Gateway {
     }
 
     /** 读取销售协同关系信息。分组OAPI_SD；类型OAPI_SD_SALES_SYNERGY；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "Read",
             serviceName = "e10.oapi.sales.synergy.data.read.get", description = "读取销售协同关系信息")
-    public E10OperationBusinessResponse<SalesSynergyContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.sales.synergy.data.read.get", request, SalesSynergyContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<SalesSynergyReadResponseData> read(SalesSynergyReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取销售协同关系信息。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_SD", type = "OAPI_SD_SALES_SYNERGY", operation = "Read",
+            serviceName = "e10.oapi.sales.synergy.data.read.get", description = "读取销售协同关系信息")
+    public E10OperationBusinessResponse<SalesSynergyReadResponseData> read(List<SalesSynergyReadRequest> requests) {
+        return executeExchange("e10.oapi.sales.synergy.data.read.get", "Read_0001", "data_keys",
+                SalesSynergyReadRequest.class, requests, SalesSynergyReadResponseData::from);
     }
 
 }

@@ -7,12 +7,10 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM_LOT Query，依据DCXML全部列；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM_LOT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemLotQueryRow extends E10ObservedRecord {
-    /** 主键；外部字段item_lot_id。 */
-    @JsonProperty("item_lot_id") private final JsonNode itemLotId;
     /** 品号；外部字段item_no。 */
     @JsonProperty("item_no") private final JsonNode itemNo;
     /** 品名；外部字段item_name。 */
@@ -22,11 +20,11 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     /** 批号说明；外部字段lot_description。 */
     @JsonProperty("lot_description") private final JsonNode lotDescription;
     /** 允许出库日；外部字段allow_stock_out_date。 */
-    @JsonProperty("allow_stock_out_date") private final JsonNode allowStockOutDate;
+    @JsonProperty("allow_stock_out_date") private final String allowStockOutDate;
     /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
+    @JsonProperty("effective_date") private final String effectiveDate;
     /** 有效截止日；外部字段effective_deadline。 */
-    @JsonProperty("effective_deadline") private final JsonNode effectiveDeadline;
+    @JsonProperty("effective_deadline") private final String effectiveDeadline;
     /** 单据状态属性；外部字段approve_status。 */
     @JsonProperty("approve_status") private final JsonNode approveStatus;
     /** 特征码；外部字段item_feature_no。 */
@@ -34,13 +32,13 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     /** 规格；外部字段item_spec。 */
     @JsonProperty("item_spec") private final JsonNode itemSpec;
     /** 首次入库日；外部字段first_storage_date。 */
-    @JsonProperty("first_storage_date") private final JsonNode firstStorageDate;
+    @JsonProperty("first_storage_date") private final String firstStorageDate;
     /** 上次盘点日；外部字段last_counting_date。 */
-    @JsonProperty("last_counting_date") private final JsonNode lastCountingDate;
+    @JsonProperty("last_counting_date") private final String lastCountingDate;
     /** 最后出库日；外部字段last_stock_out_date。 */
-    @JsonProperty("last_stock_out_date") private final JsonNode lastStockOutDate;
+    @JsonProperty("last_stock_out_date") private final String lastStockOutDate;
     /** 最后入库日；外部字段last_stock_in_date。 */
-    @JsonProperty("last_stock_in_date") private final JsonNode lastStockInDate;
+    @JsonProperty("last_stock_in_date") private final String lastStockInDate;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final JsonNode remark;
     /** 图号；外部字段graph_no。 */
@@ -54,67 +52,63 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final JsonNode approverName;
     /** 审核日期；外部字段approve_date。 */
-    @JsonProperty("approve_date") private final JsonNode approveDate;
+    @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
     @JsonProperty("create_user_no") private final JsonNode createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final JsonNode createUserName;
     /** 创建日期；外部字段create_date。 */
-    @JsonProperty("create_date") private final JsonNode createDate;
+    @JsonProperty("create_date") private final String createDate;
     /** 修改人编号；外部字段modify_user_no。 */
     @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
     /** 修改日期；外部字段modify_date。 */
-    @JsonProperty("modify_date") private final JsonNode modifyDate;
+    @JsonProperty("modify_date") private final String modifyDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
     @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
-    @JsonProperty("last_modify_date") private final JsonNode lastModifyDate;
+    @JsonProperty("last_modify_date") private final String lastModifyDate;
 
     private ItemLotQueryRow(JsonNode node) {
         super(node);
-        itemLotId = value("item_lot_id");
         itemNo = value("item_no");
         itemName = value("item_name");
         lotNo = value("lot_no");
         lotDescription = value("lot_description");
-        allowStockOutDate = value("allow_stock_out_date");
-        effectiveDate = value("effective_date");
-        effectiveDeadline = value("effective_deadline");
+        allowStockOutDate = text("allow_stock_out_date");
+        effectiveDate = text("effective_date");
+        effectiveDeadline = text("effective_deadline");
         approveStatus = value("approve_status");
         itemFeatureNo = value("item_feature_no");
         itemSpec = value("item_spec");
-        firstStorageDate = value("first_storage_date");
-        lastCountingDate = value("last_counting_date");
-        lastStockOutDate = value("last_stock_out_date");
-        lastStockInDate = value("last_stock_in_date");
+        firstStorageDate = text("first_storage_date");
+        lastCountingDate = text("last_counting_date");
+        lastStockOutDate = text("last_stock_out_date");
+        lastStockInDate = text("last_stock_in_date");
         remark = value("remark");
         graphNo = value("graph_no");
         itemFeatureSpec = value("item_feature_spec");
         engineeringCode = value("engineering_code");
         approverNo = value("approver_no");
         approverName = value("approver_name");
-        approveDate = value("approve_date");
+        approveDate = text("approve_date");
         createUserNo = value("create_user_no");
         createUserName = value("create_user_name");
-        createDate = value("create_date");
+        createDate = text("create_date");
         modifyUserNo = value("modify_user_no");
         modifyUserName = value("modify_user_name");
-        modifyDate = value("modify_date");
+        modifyDate = text("modify_date");
         lastModifyUserNo = value("last_modify_user_no");
         lastModifyUserName = value("last_modify_user_name");
-        lastModifyDate = value("last_modify_date");
+        lastModifyDate = text("last_modify_date");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ItemLotQueryRow from(JsonNode node) { return new ItemLotQueryRow(node); }
-
-    /** 读取主键（item_lot_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemLotId() { return itemLotId.deepCopy(); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getItemNo() { return itemNo.deepCopy(); }
@@ -129,13 +123,13 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
 
     /** 读取允许出库日（allow_stock_out_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAllowStockOutDate() { return allowStockOutDate.deepCopy(); }
+    public String getAllowStockOutDate() { return allowStockOutDate; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
+    public String getEffectiveDate() { return effectiveDate; }
 
     /** 读取有效截止日（effective_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDeadline() { return effectiveDeadline.deepCopy(); }
+    public String getEffectiveDeadline() { return effectiveDeadline; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
@@ -147,16 +141,16 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
 
     /** 读取首次入库日（first_storage_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFirstStorageDate() { return firstStorageDate.deepCopy(); }
+    public String getFirstStorageDate() { return firstStorageDate; }
 
     /** 读取上次盘点日（last_counting_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastCountingDate() { return lastCountingDate.deepCopy(); }
+    public String getLastCountingDate() { return lastCountingDate; }
 
     /** 读取最后出库日（last_stock_out_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastStockOutDate() { return lastStockOutDate.deepCopy(); }
+    public String getLastStockOutDate() { return lastStockOutDate; }
 
     /** 读取最后入库日（last_stock_in_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastStockInDate() { return lastStockInDate.deepCopy(); }
+    public String getLastStockInDate() { return lastStockInDate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getRemark() { return remark.deepCopy(); }
@@ -177,7 +171,7 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     public JsonNode getApproverName() { return approverName.deepCopy(); }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDate() { return approveDate.deepCopy(); }
+    public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
@@ -186,7 +180,7 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateDate() { return createDate.deepCopy(); }
+    public String getCreateDate() { return createDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
@@ -195,7 +189,7 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyDate() { return modifyDate.deepCopy(); }
+    public String getModifyDate() { return modifyDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
     public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
@@ -204,6 +198,6 @@ public final class ItemLotQueryRow extends E10ObservedRecord {
     public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyDate() { return lastModifyDate.deepCopy(); }
+    public String getLastModifyDate() { return lastModifyDate; }
 
 }

@@ -8,8 +8,10 @@ import com.lixin.capability.digiwin.e10.gateway.E10OapiType;
 import com.lixin.capability.digiwin.e10.request.*;
 import com.lixin.capability.digiwin.e10.response.*;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.request.mo.*;
+import java.util.Collections;
+import java.util.List;
 import com.lixin.capability.digiwin.e10.response.mo.*;
-import com.lixin.capability.digiwin.e10.contract.mo.*;
 
 /** OAPI_MO_MATERIAL_SHIFT服务类型；内部校验HTTP/业务状态，不自动重试或编排业务流程。 */
 @E10OapiType(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT")
@@ -27,48 +29,88 @@ public final class MaterialShiftGateway extends E10Gateway {
     }
 
     /** 读取挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Read。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Read_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Read",
             serviceName = "e10.oapi.material.shift.details.data.read.get", description = "读取挪料单")
-    public E10OperationBusinessResponse<MaterialShiftContract.ReadResponseData> read(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.material.shift.details.data.read.get", request, MaterialShiftContract.ReadResponseData::from);
+    public E10OperationBusinessResponse<MaterialShiftReadResponseData> read(MaterialShiftReadRequest request) {
+        return read(Collections.singletonList(request));
+    }
+
+    /** 批量读取挪料单。项目 Read_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Read",
+            serviceName = "e10.oapi.material.shift.details.data.read.get", description = "读取挪料单")
+    public E10OperationBusinessResponse<MaterialShiftReadResponseData> read(List<MaterialShiftReadRequest> requests) {
+        return executeExchange("e10.oapi.material.shift.details.data.read.get", "Read_0001", "data_keys",
+                MaterialShiftReadRequest.class, requests, MaterialShiftReadResponseData::from);
     }
 
     /** 删除挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Delete。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Delete_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Delete",
             serviceName = "e10.oapi.material.shift.data.delete", description = "删除挪料单")
-    public E10OperationBusinessResponse<MaterialShiftContract.DeleteResponseData> delete(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.material.shift.data.delete", request, MaterialShiftContract.DeleteResponseData::from);
+    public E10OperationBusinessResponse<MaterialShiftDeleteResponseData> delete(MaterialShiftDeleteRequest request) {
+        return delete(Collections.singletonList(request));
+    }
+
+    /** 批量删除挪料单。项目 Delete_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Delete",
+            serviceName = "e10.oapi.material.shift.data.delete", description = "删除挪料单")
+    public E10OperationBusinessResponse<MaterialShiftDeleteResponseData> delete(List<MaterialShiftDeleteRequest> requests) {
+        return executeExchange("e10.oapi.material.shift.data.delete", "Delete_0001", "data_keys",
+                MaterialShiftDeleteRequest.class, requests, MaterialShiftDeleteResponseData::from);
     }
 
     /** 审核挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Confirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Confirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Confirm",
             serviceName = "e10.oapi.material.shift.data.approve", description = "审核挪料单")
-    public E10OperationBusinessResponse<MaterialShiftContract.ConfirmResponseData> confirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.material.shift.data.approve", request, MaterialShiftContract.ConfirmResponseData::from);
+    public E10OperationBusinessResponse<MaterialShiftConfirmResponseData> confirm(MaterialShiftConfirmRequest request) {
+        return confirm(Collections.singletonList(request));
+    }
+
+    /** 批量审核挪料单。项目 Confirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Confirm",
+            serviceName = "e10.oapi.material.shift.data.approve", description = "审核挪料单")
+    public E10OperationBusinessResponse<MaterialShiftConfirmResponseData> confirm(List<MaterialShiftConfirmRequest> requests) {
+        return executeExchange("e10.oapi.material.shift.data.approve", "Confirm_0001", "data_keys",
+                MaterialShiftConfirmRequest.class, requests, MaterialShiftConfirmResponseData::from);
     }
 
     /** 撤销审核挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作DisConfirm。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 DisConfirm_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "DisConfirm",
             serviceName = "e10.oapi.material.shift.data.disapprove", description = "撤销审核挪料单")
-    public E10OperationBusinessResponse<MaterialShiftContract.DisConfirmResponseData> disConfirm(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.material.shift.data.disapprove", request, MaterialShiftContract.DisConfirmResponseData::from);
+    public E10OperationBusinessResponse<MaterialShiftDisConfirmResponseData> disConfirm(MaterialShiftDisConfirmRequest request) {
+        return disConfirm(Collections.singletonList(request));
+    }
+
+    /** 批量撤销审核挪料单。项目 DisConfirm_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "DisConfirm",
+            serviceName = "e10.oapi.material.shift.data.disapprove", description = "撤销审核挪料单")
+    public E10OperationBusinessResponse<MaterialShiftDisConfirmResponseData> disConfirm(List<MaterialShiftDisConfirmRequest> requests) {
+        return executeExchange("e10.oapi.material.shift.data.disapprove", "DisConfirm_0001", "data_keys",
+                MaterialShiftDisConfirmRequest.class, requests, MaterialShiftDisConfirmResponseData::from);
     }
 
     /** 作废挪料单。分组OAPI_MO；类型OAPI_MO_MATERIAL_SHIFT；操作Void。
-     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。
+     * HTTP/业务失败抛E10Exception；正常返回成功数据；具体字段以DCXML默认项目为依据。 项目 Void_0001。
      */
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Void",
             serviceName = "e10.oapi.material.shift.data.invalid", description = "作废挪料单")
-    public E10OperationBusinessResponse<MaterialShiftContract.VoidResponseData> voidOperation(E10DataKeysRequest request) {
-        return executeTypedKeys("e10.oapi.material.shift.data.invalid", request, MaterialShiftContract.VoidResponseData::from);
+    public E10OperationBusinessResponse<MaterialShiftVoidResponseData> voidOperation(MaterialShiftVoidRequest request) {
+        return voidOperation(Collections.singletonList(request));
+    }
+
+    /** 批量作废挪料单。项目 Void_0001，按输入顺序发送一次；部分成功仍抛E10Exception。 */
+    @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_MATERIAL_SHIFT", operation = "Void",
+            serviceName = "e10.oapi.material.shift.data.invalid", description = "作废挪料单")
+    public E10OperationBusinessResponse<MaterialShiftVoidResponseData> voidOperation(List<MaterialShiftVoidRequest> requests) {
+        return executeExchange("e10.oapi.material.shift.data.invalid", "Void_0001", "data_keys",
+                MaterialShiftVoidRequest.class, requests, MaterialShiftVoidResponseData::from);
     }
 
 }
