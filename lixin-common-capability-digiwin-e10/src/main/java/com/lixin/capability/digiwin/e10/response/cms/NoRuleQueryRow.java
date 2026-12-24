@@ -7,99 +7,99 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_NO_RULE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_NO_RULE Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class NoRuleQueryRow extends E10ObservedRecord {
     /** 类别；外部字段no_category。 */
-    @JsonProperty("no_category") private final JsonNode noCategory;
+    @JsonProperty("no_category") private final String noCategory;
     /** 规则编号；外部字段no_rule_no。 */
-    @JsonProperty("no_rule_no") private final JsonNode noRuleNo;
+    @JsonProperty("no_rule_no") private final String noRuleNo;
     /** 规则说明；外部字段no_rule_name。 */
-    @JsonProperty("no_rule_name") private final JsonNode noRuleName;
+    @JsonProperty("no_rule_name") private final String noRuleName;
     /** 状态；外部字段approvestatus。 */
-    @JsonProperty("approvestatus") private final JsonNode approvestatus;
+    @JsonProperty("approvestatus") private final String approvestatus;
     /** 编号取值范围；外部字段only_rule。 */
-    @JsonProperty("only_rule") private final JsonNode onlyRule;
+    @JsonProperty("only_rule") private final String onlyRule;
     /** 前置码定义；外部字段prefix_definition。 */
-    @JsonProperty("prefix_definition") private final JsonNode prefixDefinition;
+    @JsonProperty("prefix_definition") private final String prefixDefinition;
     /** 前置码；外部字段number_prefix。 */
-    @JsonProperty("number_prefix") private final JsonNode numberPrefix;
+    @JsonProperty("number_prefix") private final String numberPrefix;
     /** 后置码定义；外部字段suffix_definition。 */
-    @JsonProperty("suffix_definition") private final JsonNode suffixDefinition;
+    @JsonProperty("suffix_definition") private final String suffixDefinition;
     /** 后置码；外部字段number_suffix。 */
-    @JsonProperty("number_suffix") private final JsonNode numberSuffix;
+    @JsonProperty("number_suffix") private final String numberSuffix;
     /** 编码方式；外部字段assign_method。 */
-    @JsonProperty("assign_method") private final JsonNode assignMethod;
+    @JsonProperty("assign_method") private final String assignMethod;
     /** 日期编码依据；外部字段date_choose。 */
-    @JsonProperty("date_choose") private final JsonNode dateChoose;
+    @JsonProperty("date_choose") private final String dateChoose;
     /** 起始编号；外部字段start_number。 */
     @JsonProperty("start_number") private final BigInteger startNumber;
     /** 分隔符；外部字段segment_separator。 */
-    @JsonProperty("segment_separator") private final JsonNode segmentSeparator;
+    @JsonProperty("segment_separator") private final String segmentSeparator;
     /** 编码总长；外部字段total_length。 */
     @JsonProperty("total_length") private final BigInteger totalLength;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 年度位数；外部字段year_digits。 */
-    @JsonProperty("year_digits") private final JsonNode yearDigits;
+    @JsonProperty("year_digits") private final String yearDigits;
     /** 流水号位数；外部字段number_length。 */
     @JsonProperty("number_length") private final BigInteger numberLength;
     /** 审核人编号；外部字段approver_user_no。 */
-    @JsonProperty("approver_user_no") private final JsonNode approverUserNo;
+    @JsonProperty("approver_user_no") private final String approverUserNo;
     /** 审核人姓名；外部字段approver_user_name。 */
-    @JsonProperty("approver_user_name") private final JsonNode approverUserName;
+    @JsonProperty("approver_user_name") private final String approverUserName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private NoRuleQueryRow(JsonNode node) {
         super(node);
-        noCategory = value("no_category");
-        noRuleNo = value("no_rule_no");
-        noRuleName = value("no_rule_name");
-        approvestatus = value("approvestatus");
-        onlyRule = value("only_rule");
-        prefixDefinition = value("prefix_definition");
-        numberPrefix = value("number_prefix");
-        suffixDefinition = value("suffix_definition");
-        numberSuffix = value("number_suffix");
-        assignMethod = value("assign_method");
-        dateChoose = value("date_choose");
+        noCategory = text("no_category");
+        noRuleNo = text("no_rule_no");
+        noRuleName = text("no_rule_name");
+        approvestatus = text("approvestatus");
+        onlyRule = text("only_rule");
+        prefixDefinition = text("prefix_definition");
+        numberPrefix = text("number_prefix");
+        suffixDefinition = text("suffix_definition");
+        numberSuffix = text("number_suffix");
+        assignMethod = text("assign_method");
+        dateChoose = text("date_choose");
         startNumber = integer("start_number");
-        segmentSeparator = value("segment_separator");
+        segmentSeparator = text("segment_separator");
         totalLength = integer("total_length");
-        remark = value("remark");
-        yearDigits = value("year_digits");
+        remark = text("remark");
+        yearDigits = text("year_digits");
         numberLength = integer("number_length");
-        approverUserNo = value("approver_user_no");
-        approverUserName = value("approver_user_name");
+        approverUserNo = text("approver_user_no");
+        approverUserName = text("approver_user_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -108,88 +108,88 @@ public final class NoRuleQueryRow extends E10ObservedRecord {
     public static NoRuleQueryRow from(JsonNode node) { return new NoRuleQueryRow(node); }
 
     /** 读取类别（no_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoCategory() { return noCategory.deepCopy(); }
+    public String getNoCategory() { return noCategory; }
 
     /** 读取规则编号（no_rule_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoRuleNo() { return noRuleNo.deepCopy(); }
+    public String getNoRuleNo() { return noRuleNo; }
 
     /** 读取规则说明（no_rule_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoRuleName() { return noRuleName.deepCopy(); }
+    public String getNoRuleName() { return noRuleName; }
 
     /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
+    public String getApprovestatus() { return approvestatus; }
 
     /** 读取编号取值范围（only_rule）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOnlyRule() { return onlyRule.deepCopy(); }
+    public String getOnlyRule() { return onlyRule; }
 
     /** 读取前置码定义（prefix_definition）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPrefixDefinition() { return prefixDefinition.deepCopy(); }
+    public String getPrefixDefinition() { return prefixDefinition; }
 
     /** 读取前置码（number_prefix）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNumberPrefix() { return numberPrefix.deepCopy(); }
+    public String getNumberPrefix() { return numberPrefix; }
 
     /** 读取后置码定义（suffix_definition）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSuffixDefinition() { return suffixDefinition.deepCopy(); }
+    public String getSuffixDefinition() { return suffixDefinition; }
 
     /** 读取后置码（number_suffix）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNumberSuffix() { return numberSuffix.deepCopy(); }
+    public String getNumberSuffix() { return numberSuffix; }
 
     /** 读取编码方式（assign_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssignMethod() { return assignMethod.deepCopy(); }
+    public String getAssignMethod() { return assignMethod; }
 
     /** 读取日期编码依据（date_choose）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDateChoose() { return dateChoose.deepCopy(); }
+    public String getDateChoose() { return dateChoose; }
 
     /** 读取起始编号（start_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getStartNumber() { return startNumber; }
 
     /** 读取分隔符（segment_separator）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSegmentSeparator() { return segmentSeparator.deepCopy(); }
+    public String getSegmentSeparator() { return segmentSeparator; }
 
     /** 读取编码总长（total_length）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTotalLength() { return totalLength; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取年度位数（year_digits）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getYearDigits() { return yearDigits.deepCopy(); }
+    public String getYearDigits() { return yearDigits; }
 
     /** 读取流水号位数（number_length）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNumberLength() { return numberLength; }
 
     /** 读取审核人编号（approver_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverUserNo() { return approverUserNo.deepCopy(); }
+    public String getApproverUserNo() { return approverUserNo; }
 
     /** 读取审核人姓名（approver_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverUserName() { return approverUserName.deepCopy(); }
+    public String getApproverUserName() { return approverUserName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

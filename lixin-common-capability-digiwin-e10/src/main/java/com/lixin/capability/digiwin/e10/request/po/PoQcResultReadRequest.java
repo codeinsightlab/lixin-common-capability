@@ -2,26 +2,25 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
-/** OAPI_PO_PO_QC_RESULT Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_PO_QC_RESULT Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoQcResultReadRequest {
-    /** 到货单单号；外部字段SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_Parent_DOC_NO。 */
-    @JsonProperty("SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_Parent_DOC_NO") private JsonNode sourceIdPurchaseArrivalPurchaseArrivalDParentDocNo;
-    /** 读取到货单单号（SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_Parent_DOC_NO）；null表示未提供。 */
-    public JsonNode getSourceIdPurchaseArrivalPurchaseArrivalDParentDocNo() { return sourceIdPurchaseArrivalPurchaseArrivalDParentDocNo == null ? null : sourceIdPurchaseArrivalPurchaseArrivalDParentDocNo.deepCopy(); }
-    /** 设置到货单单号（SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_Parent_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceIdPurchaseArrivalPurchaseArrivalDParentDocNo(JsonNode value) { sourceIdPurchaseArrivalPurchaseArrivalDParentDocNo = value == null ? null : value.deepCopy(); }
+    /** 到货单单号；外部字段purchase_arrival_doc_no。 */
+    @JsonProperty("purchase_arrival_doc_no") private String purchaseArrivalDocNo;
+    /** 读取到货单单号（purchase_arrival_doc_no）；null表示未提供。 */
+    public String getPurchaseArrivalDocNo() { return purchaseArrivalDocNo; }
+    /** 设置到货单单号（purchase_arrival_doc_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setPurchaseArrivalDocNo(String value) { purchaseArrivalDocNo = value; }
 
-    /** 到货单序号；外部字段SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_SequenceNumber。 */
-    @JsonProperty("SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_SequenceNumber") private BigInteger sourceIdPurchaseArrivalPurchaseArrivalDSequenceNumber;
-    /** 读取到货单序号（SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_SequenceNumber）；null表示未提供。 */
-    public BigInteger getSourceIdPurchaseArrivalPurchaseArrivalDSequenceNumber() { return sourceIdPurchaseArrivalPurchaseArrivalDSequenceNumber; }
-    /** 设置到货单序号（SOURCE_ID_PURCHASE_ARRIVAL_PURCHASE_ARRIVAL_D_SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceIdPurchaseArrivalPurchaseArrivalDSequenceNumber(BigInteger value) { sourceIdPurchaseArrivalPurchaseArrivalDSequenceNumber = value; }
+    /** 到货单序号；外部字段purchase_arrival_seq。 */
+    @JsonProperty("purchase_arrival_seq") private BigInteger purchaseArrivalSeq;
+    /** 读取到货单序号（purchase_arrival_seq）；null表示未提供。 */
+    public BigInteger getPurchaseArrivalSeq() { return purchaseArrivalSeq; }
+    /** 设置到货单序号（purchase_arrival_seq）；不做未获证实的类型转换或默认值填充。 */
+    public void setPurchaseArrivalSeq(BigInteger value) { purchaseArrivalSeq = value; }
 
 }

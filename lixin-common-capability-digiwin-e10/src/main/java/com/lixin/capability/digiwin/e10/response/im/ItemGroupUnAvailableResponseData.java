@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupUnAvailableResponseData extends E10ObservedRecord {
     /** 品号群组编号；外部字段item_group_no。 */
-    @JsonProperty("item_group_no") private final JsonNode itemGroupNo;
+    @JsonProperty("item_group_no") private final String itemGroupNo;
 
     private ItemGroupUnAvailableResponseData(JsonNode node) {
         super(node);
-        itemGroupNo = value("item_group_no");
+        itemGroupNo = text("item_group_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class ItemGroupUnAvailableResponseData extends E10ObservedRecord {
     public static ItemGroupUnAvailableResponseData from(JsonNode node) { return new ItemGroupUnAvailableResponseData(node); }
 
     /** 读取品号群组编号（item_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupNo() { return itemGroupNo.deepCopy(); }
+    public String getItemGroupNo() { return itemGroupNo; }
 
 }

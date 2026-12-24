@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_MO_MO_SPLIT Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_MO_MO_SPLIT Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoSplitReadRequest {
-    /** 工单单号；外部字段MO_ID_DOC_NO。 */
-    @JsonProperty("MO_ID_DOC_NO") private JsonNode moIdDocNo;
-    /** 读取工单单号（MO_ID_DOC_NO）；null表示未提供。 */
-    public JsonNode getMoIdDocNo() { return moIdDocNo == null ? null : moIdDocNo.deepCopy(); }
-    /** 设置工单单号（MO_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setMoIdDocNo(JsonNode value) { moIdDocNo = value == null ? null : value.deepCopy(); }
+    /** 工单单号；外部字段wo_no。 */
+    @JsonProperty("wo_no") private String woNo;
+    /** 读取工单单号（wo_no）；null表示未提供。 */
+    public String getWoNo() { return woNo; }
+    /** 设置工单单号（wo_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setWoNo(String value) { woNo = value; }
 
-    /** 拆分流水号；外部字段SPLIT_SEQ。 */
-    @JsonProperty("SPLIT_SEQ") private JsonNode splitSeq;
-    /** 读取拆分流水号（SPLIT_SEQ）；null表示未提供。 */
-    public JsonNode getSplitSeq() { return splitSeq == null ? null : splitSeq.deepCopy(); }
-    /** 设置拆分流水号（SPLIT_SEQ）；不做未获证实的类型转换或默认值填充。 */
-    public void setSplitSeq(JsonNode value) { splitSeq = value == null ? null : value.deepCopy(); }
+    /** 拆分流水号；外部字段split_seq。 */
+    @JsonProperty("split_seq") private String splitSeq;
+    /** 读取拆分流水号（split_seq）；null表示未提供。 */
+    public String getSplitSeq() { return splitSeq; }
+    /** 设置拆分流水号（split_seq）；不做未获证实的类型转换或默认值填充。 */
+    public void setSplitSeq(String value) { splitSeq = value; }
 
 }

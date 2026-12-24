@@ -12,49 +12,49 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class KitDistributionReadResponseData extends E10ObservedRecord {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 单据名称；外部字段doc_name。 */
-    @JsonProperty("doc_name") private final JsonNode docName;
+    @JsonProperty("doc_name") private final String docName;
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 销售中心名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 本次配送业务数量；外部字段this_time_distribute_business_qty。 */
     @JsonProperty("this_time_distribute_business_qty") private final BigDecimal thisTimeDistributeBusinessQty;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 限用转出仓库编号；外部字段limit_transfer_out_warehouse_no。 */
-    @JsonProperty("limit_transfer_out_warehouse_no") private final JsonNode limitTransferOutWarehouseNo;
+    @JsonProperty("limit_transfer_out_warehouse_no") private final String limitTransferOutWarehouseNo;
     /** 限用转出仓库名称；外部字段limit_transfer_out_warehouse_name。 */
-    @JsonProperty("limit_transfer_out_warehouse_name") private final JsonNode limitTransferOutWarehouseName;
+    @JsonProperty("limit_transfer_out_warehouse_name") private final String limitTransferOutWarehouseName;
     /** 部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
+    @JsonProperty("department_no") private final String departmentNo;
     /** 部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
+    @JsonProperty("department_name") private final String departmentName;
     /** 员工编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
     /** 员工姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
+    @JsonProperty("employee_name") private final String employeeName;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位说明；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 零组件接收仓库编号；外部字段component_receive_warehouse_no。 */
-    @JsonProperty("component_receive_warehouse_no") private final JsonNode componentReceiveWarehouseNo;
+    @JsonProperty("component_receive_warehouse_no") private final String componentReceiveWarehouseNo;
     /** 零组件接收仓库名称；外部字段component_receive_warehouse_name。 */
-    @JsonProperty("component_receive_warehouse_name") private final JsonNode componentReceiveWarehouseName;
+    @JsonProperty("component_receive_warehouse_name") private final String componentReceiveWarehouseName;
     /** 交易日期；外部字段trade_date。 */
     @JsonProperty("trade_date") private final String tradeDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -70,45 +70,45 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 修改人.登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 修改人.用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 零组件配送单单身；外部字段kit_distribution_detail。 */
@@ -116,28 +116,28 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
 
     private KitDistributionReadResponseData(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        docName = value("doc_name");
-        docTypeNo = value("doc_type_no");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        docName = text("doc_name");
+        docTypeNo = text("doc_type_no");
         docNo = text("doc_no");
-        omRegionId = value("om_region_id");
-        salesCenterName = value("sales_center_name");
-        remark = value("remark");
+        omRegionId = text("om_region_id");
+        salesCenterName = text("sales_center_name");
+        remark = text("remark");
         thisTimeDistributeBusinessQty = exchangeDecimal("this_time_distribute_business_qty");
         docDate = text("doc_date");
-        limitTransferOutWarehouseNo = value("limit_transfer_out_warehouse_no");
-        limitTransferOutWarehouseName = value("limit_transfer_out_warehouse_name");
-        departmentNo = value("department_no");
-        departmentName = value("department_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        componentReceiveWarehouseNo = value("component_receive_warehouse_no");
-        componentReceiveWarehouseName = value("component_receive_warehouse_name");
+        limitTransferOutWarehouseNo = text("limit_transfer_out_warehouse_no");
+        limitTransferOutWarehouseName = text("limit_transfer_out_warehouse_name");
+        departmentNo = text("department_no");
+        departmentName = text("department_name");
+        employeeNo = text("employee_no");
+        employeeName = text("employee_name");
+        projectNo = text("project_no");
+        projectName = text("project_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
+        componentReceiveWarehouseNo = text("component_receive_warehouse_no");
+        componentReceiveWarehouseName = text("component_receive_warehouse_name");
         tradeDate = text("trade_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -145,26 +145,26 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        sourceTypeKey = value("source_type_key");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        sourceTypeKey = text("source_type_key");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         kitDistributionDetail = records("kit_distribution_detail", KitDistributionReadResponseDataKitDistributionD::from);
     }
@@ -174,28 +174,28 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
     public static KitDistributionReadResponseData from(JsonNode node) { return new KitDistributionReadResponseData(node); }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取单据名称（doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocName() { return docName.deepCopy(); }
+    public String getDocName() { return docName; }
 
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocNo() { return docNo; }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取销售中心名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取本次配送业务数量（this_time_distribute_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getThisTimeDistributeBusinessQty() { return thisTimeDistributeBusinessQty; }
@@ -204,40 +204,40 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
     public String getDocDate() { return docDate; }
 
     /** 读取限用转出仓库编号（limit_transfer_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitTransferOutWarehouseNo() { return limitTransferOutWarehouseNo.deepCopy(); }
+    public String getLimitTransferOutWarehouseNo() { return limitTransferOutWarehouseNo; }
 
     /** 读取限用转出仓库名称（limit_transfer_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitTransferOutWarehouseName() { return limitTransferOutWarehouseName.deepCopy(); }
+    public String getLimitTransferOutWarehouseName() { return limitTransferOutWarehouseName; }
 
     /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
 
     /** 读取部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
+    public String getDepartmentName() { return departmentName; }
 
     /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
     /** 读取员工姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位说明（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取零组件接收仓库编号（component_receive_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentReceiveWarehouseNo() { return componentReceiveWarehouseNo.deepCopy(); }
+    public String getComponentReceiveWarehouseNo() { return componentReceiveWarehouseNo; }
 
     /** 读取零组件接收仓库名称（component_receive_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentReceiveWarehouseName() { return componentReceiveWarehouseName.deepCopy(); }
+    public String getComponentReceiveWarehouseName() { return componentReceiveWarehouseName; }
 
     /** 读取交易日期（trade_date）；缺失/null和未知字段可由getSource区分。 */
     public String getTradeDate() { return tradeDate; }
@@ -261,22 +261,22 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -285,40 +285,40 @@ public final class KitDistributionReadResponseData extends E10ObservedRecord {
     public String getUdf042() { return udf042; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取修改人.登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取修改人.用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

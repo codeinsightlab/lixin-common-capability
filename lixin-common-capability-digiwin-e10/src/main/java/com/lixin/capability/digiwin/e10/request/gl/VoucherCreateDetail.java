@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.gl;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -15,25 +14,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class VoucherCreateDetail {
     /** 摘要；外部字段summary。 */
-    @JsonProperty("summary") private JsonNode summary;
+    @JsonProperty("summary") private String summary;
     /** 读取摘要（summary）；null表示未提供。 */
-    public JsonNode getSummary() { return summary == null ? null : summary.deepCopy(); }
+    public String getSummary() { return summary; }
     /** 设置摘要（summary）；不做未获证实的类型转换或默认值填充。 */
-    public void setSummary(JsonNode value) { summary = value == null ? null : value.deepCopy(); }
+    public void setSummary(String value) { summary = value; }
 
     /** 科目编号；外部字段account_no。 */
-    @JsonProperty("account_no") private JsonNode accountNo;
+    @JsonProperty("account_no") private String accountNo;
     /** 读取科目编号（account_no）；null表示未提供。 */
-    public JsonNode getAccountNo() { return accountNo == null ? null : accountNo.deepCopy(); }
+    public String getAccountNo() { return accountNo; }
     /** 设置科目编号（account_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAccountNo(JsonNode value) { accountNo = value == null ? null : value.deepCopy(); }
+    public void setAccountNo(String value) { accountNo = value; }
 
     /** 交易货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取交易货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置交易货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private BigDecimal exchangeRate;
@@ -71,11 +70,11 @@ public final class VoucherCreateDetail {
     public void setDepartmentNo(String value) { departmentNo = value; }
 
     /** 人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private JsonNode employeeNo;
+    @JsonProperty("employee_no") private String employeeNo;
     /** 读取人员编号（employee_no）；null表示未提供。 */
-    public JsonNode getEmployeeNo() { return employeeNo == null ? null : employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
     /** 设置人员编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmployeeNo(JsonNode value) { employeeNo = value == null ? null : value.deepCopy(); }
+    public void setEmployeeNo(String value) { employeeNo = value; }
 
     /** 客户编号；外部字段customer_no。 */
     @JsonProperty("customer_no") private String customerNo;
@@ -85,25 +84,25 @@ public final class VoucherCreateDetail {
     public void setCustomerNo(String value) { customerNo = value; }
 
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private JsonNode supplierNo;
+    @JsonProperty("supplier_no") private String supplierNo;
     /** 读取供应商编号（supplier_no）；null表示未提供。 */
-    public JsonNode getSupplierNo() { return supplierNo == null ? null : supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
     /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierNo(JsonNode value) { supplierNo = value == null ? null : value.deepCopy(); }
+    public void setSupplierNo(String value) { supplierNo = value; }
 
     /** 采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private JsonNode supplyCenterNo;
+    @JsonProperty("supply_center_no") private String supplyCenterNo;
     /** 读取采购域编号（supply_center_no）；null表示未提供。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo == null ? null : supplyCenterNo.deepCopy(); }
+    public String getSupplyCenterNo() { return supplyCenterNo; }
     /** 设置采购域编号（supply_center_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplyCenterNo(JsonNode value) { supplyCenterNo = value == null ? null : value.deepCopy(); }
+    public void setSupplyCenterNo(String value) { supplyCenterNo = value; }
 
     /** 工厂编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private JsonNode plantNo;
+    @JsonProperty("plant_no") private String plantNo;
     /** 读取工厂编号（plant_no）；null表示未提供。 */
-    public JsonNode getPlantNo() { return plantNo == null ? null : plantNo.deepCopy(); }
+    public String getPlantNo() { return plantNo; }
     /** 设置工厂编号（plant_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlantNo(JsonNode value) { plantNo = value == null ? null : value.deepCopy(); }
+    public void setPlantNo(String value) { plantNo = value; }
 
     /** 项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private String projectNo;
@@ -113,25 +112,25 @@ public final class VoucherCreateDetail {
     public void setProjectNo(String value) { projectNo = value; }
 
     /** 自定义辅助核算项目1编号；外部字段user_defined_auxiliary_item1_no。 */
-    @JsonProperty("user_defined_auxiliary_item1_no") private JsonNode userDefinedAuxiliaryItem1No;
+    @JsonProperty("user_defined_auxiliary_item1_no") private String userDefinedAuxiliaryItem1No;
     /** 读取自定义辅助核算项目1编号（user_defined_auxiliary_item1_no）；null表示未提供。 */
-    public JsonNode getUserDefinedAuxiliaryItem1No() { return userDefinedAuxiliaryItem1No == null ? null : userDefinedAuxiliaryItem1No.deepCopy(); }
+    public String getUserDefinedAuxiliaryItem1No() { return userDefinedAuxiliaryItem1No; }
     /** 设置自定义辅助核算项目1编号（user_defined_auxiliary_item1_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUserDefinedAuxiliaryItem1No(JsonNode value) { userDefinedAuxiliaryItem1No = value == null ? null : value.deepCopy(); }
+    public void setUserDefinedAuxiliaryItem1No(String value) { userDefinedAuxiliaryItem1No = value; }
 
     /** 自定义辅助核算项目2编号；外部字段user_defined_auxiliary_item2_no。 */
-    @JsonProperty("user_defined_auxiliary_item2_no") private JsonNode userDefinedAuxiliaryItem2No;
+    @JsonProperty("user_defined_auxiliary_item2_no") private String userDefinedAuxiliaryItem2No;
     /** 读取自定义辅助核算项目2编号（user_defined_auxiliary_item2_no）；null表示未提供。 */
-    public JsonNode getUserDefinedAuxiliaryItem2No() { return userDefinedAuxiliaryItem2No == null ? null : userDefinedAuxiliaryItem2No.deepCopy(); }
+    public String getUserDefinedAuxiliaryItem2No() { return userDefinedAuxiliaryItem2No; }
     /** 设置自定义辅助核算项目2编号（user_defined_auxiliary_item2_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUserDefinedAuxiliaryItem2No(JsonNode value) { userDefinedAuxiliaryItem2No = value == null ? null : value.deepCopy(); }
+    public void setUserDefinedAuxiliaryItem2No(String value) { userDefinedAuxiliaryItem2No = value; }
 
     /** 销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private JsonNode salesCenterNo;
+    @JsonProperty("sales_center_no") private String salesCenterNo;
     /** 读取销售域编号（sales_center_no）；null表示未提供。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo == null ? null : salesCenterNo.deepCopy(); }
+    public String getSalesCenterNo() { return salesCenterNo; }
     /** 设置销售域编号（sales_center_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesCenterNo(JsonNode value) { salesCenterNo = value == null ? null : value.deepCopy(); }
+    public void setSalesCenterNo(String value) { salesCenterNo = value; }
 
     /** 凭证子单身；外部字段voucher_sub_detail。 */
     @JsonProperty("voucher_sub_detail") private List<VoucherCreateRequestVoucherDVoucherSd> voucherSubDetail;

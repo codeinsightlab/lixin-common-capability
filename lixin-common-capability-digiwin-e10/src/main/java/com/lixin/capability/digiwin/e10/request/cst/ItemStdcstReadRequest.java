@@ -2,46 +2,45 @@
 package com.lixin.capability.digiwin.e10.request.cst;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CST_ITEM_STDCST Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CST_ITEM_STDCST Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemStdcstReadRequest {
-    /** 标准成本群组营运公司编号；外部字段STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE。 */
-    @JsonProperty("STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE") private JsonNode stdcstGroupIdOwnerOrgCompanyCompanyCode;
-    /** 读取标准成本群组营运公司编号（STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
-    public JsonNode getStdcstGroupIdOwnerOrgCompanyCompanyCode() { return stdcstGroupIdOwnerOrgCompanyCompanyCode == null ? null : stdcstGroupIdOwnerOrgCompanyCompanyCode.deepCopy(); }
-    /** 设置标准成本群组营运公司编号（STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setStdcstGroupIdOwnerOrgCompanyCompanyCode(JsonNode value) { stdcstGroupIdOwnerOrgCompanyCompanyCode = value == null ? null : value.deepCopy(); }
+    /** 标准成本群组营运公司编号；外部字段standard_cost_group_om_company_id。 */
+    @JsonProperty("standard_cost_group_om_company_id") private String standardCostGroupOmCompanyId;
+    /** 读取标准成本群组营运公司编号（standard_cost_group_om_company_id）；null表示未提供。 */
+    public String getStandardCostGroupOmCompanyId() { return standardCostGroupOmCompanyId; }
+    /** 设置标准成本群组营运公司编号（standard_cost_group_om_company_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setStandardCostGroupOmCompanyId(String value) { standardCostGroupOmCompanyId = value; }
 
-    /** 标准成本群组编号；外部字段STDCST_GROUP_ID_STDCST_GROUP_CODE。 */
-    @JsonProperty("STDCST_GROUP_ID_STDCST_GROUP_CODE") private JsonNode stdcstGroupIdStdcstGroupCode;
-    /** 读取标准成本群组编号（STDCST_GROUP_ID_STDCST_GROUP_CODE）；null表示未提供。 */
-    public JsonNode getStdcstGroupIdStdcstGroupCode() { return stdcstGroupIdStdcstGroupCode == null ? null : stdcstGroupIdStdcstGroupCode.deepCopy(); }
-    /** 设置标准成本群组编号（STDCST_GROUP_ID_STDCST_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setStdcstGroupIdStdcstGroupCode(JsonNode value) { stdcstGroupIdStdcstGroupCode = value == null ? null : value.deepCopy(); }
+    /** 标准成本群组编号；外部字段standard_cost_group_no。 */
+    @JsonProperty("standard_cost_group_no") private String standardCostGroupNo;
+    /** 读取标准成本群组编号（standard_cost_group_no）；null表示未提供。 */
+    public String getStandardCostGroupNo() { return standardCostGroupNo; }
+    /** 设置标准成本群组编号（standard_cost_group_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setStandardCostGroupNo(String value) { standardCostGroupNo = value; }
 
-    /** 营运据点编号；外部字段PLANT_ID_PLANT_CODE。 */
-    @JsonProperty("PLANT_ID_PLANT_CODE") private JsonNode plantIdPlantCode;
-    /** 读取营运据点编号（PLANT_ID_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getPlantIdPlantCode() { return plantIdPlantCode == null ? null : plantIdPlantCode.deepCopy(); }
-    /** 设置营运据点编号（PLANT_ID_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlantIdPlantCode(JsonNode value) { plantIdPlantCode = value == null ? null : value.deepCopy(); }
+    /** 营运据点编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取营运据点编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
-    @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-    /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
-    public JsonNode getItemIdItemCode() { return itemIdItemCode == null ? null : itemIdItemCode.deepCopy(); }
-    /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemIdItemCode(JsonNode value) { itemIdItemCode = value == null ? null : value.deepCopy(); }
+    /** 品号；外部字段item_no。 */
+    @JsonProperty("item_no") private String itemNo;
+    /** 读取品号（item_no）；null表示未提供。 */
+    public String getItemNo() { return itemNo; }
+    /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setItemNo(String value) { itemNo = value; }
 
-    /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
-    @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-    /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
-    public JsonNode getItemFeatureIdItemFeatureCode() { return itemFeatureIdItemFeatureCode == null ? null : itemFeatureIdItemFeatureCode.deepCopy(); }
-    /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = value == null ? null : value.deepCopy(); }
+    /** 特征码；外部字段item_feature_no。 */
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
+    /** 读取特征码（item_feature_no）；null表示未提供。 */
+    public String getItemFeatureNo() { return itemFeatureNo; }
+    /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
 }

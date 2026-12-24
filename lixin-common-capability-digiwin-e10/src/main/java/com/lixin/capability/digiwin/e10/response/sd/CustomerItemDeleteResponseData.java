@@ -10,23 +10,23 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerItemDeleteResponseData extends E10ObservedRecord {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private final String customerItemNo;
 
     private CustomerItemDeleteResponseData(JsonNode node) {
         super(node);
-        omRegionId = value("om_region_id");
-        customerNo = value("customer_no");
-        itemNo = value("item_no");
-        itemFeatureNo = value("item_feature_no");
-        customerItemNo = value("customer_item_no");
+        omRegionId = text("om_region_id");
+        customerNo = text("customer_no");
+        itemNo = text("item_no");
+        itemFeatureNo = text("item_feature_no");
+        customerItemNo = text("customer_item_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -34,18 +34,18 @@ public final class CustomerItemDeleteResponseData extends E10ObservedRecord {
     public static CustomerItemDeleteResponseData from(JsonNode node) { return new CustomerItemDeleteResponseData(node); }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
 
 }

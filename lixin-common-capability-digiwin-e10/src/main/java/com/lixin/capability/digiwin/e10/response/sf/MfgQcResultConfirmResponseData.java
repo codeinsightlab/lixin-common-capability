@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MfgQcResultConfirmResponseData extends E10ObservedRecord {
     /** 工单单号；外部字段wo_no。 */
-    @JsonProperty("wo_no") private final JsonNode woNo;
+    @JsonProperty("wo_no") private final String woNo;
     /** 工单工艺工序；外部字段operation_seq。 */
-    @JsonProperty("operation_seq") private final JsonNode operationSeq;
+    @JsonProperty("operation_seq") private final String operationSeq;
 
     private MfgQcResultConfirmResponseData(JsonNode node) {
         super(node);
-        woNo = value("wo_no");
-        operationSeq = value("operation_seq");
+        woNo = text("wo_no");
+        operationSeq = text("operation_seq");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class MfgQcResultConfirmResponseData extends E10ObservedRecord {
     public static MfgQcResultConfirmResponseData from(JsonNode node) { return new MfgQcResultConfirmResponseData(node); }
 
     /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoNo() { return woNo.deepCopy(); }
+    public String getWoNo() { return woNo; }
 
     /** 读取工单工艺工序（operation_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationSeq() { return operationSeq.deepCopy(); }
+    public String getOperationSeq() { return operationSeq; }
 
 }

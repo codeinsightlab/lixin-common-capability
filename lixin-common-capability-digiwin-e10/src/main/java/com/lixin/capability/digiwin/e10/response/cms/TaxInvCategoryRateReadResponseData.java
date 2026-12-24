@@ -13,51 +13,51 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord {
     /** 组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 税务发票种类编号；外部字段tax_invoice_category_no。 */
-    @JsonProperty("tax_invoice_category_no") private final JsonNode taxInvoiceCategoryNo;
+    @JsonProperty("tax_invoice_category_no") private final String taxInvoiceCategoryNo;
     /** 税务发票种类名称；外部字段tax_invoice_category_name。 */
-    @JsonProperty("tax_invoice_category_name") private final JsonNode taxInvoiceCategoryName;
+    @JsonProperty("tax_invoice_category_name") private final String taxInvoiceCategoryName;
     /** 统一税种税率标识；外部字段is_uniform_tax_type_and_tax_rate。 */
-    @JsonProperty("is_uniform_tax_type_and_tax_rate") private final JsonNode isUniformTaxTypeAndTaxRate;
+    @JsonProperty("is_uniform_tax_type_and_tax_rate") private final String isUniformTaxTypeAndTaxRate;
     /** 限额控制；外部字段ceiling_control。 */
-    @JsonProperty("ceiling_control") private final JsonNode ceilingControl;
+    @JsonProperty("ceiling_control") private final String ceilingControl;
     /** 限额额度；外部字段ceiling_amount。 */
     @JsonProperty("ceiling_amount") private final BigDecimal ceilingAmount;
     /** 行数控制；外部字段line_control。 */
-    @JsonProperty("line_control") private final JsonNode lineControl;
+    @JsonProperty("line_control") private final String lineControl;
     /** 税务发票行数；外部字段tax_invoice_line。 */
     @JsonProperty("tax_invoice_line") private final BigInteger taxInvoiceLine;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -73,17 +73,17 @@ public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord 
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -93,29 +93,29 @@ public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord 
 
     private TaxInvCategoryRateReadResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        taxInvoiceCategoryNo = value("tax_invoice_category_no");
-        taxInvoiceCategoryName = value("tax_invoice_category_name");
-        isUniformTaxTypeAndTaxRate = value("is_uniform_tax_type_and_tax_rate");
-        ceilingControl = value("ceiling_control");
+        sourceTypeKey = text("source_type_key");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        taxInvoiceCategoryNo = text("tax_invoice_category_no");
+        taxInvoiceCategoryName = text("tax_invoice_category_name");
+        isUniformTaxTypeAndTaxRate = text("is_uniform_tax_type_and_tax_rate");
+        ceilingControl = text("ceiling_control");
         ceilingAmount = exchangeDecimal("ceiling_amount");
-        lineControl = value("line_control");
+        lineControl = text("line_control");
         taxInvoiceLine = exchangeInteger("tax_invoice_line");
         remark = text("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -123,12 +123,12 @@ public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord 
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         taxInvoiceCategoryTaxRateData = records("tax_invoice_category_tax_rate_data", TaxInvCategoryRateReadResponseDataTaxInvCategoryRateD::from);
@@ -139,31 +139,31 @@ public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord 
     public static TaxInvCategoryRateReadResponseData from(JsonNode node) { return new TaxInvCategoryRateReadResponseData(node); }
 
     /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取税务发票种类编号（tax_invoice_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo.deepCopy(); }
+    public String getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo; }
 
     /** 读取税务发票种类名称（tax_invoice_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryName() { return taxInvoiceCategoryName.deepCopy(); }
+    public String getTaxInvoiceCategoryName() { return taxInvoiceCategoryName; }
 
     /** 读取统一税种税率标识（is_uniform_tax_type_and_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsUniformTaxTypeAndTaxRate() { return isUniformTaxTypeAndTaxRate.deepCopy(); }
+    public String getIsUniformTaxTypeAndTaxRate() { return isUniformTaxTypeAndTaxRate; }
 
     /** 读取限额控制（ceiling_control）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCeilingControl() { return ceilingControl.deepCopy(); }
+    public String getCeilingControl() { return ceilingControl; }
 
     /** 读取限额额度（ceiling_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getCeilingAmount() { return ceilingAmount; }
 
     /** 读取行数控制（line_control）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLineControl() { return lineControl.deepCopy(); }
+    public String getLineControl() { return lineControl; }
 
     /** 读取税务发票行数（tax_invoice_line）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getTaxInvoiceLine() { return taxInvoiceLine; }
@@ -172,40 +172,40 @@ public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord 
     public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -229,22 +229,22 @@ public final class TaxInvCategoryRateReadResponseData extends E10ObservedRecord 
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

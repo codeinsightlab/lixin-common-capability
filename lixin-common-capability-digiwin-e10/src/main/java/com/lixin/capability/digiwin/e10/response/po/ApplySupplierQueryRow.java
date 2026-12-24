@@ -7,90 +7,90 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_APPLY_SUPPLIER Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_APPLY_SUPPLIER Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ApplySupplierQueryRow extends E10ObservedRecord {
     /** 申请说明；外部字段application_illustrate。 */
-    @JsonProperty("application_illustrate") private final JsonNode applicationIllustrate;
+    @JsonProperty("application_illustrate") private final String applicationIllustrate;
     /** 申请类型；外部字段application_type。 */
-    @JsonProperty("application_type") private final JsonNode applicationType;
+    @JsonProperty("application_type") private final String applicationType;
     /** 审核；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 供应商群组编号；外部字段supplier_group_no。 */
-    @JsonProperty("supplier_group_no") private final JsonNode supplierGroupNo;
+    @JsonProperty("supplier_group_no") private final String supplierGroupNo;
     /** 供应商群组名称；外部字段supplier_group_name。 */
-    @JsonProperty("supplier_group_name") private final JsonNode supplierGroupName;
+    @JsonProperty("supplier_group_name") private final String supplierGroupName;
     /** 变更日期；外部字段change_date。 */
     @JsonProperty("change_date") private final String changeDate;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 单据类型；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 供应商状态；外部字段supplier_status。 */
-    @JsonProperty("supplier_status") private final JsonNode supplierStatus;
+    @JsonProperty("supplier_status") private final String supplierStatus;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
+    @JsonProperty("supplier_full_name") private final String supplierFullName;
     /** 供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private ApplySupplierQueryRow(JsonNode node) {
         super(node);
-        applicationIllustrate = value("application_illustrate");
-        applicationType = value("application_type");
-        approveStatus = value("approve_status");
-        supplierGroupNo = value("supplier_group_no");
-        supplierGroupName = value("supplier_group_name");
+        applicationIllustrate = text("application_illustrate");
+        applicationType = text("application_type");
+        approveStatus = text("approve_status");
+        supplierGroupNo = text("supplier_group_no");
+        supplierGroupName = text("supplier_group_name");
         changeDate = text("change_date");
         docDate = text("doc_date");
-        docTypeName = value("doc_type_name");
-        docNo = value("doc_no");
-        supplierStatus = value("supplier_status");
-        supplierNo = value("supplier_no");
-        supplierFullName = value("supplier_full_name");
-        supplierName = value("supplier_name");
-        docTypeNo = value("doc_type_no");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        docTypeName = text("doc_type_name");
+        docNo = text("doc_no");
+        supplierStatus = text("supplier_status");
+        supplierNo = text("supplier_no");
+        supplierFullName = text("supplier_full_name");
+        supplierName = text("supplier_name");
+        docTypeNo = text("doc_type_no");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -99,19 +99,19 @@ public final class ApplySupplierQueryRow extends E10ObservedRecord {
     public static ApplySupplierQueryRow from(JsonNode node) { return new ApplySupplierQueryRow(node); }
 
     /** 读取申请说明（application_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationIllustrate() { return applicationIllustrate.deepCopy(); }
+    public String getApplicationIllustrate() { return applicationIllustrate; }
 
     /** 读取申请类型（application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationType() { return applicationType.deepCopy(); }
+    public String getApplicationType() { return applicationType; }
 
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取供应商群组编号（supplier_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierGroupNo() { return supplierGroupNo.deepCopy(); }
+    public String getSupplierGroupNo() { return supplierGroupNo; }
 
     /** 读取供应商群组名称（supplier_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierGroupName() { return supplierGroupName.deepCopy(); }
+    public String getSupplierGroupName() { return supplierGroupName; }
 
     /** 读取变更日期（change_date）；缺失/null和未知字段可由getSource区分。 */
     public String getChangeDate() { return changeDate; }
@@ -120,58 +120,58 @@ public final class ApplySupplierQueryRow extends E10ObservedRecord {
     public String getDocDate() { return docDate; }
 
     /** 读取单据类型（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取供应商状态（supplier_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierStatus() { return supplierStatus.deepCopy(); }
+    public String getSupplierStatus() { return supplierStatus; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
+    public String getSupplierFullName() { return supplierFullName; }
 
     /** 读取供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

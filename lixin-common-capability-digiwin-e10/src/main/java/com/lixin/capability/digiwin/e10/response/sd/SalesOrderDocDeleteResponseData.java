@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesOrderDocDeleteResponseData extends E10ObservedRecord {
     /** 单号；外部字段so_no。 */
-    @JsonProperty("so_no") private final JsonNode soNo;
+    @JsonProperty("so_no") private final String soNo;
 
     private SalesOrderDocDeleteResponseData(JsonNode node) {
         super(node);
-        soNo = value("so_no");
+        soNo = text("so_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class SalesOrderDocDeleteResponseData extends E10ObservedRecord {
     public static SalesOrderDocDeleteResponseData from(JsonNode node) { return new SalesOrderDocDeleteResponseData(node); }
 
     /** 读取单号（so_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSoNo() { return soNo.deepCopy(); }
+    public String getSoNo() { return soNo; }
 
 }

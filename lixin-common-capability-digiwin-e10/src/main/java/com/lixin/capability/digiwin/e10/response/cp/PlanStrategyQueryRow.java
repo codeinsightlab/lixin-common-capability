@@ -7,24 +7,24 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CP_PLAN_STRATEGY Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CP_PLAN_STRATEGY Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PlanStrategyQueryRow extends E10ObservedRecord {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 规划策略编号；外部字段planning_strategy_no。 */
-    @JsonProperty("planning_strategy_no") private final JsonNode planningStrategyNo;
+    @JsonProperty("planning_strategy_no") private final String planningStrategyNo;
     /** 规划策略名称；外部字段planning_strategy_name。 */
-    @JsonProperty("planning_strategy_name") private final JsonNode planningStrategyName;
+    @JsonProperty("planning_strategy_name") private final String planningStrategyName;
     /** 规划模式；外部字段strategy_mode。 */
-    @JsonProperty("strategy_mode") private final JsonNode strategyMode;
+    @JsonProperty("strategy_mode") private final String strategyMode;
     /** MPS状态；外部字段mps_status。 */
-    @JsonProperty("mps_status") private final JsonNode mpsStatus;
+    @JsonProperty("mps_status") private final String mpsStatus;
     /** MRP状态；外部字段mrp_status。 */
-    @JsonProperty("mrp_status") private final JsonNode mrpStatus;
+    @JsonProperty("mrp_status") private final String mrpStatus;
     /** 是否启动MDS；外部字段is_start_up_mds。 */
     @JsonProperty("is_start_up_mds") private final Boolean isStartUpMds;
     /** 是否启动MPS；外部字段is_start_up_mps。 */
@@ -32,59 +32,59 @@ public final class PlanStrategyQueryRow extends E10ObservedRecord {
     /** 是否启动MRP；外部字段is_start_up_mrp。 */
     @JsonProperty("is_start_up_mrp") private final Boolean isStartUpMrp;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private PlanStrategyQueryRow(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        planningStrategyNo = value("planning_strategy_no");
-        planningStrategyName = value("planning_strategy_name");
-        strategyMode = value("strategy_mode");
-        mpsStatus = value("mps_status");
-        mrpStatus = value("mrp_status");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        planningStrategyNo = text("planning_strategy_no");
+        planningStrategyName = text("planning_strategy_name");
+        strategyMode = text("strategy_mode");
+        mpsStatus = text("mps_status");
+        mrpStatus = text("mrp_status");
         isStartUpMds = bool("is_start_up_mds");
         isStartUpMps = bool("is_start_up_mps");
         isStartUpMrp = bool("is_start_up_mrp");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -93,25 +93,25 @@ public final class PlanStrategyQueryRow extends E10ObservedRecord {
     public static PlanStrategyQueryRow from(JsonNode node) { return new PlanStrategyQueryRow(node); }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取规划策略编号（planning_strategy_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanningStrategyNo() { return planningStrategyNo.deepCopy(); }
+    public String getPlanningStrategyNo() { return planningStrategyNo; }
 
     /** 读取规划策略名称（planning_strategy_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanningStrategyName() { return planningStrategyName.deepCopy(); }
+    public String getPlanningStrategyName() { return planningStrategyName; }
 
     /** 读取规划模式（strategy_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStrategyMode() { return strategyMode.deepCopy(); }
+    public String getStrategyMode() { return strategyMode; }
 
     /** 读取MPS状态（mps_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMpsStatus() { return mpsStatus.deepCopy(); }
+    public String getMpsStatus() { return mpsStatus; }
 
     /** 读取MRP状态（mrp_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMrpStatus() { return mrpStatus.deepCopy(); }
+    public String getMrpStatus() { return mrpStatus; }
 
     /** 读取是否启动MDS（is_start_up_mds）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsStartUpMds() { return isStartUpMds; }
@@ -123,43 +123,43 @@ public final class PlanStrategyQueryRow extends E10ObservedRecord {
     public Boolean getIsStartUpMrp() { return isStartUpMrp; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

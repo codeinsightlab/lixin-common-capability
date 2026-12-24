@@ -14,7 +14,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     /** 次序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** APS单号；外部字段aps_doc_no。 */
-    @JsonProperty("aps_doc_no") private final JsonNode apsDocNo;
+    @JsonProperty("aps_doc_no") private final String apsDocNo;
     /** 需求日期；外部字段demand_date。 */
     @JsonProperty("demand_date") private final String demandDate;
     /** 请购单单身需求日期；外部字段requisitions_demand_date。 */
@@ -26,7 +26,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     /** 销售订单预发货日；外部字段plan_shipping_date。 */
     @JsonProperty("plan_shipping_date") private final String planShippingDate;
     /** 采购核销顺序；外部字段purchase_verification_order。 */
-    @JsonProperty("purchase_verification_order") private final JsonNode purchaseVerificationOrder;
+    @JsonProperty("purchase_verification_order") private final String purchaseVerificationOrder;
     /** 已到货业务数量；外部字段arrival_business_qty。 */
     @JsonProperty("arrival_business_qty") private final BigDecimal arrivalBusinessQty;
     /** 已入库业务数量；外部字段stock_in_business_qty。 */
@@ -34,7 +34,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     /** 供需关连锁定；外部字段supply_demand_lock_flag。 */
     @JsonProperty("supply_demand_lock_flag") private final Boolean supplyDemandLockFlag;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -48,25 +48,25 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 来源单据.RTK；外部字段source_order_type_key。 */
-    @JsonProperty("source_order_type_key") private final JsonNode sourceOrderTypeKey;
+    @JsonProperty("source_order_type_key") private final String sourceOrderTypeKey;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源序号；外部字段source_doc_seq。 */
     @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
     /** 来源次序号；外部字段source_doc_sub_seq。 */
@@ -75,33 +75,33 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     private PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd(JsonNode node) {
         super(node);
         docNoSeq = exchangeInteger("doc_no_seq");
-        apsDocNo = value("aps_doc_no");
+        apsDocNo = text("aps_doc_no");
         demandDate = text("demand_date");
         requisitionsDemandDate = text("requisitions_demand_date");
         supplyQty = exchangeDecimal("supply_qty");
         inventoryQty = exchangeDecimal("inventory_qty");
         planShippingDate = text("plan_shipping_date");
-        purchaseVerificationOrder = value("purchase_verification_order");
+        purchaseVerificationOrder = text("purchase_verification_order");
         arrivalBusinessQty = exchangeDecimal("arrival_business_qty");
         stockInBusinessQty = exchangeDecimal("stock_in_business_qty");
         supplyDemandLockFlag = exchangeBool("supply_demand_lock_flag");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        sourceOrderTypeKey = value("source_order_type_key");
-        sourceDocNo = value("source_doc_no");
+        sourceOrderTypeKey = text("source_order_type_key");
+        sourceDocNo = text("source_doc_no");
         sourceDocSeq = exchangeInteger("source_doc_seq");
         sourceDocSubSeq = exchangeInteger("source_doc_sub_seq");
     }
@@ -114,7 +114,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     public BigInteger getDocNoSeq() { return docNoSeq; }
 
     /** 读取APS单号（aps_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApsDocNo() { return apsDocNo.deepCopy(); }
+    public String getApsDocNo() { return apsDocNo; }
 
     /** 读取需求日期（demand_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDemandDate() { return demandDate; }
@@ -132,7 +132,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     public String getPlanShippingDate() { return planShippingDate; }
 
     /** 读取采购核销顺序（purchase_verification_order）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseVerificationOrder() { return purchaseVerificationOrder.deepCopy(); }
+    public String getPurchaseVerificationOrder() { return purchaseVerificationOrder; }
 
     /** 读取已到货业务数量（arrival_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getArrivalBusinessQty() { return arrivalBusinessQty; }
@@ -144,7 +144,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     public Boolean getSupplyDemandLockFlag() { return supplyDemandLockFlag; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -165,22 +165,22 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -189,10 +189,10 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd extend
     public String getUdf042() { return udf042; }
 
     /** 读取来源单据.RTK（source_order_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceOrderTypeKey() { return sourceOrderTypeKey.deepCopy(); }
+    public String getSourceOrderTypeKey() { return sourceOrderTypeKey; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceDocSeq() { return sourceDocSeq; }

@@ -13,13 +13,13 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerReadResponseData extends E10ObservedRecord {
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 客户全称；外部字段customer_full_name。 */
-    @JsonProperty("customer_full_name") private final JsonNode customerFullName;
+    @JsonProperty("customer_full_name") private final String customerFullName;
     /** 客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -33,23 +33,23 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 快捷码；外部字段shortcut。 */
-    @JsonProperty("shortcut") private final JsonNode shortcut;
+    @JsonProperty("shortcut") private final String shortcut;
     /** 注册资金；外部字段register_capital。 */
     @JsonProperty("register_capital") private final BigDecimal registerCapital;
     /** 年营业额；外部字段annual_revenue。 */
@@ -63,55 +63,55 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
     /** 分店数；外部字段number_of_branches。 */
     @JsonProperty("number_of_branches") private final BigInteger numberOfBranches;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 负责人；外部字段leader_no。 */
-    @JsonProperty("leader_no") private final JsonNode leaderNo;
+    @JsonProperty("leader_no") private final String leaderNo;
     /** 注册地址；外部字段register_address。 */
-    @JsonProperty("register_address") private final JsonNode registerAddress;
+    @JsonProperty("register_address") private final String registerAddress;
     /** 内部客户；外部字段internal_customer。 */
     @JsonProperty("internal_customer") private final Boolean internalCustomer;
     /** 內部公司.公司编号；外部字段internal_company_no。 */
-    @JsonProperty("internal_company_no") private final JsonNode internalCompanyNo;
+    @JsonProperty("internal_company_no") private final String internalCompanyNo;
     /** 內部公司.简称；外部字段internal_company_name。 */
-    @JsonProperty("internal_company_name") private final JsonNode internalCompanyName;
+    @JsonProperty("internal_company_name") private final String internalCompanyName;
     /** 客户群组.交易对象群组编号；外部字段customer_group_no。 */
-    @JsonProperty("customer_group_no") private final JsonNode customerGroupNo;
+    @JsonProperty("customer_group_no") private final String customerGroupNo;
     /** 客户群组.交易对象群组名称；外部字段customer_group_name。 */
-    @JsonProperty("customer_group_name") private final JsonNode customerGroupName;
+    @JsonProperty("customer_group_name") private final String customerGroupName;
     /** 通用币种.货币编号；外部字段general_currency_no。 */
-    @JsonProperty("general_currency_no") private final JsonNode generalCurrencyNo;
+    @JsonProperty("general_currency_no") private final String generalCurrencyNo;
     /** 通用币种.货币名称；外部字段general_currency_name。 */
-    @JsonProperty("general_currency_name") private final JsonNode generalCurrencyName;
+    @JsonProperty("general_currency_name") private final String generalCurrencyName;
     /** 注册资金币种.货币编号；外部字段register_capital_currency_no。 */
-    @JsonProperty("register_capital_currency_no") private final JsonNode registerCapitalCurrencyNo;
+    @JsonProperty("register_capital_currency_no") private final String registerCapitalCurrencyNo;
     /** 注册资金币种.货币名称；外部字段register_capital_currency_name。 */
-    @JsonProperty("register_capital_currency_name") private final JsonNode registerCapitalCurrencyName;
+    @JsonProperty("register_capital_currency_name") private final String registerCapitalCurrencyName;
     /** 年营业额币种.货币编号；外部字段annual_revenue_currency_no。 */
-    @JsonProperty("annual_revenue_currency_no") private final JsonNode annualRevenueCurrencyNo;
+    @JsonProperty("annual_revenue_currency_no") private final String annualRevenueCurrencyNo;
     /** 年营业额币种.货币名称；外部字段annual_revenue_currency_name。 */
-    @JsonProperty("annual_revenue_currency_name") private final JsonNode annualRevenueCurrencyName;
+    @JsonProperty("annual_revenue_currency_name") private final String annualRevenueCurrencyName;
     /** 修改人.登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 修改人.用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 客户属性信息；外部字段customer_detail。 */
@@ -119,56 +119,56 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
 
     private CustomerReadResponseData(JsonNode node) {
         super(node);
-        customerNo = value("customer_no");
-        approveStatus = value("approve_status");
-        customerFullName = value("customer_full_name");
-        customerName = value("customer_name");
+        customerNo = text("customer_no");
+        approveStatus = text("approve_status");
+        customerFullName = text("customer_full_name");
+        customerName = text("customer_name");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        shortcut = value("shortcut");
+        shortcut = text("shortcut");
         registerCapital = exchangeDecimal("register_capital");
         annualRevenue = exchangeDecimal("annual_revenue");
         numberOfEmployees = exchangeInteger("number_of_employees");
         openDate = text("open_date");
         closeDownDate = text("close_down_date");
         numberOfBranches = exchangeInteger("number_of_branches");
-        remark = value("remark");
-        leaderNo = value("leader_no");
-        registerAddress = value("register_address");
+        remark = text("remark");
+        leaderNo = text("leader_no");
+        registerAddress = text("register_address");
         internalCustomer = exchangeBool("internal_customer");
-        internalCompanyNo = value("internal_company_no");
-        internalCompanyName = value("internal_company_name");
-        customerGroupNo = value("customer_group_no");
-        customerGroupName = value("customer_group_name");
-        generalCurrencyNo = value("general_currency_no");
-        generalCurrencyName = value("general_currency_name");
-        registerCapitalCurrencyNo = value("register_capital_currency_no");
-        registerCapitalCurrencyName = value("register_capital_currency_name");
-        annualRevenueCurrencyNo = value("annual_revenue_currency_no");
-        annualRevenueCurrencyName = value("annual_revenue_currency_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        internalCompanyNo = text("internal_company_no");
+        internalCompanyName = text("internal_company_name");
+        customerGroupNo = text("customer_group_no");
+        customerGroupName = text("customer_group_name");
+        generalCurrencyNo = text("general_currency_no");
+        generalCurrencyName = text("general_currency_name");
+        registerCapitalCurrencyNo = text("register_capital_currency_no");
+        registerCapitalCurrencyName = text("register_capital_currency_name");
+        annualRevenueCurrencyNo = text("annual_revenue_currency_no");
+        annualRevenueCurrencyName = text("annual_revenue_currency_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         customerDetail = records("customer_detail", CustomerReadResponseDataCustomerProperty::from);
     }
@@ -178,16 +178,16 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
     public static CustomerReadResponseData from(JsonNode node) { return new CustomerReadResponseData(node); }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取客户全称（customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerFullName() { return customerFullName.deepCopy(); }
+    public String getCustomerFullName() { return customerFullName; }
 
     /** 读取客户简称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -208,22 +208,22 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -232,7 +232,7 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
     public String getUdf042() { return udf042; }
 
     /** 读取快捷码（shortcut）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShortcut() { return shortcut.deepCopy(); }
+    public String getShortcut() { return shortcut; }
 
     /** 读取注册资金（register_capital）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getRegisterCapital() { return registerCapital; }
@@ -253,79 +253,79 @@ public final class CustomerReadResponseData extends E10ObservedRecord {
     public BigInteger getNumberOfBranches() { return numberOfBranches; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取负责人（leader_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLeaderNo() { return leaderNo.deepCopy(); }
+    public String getLeaderNo() { return leaderNo; }
 
     /** 读取注册地址（register_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRegisterAddress() { return registerAddress.deepCopy(); }
+    public String getRegisterAddress() { return registerAddress; }
 
     /** 读取内部客户（internal_customer）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getInternalCustomer() { return internalCustomer; }
 
     /** 读取內部公司.公司编号（internal_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalCompanyNo() { return internalCompanyNo.deepCopy(); }
+    public String getInternalCompanyNo() { return internalCompanyNo; }
 
     /** 读取內部公司.简称（internal_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalCompanyName() { return internalCompanyName.deepCopy(); }
+    public String getInternalCompanyName() { return internalCompanyName; }
 
     /** 读取客户群组.交易对象群组编号（customer_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerGroupNo() { return customerGroupNo.deepCopy(); }
+    public String getCustomerGroupNo() { return customerGroupNo; }
 
     /** 读取客户群组.交易对象群组名称（customer_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerGroupName() { return customerGroupName.deepCopy(); }
+    public String getCustomerGroupName() { return customerGroupName; }
 
     /** 读取通用币种.货币编号（general_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGeneralCurrencyNo() { return generalCurrencyNo.deepCopy(); }
+    public String getGeneralCurrencyNo() { return generalCurrencyNo; }
 
     /** 读取通用币种.货币名称（general_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGeneralCurrencyName() { return generalCurrencyName.deepCopy(); }
+    public String getGeneralCurrencyName() { return generalCurrencyName; }
 
     /** 读取注册资金币种.货币编号（register_capital_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo.deepCopy(); }
+    public String getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo; }
 
     /** 读取注册资金币种.货币名称（register_capital_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRegisterCapitalCurrencyName() { return registerCapitalCurrencyName.deepCopy(); }
+    public String getRegisterCapitalCurrencyName() { return registerCapitalCurrencyName; }
 
     /** 读取年营业额币种.货币编号（annual_revenue_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo.deepCopy(); }
+    public String getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo; }
 
     /** 读取年营业额币种.货币名称（annual_revenue_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnnualRevenueCurrencyName() { return annualRevenueCurrencyName.deepCopy(); }
+    public String getAnnualRevenueCurrencyName() { return annualRevenueCurrencyName; }
 
     /** 读取修改人.登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取修改人.用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

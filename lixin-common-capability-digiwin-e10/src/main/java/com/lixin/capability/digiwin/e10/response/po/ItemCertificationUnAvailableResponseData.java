@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemCertificationUnAvailableResponseData extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
 
     private ItemCertificationUnAvailableResponseData(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
+        itemNo = text("item_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class ItemCertificationUnAvailableResponseData extends E10ObservedR
     public static ItemCertificationUnAvailableResponseData from(JsonNode node) { return new ItemCertificationUnAvailableResponseData(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
 }

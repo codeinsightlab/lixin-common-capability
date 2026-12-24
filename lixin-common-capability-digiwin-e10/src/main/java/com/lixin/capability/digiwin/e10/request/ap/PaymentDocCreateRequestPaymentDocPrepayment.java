@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.ap;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
 /** OAPI_AP_PAYMENT_DOC Create_0001 request path=PAYMENT_DOC_PREPAYMENT；只收录已定义字段，字段白名单不是必填规则。 */
@@ -39,11 +38,11 @@ public final class PaymentDocCreateRequestPaymentDocPrepayment {
     public void setBusinessDocSeq(BigInteger value) { businessDocSeq = value; }
 
     /** 本次预付金额(原币)；外部字段this_time_plan_payment_trans_curr_amount。 */
-    @JsonProperty("this_time_plan_payment_trans_curr_amount") private JsonNode thisTimePlanPaymentTransCurrAmount;
+    @JsonProperty("this_time_plan_payment_trans_curr_amount") private String thisTimePlanPaymentTransCurrAmount;
     /** 读取本次预付金额(原币)（this_time_plan_payment_trans_curr_amount）；null表示未提供。 */
-    public JsonNode getThisTimePlanPaymentTransCurrAmount() { return thisTimePlanPaymentTransCurrAmount == null ? null : thisTimePlanPaymentTransCurrAmount.deepCopy(); }
+    public String getThisTimePlanPaymentTransCurrAmount() { return thisTimePlanPaymentTransCurrAmount; }
     /** 设置本次预付金额(原币)（this_time_plan_payment_trans_curr_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setThisTimePlanPaymentTransCurrAmount(JsonNode value) { thisTimePlanPaymentTransCurrAmount = value == null ? null : value.deepCopy(); }
+    public void setThisTimePlanPaymentTransCurrAmount(String value) { thisTimePlanPaymentTransCurrAmount = value; }
 
     /** 责任域类型；外部字段responsibility_org_type。 */
     @JsonProperty("responsibility_org_type") private BigInteger responsibilityOrgType;
@@ -67,18 +66,18 @@ public final class PaymentDocCreateRequestPaymentDocPrepayment {
     public void setPaymentConditionNo(String value) { paymentConditionNo = value; }
 
     /** 付款日；外部字段payment_date。 */
-    @JsonProperty("payment_date") private JsonNode paymentDate;
+    @JsonProperty("payment_date") private String paymentDate;
     /** 读取付款日（payment_date）；null表示未提供。 */
-    public JsonNode getPaymentDate() { return paymentDate == null ? null : paymentDate.deepCopy(); }
+    public String getPaymentDate() { return paymentDate; }
     /** 设置付款日（payment_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentDate(JsonNode value) { paymentDate = value == null ? null : value.deepCopy(); }
+    public void setPaymentDate(String value) { paymentDate = value; }
 
     /** 兑现日；外部字段cashing_date。 */
-    @JsonProperty("cashing_date") private JsonNode cashingDate;
+    @JsonProperty("cashing_date") private String cashingDate;
     /** 读取兑现日（cashing_date）；null表示未提供。 */
-    public JsonNode getCashingDate() { return cashingDate == null ? null : cashingDate.deepCopy(); }
+    public String getCashingDate() { return cashingDate; }
     /** 设置兑现日（cashing_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setCashingDate(JsonNode value) { cashingDate = value == null ? null : value.deepCopy(); }
+    public void setCashingDate(String value) { cashingDate = value; }
 
     /** 项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private String projectNo;

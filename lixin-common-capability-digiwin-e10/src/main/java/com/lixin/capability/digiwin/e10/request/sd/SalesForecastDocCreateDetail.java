@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_SD_SALES_FORECAST_DOC Create_0001 request path=SALES_FORECAST_DOC_D；只收录已定义字段，字段白名单不是必填规则。 */
@@ -18,39 +17,39 @@ public final class SalesForecastDocCreateDetail {
     public void setItemNo(String value) { itemNo = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 品名；外部字段item_desc。 */
-    @JsonProperty("item_desc") private JsonNode itemDesc;
+    @JsonProperty("item_desc") private String itemDesc;
     /** 读取品名（item_desc）；null表示未提供。 */
-    public JsonNode getItemDesc() { return itemDesc == null ? null : itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
     /** 设置品名（item_desc）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemDesc(JsonNode value) { itemDesc = value == null ? null : value.deepCopy(); }
+    public void setItemDesc(String value) { itemDesc = value; }
 
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private JsonNode itemSpec;
+    @JsonProperty("item_spec") private String itemSpec;
     /** 读取规格（item_spec）；null表示未提供。 */
-    public JsonNode getItemSpec() { return itemSpec == null ? null : itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
     /** 设置规格（item_spec）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemSpec(JsonNode value) { itemSpec = value == null ? null : value.deepCopy(); }
+    public void setItemSpec(String value) { itemSpec = value; }
 
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private String businessUnitNo;
     /** 读取业务单位编号（business_unit_no）；null表示未提供。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo == null ? null : businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
     /** 设置业务单位编号（business_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBusinessUnitNo(JsonNode value) { businessUnitNo = value == null ? null : value.deepCopy(); }
+    public void setBusinessUnitNo(String value) { businessUnitNo = value; }
 
     /** 预测数量；外部字段forecast_qty。 */
     @JsonProperty("forecast_qty") private BigDecimal forecastQty;
@@ -60,11 +59,11 @@ public final class SalesForecastDocCreateDetail {
     public void setForecastQty(BigDecimal value) { forecastQty = value; }
 
     /** 单价；外部字段valuation_price。 */
-    @JsonProperty("valuation_price") private JsonNode valuationPrice;
+    @JsonProperty("valuation_price") private String valuationPrice;
     /** 读取单价（valuation_price）；null表示未提供。 */
-    public JsonNode getValuationPrice() { return valuationPrice == null ? null : valuationPrice.deepCopy(); }
+    public String getValuationPrice() { return valuationPrice; }
     /** 设置单价（valuation_price）；不做未获证实的类型转换或默认值填充。 */
-    public void setValuationPrice(JsonNode value) { valuationPrice = value == null ? null : value.deepCopy(); }
+    public void setValuationPrice(String value) { valuationPrice = value; }
 
     /** 客户品号；外部字段customer_item_no。 */
     @JsonProperty("customer_item_no") private String customerItemNo;

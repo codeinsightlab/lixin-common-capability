@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,25 +13,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesOrderDocCreateDetail {
     /** 商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private JsonNode itemType;
+    @JsonProperty("item_type") private String itemType;
     /** 读取商品类型（item_type）；null表示未提供。 */
-    public JsonNode getItemType() { return itemType == null ? null : itemType.deepCopy(); }
+    public String getItemType() { return itemType; }
     /** 设置商品类型（item_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemType(JsonNode value) { itemType = value == null ? null : value.deepCopy(); }
+    public void setItemType(String value) { itemType = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private BigDecimal businessQty;
@@ -42,11 +41,11 @@ public final class SalesOrderDocCreateDetail {
     public void setBusinessQty(BigDecimal value) { businessQty = value; }
 
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private String businessUnitNo;
     /** 读取业务单位编号（business_unit_no）；null表示未提供。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo == null ? null : businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
     /** 设置业务单位编号（business_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBusinessUnitNo(JsonNode value) { businessUnitNo = value == null ? null : value.deepCopy(); }
+    public void setBusinessUnitNo(String value) { businessUnitNo = value; }
 
     /** 预交货日；外部字段plan_delivery_date。 */
     @JsonProperty("plan_delivery_date") private String planDeliveryDate;
@@ -63,39 +62,39 @@ public final class SalesOrderDocCreateDetail {
     public void setDiscountPrice(BigDecimal value) { discountPrice = value; }
 
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private JsonNode projectNo;
+    @JsonProperty("project_no") private String projectNo;
     /** 读取项目编号（project_no）；null表示未提供。 */
-    public JsonNode getProjectNo() { return projectNo == null ? null : projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
     /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectNo(JsonNode value) { projectNo = value == null ? null : value.deepCopy(); }
+    public void setProjectNo(String value) { projectNo = value; }
 
     /** 客户品号编号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private String customerItemNo;
     /** 读取客户品号编号（customer_item_no）；null表示未提供。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo == null ? null : customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
     /** 设置客户品号编号（customer_item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemNo(JsonNode value) { customerItemNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemNo(String value) { customerItemNo = value; }
 
     /** 零组件配送；外部字段component_distribute。 */
-    @JsonProperty("component_distribute") private JsonNode componentDistribute;
+    @JsonProperty("component_distribute") private String componentDistribute;
     /** 读取零组件配送（component_distribute）；null表示未提供。 */
-    public JsonNode getComponentDistribute() { return componentDistribute == null ? null : componentDistribute.deepCopy(); }
+    public String getComponentDistribute() { return componentDistribute; }
     /** 设置零组件配送（component_distribute）；不做未获证实的类型转换或默认值填充。 */
-    public void setComponentDistribute(JsonNode value) { componentDistribute = value == null ? null : value.deepCopy(); }
+    public void setComponentDistribute(String value) { componentDistribute = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 发货计划；外部字段shipping_plan。 */
     @JsonProperty("shipping_plan") private List<SalesOrderDocCreateRequestSalesOrderDocDSalesOrderDocSd> shippingPlan;

@@ -10,26 +10,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomReadResponseDataBomDBomSd extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 起始数量；外部字段begin_qty。 */
-    @JsonProperty("begin_qty") private final JsonNode beginQty;
+    @JsonProperty("begin_qty") private final String beginQty;
     /** 截止数量；外部字段end_qty。 */
-    @JsonProperty("end_qty") private final JsonNode endQty;
+    @JsonProperty("end_qty") private final String endQty;
     /** 损耗率；外部字段scrap_ratio。 */
-    @JsonProperty("scrap_ratio") private final JsonNode scrapRatio;
+    @JsonProperty("scrap_ratio") private final String scrapRatio;
     /** 固定损耗量；外部字段scrap_quantity。 */
-    @JsonProperty("scrap_quantity") private final JsonNode scrapQuantity;
+    @JsonProperty("scrap_quantity") private final String scrapQuantity;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private BomReadResponseDataBomDBomSd(JsonNode node) {
         super(node);
-        seq = value("seq");
-        beginQty = value("begin_qty");
-        endQty = value("end_qty");
-        scrapRatio = value("scrap_ratio");
-        scrapQuantity = value("scrap_quantity");
-        remark = value("remark");
+        seq = text("seq");
+        beginQty = text("begin_qty");
+        endQty = text("end_qty");
+        scrapRatio = text("scrap_ratio");
+        scrapQuantity = text("scrap_quantity");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,21 +37,21 @@ public final class BomReadResponseDataBomDBomSd extends E10ObservedRecord {
     public static BomReadResponseDataBomDBomSd from(JsonNode node) { return new BomReadResponseDataBomDBomSd(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取起始数量（begin_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeginQty() { return beginQty.deepCopy(); }
+    public String getBeginQty() { return beginQty; }
 
     /** 读取截止数量（end_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndQty() { return endQty.deepCopy(); }
+    public String getEndQty() { return endQty; }
 
     /** 读取损耗率（scrap_ratio）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getScrapRatio() { return scrapRatio.deepCopy(); }
+    public String getScrapRatio() { return scrapRatio; }
 
     /** 读取固定损耗量（scrap_quantity）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getScrapQuantity() { return scrapQuantity.deepCopy(); }
+    public String getScrapQuantity() { return scrapQuantity; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

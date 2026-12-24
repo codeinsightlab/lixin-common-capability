@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_PO_EXPENSES_FUTURE DisConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_EXPENSES_FUTURE DisConfirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ExpensesFutureDisConfirmRequest {
-    /** 采购订单单号；外部字段PURCHASE_ORDER_ID_DOC_NO。 */
-    @JsonProperty("PURCHASE_ORDER_ID_DOC_NO") private JsonNode purchaseOrderIdDocNo;
-    /** 读取采购订单单号（PURCHASE_ORDER_ID_DOC_NO）；null表示未提供。 */
-    public JsonNode getPurchaseOrderIdDocNo() { return purchaseOrderIdDocNo == null ? null : purchaseOrderIdDocNo.deepCopy(); }
-    /** 设置采购订单单号（PURCHASE_ORDER_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchaseOrderIdDocNo(JsonNode value) { purchaseOrderIdDocNo = value == null ? null : value.deepCopy(); }
+    /** 采购订单单号；外部字段purchase_no。 */
+    @JsonProperty("purchase_no") private String purchaseNo;
+    /** 读取采购订单单号（purchase_no）；null表示未提供。 */
+    public String getPurchaseNo() { return purchaseNo; }
+    /** 设置采购订单单号（purchase_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setPurchaseNo(String value) { purchaseNo = value; }
 
-    /** 到货单单号；外部字段PURCHASE_ARRIVAL_ID_DOC_NO。 */
-    @JsonProperty("PURCHASE_ARRIVAL_ID_DOC_NO") private JsonNode purchaseArrivalIdDocNo;
-    /** 读取到货单单号（PURCHASE_ARRIVAL_ID_DOC_NO）；null表示未提供。 */
-    public JsonNode getPurchaseArrivalIdDocNo() { return purchaseArrivalIdDocNo == null ? null : purchaseArrivalIdDocNo.deepCopy(); }
-    /** 设置到货单单号（PURCHASE_ARRIVAL_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchaseArrivalIdDocNo(JsonNode value) { purchaseArrivalIdDocNo = value == null ? null : value.deepCopy(); }
+    /** 到货单单号；外部字段po_arrival_no。 */
+    @JsonProperty("po_arrival_no") private String poArrivalNo;
+    /** 读取到货单单号（po_arrival_no）；null表示未提供。 */
+    public String getPoArrivalNo() { return poArrivalNo; }
+    /** 设置到货单单号（po_arrival_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setPoArrivalNo(String value) { poArrivalNo = value; }
 
 }

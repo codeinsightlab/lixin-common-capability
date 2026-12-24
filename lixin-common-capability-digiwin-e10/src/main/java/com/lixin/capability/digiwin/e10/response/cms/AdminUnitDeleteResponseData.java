@@ -10,13 +10,13 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AdminUnitDeleteResponseData extends E10ObservedRecord {
     /** 行政单元编号；外部字段administration_unit_no。 */
-    @JsonProperty("administration_unit_no") private final JsonNode administrationUnitNo;
+    @JsonProperty("administration_unit_no") private final String administrationUnitNo;
     /** 生效日；外部字段effective_date。 */
     @JsonProperty("effective_date") private final String effectiveDate;
 
     private AdminUnitDeleteResponseData(JsonNode node) {
         super(node);
-        administrationUnitNo = value("administration_unit_no");
+        administrationUnitNo = text("administration_unit_no");
         effectiveDate = text("effective_date");
     }
 
@@ -25,7 +25,7 @@ public final class AdminUnitDeleteResponseData extends E10ObservedRecord {
     public static AdminUnitDeleteResponseData from(JsonNode node) { return new AdminUnitDeleteResponseData(node); }
 
     /** 读取行政单元编号（administration_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitNo() { return administrationUnitNo.deepCopy(); }
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
 
     /** 读取生效日（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public String getEffectiveDate() { return effectiveDate; }

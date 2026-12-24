@@ -14,85 +14,85 @@ public final class PurchaseIssueReadResponseData extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据名称；外部字段doc_name。 */
-    @JsonProperty("doc_name") private final JsonNode docName;
+    @JsonProperty("doc_name") private final String docName;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 限制仓库编号；外部字段limit_warehouse_no。 */
-    @JsonProperty("limit_warehouse_no") private final JsonNode limitWarehouseNo;
+    @JsonProperty("limit_warehouse_no") private final String limitWarehouseNo;
     /** 限制仓库名称；外部字段limit_warehouse_name。 */
-    @JsonProperty("limit_warehouse_name") private final JsonNode limitWarehouseName;
+    @JsonProperty("limit_warehouse_name") private final String limitWarehouseName;
     /** 仓管员编号；外部字段storage_staff_no。 */
-    @JsonProperty("storage_staff_no") private final JsonNode storageStaffNo;
+    @JsonProperty("storage_staff_no") private final String storageStaffNo;
     /** 仓管人员名称；外部字段storage_staff_name。 */
-    @JsonProperty("storage_staff_name") private final JsonNode storageStaffName;
+    @JsonProperty("storage_staff_name") private final String storageStaffName;
     /** 仓库部门编号；外部字段warehouse_manage_department_no。 */
-    @JsonProperty("warehouse_manage_department_no") private final JsonNode warehouseManageDepartmentNo;
+    @JsonProperty("warehouse_manage_department_no") private final String warehouseManageDepartmentNo;
     /** 仓库管理部门名称；外部字段warehouse_manage_department_name。 */
-    @JsonProperty("warehouse_manage_department_name") private final JsonNode warehouseManageDepartmentName;
+    @JsonProperty("warehouse_manage_department_name") private final String warehouseManageDepartmentName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 交易日期；外部字段trade_date。 */
     @JsonProperty("trade_date") private final String tradeDate;
     /** 件数；外部字段number_of_pieces。 */
-    @JsonProperty("number_of_pieces") private final JsonNode numberOfPieces;
+    @JsonProperty("number_of_pieces") private final String numberOfPieces;
     /** 整单协同；外部字段whole_synergy。 */
     @JsonProperty("whole_synergy") private final Boolean wholeSynergy;
     /** 协同关系编号；外部字段synergy_relation_no。 */
-    @JsonProperty("synergy_relation_no") private final JsonNode synergyRelationNo;
+    @JsonProperty("synergy_relation_no") private final String synergyRelationNo;
     /** 协同关系名称；外部字段synergy_relation_name。 */
-    @JsonProperty("synergy_relation_name") private final JsonNode synergyRelationName;
+    @JsonProperty("synergy_relation_name") private final String synergyRelationName;
     /** 最终供应商编号；外部字段final_supplier_no。 */
-    @JsonProperty("final_supplier_no") private final JsonNode finalSupplierNo;
+    @JsonProperty("final_supplier_no") private final String finalSupplierNo;
     /** 最终供应商名称；外部字段final_supplier_name。 */
-    @JsonProperty("final_supplier_name") private final JsonNode finalSupplierName;
+    @JsonProperty("final_supplier_name") private final String finalSupplierName;
     /** 抛转状态；外部字段throw_status。 */
     @JsonProperty("throw_status") private final Boolean throwStatus;
     /** 抛转单号；外部字段generate_doc_no。 */
-    @JsonProperty("generate_doc_no") private final JsonNode generateDocNo;
+    @JsonProperty("generate_doc_no") private final String generateDocNo;
     /** 单据顺序；外部字段doc_order。 */
-    @JsonProperty("doc_order") private final JsonNode docOrder;
+    @JsonProperty("doc_order") private final String docOrder;
     /** 是否生成运营账簿分录；外部字段is_generate_org_ledger_entry。 */
-    @JsonProperty("is_generate_org_ledger_entry") private final JsonNode isGenerateOrgLedgerEntry;
+    @JsonProperty("is_generate_org_ledger_entry") private final String isGenerateOrgLedgerEntry;
     /** 是否运营账簿成本分录；外部字段is_org_ledger_cost_entry。 */
-    @JsonProperty("is_org_ledger_cost_entry") private final JsonNode isOrgLedgerCostEntry;
+    @JsonProperty("is_org_ledger_cost_entry") private final String isOrgLedgerCostEntry;
     /** 是否生成管理账簿分录；外部字段is_generate_manage_ledger_entry。 */
-    @JsonProperty("is_generate_manage_ledger_entry") private final JsonNode isGenerateManageLedgerEntry;
+    @JsonProperty("is_generate_manage_ledger_entry") private final String isGenerateManageLedgerEntry;
     /** 是否管理账簿成本分录；外部字段is_manage_ledger_cost_entry。 */
-    @JsonProperty("is_manage_ledger_cost_entry") private final JsonNode isManageLedgerCostEntry;
+    @JsonProperty("is_manage_ledger_cost_entry") private final String isManageLedgerCostEntry;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -106,87 +106,87 @@ public final class PurchaseIssueReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 采购退货出库单单身；外部字段purchase_return_stock_out_detail。 */
     @JsonProperty("purchase_return_stock_out_detail") private final List<PurchaseIssueReadResponseDataPurchaseIssueD> purchaseReturnStockOutDetail;
 
     private PurchaseIssueReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        docTypeNo = value("doc_type_no");
-        docName = value("doc_name");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        limitWarehouseNo = value("limit_warehouse_no");
-        limitWarehouseName = value("limit_warehouse_name");
-        storageStaffNo = value("storage_staff_no");
-        storageStaffName = value("storage_staff_name");
-        warehouseManageDepartmentNo = value("warehouse_manage_department_no");
-        warehouseManageDepartmentName = value("warehouse_manage_department_name");
-        remark = value("remark");
+        docTypeNo = text("doc_type_no");
+        docName = text("doc_name");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        limitWarehouseNo = text("limit_warehouse_no");
+        limitWarehouseName = text("limit_warehouse_name");
+        storageStaffNo = text("storage_staff_no");
+        storageStaffName = text("storage_staff_name");
+        warehouseManageDepartmentNo = text("warehouse_manage_department_no");
+        warehouseManageDepartmentName = text("warehouse_manage_department_name");
+        remark = text("remark");
         docDate = text("doc_date");
         tradeDate = text("trade_date");
-        numberOfPieces = value("number_of_pieces");
+        numberOfPieces = text("number_of_pieces");
         wholeSynergy = exchangeBool("whole_synergy");
-        synergyRelationNo = value("synergy_relation_no");
-        synergyRelationName = value("synergy_relation_name");
-        finalSupplierNo = value("final_supplier_no");
-        finalSupplierName = value("final_supplier_name");
+        synergyRelationNo = text("synergy_relation_no");
+        synergyRelationName = text("synergy_relation_name");
+        finalSupplierNo = text("final_supplier_no");
+        finalSupplierName = text("final_supplier_name");
         throwStatus = exchangeBool("throw_status");
-        generateDocNo = value("generate_doc_no");
-        docOrder = value("doc_order");
-        isGenerateOrgLedgerEntry = value("is_generate_org_ledger_entry");
-        isOrgLedgerCostEntry = value("is_org_ledger_cost_entry");
-        isGenerateManageLedgerEntry = value("is_generate_manage_ledger_entry");
-        isManageLedgerCostEntry = value("is_manage_ledger_cost_entry");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        generateDocNo = text("generate_doc_no");
+        docOrder = text("doc_order");
+        isGenerateOrgLedgerEntry = text("is_generate_org_ledger_entry");
+        isOrgLedgerCostEntry = text("is_org_ledger_cost_entry");
+        isGenerateManageLedgerEntry = text("is_generate_manage_ledger_entry");
+        isManageLedgerCostEntry = text("is_manage_ledger_cost_entry");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        sourceTypeKey = value("source_type_key");
-        approveStatus = value("approve_status");
+        sourceTypeKey = text("source_type_key");
+        approveStatus = text("approve_status");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
-        udf042 = value("udf042");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        udf042 = text("udf042");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         purchaseReturnStockOutDetail = records("purchase_return_stock_out_detail", PurchaseIssueReadResponseDataPurchaseIssueD::from);
     }
 
@@ -198,37 +198,37 @@ public final class PurchaseIssueReadResponseData extends E10ObservedRecord {
     public String getDocNo() { return docNo; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据名称（doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocName() { return docName.deepCopy(); }
+    public String getDocName() { return docName; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取限制仓库编号（limit_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitWarehouseNo() { return limitWarehouseNo.deepCopy(); }
+    public String getLimitWarehouseNo() { return limitWarehouseNo; }
 
     /** 读取限制仓库名称（limit_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitWarehouseName() { return limitWarehouseName.deepCopy(); }
+    public String getLimitWarehouseName() { return limitWarehouseName; }
 
     /** 读取仓管员编号（storage_staff_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageStaffNo() { return storageStaffNo.deepCopy(); }
+    public String getStorageStaffNo() { return storageStaffNo; }
 
     /** 读取仓管人员名称（storage_staff_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageStaffName() { return storageStaffName.deepCopy(); }
+    public String getStorageStaffName() { return storageStaffName; }
 
     /** 读取仓库部门编号（warehouse_manage_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseManageDepartmentNo() { return warehouseManageDepartmentNo.deepCopy(); }
+    public String getWarehouseManageDepartmentNo() { return warehouseManageDepartmentNo; }
 
     /** 读取仓库管理部门名称（warehouse_manage_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseManageDepartmentName() { return warehouseManageDepartmentName.deepCopy(); }
+    public String getWarehouseManageDepartmentName() { return warehouseManageDepartmentName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -237,85 +237,85 @@ public final class PurchaseIssueReadResponseData extends E10ObservedRecord {
     public String getTradeDate() { return tradeDate; }
 
     /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNumberOfPieces() { return numberOfPieces.deepCopy(); }
+    public String getNumberOfPieces() { return numberOfPieces; }
 
     /** 读取整单协同（whole_synergy）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getWholeSynergy() { return wholeSynergy; }
 
     /** 读取协同关系编号（synergy_relation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyRelationNo() { return synergyRelationNo.deepCopy(); }
+    public String getSynergyRelationNo() { return synergyRelationNo; }
 
     /** 读取协同关系名称（synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyRelationName() { return synergyRelationName.deepCopy(); }
+    public String getSynergyRelationName() { return synergyRelationName; }
 
     /** 读取最终供应商编号（final_supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinalSupplierNo() { return finalSupplierNo.deepCopy(); }
+    public String getFinalSupplierNo() { return finalSupplierNo; }
 
     /** 读取最终供应商名称（final_supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinalSupplierName() { return finalSupplierName.deepCopy(); }
+    public String getFinalSupplierName() { return finalSupplierName; }
 
     /** 读取抛转状态（throw_status）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getThrowStatus() { return throwStatus; }
 
     /** 读取抛转单号（generate_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGenerateDocNo() { return generateDocNo.deepCopy(); }
+    public String getGenerateDocNo() { return generateDocNo; }
 
     /** 读取单据顺序（doc_order）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocOrder() { return docOrder.deepCopy(); }
+    public String getDocOrder() { return docOrder; }
 
     /** 读取是否生成运营账簿分录（is_generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry.deepCopy(); }
+    public String getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry; }
 
     /** 读取是否运营账簿成本分录（is_org_ledger_cost_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsOrgLedgerCostEntry() { return isOrgLedgerCostEntry.deepCopy(); }
+    public String getIsOrgLedgerCostEntry() { return isOrgLedgerCostEntry; }
 
     /** 读取是否生成管理账簿分录（is_generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry.deepCopy(); }
+    public String getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry; }
 
     /** 读取是否管理账簿成本分录（is_manage_ledger_cost_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsManageLedgerCostEntry() { return isManageLedgerCostEntry.deepCopy(); }
+    public String getIsManageLedgerCostEntry() { return isManageLedgerCostEntry; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -336,34 +336,34 @@ public final class PurchaseIssueReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取采购退货出库单单身（purchase_return_stock_out_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<PurchaseIssueReadResponseDataPurchaseIssueD> getPurchaseReturnStockOutDetail() { return purchaseReturnStockOutDetail; }

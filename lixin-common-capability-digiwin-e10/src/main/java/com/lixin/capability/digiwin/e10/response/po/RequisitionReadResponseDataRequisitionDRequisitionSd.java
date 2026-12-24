@@ -14,7 +14,7 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     /** 序号；外部字段seq_no。 */
     @JsonProperty("seq_no") private final BigInteger seqNo;
     /** APS单号；外部字段aps_doc_no。 */
-    @JsonProperty("aps_doc_no") private final JsonNode apsDocNo;
+    @JsonProperty("aps_doc_no") private final String apsDocNo;
     /** 需求日期；外部字段demand_date。 */
     @JsonProperty("demand_date") private final String demandDate;
     /** 供给量；外部字段demand_qty。 */
@@ -28,7 +28,7 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     /** 已采数量；外部字段purchased_qty。 */
     @JsonProperty("purchased_qty") private final BigDecimal purchasedQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单身需求日期；外部字段body_demand_date。 */
     @JsonProperty("body_demand_date") private final String bodyDemandDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -44,33 +44,33 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源序号；外部字段source_doc_seq。 */
     @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
     /** 来源次序号；外部字段source_doc_sub_seq。 */
     @JsonProperty("source_doc_sub_seq") private final BigInteger sourceDocSubSeq;
     /** 来源单据.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 参考单据.RTK；外部字段reference_source_type_key。 */
-    @JsonProperty("reference_source_type_key") private final JsonNode referenceSourceTypeKey;
+    @JsonProperty("reference_source_type_key") private final String referenceSourceTypeKey;
     /** 参考单据单号；外部字段reference_doc_no。 */
-    @JsonProperty("reference_doc_no") private final JsonNode referenceDocNo;
+    @JsonProperty("reference_doc_no") private final String referenceDocNo;
     /** 参考单据序号；外部字段reference_doc_seq。 */
     @JsonProperty("reference_doc_seq") private final BigInteger referenceDocSeq;
     /** 参考单据子序号；外部字段reference_doc_sub_seq。 */
@@ -79,14 +79,14 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     private RequisitionReadResponseDataRequisitionDRequisitionSd(JsonNode node) {
         super(node);
         seqNo = exchangeInteger("seq_no");
-        apsDocNo = value("aps_doc_no");
+        apsDocNo = text("aps_doc_no");
         demandDate = text("demand_date");
         demandQty = exchangeDecimal("demand_qty");
         isLock = exchangeBool("is_lock");
         planShippingDate = text("plan_shipping_date");
         purchaseVerificationOrder = exchangeInteger("purchase_verification_order");
         purchasedQty = exchangeDecimal("purchased_qty");
-        remark = value("remark");
+        remark = text("remark");
         bodyDemandDate = text("body_demand_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -94,20 +94,20 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        sourceDocNo = value("source_doc_no");
+        sourceDocNo = text("source_doc_no");
         sourceDocSeq = exchangeInteger("source_doc_seq");
         sourceDocSubSeq = exchangeInteger("source_doc_sub_seq");
-        sourceTypeKey = value("source_type_key");
-        referenceSourceTypeKey = value("reference_source_type_key");
-        referenceDocNo = value("reference_doc_no");
+        sourceTypeKey = text("source_type_key");
+        referenceSourceTypeKey = text("reference_source_type_key");
+        referenceDocNo = text("reference_doc_no");
         referenceDocSeq = exchangeInteger("reference_doc_seq");
         referenceDocSubSeq = exchangeInteger("reference_doc_sub_seq");
     }
@@ -120,7 +120,7 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     public BigInteger getSeqNo() { return seqNo; }
 
     /** 读取APS单号（aps_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApsDocNo() { return apsDocNo.deepCopy(); }
+    public String getApsDocNo() { return apsDocNo; }
 
     /** 读取需求日期（demand_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDemandDate() { return demandDate; }
@@ -141,7 +141,7 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     public BigDecimal getPurchasedQty() { return purchasedQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单身需求日期（body_demand_date）；缺失/null和未知字段可由getSource区分。 */
     public String getBodyDemandDate() { return bodyDemandDate; }
@@ -165,22 +165,22 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -189,7 +189,7 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     public String getUdf042() { return udf042; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceDocSeq() { return sourceDocSeq; }
@@ -198,13 +198,13 @@ public final class RequisitionReadResponseDataRequisitionDRequisitionSd extends 
     public BigInteger getSourceDocSubSeq() { return sourceDocSubSeq; }
 
     /** 读取来源单据.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取参考单据.RTK（reference_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceSourceTypeKey() { return referenceSourceTypeKey.deepCopy(); }
+    public String getReferenceSourceTypeKey() { return referenceSourceTypeKey; }
 
     /** 读取参考单据单号（reference_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceDocNo() { return referenceDocNo.deepCopy(); }
+    public String getReferenceDocNo() { return referenceDocNo; }
 
     /** 读取参考单据序号（reference_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getReferenceDocSeq() { return referenceDocSeq; }

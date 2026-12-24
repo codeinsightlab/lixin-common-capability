@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupPlantDeleteResponseData extends E10ObservedRecord {
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 品号群组编号；外部字段item_group_no。 */
-    @JsonProperty("item_group_no") private final JsonNode itemGroupNo;
+    @JsonProperty("item_group_no") private final String itemGroupNo;
 
     private ItemGroupPlantDeleteResponseData(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        itemGroupNo = value("item_group_no");
+        omSiteId = text("om_site_id");
+        itemGroupNo = text("item_group_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class ItemGroupPlantDeleteResponseData extends E10ObservedRecord {
     public static ItemGroupPlantDeleteResponseData from(JsonNode node) { return new ItemGroupPlantDeleteResponseData(node); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取品号群组编号（item_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupNo() { return itemGroupNo.deepCopy(); }
+    public String getItemGroupNo() { return itemGroupNo; }
 
 }

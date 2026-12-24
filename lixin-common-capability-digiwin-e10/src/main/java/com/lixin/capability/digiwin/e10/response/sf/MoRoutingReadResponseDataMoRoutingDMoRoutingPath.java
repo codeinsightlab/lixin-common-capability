@@ -12,83 +12,83 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingReadResponseDataMoRoutingDMoRoutingPath extends E10ObservedRecord {
     /** 后工序；外部字段next_op_seq。 */
-    @JsonProperty("next_op_seq") private final JsonNode nextOpSeq;
+    @JsonProperty("next_op_seq") private final String nextOpSeq;
     /** 加工前单位编号；外部字段before_process_unit_no。 */
-    @JsonProperty("before_process_unit_no") private final JsonNode beforeProcessUnitNo;
+    @JsonProperty("before_process_unit_no") private final String beforeProcessUnitNo;
     /** 加工前单位名称；外部字段before_process_unit_name。 */
-    @JsonProperty("before_process_unit_name") private final JsonNode beforeProcessUnitName;
+    @JsonProperty("before_process_unit_name") private final String beforeProcessUnitName;
     /** 加工后单位编号；外部字段after_process_unit_no。 */
-    @JsonProperty("after_process_unit_no") private final JsonNode afterProcessUnitNo;
+    @JsonProperty("after_process_unit_no") private final String afterProcessUnitNo;
     /** 加工后单位名称；外部字段after_process_unit_name。 */
-    @JsonProperty("after_process_unit_name") private final JsonNode afterProcessUnitName;
+    @JsonProperty("after_process_unit_name") private final String afterProcessUnitName;
     /** 转换率；外部字段conversion_rate。 */
     @JsonProperty("conversion_rate") private final BigDecimal conversionRate;
     /** 累计转换率；外部字段accumulative_conversion_rate。 */
-    @JsonProperty("accumulative_conversion_rate") private final JsonNode accumulativeConversionRate;
+    @JsonProperty("accumulative_conversion_rate") private final String accumulativeConversionRate;
     /** 底数；外部字段base_number。 */
     @JsonProperty("base_number") private final BigInteger baseNumber;
     /** 组成用量；外部字段component_qty。 */
     @JsonProperty("component_qty") private final BigDecimal componentQty;
     /** 路径类型；外部字段path_type。 */
-    @JsonProperty("path_type") private final JsonNode pathType;
+    @JsonProperty("path_type") private final String pathType;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private MoRoutingReadResponseDataMoRoutingDMoRoutingPath(JsonNode node) {
         super(node);
-        nextOpSeq = value("next_op_seq");
-        beforeProcessUnitNo = value("before_process_unit_no");
-        beforeProcessUnitName = value("before_process_unit_name");
-        afterProcessUnitNo = value("after_process_unit_no");
-        afterProcessUnitName = value("after_process_unit_name");
+        nextOpSeq = text("next_op_seq");
+        beforeProcessUnitNo = text("before_process_unit_no");
+        beforeProcessUnitName = text("before_process_unit_name");
+        afterProcessUnitNo = text("after_process_unit_no");
+        afterProcessUnitName = text("after_process_unit_name");
         conversionRate = exchangeDecimal("conversion_rate");
-        accumulativeConversionRate = value("accumulative_conversion_rate");
+        accumulativeConversionRate = text("accumulative_conversion_rate");
         baseNumber = exchangeInteger("base_number");
         componentQty = exchangeDecimal("component_qty");
-        pathType = value("path_type");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        pathType = text("path_type");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -96,25 +96,25 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingPath extends E10O
     public static MoRoutingReadResponseDataMoRoutingDMoRoutingPath from(JsonNode node) { return new MoRoutingReadResponseDataMoRoutingDMoRoutingPath(node); }
 
     /** 读取后工序（next_op_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNextOpSeq() { return nextOpSeq.deepCopy(); }
+    public String getNextOpSeq() { return nextOpSeq; }
 
     /** 读取加工前单位编号（before_process_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeforeProcessUnitNo() { return beforeProcessUnitNo.deepCopy(); }
+    public String getBeforeProcessUnitNo() { return beforeProcessUnitNo; }
 
     /** 读取加工前单位名称（before_process_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeforeProcessUnitName() { return beforeProcessUnitName.deepCopy(); }
+    public String getBeforeProcessUnitName() { return beforeProcessUnitName; }
 
     /** 读取加工后单位编号（after_process_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAfterProcessUnitNo() { return afterProcessUnitNo.deepCopy(); }
+    public String getAfterProcessUnitNo() { return afterProcessUnitNo; }
 
     /** 读取加工后单位名称（after_process_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAfterProcessUnitName() { return afterProcessUnitName.deepCopy(); }
+    public String getAfterProcessUnitName() { return afterProcessUnitName; }
 
     /** 读取转换率（conversion_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getConversionRate() { return conversionRate; }
 
     /** 读取累计转换率（accumulative_conversion_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccumulativeConversionRate() { return accumulativeConversionRate.deepCopy(); }
+    public String getAccumulativeConversionRate() { return accumulativeConversionRate; }
 
     /** 读取底数（base_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getBaseNumber() { return baseNumber; }
@@ -123,51 +123,51 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingPath extends E10O
     public BigDecimal getComponentQty() { return componentQty; }
 
     /** 读取路径类型（path_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPathType() { return pathType.deepCopy(); }
+    public String getPathType() { return pathType; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

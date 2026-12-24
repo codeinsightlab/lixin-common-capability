@@ -14,7 +14,7 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 分期名称；外部字段instalment_name。 */
-    @JsonProperty("instalment_name") private final JsonNode instalmentName;
+    @JsonProperty("instalment_name") private final String instalmentName;
     /** 分期比率；外部字段instalment_rate。 */
     @JsonProperty("instalment_rate") private final BigDecimal instalmentRate;
     /** 分期原币金额；外部字段instalment_trans_curr_amount。 */
@@ -22,7 +22,7 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     /** 执行日；外部字段execute_date。 */
     @JsonProperty("execute_date") private final String executeDate;
     /** 可预付原币金额；外部字段can_plan_payment_trans_curr_amount。 */
-    @JsonProperty("can_plan_payment_trans_curr_amount") private final JsonNode canPlanPaymentTransCurrAmount;
+    @JsonProperty("can_plan_payment_trans_curr_amount") private final String canPlanPaymentTransCurrAmount;
     /** 原币已结算金额；外部字段settled_trans_curr_amount。 */
     @JsonProperty("settled_trans_curr_amount") private final BigDecimal settledTransCurrAmount;
     /** 原币已核销金额；外部字段trans_curr_verification_amount。 */
@@ -34,9 +34,9 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     /** 基准日；外部字段base_date。 */
     @JsonProperty("base_date") private final String baseDate;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件名称；外部字段payment_condition_ame。 */
-    @JsonProperty("payment_condition_ame") private final JsonNode paymentConditionAme;
+    @JsonProperty("payment_condition_ame") private final String paymentConditionAme;
     /** 兑现日；外部字段cashing_date。 */
     @JsonProperty("cashing_date") private final String cashingDate;
     /** 付款日；外部字段payment_date。 */
@@ -56,51 +56,51 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     /** 现金折扣率3；外部字段cash_discount_rate3。 */
     @JsonProperty("cash_discount_rate3") private final BigDecimal cashDiscountRate3;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private PurchaseContractReadResponseDataPoContractInstal(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        instalmentName = value("instalment_name");
+        instalmentName = text("instalment_name");
         instalmentRate = exchangeDecimal("instalment_rate");
         instalmentTransCurrAmount = exchangeDecimal("instalment_trans_curr_amount");
         executeDate = text("execute_date");
-        canPlanPaymentTransCurrAmount = value("can_plan_payment_trans_curr_amount");
+        canPlanPaymentTransCurrAmount = text("can_plan_payment_trans_curr_amount");
         settledTransCurrAmount = exchangeDecimal("settled_trans_curr_amount");
         transCurrVerificationAmount = exchangeDecimal("trans_curr_verification_amount");
         notPaymentTransCurrBalance = exchangeDecimal("not_payment_trans_curr_balance");
         baseDateSource = exchangeInteger("base_date_source");
         baseDate = text("base_date");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionAme = value("payment_condition_ame");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionAme = text("payment_condition_ame");
         cashingDate = text("cashing_date");
         paymentDate = text("payment_date");
         cashDiscountDueDate1 = text("cash_discount_due_date1");
@@ -110,21 +110,21 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
         cashDiscountRate1 = exchangeDecimal("cash_discount_rate1");
         cashDiscountRate2 = exchangeDecimal("cash_discount_rate2");
         cashDiscountRate3 = exchangeDecimal("cash_discount_rate3");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -135,7 +135,7 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     public BigInteger getSeq() { return seq; }
 
     /** 读取分期名称（instalment_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentName() { return instalmentName.deepCopy(); }
+    public String getInstalmentName() { return instalmentName; }
 
     /** 读取分期比率（instalment_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInstalmentRate() { return instalmentRate; }
@@ -147,7 +147,7 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     public String getExecuteDate() { return executeDate; }
 
     /** 读取可预付原币金额（can_plan_payment_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCanPlanPaymentTransCurrAmount() { return canPlanPaymentTransCurrAmount.deepCopy(); }
+    public String getCanPlanPaymentTransCurrAmount() { return canPlanPaymentTransCurrAmount; }
 
     /** 读取原币已结算金额（settled_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSettledTransCurrAmount() { return settledTransCurrAmount; }
@@ -165,10 +165,10 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     public String getBaseDate() { return baseDate; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件名称（payment_condition_ame）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionAme() { return paymentConditionAme.deepCopy(); }
+    public String getPaymentConditionAme() { return paymentConditionAme; }
 
     /** 读取兑现日（cashing_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCashingDate() { return cashingDate; }
@@ -198,48 +198,48 @@ public final class PurchaseContractReadResponseDataPoContractInstal extends E10O
     public BigDecimal getCashDiscountRate3() { return cashDiscountRate3; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

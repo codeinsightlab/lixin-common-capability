@@ -13,41 +13,41 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ExportShippingInstReadResponseData extends E10ObservedRecord {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 运输公司编号；外部字段transport_company_no。 */
-    @JsonProperty("transport_company_no") private final JsonNode transportCompanyNo;
+    @JsonProperty("transport_company_no") private final String transportCompanyNo;
     /** 运输公司名称；外部字段transport_company_name。 */
-    @JsonProperty("transport_company_name") private final JsonNode transportCompanyName;
+    @JsonProperty("transport_company_name") private final String transportCompanyName;
     /** 负责员工编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private final JsonNode responsibilityEmployeeNo;
+    @JsonProperty("responsibility_employee_no") private final String responsibilityEmployeeNo;
     /** 负责员工名称；外部字段responsibility_employee_name。 */
-    @JsonProperty("responsibility_employee_name") private final JsonNode responsibilityEmployeeName;
+    @JsonProperty("responsibility_employee_name") private final String responsibilityEmployeeName;
     /** 负责部门编号；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
+    @JsonProperty("responsibility_department_no") private final String responsibilityDepartmentNo;
     /** 负责部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 运货日期；外部字段transfer_date。 */
     @JsonProperty("transfer_date") private final String transferDate;
     /** 货柜场；外部字段container_yard。 */
-    @JsonProperty("container_yard") private final JsonNode containerYard;
+    @JsonProperty("container_yard") private final String containerYard;
     /** 货柜号码；外部字段container_no。 */
-    @JsonProperty("container_no") private final JsonNode containerNo;
+    @JsonProperty("container_no") private final String containerNo;
     /** 货柜尺寸；外部字段container_size。 */
-    @JsonProperty("container_size") private final JsonNode containerSize;
+    @JsonProperty("container_size") private final String containerSize;
     /** 船名；外部字段ship_name。 */
-    @JsonProperty("ship_name") private final JsonNode shipName;
+    @JsonProperty("ship_name") private final String shipName;
     /** 船次；外部字段voyage_no。 */
-    @JsonProperty("voyage_no") private final JsonNode voyageNo;
+    @JsonProperty("voyage_no") private final String voyageNo;
     /** 总重量；外部字段total_weight。 */
     @JsonProperty("total_weight") private final BigDecimal totalWeight;
     /** 总材积；外部字段total_volume。 */
@@ -55,17 +55,17 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     /** 总件数；外部字段total_number_of_pieces。 */
     @JsonProperty("total_number_of_pieces") private final BigInteger totalNumberOfPieces;
     /** 重量单位编号；外部字段weight_unit_no。 */
-    @JsonProperty("weight_unit_no") private final JsonNode weightUnitNo;
+    @JsonProperty("weight_unit_no") private final String weightUnitNo;
     /** 重量单位名称；外部字段weight_unit_name。 */
-    @JsonProperty("weight_unit_name") private final JsonNode weightUnitName;
+    @JsonProperty("weight_unit_name") private final String weightUnitName;
     /** 材积单位编号；外部字段volume_unit_no。 */
-    @JsonProperty("volume_unit_no") private final JsonNode volumeUnitNo;
+    @JsonProperty("volume_unit_no") private final String volumeUnitNo;
     /** 材积单位名称；外部字段volume_unit_name。 */
-    @JsonProperty("volume_unit_name") private final JsonNode volumeUnitName;
+    @JsonProperty("volume_unit_name") private final String volumeUnitName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -79,43 +79,43 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 出口货运通知单明细；外部字段export_transport_notice_detail。 */
@@ -123,58 +123,58 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
 
     private ExportShippingInstReadResponseData(JsonNode node) {
         super(node);
-        omRegionId = value("om_region_id");
-        salesCenterName = value("sales_center_name");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        omRegionId = text("om_region_id");
+        salesCenterName = text("sales_center_name");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         docNo = text("doc_no");
-        transportCompanyNo = value("transport_company_no");
-        transportCompanyName = value("transport_company_name");
-        responsibilityEmployeeNo = value("responsibility_employee_no");
-        responsibilityEmployeeName = value("responsibility_employee_name");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsibilityDepartmentName = value("responsibility_department_name");
+        transportCompanyNo = text("transport_company_no");
+        transportCompanyName = text("transport_company_name");
+        responsibilityEmployeeNo = text("responsibility_employee_no");
+        responsibilityEmployeeName = text("responsibility_employee_name");
+        responsibilityDepartmentNo = text("responsibility_department_no");
+        responsibilityDepartmentName = text("responsibility_department_name");
         docDate = text("doc_date");
         transferDate = text("transfer_date");
-        containerYard = value("container_yard");
-        containerNo = value("container_no");
-        containerSize = value("container_size");
-        shipName = value("ship_name");
-        voyageNo = value("voyage_no");
+        containerYard = text("container_yard");
+        containerNo = text("container_no");
+        containerSize = text("container_size");
+        shipName = text("ship_name");
+        voyageNo = text("voyage_no");
         totalWeight = exchangeDecimal("total_weight");
         totalVolume = exchangeDecimal("total_volume");
         totalNumberOfPieces = exchangeInteger("total_number_of_pieces");
-        weightUnitNo = value("weight_unit_no");
-        weightUnitName = value("weight_unit_name");
-        volumeUnitNo = value("volume_unit_no");
-        volumeUnitName = value("volume_unit_name");
-        remark = value("remark");
-        approveStatus = value("approve_status");
+        weightUnitNo = text("weight_unit_no");
+        weightUnitName = text("weight_unit_name");
+        volumeUnitNo = text("volume_unit_no");
+        volumeUnitName = text("volume_unit_name");
+        remark = text("remark");
+        approveStatus = text("approve_status");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         exportTransportNoticeDetail = records("export_transport_notice_detail", ExportShippingInstReadResponseDataExportShippingInstD::from);
     }
@@ -184,37 +184,37 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     public static ExportShippingInstReadResponseData from(JsonNode node) { return new ExportShippingInstReadResponseData(node); }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocNo() { return docNo; }
 
     /** 读取运输公司编号（transport_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportCompanyNo() { return transportCompanyNo.deepCopy(); }
+    public String getTransportCompanyNo() { return transportCompanyNo; }
 
     /** 读取运输公司名称（transport_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportCompanyName() { return transportCompanyName.deepCopy(); }
+    public String getTransportCompanyName() { return transportCompanyName; }
 
     /** 读取负责员工编号（responsibility_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo.deepCopy(); }
+    public String getResponsibilityEmployeeNo() { return responsibilityEmployeeNo; }
 
     /** 读取负责员工名称（responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeName() { return responsibilityEmployeeName.deepCopy(); }
+    public String getResponsibilityEmployeeName() { return responsibilityEmployeeName; }
 
     /** 读取负责部门编号（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
+    public String getResponsibilityDepartmentNo() { return responsibilityDepartmentNo; }
 
     /** 读取负责部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -223,19 +223,19 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     public String getTransferDate() { return transferDate; }
 
     /** 读取货柜场（container_yard）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getContainerYard() { return containerYard.deepCopy(); }
+    public String getContainerYard() { return containerYard; }
 
     /** 读取货柜号码（container_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getContainerNo() { return containerNo.deepCopy(); }
+    public String getContainerNo() { return containerNo; }
 
     /** 读取货柜尺寸（container_size）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getContainerSize() { return containerSize.deepCopy(); }
+    public String getContainerSize() { return containerSize; }
 
     /** 读取船名（ship_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShipName() { return shipName.deepCopy(); }
+    public String getShipName() { return shipName; }
 
     /** 读取船次（voyage_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoyageNo() { return voyageNo.deepCopy(); }
+    public String getVoyageNo() { return voyageNo; }
 
     /** 读取总重量（total_weight）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTotalWeight() { return totalWeight; }
@@ -247,22 +247,22 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     public BigInteger getTotalNumberOfPieces() { return totalNumberOfPieces; }
 
     /** 读取重量单位编号（weight_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightUnitNo() { return weightUnitNo.deepCopy(); }
+    public String getWeightUnitNo() { return weightUnitNo; }
 
     /** 读取重量单位名称（weight_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightUnitName() { return weightUnitName.deepCopy(); }
+    public String getWeightUnitName() { return weightUnitName; }
 
     /** 读取材积单位编号（volume_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVolumeUnitNo() { return volumeUnitNo.deepCopy(); }
+    public String getVolumeUnitNo() { return volumeUnitNo; }
 
     /** 读取材积单位名称（volume_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVolumeUnitName() { return volumeUnitName.deepCopy(); }
+    public String getVolumeUnitName() { return volumeUnitName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -283,22 +283,22 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -307,37 +307,37 @@ public final class ExportShippingInstReadResponseData extends E10ObservedRecord 
     public String getUdf042() { return udf042; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

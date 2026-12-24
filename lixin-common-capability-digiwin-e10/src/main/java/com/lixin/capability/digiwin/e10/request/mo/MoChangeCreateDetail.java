@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,11 +11,11 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoChangeCreateDetail {
     /** 变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private JsonNode changeType;
+    @JsonProperty("change_type") private String changeType;
     /** 读取变更类型（change_type）；null表示未提供。 */
-    public JsonNode getChangeType() { return changeType == null ? null : changeType.deepCopy(); }
+    public String getChangeType() { return changeType; }
     /** 设置变更类型（change_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeType(JsonNode value) { changeType = value == null ? null : value.deepCopy(); }
+    public void setChangeType(String value) { changeType = value; }
 
     /** 变更序号；外部字段change_seq。 */
     @JsonProperty("change_seq") private BigInteger changeSeq;
@@ -26,32 +25,32 @@ public final class MoChangeCreateDetail {
     public void setChangeSeq(BigInteger value) { changeSeq = value; }
 
     /** 材料品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取材料品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置材料品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 材料品名；外部字段item_name。 */
-    @JsonProperty("item_name") private JsonNode itemName;
+    @JsonProperty("item_name") private String itemName;
     /** 读取材料品名（item_name）；null表示未提供。 */
-    public JsonNode getItemName() { return itemName == null ? null : itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
     /** 设置材料品名（item_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemName(JsonNode value) { itemName = value == null ? null : value.deepCopy(); }
+    public void setItemName(String value) { itemName = value; }
 
     /** 材料规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private JsonNode itemSpec;
+    @JsonProperty("item_spec") private String itemSpec;
     /** 读取材料规格（item_spec）；null表示未提供。 */
-    public JsonNode getItemSpec() { return itemSpec == null ? null : itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
     /** 设置材料规格（item_spec）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemSpec(JsonNode value) { itemSpec = value == null ? null : value.deepCopy(); }
+    public void setItemSpec(String value) { itemSpec = value; }
 
     /** 需领用量；外部字段required_qty。 */
     @JsonProperty("required_qty") private BigDecimal requiredQty;
@@ -89,39 +88,39 @@ public final class MoChangeCreateDetail {
     public void setOpSeq(BigInteger value) { opSeq = value; }
 
     /** 工艺编号；外部字段operation_no。 */
-    @JsonProperty("operation_no") private JsonNode operationNo;
+    @JsonProperty("operation_no") private String operationNo;
     /** 读取工艺编号（operation_no）；null表示未提供。 */
-    public JsonNode getOperationNo() { return operationNo == null ? null : operationNo.deepCopy(); }
+    public String getOperationNo() { return operationNo; }
     /** 设置工艺编号（operation_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setOperationNo(JsonNode value) { operationNo = value == null ? null : value.deepCopy(); }
+    public void setOperationNo(String value) { operationNo = value; }
 
     /** 仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private String warehouseNo;
     /** 读取仓库编号（warehouse_no）；null表示未提供。 */
-    public JsonNode getWarehouseNo() { return warehouseNo == null ? null : warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
     /** 设置仓库编号（warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWarehouseNo(JsonNode value) { warehouseNo = value == null ? null : value.deepCopy(); }
+    public void setWarehouseNo(String value) { warehouseNo = value; }
 
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private String storageSpacesNo;
     /** 读取库位编号（storage_spaces_no）；null表示未提供。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo == null ? null : storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
     /** 设置库位编号（storage_spaces_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStorageSpacesNo(JsonNode value) { storageSpacesNo = value == null ? null : value.deepCopy(); }
+    public void setStorageSpacesNo(String value) { storageSpacesNo = value; }
 
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private JsonNode lotNo;
+    @JsonProperty("lot_no") private String lotNo;
     /** 读取批号（lot_no）；null表示未提供。 */
-    public JsonNode getLotNo() { return lotNo == null ? null : lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
     /** 设置批号（lot_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLotNo(JsonNode value) { lotNo = value == null ? null : value.deepCopy(); }
+    public void setLotNo(String value) { lotNo = value; }
 
     /** 供料方式；外部字段feeding_mode。 */
-    @JsonProperty("feeding_mode") private JsonNode feedingMode;
+    @JsonProperty("feeding_mode") private String feedingMode;
     /** 读取供料方式（feeding_mode）；null表示未提供。 */
-    public JsonNode getFeedingMode() { return feedingMode == null ? null : feedingMode.deepCopy(); }
+    public String getFeedingMode() { return feedingMode; }
     /** 设置供料方式（feeding_mode）；不做未获证实的类型转换或默认值填充。 */
-    public void setFeedingMode(JsonNode value) { feedingMode = value == null ? null : value.deepCopy(); }
+    public void setFeedingMode(String value) { feedingMode = value; }
 
     /** 超领率；外部字段over_picking_rate。 */
     @JsonProperty("over_picking_rate") private BigDecimal overPickingRate;
@@ -138,11 +137,11 @@ public final class MoChangeCreateDetail {
     public void setLackPickingRate(BigDecimal value) { lackPickingRate = value; }
 
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private JsonNode projectNo;
+    @JsonProperty("project_no") private String projectNo;
     /** 读取项目编号（project_no）；null表示未提供。 */
-    public JsonNode getProjectNo() { return projectNo == null ? null : projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
     /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectNo(JsonNode value) { projectNo = value == null ? null : value.deepCopy(); }
+    public void setProjectNo(String value) { projectNo = value; }
 
     /** 插件位置；外部字段plug_position。 */
     @JsonProperty("plug_position") private String plugPosition;
@@ -152,24 +151,24 @@ public final class MoChangeCreateDetail {
     public void setPlugPosition(String value) { plugPosition = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 上阶主件特征码；外部字段upper_level_item_feature_no。 */
-    @JsonProperty("upper_level_item_feature_no") private JsonNode upperLevelItemFeatureNo;
+    @JsonProperty("upper_level_item_feature_no") private String upperLevelItemFeatureNo;
     /** 读取上阶主件特征码（upper_level_item_feature_no）；null表示未提供。 */
-    public JsonNode getUpperLevelItemFeatureNo() { return upperLevelItemFeatureNo == null ? null : upperLevelItemFeatureNo.deepCopy(); }
+    public String getUpperLevelItemFeatureNo() { return upperLevelItemFeatureNo; }
     /** 设置上阶主件特征码（upper_level_item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUpperLevelItemFeatureNo(JsonNode value) { upperLevelItemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setUpperLevelItemFeatureNo(String value) { upperLevelItemFeatureNo = value; }
 
     /** 上阶主件品号；外部字段upper_level_item_no。 */
-    @JsonProperty("upper_level_item_no") private JsonNode upperLevelItemNo;
+    @JsonProperty("upper_level_item_no") private String upperLevelItemNo;
     /** 读取上阶主件品号（upper_level_item_no）；null表示未提供。 */
-    public JsonNode getUpperLevelItemNo() { return upperLevelItemNo == null ? null : upperLevelItemNo.deepCopy(); }
+    public String getUpperLevelItemNo() { return upperLevelItemNo; }
     /** 设置上阶主件品号（upper_level_item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUpperLevelItemNo(JsonNode value) { upperLevelItemNo = value == null ? null : value.deepCopy(); }
+    public void setUpperLevelItemNo(String value) { upperLevelItemNo = value; }
 
 }

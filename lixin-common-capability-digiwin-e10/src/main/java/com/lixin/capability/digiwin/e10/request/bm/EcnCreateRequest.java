@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EcnCreateRequest {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -34,53 +33,53 @@ public final class EcnCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 变更范围；外部字段change_content。 */
-    @JsonProperty("change_content") private JsonNode changeContent;
+    @JsonProperty("change_content") private String changeContent;
     /** 读取变更范围（change_content）；null表示未提供。 */
-    public JsonNode getChangeContent() { return changeContent == null ? null : changeContent.deepCopy(); }
+    public String getChangeContent() { return changeContent; }
     /** 设置变更范围（change_content）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeContent(JsonNode value) { changeContent = value == null ? null : value.deepCopy(); }
+    public void setChangeContent(String value) { changeContent = value; }
 
     /** 业务员编号；外部字段ecn_initiator_no。 */
-    @JsonProperty("ecn_initiator_no") private JsonNode ecnInitiatorNo;
+    @JsonProperty("ecn_initiator_no") private String ecnInitiatorNo;
     /** 读取业务员编号（ecn_initiator_no）；null表示未提供。 */
-    public JsonNode getEcnInitiatorNo() { return ecnInitiatorNo == null ? null : ecnInitiatorNo.deepCopy(); }
+    public String getEcnInitiatorNo() { return ecnInitiatorNo; }
     /** 设置业务员编号（ecn_initiator_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setEcnInitiatorNo(JsonNode value) { ecnInitiatorNo = value == null ? null : value.deepCopy(); }
+    public void setEcnInitiatorNo(String value) { ecnInitiatorNo = value; }
 
     /** 销售部门编号；外部字段change_department_no。 */
-    @JsonProperty("change_department_no") private JsonNode changeDepartmentNo;
+    @JsonProperty("change_department_no") private String changeDepartmentNo;
     /** 读取销售部门编号（change_department_no）；null表示未提供。 */
-    public JsonNode getChangeDepartmentNo() { return changeDepartmentNo == null ? null : changeDepartmentNo.deepCopy(); }
+    public String getChangeDepartmentNo() { return changeDepartmentNo; }
     /** 设置销售部门编号（change_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeDepartmentNo(JsonNode value) { changeDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setChangeDepartmentNo(String value) { changeDepartmentNo = value; }
 
     /** 紧急等级编号；外部字段urgency_no。 */
-    @JsonProperty("urgency_no") private JsonNode urgencyNo;
+    @JsonProperty("urgency_no") private String urgencyNo;
     /** 读取紧急等级编号（urgency_no）；null表示未提供。 */
-    public JsonNode getUrgencyNo() { return urgencyNo == null ? null : urgencyNo.deepCopy(); }
+    public String getUrgencyNo() { return urgencyNo; }
     /** 设置紧急等级编号（urgency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUrgencyNo(JsonNode value) { urgencyNo = value == null ? null : value.deepCopy(); }
+    public void setUrgencyNo(String value) { urgencyNo = value; }
 
     /** 专案负责人；外部字段project_leader_no。 */
-    @JsonProperty("project_leader_no") private JsonNode projectLeaderNo;
+    @JsonProperty("project_leader_no") private String projectLeaderNo;
     /** 读取专案负责人（project_leader_no）；null表示未提供。 */
-    public JsonNode getProjectLeaderNo() { return projectLeaderNo == null ? null : projectLeaderNo.deepCopy(); }
+    public String getProjectLeaderNo() { return projectLeaderNo; }
     /** 设置专案负责人（project_leader_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectLeaderNo(JsonNode value) { projectLeaderNo = value == null ? null : value.deepCopy(); }
+    public void setProjectLeaderNo(String value) { projectLeaderNo = value; }
 
     /** 变更原因编号；外部字段change_reason_no。 */
-    @JsonProperty("change_reason_no") private JsonNode changeReasonNo;
+    @JsonProperty("change_reason_no") private String changeReasonNo;
     /** 读取变更原因编号（change_reason_no）；null表示未提供。 */
-    public JsonNode getChangeReasonNo() { return changeReasonNo == null ? null : changeReasonNo.deepCopy(); }
+    public String getChangeReasonNo() { return changeReasonNo; }
     /** 设置变更原因编号（change_reason_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeReasonNo(JsonNode value) { changeReasonNo = value == null ? null : value.deepCopy(); }
+    public void setChangeReasonNo(String value) { changeReasonNo = value; }
 
     /** 变更原因说明；外部字段change_reason_desc。 */
-    @JsonProperty("change_reason_desc") private JsonNode changeReasonDesc;
+    @JsonProperty("change_reason_desc") private String changeReasonDesc;
     /** 读取变更原因说明（change_reason_desc）；null表示未提供。 */
-    public JsonNode getChangeReasonDesc() { return changeReasonDesc == null ? null : changeReasonDesc.deepCopy(); }
+    public String getChangeReasonDesc() { return changeReasonDesc; }
     /** 设置变更原因说明（change_reason_desc）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeReasonDesc(JsonNode value) { changeReasonDesc = value == null ? null : value.deepCopy(); }
+    public void setChangeReasonDesc(String value) { changeReasonDesc = value; }
 
     /** 工程变更信息单身；外部字段ecn_detail。 */
     @JsonProperty("ecn_detail") private List<EcnCreateDetail> ecnDetail;

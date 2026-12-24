@@ -14,21 +14,21 @@ public final class ContractReadResponseDataContractDContractSd extends E10Observ
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 收货客户编号；外部字段receipt_customer_no。 */
-    @JsonProperty("receipt_customer_no") private final JsonNode receiptCustomerNo;
+    @JsonProperty("receipt_customer_no") private final String receiptCustomerNo;
     /** 收货客户名称；外部字段receipt_customer_name。 */
-    @JsonProperty("receipt_customer_name") private final JsonNode receiptCustomerName;
+    @JsonProperty("receipt_customer_name") private final String receiptCustomerName;
     /** 收货地址名称；外部字段receipt_address_name。 */
-    @JsonProperty("receipt_address_name") private final JsonNode receiptAddressName;
+    @JsonProperty("receipt_address_name") private final String receiptAddressName;
     /** 收货联系人名称；外部字段receipt_contact_person_name。 */
-    @JsonProperty("receipt_contact_person_name") private final JsonNode receiptContactPersonName;
+    @JsonProperty("receipt_contact_person_name") private final String receiptContactPersonName;
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 预交货日；外部字段plan_delivery_date。 */
     @JsonProperty("plan_delivery_date") private final String planDeliveryDate;
     /** 运输方式编号；外部字段transport_mode_no。 */
-    @JsonProperty("transport_mode_no") private final JsonNode transportModeNo;
+    @JsonProperty("transport_mode_no") private final String transportModeNo;
     /** 运输方式描述；外部字段transport_mode_name。 */
-    @JsonProperty("transport_mode_name") private final JsonNode transportModeName;
+    @JsonProperty("transport_mode_name") private final String transportModeName;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 订货业务数量；外部字段order_goods_business_qty。 */
@@ -36,65 +36,65 @@ public final class ContractReadResponseDataContractDContractSd extends E10Observ
     /** 订货计价数量；外部字段order_goods_valuation_qty。 */
     @JsonProperty("order_goods_valuation_qty") private final BigDecimal orderGoodsValuationQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private ContractReadResponseDataContractDContractSd(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        receiptCustomerNo = value("receipt_customer_no");
-        receiptCustomerName = value("receipt_customer_name");
-        receiptAddressName = value("receipt_address_name");
-        receiptContactPersonName = value("receipt_contact_person_name");
+        receiptCustomerNo = text("receipt_customer_no");
+        receiptCustomerName = text("receipt_customer_name");
+        receiptAddressName = text("receipt_address_name");
+        receiptContactPersonName = text("receipt_contact_person_name");
         businessQty = exchangeDecimal("business_qty");
         planDeliveryDate = text("plan_delivery_date");
-        transportModeNo = value("transport_mode_no");
-        transportModeName = value("transport_mode_name");
+        transportModeNo = text("transport_mode_no");
+        transportModeName = text("transport_mode_name");
         valuationQty = exchangeDecimal("valuation_qty");
         orderGoodsBusinessQty = exchangeDecimal("order_goods_business_qty");
         orderGoodsValuationQty = exchangeDecimal("order_goods_valuation_qty");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -105,16 +105,16 @@ public final class ContractReadResponseDataContractDContractSd extends E10Observ
     public BigInteger getSeq() { return seq; }
 
     /** 读取收货客户编号（receipt_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptCustomerNo() { return receiptCustomerNo.deepCopy(); }
+    public String getReceiptCustomerNo() { return receiptCustomerNo; }
 
     /** 读取收货客户名称（receipt_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptCustomerName() { return receiptCustomerName.deepCopy(); }
+    public String getReceiptCustomerName() { return receiptCustomerName; }
 
     /** 读取收货地址名称（receipt_address_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptAddressName() { return receiptAddressName.deepCopy(); }
+    public String getReceiptAddressName() { return receiptAddressName; }
 
     /** 读取收货联系人名称（receipt_contact_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptContactPersonName() { return receiptContactPersonName.deepCopy(); }
+    public String getReceiptContactPersonName() { return receiptContactPersonName; }
 
     /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBusinessQty() { return businessQty; }
@@ -123,10 +123,10 @@ public final class ContractReadResponseDataContractDContractSd extends E10Observ
     public String getPlanDeliveryDate() { return planDeliveryDate; }
 
     /** 读取运输方式编号（transport_mode_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeNo() { return transportModeNo.deepCopy(); }
+    public String getTransportModeNo() { return transportModeNo; }
 
     /** 读取运输方式描述（transport_mode_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeName() { return transportModeName.deepCopy(); }
+    public String getTransportModeName() { return transportModeName; }
 
     /** 读取计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationQty() { return valuationQty; }
@@ -138,48 +138,48 @@ public final class ContractReadResponseDataContractDContractSd extends E10Observ
     public BigDecimal getOrderGoodsValuationQty() { return orderGoodsValuationQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

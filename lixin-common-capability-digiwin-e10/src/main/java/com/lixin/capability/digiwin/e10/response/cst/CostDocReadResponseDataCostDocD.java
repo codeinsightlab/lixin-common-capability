@@ -11,122 +11,122 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CostDocReadResponseDataCostDocD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 成本要素编号；外部字段cost_element_no。 */
-    @JsonProperty("cost_element_no") private final JsonNode costElementNo;
+    @JsonProperty("cost_element_no") private final String costElementNo;
     /** 成本要素名称；外部字段cost_element_name。 */
-    @JsonProperty("cost_element_name") private final JsonNode costElementName;
+    @JsonProperty("cost_element_name") private final String costElementName;
     /** 成本要素类别；外部字段cost_element_category。 */
     @JsonProperty("cost_element_category") private final BigInteger costElementCategory;
     /** 期初本阶在制约量；外部字段opening_clwipeu_qty。 */
-    @JsonProperty("opening_clwipeu_qty") private final JsonNode openingClwipeuQty;
+    @JsonProperty("opening_clwipeu_qty") private final String openingClwipeuQty;
     /** 期初下阶在制约量；外部字段opening_llwipeu_qty。 */
-    @JsonProperty("opening_llwipeu_qty") private final JsonNode openingLlwipeuQty;
+    @JsonProperty("opening_llwipeu_qty") private final String openingLlwipeuQty;
     /** 期初在制成本；外部字段opening_in_process_cost。 */
-    @JsonProperty("opening_in_process_cost") private final JsonNode openingInProcessCost;
+    @JsonProperty("opening_in_process_cost") private final String openingInProcessCost;
     /** 期初在制本阶成本；外部字段opening_current_in_process_cost。 */
-    @JsonProperty("opening_current_in_process_cost") private final JsonNode openingCurrentInProcessCost;
+    @JsonProperty("opening_current_in_process_cost") private final String openingCurrentInProcessCost;
     /** 期初在制下阶成本；外部字段opening_lower_in_process_cost。 */
-    @JsonProperty("opening_lower_in_process_cost") private final JsonNode openingLowerInProcessCost;
+    @JsonProperty("opening_lower_in_process_cost") private final String openingLowerInProcessCost;
     /** 本期投入成本；外部字段current_period_input_cost。 */
-    @JsonProperty("current_period_input_cost") private final JsonNode currentPeriodInputCost;
+    @JsonProperty("current_period_input_cost") private final String currentPeriodInputCost;
     /** 本期本阶投入成本；外部字段current_period_current_input_cost。 */
-    @JsonProperty("current_period_current_input_cost") private final JsonNode currentPeriodCurrentInputCost;
+    @JsonProperty("current_period_current_input_cost") private final String currentPeriodCurrentInputCost;
     /** 本期下阶投入成本；外部字段current_period_lower_input_cost。 */
-    @JsonProperty("current_period_lower_input_cost") private final JsonNode currentPeriodLowerInputCost;
+    @JsonProperty("current_period_lower_input_cost") private final String currentPeriodLowerInputCost;
     /** 本期转出成本；外部字段current_period_transfer_out_cost。 */
-    @JsonProperty("current_period_transfer_out_cost") private final JsonNode currentPeriodTransferOutCost;
+    @JsonProperty("current_period_transfer_out_cost") private final String currentPeriodTransferOutCost;
     /** 本期本阶转出成本；外部字段current_period_current_transfer_out_cost。 */
-    @JsonProperty("current_period_current_transfer_out_cost") private final JsonNode currentPeriodCurrentTransferOutCost;
+    @JsonProperty("current_period_current_transfer_out_cost") private final String currentPeriodCurrentTransferOutCost;
     /** 本期下阶转出成本；外部字段current_period_lower_transfer_out_cost。 */
-    @JsonProperty("current_period_lower_transfer_out_cost") private final JsonNode currentPeriodLowerTransferOutCost;
+    @JsonProperty("current_period_lower_transfer_out_cost") private final String currentPeriodLowerTransferOutCost;
     /** 本期转出成本调整金额；外部字段current_period_transfer_out_cost_amt。 */
-    @JsonProperty("current_period_transfer_out_cost_amt") private final JsonNode currentPeriodTransferOutCostAmt;
+    @JsonProperty("current_period_transfer_out_cost_amt") private final String currentPeriodTransferOutCostAmt;
     /** 本期本阶转出成本调整金额；外部字段current_period_current_transfer_out_cost_amt。 */
-    @JsonProperty("current_period_current_transfer_out_cost_amt") private final JsonNode currentPeriodCurrentTransferOutCostAmt;
+    @JsonProperty("current_period_current_transfer_out_cost_amt") private final String currentPeriodCurrentTransferOutCostAmt;
     /** 本期下阶转出成本调整金额；外部字段current_period_lowerl_transfer_out_cost_amt。 */
-    @JsonProperty("current_period_lowerl_transfer_out_cost_amt") private final JsonNode currentPeriodLowerlTransferOutCostAmt;
+    @JsonProperty("current_period_lowerl_transfer_out_cost_amt") private final String currentPeriodLowerlTransferOutCostAmt;
     /** 本期多产出转出成本；外部字段current_period_multi_transfer_out_cost。 */
-    @JsonProperty("current_period_multi_transfer_out_cost") private final JsonNode currentPeriodMultiTransferOutCost;
+    @JsonProperty("current_period_multi_transfer_out_cost") private final String currentPeriodMultiTransferOutCost;
     /** 本期多产出本阶转出成本；外部字段current_period_multi_current_transfer_out_cost。 */
-    @JsonProperty("current_period_multi_current_transfer_out_cost") private final JsonNode currentPeriodMultiCurrentTransferOutCost;
+    @JsonProperty("current_period_multi_current_transfer_out_cost") private final String currentPeriodMultiCurrentTransferOutCost;
     /** 本期多产出下阶转出成本；外部字段current_period_multi_lower_transfer_out_cost。 */
-    @JsonProperty("current_period_multi_lower_transfer_out_cost") private final JsonNode currentPeriodMultiLowerTransferOutCost;
+    @JsonProperty("current_period_multi_lower_transfer_out_cost") private final String currentPeriodMultiLowerTransferOutCost;
     /** 期末本阶在制约量锁定标识；外部字段ending_current_in_process_appr_qty_lock_flag。 */
-    @JsonProperty("ending_current_in_process_appr_qty_lock_flag") private final JsonNode endingCurrentInProcessApprQtyLockFlag;
+    @JsonProperty("ending_current_in_process_appr_qty_lock_flag") private final String endingCurrentInProcessApprQtyLockFlag;
     /** 期末本阶在制约量；外部字段ending_current_in_process_appr_qty。 */
-    @JsonProperty("ending_current_in_process_appr_qty") private final JsonNode endingCurrentInProcessApprQty;
+    @JsonProperty("ending_current_in_process_appr_qty") private final String endingCurrentInProcessApprQty;
     /** 期末下阶在制约量锁定标识；外部字段ending_lower_in_process_appr_qty_lock_flag。 */
-    @JsonProperty("ending_lower_in_process_appr_qty_lock_flag") private final JsonNode endingLowerInProcessApprQtyLockFlag;
+    @JsonProperty("ending_lower_in_process_appr_qty_lock_flag") private final String endingLowerInProcessApprQtyLockFlag;
     /** 期末下阶在制约量；外部字段ending_lower_in_process_appr_qty。 */
-    @JsonProperty("ending_lower_in_process_appr_qty") private final JsonNode endingLowerInProcessApprQty;
+    @JsonProperty("ending_lower_in_process_appr_qty") private final String endingLowerInProcessApprQty;
     /** 期末在制成本合计；外部字段ending_in_process_cost_total。 */
-    @JsonProperty("ending_in_process_cost_total") private final JsonNode endingInProcessCostTotal;
+    @JsonProperty("ending_in_process_cost_total") private final String endingInProcessCostTotal;
     /** 期末在制本阶成本合计；外部字段ending_in_process_current_cost_total。 */
-    @JsonProperty("ending_in_process_current_cost_total") private final JsonNode endingInProcessCurrentCostTotal;
+    @JsonProperty("ending_in_process_current_cost_total") private final String endingInProcessCurrentCostTotal;
     /** 期末在制下阶成本合计；外部字段ending_in_process_lower_cost_total。 */
-    @JsonProperty("ending_in_process_lower_cost_total") private final JsonNode endingInProcessLowerCostTotal;
+    @JsonProperty("ending_in_process_lower_cost_total") private final String endingInProcessLowerCostTotal;
     /** 期末在制成本；外部字段ending_in_process_cost。 */
-    @JsonProperty("ending_in_process_cost") private final JsonNode endingInProcessCost;
+    @JsonProperty("ending_in_process_cost") private final String endingInProcessCost;
     /** 期末在制本阶成本；外部字段ending_in_process_current_cost。 */
-    @JsonProperty("ending_in_process_current_cost") private final JsonNode endingInProcessCurrentCost;
+    @JsonProperty("ending_in_process_current_cost") private final String endingInProcessCurrentCost;
     /** 期末在制下阶成本；外部字段ending_in_process_lower_cost。 */
-    @JsonProperty("ending_in_process_lower_cost") private final JsonNode endingInProcessLowerCost;
+    @JsonProperty("ending_in_process_lower_cost") private final String endingInProcessLowerCost;
     /** 期末多产出在制成本；外部字段ending_multi_in_process_cost。 */
-    @JsonProperty("ending_multi_in_process_cost") private final JsonNode endingMultiInProcessCost;
+    @JsonProperty("ending_multi_in_process_cost") private final String endingMultiInProcessCost;
     /** 期末多产出在制本阶成本；外部字段ending_multi_in_process_current_cost。 */
-    @JsonProperty("ending_multi_in_process_current_cost") private final JsonNode endingMultiInProcessCurrentCost;
+    @JsonProperty("ending_multi_in_process_current_cost") private final String endingMultiInProcessCurrentCost;
     /** 期末多产出在制下阶成本；外部字段ending_multi_in_process_lower_cost。 */
-    @JsonProperty("ending_multi_in_process_lower_cost") private final JsonNode endingMultiInProcessLowerCost;
+    @JsonProperty("ending_multi_in_process_lower_cost") private final String endingMultiInProcessLowerCost;
     /** 调整单成本金额；外部字段adjustment_cost_amt。 */
-    @JsonProperty("adjustment_cost_amt") private final JsonNode adjustmentCostAmt;
+    @JsonProperty("adjustment_cost_amt") private final String adjustmentCostAmt;
     /** 调整单本阶成本金额；外部字段adjustment_current_cost_amt。 */
-    @JsonProperty("adjustment_current_cost_amt") private final JsonNode adjustmentCurrentCostAmt;
+    @JsonProperty("adjustment_current_cost_amt") private final String adjustmentCurrentCostAmt;
     /** 调整单下阶成本金额；外部字段adjustment_lower_cost_amt。 */
-    @JsonProperty("adjustment_lower_cost_amt") private final JsonNode adjustmentLowerCostAmt;
+    @JsonProperty("adjustment_lower_cost_amt") private final String adjustmentLowerCostAmt;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private CostDocReadResponseDataCostDocD(JsonNode node) {
         super(node);
-        seq = value("seq");
-        costElementNo = value("cost_element_no");
-        costElementName = value("cost_element_name");
+        seq = text("seq");
+        costElementNo = text("cost_element_no");
+        costElementName = text("cost_element_name");
         costElementCategory = exchangeInteger("cost_element_category");
-        openingClwipeuQty = value("opening_clwipeu_qty");
-        openingLlwipeuQty = value("opening_llwipeu_qty");
-        openingInProcessCost = value("opening_in_process_cost");
-        openingCurrentInProcessCost = value("opening_current_in_process_cost");
-        openingLowerInProcessCost = value("opening_lower_in_process_cost");
-        currentPeriodInputCost = value("current_period_input_cost");
-        currentPeriodCurrentInputCost = value("current_period_current_input_cost");
-        currentPeriodLowerInputCost = value("current_period_lower_input_cost");
-        currentPeriodTransferOutCost = value("current_period_transfer_out_cost");
-        currentPeriodCurrentTransferOutCost = value("current_period_current_transfer_out_cost");
-        currentPeriodLowerTransferOutCost = value("current_period_lower_transfer_out_cost");
-        currentPeriodTransferOutCostAmt = value("current_period_transfer_out_cost_amt");
-        currentPeriodCurrentTransferOutCostAmt = value("current_period_current_transfer_out_cost_amt");
-        currentPeriodLowerlTransferOutCostAmt = value("current_period_lowerl_transfer_out_cost_amt");
-        currentPeriodMultiTransferOutCost = value("current_period_multi_transfer_out_cost");
-        currentPeriodMultiCurrentTransferOutCost = value("current_period_multi_current_transfer_out_cost");
-        currentPeriodMultiLowerTransferOutCost = value("current_period_multi_lower_transfer_out_cost");
-        endingCurrentInProcessApprQtyLockFlag = value("ending_current_in_process_appr_qty_lock_flag");
-        endingCurrentInProcessApprQty = value("ending_current_in_process_appr_qty");
-        endingLowerInProcessApprQtyLockFlag = value("ending_lower_in_process_appr_qty_lock_flag");
-        endingLowerInProcessApprQty = value("ending_lower_in_process_appr_qty");
-        endingInProcessCostTotal = value("ending_in_process_cost_total");
-        endingInProcessCurrentCostTotal = value("ending_in_process_current_cost_total");
-        endingInProcessLowerCostTotal = value("ending_in_process_lower_cost_total");
-        endingInProcessCost = value("ending_in_process_cost");
-        endingInProcessCurrentCost = value("ending_in_process_current_cost");
-        endingInProcessLowerCost = value("ending_in_process_lower_cost");
-        endingMultiInProcessCost = value("ending_multi_in_process_cost");
-        endingMultiInProcessCurrentCost = value("ending_multi_in_process_current_cost");
-        endingMultiInProcessLowerCost = value("ending_multi_in_process_lower_cost");
-        adjustmentCostAmt = value("adjustment_cost_amt");
-        adjustmentCurrentCostAmt = value("adjustment_current_cost_amt");
-        adjustmentLowerCostAmt = value("adjustment_lower_cost_amt");
-        remark = value("remark");
+        openingClwipeuQty = text("opening_clwipeu_qty");
+        openingLlwipeuQty = text("opening_llwipeu_qty");
+        openingInProcessCost = text("opening_in_process_cost");
+        openingCurrentInProcessCost = text("opening_current_in_process_cost");
+        openingLowerInProcessCost = text("opening_lower_in_process_cost");
+        currentPeriodInputCost = text("current_period_input_cost");
+        currentPeriodCurrentInputCost = text("current_period_current_input_cost");
+        currentPeriodLowerInputCost = text("current_period_lower_input_cost");
+        currentPeriodTransferOutCost = text("current_period_transfer_out_cost");
+        currentPeriodCurrentTransferOutCost = text("current_period_current_transfer_out_cost");
+        currentPeriodLowerTransferOutCost = text("current_period_lower_transfer_out_cost");
+        currentPeriodTransferOutCostAmt = text("current_period_transfer_out_cost_amt");
+        currentPeriodCurrentTransferOutCostAmt = text("current_period_current_transfer_out_cost_amt");
+        currentPeriodLowerlTransferOutCostAmt = text("current_period_lowerl_transfer_out_cost_amt");
+        currentPeriodMultiTransferOutCost = text("current_period_multi_transfer_out_cost");
+        currentPeriodMultiCurrentTransferOutCost = text("current_period_multi_current_transfer_out_cost");
+        currentPeriodMultiLowerTransferOutCost = text("current_period_multi_lower_transfer_out_cost");
+        endingCurrentInProcessApprQtyLockFlag = text("ending_current_in_process_appr_qty_lock_flag");
+        endingCurrentInProcessApprQty = text("ending_current_in_process_appr_qty");
+        endingLowerInProcessApprQtyLockFlag = text("ending_lower_in_process_appr_qty_lock_flag");
+        endingLowerInProcessApprQty = text("ending_lower_in_process_appr_qty");
+        endingInProcessCostTotal = text("ending_in_process_cost_total");
+        endingInProcessCurrentCostTotal = text("ending_in_process_current_cost_total");
+        endingInProcessLowerCostTotal = text("ending_in_process_lower_cost_total");
+        endingInProcessCost = text("ending_in_process_cost");
+        endingInProcessCurrentCost = text("ending_in_process_current_cost");
+        endingInProcessLowerCost = text("ending_in_process_lower_cost");
+        endingMultiInProcessCost = text("ending_multi_in_process_cost");
+        endingMultiInProcessCurrentCost = text("ending_multi_in_process_current_cost");
+        endingMultiInProcessLowerCost = text("ending_multi_in_process_lower_cost");
+        adjustmentCostAmt = text("adjustment_cost_amt");
+        adjustmentCurrentCostAmt = text("adjustment_current_cost_amt");
+        adjustmentLowerCostAmt = text("adjustment_lower_cost_amt");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -134,117 +134,117 @@ public final class CostDocReadResponseDataCostDocD extends E10ObservedRecord {
     public static CostDocReadResponseDataCostDocD from(JsonNode node) { return new CostDocReadResponseDataCostDocD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取成本要素编号（cost_element_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostElementNo() { return costElementNo.deepCopy(); }
+    public String getCostElementNo() { return costElementNo; }
 
     /** 读取成本要素名称（cost_element_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostElementName() { return costElementName.deepCopy(); }
+    public String getCostElementName() { return costElementName; }
 
     /** 读取成本要素类别（cost_element_category）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getCostElementCategory() { return costElementCategory; }
 
     /** 读取期初本阶在制约量（opening_clwipeu_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpeningClwipeuQty() { return openingClwipeuQty.deepCopy(); }
+    public String getOpeningClwipeuQty() { return openingClwipeuQty; }
 
     /** 读取期初下阶在制约量（opening_llwipeu_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpeningLlwipeuQty() { return openingLlwipeuQty.deepCopy(); }
+    public String getOpeningLlwipeuQty() { return openingLlwipeuQty; }
 
     /** 读取期初在制成本（opening_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpeningInProcessCost() { return openingInProcessCost.deepCopy(); }
+    public String getOpeningInProcessCost() { return openingInProcessCost; }
 
     /** 读取期初在制本阶成本（opening_current_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpeningCurrentInProcessCost() { return openingCurrentInProcessCost.deepCopy(); }
+    public String getOpeningCurrentInProcessCost() { return openingCurrentInProcessCost; }
 
     /** 读取期初在制下阶成本（opening_lower_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpeningLowerInProcessCost() { return openingLowerInProcessCost.deepCopy(); }
+    public String getOpeningLowerInProcessCost() { return openingLowerInProcessCost; }
 
     /** 读取本期投入成本（current_period_input_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodInputCost() { return currentPeriodInputCost.deepCopy(); }
+    public String getCurrentPeriodInputCost() { return currentPeriodInputCost; }
 
     /** 读取本期本阶投入成本（current_period_current_input_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodCurrentInputCost() { return currentPeriodCurrentInputCost.deepCopy(); }
+    public String getCurrentPeriodCurrentInputCost() { return currentPeriodCurrentInputCost; }
 
     /** 读取本期下阶投入成本（current_period_lower_input_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodLowerInputCost() { return currentPeriodLowerInputCost.deepCopy(); }
+    public String getCurrentPeriodLowerInputCost() { return currentPeriodLowerInputCost; }
 
     /** 读取本期转出成本（current_period_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodTransferOutCost() { return currentPeriodTransferOutCost.deepCopy(); }
+    public String getCurrentPeriodTransferOutCost() { return currentPeriodTransferOutCost; }
 
     /** 读取本期本阶转出成本（current_period_current_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodCurrentTransferOutCost() { return currentPeriodCurrentTransferOutCost.deepCopy(); }
+    public String getCurrentPeriodCurrentTransferOutCost() { return currentPeriodCurrentTransferOutCost; }
 
     /** 读取本期下阶转出成本（current_period_lower_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodLowerTransferOutCost() { return currentPeriodLowerTransferOutCost.deepCopy(); }
+    public String getCurrentPeriodLowerTransferOutCost() { return currentPeriodLowerTransferOutCost; }
 
     /** 读取本期转出成本调整金额（current_period_transfer_out_cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodTransferOutCostAmt() { return currentPeriodTransferOutCostAmt.deepCopy(); }
+    public String getCurrentPeriodTransferOutCostAmt() { return currentPeriodTransferOutCostAmt; }
 
     /** 读取本期本阶转出成本调整金额（current_period_current_transfer_out_cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodCurrentTransferOutCostAmt() { return currentPeriodCurrentTransferOutCostAmt.deepCopy(); }
+    public String getCurrentPeriodCurrentTransferOutCostAmt() { return currentPeriodCurrentTransferOutCostAmt; }
 
     /** 读取本期下阶转出成本调整金额（current_period_lowerl_transfer_out_cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodLowerlTransferOutCostAmt() { return currentPeriodLowerlTransferOutCostAmt.deepCopy(); }
+    public String getCurrentPeriodLowerlTransferOutCostAmt() { return currentPeriodLowerlTransferOutCostAmt; }
 
     /** 读取本期多产出转出成本（current_period_multi_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodMultiTransferOutCost() { return currentPeriodMultiTransferOutCost.deepCopy(); }
+    public String getCurrentPeriodMultiTransferOutCost() { return currentPeriodMultiTransferOutCost; }
 
     /** 读取本期多产出本阶转出成本（current_period_multi_current_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodMultiCurrentTransferOutCost() { return currentPeriodMultiCurrentTransferOutCost.deepCopy(); }
+    public String getCurrentPeriodMultiCurrentTransferOutCost() { return currentPeriodMultiCurrentTransferOutCost; }
 
     /** 读取本期多产出下阶转出成本（current_period_multi_lower_transfer_out_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodMultiLowerTransferOutCost() { return currentPeriodMultiLowerTransferOutCost.deepCopy(); }
+    public String getCurrentPeriodMultiLowerTransferOutCost() { return currentPeriodMultiLowerTransferOutCost; }
 
     /** 读取期末本阶在制约量锁定标识（ending_current_in_process_appr_qty_lock_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingCurrentInProcessApprQtyLockFlag() { return endingCurrentInProcessApprQtyLockFlag.deepCopy(); }
+    public String getEndingCurrentInProcessApprQtyLockFlag() { return endingCurrentInProcessApprQtyLockFlag; }
 
     /** 读取期末本阶在制约量（ending_current_in_process_appr_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingCurrentInProcessApprQty() { return endingCurrentInProcessApprQty.deepCopy(); }
+    public String getEndingCurrentInProcessApprQty() { return endingCurrentInProcessApprQty; }
 
     /** 读取期末下阶在制约量锁定标识（ending_lower_in_process_appr_qty_lock_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingLowerInProcessApprQtyLockFlag() { return endingLowerInProcessApprQtyLockFlag.deepCopy(); }
+    public String getEndingLowerInProcessApprQtyLockFlag() { return endingLowerInProcessApprQtyLockFlag; }
 
     /** 读取期末下阶在制约量（ending_lower_in_process_appr_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingLowerInProcessApprQty() { return endingLowerInProcessApprQty.deepCopy(); }
+    public String getEndingLowerInProcessApprQty() { return endingLowerInProcessApprQty; }
 
     /** 读取期末在制成本合计（ending_in_process_cost_total）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingInProcessCostTotal() { return endingInProcessCostTotal.deepCopy(); }
+    public String getEndingInProcessCostTotal() { return endingInProcessCostTotal; }
 
     /** 读取期末在制本阶成本合计（ending_in_process_current_cost_total）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingInProcessCurrentCostTotal() { return endingInProcessCurrentCostTotal.deepCopy(); }
+    public String getEndingInProcessCurrentCostTotal() { return endingInProcessCurrentCostTotal; }
 
     /** 读取期末在制下阶成本合计（ending_in_process_lower_cost_total）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingInProcessLowerCostTotal() { return endingInProcessLowerCostTotal.deepCopy(); }
+    public String getEndingInProcessLowerCostTotal() { return endingInProcessLowerCostTotal; }
 
     /** 读取期末在制成本（ending_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingInProcessCost() { return endingInProcessCost.deepCopy(); }
+    public String getEndingInProcessCost() { return endingInProcessCost; }
 
     /** 读取期末在制本阶成本（ending_in_process_current_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingInProcessCurrentCost() { return endingInProcessCurrentCost.deepCopy(); }
+    public String getEndingInProcessCurrentCost() { return endingInProcessCurrentCost; }
 
     /** 读取期末在制下阶成本（ending_in_process_lower_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingInProcessLowerCost() { return endingInProcessLowerCost.deepCopy(); }
+    public String getEndingInProcessLowerCost() { return endingInProcessLowerCost; }
 
     /** 读取期末多产出在制成本（ending_multi_in_process_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingMultiInProcessCost() { return endingMultiInProcessCost.deepCopy(); }
+    public String getEndingMultiInProcessCost() { return endingMultiInProcessCost; }
 
     /** 读取期末多产出在制本阶成本（ending_multi_in_process_current_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingMultiInProcessCurrentCost() { return endingMultiInProcessCurrentCost.deepCopy(); }
+    public String getEndingMultiInProcessCurrentCost() { return endingMultiInProcessCurrentCost; }
 
     /** 读取期末多产出在制下阶成本（ending_multi_in_process_lower_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndingMultiInProcessLowerCost() { return endingMultiInProcessLowerCost.deepCopy(); }
+    public String getEndingMultiInProcessLowerCost() { return endingMultiInProcessLowerCost; }
 
     /** 读取调整单成本金额（adjustment_cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdjustmentCostAmt() { return adjustmentCostAmt.deepCopy(); }
+    public String getAdjustmentCostAmt() { return adjustmentCostAmt; }
 
     /** 读取调整单本阶成本金额（adjustment_current_cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdjustmentCurrentCostAmt() { return adjustmentCurrentCostAmt.deepCopy(); }
+    public String getAdjustmentCurrentCostAmt() { return adjustmentCurrentCostAmt; }
 
     /** 读取调整单下阶成本金额（adjustment_lower_cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdjustmentLowerCostAmt() { return adjustmentLowerCostAmt.deepCopy(); }
+    public String getAdjustmentLowerCostAmt() { return adjustmentLowerCostAmt; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

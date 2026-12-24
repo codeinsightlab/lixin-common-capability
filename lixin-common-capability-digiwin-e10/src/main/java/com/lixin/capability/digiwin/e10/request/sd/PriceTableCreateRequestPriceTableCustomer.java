@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_PRICE_TABLE Create_0001 request path=PRICE_TABLE_CUSTOMER；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,101 +9,101 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PriceTableCreateRequestPriceTableCustomer {
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 交易对象属性1编号；外部字段customer1_trans_object_attribute_no。 */
-    @JsonProperty("customer1_trans_object_attribute_no") private JsonNode customer1TransObjectAttributeNo;
+    @JsonProperty("customer1_trans_object_attribute_no") private String customer1TransObjectAttributeNo;
     /** 读取交易对象属性1编号（customer1_trans_object_attribute_no）；null表示未提供。 */
-    public JsonNode getCustomer1TransObjectAttributeNo() { return customer1TransObjectAttributeNo == null ? null : customer1TransObjectAttributeNo.deepCopy(); }
+    public String getCustomer1TransObjectAttributeNo() { return customer1TransObjectAttributeNo; }
     /** 设置交易对象属性1编号（customer1_trans_object_attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomer1TransObjectAttributeNo(JsonNode value) { customer1TransObjectAttributeNo = value == null ? null : value.deepCopy(); }
+    public void setCustomer1TransObjectAttributeNo(String value) { customer1TransObjectAttributeNo = value; }
 
     /** 客户属性值1；外部字段customer_attribute_value1。 */
-    @JsonProperty("customer_attribute_value1") private JsonNode customerAttributeValue1;
+    @JsonProperty("customer_attribute_value1") private String customerAttributeValue1;
     /** 读取客户属性值1（customer_attribute_value1）；null表示未提供。 */
-    public JsonNode getCustomerAttributeValue1() { return customerAttributeValue1 == null ? null : customerAttributeValue1.deepCopy(); }
+    public String getCustomerAttributeValue1() { return customerAttributeValue1; }
     /** 设置客户属性值1（customer_attribute_value1）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAttributeValue1(JsonNode value) { customerAttributeValue1 = value == null ? null : value.deepCopy(); }
+    public void setCustomerAttributeValue1(String value) { customerAttributeValue1 = value; }
 
     /** 交易对象属性2编号；外部字段customer2_trans_object_attribute_no。 */
-    @JsonProperty("customer2_trans_object_attribute_no") private JsonNode customer2TransObjectAttributeNo;
+    @JsonProperty("customer2_trans_object_attribute_no") private String customer2TransObjectAttributeNo;
     /** 读取交易对象属性2编号（customer2_trans_object_attribute_no）；null表示未提供。 */
-    public JsonNode getCustomer2TransObjectAttributeNo() { return customer2TransObjectAttributeNo == null ? null : customer2TransObjectAttributeNo.deepCopy(); }
+    public String getCustomer2TransObjectAttributeNo() { return customer2TransObjectAttributeNo; }
     /** 设置交易对象属性2编号（customer2_trans_object_attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomer2TransObjectAttributeNo(JsonNode value) { customer2TransObjectAttributeNo = value == null ? null : value.deepCopy(); }
+    public void setCustomer2TransObjectAttributeNo(String value) { customer2TransObjectAttributeNo = value; }
 
     /** 客户属性值2；外部字段customer_attribute_value2。 */
-    @JsonProperty("customer_attribute_value2") private JsonNode customerAttributeValue2;
+    @JsonProperty("customer_attribute_value2") private String customerAttributeValue2;
     /** 读取客户属性值2（customer_attribute_value2）；null表示未提供。 */
-    public JsonNode getCustomerAttributeValue2() { return customerAttributeValue2 == null ? null : customerAttributeValue2.deepCopy(); }
+    public String getCustomerAttributeValue2() { return customerAttributeValue2; }
     /** 设置客户属性值2（customer_attribute_value2）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAttributeValue2(JsonNode value) { customerAttributeValue2 = value == null ? null : value.deepCopy(); }
+    public void setCustomerAttributeValue2(String value) { customerAttributeValue2 = value; }
 
     /** 交易对象属性3编号；外部字段customer3_trans_object_attribute_no。 */
-    @JsonProperty("customer3_trans_object_attribute_no") private JsonNode customer3TransObjectAttributeNo;
+    @JsonProperty("customer3_trans_object_attribute_no") private String customer3TransObjectAttributeNo;
     /** 读取交易对象属性3编号（customer3_trans_object_attribute_no）；null表示未提供。 */
-    public JsonNode getCustomer3TransObjectAttributeNo() { return customer3TransObjectAttributeNo == null ? null : customer3TransObjectAttributeNo.deepCopy(); }
+    public String getCustomer3TransObjectAttributeNo() { return customer3TransObjectAttributeNo; }
     /** 设置交易对象属性3编号（customer3_trans_object_attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomer3TransObjectAttributeNo(JsonNode value) { customer3TransObjectAttributeNo = value == null ? null : value.deepCopy(); }
+    public void setCustomer3TransObjectAttributeNo(String value) { customer3TransObjectAttributeNo = value; }
 
     /** 客户属性值3；外部字段customer_attribute_value3。 */
-    @JsonProperty("customer_attribute_value3") private JsonNode customerAttributeValue3;
+    @JsonProperty("customer_attribute_value3") private String customerAttributeValue3;
     /** 读取客户属性值3（customer_attribute_value3）；null表示未提供。 */
-    public JsonNode getCustomerAttributeValue3() { return customerAttributeValue3 == null ? null : customerAttributeValue3.deepCopy(); }
+    public String getCustomerAttributeValue3() { return customerAttributeValue3; }
     /** 设置客户属性值3（customer_attribute_value3）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAttributeValue3(JsonNode value) { customerAttributeValue3 = value == null ? null : value.deepCopy(); }
+    public void setCustomerAttributeValue3(String value) { customerAttributeValue3 = value; }
 
     /** 交易对象属性4编号；外部字段customer4_trans_object_attribute_no。 */
-    @JsonProperty("customer4_trans_object_attribute_no") private JsonNode customer4TransObjectAttributeNo;
+    @JsonProperty("customer4_trans_object_attribute_no") private String customer4TransObjectAttributeNo;
     /** 读取交易对象属性4编号（customer4_trans_object_attribute_no）；null表示未提供。 */
-    public JsonNode getCustomer4TransObjectAttributeNo() { return customer4TransObjectAttributeNo == null ? null : customer4TransObjectAttributeNo.deepCopy(); }
+    public String getCustomer4TransObjectAttributeNo() { return customer4TransObjectAttributeNo; }
     /** 设置交易对象属性4编号（customer4_trans_object_attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomer4TransObjectAttributeNo(JsonNode value) { customer4TransObjectAttributeNo = value == null ? null : value.deepCopy(); }
+    public void setCustomer4TransObjectAttributeNo(String value) { customer4TransObjectAttributeNo = value; }
 
     /** 客户属性值4；外部字段customer_attribute_value4。 */
-    @JsonProperty("customer_attribute_value4") private JsonNode customerAttributeValue4;
+    @JsonProperty("customer_attribute_value4") private String customerAttributeValue4;
     /** 读取客户属性值4（customer_attribute_value4）；null表示未提供。 */
-    public JsonNode getCustomerAttributeValue4() { return customerAttributeValue4 == null ? null : customerAttributeValue4.deepCopy(); }
+    public String getCustomerAttributeValue4() { return customerAttributeValue4; }
     /** 设置客户属性值4（customer_attribute_value4）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAttributeValue4(JsonNode value) { customerAttributeValue4 = value == null ? null : value.deepCopy(); }
+    public void setCustomerAttributeValue4(String value) { customerAttributeValue4 = value; }
 
     /** 交易对象属性5编号；外部字段customer5_trans_object_attribute_no。 */
-    @JsonProperty("customer5_trans_object_attribute_no") private JsonNode customer5TransObjectAttributeNo;
+    @JsonProperty("customer5_trans_object_attribute_no") private String customer5TransObjectAttributeNo;
     /** 读取交易对象属性5编号（customer5_trans_object_attribute_no）；null表示未提供。 */
-    public JsonNode getCustomer5TransObjectAttributeNo() { return customer5TransObjectAttributeNo == null ? null : customer5TransObjectAttributeNo.deepCopy(); }
+    public String getCustomer5TransObjectAttributeNo() { return customer5TransObjectAttributeNo; }
     /** 设置交易对象属性5编号（customer5_trans_object_attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomer5TransObjectAttributeNo(JsonNode value) { customer5TransObjectAttributeNo = value == null ? null : value.deepCopy(); }
+    public void setCustomer5TransObjectAttributeNo(String value) { customer5TransObjectAttributeNo = value; }
 
     /** 客户属性值5；外部字段customer_attribute_value5。 */
-    @JsonProperty("customer_attribute_value5") private JsonNode customerAttributeValue5;
+    @JsonProperty("customer_attribute_value5") private String customerAttributeValue5;
     /** 读取客户属性值5（customer_attribute_value5）；null表示未提供。 */
-    public JsonNode getCustomerAttributeValue5() { return customerAttributeValue5 == null ? null : customerAttributeValue5.deepCopy(); }
+    public String getCustomerAttributeValue5() { return customerAttributeValue5; }
     /** 设置客户属性值5（customer_attribute_value5）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAttributeValue5(JsonNode value) { customerAttributeValue5 = value == null ? null : value.deepCopy(); }
+    public void setCustomerAttributeValue5(String value) { customerAttributeValue5 = value; }
 
     /** 交易对象属性6编号；外部字段customer6_trans_object_attribute_no。 */
-    @JsonProperty("customer6_trans_object_attribute_no") private JsonNode customer6TransObjectAttributeNo;
+    @JsonProperty("customer6_trans_object_attribute_no") private String customer6TransObjectAttributeNo;
     /** 读取交易对象属性6编号（customer6_trans_object_attribute_no）；null表示未提供。 */
-    public JsonNode getCustomer6TransObjectAttributeNo() { return customer6TransObjectAttributeNo == null ? null : customer6TransObjectAttributeNo.deepCopy(); }
+    public String getCustomer6TransObjectAttributeNo() { return customer6TransObjectAttributeNo; }
     /** 设置交易对象属性6编号（customer6_trans_object_attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomer6TransObjectAttributeNo(JsonNode value) { customer6TransObjectAttributeNo = value == null ? null : value.deepCopy(); }
+    public void setCustomer6TransObjectAttributeNo(String value) { customer6TransObjectAttributeNo = value; }
 
     /** 客户属性值6；外部字段customer_attribute_value6。 */
-    @JsonProperty("customer_attribute_value6") private JsonNode customerAttributeValue6;
+    @JsonProperty("customer_attribute_value6") private String customerAttributeValue6;
     /** 读取客户属性值6（customer_attribute_value6）；null表示未提供。 */
-    public JsonNode getCustomerAttributeValue6() { return customerAttributeValue6 == null ? null : customerAttributeValue6.deepCopy(); }
+    public String getCustomerAttributeValue6() { return customerAttributeValue6; }
     /** 设置客户属性值6（customer_attribute_value6）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAttributeValue6(JsonNode value) { customerAttributeValue6 = value == null ? null : value.deepCopy(); }
+    public void setCustomerAttributeValue6(String value) { customerAttributeValue6 = value; }
 
     /** 备注意见；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注意见（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注意见（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

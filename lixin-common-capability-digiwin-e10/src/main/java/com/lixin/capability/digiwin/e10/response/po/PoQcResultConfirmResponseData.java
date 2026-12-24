@@ -11,13 +11,13 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoQcResultConfirmResponseData extends E10ObservedRecord {
     /** 到货单单号；外部字段purchase_arrival_doc_no。 */
-    @JsonProperty("purchase_arrival_doc_no") private final JsonNode purchaseArrivalDocNo;
+    @JsonProperty("purchase_arrival_doc_no") private final String purchaseArrivalDocNo;
     /** 到货单序号；外部字段purchase_arrival_seq。 */
     @JsonProperty("purchase_arrival_seq") private final BigInteger purchaseArrivalSeq;
 
     private PoQcResultConfirmResponseData(JsonNode node) {
         super(node);
-        purchaseArrivalDocNo = value("purchase_arrival_doc_no");
+        purchaseArrivalDocNo = text("purchase_arrival_doc_no");
         purchaseArrivalSeq = exchangeInteger("purchase_arrival_seq");
     }
 
@@ -26,7 +26,7 @@ public final class PoQcResultConfirmResponseData extends E10ObservedRecord {
     public static PoQcResultConfirmResponseData from(JsonNode node) { return new PoQcResultConfirmResponseData(node); }
 
     /** 读取到货单单号（purchase_arrival_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseArrivalDocNo() { return purchaseArrivalDocNo.deepCopy(); }
+    public String getPurchaseArrivalDocNo() { return purchaseArrivalDocNo; }
 
     /** 读取到货单序号（purchase_arrival_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPurchaseArrivalSeq() { return purchaseArrivalSeq; }

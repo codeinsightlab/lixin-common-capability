@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,46 +11,46 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerUpdateRequest {
     /** 客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private JsonNode customerName;
+    @JsonProperty("customer_name") private String customerName;
     /** 读取客户简称（customer_name）；null表示未提供。 */
-    public JsonNode getCustomerName() { return customerName == null ? null : customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
     /** 设置客户简称（customer_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerName(JsonNode value) { customerName = value == null ? null : value.deepCopy(); }
+    public void setCustomerName(String value) { customerName = value; }
 
     /** 客户全称；外部字段customer_full_name。 */
-    @JsonProperty("customer_full_name") private JsonNode customerFullName;
+    @JsonProperty("customer_full_name") private String customerFullName;
     /** 读取客户全称（customer_full_name）；null表示未提供。 */
-    public JsonNode getCustomerFullName() { return customerFullName == null ? null : customerFullName.deepCopy(); }
+    public String getCustomerFullName() { return customerFullName; }
     /** 设置客户全称（customer_full_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerFullName(JsonNode value) { customerFullName = value == null ? null : value.deepCopy(); }
+    public void setCustomerFullName(String value) { customerFullName = value; }
 
     /** 快捷码；外部字段shortcut。 */
-    @JsonProperty("shortcut") private JsonNode shortcut;
+    @JsonProperty("shortcut") private String shortcut;
     /** 读取快捷码（shortcut）；null表示未提供。 */
-    public JsonNode getShortcut() { return shortcut == null ? null : shortcut.deepCopy(); }
+    public String getShortcut() { return shortcut; }
     /** 设置快捷码（shortcut）；不做未获证实的类型转换或默认值填充。 */
-    public void setShortcut(JsonNode value) { shortcut = value == null ? null : value.deepCopy(); }
+    public void setShortcut(String value) { shortcut = value; }
 
     /** 负责人；外部字段leader_no。 */
-    @JsonProperty("leader_no") private JsonNode leaderNo;
+    @JsonProperty("leader_no") private String leaderNo;
     /** 读取负责人（leader_no）；null表示未提供。 */
-    public JsonNode getLeaderNo() { return leaderNo == null ? null : leaderNo.deepCopy(); }
+    public String getLeaderNo() { return leaderNo; }
     /** 设置负责人（leader_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLeaderNo(JsonNode value) { leaderNo = value == null ? null : value.deepCopy(); }
+    public void setLeaderNo(String value) { leaderNo = value; }
 
     /** 通用币种.货币编号；外部字段general_currency_no。 */
-    @JsonProperty("general_currency_no") private JsonNode generalCurrencyNo;
+    @JsonProperty("general_currency_no") private String generalCurrencyNo;
     /** 读取通用币种.货币编号（general_currency_no）；null表示未提供。 */
-    public JsonNode getGeneralCurrencyNo() { return generalCurrencyNo == null ? null : generalCurrencyNo.deepCopy(); }
+    public String getGeneralCurrencyNo() { return generalCurrencyNo; }
     /** 设置通用币种.货币编号（general_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setGeneralCurrencyNo(JsonNode value) { generalCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setGeneralCurrencyNo(String value) { generalCurrencyNo = value; }
 
     /** 注册地址；外部字段register_address。 */
-    @JsonProperty("register_address") private JsonNode registerAddress;
+    @JsonProperty("register_address") private String registerAddress;
     /** 读取注册地址（register_address）；null表示未提供。 */
-    public JsonNode getRegisterAddress() { return registerAddress == null ? null : registerAddress.deepCopy(); }
+    public String getRegisterAddress() { return registerAddress; }
     /** 设置注册地址（register_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setRegisterAddress(JsonNode value) { registerAddress = value == null ? null : value.deepCopy(); }
+    public void setRegisterAddress(String value) { registerAddress = value; }
 
     /** 注册资金；外部字段register_capital。 */
     @JsonProperty("register_capital") private BigDecimal registerCapital;
@@ -96,52 +95,52 @@ public final class CustomerUpdateRequest {
     public void setNumberOfBranches(BigInteger value) { numberOfBranches = value; }
 
     /** 内部客户；外部字段internal_customer。 */
-    @JsonProperty("internal_customer") private JsonNode internalCustomer;
+    @JsonProperty("internal_customer") private String internalCustomer;
     /** 读取内部客户（internal_customer）；null表示未提供。 */
-    public JsonNode getInternalCustomer() { return internalCustomer == null ? null : internalCustomer.deepCopy(); }
+    public String getInternalCustomer() { return internalCustomer; }
     /** 设置内部客户（internal_customer）；不做未获证实的类型转换或默认值填充。 */
-    public void setInternalCustomer(JsonNode value) { internalCustomer = value == null ? null : value.deepCopy(); }
+    public void setInternalCustomer(String value) { internalCustomer = value; }
 
     /** 內部公司.公司编号；外部字段internal_company_no。 */
-    @JsonProperty("internal_company_no") private JsonNode internalCompanyNo;
+    @JsonProperty("internal_company_no") private String internalCompanyNo;
     /** 读取內部公司.公司编号（internal_company_no）；null表示未提供。 */
-    public JsonNode getInternalCompanyNo() { return internalCompanyNo == null ? null : internalCompanyNo.deepCopy(); }
+    public String getInternalCompanyNo() { return internalCompanyNo; }
     /** 设置內部公司.公司编号（internal_company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInternalCompanyNo(JsonNode value) { internalCompanyNo = value == null ? null : value.deepCopy(); }
+    public void setInternalCompanyNo(String value) { internalCompanyNo = value; }
 
     /** 注册资金币种.货币编号；外部字段register_capital_currency_no。 */
-    @JsonProperty("register_capital_currency_no") private JsonNode registerCapitalCurrencyNo;
+    @JsonProperty("register_capital_currency_no") private String registerCapitalCurrencyNo;
     /** 读取注册资金币种.货币编号（register_capital_currency_no）；null表示未提供。 */
-    public JsonNode getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo == null ? null : registerCapitalCurrencyNo.deepCopy(); }
+    public String getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo; }
     /** 设置注册资金币种.货币编号（register_capital_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setRegisterCapitalCurrencyNo(JsonNode value) { registerCapitalCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setRegisterCapitalCurrencyNo(String value) { registerCapitalCurrencyNo = value; }
 
     /** 年营业额币种.货币编号；外部字段annual_revenue_currency_no。 */
-    @JsonProperty("annual_revenue_currency_no") private JsonNode annualRevenueCurrencyNo;
+    @JsonProperty("annual_revenue_currency_no") private String annualRevenueCurrencyNo;
     /** 读取年营业额币种.货币编号（annual_revenue_currency_no）；null表示未提供。 */
-    public JsonNode getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo == null ? null : annualRevenueCurrencyNo.deepCopy(); }
+    public String getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo; }
     /** 设置年营业额币种.货币编号（annual_revenue_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAnnualRevenueCurrencyNo(JsonNode value) { annualRevenueCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setAnnualRevenueCurrencyNo(String value) { annualRevenueCurrencyNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 客户群组.交易对象群组编号；外部字段customer_group_no。 */
-    @JsonProperty("customer_group_no") private JsonNode customerGroupNo;
+    @JsonProperty("customer_group_no") private String customerGroupNo;
     /** 读取客户群组.交易对象群组编号（customer_group_no）；null表示未提供。 */
-    public JsonNode getCustomerGroupNo() { return customerGroupNo == null ? null : customerGroupNo.deepCopy(); }
+    public String getCustomerGroupNo() { return customerGroupNo; }
     /** 设置客户群组.交易对象群组编号（customer_group_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerGroupNo(JsonNode value) { customerGroupNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerGroupNo(String value) { customerGroupNo = value; }
 
 }

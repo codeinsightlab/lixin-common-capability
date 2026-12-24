@@ -10,32 +10,32 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplyCenterReadResponseDataSupplyCenterPlant extends E10ObservedRecord {
     /** 工厂/储运.工厂/储运编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private final JsonNode plantNo;
+    @JsonProperty("plant_no") private final String plantNo;
     /** 工厂/储运.工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 工厂/储运.地址；外部字段plant_address。 */
-    @JsonProperty("plant_address") private final JsonNode plantAddress;
+    @JsonProperty("plant_address") private final String plantAddress;
     /** 默认结算公司.公司编号；外部字段default_settlement_company_no。 */
-    @JsonProperty("default_settlement_company_no") private final JsonNode defaultSettlementCompanyNo;
+    @JsonProperty("default_settlement_company_no") private final String defaultSettlementCompanyNo;
     /** 默认结算公司.简称；外部字段default_settlement_company_name。 */
-    @JsonProperty("default_settlement_company_name") private final JsonNode defaultSettlementCompanyName;
+    @JsonProperty("default_settlement_company_name") private final String defaultSettlementCompanyName;
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final JsonNode isMain;
+    @JsonProperty("is_main") private final String isMain;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
 
     private SupplyCenterReadResponseDataSupplyCenterPlant(JsonNode node) {
         super(node);
-        plantNo = value("plant_no");
-        plantName = value("plant_name");
-        plantAddress = value("plant_address");
-        defaultSettlementCompanyNo = value("default_settlement_company_no");
-        defaultSettlementCompanyName = value("default_settlement_company_name");
-        isMain = value("is_main");
-        remark = value("remark");
-        approveStatus = value("approve_status");
+        plantNo = text("plant_no");
+        plantName = text("plant_name");
+        plantAddress = text("plant_address");
+        defaultSettlementCompanyNo = text("default_settlement_company_no");
+        defaultSettlementCompanyName = text("default_settlement_company_name");
+        isMain = text("is_main");
+        remark = text("remark");
+        approveStatus = text("approve_status");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -43,27 +43,27 @@ public final class SupplyCenterReadResponseDataSupplyCenterPlant extends E10Obse
     public static SupplyCenterReadResponseDataSupplyCenterPlant from(JsonNode node) { return new SupplyCenterReadResponseDataSupplyCenterPlant(node); }
 
     /** 读取工厂/储运.工厂/储运编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantNo() { return plantNo.deepCopy(); }
+    public String getPlantNo() { return plantNo; }
 
     /** 读取工厂/储运.工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取工厂/储运.地址（plant_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantAddress() { return plantAddress.deepCopy(); }
+    public String getPlantAddress() { return plantAddress; }
 
     /** 读取默认结算公司.公司编号（default_settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultSettlementCompanyNo() { return defaultSettlementCompanyNo.deepCopy(); }
+    public String getDefaultSettlementCompanyNo() { return defaultSettlementCompanyNo; }
 
     /** 读取默认结算公司.简称（default_settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultSettlementCompanyName() { return defaultSettlementCompanyName.deepCopy(); }
+    public String getDefaultSettlementCompanyName() { return defaultSettlementCompanyName; }
 
     /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsMain() { return isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
 }

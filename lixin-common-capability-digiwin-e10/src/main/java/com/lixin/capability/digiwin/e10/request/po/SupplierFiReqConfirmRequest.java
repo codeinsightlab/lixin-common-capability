@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_PO_SUPPLIER_FI ReqConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_SUPPLIER_FI ReqConfirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierFiReqConfirmRequest {
-    /** 营运公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
-    @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-    /** 读取营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgCompanyCompanyCode() { return ownerOrgCompanyCompanyCode == null ? null : ownerOrgCompanyCompanyCode.deepCopy(); }
-    /** 设置营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = value == null ? null : value.deepCopy(); }
+    /** 营运公司编号；外部字段om_company_id。 */
+    @JsonProperty("om_company_id") private String omCompanyId;
+    /** 读取营运公司编号（om_company_id）；null表示未提供。 */
+    public String getOmCompanyId() { return omCompanyId; }
+    /** 设置营运公司编号（om_company_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmCompanyId(String value) { omCompanyId = value; }
 
-    /** 供应商编号；外部字段SUPPLIER_ID_SUPPLIER_CODE。 */
-    @JsonProperty("SUPPLIER_ID_SUPPLIER_CODE") private JsonNode supplierIdSupplierCode;
-    /** 读取供应商编号（SUPPLIER_ID_SUPPLIER_CODE）；null表示未提供。 */
-    public JsonNode getSupplierIdSupplierCode() { return supplierIdSupplierCode == null ? null : supplierIdSupplierCode.deepCopy(); }
-    /** 设置供应商编号（SUPPLIER_ID_SUPPLIER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierIdSupplierCode(JsonNode value) { supplierIdSupplierCode = value == null ? null : value.deepCopy(); }
+    /** 供应商编号；外部字段supplier_no。 */
+    @JsonProperty("supplier_no") private String supplierNo;
+    /** 读取供应商编号（supplier_no）；null表示未提供。 */
+    public String getSupplierNo() { return supplierNo; }
+    /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setSupplierNo(String value) { supplierNo = value; }
 
 }

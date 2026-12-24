@@ -10,35 +10,35 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupPurchaseReadResponseDataItemGroupSupplier extends E10ObservedRecord {
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
+    @JsonProperty("supplier_full_name") private final String supplierFullName;
     /** 供应商简称；外部字段supplier_shortname。 */
-    @JsonProperty("supplier_shortname") private final JsonNode supplierShortname;
+    @JsonProperty("supplier_shortname") private final String supplierShortname;
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final JsonNode isMain;
+    @JsonProperty("is_main") private final String isMain;
     /** 优先级；外部字段purchase_priority_seq。 */
-    @JsonProperty("purchase_priority_seq") private final JsonNode purchasePrioritySeq;
+    @JsonProperty("purchase_priority_seq") private final String purchasePrioritySeq;
     /** 单笔最大采购量；外部字段max_qty。 */
-    @JsonProperty("max_qty") private final JsonNode maxQty;
+    @JsonProperty("max_qty") private final String maxQty;
     /** 采购比例；外部字段purchase_proportion。 */
-    @JsonProperty("purchase_proportion") private final JsonNode purchaseProportion;
+    @JsonProperty("purchase_proportion") private final String purchaseProportion;
     /** 最近询价日；外部字段last_inquiry_date。 */
-    @JsonProperty("last_inquiry_date") private final JsonNode lastInquiryDate;
+    @JsonProperty("last_inquiry_date") private final String lastInquiryDate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private ItemGroupPurchaseReadResponseDataItemGroupSupplier(JsonNode node) {
         super(node);
-        supplierNo = value("supplier_no");
-        supplierFullName = value("supplier_full_name");
-        supplierShortname = value("supplier_shortname");
-        isMain = value("is_main");
-        purchasePrioritySeq = value("purchase_priority_seq");
-        maxQty = value("max_qty");
-        purchaseProportion = value("purchase_proportion");
-        lastInquiryDate = value("last_inquiry_date");
-        remark = value("remark");
+        supplierNo = text("supplier_no");
+        supplierFullName = text("supplier_full_name");
+        supplierShortname = text("supplier_shortname");
+        isMain = text("is_main");
+        purchasePrioritySeq = text("purchase_priority_seq");
+        maxQty = text("max_qty");
+        purchaseProportion = text("purchase_proportion");
+        lastInquiryDate = text("last_inquiry_date");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -46,30 +46,30 @@ public final class ItemGroupPurchaseReadResponseDataItemGroupSupplier extends E1
     public static ItemGroupPurchaseReadResponseDataItemGroupSupplier from(JsonNode node) { return new ItemGroupPurchaseReadResponseDataItemGroupSupplier(node); }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
+    public String getSupplierFullName() { return supplierFullName; }
 
     /** 读取供应商简称（supplier_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierShortname() { return supplierShortname.deepCopy(); }
+    public String getSupplierShortname() { return supplierShortname; }
 
     /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsMain() { return isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
 
     /** 读取优先级（purchase_priority_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchasePrioritySeq() { return purchasePrioritySeq.deepCopy(); }
+    public String getPurchasePrioritySeq() { return purchasePrioritySeq; }
 
     /** 读取单笔最大采购量（max_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaxQty() { return maxQty.deepCopy(); }
+    public String getMaxQty() { return maxQty; }
 
     /** 读取采购比例（purchase_proportion）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseProportion() { return purchaseProportion.deepCopy(); }
+    public String getPurchaseProportion() { return purchaseProportion; }
 
     /** 读取最近询价日（last_inquiry_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastInquiryDate() { return lastInquiryDate.deepCopy(); }
+    public String getLastInquiryDate() { return lastInquiryDate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

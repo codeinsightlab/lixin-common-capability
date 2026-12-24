@@ -13,25 +13,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomReadResponseDataBomD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 类别；外部字段category。 */
-    @JsonProperty("category") private final JsonNode category;
+    @JsonProperty("category") private final String category;
     /** 元件品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 元件特征码编号；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
+    @JsonProperty("feature_no_spec") private final String featureNoSpec;
     /** 元件品号.通用品号信息.图号；外部字段graph_no。 */
-    @JsonProperty("graph_no") private final JsonNode graphNo;
+    @JsonProperty("graph_no") private final String graphNo;
     /** 工艺；外部字段op_no。 */
-    @JsonProperty("op_no") private final JsonNode opNo;
+    @JsonProperty("op_no") private final String opNo;
     /** 工艺名称；外部字段op_name。 */
-    @JsonProperty("op_name") private final JsonNode opName;
+    @JsonProperty("op_name") private final String opName;
     /** 组成用量；外部字段component_qty。 */
     @JsonProperty("component_qty") private final BigDecimal componentQty;
     /** 底数；外部字段base_number。 */
@@ -53,30 +53,30 @@ public final class BomReadResponseDataBomD extends E10ObservedRecord {
     /** 成本计算；外部字段cost_calc。 */
     @JsonProperty("cost_calc") private final Boolean costCalc;
     /** 材料类型；外部字段material_type。 */
-    @JsonProperty("material_type") private final JsonNode materialType;
+    @JsonProperty("material_type") private final String materialType;
     /** 投料间距；外部字段feeding_time_distance。 */
     @JsonProperty("feeding_time_distance") private final BigInteger feedingTimeDistance;
     /** 插件位置；外部字段plug_position。 */
     @JsonProperty("plug_position") private final String plugPosition;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 来源类型；外部字段source_type。 */
-    @JsonProperty("source_type") private final JsonNode sourceType;
+    @JsonProperty("source_type") private final String sourceType;
     /** BOM分量损耗；外部字段bom_sd。 */
     @JsonProperty("bom_sd") private final List<BomReadResponseDataBomDBomSd> bomSd;
 
     private BomReadResponseDataBomD(JsonNode node) {
         super(node);
-        seq = value("seq");
-        category = value("category");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        featureNoSpec = value("feature_no_spec");
-        graphNo = value("graph_no");
-        opNo = value("op_no");
-        opName = value("op_name");
+        seq = text("seq");
+        category = text("category");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        featureNoSpec = text("feature_no_spec");
+        graphNo = text("graph_no");
+        opNo = text("op_no");
+        opName = text("op_name");
         componentQty = exchangeDecimal("component_qty");
         baseNumber = exchangeInteger("base_number");
         distributeQtyLoss = exchangeBool("distribute_qty_loss");
@@ -87,11 +87,11 @@ public final class BomReadResponseDataBomD extends E10ObservedRecord {
         effectiveDate = text("effective_date");
         expirationDate = text("expiration_date");
         costCalc = exchangeBool("cost_calc");
-        materialType = value("material_type");
+        materialType = text("material_type");
         feedingTimeDistance = exchangeInteger("feeding_time_distance");
         plugPosition = text("plug_position");
-        remark = value("remark");
-        sourceType = value("source_type");
+        remark = text("remark");
+        sourceType = text("source_type");
         bomSd = records("bom_sd", BomReadResponseDataBomDBomSd::from);
     }
 
@@ -100,34 +100,34 @@ public final class BomReadResponseDataBomD extends E10ObservedRecord {
     public static BomReadResponseDataBomD from(JsonNode node) { return new BomReadResponseDataBomD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取类别（category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCategory() { return category.deepCopy(); }
+    public String getCategory() { return category; }
 
     /** 读取元件品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取元件特征码编号（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
+    public String getFeatureNoSpec() { return featureNoSpec; }
 
     /** 读取元件品号.通用品号信息.图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGraphNo() { return graphNo.deepCopy(); }
+    public String getGraphNo() { return graphNo; }
 
     /** 读取工艺（op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpNo() { return opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
 
     /** 读取工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpName() { return opName.deepCopy(); }
+    public String getOpName() { return opName; }
 
     /** 读取组成用量（component_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getComponentQty() { return componentQty; }
@@ -160,7 +160,7 @@ public final class BomReadResponseDataBomD extends E10ObservedRecord {
     public Boolean getCostCalc() { return costCalc; }
 
     /** 读取材料类型（material_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaterialType() { return materialType.deepCopy(); }
+    public String getMaterialType() { return materialType; }
 
     /** 读取投料间距（feeding_time_distance）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getFeedingTimeDistance() { return feedingTimeDistance; }
@@ -169,10 +169,10 @@ public final class BomReadResponseDataBomD extends E10ObservedRecord {
     public String getPlugPosition() { return plugPosition; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取来源类型（source_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceType() { return sourceType.deepCopy(); }
+    public String getSourceType() { return sourceType; }
 
     /** 读取BOM分量损耗（bom_sd）；缺失/null和未知字段可由getSource区分。 */
     public List<BomReadResponseDataBomDBomSd> getBomSd() { return bomSd; }

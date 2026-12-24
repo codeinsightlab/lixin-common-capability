@@ -14,11 +14,11 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 单据类型；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据名称；外部字段doc_type_name。 */
@@ -28,27 +28,27 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     /** 入库日期；外部字段stock_in_date。 */
     @JsonProperty("stock_in_date") private final String stockInDate;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 生产部门编号；外部字段production_department_no。 */
-    @JsonProperty("production_department_no") private final JsonNode productionDepartmentNo;
+    @JsonProperty("production_department_no") private final String productionDepartmentNo;
     /** 生产部门名称；外部字段production_department_name。 */
     @JsonProperty("production_department_name") private final String productionDepartmentName;
     /** 入库人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
     /** 员工姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
+    @JsonProperty("employee_name") private final String employeeName;
     /** 入库部门编号；外部字段stock_in_dept_no。 */
-    @JsonProperty("stock_in_dept_no") private final JsonNode stockInDeptNo;
+    @JsonProperty("stock_in_dept_no") private final String stockInDeptNo;
     /** 入库部门名称；外部字段stock_in_dept_no_name。 */
-    @JsonProperty("stock_in_dept_no_name") private final JsonNode stockInDeptNoName;
+    @JsonProperty("stock_in_dept_no_name") private final String stockInDeptNoName;
     /** 状态；外部字段approve_status。 */
     @JsonProperty("approve_status") private final String approveStatus;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final String remark;
     /** 限用仓库编号；外部字段limit_warehouse_no。 */
-    @JsonProperty("limit_warehouse_no") private final JsonNode limitWarehouseNo;
+    @JsonProperty("limit_warehouse_no") private final String limitWarehouseNo;
     /** 限用仓库名称；外部字段limit_warehouse_name。 */
     @JsonProperty("limit_warehouse_name") private final String limitWarehouseName;
     /** 审核人编号；外部字段approver_no。 */
@@ -88,29 +88,29 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 是否生成管理账簿分录；外部字段is_generate_manage_ledger_entry。 */
-    @JsonProperty("is_generate_manage_ledger_entry") private final JsonNode isGenerateManageLedgerEntry;
+    @JsonProperty("is_generate_manage_ledger_entry") private final String isGenerateManageLedgerEntry;
     /** 是否生成运营账簿分录；外部字段is_generate_org_ledger_entry 。 */
-    @JsonProperty("is_generate_org_ledger_entry ") private final JsonNode isGenerateOrgLedgerEntry;
+    @JsonProperty("is_generate_org_ledger_entry ") private final String isGenerateOrgLedgerEntry;
     /** 自动扣料更新码；外部字段auto_buckle_material_update_code。 */
     @JsonProperty("auto_buckle_material_update_code") private final Boolean autoBuckleMaterialUpdateCode;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 工作中心类型；外部字段workstation_type。 */
     @JsonProperty("workstation_type") private final String workstationType;
     /** 来源单据类型；外部字段source_doc_type。 */
@@ -121,24 +121,24 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     private MoReceiptReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         docTypeNo = text("doc_type_no");
         docTypeName = text("doc_type_name");
         docDate = text("doc_date");
         stockInDate = text("stock_in_date");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
-        productionDepartmentNo = value("production_department_no");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
+        productionDepartmentNo = text("production_department_no");
         productionDepartmentName = text("production_department_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
-        stockInDeptNo = value("stock_in_dept_no");
-        stockInDeptNoName = value("stock_in_dept_no_name");
+        employeeNo = text("employee_no");
+        employeeName = text("employee_name");
+        stockInDeptNo = text("stock_in_dept_no");
+        stockInDeptNoName = text("stock_in_dept_no_name");
         approveStatus = text("approve_status");
         remark = text("remark");
-        limitWarehouseNo = value("limit_warehouse_no");
+        limitWarehouseNo = text("limit_warehouse_no");
         limitWarehouseName = text("limit_warehouse_name");
         approverNo = text("approver_no");
         approverName = text("approver_name");
@@ -158,18 +158,18 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        isGenerateManageLedgerEntry = value("is_generate_manage_ledger_entry");
-        isGenerateOrgLedgerEntry = value("is_generate_org_ledger_entry ");
+        isGenerateManageLedgerEntry = text("is_generate_manage_ledger_entry");
+        isGenerateOrgLedgerEntry = text("is_generate_org_ledger_entry ");
         autoBuckleMaterialUpdateCode = exchangeBool("auto_buckle_material_update_code");
-        sourceDocNo = value("source_doc_no");
+        sourceDocNo = text("source_doc_no");
         workstationType = text("workstation_type");
         sourceDocType = text("source_doc_type");
         productionStockInDetail = records("production_stock_in_detail", MoReceiptReadResponseDataMoReceiptD::from);
@@ -183,13 +183,13 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     public String getDocNo() { return docNo; }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocTypeNo() { return docTypeNo; }
@@ -204,28 +204,28 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     public String getStockInDate() { return stockInDate; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取生产部门编号（production_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionDepartmentNo() { return productionDepartmentNo.deepCopy(); }
+    public String getProductionDepartmentNo() { return productionDepartmentNo; }
 
     /** 读取生产部门名称（production_department_name）；缺失/null和未知字段可由getSource区分。 */
     public String getProductionDepartmentName() { return productionDepartmentName; }
 
     /** 读取入库人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
     /** 读取员工姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
 
     /** 读取入库部门编号（stock_in_dept_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInDeptNo() { return stockInDeptNo.deepCopy(); }
+    public String getStockInDeptNo() { return stockInDeptNo; }
 
     /** 读取入库部门名称（stock_in_dept_no_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInDeptNoName() { return stockInDeptNoName.deepCopy(); }
+    public String getStockInDeptNoName() { return stockInDeptNoName; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveStatus() { return approveStatus; }
@@ -234,7 +234,7 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     public String getRemark() { return remark; }
 
     /** 读取限用仓库编号（limit_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitWarehouseNo() { return limitWarehouseNo.deepCopy(); }
+    public String getLimitWarehouseNo() { return limitWarehouseNo; }
 
     /** 读取限用仓库名称（limit_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
     public String getLimitWarehouseName() { return limitWarehouseName; }
@@ -294,22 +294,22 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -318,16 +318,16 @@ public final class MoReceiptReadResponseData extends E10ObservedRecord {
     public String getUdf042() { return udf042; }
 
     /** 读取是否生成管理账簿分录（is_generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry.deepCopy(); }
+    public String getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry; }
 
     /** 读取是否生成运营账簿分录（is_generate_org_ledger_entry ）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry.deepCopy(); }
+    public String getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry; }
 
     /** 读取自动扣料更新码（auto_buckle_material_update_code）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAutoBuckleMaterialUpdateCode() { return autoBuckleMaterialUpdateCode; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取工作中心类型（workstation_type）；缺失/null和未知字段可由getSource区分。 */
     public String getWorkstationType() { return workstationType; }

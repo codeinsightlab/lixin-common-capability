@@ -12,67 +12,67 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ReplaceItemReadResponseData extends E10ObservedRecord {
     /** 元件品号；外部字段component_item_no。 */
-    @JsonProperty("component_item_no") private final JsonNode componentItemNo;
+    @JsonProperty("component_item_no") private final String componentItemNo;
     /** 主件品号；外部字段master_no。 */
-    @JsonProperty("master_no") private final JsonNode masterNo;
+    @JsonProperty("master_no") private final String masterNo;
     /** 主件特征码；外部字段master_feature_no。 */
-    @JsonProperty("master_feature_no") private final JsonNode masterFeatureNo;
+    @JsonProperty("master_feature_no") private final String masterFeatureNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 可混料；外部字段can_mix。 */
     @JsonProperty("can_mix") private final Boolean canMix;
     /** 元件特征码；外部字段component_feature_no。 */
-    @JsonProperty("component_feature_no") private final JsonNode componentFeatureNo;
+    @JsonProperty("component_feature_no") private final String componentFeatureNo;
     /** 主件.库存单位.单位编号；外部字段master_unit_no。 */
-    @JsonProperty("master_unit_no") private final JsonNode masterUnitNo;
+    @JsonProperty("master_unit_no") private final String masterUnitNo;
     /** 主件.库存单位.单位名称；外部字段master_unit_name。 */
-    @JsonProperty("master_unit_name") private final JsonNode masterUnitName;
+    @JsonProperty("master_unit_name") private final String masterUnitName;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工厂/储运编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 组织类型.工厂/储运信息.工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 元件.品名；外部字段component_name。 */
-    @JsonProperty("component_name") private final JsonNode componentName;
+    @JsonProperty("component_name") private final String componentName;
     /** 主件.品名；外部字段master_name。 */
-    @JsonProperty("master_name") private final JsonNode masterName;
+    @JsonProperty("master_name") private final String masterName;
     /** 主件.规格；外部字段master_spec。 */
-    @JsonProperty("master_spec") private final JsonNode masterSpec;
+    @JsonProperty("master_spec") private final String masterSpec;
     /** 元件.规格；外部字段component_spec。 */
-    @JsonProperty("component_spec") private final JsonNode componentSpec;
+    @JsonProperty("component_spec") private final String componentSpec;
     /** 主件特征码.规格；外部字段component_feature_spec。 */
-    @JsonProperty("component_feature_spec") private final JsonNode componentFeatureSpec;
+    @JsonProperty("component_feature_spec") private final String componentFeatureSpec;
     /** 元件特征码.规格；外部字段master_feature_spec。 */
-    @JsonProperty("master_feature_spec") private final JsonNode masterFeatureSpec;
+    @JsonProperty("master_feature_spec") private final String masterFeatureSpec;
     /** 元件.库存单位.单位编号；外部字段component_unit_no。 */
-    @JsonProperty("component_unit_no") private final JsonNode componentUnitNo;
+    @JsonProperty("component_unit_no") private final String componentUnitNo;
     /** 元件.库存单位.单位名称；外部字段component_unit_name。 */
-    @JsonProperty("component_unit_name") private final JsonNode componentUnitName;
+    @JsonProperty("component_unit_name") private final String componentUnitName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -88,17 +88,17 @@ public final class ReplaceItemReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -108,37 +108,37 @@ public final class ReplaceItemReadResponseData extends E10ObservedRecord {
 
     private ReplaceItemReadResponseData(JsonNode node) {
         super(node);
-        componentItemNo = value("component_item_no");
-        masterNo = value("master_no");
-        masterFeatureNo = value("master_feature_no");
-        remark = value("remark");
+        componentItemNo = text("component_item_no");
+        masterNo = text("master_no");
+        masterFeatureNo = text("master_feature_no");
+        remark = text("remark");
         canMix = exchangeBool("can_mix");
-        componentFeatureNo = value("component_feature_no");
-        masterUnitNo = value("master_unit_no");
-        masterUnitName = value("master_unit_name");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        componentName = value("component_name");
-        masterName = value("master_name");
-        masterSpec = value("master_spec");
-        componentSpec = value("component_spec");
-        componentFeatureSpec = value("component_feature_spec");
-        masterFeatureSpec = value("master_feature_spec");
-        componentUnitNo = value("component_unit_no");
-        componentUnitName = value("component_unit_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        componentFeatureNo = text("component_feature_no");
+        masterUnitNo = text("master_unit_no");
+        masterUnitName = text("master_unit_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        componentName = text("component_name");
+        masterName = text("master_name");
+        masterSpec = text("master_spec");
+        componentSpec = text("component_spec");
+        componentFeatureSpec = text("component_feature_spec");
+        masterFeatureSpec = text("master_feature_spec");
+        componentUnitNo = text("component_unit_no");
+        componentUnitName = text("component_unit_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -146,12 +146,12 @@ public final class ReplaceItemReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         replaceItemDetail = records("replace_item_detail", ReplaceItemReadResponseDataReplaceItemD::from);
@@ -162,97 +162,97 @@ public final class ReplaceItemReadResponseData extends E10ObservedRecord {
     public static ReplaceItemReadResponseData from(JsonNode node) { return new ReplaceItemReadResponseData(node); }
 
     /** 读取元件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
+    public String getComponentItemNo() { return componentItemNo; }
 
     /** 读取主件品号（master_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterNo() { return masterNo.deepCopy(); }
+    public String getMasterNo() { return masterNo; }
 
     /** 读取主件特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
+    public String getMasterFeatureNo() { return masterFeatureNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取可混料（can_mix）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCanMix() { return canMix; }
 
     /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
+    public String getComponentFeatureNo() { return componentFeatureNo; }
 
     /** 读取主件.库存单位.单位编号（master_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterUnitNo() { return masterUnitNo.deepCopy(); }
+    public String getMasterUnitNo() { return masterUnitNo; }
 
     /** 读取主件.库存单位.单位名称（master_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterUnitName() { return masterUnitName.deepCopy(); }
+    public String getMasterUnitName() { return masterUnitName; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取组织类型.工厂/储运信息.工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取元件.品名（component_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentName() { return componentName.deepCopy(); }
+    public String getComponentName() { return componentName; }
 
     /** 读取主件.品名（master_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterName() { return masterName.deepCopy(); }
+    public String getMasterName() { return masterName; }
 
     /** 读取主件.规格（master_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterSpec() { return masterSpec.deepCopy(); }
+    public String getMasterSpec() { return masterSpec; }
 
     /** 读取元件.规格（component_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentSpec() { return componentSpec.deepCopy(); }
+    public String getComponentSpec() { return componentSpec; }
 
     /** 读取主件特征码.规格（component_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentFeatureSpec() { return componentFeatureSpec.deepCopy(); }
+    public String getComponentFeatureSpec() { return componentFeatureSpec; }
 
     /** 读取元件特征码.规格（master_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterFeatureSpec() { return masterFeatureSpec.deepCopy(); }
+    public String getMasterFeatureSpec() { return masterFeatureSpec; }
 
     /** 读取元件.库存单位.单位编号（component_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentUnitNo() { return componentUnitNo.deepCopy(); }
+    public String getComponentUnitNo() { return componentUnitNo; }
 
     /** 读取元件.库存单位.单位名称（component_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentUnitName() { return componentUnitName.deepCopy(); }
+    public String getComponentUnitName() { return componentUnitName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -276,22 +276,22 @@ public final class ReplaceItemReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

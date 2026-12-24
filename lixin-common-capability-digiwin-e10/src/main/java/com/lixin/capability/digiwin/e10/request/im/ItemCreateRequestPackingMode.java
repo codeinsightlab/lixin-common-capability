@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM Create_0001 request path=PACKING_MODE；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,164 +9,164 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemCreateRequestPackingMode {
     /** 描述；外部字段description。 */
-    @JsonProperty("description") private JsonNode description;
+    @JsonProperty("description") private String description;
     /** 读取描述（description）；null表示未提供。 */
-    public JsonNode getDescription() { return description == null ? null : description.deepCopy(); }
+    public String getDescription() { return description; }
     /** 设置描述（description）；不做未获证实的类型转换或默认值填充。 */
-    public void setDescription(JsonNode value) { description = value == null ? null : value.deepCopy(); }
+    public void setDescription(String value) { description = value; }
 
     /** 高；外部字段heigth。 */
-    @JsonProperty("heigth") private JsonNode heigth;
+    @JsonProperty("heigth") private String heigth;
     /** 读取高（heigth）；null表示未提供。 */
-    public JsonNode getHeigth() { return heigth == null ? null : heigth.deepCopy(); }
+    public String getHeigth() { return heigth; }
     /** 设置高（heigth）；不做未获证实的类型转换或默认值填充。 */
-    public void setHeigth(JsonNode value) { heigth = value == null ? null : value.deepCopy(); }
+    public void setHeigth(String value) { heigth = value; }
 
     /** 大包装容量；外部字段big_package_capacity。 */
-    @JsonProperty("big_package_capacity") private JsonNode bigPackageCapacity;
+    @JsonProperty("big_package_capacity") private String bigPackageCapacity;
     /** 读取大包装容量（big_package_capacity）；null表示未提供。 */
-    public JsonNode getBigPackageCapacity() { return bigPackageCapacity == null ? null : bigPackageCapacity.deepCopy(); }
+    public String getBigPackageCapacity() { return bigPackageCapacity; }
     /** 设置大包装容量（big_package_capacity）；不做未获证实的类型转换或默认值填充。 */
-    public void setBigPackageCapacity(JsonNode value) { bigPackageCapacity = value == null ? null : value.deepCopy(); }
+    public void setBigPackageCapacity(String value) { bigPackageCapacity = value; }
 
     /** 中包装容量；外部字段medium_package_capacity。 */
-    @JsonProperty("medium_package_capacity") private JsonNode mediumPackageCapacity;
+    @JsonProperty("medium_package_capacity") private String mediumPackageCapacity;
     /** 读取中包装容量（medium_package_capacity）；null表示未提供。 */
-    public JsonNode getMediumPackageCapacity() { return mediumPackageCapacity == null ? null : mediumPackageCapacity.deepCopy(); }
+    public String getMediumPackageCapacity() { return mediumPackageCapacity; }
     /** 设置中包装容量（medium_package_capacity）；不做未获证实的类型转换或默认值填充。 */
-    public void setMediumPackageCapacity(JsonNode value) { mediumPackageCapacity = value == null ? null : value.deepCopy(); }
+    public void setMediumPackageCapacity(String value) { mediumPackageCapacity = value; }
 
     /** 小包装容量；外部字段small_package_capacity。 */
-    @JsonProperty("small_package_capacity") private JsonNode smallPackageCapacity;
+    @JsonProperty("small_package_capacity") private String smallPackageCapacity;
     /** 读取小包装容量（small_package_capacity）；null表示未提供。 */
-    public JsonNode getSmallPackageCapacity() { return smallPackageCapacity == null ? null : smallPackageCapacity.deepCopy(); }
+    public String getSmallPackageCapacity() { return smallPackageCapacity; }
     /** 设置小包装容量（small_package_capacity）；不做未获证实的类型转换或默认值填充。 */
-    public void setSmallPackageCapacity(JsonNode value) { smallPackageCapacity = value == null ? null : value.deepCopy(); }
+    public void setSmallPackageCapacity(String value) { smallPackageCapacity = value; }
 
     /** 长度单位编号；外部字段length_unit_no。 */
-    @JsonProperty("length_unit_no") private JsonNode lengthUnitNo;
+    @JsonProperty("length_unit_no") private String lengthUnitNo;
     /** 读取长度单位编号（length_unit_no）；null表示未提供。 */
-    public JsonNode getLengthUnitNo() { return lengthUnitNo == null ? null : lengthUnitNo.deepCopy(); }
+    public String getLengthUnitNo() { return lengthUnitNo; }
     /** 设置长度单位编号（length_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLengthUnitNo(JsonNode value) { lengthUnitNo = value == null ? null : value.deepCopy(); }
+    public void setLengthUnitNo(String value) { lengthUnitNo = value; }
 
     /** 主要包装方式；外部字段main_packing_mode。 */
-    @JsonProperty("main_packing_mode") private JsonNode mainPackingMode;
+    @JsonProperty("main_packing_mode") private String mainPackingMode;
     /** 读取主要包装方式（main_packing_mode）；null表示未提供。 */
-    public JsonNode getMainPackingMode() { return mainPackingMode == null ? null : mainPackingMode.deepCopy(); }
+    public String getMainPackingMode() { return mainPackingMode; }
     /** 设置主要包装方式（main_packing_mode）；不做未获证实的类型转换或默认值填充。 */
-    public void setMainPackingMode(JsonNode value) { mainPackingMode = value == null ? null : value.deepCopy(); }
+    public void setMainPackingMode(String value) { mainPackingMode = value; }
 
     /** 包装重量单位编号；外部字段packing_weight_unit_no。 */
-    @JsonProperty("packing_weight_unit_no") private JsonNode packingWeightUnitNo;
+    @JsonProperty("packing_weight_unit_no") private String packingWeightUnitNo;
     /** 读取包装重量单位编号（packing_weight_unit_no）；null表示未提供。 */
-    public JsonNode getPackingWeightUnitNo() { return packingWeightUnitNo == null ? null : packingWeightUnitNo.deepCopy(); }
+    public String getPackingWeightUnitNo() { return packingWeightUnitNo; }
     /** 设置包装重量单位编号（packing_weight_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPackingWeightUnitNo(JsonNode value) { packingWeightUnitNo = value == null ? null : value.deepCopy(); }
+    public void setPackingWeightUnitNo(String value) { packingWeightUnitNo = value; }
 
     /** 大包装单位编号；外部字段big_packing_unit_no。 */
-    @JsonProperty("big_packing_unit_no") private JsonNode bigPackingUnitNo;
+    @JsonProperty("big_packing_unit_no") private String bigPackingUnitNo;
     /** 读取大包装单位编号（big_packing_unit_no）；null表示未提供。 */
-    public JsonNode getBigPackingUnitNo() { return bigPackingUnitNo == null ? null : bigPackingUnitNo.deepCopy(); }
+    public String getBigPackingUnitNo() { return bigPackingUnitNo; }
     /** 设置大包装单位编号（big_packing_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBigPackingUnitNo(JsonNode value) { bigPackingUnitNo = value == null ? null : value.deepCopy(); }
+    public void setBigPackingUnitNo(String value) { bigPackingUnitNo = value; }
 
     /** 大包装重量；外部字段big_packing_weight。 */
-    @JsonProperty("big_packing_weight") private JsonNode bigPackingWeight;
+    @JsonProperty("big_packing_weight") private String bigPackingWeight;
     /** 读取大包装重量（big_packing_weight）；null表示未提供。 */
-    public JsonNode getBigPackingWeight() { return bigPackingWeight == null ? null : bigPackingWeight.deepCopy(); }
+    public String getBigPackingWeight() { return bigPackingWeight; }
     /** 设置大包装重量（big_packing_weight）；不做未获证实的类型转换或默认值填充。 */
-    public void setBigPackingWeight(JsonNode value) { bigPackingWeight = value == null ? null : value.deepCopy(); }
+    public void setBigPackingWeight(String value) { bigPackingWeight = value; }
 
     /** 中包装单位编号；外部字段medium_packing_unit_no。 */
-    @JsonProperty("medium_packing_unit_no") private JsonNode mediumPackingUnitNo;
+    @JsonProperty("medium_packing_unit_no") private String mediumPackingUnitNo;
     /** 读取中包装单位编号（medium_packing_unit_no）；null表示未提供。 */
-    public JsonNode getMediumPackingUnitNo() { return mediumPackingUnitNo == null ? null : mediumPackingUnitNo.deepCopy(); }
+    public String getMediumPackingUnitNo() { return mediumPackingUnitNo; }
     /** 设置中包装单位编号（medium_packing_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setMediumPackingUnitNo(JsonNode value) { mediumPackingUnitNo = value == null ? null : value.deepCopy(); }
+    public void setMediumPackingUnitNo(String value) { mediumPackingUnitNo = value; }
 
     /** 中包装重量；外部字段medium_packing_weight。 */
-    @JsonProperty("medium_packing_weight") private JsonNode mediumPackingWeight;
+    @JsonProperty("medium_packing_weight") private String mediumPackingWeight;
     /** 读取中包装重量（medium_packing_weight）；null表示未提供。 */
-    public JsonNode getMediumPackingWeight() { return mediumPackingWeight == null ? null : mediumPackingWeight.deepCopy(); }
+    public String getMediumPackingWeight() { return mediumPackingWeight; }
     /** 设置中包装重量（medium_packing_weight）；不做未获证实的类型转换或默认值填充。 */
-    public void setMediumPackingWeight(JsonNode value) { mediumPackingWeight = value == null ? null : value.deepCopy(); }
+    public void setMediumPackingWeight(String value) { mediumPackingWeight = value; }
 
     /** 小包装单位编号；外部字段small_packing_unit_no。 */
-    @JsonProperty("small_packing_unit_no") private JsonNode smallPackingUnitNo;
+    @JsonProperty("small_packing_unit_no") private String smallPackingUnitNo;
     /** 读取小包装单位编号（small_packing_unit_no）；null表示未提供。 */
-    public JsonNode getSmallPackingUnitNo() { return smallPackingUnitNo == null ? null : smallPackingUnitNo.deepCopy(); }
+    public String getSmallPackingUnitNo() { return smallPackingUnitNo; }
     /** 设置小包装单位编号（small_packing_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSmallPackingUnitNo(JsonNode value) { smallPackingUnitNo = value == null ? null : value.deepCopy(); }
+    public void setSmallPackingUnitNo(String value) { smallPackingUnitNo = value; }
 
     /** 小包装重量；外部字段small_packing_weight。 */
-    @JsonProperty("small_packing_weight") private JsonNode smallPackingWeight;
+    @JsonProperty("small_packing_weight") private String smallPackingWeight;
     /** 读取小包装重量（small_packing_weight）；null表示未提供。 */
-    public JsonNode getSmallPackingWeight() { return smallPackingWeight == null ? null : smallPackingWeight.deepCopy(); }
+    public String getSmallPackingWeight() { return smallPackingWeight; }
     /** 设置小包装重量（small_packing_weight）；不做未获证实的类型转换或默认值填充。 */
-    public void setSmallPackingWeight(JsonNode value) { smallPackingWeight = value == null ? null : value.deepCopy(); }
+    public void setSmallPackingWeight(String value) { smallPackingWeight = value; }
 
     /** 最小包装重量；外部字段min_packing_weight。 */
-    @JsonProperty("min_packing_weight") private JsonNode minPackingWeight;
+    @JsonProperty("min_packing_weight") private String minPackingWeight;
     /** 读取最小包装重量（min_packing_weight）；null表示未提供。 */
-    public JsonNode getMinPackingWeight() { return minPackingWeight == null ? null : minPackingWeight.deepCopy(); }
+    public String getMinPackingWeight() { return minPackingWeight; }
     /** 设置最小包装重量（min_packing_weight）；不做未获证实的类型转换或默认值填充。 */
-    public void setMinPackingWeight(JsonNode value) { minPackingWeight = value == null ? null : value.deepCopy(); }
+    public void setMinPackingWeight(String value) { minPackingWeight = value; }
 
     /** 包装毛重；外部字段packing_gross_weight。 */
-    @JsonProperty("packing_gross_weight") private JsonNode packingGrossWeight;
+    @JsonProperty("packing_gross_weight") private String packingGrossWeight;
     /** 读取包装毛重（packing_gross_weight）；null表示未提供。 */
-    public JsonNode getPackingGrossWeight() { return packingGrossWeight == null ? null : packingGrossWeight.deepCopy(); }
+    public String getPackingGrossWeight() { return packingGrossWeight; }
     /** 设置包装毛重（packing_gross_weight）；不做未获证实的类型转换或默认值填充。 */
-    public void setPackingGrossWeight(JsonNode value) { packingGrossWeight = value == null ? null : value.deepCopy(); }
+    public void setPackingGrossWeight(String value) { packingGrossWeight = value; }
 
     /** 包装净重；外部字段packing_net_weight。 */
-    @JsonProperty("packing_net_weight") private JsonNode packingNetWeight;
+    @JsonProperty("packing_net_weight") private String packingNetWeight;
     /** 读取包装净重（packing_net_weight）；null表示未提供。 */
-    public JsonNode getPackingNetWeight() { return packingNetWeight == null ? null : packingNetWeight.deepCopy(); }
+    public String getPackingNetWeight() { return packingNetWeight; }
     /** 设置包装净重（packing_net_weight）；不做未获证实的类型转换或默认值填充。 */
-    public void setPackingNetWeight(JsonNode value) { packingNetWeight = value == null ? null : value.deepCopy(); }
+    public void setPackingNetWeight(String value) { packingNetWeight = value; }
 
     /** 包装材积；外部字段packing_cuft_size。 */
-    @JsonProperty("packing_cuft_size") private JsonNode packingCuftSize;
+    @JsonProperty("packing_cuft_size") private String packingCuftSize;
     /** 读取包装材积（packing_cuft_size）；null表示未提供。 */
-    public JsonNode getPackingCuftSize() { return packingCuftSize == null ? null : packingCuftSize.deepCopy(); }
+    public String getPackingCuftSize() { return packingCuftSize; }
     /** 设置包装材积（packing_cuft_size）；不做未获证实的类型转换或默认值填充。 */
-    public void setPackingCuftSize(JsonNode value) { packingCuftSize = value == null ? null : value.deepCopy(); }
+    public void setPackingCuftSize(String value) { packingCuftSize = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 体积单位编号；外部字段volume_unit_no。 */
-    @JsonProperty("volume_unit_no") private JsonNode volumeUnitNo;
+    @JsonProperty("volume_unit_no") private String volumeUnitNo;
     /** 读取体积单位编号（volume_unit_no）；null表示未提供。 */
-    public JsonNode getVolumeUnitNo() { return volumeUnitNo == null ? null : volumeUnitNo.deepCopy(); }
+    public String getVolumeUnitNo() { return volumeUnitNo; }
     /** 设置体积单位编号（volume_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setVolumeUnitNo(JsonNode value) { volumeUnitNo = value == null ? null : value.deepCopy(); }
+    public void setVolumeUnitNo(String value) { volumeUnitNo = value; }
 
     /** 宽；外部字段width。 */
-    @JsonProperty("width") private JsonNode width;
+    @JsonProperty("width") private String width;
     /** 读取宽（width）；null表示未提供。 */
-    public JsonNode getWidth() { return width == null ? null : width.deepCopy(); }
+    public String getWidth() { return width; }
     /** 设置宽（width）；不做未获证实的类型转换或默认值填充。 */
-    public void setWidth(JsonNode value) { width = value == null ? null : value.deepCopy(); }
+    public void setWidth(String value) { width = value; }
 
     /** 长；外部字段length。 */
-    @JsonProperty("length") private JsonNode length;
+    @JsonProperty("length") private String length;
     /** 读取长（length）；null表示未提供。 */
-    public JsonNode getLength() { return length == null ? null : length.deepCopy(); }
+    public String getLength() { return length; }
     /** 设置长（length）；不做未获证实的类型转换或默认值填充。 */
-    public void setLength(JsonNode value) { length = value == null ? null : value.deepCopy(); }
+    public void setLength(String value) { length = value; }
 
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private JsonNode approveStatus;
+    @JsonProperty("approve_status") private String approveStatus;
     /** 读取状态（approve_status）；null表示未提供。 */
-    public JsonNode getApproveStatus() { return approveStatus == null ? null : approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
     /** 设置状态（approve_status）；不做未获证实的类型转换或默认值填充。 */
-    public void setApproveStatus(JsonNode value) { approveStatus = value == null ? null : value.deepCopy(); }
+    public void setApproveStatus(String value) { approveStatus = value; }
 
 }

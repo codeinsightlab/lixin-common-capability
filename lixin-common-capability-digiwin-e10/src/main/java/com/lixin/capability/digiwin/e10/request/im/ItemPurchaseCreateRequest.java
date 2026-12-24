@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,46 +13,46 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemPurchaseCreateRequest {
     /** 计价单位和采购单位须相同；外部字段valuation_unit_business_unit_must_same。 */
-    @JsonProperty("valuation_unit_business_unit_must_same") private JsonNode valuationUnitBusinessUnitMustSame;
+    @JsonProperty("valuation_unit_business_unit_must_same") private String valuationUnitBusinessUnitMustSame;
     /** 读取计价单位和采购单位须相同（valuation_unit_business_unit_must_same）；null表示未提供。 */
-    public JsonNode getValuationUnitBusinessUnitMustSame() { return valuationUnitBusinessUnitMustSame == null ? null : valuationUnitBusinessUnitMustSame.deepCopy(); }
+    public String getValuationUnitBusinessUnitMustSame() { return valuationUnitBusinessUnitMustSame; }
     /** 设置计价单位和采购单位须相同（valuation_unit_business_unit_must_same）；不做未获证实的类型转换或默认值填充。 */
-    public void setValuationUnitBusinessUnitMustSame(JsonNode value) { valuationUnitBusinessUnitMustSame = value == null ? null : value.deepCopy(); }
+    public void setValuationUnitBusinessUnitMustSame(String value) { valuationUnitBusinessUnitMustSame = value; }
 
     /** 采购单位编号；外部字段purchase_unit_no。 */
-    @JsonProperty("purchase_unit_no") private JsonNode purchaseUnitNo;
+    @JsonProperty("purchase_unit_no") private String purchaseUnitNo;
     /** 读取采购单位编号（purchase_unit_no）；null表示未提供。 */
-    public JsonNode getPurchaseUnitNo() { return purchaseUnitNo == null ? null : purchaseUnitNo.deepCopy(); }
+    public String getPurchaseUnitNo() { return purchaseUnitNo; }
     /** 设置采购单位编号（purchase_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchaseUnitNo(JsonNode value) { purchaseUnitNo = value == null ? null : value.deepCopy(); }
+    public void setPurchaseUnitNo(String value) { purchaseUnitNo = value; }
 
     /** 采购计价单位编号；外部字段purchase_valuation_unit_no。 */
-    @JsonProperty("purchase_valuation_unit_no") private JsonNode purchaseValuationUnitNo;
+    @JsonProperty("purchase_valuation_unit_no") private String purchaseValuationUnitNo;
     /** 读取采购计价单位编号（purchase_valuation_unit_no）；null表示未提供。 */
-    public JsonNode getPurchaseValuationUnitNo() { return purchaseValuationUnitNo == null ? null : purchaseValuationUnitNo.deepCopy(); }
+    public String getPurchaseValuationUnitNo() { return purchaseValuationUnitNo; }
     /** 设置采购计价单位编号（purchase_valuation_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchaseValuationUnitNo(JsonNode value) { purchaseValuationUnitNo = value == null ? null : value.deepCopy(); }
+    public void setPurchaseValuationUnitNo(String value) { purchaseValuationUnitNo = value; }
 
     /** 税分类编号；外部字段tax_classification_no。 */
-    @JsonProperty("tax_classification_no") private JsonNode taxClassificationNo;
+    @JsonProperty("tax_classification_no") private String taxClassificationNo;
     /** 读取税分类编号（tax_classification_no）；null表示未提供。 */
-    public JsonNode getTaxClassificationNo() { return taxClassificationNo == null ? null : taxClassificationNo.deepCopy(); }
+    public String getTaxClassificationNo() { return taxClassificationNo; }
     /** 设置税分类编号（tax_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxClassificationNo(JsonNode value) { taxClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setTaxClassificationNo(String value) { taxClassificationNo = value; }
 
     /** 允许早收；外部字段allow_advance_receipt。 */
-    @JsonProperty("allow_advance_receipt") private JsonNode allowAdvanceReceipt;
+    @JsonProperty("allow_advance_receipt") private String allowAdvanceReceipt;
     /** 读取允许早收（allow_advance_receipt）；null表示未提供。 */
-    public JsonNode getAllowAdvanceReceipt() { return allowAdvanceReceipt == null ? null : allowAdvanceReceipt.deepCopy(); }
+    public String getAllowAdvanceReceipt() { return allowAdvanceReceipt; }
     /** 设置允许早收（allow_advance_receipt）；不做未获证实的类型转换或默认值填充。 */
-    public void setAllowAdvanceReceipt(JsonNode value) { allowAdvanceReceipt = value == null ? null : value.deepCopy(); }
+    public void setAllowAdvanceReceipt(String value) { allowAdvanceReceipt = value; }
 
     /** 进价控制；外部字段purchase_price_control。 */
-    @JsonProperty("purchase_price_control") private JsonNode purchasePriceControl;
+    @JsonProperty("purchase_price_control") private String purchasePriceControl;
     /** 读取进价控制（purchase_price_control）；null表示未提供。 */
-    public JsonNode getPurchasePriceControl() { return purchasePriceControl == null ? null : purchasePriceControl.deepCopy(); }
+    public String getPurchasePriceControl() { return purchasePriceControl; }
     /** 设置进价控制（purchase_price_control）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchasePriceControl(JsonNode value) { purchasePriceControl = value == null ? null : value.deepCopy(); }
+    public void setPurchasePriceControl(String value) { purchasePriceControl = value; }
 
     /** 单价上限率；外部字段price_upper_limit_rate。 */
     @JsonProperty("price_upper_limit_rate") private BigDecimal priceUpperLimitRate;
@@ -63,18 +62,18 @@ public final class ItemPurchaseCreateRequest {
     public void setPriceUpperLimitRate(BigDecimal value) { priceUpperLimitRate = value; }
 
     /** 供应策略；外部字段supplier_strategy。 */
-    @JsonProperty("supplier_strategy") private JsonNode supplierStrategy;
+    @JsonProperty("supplier_strategy") private String supplierStrategy;
     /** 读取供应策略（supplier_strategy）；null表示未提供。 */
-    public JsonNode getSupplierStrategy() { return supplierStrategy == null ? null : supplierStrategy.deepCopy(); }
+    public String getSupplierStrategy() { return supplierStrategy; }
     /** 设置供应策略（supplier_strategy）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierStrategy(JsonNode value) { supplierStrategy = value == null ? null : value.deepCopy(); }
+    public void setSupplierStrategy(String value) { supplierStrategy = value; }
 
     /** 请转采考虑补货机制；外部字段requisitions_transfer_po_use_replenish_mechanism。 */
-    @JsonProperty("requisitions_transfer_po_use_replenish_mechanism") private JsonNode requisitionsTransferPoUseReplenishMechanism;
+    @JsonProperty("requisitions_transfer_po_use_replenish_mechanism") private String requisitionsTransferPoUseReplenishMechanism;
     /** 读取请转采考虑补货机制（requisitions_transfer_po_use_replenish_mechanism）；null表示未提供。 */
-    public JsonNode getRequisitionsTransferPoUseReplenishMechanism() { return requisitionsTransferPoUseReplenishMechanism == null ? null : requisitionsTransferPoUseReplenishMechanism.deepCopy(); }
+    public String getRequisitionsTransferPoUseReplenishMechanism() { return requisitionsTransferPoUseReplenishMechanism; }
     /** 设置请转采考虑补货机制（requisitions_transfer_po_use_replenish_mechanism）；不做未获证实的类型转换或默认值填充。 */
-    public void setRequisitionsTransferPoUseReplenishMechanism(JsonNode value) { requisitionsTransferPoUseReplenishMechanism = value == null ? null : value.deepCopy(); }
+    public void setRequisitionsTransferPoUseReplenishMechanism(String value) { requisitionsTransferPoUseReplenishMechanism = value; }
 
     /** 采购倍量；外部字段purchase_multiple_qty。 */
     @JsonProperty("purchase_multiple_qty") private BigDecimal purchaseMultipleQty;
@@ -91,11 +90,11 @@ public final class ItemPurchaseCreateRequest {
     public void setLowestAddQty(BigDecimal value) { lowestAddQty = value; }
 
     /** 超收管理；外部字段over_receipt_control。 */
-    @JsonProperty("over_receipt_control") private JsonNode overReceiptControl;
+    @JsonProperty("over_receipt_control") private String overReceiptControl;
     /** 读取超收管理（over_receipt_control）；null表示未提供。 */
-    public JsonNode getOverReceiptControl() { return overReceiptControl == null ? null : overReceiptControl.deepCopy(); }
+    public String getOverReceiptControl() { return overReceiptControl; }
     /** 设置超收管理（over_receipt_control）；不做未获证实的类型转换或默认值填充。 */
-    public void setOverReceiptControl(JsonNode value) { overReceiptControl = value == null ? null : value.deepCopy(); }
+    public void setOverReceiptControl(String value) { overReceiptControl = value; }
 
     /** 超收率；外部字段over_receipt_rate。 */
     @JsonProperty("over_receipt_rate") private BigDecimal overReceiptRate;
@@ -105,11 +104,11 @@ public final class ItemPurchaseCreateRequest {
     public void setOverReceiptRate(BigDecimal value) { overReceiptRate = value; }
 
     /** 允许短收；外部字段allow_short_receipt。 */
-    @JsonProperty("allow_short_receipt") private JsonNode allowShortReceipt;
+    @JsonProperty("allow_short_receipt") private String allowShortReceipt;
     /** 读取允许短收（allow_short_receipt）；null表示未提供。 */
-    public JsonNode getAllowShortReceipt() { return allowShortReceipt == null ? null : allowShortReceipt.deepCopy(); }
+    public String getAllowShortReceipt() { return allowShortReceipt; }
     /** 设置允许短收（allow_short_receipt）；不做未获证实的类型转换或默认值填充。 */
-    public void setAllowShortReceipt(JsonNode value) { allowShortReceipt = value == null ? null : value.deepCopy(); }
+    public void setAllowShortReceipt(String value) { allowShortReceipt = value; }
 
     /** 短收率；外部字段short_receipt_rate。 */
     @JsonProperty("short_receipt_rate") private BigDecimal shortReceiptRate;
@@ -140,11 +139,11 @@ public final class ItemPurchaseCreateRequest {
     public void setBatchQty(BigDecimal value) { batchQty = value; }
 
     /** 采购员；外部字段purchaser_no。 */
-    @JsonProperty("purchaser_no") private JsonNode purchaserNo;
+    @JsonProperty("purchaser_no") private String purchaserNo;
     /** 读取采购员（purchaser_no）；null表示未提供。 */
-    public JsonNode getPurchaserNo() { return purchaserNo == null ? null : purchaserNo.deepCopy(); }
+    public String getPurchaserNo() { return purchaserNo; }
     /** 设置采购员（purchaser_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchaserNo(JsonNode value) { purchaserNo = value == null ? null : value.deepCopy(); }
+    public void setPurchaserNo(String value) { purchaserNo = value; }
 
     /** 询价家数；外部字段number_of_inquirers。 */
     @JsonProperty("number_of_inquirers") private BigDecimal numberOfInquirers;
@@ -154,11 +153,11 @@ public final class ItemPurchaseCreateRequest {
     public void setNumberOfInquirers(BigDecimal value) { numberOfInquirers = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 品号采购属性值信息；外部字段item_po_attribute_value_info。 */
     @JsonProperty("item_po_attribute_value_info") private List<ItemPurchaseCreateRequestItemPurFeatureValue> itemPoAttributeValueInfo;

@@ -7,117 +7,117 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_BM_ECR Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_BM_ECR Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EcrQueryRow extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 申请部门名称；外部字段application_department_name。 */
-    @JsonProperty("application_department_name") private final JsonNode applicationDepartmentName;
+    @JsonProperty("application_department_name") private final String applicationDepartmentName;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 变更原因；外部字段change_reason。 */
-    @JsonProperty("change_reason") private final JsonNode changeReason;
+    @JsonProperty("change_reason") private final String changeReason;
     /** 紧急等级；外部字段urgency。 */
-    @JsonProperty("urgency") private final JsonNode urgency;
+    @JsonProperty("urgency") private final String urgency;
     /** 处置建议；外部字段suggest_handle_plan。 */
-    @JsonProperty("suggest_handle_plan") private final JsonNode suggestHandlePlan;
+    @JsonProperty("suggest_handle_plan") private final String suggestHandlePlan;
     /** 专案负责人名称；外部字段project_leader_name。 */
-    @JsonProperty("project_leader_name") private final JsonNode projectLeaderName;
+    @JsonProperty("project_leader_name") private final String projectLeaderName;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 申请人名称；外部字段applicant_name。 */
-    @JsonProperty("applicant_name") private final JsonNode applicantName;
+    @JsonProperty("applicant_name") private final String applicantName;
     /** 原因说明；外部字段change_reason_desc。 */
-    @JsonProperty("change_reason_desc") private final JsonNode changeReasonDesc;
+    @JsonProperty("change_reason_desc") private final String changeReasonDesc;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 来源码；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 申请部门编号；外部字段application_department_no。 */
-    @JsonProperty("application_department_no") private final JsonNode applicationDepartmentNo;
+    @JsonProperty("application_department_no") private final String applicationDepartmentNo;
     /** 申请人编号；外部字段applicant_no。 */
-    @JsonProperty("applicant_no") private final JsonNode applicantNo;
+    @JsonProperty("applicant_no") private final String applicantNo;
     /** 专案负责人编号；外部字段project_leader_no。 */
-    @JsonProperty("project_leader_no") private final JsonNode projectLeaderNo;
+    @JsonProperty("project_leader_no") private final String projectLeaderNo;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private EcrQueryRow(JsonNode node) {
         super(node);
-        docNo = value("doc_no");
-        applicationDepartmentName = value("application_department_name");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        changeReason = value("change_reason");
-        urgency = value("urgency");
-        suggestHandlePlan = value("suggest_handle_plan");
-        projectLeaderName = value("project_leader_name");
+        docNo = text("doc_no");
+        applicationDepartmentName = text("application_department_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        changeReason = text("change_reason");
+        urgency = text("urgency");
+        suggestHandlePlan = text("suggest_handle_plan");
+        projectLeaderName = text("project_leader_name");
         docDate = text("doc_date");
-        applicantName = value("applicant_name");
-        changeReasonDesc = value("change_reason_desc");
-        approveStatus = value("approve_status");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        itemSpec = value("item_spec");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        sourceTypeKey = value("source_type_key");
-        applicationDepartmentNo = value("application_department_no");
-        applicantNo = value("applicant_no");
-        projectLeaderNo = value("project_leader_no");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        applicantName = text("applicant_name");
+        changeReasonDesc = text("change_reason_desc");
+        approveStatus = text("approve_status");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        itemSpec = text("item_spec");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        sourceTypeKey = text("source_type_key");
+        applicationDepartmentNo = text("application_department_no");
+        applicantNo = text("applicant_no");
+        projectLeaderNo = text("project_leader_no");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -126,106 +126,106 @@ public final class EcrQueryRow extends E10ObservedRecord {
     public static EcrQueryRow from(JsonNode node) { return new EcrQueryRow(node); }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取申请部门名称（application_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationDepartmentName() { return applicationDepartmentName.deepCopy(); }
+    public String getApplicationDepartmentName() { return applicationDepartmentName; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取变更原因（change_reason）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeReason() { return changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
 
     /** 读取紧急等级（urgency）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUrgency() { return urgency.deepCopy(); }
+    public String getUrgency() { return urgency; }
 
     /** 读取处置建议（suggest_handle_plan）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSuggestHandlePlan() { return suggestHandlePlan.deepCopy(); }
+    public String getSuggestHandlePlan() { return suggestHandlePlan; }
 
     /** 读取专案负责人名称（project_leader_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectLeaderName() { return projectLeaderName.deepCopy(); }
+    public String getProjectLeaderName() { return projectLeaderName; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
 
     /** 读取申请人名称（applicant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicantName() { return applicantName.deepCopy(); }
+    public String getApplicantName() { return applicantName; }
 
     /** 读取原因说明（change_reason_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeReasonDesc() { return changeReasonDesc.deepCopy(); }
+    public String getChangeReasonDesc() { return changeReasonDesc; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取来源码（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取申请部门编号（application_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationDepartmentNo() { return applicationDepartmentNo.deepCopy(); }
+    public String getApplicationDepartmentNo() { return applicationDepartmentNo; }
 
     /** 读取申请人编号（applicant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicantNo() { return applicantNo.deepCopy(); }
+    public String getApplicantNo() { return applicantNo; }
 
     /** 读取专案负责人编号（project_leader_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectLeaderNo() { return projectLeaderNo.deepCopy(); }
+    public String getProjectLeaderNo() { return projectLeaderNo; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

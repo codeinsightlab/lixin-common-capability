@@ -7,14 +7,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AP_PAYABLE_OBJECT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AP_PAYABLE_OBJECT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PayableObjectQueryRow extends E10ObservedRecord {
     /** 会计期间序号；外部字段accounting_period_period_no。 */
     @JsonProperty("accounting_period_period_no") private final BigInteger accountingPeriodPeriodNo;
     /** 会计年度；外部字段accounting_year。 */
-    @JsonProperty("accounting_year") private final JsonNode accountingYear;
+    @JsonProperty("accounting_year") private final String accountingYear;
     /** 调整汇率；外部字段adjust_exchange_rate。 */
     @JsonProperty("adjust_exchange_rate") private final BigDecimal adjustExchangeRate;
     /** 附件；外部字段attachment。 */
@@ -84,15 +84,15 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     /** 应付原始金额(原币)；外部字段payable_original_trans_balance。 */
     @JsonProperty("payable_original_trans_balance") private final BigDecimal payableOriginalTransBalance;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 应付对象-分期源单单号；外部字段payable_instal_sourdoc_no。 */
-    @JsonProperty("payable_instal_sourdoc_no") private final JsonNode payableInstalSourdocNo;
+    @JsonProperty("payable_instal_sourdoc_no") private final String payableInstalSourdocNo;
     /** 应付对象-业务单据日期；外部字段payable_transdoc_date。 */
     @JsonProperty("payable_transdoc_date") private final String payableTransdocDate;
     /** 应付对象-业务单据单号；外部字段payable_transdoc_no。 */
-    @JsonProperty("payable_transdoc_no") private final JsonNode payableTransdocNo;
+    @JsonProperty("payable_transdoc_no") private final String payableTransdocNo;
     /** 订金冲减标识；外部字段offset_deposit_indicator。 */
     @JsonProperty("offset_deposit_indicator") private final Boolean offsetDepositIndicator;
     /** 应付款类型；外部字段payable_balance_type。 */
@@ -106,31 +106,31 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     /** 参考单据1_日期；外部字段reference_doc_date。 */
     @JsonProperty("reference_doc_date") private final String referenceDocDate;
     /** 参考单据1_单号；外部字段reference_doc_no。 */
-    @JsonProperty("reference_doc_no") private final JsonNode referenceDocNo;
+    @JsonProperty("reference_doc_no") private final String referenceDocNo;
     /** 参考单据2_日期；外部字段reference2_doc_date。 */
     @JsonProperty("reference2_doc_date") private final String reference2DocDate;
     /** 参考单据2_单号；外部字段reference2_doc_no。 */
-    @JsonProperty("reference2_doc_no") private final JsonNode reference2DocNo;
+    @JsonProperty("reference2_doc_no") private final String reference2DocNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 行备注；外部字段remarks。 */
-    @JsonProperty("remarks") private final JsonNode remarks;
+    @JsonProperty("remarks") private final String remarks;
     /** 红冲标识；外部字段reverse_indicator。 */
     @JsonProperty("reverse_indicator") private final Boolean reverseIndicator;
     /** 标准应付/预付标识；外部字段std_payable_indicator。 */
     @JsonProperty("std_payable_indicator") private final Boolean stdPayableIndicator;
     /** 供应商单号；外部字段supplier_doc_no。 */
-    @JsonProperty("supplier_doc_no") private final JsonNode supplierDocNo;
+    @JsonProperty("supplier_doc_no") private final String supplierDocNo;
     /** 税务发票日期；外部字段tax_invoice_date。 */
     @JsonProperty("tax_invoice_date") private final String taxInvoiceDate;
     /** 税务发票号码；外部字段tax_invoice_doc_no。 */
-    @JsonProperty("tax_invoice_doc_no") private final JsonNode taxInvoiceDocNo;
+    @JsonProperty("tax_invoice_doc_no") private final String taxInvoiceDocNo;
     /** 业务日期；外部字段business_date。 */
     @JsonProperty("business_date") private final String businessDate;
     /** 交易单据行序号；外部字段transaction_doc_line_seq。 */
     @JsonProperty("transaction_doc_line_seq") private final BigInteger transactionDocLineSeq;
     /** 交易单据单号；外部字段trans_doc_no。 */
-    @JsonProperty("trans_doc_no") private final JsonNode transDocNo;
+    @JsonProperty("trans_doc_no") private final String transDocNo;
     /** 转销金额(本币)；外部字段transfer_sales_local_curr_amount。 */
     @JsonProperty("transfer_sales_local_curr_amount") private final BigDecimal transferSalesLocalCurrAmount;
     /** 转销金额(原币)；外部字段transfer_sales_curr_amount。 */
@@ -142,28 +142,28 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     /** 核销方式；外部字段verification_mode。 */
     @JsonProperty("verification_mode") private final BigInteger verificationMode;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_no。 */
-    @JsonProperty("last_modify_no") private final JsonNode lastModifyNo;
+    @JsonProperty("last_modify_no") private final String lastModifyNo;
     /** 最后修改人姓名；外部字段last_modify_name。 */
-    @JsonProperty("last_modify_name") private final JsonNode lastModifyName;
+    @JsonProperty("last_modify_name") private final String lastModifyName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private PayableObjectQueryRow(JsonNode node) {
         super(node);
         accountingPeriodPeriodNo = integer("accounting_period_period_no");
-        accountingYear = value("accounting_year");
+        accountingYear = text("accounting_year");
         adjustExchangeRate = decimal("adjust_exchange_rate");
         attachment = text("attachment");
         payableLocalCurrBalance = decimal("payable_local_curr_balance");
@@ -198,43 +198,43 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
         historyExchangeRate = decimal("history_exchange_rate");
         payableOriginalLocalBalance = decimal("payable_original_local_balance");
         payableOriginalTransBalance = decimal("payable_original_trans_balance");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        payableInstalSourdocNo = value("payable_instal_sourdoc_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        payableInstalSourdocNo = text("payable_instal_sourdoc_no");
         payableTransdocDate = text("payable_transdoc_date");
-        payableTransdocNo = value("payable_transdoc_no");
+        payableTransdocNo = text("payable_transdoc_no");
         offsetDepositIndicator = bool("offset_deposit_indicator");
         payableBalanceType = integer("payable_balance_type");
         baseDate = text("base_date");
         baseDateSource = integer("base_date_source");
         paymentDate = text("payment_date");
         referenceDocDate = text("reference_doc_date");
-        referenceDocNo = value("reference_doc_no");
+        referenceDocNo = text("reference_doc_no");
         reference2DocDate = text("reference2_doc_date");
-        reference2DocNo = value("reference2_doc_no");
-        remark = value("remark");
-        remarks = value("remarks");
+        reference2DocNo = text("reference2_doc_no");
+        remark = text("remark");
+        remarks = text("remarks");
         reverseIndicator = bool("reverse_indicator");
         stdPayableIndicator = bool("std_payable_indicator");
-        supplierDocNo = value("supplier_doc_no");
+        supplierDocNo = text("supplier_doc_no");
         taxInvoiceDate = text("tax_invoice_date");
-        taxInvoiceDocNo = value("tax_invoice_doc_no");
+        taxInvoiceDocNo = text("tax_invoice_doc_no");
         businessDate = text("business_date");
         transactionDocLineSeq = integer("transaction_doc_line_seq");
-        transDocNo = value("trans_doc_no");
+        transDocNo = text("trans_doc_no");
         transferSalesLocalCurrAmount = decimal("transfer_sales_local_curr_amount");
         transferSalesCurrAmount = decimal("transfer_sales_curr_amount");
         cancelledLocalCurrAmount = decimal("cancelled_local_curr_amount");
         cancelledCurrAmount = decimal("cancelled_curr_amount");
         verificationMode = integer("verification_mode");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyNo = value("last_modify_no");
-        lastModifyName = value("last_modify_name");
+        lastModifyNo = text("last_modify_no");
+        lastModifyName = text("last_modify_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -246,7 +246,7 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     public BigInteger getAccountingPeriodPeriodNo() { return accountingPeriodPeriodNo; }
 
     /** 读取会计年度（accounting_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
+    public String getAccountingYear() { return accountingYear; }
 
     /** 读取调整汇率（adjust_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAdjustExchangeRate() { return adjustExchangeRate; }
@@ -351,19 +351,19 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     public BigDecimal getPayableOriginalTransBalance() { return payableOriginalTransBalance; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取应付对象-分期源单单号（payable_instal_sourdoc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPayableInstalSourdocNo() { return payableInstalSourdocNo.deepCopy(); }
+    public String getPayableInstalSourdocNo() { return payableInstalSourdocNo; }
 
     /** 读取应付对象-业务单据日期（payable_transdoc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPayableTransdocDate() { return payableTransdocDate; }
 
     /** 读取应付对象-业务单据单号（payable_transdoc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPayableTransdocNo() { return payableTransdocNo.deepCopy(); }
+    public String getPayableTransdocNo() { return payableTransdocNo; }
 
     /** 读取订金冲减标识（offset_deposit_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getOffsetDepositIndicator() { return offsetDepositIndicator; }
@@ -384,19 +384,19 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     public String getReferenceDocDate() { return referenceDocDate; }
 
     /** 读取参考单据1_单号（reference_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceDocNo() { return referenceDocNo.deepCopy(); }
+    public String getReferenceDocNo() { return referenceDocNo; }
 
     /** 读取参考单据2_日期（reference2_doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getReference2DocDate() { return reference2DocDate; }
 
     /** 读取参考单据2_单号（reference2_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReference2DocNo() { return reference2DocNo.deepCopy(); }
+    public String getReference2DocNo() { return reference2DocNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取行备注（remarks）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemarks() { return remarks.deepCopy(); }
+    public String getRemarks() { return remarks; }
 
     /** 读取红冲标识（reverse_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReverseIndicator() { return reverseIndicator; }
@@ -405,13 +405,13 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     public Boolean getStdPayableIndicator() { return stdPayableIndicator; }
 
     /** 读取供应商单号（supplier_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierDocNo() { return supplierDocNo.deepCopy(); }
+    public String getSupplierDocNo() { return supplierDocNo; }
 
     /** 读取税务发票日期（tax_invoice_date）；缺失/null和未知字段可由getSource区分。 */
     public String getTaxInvoiceDate() { return taxInvoiceDate; }
 
     /** 读取税务发票号码（tax_invoice_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceDocNo() { return taxInvoiceDocNo.deepCopy(); }
+    public String getTaxInvoiceDocNo() { return taxInvoiceDocNo; }
 
     /** 读取业务日期（business_date）；缺失/null和未知字段可由getSource区分。 */
     public String getBusinessDate() { return businessDate; }
@@ -420,7 +420,7 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     public BigInteger getTransactionDocLineSeq() { return transactionDocLineSeq; }
 
     /** 读取交易单据单号（trans_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransDocNo() { return transDocNo.deepCopy(); }
+    public String getTransDocNo() { return transDocNo; }
 
     /** 读取转销金额(本币)（transfer_sales_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransferSalesLocalCurrAmount() { return transferSalesLocalCurrAmount; }
@@ -438,28 +438,28 @@ public final class PayableObjectQueryRow extends E10ObservedRecord {
     public BigInteger getVerificationMode() { return verificationMode; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyNo() { return lastModifyNo.deepCopy(); }
+    public String getLastModifyNo() { return lastModifyNo; }
 
     /** 读取最后修改人姓名（last_modify_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyName() { return lastModifyName.deepCopy(); }
+    public String getLastModifyName() { return lastModifyName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

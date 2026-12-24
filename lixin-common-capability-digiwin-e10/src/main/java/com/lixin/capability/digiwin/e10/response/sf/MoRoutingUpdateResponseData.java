@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingUpdateResponseData extends E10ObservedRecord {
     /** 工单单号；外部字段wo_no。 */
-    @JsonProperty("wo_no") private final JsonNode woNo;
+    @JsonProperty("wo_no") private final String woNo;
 
     private MoRoutingUpdateResponseData(JsonNode node) {
         super(node);
-        woNo = value("wo_no");
+        woNo = text("wo_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class MoRoutingUpdateResponseData extends E10ObservedRecord {
     public static MoRoutingUpdateResponseData from(JsonNode node) { return new MoRoutingUpdateResponseData(node); }
 
     /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoNo() { return woNo.deepCopy(); }
+    public String getWoNo() { return woNo; }
 
 }

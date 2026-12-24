@@ -13,25 +13,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CpDocReadResponseData extends E10ObservedRecord {
     /** 组织类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 组织类型.公司信息.简称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 业务日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 会计年度；外部字段accounting_year。 */
-    @JsonProperty("accounting_year") private final JsonNode accountingYear;
+    @JsonProperty("accounting_year") private final String accountingYear;
     /** 会计期间序号；外部字段accounting_period_seqno。 */
-    @JsonProperty("accounting_period_seqno") private final JsonNode accountingPeriodSeqno;
+    @JsonProperty("accounting_period_seqno") private final String accountingPeriodSeqno;
     /** 会计期间期号；外部字段accounting_period_period_no。 */
-    @JsonProperty("accounting_period_period_no") private final JsonNode accountingPeriodPeriodNo;
+    @JsonProperty("accounting_period_period_no") private final String accountingPeriodPeriodNo;
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 初始化标识；外部字段initialization_flag。 */
@@ -41,9 +41,9 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     /** 结算对象类型；外部字段settlement_object_type。 */
     @JsonProperty("settlement_object_type") private final BigInteger settlementObjectType;
     /** 结算对象编号；外部字段settlement_object_no。 */
-    @JsonProperty("settlement_object_no") private final JsonNode settlementObjectNo;
+    @JsonProperty("settlement_object_no") private final String settlementObjectNo;
     /** 结算对象.客户通用信息.客户简称；外部字段settlement_object_shortname。 */
-    @JsonProperty("settlement_object_shortname") private final JsonNode settlementObjectShortname;
+    @JsonProperty("settlement_object_shortname") private final String settlementObjectShortname;
     /** 结算方式类别明细；外部字段settlement_method_category_detail。 */
     @JsonProperty("settlement_method_category_detail") private final BigInteger settlementMethodCategoryDetail;
     /** 汇率；外部字段exchange_rate。 */
@@ -53,27 +53,27 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     /** 金额(本币)；外部字段local_curr_amount。 */
     @JsonProperty("local_curr_amount") private final BigDecimal localCurrAmount;
     /** 业务部门.行政单元编码；外部字段sales_department_no。 */
-    @JsonProperty("sales_department_no") private final JsonNode salesDepartmentNo;
+    @JsonProperty("sales_department_no") private final String salesDepartmentNo;
     /** 业务部门.行政单元名称；外部字段sales_department_name。 */
-    @JsonProperty("sales_department_name") private final JsonNode salesDepartmentName;
+    @JsonProperty("sales_department_name") private final String salesDepartmentName;
     /** 业务员编号；外部字段salesman_no。 */
-    @JsonProperty("salesman_no") private final JsonNode salesmanNo;
+    @JsonProperty("salesman_no") private final String salesmanNo;
     /** 业务员.员工姓名；外部字段salesman_name。 */
-    @JsonProperty("salesman_name") private final JsonNode salesmanName;
+    @JsonProperty("salesman_name") private final String salesmanName;
     /** 需往来系统核销标识；外部字段require_system_verify_flag。 */
     @JsonProperty("require_system_verify_flag") private final Boolean requireSystemVerifyFlag;
     /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
+    @JsonProperty("settlement_no") private final String settlementNo;
     /** 结算日期；外部字段settlement_date。 */
     @JsonProperty("settlement_date") private final String settlementDate;
     /** 产生分录码；外部字段journal_indicator。 */
-    @JsonProperty("journal_indicator") private final JsonNode journalIndicator;
+    @JsonProperty("journal_indicator") private final String journalIndicator;
     /** 已生成运营账簿分录；外部字段is_generate_org_ledger_entry。 */
-    @JsonProperty("is_generate_org_ledger_entry") private final JsonNode isGenerateOrgLedgerEntry;
+    @JsonProperty("is_generate_org_ledger_entry") private final String isGenerateOrgLedgerEntry;
     /** 已生成管理账簿分录；外部字段is_generate_manage_ledger_entry。 */
-    @JsonProperty("is_generate_manage_ledger_entry") private final JsonNode isGenerateManageLedgerEntry;
+    @JsonProperty("is_generate_manage_ledger_entry") private final String isGenerateManageLedgerEntry;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 往来系统已核销标识；外部字段transaction_system_verify_flag。 */
     @JsonProperty("transaction_system_verify_flag") private final Boolean transactionSystemVerifyFlag;
     /** 往来系统业务单据类型；外部字段transaction_system_business_doc_type。 */
@@ -81,69 +81,69 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     /** 群组标识；外部字段group_flag。 */
     @JsonProperty("group_flag") private final Boolean groupFlag;
     /** 结算费用合计(原币)；外部字段total_trans_curr_settlement_expense。 */
-    @JsonProperty("total_trans_curr_settlement_expense") private final JsonNode totalTransCurrSettlementExpense;
+    @JsonProperty("total_trans_curr_settlement_expense") private final String totalTransCurrSettlementExpense;
     /** 结算费用合计(本币)；外部字段total_local_curr_settlement_expense。 */
-    @JsonProperty("total_local_curr_settlement_expense") private final JsonNode totalLocalCurrSettlementExpense;
+    @JsonProperty("total_local_curr_settlement_expense") private final String totalLocalCurrSettlementExpense;
     /** 顺序号；外部字段seq_no。 */
-    @JsonProperty("seq_no") private final JsonNode seqNo;
+    @JsonProperty("seq_no") private final String seqNo;
     /** 收付性质；外部字段payment_property。 */
-    @JsonProperty("payment_property") private final JsonNode paymentProperty;
+    @JsonProperty("payment_property") private final String paymentProperty;
     /** 结算方式类别；外部字段settlement_method_category。 */
-    @JsonProperty("settlement_method_category") private final JsonNode settlementMethodCategory;
+    @JsonProperty("settlement_method_category") private final String settlementMethodCategory;
     /** 收付项目编号；外部字段payment_project_no。 */
-    @JsonProperty("payment_project_no") private final JsonNode paymentProjectNo;
+    @JsonProperty("payment_project_no") private final String paymentProjectNo;
     /** 收付项目(作废).其他收付项目名称；外部字段payment_project_name。 */
-    @JsonProperty("payment_project_name") private final JsonNode paymentProjectName;
+    @JsonProperty("payment_project_name") private final String paymentProjectName;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目(作废).项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 核销金额合计(原币)；外部字段trans_curr_verification_amount。 */
     @JsonProperty("trans_curr_verification_amount") private final BigDecimal transCurrVerificationAmount;
     /** 核销金额合计(本币)；外部字段total_local_curr_verification_amount。 */
     @JsonProperty("total_local_curr_verification_amount") private final BigDecimal totalLocalCurrVerificationAmount;
     /** 受控付款申请管理标识；外部字段payment_request_management_control_flag。 */
-    @JsonProperty("payment_request_management_control_flag") private final JsonNode paymentRequestManagementControlFlag;
+    @JsonProperty("payment_request_management_control_flag") private final String paymentRequestManagementControlFlag;
     /** 受控员工借支管理标识；外部字段payment_employee_debit_control_flag。 */
-    @JsonProperty("payment_employee_debit_control_flag") private final JsonNode paymentEmployeeDebitControlFlag;
+    @JsonProperty("payment_employee_debit_control_flag") private final String paymentEmployeeDebitControlFlag;
     /** 需核销申请单据标识；外部字段verification_application_doc_flag。 */
     @JsonProperty("verification_application_doc_flag") private final Boolean verificationApplicationDocFlag;
     /** 原顺序号；外部字段original_seq_no。 */
-    @JsonProperty("original_seq_no") private final JsonNode originalSeqNo;
+    @JsonProperty("original_seq_no") private final String originalSeqNo;
     /** 原结算号；外部字段original_settlement_no。 */
-    @JsonProperty("original_settlement_no") private final JsonNode originalSettlementNo;
+    @JsonProperty("original_settlement_no") private final String originalSettlementNo;
     /** 往来系统可手动核销标识；外部字段transaction_system_manual_verification_flag。 */
     @JsonProperty("transaction_system_manual_verification_flag") private final Boolean transactionSystemManualVerificationFlag;
     /** 工作批类型；外部字段job_batch_type。 */
     @JsonProperty("job_batch_type") private final BigInteger jobBatchType;
     /** 工作批批号；外部字段job_batch_no。 */
-    @JsonProperty("job_batch_no") private final JsonNode jobBatchNo;
+    @JsonProperty("job_batch_no") private final String jobBatchNo;
     /** 工作批备注；外部字段job_batch_remark。 */
-    @JsonProperty("job_batch_remark") private final JsonNode jobBatchRemark;
+    @JsonProperty("job_batch_remark") private final String jobBatchRemark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 收支单收付项目；外部字段expense_receipt_doc_payment_project。 */
@@ -155,72 +155,72 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
 
     private CpDocReadResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
+        sourceTypeKey = text("source_type_key");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
         docNo = text("doc_no");
         docDate = text("doc_date");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
-        accountingYear = value("accounting_year");
-        accountingPeriodSeqno = value("accounting_period_seqno");
-        accountingPeriodPeriodNo = value("accounting_period_period_no");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
+        accountingYear = text("accounting_year");
+        accountingPeriodSeqno = text("accounting_period_seqno");
+        accountingPeriodPeriodNo = text("accounting_period_period_no");
         bookkeepingDate = text("bookkeeping_date");
         initializationFlag = exchangeBool("initialization_flag");
         paymentType = exchangeInteger("payment_type");
         settlementObjectType = exchangeInteger("settlement_object_type");
-        settlementObjectNo = value("settlement_object_no");
-        settlementObjectShortname = value("settlement_object_shortname");
+        settlementObjectNo = text("settlement_object_no");
+        settlementObjectShortname = text("settlement_object_shortname");
         settlementMethodCategoryDetail = exchangeInteger("settlement_method_category_detail");
         exchangeRate = exchangeDecimal("exchange_rate");
         transCurrAmount = exchangeDecimal("trans_curr_amount");
         localCurrAmount = exchangeDecimal("local_curr_amount");
-        salesDepartmentNo = value("sales_department_no");
-        salesDepartmentName = value("sales_department_name");
-        salesmanNo = value("salesman_no");
-        salesmanName = value("salesman_name");
+        salesDepartmentNo = text("sales_department_no");
+        salesDepartmentName = text("sales_department_name");
+        salesmanNo = text("salesman_no");
+        salesmanName = text("salesman_name");
         requireSystemVerifyFlag = exchangeBool("require_system_verify_flag");
-        settlementNo = value("settlement_no");
+        settlementNo = text("settlement_no");
         settlementDate = text("settlement_date");
-        journalIndicator = value("journal_indicator");
-        isGenerateOrgLedgerEntry = value("is_generate_org_ledger_entry");
-        isGenerateManageLedgerEntry = value("is_generate_manage_ledger_entry");
-        remark = value("remark");
+        journalIndicator = text("journal_indicator");
+        isGenerateOrgLedgerEntry = text("is_generate_org_ledger_entry");
+        isGenerateManageLedgerEntry = text("is_generate_manage_ledger_entry");
+        remark = text("remark");
         transactionSystemVerifyFlag = exchangeBool("transaction_system_verify_flag");
         transactionSystemBusinessDocType = exchangeInteger("transaction_system_business_doc_type");
         groupFlag = exchangeBool("group_flag");
-        totalTransCurrSettlementExpense = value("total_trans_curr_settlement_expense");
-        totalLocalCurrSettlementExpense = value("total_local_curr_settlement_expense");
-        seqNo = value("seq_no");
-        paymentProperty = value("payment_property");
-        settlementMethodCategory = value("settlement_method_category");
-        paymentProjectNo = value("payment_project_no");
-        paymentProjectName = value("payment_project_name");
-        projectNo = value("project_no");
-        projectName = value("project_name");
+        totalTransCurrSettlementExpense = text("total_trans_curr_settlement_expense");
+        totalLocalCurrSettlementExpense = text("total_local_curr_settlement_expense");
+        seqNo = text("seq_no");
+        paymentProperty = text("payment_property");
+        settlementMethodCategory = text("settlement_method_category");
+        paymentProjectNo = text("payment_project_no");
+        paymentProjectName = text("payment_project_name");
+        projectNo = text("project_no");
+        projectName = text("project_name");
         transCurrVerificationAmount = exchangeDecimal("trans_curr_verification_amount");
         totalLocalCurrVerificationAmount = exchangeDecimal("total_local_curr_verification_amount");
-        paymentRequestManagementControlFlag = value("payment_request_management_control_flag");
-        paymentEmployeeDebitControlFlag = value("payment_employee_debit_control_flag");
+        paymentRequestManagementControlFlag = text("payment_request_management_control_flag");
+        paymentEmployeeDebitControlFlag = text("payment_employee_debit_control_flag");
         verificationApplicationDocFlag = exchangeBool("verification_application_doc_flag");
-        originalSeqNo = value("original_seq_no");
-        originalSettlementNo = value("original_settlement_no");
+        originalSeqNo = text("original_seq_no");
+        originalSettlementNo = text("original_settlement_no");
         transactionSystemManualVerificationFlag = exchangeBool("transaction_system_manual_verification_flag");
         jobBatchType = exchangeInteger("job_batch_type");
-        jobBatchNo = value("job_batch_no");
-        jobBatchRemark = value("job_batch_remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        jobBatchNo = text("job_batch_no");
+        jobBatchRemark = text("job_batch_remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         expenseReceiptDocPaymentProject = records("expense_receipt_doc_payment_project", CpDocReadResponseDataCpDocArpi::from);
         expenseReceiptDocDetail = records("expense_receipt_doc_detail", CpDocReadResponseDataCpDocD::from);
@@ -232,13 +232,13 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public static CpDocReadResponseData from(JsonNode node) { return new CpDocReadResponseData(node); }
 
     /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取组织类型.公司信息.简称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocNo() { return docNo; }
@@ -247,19 +247,19 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public String getDocDate() { return docDate; }
 
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取会计年度（accounting_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
+    public String getAccountingYear() { return accountingYear; }
 
     /** 读取会计期间序号（accounting_period_seqno）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingPeriodSeqno() { return accountingPeriodSeqno.deepCopy(); }
+    public String getAccountingPeriodSeqno() { return accountingPeriodSeqno; }
 
     /** 读取会计期间期号（accounting_period_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingPeriodPeriodNo() { return accountingPeriodPeriodNo.deepCopy(); }
+    public String getAccountingPeriodPeriodNo() { return accountingPeriodPeriodNo; }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
     public String getBookkeepingDate() { return bookkeepingDate; }
@@ -274,10 +274,10 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public BigInteger getSettlementObjectType() { return settlementObjectType; }
 
     /** 读取结算对象编号（settlement_object_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementObjectNo() { return settlementObjectNo.deepCopy(); }
+    public String getSettlementObjectNo() { return settlementObjectNo; }
 
     /** 读取结算对象.客户通用信息.客户简称（settlement_object_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementObjectShortname() { return settlementObjectShortname.deepCopy(); }
+    public String getSettlementObjectShortname() { return settlementObjectShortname; }
 
     /** 读取结算方式类别明细（settlement_method_category_detail）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSettlementMethodCategoryDetail() { return settlementMethodCategoryDetail; }
@@ -292,37 +292,37 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public BigDecimal getLocalCurrAmount() { return localCurrAmount; }
 
     /** 读取业务部门.行政单元编码（sales_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesDepartmentNo() { return salesDepartmentNo.deepCopy(); }
+    public String getSalesDepartmentNo() { return salesDepartmentNo; }
 
     /** 读取业务部门.行政单元名称（sales_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesDepartmentName() { return salesDepartmentName.deepCopy(); }
+    public String getSalesDepartmentName() { return salesDepartmentName; }
 
     /** 读取业务员编号（salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesmanNo() { return salesmanNo.deepCopy(); }
+    public String getSalesmanNo() { return salesmanNo; }
 
     /** 读取业务员.员工姓名（salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesmanName() { return salesmanName.deepCopy(); }
+    public String getSalesmanName() { return salesmanName; }
 
     /** 读取需往来系统核销标识（require_system_verify_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getRequireSystemVerifyFlag() { return requireSystemVerifyFlag; }
 
     /** 读取结算号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
     public String getSettlementDate() { return settlementDate; }
 
     /** 读取产生分录码（journal_indicator）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJournalIndicator() { return journalIndicator.deepCopy(); }
+    public String getJournalIndicator() { return journalIndicator; }
 
     /** 读取已生成运营账簿分录（is_generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry.deepCopy(); }
+    public String getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry; }
 
     /** 读取已生成管理账簿分录（is_generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry.deepCopy(); }
+    public String getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取往来系统已核销标识（transaction_system_verify_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getTransactionSystemVerifyFlag() { return transactionSystemVerifyFlag; }
@@ -334,31 +334,31 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public Boolean getGroupFlag() { return groupFlag; }
 
     /** 读取结算费用合计(原币)（total_trans_curr_settlement_expense）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTotalTransCurrSettlementExpense() { return totalTransCurrSettlementExpense.deepCopy(); }
+    public String getTotalTransCurrSettlementExpense() { return totalTransCurrSettlementExpense; }
 
     /** 读取结算费用合计(本币)（total_local_curr_settlement_expense）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTotalLocalCurrSettlementExpense() { return totalLocalCurrSettlementExpense.deepCopy(); }
+    public String getTotalLocalCurrSettlementExpense() { return totalLocalCurrSettlementExpense; }
 
     /** 读取顺序号（seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeqNo() { return seqNo.deepCopy(); }
+    public String getSeqNo() { return seqNo; }
 
     /** 读取收付性质（payment_property）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentProperty() { return paymentProperty.deepCopy(); }
+    public String getPaymentProperty() { return paymentProperty; }
 
     /** 读取结算方式类别（settlement_method_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodCategory() { return settlementMethodCategory.deepCopy(); }
+    public String getSettlementMethodCategory() { return settlementMethodCategory; }
 
     /** 读取收付项目编号（payment_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentProjectNo() { return paymentProjectNo.deepCopy(); }
+    public String getPaymentProjectNo() { return paymentProjectNo; }
 
     /** 读取收付项目(作废).其他收付项目名称（payment_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentProjectName() { return paymentProjectName.deepCopy(); }
+    public String getPaymentProjectName() { return paymentProjectName; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目(作废).项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取核销金额合计(原币)（trans_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransCurrVerificationAmount() { return transCurrVerificationAmount; }
@@ -367,19 +367,19 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public BigDecimal getTotalLocalCurrVerificationAmount() { return totalLocalCurrVerificationAmount; }
 
     /** 读取受控付款申请管理标识（payment_request_management_control_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentRequestManagementControlFlag() { return paymentRequestManagementControlFlag.deepCopy(); }
+    public String getPaymentRequestManagementControlFlag() { return paymentRequestManagementControlFlag; }
 
     /** 读取受控员工借支管理标识（payment_employee_debit_control_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentEmployeeDebitControlFlag() { return paymentEmployeeDebitControlFlag.deepCopy(); }
+    public String getPaymentEmployeeDebitControlFlag() { return paymentEmployeeDebitControlFlag; }
 
     /** 读取需核销申请单据标识（verification_application_doc_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getVerificationApplicationDocFlag() { return verificationApplicationDocFlag; }
 
     /** 读取原顺序号（original_seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalSeqNo() { return originalSeqNo.deepCopy(); }
+    public String getOriginalSeqNo() { return originalSeqNo; }
 
     /** 读取原结算号（original_settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalSettlementNo() { return originalSettlementNo.deepCopy(); }
+    public String getOriginalSettlementNo() { return originalSettlementNo; }
 
     /** 读取往来系统可手动核销标识（transaction_system_manual_verification_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getTransactionSystemManualVerificationFlag() { return transactionSystemManualVerificationFlag; }
@@ -388,46 +388,46 @@ public final class CpDocReadResponseData extends E10ObservedRecord {
     public BigInteger getJobBatchType() { return jobBatchType; }
 
     /** 读取工作批批号（job_batch_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJobBatchNo() { return jobBatchNo.deepCopy(); }
+    public String getJobBatchNo() { return jobBatchNo; }
 
     /** 读取工作批备注（job_batch_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJobBatchRemark() { return jobBatchRemark.deepCopy(); }
+    public String getJobBatchRemark() { return jobBatchRemark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

@@ -7,81 +7,81 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_CONSIGN Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_CONSIGN Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ConsignQueryRow extends E10ObservedRecord {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 收货客户编号；外部字段delivery_customer_no。 */
-    @JsonProperty("delivery_customer_no") private final JsonNode deliveryCustomerNo;
+    @JsonProperty("delivery_customer_no") private final String deliveryCustomerNo;
     /** 收货客户名称；外部字段delivery_customer_name。 */
-    @JsonProperty("delivery_customer_name") private final JsonNode deliveryCustomerName;
+    @JsonProperty("delivery_customer_name") private final String deliveryCustomerName;
     /** 寄售仓库编号；外部字段consignment_warehouse_no。 */
-    @JsonProperty("consignment_warehouse_no") private final JsonNode consignmentWarehouseNo;
+    @JsonProperty("consignment_warehouse_no") private final String consignmentWarehouseNo;
     /** 寄售仓库名称；外部字段consignment_warehouse_name。 */
-    @JsonProperty("consignment_warehouse_name") private final JsonNode consignmentWarehouseName;
+    @JsonProperty("consignment_warehouse_name") private final String consignmentWarehouseName;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 出库仓库编号；外部字段stock_out_warehouse_no。 */
-    @JsonProperty("stock_out_warehouse_no") private final JsonNode stockOutWarehouseNo;
+    @JsonProperty("stock_out_warehouse_no") private final String stockOutWarehouseNo;
     /** 出库仓库名称；外部字段stock_out_warehouse_name。 */
-    @JsonProperty("stock_out_warehouse_name") private final JsonNode stockOutWarehouseName;
+    @JsonProperty("stock_out_warehouse_name") private final String stockOutWarehouseName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private ConsignQueryRow(JsonNode node) {
         super(node);
-        omRegionId = value("om_region_id");
-        salesCenterName = value("sales_center_name");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        deliveryCustomerNo = value("delivery_customer_no");
-        deliveryCustomerName = value("delivery_customer_name");
-        consignmentWarehouseNo = value("consignment_warehouse_no");
-        consignmentWarehouseName = value("consignment_warehouse_name");
-        approveStatus = value("approve_status");
-        stockOutWarehouseNo = value("stock_out_warehouse_no");
-        stockOutWarehouseName = value("stock_out_warehouse_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        omRegionId = text("om_region_id");
+        salesCenterName = text("sales_center_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        deliveryCustomerNo = text("delivery_customer_no");
+        deliveryCustomerName = text("delivery_customer_name");
+        consignmentWarehouseNo = text("consignment_warehouse_no");
+        consignmentWarehouseName = text("consignment_warehouse_name");
+        approveStatus = text("approve_status");
+        stockOutWarehouseNo = text("stock_out_warehouse_no");
+        stockOutWarehouseName = text("stock_out_warehouse_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -90,70 +90,70 @@ public final class ConsignQueryRow extends E10ObservedRecord {
     public static ConsignQueryRow from(JsonNode node) { return new ConsignQueryRow(node); }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
+    public String getDeliveryCustomerNo() { return deliveryCustomerNo; }
 
     /** 读取收货客户名称（delivery_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerName() { return deliveryCustomerName.deepCopy(); }
+    public String getDeliveryCustomerName() { return deliveryCustomerName; }
 
     /** 读取寄售仓库编号（consignment_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignmentWarehouseNo() { return consignmentWarehouseNo.deepCopy(); }
+    public String getConsignmentWarehouseNo() { return consignmentWarehouseNo; }
 
     /** 读取寄售仓库名称（consignment_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConsignmentWarehouseName() { return consignmentWarehouseName.deepCopy(); }
+    public String getConsignmentWarehouseName() { return consignmentWarehouseName; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取出库仓库编号（stock_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockOutWarehouseNo() { return stockOutWarehouseNo.deepCopy(); }
+    public String getStockOutWarehouseNo() { return stockOutWarehouseNo; }
 
     /** 读取出库仓库名称（stock_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockOutWarehouseName() { return stockOutWarehouseName.deepCopy(); }
+    public String getStockOutWarehouseName() { return stockOutWarehouseName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

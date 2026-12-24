@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemPlantAvailableResponseData extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
 
     private ItemPlantAvailableResponseData(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
-        omSiteId = value("om_site_id");
+        itemNo = text("item_no");
+        omSiteId = text("om_site_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class ItemPlantAvailableResponseData extends E10ObservedRecord {
     public static ItemPlantAvailableResponseData from(JsonNode node) { return new ItemPlantAvailableResponseData(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
 }

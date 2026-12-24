@@ -56,17 +56,17 @@ public final class MoReadResponseData extends E10ObservedRecord {
     /** 入库申请；外部字段stock_in_application。 */
     @JsonProperty("stock_in_application") private final Boolean stockInApplication;
     /** 需求单号；外部字段demand_no。 */
-    @JsonProperty("demand_no") private final JsonNode demandNo;
+    @JsonProperty("demand_no") private final String demandNo;
     /** 工艺管理；外部字段op_control。 */
     @JsonProperty("op_control") private final String opControl;
     /** 依工序领料；外部字段picking_by_op_seq。 */
     @JsonProperty("picking_by_op_seq") private final Boolean pickingByOpSeq;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工厂/储运编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 单据类型；外部字段doc_type_no。 */
     @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据名称；外部字段doc_type_name。 */
@@ -96,9 +96,9 @@ public final class MoReadResponseData extends E10ObservedRecord {
     /** 性质；外部字段workstation_source_type_key。 */
     @JsonProperty("workstation_source_type_key") private final String workstationSourceTypeKey;
     /** 工作中心/供应商编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心/供应商名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 生产部门编码；外部字段production_department_no。 */
     @JsonProperty("production_department_no") private final String productionDepartmentNo;
     /** 生产部门名称；外部字段production_department_name。 */
@@ -150,9 +150,9 @@ public final class MoReadResponseData extends E10ObservedRecord {
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 工艺路线品号；外部字段process_item_no。 */
-    @JsonProperty("process_item_no") private final JsonNode processItemNo;
+    @JsonProperty("process_item_no") private final String processItemNo;
     /** 工艺路线特征码；外部字段process_item_feature_no。 */
-    @JsonProperty("process_item_feature_no") private final JsonNode processItemFeatureNo;
+    @JsonProperty("process_item_feature_no") private final String processItemFeatureNo;
     /** 工单单身档；外部字段wo_detail。 */
     @JsonProperty("wo_detail") private final List<MoReadResponseDataMoD> woDetail;
     /** 工单需求信息；外部字段wo_demand_info。 */
@@ -184,12 +184,12 @@ public final class MoReadResponseData extends E10ObservedRecord {
         remark = text("remark");
         woBatchQty = exchangeDecimal("wo_batch_qty");
         stockInApplication = exchangeBool("stock_in_application");
-        demandNo = value("demand_no");
+        demandNo = text("demand_no");
         opControl = text("op_control");
         pickingByOpSeq = exchangeBool("picking_by_op_seq");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         docTypeNo = text("doc_type_no");
         docTypeName = text("doc_type_name");
         itemFeatureNo = text("item_feature_no");
@@ -204,8 +204,8 @@ public final class MoReadResponseData extends E10ObservedRecord {
         productionControlDepartmentNo = text("production_control_department_no");
         productionControlDepartmentName = text("production_control_department_name");
         workstationSourceTypeKey = text("workstation_source_type_key");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
         productionDepartmentNo = text("production_department_no");
         productionDepartmentName = text("production_department_name");
         sourceWoNo = text("source_wo_no");
@@ -231,8 +231,8 @@ public final class MoReadResponseData extends E10ObservedRecord {
         modifyUserNo = text("modify_user_no");
         modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        processItemNo = value("process_item_no");
-        processItemFeatureNo = value("process_item_feature_no");
+        processItemNo = text("process_item_no");
+        processItemFeatureNo = text("process_item_feature_no");
         woDetail = records("wo_detail", MoReadResponseDataMoD::from);
         woDemandInfo = records("wo_demand_info", MoReadResponseDataMoDemand::from);
         woProductInfo = records("wo_product_info", MoReadResponseDataMoProduct::from);
@@ -309,7 +309,7 @@ public final class MoReadResponseData extends E10ObservedRecord {
     public Boolean getStockInApplication() { return stockInApplication; }
 
     /** 读取需求单号（demand_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDemandNo() { return demandNo.deepCopy(); }
+    public String getDemandNo() { return demandNo; }
 
     /** 读取工艺管理（op_control）；缺失/null和未知字段可由getSource区分。 */
     public String getOpControl() { return opControl; }
@@ -318,13 +318,13 @@ public final class MoReadResponseData extends E10ObservedRecord {
     public Boolean getPickingByOpSeq() { return pickingByOpSeq; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocTypeNo() { return docTypeNo; }
@@ -369,10 +369,10 @@ public final class MoReadResponseData extends E10ObservedRecord {
     public String getWorkstationSourceTypeKey() { return workstationSourceTypeKey; }
 
     /** 读取工作中心/供应商编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心/供应商名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取生产部门编码（production_department_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProductionDepartmentNo() { return productionDepartmentNo; }
@@ -450,10 +450,10 @@ public final class MoReadResponseData extends E10ObservedRecord {
     public String getModifyDate() { return modifyDate; }
 
     /** 读取工艺路线品号（process_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessItemNo() { return processItemNo.deepCopy(); }
+    public String getProcessItemNo() { return processItemNo; }
 
     /** 读取工艺路线特征码（process_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessItemFeatureNo() { return processItemFeatureNo.deepCopy(); }
+    public String getProcessItemFeatureNo() { return processItemFeatureNo; }
 
     /** 读取工单单身档（wo_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<MoReadResponseDataMoD> getWoDetail() { return woDetail; }

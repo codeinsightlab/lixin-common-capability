@@ -10,19 +10,19 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ForecastConfirmResponseData extends E10ObservedRecord {
     /** 组织类型RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 时距编号；外部字段time_distance_no。 */
-    @JsonProperty("time_distance_no") private final JsonNode timeDistanceNo;
+    @JsonProperty("time_distance_no") private final String timeDistanceNo;
     /** 预测日期；外部字段forecast_date。 */
     @JsonProperty("forecast_date") private final String forecastDate;
 
     private ForecastConfirmResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        timeDistanceNo = value("time_distance_no");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        timeDistanceNo = text("time_distance_no");
         forecastDate = text("forecast_date");
     }
 
@@ -31,13 +31,13 @@ public final class ForecastConfirmResponseData extends E10ObservedRecord {
     public static ForecastConfirmResponseData from(JsonNode node) { return new ForecastConfirmResponseData(node); }
 
     /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
+    public String getTimeDistanceNo() { return timeDistanceNo; }
 
     /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
     public String getForecastDate() { return forecastDate; }

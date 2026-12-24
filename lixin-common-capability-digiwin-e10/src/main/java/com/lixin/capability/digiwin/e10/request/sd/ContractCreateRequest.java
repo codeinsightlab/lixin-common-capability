@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ContractCreateRequest {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private JsonNode omRegionId;
+    @JsonProperty("om_region_id") private String omRegionId;
     /** 读取营运域编号（om_region_id）；null表示未提供。 */
-    public JsonNode getOmRegionId() { return omRegionId == null ? null : omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
     /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmRegionId(JsonNode value) { omRegionId = value == null ? null : value.deepCopy(); }
+    public void setOmRegionId(String value) { omRegionId = value; }
 
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -34,200 +33,200 @@ public final class ContractCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 业务员编号；外部字段salesman_no。 */
-    @JsonProperty("salesman_no") private JsonNode salesmanNo;
+    @JsonProperty("salesman_no") private String salesmanNo;
     /** 读取业务员编号（salesman_no）；null表示未提供。 */
-    public JsonNode getSalesmanNo() { return salesmanNo == null ? null : salesmanNo.deepCopy(); }
+    public String getSalesmanNo() { return salesmanNo; }
     /** 设置业务员编号（salesman_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesmanNo(JsonNode value) { salesmanNo = value == null ? null : value.deepCopy(); }
+    public void setSalesmanNo(String value) { salesmanNo = value; }
 
     /** 销售部门编号；外部字段sales_department_no。 */
-    @JsonProperty("sales_department_no") private JsonNode salesDepartmentNo;
+    @JsonProperty("sales_department_no") private String salesDepartmentNo;
     /** 读取销售部门编号（sales_department_no）；null表示未提供。 */
-    public JsonNode getSalesDepartmentNo() { return salesDepartmentNo == null ? null : salesDepartmentNo.deepCopy(); }
+    public String getSalesDepartmentNo() { return salesDepartmentNo; }
     /** 设置销售部门编号（sales_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesDepartmentNo(JsonNode value) { salesDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setSalesDepartmentNo(String value) { salesDepartmentNo = value; }
 
     /** 合同签订日期；外部字段contract_sign_date。 */
-    @JsonProperty("contract_sign_date") private JsonNode contractSignDate;
+    @JsonProperty("contract_sign_date") private String contractSignDate;
     /** 读取合同签订日期（contract_sign_date）；null表示未提供。 */
-    public JsonNode getContractSignDate() { return contractSignDate == null ? null : contractSignDate.deepCopy(); }
+    public String getContractSignDate() { return contractSignDate; }
     /** 设置合同签订日期（contract_sign_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setContractSignDate(JsonNode value) { contractSignDate = value == null ? null : value.deepCopy(); }
+    public void setContractSignDate(String value) { contractSignDate = value; }
 
     /** 合同编号；外部字段contract_no。 */
-    @JsonProperty("contract_no") private JsonNode contractNo;
+    @JsonProperty("contract_no") private String contractNo;
     /** 读取合同编号（contract_no）；null表示未提供。 */
-    public JsonNode getContractNo() { return contractNo == null ? null : contractNo.deepCopy(); }
+    public String getContractNo() { return contractNo; }
     /** 设置合同编号（contract_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setContractNo(JsonNode value) { contractNo = value == null ? null : value.deepCopy(); }
+    public void setContractNo(String value) { contractNo = value; }
 
     /** 合同名称；外部字段contract_name。 */
-    @JsonProperty("contract_name") private JsonNode contractName;
+    @JsonProperty("contract_name") private String contractName;
     /** 读取合同名称（contract_name）；null表示未提供。 */
-    public JsonNode getContractName() { return contractName == null ? null : contractName.deepCopy(); }
+    public String getContractName() { return contractName; }
     /** 设置合同名称（contract_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setContractName(JsonNode value) { contractName = value == null ? null : value.deepCopy(); }
+    public void setContractName(String value) { contractName = value; }
 
     /** 合同描述；外部字段contract_description。 */
-    @JsonProperty("contract_description") private JsonNode contractDescription;
+    @JsonProperty("contract_description") private String contractDescription;
     /** 读取合同描述（contract_description）；null表示未提供。 */
-    public JsonNode getContractDescription() { return contractDescription == null ? null : contractDescription.deepCopy(); }
+    public String getContractDescription() { return contractDescription; }
     /** 设置合同描述（contract_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setContractDescription(JsonNode value) { contractDescription = value == null ? null : value.deepCopy(); }
+    public void setContractDescription(String value) { contractDescription = value; }
 
     /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private JsonNode effectiveDate;
+    @JsonProperty("effective_date") private String effectiveDate;
     /** 读取生效日期（effective_date）；null表示未提供。 */
-    public JsonNode getEffectiveDate() { return effectiveDate == null ? null : effectiveDate.deepCopy(); }
+    public String getEffectiveDate() { return effectiveDate; }
     /** 设置生效日期（effective_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setEffectiveDate(JsonNode value) { effectiveDate = value == null ? null : value.deepCopy(); }
+    public void setEffectiveDate(String value) { effectiveDate = value; }
 
     /** 失效日期；外部字段expiry_date。 */
-    @JsonProperty("expiry_date") private JsonNode expiryDate;
+    @JsonProperty("expiry_date") private String expiryDate;
     /** 读取失效日期（expiry_date）；null表示未提供。 */
-    public JsonNode getExpiryDate() { return expiryDate == null ? null : expiryDate.deepCopy(); }
+    public String getExpiryDate() { return expiryDate; }
     /** 设置失效日期（expiry_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setExpiryDate(JsonNode value) { expiryDate = value == null ? null : value.deepCopy(); }
+    public void setExpiryDate(String value) { expiryDate = value; }
 
     /** 客户地址；外部字段customer_address。 */
-    @JsonProperty("customer_address") private JsonNode customerAddress;
+    @JsonProperty("customer_address") private String customerAddress;
     /** 读取客户地址（customer_address）；null表示未提供。 */
-    public JsonNode getCustomerAddress() { return customerAddress == null ? null : customerAddress.deepCopy(); }
+    public String getCustomerAddress() { return customerAddress; }
     /** 设置客户地址（customer_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerAddress(JsonNode value) { customerAddress = value == null ? null : value.deepCopy(); }
+    public void setCustomerAddress(String value) { customerAddress = value; }
 
     /** 客户联系人；外部字段customer_contact_person。 */
-    @JsonProperty("customer_contact_person") private JsonNode customerContactPerson;
+    @JsonProperty("customer_contact_person") private String customerContactPerson;
     /** 读取客户联系人（customer_contact_person）；null表示未提供。 */
-    public JsonNode getCustomerContactPerson() { return customerContactPerson == null ? null : customerContactPerson.deepCopy(); }
+    public String getCustomerContactPerson() { return customerContactPerson; }
     /** 设置客户联系人（customer_contact_person）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerContactPerson(JsonNode value) { customerContactPerson = value == null ? null : value.deepCopy(); }
+    public void setCustomerContactPerson(String value) { customerContactPerson = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 限用项目编号；外部字段limit_project_no。 */
-    @JsonProperty("limit_project_no") private JsonNode limitProjectNo;
+    @JsonProperty("limit_project_no") private String limitProjectNo;
     /** 读取限用项目编号（limit_project_no）；null表示未提供。 */
-    public JsonNode getLimitProjectNo() { return limitProjectNo == null ? null : limitProjectNo.deepCopy(); }
+    public String getLimitProjectNo() { return limitProjectNo; }
     /** 设置限用项目编号（limit_project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLimitProjectNo(JsonNode value) { limitProjectNo = value == null ? null : value.deepCopy(); }
+    public void setLimitProjectNo(String value) { limitProjectNo = value; }
 
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private JsonNode exchangeRate;
+    @JsonProperty("exchange_rate") private String exchangeRate;
     /** 读取汇率（exchange_rate）；null表示未提供。 */
-    public JsonNode getExchangeRate() { return exchangeRate == null ? null : exchangeRate.deepCopy(); }
+    public String getExchangeRate() { return exchangeRate; }
     /** 设置汇率（exchange_rate）；不做未获证实的类型转换或默认值填充。 */
-    public void setExchangeRate(JsonNode value) { exchangeRate = value == null ? null : value.deepCopy(); }
+    public void setExchangeRate(String value) { exchangeRate = value; }
 
     /** 含税否；外部字段is_tax_included。 */
-    @JsonProperty("is_tax_included") private JsonNode isTaxIncluded;
+    @JsonProperty("is_tax_included") private String isTaxIncluded;
     /** 读取含税否（is_tax_included）；null表示未提供。 */
-    public JsonNode getIsTaxIncluded() { return isTaxIncluded == null ? null : isTaxIncluded.deepCopy(); }
+    public String getIsTaxIncluded() { return isTaxIncluded; }
     /** 设置含税否（is_tax_included）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsTaxIncluded(JsonNode value) { isTaxIncluded = value == null ? null : value.deepCopy(); }
+    public void setIsTaxIncluded(String value) { isTaxIncluded = value; }
 
     /** 收货客户编号；外部字段receipt_customer_no。 */
-    @JsonProperty("receipt_customer_no") private JsonNode receiptCustomerNo;
+    @JsonProperty("receipt_customer_no") private String receiptCustomerNo;
     /** 读取收货客户编号（receipt_customer_no）；null表示未提供。 */
-    public JsonNode getReceiptCustomerNo() { return receiptCustomerNo == null ? null : receiptCustomerNo.deepCopy(); }
+    public String getReceiptCustomerNo() { return receiptCustomerNo; }
     /** 设置收货客户编号（receipt_customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReceiptCustomerNo(JsonNode value) { receiptCustomerNo = value == null ? null : value.deepCopy(); }
+    public void setReceiptCustomerNo(String value) { receiptCustomerNo = value; }
 
     /** 收货地址；外部字段receipt_address。 */
-    @JsonProperty("receipt_address") private JsonNode receiptAddress;
+    @JsonProperty("receipt_address") private String receiptAddress;
     /** 读取收货地址（receipt_address）；null表示未提供。 */
-    public JsonNode getReceiptAddress() { return receiptAddress == null ? null : receiptAddress.deepCopy(); }
+    public String getReceiptAddress() { return receiptAddress; }
     /** 设置收货地址（receipt_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setReceiptAddress(JsonNode value) { receiptAddress = value == null ? null : value.deepCopy(); }
+    public void setReceiptAddress(String value) { receiptAddress = value; }
 
     /** 收货联系人；外部字段receipt_contact_person。 */
-    @JsonProperty("receipt_contact_person") private JsonNode receiptContactPerson;
+    @JsonProperty("receipt_contact_person") private String receiptContactPerson;
     /** 读取收货联系人（receipt_contact_person）；null表示未提供。 */
-    public JsonNode getReceiptContactPerson() { return receiptContactPerson == null ? null : receiptContactPerson.deepCopy(); }
+    public String getReceiptContactPerson() { return receiptContactPerson; }
     /** 设置收货联系人（receipt_contact_person）；不做未获证实的类型转换或默认值填充。 */
-    public void setReceiptContactPerson(JsonNode value) { receiptContactPerson = value == null ? null : value.deepCopy(); }
+    public void setReceiptContactPerson(String value) { receiptContactPerson = value; }
 
     /** 运输方式编号；外部字段transport_mode_no。 */
-    @JsonProperty("transport_mode_no") private JsonNode transportModeNo;
+    @JsonProperty("transport_mode_no") private String transportModeNo;
     /** 读取运输方式编号（transport_mode_no）；null表示未提供。 */
-    public JsonNode getTransportModeNo() { return transportModeNo == null ? null : transportModeNo.deepCopy(); }
+    public String getTransportModeNo() { return transportModeNo; }
     /** 设置运输方式编号（transport_mode_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTransportModeNo(JsonNode value) { transportModeNo = value == null ? null : value.deepCopy(); }
+    public void setTransportModeNo(String value) { transportModeNo = value; }
 
     /** 允许分批交货；外部字段allow_batch_delivery。 */
-    @JsonProperty("allow_batch_delivery") private JsonNode allowBatchDelivery;
+    @JsonProperty("allow_batch_delivery") private String allowBatchDelivery;
     /** 读取允许分批交货（allow_batch_delivery）；null表示未提供。 */
-    public JsonNode getAllowBatchDelivery() { return allowBatchDelivery == null ? null : allowBatchDelivery.deepCopy(); }
+    public String getAllowBatchDelivery() { return allowBatchDelivery; }
     /** 设置允许分批交货（allow_batch_delivery）；不做未获证实的类型转换或默认值填充。 */
-    public void setAllowBatchDelivery(JsonNode value) { allowBatchDelivery = value == null ? null : value.deepCopy(); }
+    public void setAllowBatchDelivery(String value) { allowBatchDelivery = value; }
 
     /** 结算公司编号；外部字段settlement_company_no。 */
-    @JsonProperty("settlement_company_no") private JsonNode settlementCompanyNo;
+    @JsonProperty("settlement_company_no") private String settlementCompanyNo;
     /** 读取结算公司编号（settlement_company_no）；null表示未提供。 */
-    public JsonNode getSettlementCompanyNo() { return settlementCompanyNo == null ? null : settlementCompanyNo.deepCopy(); }
+    public String getSettlementCompanyNo() { return settlementCompanyNo; }
     /** 设置结算公司编号（settlement_company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementCompanyNo(JsonNode value) { settlementCompanyNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementCompanyNo(String value) { settlementCompanyNo = value; }
 
     /** 结算客户编号；外部字段settlement_customer_no。 */
-    @JsonProperty("settlement_customer_no") private JsonNode settlementCustomerNo;
+    @JsonProperty("settlement_customer_no") private String settlementCustomerNo;
     /** 读取结算客户编号（settlement_customer_no）；null表示未提供。 */
-    public JsonNode getSettlementCustomerNo() { return settlementCustomerNo == null ? null : settlementCustomerNo.deepCopy(); }
+    public String getSettlementCustomerNo() { return settlementCustomerNo; }
     /** 设置结算客户编号（settlement_customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementCustomerNo(JsonNode value) { settlementCustomerNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementCustomerNo(String value) { settlementCustomerNo = value; }
 
     /** 结算地址；外部字段settlement_address。 */
-    @JsonProperty("settlement_address") private JsonNode settlementAddress;
+    @JsonProperty("settlement_address") private String settlementAddress;
     /** 读取结算地址（settlement_address）；null表示未提供。 */
-    public JsonNode getSettlementAddress() { return settlementAddress == null ? null : settlementAddress.deepCopy(); }
+    public String getSettlementAddress() { return settlementAddress; }
     /** 设置结算地址（settlement_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementAddress(JsonNode value) { settlementAddress = value == null ? null : value.deepCopy(); }
+    public void setSettlementAddress(String value) { settlementAddress = value; }
 
     /** 结算联系人；外部字段settlement_contact_person。 */
-    @JsonProperty("settlement_contact_person") private JsonNode settlementContactPerson;
+    @JsonProperty("settlement_contact_person") private String settlementContactPerson;
     /** 读取结算联系人（settlement_contact_person）；null表示未提供。 */
-    public JsonNode getSettlementContactPerson() { return settlementContactPerson == null ? null : settlementContactPerson.deepCopy(); }
+    public String getSettlementContactPerson() { return settlementContactPerson; }
     /** 设置结算联系人（settlement_contact_person）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementContactPerson(JsonNode value) { settlementContactPerson = value == null ? null : value.deepCopy(); }
+    public void setSettlementContactPerson(String value) { settlementContactPerson = value; }
 
     /** 发票种类编号；外部字段tax_invoice_category_no。 */
-    @JsonProperty("tax_invoice_category_no") private JsonNode taxInvoiceCategoryNo;
+    @JsonProperty("tax_invoice_category_no") private String taxInvoiceCategoryNo;
     /** 读取发票种类编号（tax_invoice_category_no）；null表示未提供。 */
-    public JsonNode getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo == null ? null : taxInvoiceCategoryNo.deepCopy(); }
+    public String getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo; }
     /** 设置发票种类编号（tax_invoice_category_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxInvoiceCategoryNo(JsonNode value) { taxInvoiceCategoryNo = value == null ? null : value.deepCopy(); }
+    public void setTaxInvoiceCategoryNo(String value) { taxInvoiceCategoryNo = value; }
 
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private String paymentConditionNo;
     /** 读取付款条件编号（payment_condition_no）；null表示未提供。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo == null ? null : paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
     /** 设置付款条件编号（payment_condition_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentConditionNo(JsonNode value) { paymentConditionNo = value == null ? null : value.deepCopy(); }
+    public void setPaymentConditionNo(String value) { paymentConditionNo = value; }
 
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 销售合同明细；外部字段sales_contract_detail。 */
     @JsonProperty("sales_contract_detail") private List<ContractCreateDetail> salesContractDetail;

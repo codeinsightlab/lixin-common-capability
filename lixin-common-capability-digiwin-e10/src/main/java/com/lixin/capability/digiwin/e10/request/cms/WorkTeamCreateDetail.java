@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_CMS_WORK_TEAM Create_0001 request path=WORK_TEAM_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,17 +9,17 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WorkTeamCreateDetail {
     /** 分摊比率；外部字段apportion_proportion。 */
-    @JsonProperty("apportion_proportion") private JsonNode apportionProportion;
+    @JsonProperty("apportion_proportion") private String apportionProportion;
     /** 读取分摊比率（apportion_proportion）；null表示未提供。 */
-    public JsonNode getApportionProportion() { return apportionProportion == null ? null : apportionProportion.deepCopy(); }
+    public String getApportionProportion() { return apportionProportion; }
     /** 设置分摊比率（apportion_proportion）；不做未获证实的类型转换或默认值填充。 */
-    public void setApportionProportion(JsonNode value) { apportionProportion = value == null ? null : value.deepCopy(); }
+    public void setApportionProportion(String value) { apportionProportion = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

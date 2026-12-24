@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MachineTeamAvailableResponseData extends E10ObservedRecord {
     /** 机器组编号；外部字段machine_team_no。 */
-    @JsonProperty("machine_team_no") private final JsonNode machineTeamNo;
+    @JsonProperty("machine_team_no") private final String machineTeamNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
 
     private MachineTeamAvailableResponseData(JsonNode node) {
         super(node);
-        machineTeamNo = value("machine_team_no");
-        omSiteId = value("om_site_id");
+        machineTeamNo = text("machine_team_no");
+        omSiteId = text("om_site_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class MachineTeamAvailableResponseData extends E10ObservedRecord {
     public static MachineTeamAvailableResponseData from(JsonNode node) { return new MachineTeamAvailableResponseData(node); }
 
     /** 读取机器组编号（machine_team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineTeamNo() { return machineTeamNo.deepCopy(); }
+    public String getMachineTeamNo() { return machineTeamNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
 }

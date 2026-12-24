@@ -10,20 +10,20 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BpPropertyReadResponseDataBpPropertyD extends E10ObservedRecord {
     /** 单据状态属性；外部字段approvestatus。 */
-    @JsonProperty("approvestatus") private final JsonNode approvestatus;
+    @JsonProperty("approvestatus") private final String approvestatus;
     /** 属性值；外部字段property_value。 */
-    @JsonProperty("property_value") private final JsonNode propertyValue;
+    @JsonProperty("property_value") private final String propertyValue;
     /** 属性值描述；外部字段property_value_desc。 */
-    @JsonProperty("property_value_desc") private final JsonNode propertyValueDesc;
+    @JsonProperty("property_value_desc") private final String propertyValueDesc;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private BpPropertyReadResponseDataBpPropertyD(JsonNode node) {
         super(node);
-        approvestatus = value("approvestatus");
-        propertyValue = value("property_value");
-        propertyValueDesc = value("property_value_desc");
-        remark = value("remark");
+        approvestatus = text("approvestatus");
+        propertyValue = text("property_value");
+        propertyValueDesc = text("property_value_desc");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -31,15 +31,15 @@ public final class BpPropertyReadResponseDataBpPropertyD extends E10ObservedReco
     public static BpPropertyReadResponseDataBpPropertyD from(JsonNode node) { return new BpPropertyReadResponseDataBpPropertyD(node); }
 
     /** 读取单据状态属性（approvestatus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
+    public String getApprovestatus() { return approvestatus; }
 
     /** 读取属性值（property_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyValue() { return propertyValue.deepCopy(); }
+    public String getPropertyValue() { return propertyValue; }
 
     /** 读取属性值描述（property_value_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyValueDesc() { return propertyValueDesc.deepCopy(); }
+    public String getPropertyValueDesc() { return propertyValueDesc; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

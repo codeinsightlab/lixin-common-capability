@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
 /** OAPI_CMS_CURRENCY Create_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
@@ -25,24 +24,24 @@ public final class CurrencyCreateRequest {
     public void setDecimalPlaces(BigInteger value) { decimalPlaces = value; }
 
     /** 单位；外部字段unit。 */
-    @JsonProperty("unit") private JsonNode unit;
+    @JsonProperty("unit") private String unit;
     /** 读取单位（unit）；null表示未提供。 */
-    public JsonNode getUnit() { return unit == null ? null : unit.deepCopy(); }
+    public String getUnit() { return unit; }
     /** 设置单位（unit）；不做未获证实的类型转换或默认值填充。 */
-    public void setUnit(JsonNode value) { unit = value == null ? null : value.deepCopy(); }
+    public void setUnit(String value) { unit = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 名称；外部字段currency_name。 */
-    @JsonProperty("currency_name") private JsonNode currencyName;
+    @JsonProperty("currency_name") private String currencyName;
     /** 读取名称（currency_name）；null表示未提供。 */
-    public JsonNode getCurrencyName() { return currencyName == null ? null : currencyName.deepCopy(); }
+    public String getCurrencyName() { return currencyName; }
     /** 设置名称（currency_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyName(JsonNode value) { currencyName = value == null ? null : value.deepCopy(); }
+    public void setCurrencyName(String value) { currencyName = value; }
 
 }

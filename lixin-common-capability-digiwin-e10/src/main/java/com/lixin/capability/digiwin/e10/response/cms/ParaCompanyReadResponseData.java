@@ -12,103 +12,103 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 标准成本组编号；外部字段stdcst_group_no。 */
-    @JsonProperty("stdcst_group_no") private final JsonNode stdcstGroupNo;
+    @JsonProperty("stdcst_group_no") private final String stdcstGroupNo;
     /** 标准成本组名称；外部字段stdcst_group_name。 */
-    @JsonProperty("stdcst_group_name") private final JsonNode stdcstGroupName;
+    @JsonProperty("stdcst_group_name") private final String stdcstGroupName;
     /** 记账本位币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 跨域调拨成本取价方法；外部字段transfer_cst_pricing_method。 */
-    @JsonProperty("transfer_cst_pricing_method") private final JsonNode transferCstPricingMethod;
+    @JsonProperty("transfer_cst_pricing_method") private final String transferCstPricingMethod;
     /** 所属税区编号；外部字段tax_region_no。 */
-    @JsonProperty("tax_region_no") private final JsonNode taxRegionNo;
+    @JsonProperty("tax_region_no") private final String taxRegionNo;
     /** 所属税区名称；外部字段tax_region_name。 */
-    @JsonProperty("tax_region_name") private final JsonNode taxRegionName;
+    @JsonProperty("tax_region_name") private final String taxRegionName;
     /** 货币汇率表编号；外部字段exchange_dataset_no。 */
-    @JsonProperty("exchange_dataset_no") private final JsonNode exchangeDatasetNo;
+    @JsonProperty("exchange_dataset_no") private final String exchangeDatasetNo;
     /** 货币汇率表名称；外部字段exchange_dataset_name。 */
-    @JsonProperty("exchange_dataset_name") private final JsonNode exchangeDatasetName;
+    @JsonProperty("exchange_dataset_name") private final String exchangeDatasetName;
     /** 新会计年度自动继承上一年度使用的会计期间表；外部字段accperiod_dataset_inherit。 */
     @JsonProperty("accperiod_dataset_inherit") private final Boolean accperiodDatasetInherit;
     /** 同时连续开放会计期间数目(包括现行期间)；外部字段keep_open_period_number。 */
     @JsonProperty("keep_open_period_number") private final BigInteger keepOpenPeriodNumber;
     /** 现金流量表编号；外部字段cashflow_dataset_no。 */
-    @JsonProperty("cashflow_dataset_no") private final JsonNode cashflowDatasetNo;
+    @JsonProperty("cashflow_dataset_no") private final String cashflowDatasetNo;
     /** 现金流量表名称；外部字段cashflow_dataset_name。 */
-    @JsonProperty("cashflow_dataset_name") private final JsonNode cashflowDatasetName;
+    @JsonProperty("cashflow_dataset_name") private final String cashflowDatasetName;
     /** 启用备选现金流量；外部字段alter_cashflow_indicator。 */
     @JsonProperty("alter_cashflow_indicator") private final Boolean alterCashflowIndicator;
     /** 备选现金流量表编号；外部字段alter_cashflow_dataset_no。 */
-    @JsonProperty("alter_cashflow_dataset_no") private final JsonNode alterCashflowDatasetNo;
+    @JsonProperty("alter_cashflow_dataset_no") private final String alterCashflowDatasetNo;
     /** 备选现金流量表名称；外部字段alter_cashflow_dataset_name。 */
-    @JsonProperty("alter_cashflow_dataset_name") private final JsonNode alterCashflowDatasetName;
+    @JsonProperty("alter_cashflow_dataset_name") private final String alterCashflowDatasetName;
     /** 运营账簿—科目表编号；外部字段acccode_dataset_no。 */
-    @JsonProperty("acccode_dataset_no") private final JsonNode acccodeDatasetNo;
+    @JsonProperty("acccode_dataset_no") private final String acccodeDatasetNo;
     /** 运营账簿—科目表名称；外部字段acccode_dataset_name。 */
-    @JsonProperty("acccode_dataset_name") private final JsonNode acccodeDatasetName;
+    @JsonProperty("acccode_dataset_name") private final String acccodeDatasetName;
     /** 运营账簿—启用备选科目；外部字段alter_oacccode_indicator。 */
     @JsonProperty("alter_oacccode_indicator") private final Boolean alterOacccodeIndicator;
     /** 运营账簿—备选科目表编号；外部字段alter_acccode_dataset_no。 */
-    @JsonProperty("alter_acccode_dataset_no") private final JsonNode alterAcccodeDatasetNo;
+    @JsonProperty("alter_acccode_dataset_no") private final String alterAcccodeDatasetNo;
     /** 运营账簿—备选科目表名称；外部字段alter_acccode_dataset_name。 */
-    @JsonProperty("alter_acccode_dataset_name") private final JsonNode alterAcccodeDatasetName;
+    @JsonProperty("alter_acccode_dataset_name") private final String alterAcccodeDatasetName;
     /** 启用管理账簿；外部字段maccount_book_indicator。 */
     @JsonProperty("maccount_book_indicator") private final Boolean maccountBookIndicator;
     /** 管理账簿—科目表编号；外部字段macccode_acccode_dataset_no。 */
-    @JsonProperty("macccode_acccode_dataset_no") private final JsonNode macccodeAcccodeDatasetNo;
+    @JsonProperty("macccode_acccode_dataset_no") private final String macccodeAcccodeDatasetNo;
     /** 管理账簿—科目表名称；外部字段macccode_acccode_dataset_name。 */
-    @JsonProperty("macccode_acccode_dataset_name") private final JsonNode macccodeAcccodeDatasetName;
+    @JsonProperty("macccode_acccode_dataset_name") private final String macccodeAcccodeDatasetName;
     /** 管理账簿—启用备选科目；外部字段alter_macccode_indicator。 */
     @JsonProperty("alter_macccode_indicator") private final Boolean alterMacccodeIndicator;
     /** 管理账簿—备选科目表编号；外部字段alter_macccode_acccode_dataset_no。 */
-    @JsonProperty("alter_macccode_acccode_dataset_no") private final JsonNode alterMacccodeAcccodeDatasetNo;
+    @JsonProperty("alter_macccode_acccode_dataset_no") private final String alterMacccodeAcccodeDatasetNo;
     /** 管理账簿—备选科目表名称；外部字段alter_macccode_acccode_dataset_name。 */
-    @JsonProperty("alter_macccode_acccode_dataset_name") private final JsonNode alterMacccodeAcccodeDatasetName;
+    @JsonProperty("alter_macccode_acccode_dataset_name") private final String alterMacccodeAcccodeDatasetName;
     /** 销售业务默认汇率类型；外部字段sales_default_exg_type。 */
     @JsonProperty("sales_default_exg_type") private final BigInteger salesDefaultExgType;
     /** 采购业务默认汇率类型；外部字段pur_default_exg_type。 */
     @JsonProperty("pur_default_exg_type") private final BigInteger purDefaultExgType;
     /** 单据状态属性；外部字段approvestatus。 */
-    @JsonProperty("approvestatus") private final JsonNode approvestatus;
+    @JsonProperty("approvestatus") private final String approvestatus;
     /** 存货评估等级；外部字段inventory_valuation_level。 */
     @JsonProperty("inventory_valuation_level") private final BigInteger inventoryValuationLevel;
     /** 预算管理标识；外部字段budget_flag。 */
     @JsonProperty("budget_flag") private final Boolean budgetFlag;
     /** 现行期间_期号—总账运营账簿；外部字段oaccbook_current_period_no。 */
-    @JsonProperty("oaccbook_current_period_no") private final JsonNode oaccbookCurrentPeriodNo;
+    @JsonProperty("oaccbook_current_period_no") private final String oaccbookCurrentPeriodNo;
     /** 现行期间_年—总账运营账簿；外部字段oaccbook_current_year。 */
-    @JsonProperty("oaccbook_current_year") private final JsonNode oaccbookCurrentYear;
+    @JsonProperty("oaccbook_current_year") private final String oaccbookCurrentYear;
     /** 现行期间_期号—总账管理账簿；外部字段maccbook_current_period_no。 */
-    @JsonProperty("maccbook_current_period_no") private final JsonNode maccbookCurrentPeriodNo;
+    @JsonProperty("maccbook_current_period_no") private final String maccbookCurrentPeriodNo;
     /** 现行期间_年—总账管理账簿；外部字段maccbook_current_year。 */
-    @JsonProperty("maccbook_current_year") private final JsonNode maccbookCurrentYear;
+    @JsonProperty("maccbook_current_year") private final String maccbookCurrentYear;
     /** 现行期间_期号—应收；外部字段ar_current_period_no。 */
-    @JsonProperty("ar_current_period_no") private final JsonNode arCurrentPeriodNo;
+    @JsonProperty("ar_current_period_no") private final String arCurrentPeriodNo;
     /** 现行期间_年—应收；外部字段ar_current_year。 */
-    @JsonProperty("ar_current_year") private final JsonNode arCurrentYear;
+    @JsonProperty("ar_current_year") private final String arCurrentYear;
     /** 现行期间_期号—应付；外部字段ap_current_period_no。 */
-    @JsonProperty("ap_current_period_no") private final JsonNode apCurrentPeriodNo;
+    @JsonProperty("ap_current_period_no") private final String apCurrentPeriodNo;
     /** 现行期间_年—应付；外部字段ap_current_year。 */
-    @JsonProperty("ap_current_year") private final JsonNode apCurrentYear;
+    @JsonProperty("ap_current_year") private final String apCurrentYear;
     /** 现行期间_期号—票据；外部字段twnm_current_period_no。 */
-    @JsonProperty("twnm_current_period_no") private final JsonNode twnmCurrentPeriodNo;
+    @JsonProperty("twnm_current_period_no") private final String twnmCurrentPeriodNo;
     /** 现行期间_年—票据；外部字段twnm_current_year。 */
-    @JsonProperty("twnm_current_year") private final JsonNode twnmCurrentYear;
+    @JsonProperty("twnm_current_year") private final String twnmCurrentYear;
     /** 现行期间_期号—存货；外部字段inv_current_period_no。 */
-    @JsonProperty("inv_current_period_no") private final JsonNode invCurrentPeriodNo;
+    @JsonProperty("inv_current_period_no") private final String invCurrentPeriodNo;
     /** 现行期间_年—存货；外部字段inv_current_year。 */
-    @JsonProperty("inv_current_year") private final JsonNode invCurrentYear;
+    @JsonProperty("inv_current_year") private final String invCurrentYear;
     /** 现行期间_期号—资产；外部字段am_current_period_no。 */
-    @JsonProperty("am_current_period_no") private final JsonNode amCurrentPeriodNo;
+    @JsonProperty("am_current_period_no") private final String amCurrentPeriodNo;
     /** 现行期间_年—资产；外部字段am_current_year。 */
-    @JsonProperty("am_current_year") private final JsonNode amCurrentYear;
+    @JsonProperty("am_current_year") private final String amCurrentYear;
     /** 现行期间_期号—出纳；外部字段cnnm_current_period_no。 */
-    @JsonProperty("cnnm_current_period_no") private final JsonNode cnnmCurrentPeriodNo;
+    @JsonProperty("cnnm_current_period_no") private final String cnnmCurrentPeriodNo;
     /** 现行期间_年—出纳；外部字段cnnm_current_year。 */
-    @JsonProperty("cnnm_current_year") private final JsonNode cnnmCurrentYear;
+    @JsonProperty("cnnm_current_year") private final String cnnmCurrentYear;
     /** 开放日期范围止—总账运营账簿；外部字段oaccbook_open_cutoff_date。 */
     @JsonProperty("oaccbook_open_cutoff_date") private final String oaccbookOpenCutoffDate;
     /** 开放日期范围起—总账运营账簿；外部字段oaccbook_open_start_date。 */
@@ -142,37 +142,37 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     /** 开放日期范围起—出纳；外部字段cnnm_open_start_date。 */
     @JsonProperty("cnnm_open_start_date") private final String cnnmOpenStartDate;
     /** 启用期间_年—总账运营账簿；外部字段oaccbook_start_year。 */
-    @JsonProperty("oaccbook_start_year") private final JsonNode oaccbookStartYear;
+    @JsonProperty("oaccbook_start_year") private final String oaccbookStartYear;
     /** 启用期间_期号—总账运营账簿；外部字段oaccbook_start_period_no。 */
-    @JsonProperty("oaccbook_start_period_no") private final JsonNode oaccbookStartPeriodNo;
+    @JsonProperty("oaccbook_start_period_no") private final String oaccbookStartPeriodNo;
     /** 启用期间_期号—总账管理账簿；外部字段maccbook_start_period_no。 */
-    @JsonProperty("maccbook_start_period_no") private final JsonNode maccbookStartPeriodNo;
+    @JsonProperty("maccbook_start_period_no") private final String maccbookStartPeriodNo;
     /** 启用期间_年—总账管理账簿；外部字段maccbook_start_year。 */
-    @JsonProperty("maccbook_start_year") private final JsonNode maccbookStartYear;
+    @JsonProperty("maccbook_start_year") private final String maccbookStartYear;
     /** 启用期间_期号—应收；外部字段ar_start_period_no。 */
-    @JsonProperty("ar_start_period_no") private final JsonNode arStartPeriodNo;
+    @JsonProperty("ar_start_period_no") private final String arStartPeriodNo;
     /** 启用期间_年—应收；外部字段ar_start_year。 */
-    @JsonProperty("ar_start_year") private final JsonNode arStartYear;
+    @JsonProperty("ar_start_year") private final String arStartYear;
     /** 启用期间_期号—应付；外部字段ap_start_period_no。 */
-    @JsonProperty("ap_start_period_no") private final JsonNode apStartPeriodNo;
+    @JsonProperty("ap_start_period_no") private final String apStartPeriodNo;
     /** 启用期间_年—应付；外部字段ap_start_year。 */
-    @JsonProperty("ap_start_year") private final JsonNode apStartYear;
+    @JsonProperty("ap_start_year") private final String apStartYear;
     /** 启用期间_期号—票据；外部字段twnm_start_period_no。 */
-    @JsonProperty("twnm_start_period_no") private final JsonNode twnmStartPeriodNo;
+    @JsonProperty("twnm_start_period_no") private final String twnmStartPeriodNo;
     /** 启用期间_年—票据；外部字段twnm_start_year。 */
-    @JsonProperty("twnm_start_year") private final JsonNode twnmStartYear;
+    @JsonProperty("twnm_start_year") private final String twnmStartYear;
     /** 启用期间_期号—存货；外部字段inv_start_period_no。 */
-    @JsonProperty("inv_start_period_no") private final JsonNode invStartPeriodNo;
+    @JsonProperty("inv_start_period_no") private final String invStartPeriodNo;
     /** 启用期间_年—存货；外部字段inv_start_year。 */
-    @JsonProperty("inv_start_year") private final JsonNode invStartYear;
+    @JsonProperty("inv_start_year") private final String invStartYear;
     /** 启用期间_期号—资产；外部字段am_start_period_no。 */
-    @JsonProperty("am_start_period_no") private final JsonNode amStartPeriodNo;
+    @JsonProperty("am_start_period_no") private final String amStartPeriodNo;
     /** 启用期间_年—资产；外部字段am_start_year。 */
-    @JsonProperty("am_start_year") private final JsonNode amStartYear;
+    @JsonProperty("am_start_year") private final String amStartYear;
     /** 启用期间_期号—出纳；外部字段cnnm_start_period_no。 */
-    @JsonProperty("cnnm_start_period_no") private final JsonNode cnnmStartPeriodNo;
+    @JsonProperty("cnnm_start_period_no") private final String cnnmStartPeriodNo;
     /** 启用期间_年—出纳；外部字段cnnm_start_year。 */
-    @JsonProperty("cnnm_start_year") private final JsonNode cnnmStartYear;
+    @JsonProperty("cnnm_start_year") private final String cnnmStartYear;
     /** 存货冻结至-日期；外部字段inventory_frozen_date。 */
     @JsonProperty("inventory_frozen_date") private final String inventoryFrozenDate;
     /** 应收-按业务单据逐张生成分录；外部字段ar_otovm_indicator。 */
@@ -196,39 +196,39 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     /** 启用报告账簿1；外部字段raccount_book1_indicator。 */
     @JsonProperty("raccount_book1_indicator") private final Boolean raccountBook1Indicator;
     /** 报告账簿1—记账本位币编号；外部字段rb1_function_currency_no。 */
-    @JsonProperty("rb1_function_currency_no") private final JsonNode rb1FunctionCurrencyNo;
+    @JsonProperty("rb1_function_currency_no") private final String rb1FunctionCurrencyNo;
     /** 报告账簿1—科目表名称；外部字段rb1_acccode_dataset_name。 */
-    @JsonProperty("rb1_acccode_dataset_name") private final JsonNode rb1AcccodeDatasetName;
+    @JsonProperty("rb1_acccode_dataset_name") private final String rb1AcccodeDatasetName;
     /** 报告账簿1—货币汇率表名称；外部字段rb1_exchange_dataset_name。 */
-    @JsonProperty("rb1_exchange_dataset_name") private final JsonNode rb1ExchangeDatasetName;
+    @JsonProperty("rb1_exchange_dataset_name") private final String rb1ExchangeDatasetName;
     /** 报告账簿1—现金流量表名称；外部字段rb1_cashflow_dataset_name。 */
-    @JsonProperty("rb1_cashflow_dataset_name") private final JsonNode rb1CashflowDatasetName;
+    @JsonProperty("rb1_cashflow_dataset_name") private final String rb1CashflowDatasetName;
     /** 启用报告账簿2；外部字段raccount_book2_indicator。 */
     @JsonProperty("raccount_book2_indicator") private final Boolean raccountBook2Indicator;
     /** 报告账簿2—记账本位币编号；外部字段rb2_function_currency_no。 */
-    @JsonProperty("rb2_function_currency_no") private final JsonNode rb2FunctionCurrencyNo;
+    @JsonProperty("rb2_function_currency_no") private final String rb2FunctionCurrencyNo;
     /** 报告账簿2—科目表名称；外部字段rb2_acccode_dataset_name。 */
-    @JsonProperty("rb2_acccode_dataset_name") private final JsonNode rb2AcccodeDatasetName;
+    @JsonProperty("rb2_acccode_dataset_name") private final String rb2AcccodeDatasetName;
     /** 报告账簿2—货币汇率表名称；外部字段rb2_exchange_dataset_name。 */
-    @JsonProperty("rb2_exchange_dataset_name") private final JsonNode rb2ExchangeDatasetName;
+    @JsonProperty("rb2_exchange_dataset_name") private final String rb2ExchangeDatasetName;
     /** 报告账簿2—现金流量表名称；外部字段rb2_cashflow_dataset_name。 */
-    @JsonProperty("rb2_cashflow_dataset_name") private final JsonNode rb2CashflowDatasetName;
+    @JsonProperty("rb2_cashflow_dataset_name") private final String rb2CashflowDatasetName;
     /** 启用期间_期号—总账报告账簿1；外部字段raccbook1_start_period_no。 */
-    @JsonProperty("raccbook1_start_period_no") private final JsonNode raccbook1StartPeriodNo;
+    @JsonProperty("raccbook1_start_period_no") private final String raccbook1StartPeriodNo;
     /** 启用期间_年—总账报告账簿1；外部字段raccbook1_start_year。 */
-    @JsonProperty("raccbook1_start_year") private final JsonNode raccbook1StartYear;
+    @JsonProperty("raccbook1_start_year") private final String raccbook1StartYear;
     /** 启用期间_期号—总账报告账簿2；外部字段raccbook2_start_period_no。 */
-    @JsonProperty("raccbook2_start_period_no") private final JsonNode raccbook2StartPeriodNo;
+    @JsonProperty("raccbook2_start_period_no") private final String raccbook2StartPeriodNo;
     /** 启用期间_年—总账报告账簿2；外部字段raccbook2_start_year。 */
-    @JsonProperty("raccbook2_start_year") private final JsonNode raccbook2StartYear;
+    @JsonProperty("raccbook2_start_year") private final String raccbook2StartYear;
     /** 现行期间_期号—总账报告账簿1；外部字段raccbook1_current_period_no。 */
-    @JsonProperty("raccbook1_current_period_no") private final JsonNode raccbook1CurrentPeriodNo;
+    @JsonProperty("raccbook1_current_period_no") private final String raccbook1CurrentPeriodNo;
     /** 现行期间_年—总账报告账簿1；外部字段raccbook1_current_year。 */
-    @JsonProperty("raccbook1_current_year") private final JsonNode raccbook1CurrentYear;
+    @JsonProperty("raccbook1_current_year") private final String raccbook1CurrentYear;
     /** 现行期间_期号—总账报告账簿2；外部字段raccbook2_current_period_no。 */
-    @JsonProperty("raccbook2_current_period_no") private final JsonNode raccbook2CurrentPeriodNo;
+    @JsonProperty("raccbook2_current_period_no") private final String raccbook2CurrentPeriodNo;
     /** 现行期间_年—总账报告账簿2；外部字段raccbook2_current_year。 */
-    @JsonProperty("raccbook2_current_year") private final JsonNode raccbook2CurrentYear;
+    @JsonProperty("raccbook2_current_year") private final String raccbook2CurrentYear;
     /** 开放日期范围止—总账报告账簿1；外部字段raccbook1_open_cutoff_date。 */
     @JsonProperty("raccbook1_open_cutoff_date") private final String raccbook1OpenCutoffDate;
     /** 开放日期范围起—总账报告账簿1；外部字段raccbook1_open_start_date。 */
@@ -246,25 +246,25 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     /** 报告账簿2—启用备选现金流量；外部字段alter_r2cashflow_indicator。 */
     @JsonProperty("alter_r2cashflow_indicator") private final Boolean alterR2cashflowIndicator;
     /** 报告账簿1—备选科目表编号；外部字段alter_r1acccode_acccode_dataset_no。 */
-    @JsonProperty("alter_r1acccode_acccode_dataset_no") private final JsonNode alterR1acccodeAcccodeDatasetNo;
+    @JsonProperty("alter_r1acccode_acccode_dataset_no") private final String alterR1acccodeAcccodeDatasetNo;
     /** 报告账簿1—备选科目表名称；外部字段alter_r1acccode_acccode_dataset_name。 */
-    @JsonProperty("alter_r1acccode_acccode_dataset_name") private final JsonNode alterR1acccodeAcccodeDatasetName;
+    @JsonProperty("alter_r1acccode_acccode_dataset_name") private final String alterR1acccodeAcccodeDatasetName;
     /** 报告账簿2—备选科目表编号；外部字段alter_r2acccode_acccode_dataset_no。 */
-    @JsonProperty("alter_r2acccode_acccode_dataset_no") private final JsonNode alterR2acccodeAcccodeDatasetNo;
+    @JsonProperty("alter_r2acccode_acccode_dataset_no") private final String alterR2acccodeAcccodeDatasetNo;
     /** 报告账簿2—备选科目表名称；外部字段alter_r2acccode_acccode_dataset_name。 */
-    @JsonProperty("alter_r2acccode_acccode_dataset_name") private final JsonNode alterR2acccodeAcccodeDatasetName;
+    @JsonProperty("alter_r2acccode_acccode_dataset_name") private final String alterR2acccodeAcccodeDatasetName;
     /** 报告账簿1—备选现金流量表编号；外部字段alter_r1cashflow_cashflow_dataset_no。 */
-    @JsonProperty("alter_r1cashflow_cashflow_dataset_no") private final JsonNode alterR1cashflowCashflowDatasetNo;
+    @JsonProperty("alter_r1cashflow_cashflow_dataset_no") private final String alterR1cashflowCashflowDatasetNo;
     /** 报告账簿1—备选现金流量表名称；外部字段alter_r1cashflow_cashflow_dataset_name。 */
-    @JsonProperty("alter_r1cashflow_cashflow_dataset_name") private final JsonNode alterR1cashflowCashflowDatasetName;
+    @JsonProperty("alter_r1cashflow_cashflow_dataset_name") private final String alterR1cashflowCashflowDatasetName;
     /** 报告账簿2—备选现金流量表编号；外部字段alter_r2cashflow_cashflow_dataset_no。 */
-    @JsonProperty("alter_r2cashflow_cashflow_dataset_no") private final JsonNode alterR2cashflowCashflowDatasetNo;
+    @JsonProperty("alter_r2cashflow_cashflow_dataset_no") private final String alterR2cashflowCashflowDatasetNo;
     /** 报告账簿2—备选现金流量表名称；外部字段alter_r2cashflow_cashflow_dataset_name。 */
-    @JsonProperty("alter_r2cashflow_cashflow_dataset_name") private final JsonNode alterR2cashflowCashflowDatasetName;
+    @JsonProperty("alter_r2cashflow_cashflow_dataset_name") private final String alterR2cashflowCashflowDatasetName;
     /** 资产类别表编号；外部字段asset_category_dataset_no。 */
-    @JsonProperty("asset_category_dataset_no") private final JsonNode assetCategoryDatasetNo;
+    @JsonProperty("asset_category_dataset_no") private final String assetCategoryDatasetNo;
     /** 资产类别表名称；外部字段asset_category_dataset_name。 */
-    @JsonProperty("asset_category_dataset_name") private final JsonNode assetCategoryDatasetName;
+    @JsonProperty("asset_category_dataset_name") private final String assetCategoryDatasetName;
     /** 固定资产计量模式；外部字段am_fa_measurement_mode。 */
     @JsonProperty("am_fa_measurement_mode") private final BigInteger amFaMeasurementMode;
     /** 无形资产计量模式；外部字段am_ia_measurement_mode。 */
@@ -282,27 +282,27 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     /** 商业汇票受控付款申请管理标识；外部字段cnnm_comldraft_prmc_flag。 */
     @JsonProperty("cnnm_comldraft_prmc_flag") private final Boolean cnnmComldraftPrmcFlag;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 公司参数单身；外部字段para_company_details。 */
@@ -310,55 +310,55 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
 
     private ParaCompanyReadResponseData(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        stdcstGroupNo = value("stdcst_group_no");
-        stdcstGroupName = value("stdcst_group_name");
-        currencyNo = value("currency_no");
-        transferCstPricingMethod = value("transfer_cst_pricing_method");
-        taxRegionNo = value("tax_region_no");
-        taxRegionName = value("tax_region_name");
-        exchangeDatasetNo = value("exchange_dataset_no");
-        exchangeDatasetName = value("exchange_dataset_name");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        stdcstGroupNo = text("stdcst_group_no");
+        stdcstGroupName = text("stdcst_group_name");
+        currencyNo = text("currency_no");
+        transferCstPricingMethod = text("transfer_cst_pricing_method");
+        taxRegionNo = text("tax_region_no");
+        taxRegionName = text("tax_region_name");
+        exchangeDatasetNo = text("exchange_dataset_no");
+        exchangeDatasetName = text("exchange_dataset_name");
         accperiodDatasetInherit = exchangeBool("accperiod_dataset_inherit");
         keepOpenPeriodNumber = exchangeInteger("keep_open_period_number");
-        cashflowDatasetNo = value("cashflow_dataset_no");
-        cashflowDatasetName = value("cashflow_dataset_name");
+        cashflowDatasetNo = text("cashflow_dataset_no");
+        cashflowDatasetName = text("cashflow_dataset_name");
         alterCashflowIndicator = exchangeBool("alter_cashflow_indicator");
-        alterCashflowDatasetNo = value("alter_cashflow_dataset_no");
-        alterCashflowDatasetName = value("alter_cashflow_dataset_name");
-        acccodeDatasetNo = value("acccode_dataset_no");
-        acccodeDatasetName = value("acccode_dataset_name");
+        alterCashflowDatasetNo = text("alter_cashflow_dataset_no");
+        alterCashflowDatasetName = text("alter_cashflow_dataset_name");
+        acccodeDatasetNo = text("acccode_dataset_no");
+        acccodeDatasetName = text("acccode_dataset_name");
         alterOacccodeIndicator = exchangeBool("alter_oacccode_indicator");
-        alterAcccodeDatasetNo = value("alter_acccode_dataset_no");
-        alterAcccodeDatasetName = value("alter_acccode_dataset_name");
+        alterAcccodeDatasetNo = text("alter_acccode_dataset_no");
+        alterAcccodeDatasetName = text("alter_acccode_dataset_name");
         maccountBookIndicator = exchangeBool("maccount_book_indicator");
-        macccodeAcccodeDatasetNo = value("macccode_acccode_dataset_no");
-        macccodeAcccodeDatasetName = value("macccode_acccode_dataset_name");
+        macccodeAcccodeDatasetNo = text("macccode_acccode_dataset_no");
+        macccodeAcccodeDatasetName = text("macccode_acccode_dataset_name");
         alterMacccodeIndicator = exchangeBool("alter_macccode_indicator");
-        alterMacccodeAcccodeDatasetNo = value("alter_macccode_acccode_dataset_no");
-        alterMacccodeAcccodeDatasetName = value("alter_macccode_acccode_dataset_name");
+        alterMacccodeAcccodeDatasetNo = text("alter_macccode_acccode_dataset_no");
+        alterMacccodeAcccodeDatasetName = text("alter_macccode_acccode_dataset_name");
         salesDefaultExgType = exchangeInteger("sales_default_exg_type");
         purDefaultExgType = exchangeInteger("pur_default_exg_type");
-        approvestatus = value("approvestatus");
+        approvestatus = text("approvestatus");
         inventoryValuationLevel = exchangeInteger("inventory_valuation_level");
         budgetFlag = exchangeBool("budget_flag");
-        oaccbookCurrentPeriodNo = value("oaccbook_current_period_no");
-        oaccbookCurrentYear = value("oaccbook_current_year");
-        maccbookCurrentPeriodNo = value("maccbook_current_period_no");
-        maccbookCurrentYear = value("maccbook_current_year");
-        arCurrentPeriodNo = value("ar_current_period_no");
-        arCurrentYear = value("ar_current_year");
-        apCurrentPeriodNo = value("ap_current_period_no");
-        apCurrentYear = value("ap_current_year");
-        twnmCurrentPeriodNo = value("twnm_current_period_no");
-        twnmCurrentYear = value("twnm_current_year");
-        invCurrentPeriodNo = value("inv_current_period_no");
-        invCurrentYear = value("inv_current_year");
-        amCurrentPeriodNo = value("am_current_period_no");
-        amCurrentYear = value("am_current_year");
-        cnnmCurrentPeriodNo = value("cnnm_current_period_no");
-        cnnmCurrentYear = value("cnnm_current_year");
+        oaccbookCurrentPeriodNo = text("oaccbook_current_period_no");
+        oaccbookCurrentYear = text("oaccbook_current_year");
+        maccbookCurrentPeriodNo = text("maccbook_current_period_no");
+        maccbookCurrentYear = text("maccbook_current_year");
+        arCurrentPeriodNo = text("ar_current_period_no");
+        arCurrentYear = text("ar_current_year");
+        apCurrentPeriodNo = text("ap_current_period_no");
+        apCurrentYear = text("ap_current_year");
+        twnmCurrentPeriodNo = text("twnm_current_period_no");
+        twnmCurrentYear = text("twnm_current_year");
+        invCurrentPeriodNo = text("inv_current_period_no");
+        invCurrentYear = text("inv_current_year");
+        amCurrentPeriodNo = text("am_current_period_no");
+        amCurrentYear = text("am_current_year");
+        cnnmCurrentPeriodNo = text("cnnm_current_period_no");
+        cnnmCurrentYear = text("cnnm_current_year");
         oaccbookOpenCutoffDate = text("oaccbook_open_cutoff_date");
         oaccbookOpenStartDate = text("oaccbook_open_start_date");
         maccbookOpenCutoffDate = text("maccbook_open_cutoff_date");
@@ -375,22 +375,22 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
         amOpenStartDate = text("am_open_start_date");
         cnnmOpenCutoffDate = text("cnnm_open_cutoff_date");
         cnnmOpenStartDate = text("cnnm_open_start_date");
-        oaccbookStartYear = value("oaccbook_start_year");
-        oaccbookStartPeriodNo = value("oaccbook_start_period_no");
-        maccbookStartPeriodNo = value("maccbook_start_period_no");
-        maccbookStartYear = value("maccbook_start_year");
-        arStartPeriodNo = value("ar_start_period_no");
-        arStartYear = value("ar_start_year");
-        apStartPeriodNo = value("ap_start_period_no");
-        apStartYear = value("ap_start_year");
-        twnmStartPeriodNo = value("twnm_start_period_no");
-        twnmStartYear = value("twnm_start_year");
-        invStartPeriodNo = value("inv_start_period_no");
-        invStartYear = value("inv_start_year");
-        amStartPeriodNo = value("am_start_period_no");
-        amStartYear = value("am_start_year");
-        cnnmStartPeriodNo = value("cnnm_start_period_no");
-        cnnmStartYear = value("cnnm_start_year");
+        oaccbookStartYear = text("oaccbook_start_year");
+        oaccbookStartPeriodNo = text("oaccbook_start_period_no");
+        maccbookStartPeriodNo = text("maccbook_start_period_no");
+        maccbookStartYear = text("maccbook_start_year");
+        arStartPeriodNo = text("ar_start_period_no");
+        arStartYear = text("ar_start_year");
+        apStartPeriodNo = text("ap_start_period_no");
+        apStartYear = text("ap_start_year");
+        twnmStartPeriodNo = text("twnm_start_period_no");
+        twnmStartYear = text("twnm_start_year");
+        invStartPeriodNo = text("inv_start_period_no");
+        invStartYear = text("inv_start_year");
+        amStartPeriodNo = text("am_start_period_no");
+        amStartYear = text("am_start_year");
+        cnnmStartPeriodNo = text("cnnm_start_period_no");
+        cnnmStartYear = text("cnnm_start_year");
         inventoryFrozenDate = text("inventory_frozen_date");
         arOtovmIndicator = exchangeBool("ar_otovm_indicator");
         apOtovmIndicator = exchangeBool("ap_otovm_indicator");
@@ -402,23 +402,23 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
         twnmOtovm2Indicator = exchangeBool("twnm_otovm2_indicator");
         amOtovmIndicator = exchangeBool("am_otovm_indicator");
         raccountBook1Indicator = exchangeBool("raccount_book1_indicator");
-        rb1FunctionCurrencyNo = value("rb1_function_currency_no");
-        rb1AcccodeDatasetName = value("rb1_acccode_dataset_name");
-        rb1ExchangeDatasetName = value("rb1_exchange_dataset_name");
-        rb1CashflowDatasetName = value("rb1_cashflow_dataset_name");
+        rb1FunctionCurrencyNo = text("rb1_function_currency_no");
+        rb1AcccodeDatasetName = text("rb1_acccode_dataset_name");
+        rb1ExchangeDatasetName = text("rb1_exchange_dataset_name");
+        rb1CashflowDatasetName = text("rb1_cashflow_dataset_name");
         raccountBook2Indicator = exchangeBool("raccount_book2_indicator");
-        rb2FunctionCurrencyNo = value("rb2_function_currency_no");
-        rb2AcccodeDatasetName = value("rb2_acccode_dataset_name");
-        rb2ExchangeDatasetName = value("rb2_exchange_dataset_name");
-        rb2CashflowDatasetName = value("rb2_cashflow_dataset_name");
-        raccbook1StartPeriodNo = value("raccbook1_start_period_no");
-        raccbook1StartYear = value("raccbook1_start_year");
-        raccbook2StartPeriodNo = value("raccbook2_start_period_no");
-        raccbook2StartYear = value("raccbook2_start_year");
-        raccbook1CurrentPeriodNo = value("raccbook1_current_period_no");
-        raccbook1CurrentYear = value("raccbook1_current_year");
-        raccbook2CurrentPeriodNo = value("raccbook2_current_period_no");
-        raccbook2CurrentYear = value("raccbook2_current_year");
+        rb2FunctionCurrencyNo = text("rb2_function_currency_no");
+        rb2AcccodeDatasetName = text("rb2_acccode_dataset_name");
+        rb2ExchangeDatasetName = text("rb2_exchange_dataset_name");
+        rb2CashflowDatasetName = text("rb2_cashflow_dataset_name");
+        raccbook1StartPeriodNo = text("raccbook1_start_period_no");
+        raccbook1StartYear = text("raccbook1_start_year");
+        raccbook2StartPeriodNo = text("raccbook2_start_period_no");
+        raccbook2StartYear = text("raccbook2_start_year");
+        raccbook1CurrentPeriodNo = text("raccbook1_current_period_no");
+        raccbook1CurrentYear = text("raccbook1_current_year");
+        raccbook2CurrentPeriodNo = text("raccbook2_current_period_no");
+        raccbook2CurrentYear = text("raccbook2_current_year");
         raccbook1OpenCutoffDate = text("raccbook1_open_cutoff_date");
         raccbook1OpenStartDate = text("raccbook1_open_start_date");
         raccbook2OpenCutoffDate = text("raccbook2_open_cutoff_date");
@@ -427,16 +427,16 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
         alterR2acccodeIndicator = exchangeBool("alter_r2acccode_indicator");
         alterR1cashflowIndicator = exchangeBool("alter_r1cashflow_indicator");
         alterR2cashflowIndicator = exchangeBool("alter_r2cashflow_indicator");
-        alterR1acccodeAcccodeDatasetNo = value("alter_r1acccode_acccode_dataset_no");
-        alterR1acccodeAcccodeDatasetName = value("alter_r1acccode_acccode_dataset_name");
-        alterR2acccodeAcccodeDatasetNo = value("alter_r2acccode_acccode_dataset_no");
-        alterR2acccodeAcccodeDatasetName = value("alter_r2acccode_acccode_dataset_name");
-        alterR1cashflowCashflowDatasetNo = value("alter_r1cashflow_cashflow_dataset_no");
-        alterR1cashflowCashflowDatasetName = value("alter_r1cashflow_cashflow_dataset_name");
-        alterR2cashflowCashflowDatasetNo = value("alter_r2cashflow_cashflow_dataset_no");
-        alterR2cashflowCashflowDatasetName = value("alter_r2cashflow_cashflow_dataset_name");
-        assetCategoryDatasetNo = value("asset_category_dataset_no");
-        assetCategoryDatasetName = value("asset_category_dataset_name");
+        alterR1acccodeAcccodeDatasetNo = text("alter_r1acccode_acccode_dataset_no");
+        alterR1acccodeAcccodeDatasetName = text("alter_r1acccode_acccode_dataset_name");
+        alterR2acccodeAcccodeDatasetNo = text("alter_r2acccode_acccode_dataset_no");
+        alterR2acccodeAcccodeDatasetName = text("alter_r2acccode_acccode_dataset_name");
+        alterR1cashflowCashflowDatasetNo = text("alter_r1cashflow_cashflow_dataset_no");
+        alterR1cashflowCashflowDatasetName = text("alter_r1cashflow_cashflow_dataset_name");
+        alterR2cashflowCashflowDatasetNo = text("alter_r2cashflow_cashflow_dataset_no");
+        alterR2cashflowCashflowDatasetName = text("alter_r2cashflow_cashflow_dataset_name");
+        assetCategoryDatasetNo = text("asset_category_dataset_no");
+        assetCategoryDatasetName = text("asset_category_dataset_name");
         amFaMeasurementMode = exchangeInteger("am_fa_measurement_mode");
         amIaMeasurementMode = exchangeInteger("am_ia_measurement_mode");
         amIpMeasurementMode = exchangeInteger("am_ip_measurement_mode");
@@ -445,17 +445,17 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
         amTdImpairmentFlag = exchangeBool("am_td_impairment_flag");
         itemAmt = exchangeBool("item_amt");
         cnnmComldraftPrmcFlag = exchangeBool("cnnm_comldraft_prmc_flag");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         paraCompanyDetails = records("para_company_details", ParaCompanyReadResponseDataParaCompanyD::from);
     }
@@ -465,34 +465,34 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public static ParaCompanyReadResponseData from(JsonNode node) { return new ParaCompanyReadResponseData(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取标准成本组编号（stdcst_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStdcstGroupNo() { return stdcstGroupNo.deepCopy(); }
+    public String getStdcstGroupNo() { return stdcstGroupNo; }
 
     /** 读取标准成本组名称（stdcst_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStdcstGroupName() { return stdcstGroupName.deepCopy(); }
+    public String getStdcstGroupName() { return stdcstGroupName; }
 
     /** 读取记账本位币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取跨域调拨成本取价方法（transfer_cst_pricing_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferCstPricingMethod() { return transferCstPricingMethod.deepCopy(); }
+    public String getTransferCstPricingMethod() { return transferCstPricingMethod; }
 
     /** 读取所属税区编号（tax_region_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxRegionNo() { return taxRegionNo.deepCopy(); }
+    public String getTaxRegionNo() { return taxRegionNo; }
 
     /** 读取所属税区名称（tax_region_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxRegionName() { return taxRegionName.deepCopy(); }
+    public String getTaxRegionName() { return taxRegionName; }
 
     /** 读取货币汇率表编号（exchange_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeDatasetNo() { return exchangeDatasetNo.deepCopy(); }
+    public String getExchangeDatasetNo() { return exchangeDatasetNo; }
 
     /** 读取货币汇率表名称（exchange_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeDatasetName() { return exchangeDatasetName.deepCopy(); }
+    public String getExchangeDatasetName() { return exchangeDatasetName; }
 
     /** 读取新会计年度自动继承上一年度使用的会计期间表（accperiod_dataset_inherit）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAccperiodDatasetInherit() { return accperiodDatasetInherit; }
@@ -501,52 +501,52 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public BigInteger getKeepOpenPeriodNumber() { return keepOpenPeriodNumber; }
 
     /** 读取现金流量表编号（cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashflowDatasetNo() { return cashflowDatasetNo.deepCopy(); }
+    public String getCashflowDatasetNo() { return cashflowDatasetNo; }
 
     /** 读取现金流量表名称（cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashflowDatasetName() { return cashflowDatasetName.deepCopy(); }
+    public String getCashflowDatasetName() { return cashflowDatasetName; }
 
     /** 读取启用备选现金流量（alter_cashflow_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAlterCashflowIndicator() { return alterCashflowIndicator; }
 
     /** 读取备选现金流量表编号（alter_cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterCashflowDatasetNo() { return alterCashflowDatasetNo.deepCopy(); }
+    public String getAlterCashflowDatasetNo() { return alterCashflowDatasetNo; }
 
     /** 读取备选现金流量表名称（alter_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterCashflowDatasetName() { return alterCashflowDatasetName.deepCopy(); }
+    public String getAlterCashflowDatasetName() { return alterCashflowDatasetName; }
 
     /** 读取运营账簿—科目表编号（acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAcccodeDatasetNo() { return acccodeDatasetNo.deepCopy(); }
+    public String getAcccodeDatasetNo() { return acccodeDatasetNo; }
 
     /** 读取运营账簿—科目表名称（acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAcccodeDatasetName() { return acccodeDatasetName.deepCopy(); }
+    public String getAcccodeDatasetName() { return acccodeDatasetName; }
 
     /** 读取运营账簿—启用备选科目（alter_oacccode_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAlterOacccodeIndicator() { return alterOacccodeIndicator; }
 
     /** 读取运营账簿—备选科目表编号（alter_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterAcccodeDatasetNo() { return alterAcccodeDatasetNo.deepCopy(); }
+    public String getAlterAcccodeDatasetNo() { return alterAcccodeDatasetNo; }
 
     /** 读取运营账簿—备选科目表名称（alter_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterAcccodeDatasetName() { return alterAcccodeDatasetName.deepCopy(); }
+    public String getAlterAcccodeDatasetName() { return alterAcccodeDatasetName; }
 
     /** 读取启用管理账簿（maccount_book_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMaccountBookIndicator() { return maccountBookIndicator; }
 
     /** 读取管理账簿—科目表编号（macccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMacccodeAcccodeDatasetNo() { return macccodeAcccodeDatasetNo.deepCopy(); }
+    public String getMacccodeAcccodeDatasetNo() { return macccodeAcccodeDatasetNo; }
 
     /** 读取管理账簿—科目表名称（macccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMacccodeAcccodeDatasetName() { return macccodeAcccodeDatasetName.deepCopy(); }
+    public String getMacccodeAcccodeDatasetName() { return macccodeAcccodeDatasetName; }
 
     /** 读取管理账簿—启用备选科目（alter_macccode_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAlterMacccodeIndicator() { return alterMacccodeIndicator; }
 
     /** 读取管理账簿—备选科目表编号（alter_macccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterMacccodeAcccodeDatasetNo() { return alterMacccodeAcccodeDatasetNo.deepCopy(); }
+    public String getAlterMacccodeAcccodeDatasetNo() { return alterMacccodeAcccodeDatasetNo; }
 
     /** 读取管理账簿—备选科目表名称（alter_macccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterMacccodeAcccodeDatasetName() { return alterMacccodeAcccodeDatasetName.deepCopy(); }
+    public String getAlterMacccodeAcccodeDatasetName() { return alterMacccodeAcccodeDatasetName; }
 
     /** 读取销售业务默认汇率类型（sales_default_exg_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSalesDefaultExgType() { return salesDefaultExgType; }
@@ -555,7 +555,7 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public BigInteger getPurDefaultExgType() { return purDefaultExgType; }
 
     /** 读取单据状态属性（approvestatus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
+    public String getApprovestatus() { return approvestatus; }
 
     /** 读取存货评估等级（inventory_valuation_level）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getInventoryValuationLevel() { return inventoryValuationLevel; }
@@ -564,52 +564,52 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public Boolean getBudgetFlag() { return budgetFlag; }
 
     /** 读取现行期间_期号—总账运营账簿（oaccbook_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOaccbookCurrentPeriodNo() { return oaccbookCurrentPeriodNo.deepCopy(); }
+    public String getOaccbookCurrentPeriodNo() { return oaccbookCurrentPeriodNo; }
 
     /** 读取现行期间_年—总账运营账簿（oaccbook_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOaccbookCurrentYear() { return oaccbookCurrentYear.deepCopy(); }
+    public String getOaccbookCurrentYear() { return oaccbookCurrentYear; }
 
     /** 读取现行期间_期号—总账管理账簿（maccbook_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaccbookCurrentPeriodNo() { return maccbookCurrentPeriodNo.deepCopy(); }
+    public String getMaccbookCurrentPeriodNo() { return maccbookCurrentPeriodNo; }
 
     /** 读取现行期间_年—总账管理账簿（maccbook_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaccbookCurrentYear() { return maccbookCurrentYear.deepCopy(); }
+    public String getMaccbookCurrentYear() { return maccbookCurrentYear; }
 
     /** 读取现行期间_期号—应收（ar_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getArCurrentPeriodNo() { return arCurrentPeriodNo.deepCopy(); }
+    public String getArCurrentPeriodNo() { return arCurrentPeriodNo; }
 
     /** 读取现行期间_年—应收（ar_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getArCurrentYear() { return arCurrentYear.deepCopy(); }
+    public String getArCurrentYear() { return arCurrentYear; }
 
     /** 读取现行期间_期号—应付（ap_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApCurrentPeriodNo() { return apCurrentPeriodNo.deepCopy(); }
+    public String getApCurrentPeriodNo() { return apCurrentPeriodNo; }
 
     /** 读取现行期间_年—应付（ap_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApCurrentYear() { return apCurrentYear.deepCopy(); }
+    public String getApCurrentYear() { return apCurrentYear; }
 
     /** 读取现行期间_期号—票据（twnm_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmCurrentPeriodNo() { return twnmCurrentPeriodNo.deepCopy(); }
+    public String getTwnmCurrentPeriodNo() { return twnmCurrentPeriodNo; }
 
     /** 读取现行期间_年—票据（twnm_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmCurrentYear() { return twnmCurrentYear.deepCopy(); }
+    public String getTwnmCurrentYear() { return twnmCurrentYear; }
 
     /** 读取现行期间_期号—存货（inv_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvCurrentPeriodNo() { return invCurrentPeriodNo.deepCopy(); }
+    public String getInvCurrentPeriodNo() { return invCurrentPeriodNo; }
 
     /** 读取现行期间_年—存货（inv_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvCurrentYear() { return invCurrentYear.deepCopy(); }
+    public String getInvCurrentYear() { return invCurrentYear; }
 
     /** 读取现行期间_期号—资产（am_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmCurrentPeriodNo() { return amCurrentPeriodNo.deepCopy(); }
+    public String getAmCurrentPeriodNo() { return amCurrentPeriodNo; }
 
     /** 读取现行期间_年—资产（am_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmCurrentYear() { return amCurrentYear.deepCopy(); }
+    public String getAmCurrentYear() { return amCurrentYear; }
 
     /** 读取现行期间_期号—出纳（cnnm_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmCurrentPeriodNo() { return cnnmCurrentPeriodNo.deepCopy(); }
+    public String getCnnmCurrentPeriodNo() { return cnnmCurrentPeriodNo; }
 
     /** 读取现行期间_年—出纳（cnnm_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmCurrentYear() { return cnnmCurrentYear.deepCopy(); }
+    public String getCnnmCurrentYear() { return cnnmCurrentYear; }
 
     /** 读取开放日期范围止—总账运营账簿（oaccbook_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
     public String getOaccbookOpenCutoffDate() { return oaccbookOpenCutoffDate; }
@@ -660,52 +660,52 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public String getCnnmOpenStartDate() { return cnnmOpenStartDate; }
 
     /** 读取启用期间_年—总账运营账簿（oaccbook_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOaccbookStartYear() { return oaccbookStartYear.deepCopy(); }
+    public String getOaccbookStartYear() { return oaccbookStartYear; }
 
     /** 读取启用期间_期号—总账运营账簿（oaccbook_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOaccbookStartPeriodNo() { return oaccbookStartPeriodNo.deepCopy(); }
+    public String getOaccbookStartPeriodNo() { return oaccbookStartPeriodNo; }
 
     /** 读取启用期间_期号—总账管理账簿（maccbook_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaccbookStartPeriodNo() { return maccbookStartPeriodNo.deepCopy(); }
+    public String getMaccbookStartPeriodNo() { return maccbookStartPeriodNo; }
 
     /** 读取启用期间_年—总账管理账簿（maccbook_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaccbookStartYear() { return maccbookStartYear.deepCopy(); }
+    public String getMaccbookStartYear() { return maccbookStartYear; }
 
     /** 读取启用期间_期号—应收（ar_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getArStartPeriodNo() { return arStartPeriodNo.deepCopy(); }
+    public String getArStartPeriodNo() { return arStartPeriodNo; }
 
     /** 读取启用期间_年—应收（ar_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getArStartYear() { return arStartYear.deepCopy(); }
+    public String getArStartYear() { return arStartYear; }
 
     /** 读取启用期间_期号—应付（ap_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApStartPeriodNo() { return apStartPeriodNo.deepCopy(); }
+    public String getApStartPeriodNo() { return apStartPeriodNo; }
 
     /** 读取启用期间_年—应付（ap_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApStartYear() { return apStartYear.deepCopy(); }
+    public String getApStartYear() { return apStartYear; }
 
     /** 读取启用期间_期号—票据（twnm_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmStartPeriodNo() { return twnmStartPeriodNo.deepCopy(); }
+    public String getTwnmStartPeriodNo() { return twnmStartPeriodNo; }
 
     /** 读取启用期间_年—票据（twnm_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmStartYear() { return twnmStartYear.deepCopy(); }
+    public String getTwnmStartYear() { return twnmStartYear; }
 
     /** 读取启用期间_期号—存货（inv_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvStartPeriodNo() { return invStartPeriodNo.deepCopy(); }
+    public String getInvStartPeriodNo() { return invStartPeriodNo; }
 
     /** 读取启用期间_年—存货（inv_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvStartYear() { return invStartYear.deepCopy(); }
+    public String getInvStartYear() { return invStartYear; }
 
     /** 读取启用期间_期号—资产（am_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmStartPeriodNo() { return amStartPeriodNo.deepCopy(); }
+    public String getAmStartPeriodNo() { return amStartPeriodNo; }
 
     /** 读取启用期间_年—资产（am_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmStartYear() { return amStartYear.deepCopy(); }
+    public String getAmStartYear() { return amStartYear; }
 
     /** 读取启用期间_期号—出纳（cnnm_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmStartPeriodNo() { return cnnmStartPeriodNo.deepCopy(); }
+    public String getCnnmStartPeriodNo() { return cnnmStartPeriodNo; }
 
     /** 读取启用期间_年—出纳（cnnm_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmStartYear() { return cnnmStartYear.deepCopy(); }
+    public String getCnnmStartYear() { return cnnmStartYear; }
 
     /** 读取存货冻结至-日期（inventory_frozen_date）；缺失/null和未知字段可由getSource区分。 */
     public String getInventoryFrozenDate() { return inventoryFrozenDate; }
@@ -741,55 +741,55 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public Boolean getRaccountBook1Indicator() { return raccountBook1Indicator; }
 
     /** 读取报告账簿1—记账本位币编号（rb1_function_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb1FunctionCurrencyNo() { return rb1FunctionCurrencyNo.deepCopy(); }
+    public String getRb1FunctionCurrencyNo() { return rb1FunctionCurrencyNo; }
 
     /** 读取报告账簿1—科目表名称（rb1_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb1AcccodeDatasetName() { return rb1AcccodeDatasetName.deepCopy(); }
+    public String getRb1AcccodeDatasetName() { return rb1AcccodeDatasetName; }
 
     /** 读取报告账簿1—货币汇率表名称（rb1_exchange_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb1ExchangeDatasetName() { return rb1ExchangeDatasetName.deepCopy(); }
+    public String getRb1ExchangeDatasetName() { return rb1ExchangeDatasetName; }
 
     /** 读取报告账簿1—现金流量表名称（rb1_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb1CashflowDatasetName() { return rb1CashflowDatasetName.deepCopy(); }
+    public String getRb1CashflowDatasetName() { return rb1CashflowDatasetName; }
 
     /** 读取启用报告账簿2（raccount_book2_indicator）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getRaccountBook2Indicator() { return raccountBook2Indicator; }
 
     /** 读取报告账簿2—记账本位币编号（rb2_function_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb2FunctionCurrencyNo() { return rb2FunctionCurrencyNo.deepCopy(); }
+    public String getRb2FunctionCurrencyNo() { return rb2FunctionCurrencyNo; }
 
     /** 读取报告账簿2—科目表名称（rb2_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb2AcccodeDatasetName() { return rb2AcccodeDatasetName.deepCopy(); }
+    public String getRb2AcccodeDatasetName() { return rb2AcccodeDatasetName; }
 
     /** 读取报告账簿2—货币汇率表名称（rb2_exchange_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb2ExchangeDatasetName() { return rb2ExchangeDatasetName.deepCopy(); }
+    public String getRb2ExchangeDatasetName() { return rb2ExchangeDatasetName; }
 
     /** 读取报告账簿2—现金流量表名称（rb2_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRb2CashflowDatasetName() { return rb2CashflowDatasetName.deepCopy(); }
+    public String getRb2CashflowDatasetName() { return rb2CashflowDatasetName; }
 
     /** 读取启用期间_期号—总账报告账簿1（raccbook1_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook1StartPeriodNo() { return raccbook1StartPeriodNo.deepCopy(); }
+    public String getRaccbook1StartPeriodNo() { return raccbook1StartPeriodNo; }
 
     /** 读取启用期间_年—总账报告账簿1（raccbook1_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook1StartYear() { return raccbook1StartYear.deepCopy(); }
+    public String getRaccbook1StartYear() { return raccbook1StartYear; }
 
     /** 读取启用期间_期号—总账报告账簿2（raccbook2_start_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook2StartPeriodNo() { return raccbook2StartPeriodNo.deepCopy(); }
+    public String getRaccbook2StartPeriodNo() { return raccbook2StartPeriodNo; }
 
     /** 读取启用期间_年—总账报告账簿2（raccbook2_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook2StartYear() { return raccbook2StartYear.deepCopy(); }
+    public String getRaccbook2StartYear() { return raccbook2StartYear; }
 
     /** 读取现行期间_期号—总账报告账簿1（raccbook1_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook1CurrentPeriodNo() { return raccbook1CurrentPeriodNo.deepCopy(); }
+    public String getRaccbook1CurrentPeriodNo() { return raccbook1CurrentPeriodNo; }
 
     /** 读取现行期间_年—总账报告账簿1（raccbook1_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook1CurrentYear() { return raccbook1CurrentYear.deepCopy(); }
+    public String getRaccbook1CurrentYear() { return raccbook1CurrentYear; }
 
     /** 读取现行期间_期号—总账报告账簿2（raccbook2_current_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook2CurrentPeriodNo() { return raccbook2CurrentPeriodNo.deepCopy(); }
+    public String getRaccbook2CurrentPeriodNo() { return raccbook2CurrentPeriodNo; }
 
     /** 读取现行期间_年—总账报告账簿2（raccbook2_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRaccbook2CurrentYear() { return raccbook2CurrentYear.deepCopy(); }
+    public String getRaccbook2CurrentYear() { return raccbook2CurrentYear; }
 
     /** 读取开放日期范围止—总账报告账簿1（raccbook1_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
     public String getRaccbook1OpenCutoffDate() { return raccbook1OpenCutoffDate; }
@@ -816,34 +816,34 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public Boolean getAlterR2cashflowIndicator() { return alterR2cashflowIndicator; }
 
     /** 读取报告账簿1—备选科目表编号（alter_r1acccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR1acccodeAcccodeDatasetNo() { return alterR1acccodeAcccodeDatasetNo.deepCopy(); }
+    public String getAlterR1acccodeAcccodeDatasetNo() { return alterR1acccodeAcccodeDatasetNo; }
 
     /** 读取报告账簿1—备选科目表名称（alter_r1acccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR1acccodeAcccodeDatasetName() { return alterR1acccodeAcccodeDatasetName.deepCopy(); }
+    public String getAlterR1acccodeAcccodeDatasetName() { return alterR1acccodeAcccodeDatasetName; }
 
     /** 读取报告账簿2—备选科目表编号（alter_r2acccode_acccode_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR2acccodeAcccodeDatasetNo() { return alterR2acccodeAcccodeDatasetNo.deepCopy(); }
+    public String getAlterR2acccodeAcccodeDatasetNo() { return alterR2acccodeAcccodeDatasetNo; }
 
     /** 读取报告账簿2—备选科目表名称（alter_r2acccode_acccode_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR2acccodeAcccodeDatasetName() { return alterR2acccodeAcccodeDatasetName.deepCopy(); }
+    public String getAlterR2acccodeAcccodeDatasetName() { return alterR2acccodeAcccodeDatasetName; }
 
     /** 读取报告账簿1—备选现金流量表编号（alter_r1cashflow_cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR1cashflowCashflowDatasetNo() { return alterR1cashflowCashflowDatasetNo.deepCopy(); }
+    public String getAlterR1cashflowCashflowDatasetNo() { return alterR1cashflowCashflowDatasetNo; }
 
     /** 读取报告账簿1—备选现金流量表名称（alter_r1cashflow_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR1cashflowCashflowDatasetName() { return alterR1cashflowCashflowDatasetName.deepCopy(); }
+    public String getAlterR1cashflowCashflowDatasetName() { return alterR1cashflowCashflowDatasetName; }
 
     /** 读取报告账簿2—备选现金流量表编号（alter_r2cashflow_cashflow_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR2cashflowCashflowDatasetNo() { return alterR2cashflowCashflowDatasetNo.deepCopy(); }
+    public String getAlterR2cashflowCashflowDatasetNo() { return alterR2cashflowCashflowDatasetNo; }
 
     /** 读取报告账簿2—备选现金流量表名称（alter_r2cashflow_cashflow_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlterR2cashflowCashflowDatasetName() { return alterR2cashflowCashflowDatasetName.deepCopy(); }
+    public String getAlterR2cashflowCashflowDatasetName() { return alterR2cashflowCashflowDatasetName; }
 
     /** 读取资产类别表编号（asset_category_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryDatasetNo() { return assetCategoryDatasetNo.deepCopy(); }
+    public String getAssetCategoryDatasetNo() { return assetCategoryDatasetNo; }
 
     /** 读取资产类别表名称（asset_category_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryDatasetName() { return assetCategoryDatasetName.deepCopy(); }
+    public String getAssetCategoryDatasetName() { return assetCategoryDatasetName; }
 
     /** 读取固定资产计量模式（am_fa_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmFaMeasurementMode() { return amFaMeasurementMode; }
@@ -870,37 +870,37 @@ public final class ParaCompanyReadResponseData extends E10ObservedRecord {
     public Boolean getCnnmComldraftPrmcFlag() { return cnnmComldraftPrmcFlag; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

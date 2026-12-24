@@ -7,18 +7,18 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AR_RECEIVABLE_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AR_RECEIVABLE_DOC Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ReceivableDocQueryRow extends E10ObservedRecord {
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 核销方式；外部字段verification_mode。 */
     @JsonProperty("verification_mode") private final BigInteger verificationMode;
     /** 业务性质；外部字段business_property。 */
@@ -26,23 +26,23 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     /** 明细业务类型；外部字段detail_business_type。 */
     @JsonProperty("detail_business_type") private final BigInteger detailBusinessType;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 税务发票号码；外部字段tax_invoice_no。 */
-    @JsonProperty("tax_invoice_no") private final JsonNode taxInvoiceNo;
+    @JsonProperty("tax_invoice_no") private final String taxInvoiceNo;
     /** 业务日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 会计年度；外部字段accounting_year。 */
-    @JsonProperty("accounting_year") private final JsonNode accountingYear;
+    @JsonProperty("accounting_year") private final String accountingYear;
     /** 会计期间期号；外部字段accounting_period_period_no。 */
-    @JsonProperty("accounting_period_period_no") private final JsonNode accountingPeriodPeriodNo;
+    @JsonProperty("accounting_period_period_no") private final String accountingPeriodPeriodNo;
     /** 结算客户编号；外部字段settlement_customer_no。 */
-    @JsonProperty("settlement_customer_no") private final JsonNode settlementCustomerNo;
+    @JsonProperty("settlement_customer_no") private final String settlementCustomerNo;
     /** 结算客户简称；外部字段settlement_customer_shortname。 */
-    @JsonProperty("settlement_customer_shortname") private final JsonNode settlementCustomerShortname;
+    @JsonProperty("settlement_customer_shortname") private final String settlementCustomerShortname;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 无税金额(原币)；外部字段trans_curr_not_tax_amount。 */
@@ -58,27 +58,27 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     /** 价税合计(本币)；外部字段total_local_curr_tax_amount。 */
     @JsonProperty("total_local_curr_tax_amount") private final BigDecimal totalLocalCurrTaxAmount;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 付款日；外部字段payment_date。 */
     @JsonProperty("payment_date") private final String paymentDate;
     /** 兑现日；外部字段cashing_date。 */
     @JsonProperty("cashing_date") private final String cashingDate;
     /** 税务发票种类名称；外部字段tax_invoice_category_name。 */
-    @JsonProperty("tax_invoice_category_name") private final JsonNode taxInvoiceCategoryName;
+    @JsonProperty("tax_invoice_category_name") private final String taxInvoiceCategoryName;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 是否含税；外部字段is_tax_included。 */
     @JsonProperty("is_tax_included") private final Boolean isTaxIncluded;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 订货客户简称；外部字段customer_shortname。 */
-    @JsonProperty("customer_shortname") private final JsonNode customerShortname;
+    @JsonProperty("customer_shortname") private final String customerShortname;
     /** 责任部门名称；外部字段responsible_department_name。 */
-    @JsonProperty("responsible_department_name") private final JsonNode responsibleDepartmentName;
+    @JsonProperty("responsible_department_name") private final String responsibleDepartmentName;
     /** 责任人员姓名；外部字段responsibility_employee_name。 */
-    @JsonProperty("responsibility_employee_name") private final JsonNode responsibilityEmployeeName;
+    @JsonProperty("responsibility_employee_name") private final String responsibilityEmployeeName;
     /** 税务发票控制；外部字段tax_control_flag。 */
     @JsonProperty("tax_control_flag") private final Boolean taxControlFlag;
     /** 税务发票类型；外部字段tax_invoice_type。 */
@@ -92,7 +92,7 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     /** 红冲销状态；外部字段red_write_off_status。 */
     @JsonProperty("red_write_off_status") private final BigInteger redWriteOffStatus;
     /** 红冲销原始单号；外部字段red_write_off_original_doc_no。 */
-    @JsonProperty("red_write_off_original_doc_no") private final JsonNode redWriteOffOriginalDocNo;
+    @JsonProperty("red_write_off_original_doc_no") private final String redWriteOffOriginalDocNo;
     /** 是否运营账簿收入分录；外部字段is_org_ledger_income_entry。 */
     @JsonProperty("is_org_ledger_income_entry") private final Boolean isOrgLedgerIncomeEntry;
     /** 是否运营账簿成本分录；外部字段is_org_ledger_cost_entry。 */
@@ -102,58 +102,58 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     /** 是否管理账簿成本分录；外部字段is_manage_ledger_cost_entry。 */
     @JsonProperty("is_manage_ledger_cost_entry") private final Boolean isManageLedgerCostEntry;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 结算路径类型；外部字段settlement_path_type。 */
     @JsonProperty("settlement_path_type") private final BigInteger settlementPathType;
     /** 抛转状态；外部字段throw_status。 */
     @JsonProperty("throw_status") private final BigInteger throwStatus;
     /** 限用项目名称；外部字段limit_item_name。 */
-    @JsonProperty("limit_item_name") private final JsonNode limitItemName;
+    @JsonProperty("limit_item_name") private final String limitItemName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private ReceivableDocQueryRow(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         verificationMode = integer("verification_mode");
         businessProperty = integer("business_property");
         detailBusinessType = integer("detail_business_type");
-        docNo = value("doc_no");
-        taxInvoiceNo = value("tax_invoice_no");
+        docNo = text("doc_no");
+        taxInvoiceNo = text("tax_invoice_no");
         docDate = text("doc_date");
         bookkeepingDate = text("bookkeeping_date");
-        accountingYear = value("accounting_year");
-        accountingPeriodPeriodNo = value("accounting_period_period_no");
-        settlementCustomerNo = value("settlement_customer_no");
-        settlementCustomerShortname = value("settlement_customer_shortname");
-        currencyNo = value("currency_no");
+        accountingYear = text("accounting_year");
+        accountingPeriodPeriodNo = text("accounting_period_period_no");
+        settlementCustomerNo = text("settlement_customer_no");
+        settlementCustomerShortname = text("settlement_customer_shortname");
+        currencyNo = text("currency_no");
         exchangeRate = decimal("exchange_rate");
         transCurrNotTaxAmount = decimal("trans_curr_not_tax_amount");
         transCurrTaxAmount = decimal("trans_curr_tax_amount");
@@ -161,44 +161,44 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
         localCurrNotTaxAmount = decimal("local_curr_not_tax_amount");
         localCurrTaxAmount = decimal("local_curr_tax_amount");
         totalLocalCurrTaxAmount = decimal("total_local_curr_tax_amount");
-        paymentConditionName = value("payment_condition_name");
+        paymentConditionName = text("payment_condition_name");
         paymentDate = text("payment_date");
         cashingDate = text("cashing_date");
-        taxInvoiceCategoryName = value("tax_invoice_category_name");
-        taxName = value("tax_name");
+        taxInvoiceCategoryName = text("tax_invoice_category_name");
+        taxName = text("tax_name");
         taxRate = decimal("tax_rate");
         isTaxIncluded = bool("is_tax_included");
-        salesCenterName = value("sales_center_name");
-        customerShortname = value("customer_shortname");
-        responsibleDepartmentName = value("responsible_department_name");
-        responsibilityEmployeeName = value("responsibility_employee_name");
+        salesCenterName = text("sales_center_name");
+        customerShortname = text("customer_shortname");
+        responsibleDepartmentName = text("responsible_department_name");
+        responsibilityEmployeeName = text("responsibility_employee_name");
         taxControlFlag = bool("tax_control_flag");
         taxInvoiceType = integer("tax_invoice_type");
         isCashSettlement = bool("is_cash_settlement");
         instalmentSourceDocType = integer("instalment_source_doc_type");
         inputInvoiceStatus = integer("input_invoice_status");
         redWriteOffStatus = integer("red_write_off_status");
-        redWriteOffOriginalDocNo = value("red_write_off_original_doc_no");
+        redWriteOffOriginalDocNo = text("red_write_off_original_doc_no");
         isOrgLedgerIncomeEntry = bool("is_org_ledger_income_entry");
         isOrgLedgerCostEntry = bool("is_org_ledger_cost_entry");
         isManageLedgerIncomeEntry = bool("is_manage_ledger_income_entry");
         isManageLedgerCostEntry = bool("is_manage_ledger_cost_entry");
-        remark = value("remark");
-        approveStatus = value("approve_status");
+        remark = text("remark");
+        approveStatus = text("approve_status");
         settlementPathType = integer("settlement_path_type");
         throwStatus = integer("throw_status");
-        limitItemName = value("limit_item_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        limitItemName = text("limit_item_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -207,16 +207,16 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public static ReceivableDocQueryRow from(JsonNode node) { return new ReceivableDocQueryRow(node); }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取核销方式（verification_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getVerificationMode() { return verificationMode; }
@@ -228,10 +228,10 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public BigInteger getDetailBusinessType() { return detailBusinessType; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取税务发票号码（tax_invoice_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceNo() { return taxInvoiceNo.deepCopy(); }
+    public String getTaxInvoiceNo() { return taxInvoiceNo; }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -240,19 +240,19 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取会计年度（accounting_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
+    public String getAccountingYear() { return accountingYear; }
 
     /** 读取会计期间期号（accounting_period_period_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingPeriodPeriodNo() { return accountingPeriodPeriodNo.deepCopy(); }
+    public String getAccountingPeriodPeriodNo() { return accountingPeriodPeriodNo; }
 
     /** 读取结算客户编号（settlement_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerNo() { return settlementCustomerNo.deepCopy(); }
+    public String getSettlementCustomerNo() { return settlementCustomerNo; }
 
     /** 读取结算客户简称（settlement_customer_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerShortname() { return settlementCustomerShortname.deepCopy(); }
+    public String getSettlementCustomerShortname() { return settlementCustomerShortname; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
@@ -276,7 +276,7 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public BigDecimal getTotalLocalCurrTaxAmount() { return totalLocalCurrTaxAmount; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取付款日（payment_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPaymentDate() { return paymentDate; }
@@ -285,10 +285,10 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public String getCashingDate() { return cashingDate; }
 
     /** 读取税务发票种类名称（tax_invoice_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryName() { return taxInvoiceCategoryName.deepCopy(); }
+    public String getTaxInvoiceCategoryName() { return taxInvoiceCategoryName; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
@@ -297,16 +297,16 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public Boolean getIsTaxIncluded() { return isTaxIncluded; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取订货客户简称（customer_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerShortname() { return customerShortname.deepCopy(); }
+    public String getCustomerShortname() { return customerShortname; }
 
     /** 读取责任部门名称（responsible_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibleDepartmentName() { return responsibleDepartmentName.deepCopy(); }
+    public String getResponsibleDepartmentName() { return responsibleDepartmentName; }
 
     /** 读取责任人员姓名（responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeName() { return responsibilityEmployeeName.deepCopy(); }
+    public String getResponsibilityEmployeeName() { return responsibilityEmployeeName; }
 
     /** 读取税务发票控制（tax_control_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getTaxControlFlag() { return taxControlFlag; }
@@ -327,7 +327,7 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public BigInteger getRedWriteOffStatus() { return redWriteOffStatus; }
 
     /** 读取红冲销原始单号（red_write_off_original_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRedWriteOffOriginalDocNo() { return redWriteOffOriginalDocNo.deepCopy(); }
+    public String getRedWriteOffOriginalDocNo() { return redWriteOffOriginalDocNo; }
 
     /** 读取是否运营账簿收入分录（is_org_ledger_income_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsOrgLedgerIncomeEntry() { return isOrgLedgerIncomeEntry; }
@@ -342,10 +342,10 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public Boolean getIsManageLedgerCostEntry() { return isManageLedgerCostEntry; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取结算路径类型（settlement_path_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSettlementPathType() { return settlementPathType; }
@@ -354,40 +354,40 @@ public final class ReceivableDocQueryRow extends E10ObservedRecord {
     public BigInteger getThrowStatus() { return throwStatus; }
 
     /** 读取限用项目名称（limit_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitItemName() { return limitItemName.deepCopy(); }
+    public String getLimitItemName() { return limitItemName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

@@ -10,83 +10,83 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingReadResponseDataItemRoutingDItemRoutingSubOperation extends E10ObservedRecord {
     /** 子工序；外部字段sub_op_seq。 */
-    @JsonProperty("sub_op_seq") private final JsonNode subOpSeq;
+    @JsonProperty("sub_op_seq") private final String subOpSeq;
     /** 子工艺编号；外部字段sub_op_no。 */
-    @JsonProperty("sub_op_no") private final JsonNode subOpNo;
+    @JsonProperty("sub_op_no") private final String subOpNo;
     /** 子工艺名称；外部字段sub_op_name。 */
-    @JsonProperty("sub_op_name") private final JsonNode subOpName;
+    @JsonProperty("sub_op_name") private final String subOpName;
     /** 变动机时(秒)；外部字段var_machine_hours。 */
-    @JsonProperty("var_machine_hours") private final JsonNode varMachineHours;
+    @JsonProperty("var_machine_hours") private final String varMachineHours;
     /** 变动人时(秒)；外部字段var_labor_hours。 */
-    @JsonProperty("var_labor_hours") private final JsonNode varLaborHours;
+    @JsonProperty("var_labor_hours") private final String varLaborHours;
     /** 固定机时(秒)；外部字段fix_machine_hours。 */
-    @JsonProperty("fix_machine_hours") private final JsonNode fixMachineHours;
+    @JsonProperty("fix_machine_hours") private final String fixMachineHours;
     /** 固定人时(秒)；外部字段fix_labor_hours。 */
-    @JsonProperty("fix_labor_hours") private final JsonNode fixLaborHours;
+    @JsonProperty("fix_labor_hours") private final String fixLaborHours;
     /** 工时批量；外部字段work_hours_batch_qty。 */
-    @JsonProperty("work_hours_batch_qty") private final JsonNode workHoursBatchQty;
+    @JsonProperty("work_hours_batch_qty") private final String workHoursBatchQty;
     /** 计件单价；外部字段valuation_price。 */
-    @JsonProperty("valuation_price") private final JsonNode valuationPrice;
+    @JsonProperty("valuation_price") private final String valuationPrice;
     /** 每小时工资；外部字段hourly_wages。 */
-    @JsonProperty("hourly_wages") private final JsonNode hourlyWages;
+    @JsonProperty("hourly_wages") private final String hourlyWages;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private ItemRoutingReadResponseDataItemRoutingDItemRoutingSubOperation(JsonNode node) {
         super(node);
-        subOpSeq = value("sub_op_seq");
-        subOpNo = value("sub_op_no");
-        subOpName = value("sub_op_name");
-        varMachineHours = value("var_machine_hours");
-        varLaborHours = value("var_labor_hours");
-        fixMachineHours = value("fix_machine_hours");
-        fixLaborHours = value("fix_labor_hours");
-        workHoursBatchQty = value("work_hours_batch_qty");
-        valuationPrice = value("valuation_price");
-        hourlyWages = value("hourly_wages");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        subOpSeq = text("sub_op_seq");
+        subOpNo = text("sub_op_no");
+        subOpName = text("sub_op_name");
+        varMachineHours = text("var_machine_hours");
+        varLaborHours = text("var_labor_hours");
+        fixMachineHours = text("fix_machine_hours");
+        fixLaborHours = text("fix_labor_hours");
+        workHoursBatchQty = text("work_hours_batch_qty");
+        valuationPrice = text("valuation_price");
+        hourlyWages = text("hourly_wages");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -94,78 +94,78 @@ public final class ItemRoutingReadResponseDataItemRoutingDItemRoutingSubOperatio
     public static ItemRoutingReadResponseDataItemRoutingDItemRoutingSubOperation from(JsonNode node) { return new ItemRoutingReadResponseDataItemRoutingDItemRoutingSubOperation(node); }
 
     /** 读取子工序（sub_op_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubOpSeq() { return subOpSeq.deepCopy(); }
+    public String getSubOpSeq() { return subOpSeq; }
 
     /** 读取子工艺编号（sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubOpNo() { return subOpNo.deepCopy(); }
+    public String getSubOpNo() { return subOpNo; }
 
     /** 读取子工艺名称（sub_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubOpName() { return subOpName.deepCopy(); }
+    public String getSubOpName() { return subOpName; }
 
     /** 读取变动机时(秒)（var_machine_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVarMachineHours() { return varMachineHours.deepCopy(); }
+    public String getVarMachineHours() { return varMachineHours; }
 
     /** 读取变动人时(秒)（var_labor_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVarLaborHours() { return varLaborHours.deepCopy(); }
+    public String getVarLaborHours() { return varLaborHours; }
 
     /** 读取固定机时(秒)（fix_machine_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFixMachineHours() { return fixMachineHours.deepCopy(); }
+    public String getFixMachineHours() { return fixMachineHours; }
 
     /** 读取固定人时(秒)（fix_labor_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFixLaborHours() { return fixLaborHours.deepCopy(); }
+    public String getFixLaborHours() { return fixLaborHours; }
 
     /** 读取工时批量（work_hours_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkHoursBatchQty() { return workHoursBatchQty.deepCopy(); }
+    public String getWorkHoursBatchQty() { return workHoursBatchQty; }
 
     /** 读取计件单价（valuation_price）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationPrice() { return valuationPrice.deepCopy(); }
+    public String getValuationPrice() { return valuationPrice; }
 
     /** 读取每小时工资（hourly_wages）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHourlyWages() { return hourlyWages.deepCopy(); }
+    public String getHourlyWages() { return hourlyWages; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

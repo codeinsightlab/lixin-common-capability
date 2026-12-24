@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CurrencyPrecisionDeleteResponseData extends E10ObservedRecord {
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
 
     private CurrencyPrecisionDeleteResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        currencyNo = value("currency_no");
-        omCompanyId = value("om_company_id");
+        sourceTypeKey = text("source_type_key");
+        currencyNo = text("currency_no");
+        omCompanyId = text("om_company_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class CurrencyPrecisionDeleteResponseData extends E10ObservedRecord
     public static CurrencyPrecisionDeleteResponseData from(JsonNode node) { return new CurrencyPrecisionDeleteResponseData(node); }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
 }

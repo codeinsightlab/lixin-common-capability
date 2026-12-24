@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class NegotiateCreateRequest {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private JsonNode omRegionId;
+    @JsonProperty("om_region_id") private String omRegionId;
     /** 读取营运域编号（om_region_id）；null表示未提供。 */
-    public JsonNode getOmRegionId() { return omRegionId == null ? null : omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
     /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmRegionId(JsonNode value) { omRegionId = value == null ? null : value.deepCopy(); }
+    public void setOmRegionId(String value) { omRegionId = value; }
 
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -34,11 +33,11 @@ public final class NegotiateCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 议价审核单品号；外部字段negotiate_item_info。 */
     @JsonProperty("negotiate_item_info") private List<NegotiateCreateRequestNegotiateItem> negotiateItemInfo;

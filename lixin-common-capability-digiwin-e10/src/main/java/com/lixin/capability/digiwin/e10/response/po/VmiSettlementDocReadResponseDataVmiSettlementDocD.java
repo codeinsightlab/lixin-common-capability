@@ -14,27 +14,27 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
+    @JsonProperty("valuation_unit_no") private final String valuationUnitNo;
     /** 计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
+    @JsonProperty("valuation_unit_name") private final String valuationUnitName;
     /** 库存单位数量；外部字段inventory_unit_qty。 */
-    @JsonProperty("inventory_unit_qty") private final JsonNode inventoryUnitQty;
+    @JsonProperty("inventory_unit_qty") private final String inventoryUnitQty;
     /** 单价；外部字段price。 */
     @JsonProperty("price") private final BigDecimal price;
     /** 折扣率；外部字段discount_rate。 */
@@ -48,9 +48,9 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     /** 折扣额；外部字段discount_amount。 */
     @JsonProperty("discount_amount") private final BigDecimal discountAmount;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 原币未税金额；外部字段trans_curr_not_tax_amount。 */
@@ -66,13 +66,13 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     /** 确认日期；外部字段confirm_date。 */
     @JsonProperty("confirm_date") private final String confirmDate;
     /** 仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
+    @JsonProperty("warehouse_name") private final String warehouseName;
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
+    @JsonProperty("lot_no") private final String lotNo;
     /** 批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
+    @JsonProperty("lot_description") private final String lotDescription;
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private final String effectiveDate;
     /** 有效截止日期；外部字段effective_deadline。 */
@@ -82,9 +82,9 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     /** 预结算日；外部字段plan_settlement_date。 */
     @JsonProperty("plan_settlement_date") private final String planSettlementDate;
     /** 结算状态；外部字段settlement_status。 */
-    @JsonProperty("settlement_status") private final JsonNode settlementStatus;
+    @JsonProperty("settlement_status") private final String settlementStatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -98,17 +98,17 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -117,25 +117,25 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     private VmiSettlementDocReadResponseDataVmiSettlementDocD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        projectNo = value("project_no");
-        projectName = value("project_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        projectNo = text("project_no");
+        projectName = text("project_name");
         valuationQty = exchangeDecimal("valuation_qty");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
-        inventoryUnitQty = value("inventory_unit_qty");
+        valuationUnitNo = text("valuation_unit_no");
+        valuationUnitName = text("valuation_unit_name");
+        inventoryUnitQty = text("inventory_unit_qty");
         price = exchangeDecimal("price");
         discountRate = exchangeDecimal("discount_rate");
         afterDiscountPrice = exchangeDecimal("after_discount_price");
         estimatePrice = exchangeDecimal("estimate_price");
         amount = exchangeDecimal("amount");
         discountAmount = exchangeDecimal("discount_amount");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
         taxRate = exchangeDecimal("tax_rate");
         transCurrNotTaxAmount = exchangeDecimal("trans_curr_not_tax_amount");
         transCurrTax = exchangeDecimal("trans_curr_tax");
@@ -143,28 +143,28 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
         localCurrTax = exchangeDecimal("local_curr_tax");
         supplierConfirm = exchangeBool("supplier_confirm");
         confirmDate = text("confirm_date");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
+        warehouseNo = text("warehouse_no");
+        warehouseName = text("warehouse_name");
+        lotNo = text("lot_no");
+        lotDescription = text("lot_description");
         effectiveDate = text("effective_date");
         effectiveDeadline = text("effective_deadline");
         secondQty = exchangeDecimal("second_qty");
         planSettlementDate = text("plan_settlement_date");
-        settlementStatus = value("settlement_status");
-        remark = value("remark");
+        settlementStatus = text("settlement_status");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -177,37 +177,37 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     public BigInteger getSeq() { return seq; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationQty() { return valuationQty; }
 
     /** 读取计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
+    public String getValuationUnitNo() { return valuationUnitNo; }
 
     /** 读取计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
+    public String getValuationUnitName() { return valuationUnitName; }
 
     /** 读取库存单位数量（inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryUnitQty() { return inventoryUnitQty.deepCopy(); }
+    public String getInventoryUnitQty() { return inventoryUnitQty; }
 
     /** 读取单价（price）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPrice() { return price; }
@@ -228,10 +228,10 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     public BigDecimal getDiscountAmount() { return discountAmount; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
@@ -255,16 +255,16 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     public String getConfirmDate() { return confirmDate; }
 
     /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
+    public String getWarehouseName() { return warehouseName; }
 
     /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
 
     /** 读取批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
+    public String getLotDescription() { return lotDescription; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public String getEffectiveDate() { return effectiveDate; }
@@ -279,10 +279,10 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     public String getPlanSettlementDate() { return planSettlementDate; }
 
     /** 读取结算状态（settlement_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementStatus() { return settlementStatus.deepCopy(); }
+    public String getSettlementStatus() { return settlementStatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -303,22 +303,22 @@ public final class VmiSettlementDocReadResponseDataVmiSettlementDocD extends E10
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

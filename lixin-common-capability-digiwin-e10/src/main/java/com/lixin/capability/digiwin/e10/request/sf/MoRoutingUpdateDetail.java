@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SF_MO_ROUTING Update_0001 request path=MO_ROUTING_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,11 +9,11 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingUpdateDetail {
     /** 工序；外部字段subop_no。 */
-    @JsonProperty("subop_no") private JsonNode subopNo;
+    @JsonProperty("subop_no") private String subopNo;
     /** 读取工序（subop_no）；null表示未提供。 */
-    public JsonNode getSubopNo() { return subopNo == null ? null : subopNo.deepCopy(); }
+    public String getSubopNo() { return subopNo; }
     /** 设置工序（subop_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSubopNo(JsonNode value) { subopNo = value == null ? null : value.deepCopy(); }
+    public void setSubopNo(String value) { subopNo = value; }
 
     /** 预计开工日期；外部字段plan_start_date。 */
     @JsonProperty("plan_start_date") private String planStartDate;

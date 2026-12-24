@@ -10,23 +10,23 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingUpdateResponseData extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 工艺路线编号；外部字段product_process_no。 */
-    @JsonProperty("product_process_no") private final JsonNode productProcessNo;
+    @JsonProperty("product_process_no") private final String productProcessNo;
 
     private ItemRoutingUpdateResponseData(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        itemFeatureNo = value("item_feature_no");
-        productProcessNo = value("product_process_no");
+        itemNo = text("item_no");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        itemFeatureNo = text("item_feature_no");
+        productProcessNo = text("product_process_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -34,18 +34,18 @@ public final class ItemRoutingUpdateResponseData extends E10ObservedRecord {
     public static ItemRoutingUpdateResponseData from(JsonNode node) { return new ItemRoutingUpdateResponseData(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取工艺路线编号（product_process_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductProcessNo() { return productProcessNo.deepCopy(); }
+    public String getProductProcessNo() { return productProcessNo; }
 
 }

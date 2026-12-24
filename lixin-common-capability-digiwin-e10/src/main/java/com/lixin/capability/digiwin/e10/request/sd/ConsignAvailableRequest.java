@@ -2,32 +2,31 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SD_CONSIGN Available_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SD_CONSIGN Available_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ConsignAvailableRequest {
-    /** 营运域编号；外部字段SALES_CENTER_ID_SALES_CENTER_CODE。 */
-    @JsonProperty("SALES_CENTER_ID_SALES_CENTER_CODE") private JsonNode salesCenterIdSalesCenterCode;
-    /** 读取营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；null表示未提供。 */
-    public JsonNode getSalesCenterIdSalesCenterCode() { return salesCenterIdSalesCenterCode == null ? null : salesCenterIdSalesCenterCode.deepCopy(); }
-    /** 设置营运域编号（SALES_CENTER_ID_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesCenterIdSalesCenterCode(JsonNode value) { salesCenterIdSalesCenterCode = value == null ? null : value.deepCopy(); }
+    /** 营运域编号；外部字段om_region_id。 */
+    @JsonProperty("om_region_id") private String omRegionId;
+    /** 读取营运域编号（om_region_id）；null表示未提供。 */
+    public String getOmRegionId() { return omRegionId; }
+    /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmRegionId(String value) { omRegionId = value; }
 
-    /** 营运据点编号；外部字段PLANT_ID_PLANT_CODE。 */
-    @JsonProperty("PLANT_ID_PLANT_CODE") private JsonNode plantIdPlantCode;
-    /** 读取营运据点编号（PLANT_ID_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getPlantIdPlantCode() { return plantIdPlantCode == null ? null : plantIdPlantCode.deepCopy(); }
-    /** 设置营运据点编号（PLANT_ID_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlantIdPlantCode(JsonNode value) { plantIdPlantCode = value == null ? null : value.deepCopy(); }
+    /** 营运据点编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取营运据点编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 收货客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
-    @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-    /** 读取收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
-    public JsonNode getCustomerIdCustomerCode() { return customerIdCustomerCode == null ? null : customerIdCustomerCode.deepCopy(); }
-    /** 设置收货客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = value == null ? null : value.deepCopy(); }
+    /** 收货客户编号；外部字段delivery_customer_no。 */
+    @JsonProperty("delivery_customer_no") private String deliveryCustomerNo;
+    /** 读取收货客户编号（delivery_customer_no）；null表示未提供。 */
+    public String getDeliveryCustomerNo() { return deliveryCustomerNo; }
+    /** 设置收货客户编号（delivery_customer_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setDeliveryCustomerNo(String value) { deliveryCustomerNo = value; }
 
 }

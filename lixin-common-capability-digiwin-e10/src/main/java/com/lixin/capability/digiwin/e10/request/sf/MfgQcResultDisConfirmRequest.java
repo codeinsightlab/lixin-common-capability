@@ -2,29 +2,28 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** OAPI_SF_MFG_QC_RESULT DisConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SF_MFG_QC_RESULT DisConfirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MfgQcResultDisConfirmRequest {
-    /** 工单单号；外部字段MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO。 */
-    @JsonProperty("MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO") private JsonNode moRoutingDIdParentMoIdDocNo;
-    /** 读取工单单号（MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO）；null表示未提供。 */
-    public JsonNode getMoRoutingDIdParentMoIdDocNo() { return moRoutingDIdParentMoIdDocNo == null ? null : moRoutingDIdParentMoIdDocNo.deepCopy(); }
-    /** 设置工单单号（MO_ROUTING_D_ID_Parent_MO_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setMoRoutingDIdParentMoIdDocNo(JsonNode value) { moRoutingDIdParentMoIdDocNo = value == null ? null : value.deepCopy(); }
+    /** 工单单号；外部字段wo_no。 */
+    @JsonProperty("wo_no") private String woNo;
+    /** 读取工单单号（wo_no）；null表示未提供。 */
+    public String getWoNo() { return woNo; }
+    /** 设置工单单号（wo_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setWoNo(String value) { woNo = value; }
 
-    /** 工单工艺工序；外部字段MO_ROUTING_D_ID_OPERATION_SEQ。 */
-    @JsonProperty("MO_ROUTING_D_ID_OPERATION_SEQ") private JsonNode moRoutingDIdOperationSeq;
-    /** 读取工单工艺工序（MO_ROUTING_D_ID_OPERATION_SEQ）；null表示未提供。 */
-    public JsonNode getMoRoutingDIdOperationSeq() { return moRoutingDIdOperationSeq == null ? null : moRoutingDIdOperationSeq.deepCopy(); }
-    /** 设置工单工艺工序（MO_ROUTING_D_ID_OPERATION_SEQ）；不做未获证实的类型转换或默认值填充。 */
-    public void setMoRoutingDIdOperationSeq(JsonNode value) { moRoutingDIdOperationSeq = value == null ? null : value.deepCopy(); }
+    /** 工单工艺工序；外部字段operation_seq。 */
+    @JsonProperty("operation_seq") private String operationSeq;
+    /** 读取工单工艺工序（operation_seq）；null表示未提供。 */
+    public String getOperationSeq() { return operationSeq; }
+    /** 设置工单工艺工序（operation_seq）；不做未获证实的类型转换或默认值填充。 */
+    public void setOperationSeq(String value) { operationSeq = value; }
 
     /** 工艺质检业务单身；外部字段mfg_qc_result_detail。 */
     @JsonProperty("mfg_qc_result_detail") private List<MfgQcResultDisConfirmDetail> mfgQcResultDetail;

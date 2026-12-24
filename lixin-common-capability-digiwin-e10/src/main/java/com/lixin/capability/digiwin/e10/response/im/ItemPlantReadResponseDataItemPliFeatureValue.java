@@ -11,15 +11,15 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemPlantReadResponseDataItemPliFeatureValue extends E10ObservedRecord {
     /** 类别；外部字段category。 */
-    @JsonProperty("category") private final JsonNode category;
+    @JsonProperty("category") private final String category;
     /** 属性编号；外部字段property_no。 */
-    @JsonProperty("property_no") private final JsonNode propertyNo;
+    @JsonProperty("property_no") private final String propertyNo;
     /** 属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private final JsonNode attributeValue;
+    @JsonProperty("attribute_value") private final String attributeValue;
     /** 属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private final JsonNode attributeValueDescription;
+    @JsonProperty("attribute_value_description") private final String attributeValueDescription;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -33,17 +33,17 @@ public final class ItemPlantReadResponseDataItemPliFeatureValue extends E10Obser
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -51,23 +51,23 @@ public final class ItemPlantReadResponseDataItemPliFeatureValue extends E10Obser
 
     private ItemPlantReadResponseDataItemPliFeatureValue(JsonNode node) {
         super(node);
-        category = value("category");
-        propertyNo = value("property_no");
-        attributeValue = value("attribute_value");
-        attributeValueDescription = value("attribute_value_description");
-        remark = value("remark");
+        category = text("category");
+        propertyNo = text("property_no");
+        attributeValue = text("attribute_value");
+        attributeValueDescription = text("attribute_value_description");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -77,19 +77,19 @@ public final class ItemPlantReadResponseDataItemPliFeatureValue extends E10Obser
     public static ItemPlantReadResponseDataItemPliFeatureValue from(JsonNode node) { return new ItemPlantReadResponseDataItemPliFeatureValue(node); }
 
     /** 读取类别（category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCategory() { return category.deepCopy(); }
+    public String getCategory() { return category; }
 
     /** 读取属性编号（property_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyNo() { return propertyNo.deepCopy(); }
+    public String getPropertyNo() { return propertyNo; }
 
     /** 读取属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
+    public String getAttributeValue() { return attributeValue; }
 
     /** 读取属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
+    public String getAttributeValueDescription() { return attributeValueDescription; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -110,22 +110,22 @@ public final class ItemPlantReadResponseDataItemPliFeatureValue extends E10Obser
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

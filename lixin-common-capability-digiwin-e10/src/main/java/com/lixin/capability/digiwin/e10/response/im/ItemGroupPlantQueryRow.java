@@ -7,121 +7,121 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM_GROUP_PLANT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM_GROUP_PLANT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupPlantQueryRow extends E10ObservedRecord {
     /** 品号群组编号；外部字段item_group_no。 */
-    @JsonProperty("item_group_no") private final JsonNode itemGroupNo;
+    @JsonProperty("item_group_no") private final String itemGroupNo;
     /** 品号群组名称；外部字段item_group_name。 */
-    @JsonProperty("item_group_name") private final JsonNode itemGroupName;
+    @JsonProperty("item_group_name") private final String itemGroupName;
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** ABC等级；外部字段abc_level。 */
-    @JsonProperty("abc_level") private final JsonNode abcLevel;
+    @JsonProperty("abc_level") private final String abcLevel;
     /** 循环盘点码；外部字段cycle_counting_code。 */
-    @JsonProperty("cycle_counting_code") private final JsonNode cycleCountingCode;
+    @JsonProperty("cycle_counting_code") private final String cycleCountingCode;
     /** 采购质检模式；外部字段po_quality_inspection_mode。 */
-    @JsonProperty("po_quality_inspection_mode") private final JsonNode poQualityInspectionMode;
+    @JsonProperty("po_quality_inspection_mode") private final String poQualityInspectionMode;
     /** 领料模式；外部字段picking_mode。 */
-    @JsonProperty("picking_mode") private final JsonNode pickingMode;
+    @JsonProperty("picking_mode") private final String pickingMode;
     /** 领料对象类型；外部字段picking_object_type。 */
-    @JsonProperty("picking_object_type") private final JsonNode pickingObjectType;
+    @JsonProperty("picking_object_type") private final String pickingObjectType;
     /** 品号类型；外部字段item_type_value。 */
-    @JsonProperty("item_type_value") private final JsonNode itemTypeValue;
+    @JsonProperty("item_type_value") private final String itemTypeValue;
     /** 工艺管理；外部字段op_control。 */
-    @JsonProperty("op_control") private final JsonNode opControl;
+    @JsonProperty("op_control") private final String opControl;
     /** 储存控制；外部字段storage_control。 */
-    @JsonProperty("storage_control") private final JsonNode storageControl;
+    @JsonProperty("storage_control") private final String storageControl;
     /** 严格程度；外部字段strict_level。 */
-    @JsonProperty("strict_level") private final JsonNode strictLevel;
+    @JsonProperty("strict_level") private final String strictLevel;
     /** 出库控制；外部字段stock_out_control。 */
-    @JsonProperty("stock_out_control") private final JsonNode stockOutControl;
+    @JsonProperty("stock_out_control") private final String stockOutControl;
     /** 并单周期；外部字段consolidate_period。 */
     @JsonProperty("consolidate_period") private final BigInteger consolidatePeriod;
     /** 循环补货码；外部字段cycle_replenish_code。 */
-    @JsonProperty("cycle_replenish_code") private final JsonNode cycleReplenishCode;
+    @JsonProperty("cycle_replenish_code") private final String cycleReplenishCode;
     /** 由计划考虑补货机制；外部字段purchase_consider_replenish_mechanism。 */
     @JsonProperty("purchase_consider_replenish_mechanism") private final Boolean purchaseConsiderReplenishMechanism;
     /** 内部订单单据类型名称；外部字段internal_order_doc_type_name。 */
-    @JsonProperty("internal_order_doc_type_name") private final JsonNode internalOrderDocTypeName;
+    @JsonProperty("internal_order_doc_type_name") private final String internalOrderDocTypeName;
     /** 内部协同关系名称；外部字段inner_synergy_relation_name。 */
-    @JsonProperty("inner_synergy_relation_name") private final JsonNode innerSynergyRelationName;
+    @JsonProperty("inner_synergy_relation_name") private final String innerSynergyRelationName;
     /** 生产质检模式；外部字段production_quality_inspection_mode。 */
-    @JsonProperty("production_quality_inspection_mode") private final JsonNode productionQualityInspectionMode;
+    @JsonProperty("production_quality_inspection_mode") private final String productionQualityInspectionMode;
     /** 销货质检模式；外部字段sales_shipping_quality_inspection_mode。 */
-    @JsonProperty("sales_shipping_quality_inspection_mode") private final JsonNode salesShippingQualityInspectionMode;
+    @JsonProperty("sales_shipping_quality_inspection_mode") private final String salesShippingQualityInspectionMode;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 内部订单单据类型编号；外部字段internal_order_doc_type_no。 */
-    @JsonProperty("internal_order_doc_type_no") private final JsonNode internalOrderDocTypeNo;
+    @JsonProperty("internal_order_doc_type_no") private final String internalOrderDocTypeNo;
     /** 内部协同关系编号；外部字段inner_synergy_relation_no。 */
-    @JsonProperty("inner_synergy_relation_no") private final JsonNode innerSynergyRelationNo;
+    @JsonProperty("inner_synergy_relation_no") private final String innerSynergyRelationNo;
 
     private ItemGroupPlantQueryRow(JsonNode node) {
         super(node);
-        itemGroupNo = value("item_group_no");
-        itemGroupName = value("item_group_name");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        abcLevel = value("abc_level");
-        cycleCountingCode = value("cycle_counting_code");
-        poQualityInspectionMode = value("po_quality_inspection_mode");
-        pickingMode = value("picking_mode");
-        pickingObjectType = value("picking_object_type");
-        itemTypeValue = value("item_type_value");
-        opControl = value("op_control");
-        storageControl = value("storage_control");
-        strictLevel = value("strict_level");
-        stockOutControl = value("stock_out_control");
+        itemGroupNo = text("item_group_no");
+        itemGroupName = text("item_group_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        abcLevel = text("abc_level");
+        cycleCountingCode = text("cycle_counting_code");
+        poQualityInspectionMode = text("po_quality_inspection_mode");
+        pickingMode = text("picking_mode");
+        pickingObjectType = text("picking_object_type");
+        itemTypeValue = text("item_type_value");
+        opControl = text("op_control");
+        storageControl = text("storage_control");
+        strictLevel = text("strict_level");
+        stockOutControl = text("stock_out_control");
         consolidatePeriod = integer("consolidate_period");
-        cycleReplenishCode = value("cycle_replenish_code");
+        cycleReplenishCode = text("cycle_replenish_code");
         purchaseConsiderReplenishMechanism = bool("purchase_consider_replenish_mechanism");
-        internalOrderDocTypeName = value("internal_order_doc_type_name");
-        innerSynergyRelationName = value("inner_synergy_relation_name");
-        productionQualityInspectionMode = value("production_quality_inspection_mode");
-        salesShippingQualityInspectionMode = value("sales_shipping_quality_inspection_mode");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        internalOrderDocTypeName = text("internal_order_doc_type_name");
+        innerSynergyRelationName = text("inner_synergy_relation_name");
+        productionQualityInspectionMode = text("production_quality_inspection_mode");
+        salesShippingQualityInspectionMode = text("sales_shipping_quality_inspection_mode");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        internalOrderDocTypeNo = value("internal_order_doc_type_no");
-        innerSynergyRelationNo = value("inner_synergy_relation_no");
+        internalOrderDocTypeNo = text("internal_order_doc_type_no");
+        innerSynergyRelationNo = text("inner_synergy_relation_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -129,111 +129,111 @@ public final class ItemGroupPlantQueryRow extends E10ObservedRecord {
     public static ItemGroupPlantQueryRow from(JsonNode node) { return new ItemGroupPlantQueryRow(node); }
 
     /** 读取品号群组编号（item_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupNo() { return itemGroupNo.deepCopy(); }
+    public String getItemGroupNo() { return itemGroupNo; }
 
     /** 读取品号群组名称（item_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupName() { return itemGroupName.deepCopy(); }
+    public String getItemGroupName() { return itemGroupName; }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取ABC等级（abc_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAbcLevel() { return abcLevel.deepCopy(); }
+    public String getAbcLevel() { return abcLevel; }
 
     /** 读取循环盘点码（cycle_counting_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCycleCountingCode() { return cycleCountingCode.deepCopy(); }
+    public String getCycleCountingCode() { return cycleCountingCode; }
 
     /** 读取采购质检模式（po_quality_inspection_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPoQualityInspectionMode() { return poQualityInspectionMode.deepCopy(); }
+    public String getPoQualityInspectionMode() { return poQualityInspectionMode; }
 
     /** 读取领料模式（picking_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingMode() { return pickingMode.deepCopy(); }
+    public String getPickingMode() { return pickingMode; }
 
     /** 读取领料对象类型（picking_object_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingObjectType() { return pickingObjectType.deepCopy(); }
+    public String getPickingObjectType() { return pickingObjectType; }
 
     /** 读取品号类型（item_type_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemTypeValue() { return itemTypeValue.deepCopy(); }
+    public String getItemTypeValue() { return itemTypeValue; }
 
     /** 读取工艺管理（op_control）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpControl() { return opControl.deepCopy(); }
+    public String getOpControl() { return opControl; }
 
     /** 读取储存控制（storage_control）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageControl() { return storageControl.deepCopy(); }
+    public String getStorageControl() { return storageControl; }
 
     /** 读取严格程度（strict_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStrictLevel() { return strictLevel.deepCopy(); }
+    public String getStrictLevel() { return strictLevel; }
 
     /** 读取出库控制（stock_out_control）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockOutControl() { return stockOutControl.deepCopy(); }
+    public String getStockOutControl() { return stockOutControl; }
 
     /** 读取并单周期（consolidate_period）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getConsolidatePeriod() { return consolidatePeriod; }
 
     /** 读取循环补货码（cycle_replenish_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCycleReplenishCode() { return cycleReplenishCode.deepCopy(); }
+    public String getCycleReplenishCode() { return cycleReplenishCode; }
 
     /** 读取由计划考虑补货机制（purchase_consider_replenish_mechanism）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getPurchaseConsiderReplenishMechanism() { return purchaseConsiderReplenishMechanism; }
 
     /** 读取内部订单单据类型名称（internal_order_doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocTypeName() { return internalOrderDocTypeName.deepCopy(); }
+    public String getInternalOrderDocTypeName() { return internalOrderDocTypeName; }
 
     /** 读取内部协同关系名称（inner_synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInnerSynergyRelationName() { return innerSynergyRelationName.deepCopy(); }
+    public String getInnerSynergyRelationName() { return innerSynergyRelationName; }
 
     /** 读取生产质检模式（production_quality_inspection_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionQualityInspectionMode() { return productionQualityInspectionMode.deepCopy(); }
+    public String getProductionQualityInspectionMode() { return productionQualityInspectionMode; }
 
     /** 读取销货质检模式（sales_shipping_quality_inspection_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesShippingQualityInspectionMode() { return salesShippingQualityInspectionMode.deepCopy(); }
+    public String getSalesShippingQualityInspectionMode() { return salesShippingQualityInspectionMode; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取内部订单单据类型编号（internal_order_doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalOrderDocTypeNo() { return internalOrderDocTypeNo.deepCopy(); }
+    public String getInternalOrderDocTypeNo() { return internalOrderDocTypeNo; }
 
     /** 读取内部协同关系编号（inner_synergy_relation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInnerSynergyRelationNo() { return innerSynergyRelationNo.deepCopy(); }
+    public String getInnerSynergyRelationNo() { return innerSynergyRelationNo; }
 
 }

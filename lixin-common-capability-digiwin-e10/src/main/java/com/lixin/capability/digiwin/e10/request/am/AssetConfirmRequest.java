@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.am;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_AM_ASSET Confirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_AM_ASSET Confirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetConfirmRequest {
-    /** 营运公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
-    @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-    /** 读取营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgCompanyCompanyCode() { return ownerOrgCompanyCompanyCode == null ? null : ownerOrgCompanyCompanyCode.deepCopy(); }
-    /** 设置营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = value == null ? null : value.deepCopy(); }
+    /** 营运公司编号；外部字段om_company_id。 */
+    @JsonProperty("om_company_id") private String omCompanyId;
+    /** 读取营运公司编号（om_company_id）；null表示未提供。 */
+    public String getOmCompanyId() { return omCompanyId; }
+    /** 设置营运公司编号（om_company_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmCompanyId(String value) { omCompanyId = value; }
 
-    /** 资产编号；外部字段ASSET_CODE。 */
-    @JsonProperty("ASSET_CODE") private JsonNode assetCode;
-    /** 读取资产编号（ASSET_CODE）；null表示未提供。 */
-    public JsonNode getAssetCode() { return assetCode == null ? null : assetCode.deepCopy(); }
-    /** 设置资产编号（ASSET_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setAssetCode(JsonNode value) { assetCode = value == null ? null : value.deepCopy(); }
+    /** 资产编号；外部字段asset_no。 */
+    @JsonProperty("asset_no") private String assetNo;
+    /** 读取资产编号（asset_no）；null表示未提供。 */
+    public String getAssetNo() { return assetNo; }
+    /** 设置资产编号（asset_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setAssetNo(String value) { assetNo = value; }
 
 }

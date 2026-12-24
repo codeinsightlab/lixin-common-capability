@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmployeeAvailableResponseData extends E10ObservedRecord {
     /** 员工编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
 
     private EmployeeAvailableResponseData(JsonNode node) {
         super(node);
-        employeeNo = value("employee_no");
+        employeeNo = text("employee_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class EmployeeAvailableResponseData extends E10ObservedRecord {
     public static EmployeeAvailableResponseData from(JsonNode node) { return new EmployeeAvailableResponseData(node); }
 
     /** 读取员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
 }

@@ -112,7 +112,7 @@ class E10MoDcxmlContractTest {
                             if (request && (locator || props.isEmpty())) props = locatorProps;
                             Set<String> expected = new HashSet<>();
                             if (!props.isEmpty()) for (String property : props.split(","))
-                                assertTrue(expected.add(locator ? property : mapping.get(property)), "duplicate field in XML");
+                                assertTrue(expected.add(mapping.get(property)), "duplicate field in XML");
                             if (request && !locator && operation.path("operation").asText().equals("Update") && !locatorProps.isEmpty())
                                 for (String property : locatorProps.split(",")) expected.add(mapping.get(property));
                             for (JsonNode other : operation.path(direction)) {
@@ -148,8 +148,8 @@ class E10MoDcxmlContractTest {
             JsonNode before = JSON.valueToTree(data);
             assertFalse(before.has("dataExchangeProjectID"));
             Object snapshot = JSON.treeToValue(before, data.getClass());
-            for (Field field : data.getClass().getDeclaredFields()) if (field.getType() == JsonNode.class)
-                data.getClass().getMethod("set" + cap(field.getName()), JsonNode.class).invoke(data, JSON.nullNode());
+            for (Field field : data.getClass().getDeclaredFields()) if (field.getType() == String.class)
+                data.getClass().getMethod("set" + cap(field.getName()), String.class).invoke(data, "changed");
             assertEquals(before, JSON.valueToTree(snapshot));
             count++;
         }
@@ -180,17 +180,17 @@ class E10MoDcxmlContractTest {
         assertEquals(Collections.singleton("doc_no"), fields(MoCreateResponseData.class).keySet());
     }
 
-    @Test void compositeLocatorKeysAreNotCollapsedIntoSingleDocNoOrExchangeAliases() throws Exception {
-        assertEquals(new HashSet<>(Arrays.asList("MO_ID_DOC_NO", "CHANGE_VERSION")), fields(MoChangeReadRequest.class).keySet());
-        assertEquals(new HashSet<>(Arrays.asList("MO_ID_DOC_NO", "SPLIT_SEQ")), fields(MoSplitReadRequest.class).keySet());
+    @Test void compositeLocatorKeysUseObjectSpecificAliases() throws Exception {
+        assertEquals(new HashSet<>(Arrays.asList("doc_no", "change_version")), fields(MoChangeReadRequest.class).keySet());
+        assertEquals(new HashSet<>(Arrays.asList("wo_no", "split_seq")), fields(MoSplitReadRequest.class).keySet());
         assertEquals(5, fields(SfDataCollectReadRequest.class).size());
         assertEquals(2, fields(MfgQcResultReadRequest.class).size());
         MoChangeReadRequest key = new MoChangeReadRequest();
-        key.setMoIdDocNo(JSON.getNodeFactory().textNode("fixture"));
-        key.setChangeVersion(JSON.getNodeFactory().numberNode(3));
+        key.setDocNo("fixture");
+        key.setChangeVersion("003");
         JsonNode sent = JSON.valueToTree(key);
-        assertEquals("fixture", sent.path("MO_ID_DOC_NO").asText()); assertEquals(3, sent.path("CHANGE_VERSION").intValue());
-        assertFalse(sent.has("doc_no")); // Declaration test only; composite wire binding still needs ERP validation.
+        assertEquals("fixture", sent.path("doc_no").asText()); assertEquals("003", sent.path("change_version").textValue());
+        assertFalse(sent.has("MO_ID_DOC_NO")); // Declaration test only; composite wire binding still needs ERP validation.
     }
 
     @Test void fivePreviouslyNarrowedMoQuantitiesAcceptFractionalValues() throws Exception {
@@ -275,6 +275,18 @@ class E10MoDcxmlContractTest {
         });
     }
 
+    @Test void defaultStringsDistinguishEmptyFromNullAndKeepOriginalFields() throws Exception {
+        JsonNode raw = JSON.readTree("{\"source_type_key\":\"0007\",\"demand_no\":\"\",\"plant_name\":null,"
+                + "\"wo_detail\":[{\"item_name\":\"零件\"}],\"extension\":{\"future\":true}}");
+        MoReadResponseData row = MoReadResponseData.from(raw);
+        assertEquals("0007", row.getSourceTypeKey());
+        assertEquals("", row.getDemandNo());
+        assertNull(row.getPlantName());
+        assertNull(row.getWorkstationName());
+        assertEquals("零件", row.getWoDetail().get(0).getItemName());
+        assertEquals(raw, row.getSource());
+    }
+
     @Test void typedReadParsesNestedSecondLevelDetailsAndRetainsUnknownAndStringNumbers() throws Exception {
         JsonNode node = JSON.readTree("{\"wo_quality_inspection_detail\":[{\"wo_quality_inspection_sd\":[{\"fixture\":true}]}],\"unknown\":null}");
         MfgQcResultReadResponseData row = MfgQcResultReadResponseData.from(node);
@@ -282,7 +294,7 @@ class E10MoDcxmlContractTest {
         assertTrue(row.getWoQualityInspectionDetail().get(0).getWoQualityInspectionSd().get(0).getSource().path("fixture").asBoolean());
         MoReceiptReadResponseData receipt = MoReceiptReadResponseData.from(
                 JSON.readTree("{\"is_generate_org_ledger_entry \":\"False\"}"));
-        assertEquals("False", receipt.getIsGenerateOrgLedgerEntry().textValue());
+        assertEquals("False", receipt.getIsGenerateOrgLedgerEntry());
         assertTrue(JSON.valueToTree(receipt).has("is_generate_org_ledger_entry "));
         MoReadResponseData mo = MoReadResponseData.from(JSON.readTree("{\"plan_qty\":\"0\",\"wo_detail\":[{\"required_qty\":\"1.25\"}]}"));
         assertEquals(BigDecimal.ZERO, mo.getPlanQty());
@@ -303,7 +315,7 @@ class E10MoDcxmlContractTest {
         assertNull(row.getDocDate());
         assertEquals(new BigDecimal("123456789123456789.001"), row.getPlanQty());
         assertEquals(raw, JSON.valueToTree(row));
-        for (String invalid : Arrays.asList("{\"plan_qty\":\"invalid\"}", "{\"is_emergency\":1}", "{\"doc_no\":42}")) {
+        for (String invalid : Arrays.asList("{\"plan_qty\":\"invalid\"}", "{\"is_emergency\":1}", "{\"doc_no\":42}", "{\"source_type_key\":42}")) {
             String body = "{\"result\":{\"success\":[" + invalid + "]}}";
             local(200, envelope("0", body), client -> {
                 MoReadRequest request = new MoReadRequest();

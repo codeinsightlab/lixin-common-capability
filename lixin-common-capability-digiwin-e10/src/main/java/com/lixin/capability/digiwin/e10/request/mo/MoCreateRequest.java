@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -168,11 +167,11 @@ public final class MoCreateRequest {
     public void setStockInApplication(String value) { stockInApplication = value; }
 
     /** 性质；外部字段workstation_source_type_key。 */
-    @JsonProperty("workstation_source_type_key") private JsonNode workstationSourceTypeKey;
+    @JsonProperty("workstation_source_type_key") private String workstationSourceTypeKey;
     /** 读取性质（workstation_source_type_key）；null表示未提供。 */
-    public JsonNode getWorkstationSourceTypeKey() { return workstationSourceTypeKey == null ? null : workstationSourceTypeKey.deepCopy(); }
+    public String getWorkstationSourceTypeKey() { return workstationSourceTypeKey; }
     /** 设置性质（workstation_source_type_key）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkstationSourceTypeKey(JsonNode value) { workstationSourceTypeKey = value == null ? null : value.deepCopy(); }
+    public void setWorkstationSourceTypeKey(String value) { workstationSourceTypeKey = value; }
 
     /** 工作中心/供应商编号；外部字段workstation_no。 */
     @JsonProperty("workstation_no") private String workstationNo;

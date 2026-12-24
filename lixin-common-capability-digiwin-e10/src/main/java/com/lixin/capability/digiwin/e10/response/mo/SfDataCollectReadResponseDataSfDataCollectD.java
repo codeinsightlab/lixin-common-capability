@@ -14,41 +14,41 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     /** 序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** 工单单号；外部字段wo_no。 */
-    @JsonProperty("wo_no") private final JsonNode woNo;
+    @JsonProperty("wo_no") private final String woNo;
     /** 工序编号；外部字段subop_no。 */
-    @JsonProperty("subop_no") private final JsonNode subopNo;
+    @JsonProperty("subop_no") private final String subopNo;
     /** 子工序编号；外部字段sub_op_seq。 */
-    @JsonProperty("sub_op_seq") private final JsonNode subOpSeq;
+    @JsonProperty("sub_op_seq") private final String subOpSeq;
     /** 工艺.工艺编号；外部字段op_no。 */
-    @JsonProperty("op_no") private final JsonNode opNo;
+    @JsonProperty("op_no") private final String opNo;
     /** 工艺.工艺名称；外部字段op_name。 */
-    @JsonProperty("op_name") private final JsonNode opName;
+    @JsonProperty("op_name") private final String opName;
     /** 生产日期；外部字段production_date。 */
     @JsonProperty("production_date") private final String productionDate;
     /** 人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
     /** 人员.员工姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
+    @JsonProperty("employee_name") private final String employeeName;
     /** 班别编号；外部字段shift_no。 */
-    @JsonProperty("shift_no") private final JsonNode shiftNo;
+    @JsonProperty("shift_no") private final String shiftNo;
     /** 班别.班别名称；外部字段shift_name。 */
-    @JsonProperty("shift_name") private final JsonNode shiftName;
+    @JsonProperty("shift_name") private final String shiftName;
     /** 班组.编号；外部字段team_no。 */
-    @JsonProperty("team_no") private final JsonNode teamNo;
+    @JsonProperty("team_no") private final String teamNo;
     /** 班组.名称；外部字段team_name。 */
-    @JsonProperty("team_name") private final JsonNode teamName;
+    @JsonProperty("team_name") private final String teamName;
     /** 机器类型；外部字段machine_type。 */
-    @JsonProperty("machine_type") private final JsonNode machineType;
+    @JsonProperty("machine_type") private final String machineType;
     /** 机器.机器组信息.机器组编号；外部字段machine_team_no。 */
-    @JsonProperty("machine_team_no") private final JsonNode machineTeamNo;
+    @JsonProperty("machine_team_no") private final String machineTeamNo;
     /** 机器.机器组信息.机器组名称；外部字段machine_team_name。 */
-    @JsonProperty("machine_team_name") private final JsonNode machineTeamName;
+    @JsonProperty("machine_team_name") private final String machineTeamName;
     /** 使用机时；外部字段machine_hours。 */
     @JsonProperty("machine_hours") private final BigInteger machineHours;
     /** 使用人时；外部字段labor_hours。 */
     @JsonProperty("labor_hours") private final BigInteger laborHours;
     /** 数量类型；外部字段qty_type。 */
-    @JsonProperty("qty_type") private final JsonNode qtyType;
+    @JsonProperty("qty_type") private final String qtyType;
     /** 数量；外部字段qty。 */
     @JsonProperty("qty") private final BigDecimal qty;
     /** 每小时工资；外部字段hourly_wages。 */
@@ -56,31 +56,31 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     /** 计件单价；外部字段piece_price。 */
     @JsonProperty("piece_price") private final BigDecimal piecePrice;
     /** 计件类型；外部字段piece_type。 */
-    @JsonProperty("piece_type") private final JsonNode pieceType;
+    @JsonProperty("piece_type") private final String pieceType;
     /** 金额；外部字段amount。 */
     @JsonProperty("amount") private final BigDecimal amount;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位.单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 特征码.特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码.规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 品号.品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品号.品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 品号.规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 品号.工程码；外部字段engineering_code。 */
-    @JsonProperty("engineering_code") private final JsonNode engineeringCode;
+    @JsonProperty("engineering_code") private final String engineeringCode;
     /** 项目.项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目.项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -94,17 +94,17 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -113,52 +113,52 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     private SfDataCollectReadResponseDataSfDataCollectD(JsonNode node) {
         super(node);
         docNoSeq = exchangeInteger("doc_no_seq");
-        woNo = value("wo_no");
-        subopNo = value("subop_no");
-        subOpSeq = value("sub_op_seq");
-        opNo = value("op_no");
-        opName = value("op_name");
+        woNo = text("wo_no");
+        subopNo = text("subop_no");
+        subOpSeq = text("sub_op_seq");
+        opNo = text("op_no");
+        opName = text("op_name");
         productionDate = text("production_date");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
-        shiftNo = value("shift_no");
-        shiftName = value("shift_name");
-        teamNo = value("team_no");
-        teamName = value("team_name");
-        machineType = value("machine_type");
-        machineTeamNo = value("machine_team_no");
-        machineTeamName = value("machine_team_name");
+        employeeNo = text("employee_no");
+        employeeName = text("employee_name");
+        shiftNo = text("shift_no");
+        shiftName = text("shift_name");
+        teamNo = text("team_no");
+        teamName = text("team_name");
+        machineType = text("machine_type");
+        machineTeamNo = text("machine_team_no");
+        machineTeamName = text("machine_team_name");
         machineHours = exchangeInteger("machine_hours");
         laborHours = exchangeInteger("labor_hours");
-        qtyType = value("qty_type");
+        qtyType = text("qty_type");
         qty = exchangeDecimal("qty");
         hourlyWages = exchangeDecimal("hourly_wages");
         piecePrice = exchangeDecimal("piece_price");
-        pieceType = value("piece_type");
+        pieceType = text("piece_type");
         amount = exchangeDecimal("amount");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        engineeringCode = value("engineering_code");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        remark = value("remark");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        engineeringCode = text("engineering_code");
+        projectNo = text("project_no");
+        projectName = text("project_name");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -171,49 +171,49 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     public BigInteger getDocNoSeq() { return docNoSeq; }
 
     /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoNo() { return woNo.deepCopy(); }
+    public String getWoNo() { return woNo; }
 
     /** 读取工序编号（subop_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubopNo() { return subopNo.deepCopy(); }
+    public String getSubopNo() { return subopNo; }
 
     /** 读取子工序编号（sub_op_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubOpSeq() { return subOpSeq.deepCopy(); }
+    public String getSubOpSeq() { return subOpSeq; }
 
     /** 读取工艺.工艺编号（op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpNo() { return opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
 
     /** 读取工艺.工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpName() { return opName.deepCopy(); }
+    public String getOpName() { return opName; }
 
     /** 读取生产日期（production_date）；缺失/null和未知字段可由getSource区分。 */
     public String getProductionDate() { return productionDate; }
 
     /** 读取人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
     /** 读取人员.员工姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
 
     /** 读取班别编号（shift_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShiftNo() { return shiftNo.deepCopy(); }
+    public String getShiftNo() { return shiftNo; }
 
     /** 读取班别.班别名称（shift_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShiftName() { return shiftName.deepCopy(); }
+    public String getShiftName() { return shiftName; }
 
     /** 读取班组.编号（team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamNo() { return teamNo.deepCopy(); }
+    public String getTeamNo() { return teamNo; }
 
     /** 读取班组.名称（team_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamName() { return teamName.deepCopy(); }
+    public String getTeamName() { return teamName; }
 
     /** 读取机器类型（machine_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineType() { return machineType.deepCopy(); }
+    public String getMachineType() { return machineType; }
 
     /** 读取机器.机器组信息.机器组编号（machine_team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineTeamNo() { return machineTeamNo.deepCopy(); }
+    public String getMachineTeamNo() { return machineTeamNo; }
 
     /** 读取机器.机器组信息.机器组名称（machine_team_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineTeamName() { return machineTeamName.deepCopy(); }
+    public String getMachineTeamName() { return machineTeamName; }
 
     /** 读取使用机时（machine_hours）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getMachineHours() { return machineHours; }
@@ -222,7 +222,7 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     public BigInteger getLaborHours() { return laborHours; }
 
     /** 读取数量类型（qty_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQtyType() { return qtyType.deepCopy(); }
+    public String getQtyType() { return qtyType; }
 
     /** 读取数量（qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getQty() { return qty; }
@@ -234,43 +234,43 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     public BigDecimal getPiecePrice() { return piecePrice; }
 
     /** 读取计件类型（piece_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPieceType() { return pieceType.deepCopy(); }
+    public String getPieceType() { return pieceType; }
 
     /** 读取金额（amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAmount() { return amount; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位.单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取特征码.特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码.规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取品号.品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品号.品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取品号.规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取品号.工程码（engineering_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEngineeringCode() { return engineeringCode.deepCopy(); }
+    public String getEngineeringCode() { return engineeringCode; }
 
     /** 读取项目.项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目.项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -291,22 +291,22 @@ public final class SfDataCollectReadResponseDataSfDataCollectD extends E10Observ
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

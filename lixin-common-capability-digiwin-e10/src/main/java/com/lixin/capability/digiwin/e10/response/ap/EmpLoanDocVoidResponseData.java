@@ -10,13 +10,13 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmpLoanDocVoidResponseData extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
 
     private EmpLoanDocVoidResponseData(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
+        omCompanyId = text("om_company_id");
         docNo = text("doc_no");
     }
 
@@ -25,7 +25,7 @@ public final class EmpLoanDocVoidResponseData extends E10ObservedRecord {
     public static EmpLoanDocVoidResponseData from(JsonNode node) { return new EmpLoanDocVoidResponseData(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocNo() { return docNo; }

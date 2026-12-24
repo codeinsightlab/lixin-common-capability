@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
 /** OAPI_BM_ECN Create_0001 request path=ECN_D.ECN_PRODUCT；只收录已定义字段，字段白名单不是必填规则。 */
@@ -53,18 +52,18 @@ public final class EcnCreateRequestEcnDEcnProduct {
     public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 产出比率；外部字段product_rate。 */
-    @JsonProperty("product_rate") private JsonNode productRate;
+    @JsonProperty("product_rate") private String productRate;
     /** 读取产出比率（product_rate）；null表示未提供。 */
-    public JsonNode getProductRate() { return productRate == null ? null : productRate.deepCopy(); }
+    public String getProductRate() { return productRate; }
     /** 设置产出比率（product_rate）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductRate(JsonNode value) { productRate = value == null ? null : value.deepCopy(); }
+    public void setProductRate(String value) { productRate = value; }
 
     /** 产出量；外部字段product_qty。 */
-    @JsonProperty("product_qty") private JsonNode productQty;
+    @JsonProperty("product_qty") private String productQty;
     /** 读取产出量（product_qty）；null表示未提供。 */
-    public JsonNode getProductQty() { return productQty == null ? null : productQty.deepCopy(); }
+    public String getProductQty() { return productQty; }
     /** 设置产出量（product_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductQty(JsonNode value) { productQty = value == null ? null : value.deepCopy(); }
+    public void setProductQty(String value) { productQty = value; }
 
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private String remark;

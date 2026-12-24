@@ -21,27 +21,27 @@ public final class EcnReadResponseDataEcnDEcnProduct extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
     @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
     @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 图号；外部字段graph_no。 */
-    @JsonProperty("graph_no") private final JsonNode graphNo;
+    @JsonProperty("graph_no") private final String graphNo;
     /** 单位编号；外部字段inv_unit_no。 */
-    @JsonProperty("inv_unit_no") private final JsonNode invUnitNo;
+    @JsonProperty("inv_unit_no") private final String invUnitNo;
     /** 单位名称；外部字段inv_unit_name。 */
-    @JsonProperty("inv_unit_name") private final JsonNode invUnitName;
+    @JsonProperty("inv_unit_name") private final String invUnitName;
     /** 原产出比率；外部字段original_product_rate。 */
-    @JsonProperty("original_product_rate") private final JsonNode originalProductRate;
+    @JsonProperty("original_product_rate") private final String originalProductRate;
     /** 产出比率；外部字段product_rate。 */
-    @JsonProperty("product_rate") private final JsonNode productRate;
+    @JsonProperty("product_rate") private final String productRate;
     /** 原产出量；外部字段original_product_qty。 */
-    @JsonProperty("original_product_qty") private final JsonNode originalProductQty;
+    @JsonProperty("original_product_qty") private final String originalProductQty;
     /** 产出量；外部字段product_qty。 */
-    @JsonProperty("product_qty") private final JsonNode productQty;
+    @JsonProperty("product_qty") private final String productQty;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final String remark;
 
@@ -52,17 +52,17 @@ public final class EcnReadResponseDataEcnDEcnProduct extends E10ObservedRecord {
         masterFeatureNo = text("master_feature_no");
         productType = text("product_type");
         itemNo = text("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
         itemFeatureNo = text("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        graphNo = value("graph_no");
-        invUnitNo = value("inv_unit_no");
-        invUnitName = value("inv_unit_name");
-        originalProductRate = value("original_product_rate");
-        productRate = value("product_rate");
-        originalProductQty = value("original_product_qty");
-        productQty = value("product_qty");
+        itemFeatureSpec = text("item_feature_spec");
+        graphNo = text("graph_no");
+        invUnitNo = text("inv_unit_no");
+        invUnitName = text("inv_unit_name");
+        originalProductRate = text("original_product_rate");
+        productRate = text("product_rate");
+        originalProductQty = text("original_product_qty");
+        productQty = text("product_qty");
         remark = text("remark");
     }
 
@@ -86,37 +86,37 @@ public final class EcnReadResponseDataEcnDEcnProduct extends E10ObservedRecord {
     public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGraphNo() { return graphNo.deepCopy(); }
+    public String getGraphNo() { return graphNo; }
 
     /** 读取单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvUnitNo() { return invUnitNo.deepCopy(); }
+    public String getInvUnitNo() { return invUnitNo; }
 
     /** 读取单位名称（inv_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvUnitName() { return invUnitName.deepCopy(); }
+    public String getInvUnitName() { return invUnitName; }
 
     /** 读取原产出比率（original_product_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalProductRate() { return originalProductRate.deepCopy(); }
+    public String getOriginalProductRate() { return originalProductRate; }
 
     /** 读取产出比率（product_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductRate() { return productRate.deepCopy(); }
+    public String getProductRate() { return productRate; }
 
     /** 读取原产出量（original_product_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalProductQty() { return originalProductQty.deepCopy(); }
+    public String getOriginalProductQty() { return originalProductQty; }
 
     /** 读取产出量（product_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductQty() { return productQty.deepCopy(); }
+    public String getProductQty() { return productQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public String getRemark() { return remark; }

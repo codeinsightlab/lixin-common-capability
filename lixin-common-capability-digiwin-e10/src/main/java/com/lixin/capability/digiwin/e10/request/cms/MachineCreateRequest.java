@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_CMS_MACHINE Create_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
@@ -18,11 +17,11 @@ public final class MachineCreateRequest {
     public void setMachineCapacity(BigDecimal value) { machineCapacity = value; }
 
     /** 机器名称；外部字段machine_name。 */
-    @JsonProperty("machine_name") private JsonNode machineName;
+    @JsonProperty("machine_name") private String machineName;
     /** 读取机器名称（machine_name）；null表示未提供。 */
-    public JsonNode getMachineName() { return machineName == null ? null : machineName.deepCopy(); }
+    public String getMachineName() { return machineName; }
     /** 设置机器名称（machine_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setMachineName(JsonNode value) { machineName = value == null ? null : value.deepCopy(); }
+    public void setMachineName(String value) { machineName = value; }
 
     /** 机器负荷率；外部字段machine_load_rate。 */
     @JsonProperty("machine_load_rate") private BigDecimal machineLoadRate;
@@ -32,17 +31,17 @@ public final class MachineCreateRequest {
     public void setMachineLoadRate(BigDecimal value) { machineLoadRate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 机器组编号；外部字段machine_team_no。 */
-    @JsonProperty("machine_team_no") private JsonNode machineTeamNo;
+    @JsonProperty("machine_team_no") private String machineTeamNo;
     /** 读取机器组编号（machine_team_no）；null表示未提供。 */
-    public JsonNode getMachineTeamNo() { return machineTeamNo == null ? null : machineTeamNo.deepCopy(); }
+    public String getMachineTeamNo() { return machineTeamNo; }
     /** 设置机器组编号（machine_team_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setMachineTeamNo(JsonNode value) { machineTeamNo = value == null ? null : value.deepCopy(); }
+    public void setMachineTeamNo(String value) { machineTeamNo = value; }
 
 }

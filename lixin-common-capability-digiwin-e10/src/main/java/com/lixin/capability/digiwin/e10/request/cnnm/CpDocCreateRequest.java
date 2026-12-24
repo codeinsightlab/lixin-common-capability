@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cnnm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -22,11 +21,11 @@ public final class CpDocCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 收付类型；外部字段payment_type。 */
     @JsonProperty("payment_type") private BigInteger paymentType;
@@ -43,39 +42,39 @@ public final class CpDocCreateRequest {
     public void setSettlementObjectType(BigInteger value) { settlementObjectType = value; }
 
     /** 结算对象编号；外部字段settlement_object_no。 */
-    @JsonProperty("settlement_object_no") private JsonNode settlementObjectNo;
+    @JsonProperty("settlement_object_no") private String settlementObjectNo;
     /** 读取结算对象编号（settlement_object_no）；null表示未提供。 */
-    public JsonNode getSettlementObjectNo() { return settlementObjectNo == null ? null : settlementObjectNo.deepCopy(); }
+    public String getSettlementObjectNo() { return settlementObjectNo; }
     /** 设置结算对象编号（settlement_object_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementObjectNo(JsonNode value) { settlementObjectNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementObjectNo(String value) { settlementObjectNo = value; }
 
     /** 收付性质；外部字段payment_property。 */
-    @JsonProperty("payment_property") private JsonNode paymentProperty;
+    @JsonProperty("payment_property") private String paymentProperty;
     /** 读取收付性质（payment_property）；null表示未提供。 */
-    public JsonNode getPaymentProperty() { return paymentProperty == null ? null : paymentProperty.deepCopy(); }
+    public String getPaymentProperty() { return paymentProperty; }
     /** 设置收付性质（payment_property）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentProperty(JsonNode value) { paymentProperty = value == null ? null : value.deepCopy(); }
+    public void setPaymentProperty(String value) { paymentProperty = value; }
 
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private String settlementMethodNo;
     /** 读取结算方式编号（settlement_method_no）；null表示未提供。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo == null ? null : settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
     /** 设置结算方式编号（settlement_method_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementMethodNo(JsonNode value) { settlementMethodNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementMethodNo(String value) { settlementMethodNo = value; }
 
     /** 银行账号；外部字段bank_account_no。 */
-    @JsonProperty("bank_account_no") private JsonNode bankAccountNo;
+    @JsonProperty("bank_account_no") private String bankAccountNo;
     /** 读取银行账号（bank_account_no）；null表示未提供。 */
-    public JsonNode getBankAccountNo() { return bankAccountNo == null ? null : bankAccountNo.deepCopy(); }
+    public String getBankAccountNo() { return bankAccountNo; }
     /** 设置银行账号（bank_account_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBankAccountNo(JsonNode value) { bankAccountNo = value == null ? null : value.deepCopy(); }
+    public void setBankAccountNo(String value) { bankAccountNo = value; }
 
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private BigDecimal exchangeRate;
@@ -92,18 +91,18 @@ public final class CpDocCreateRequest {
     public void setTransCurrAmount(BigDecimal value) { transCurrAmount = value; }
 
     /** 需往来系统核销标识；外部字段require_system_verify_flag。 */
-    @JsonProperty("require_system_verify_flag") private JsonNode requireSystemVerifyFlag;
+    @JsonProperty("require_system_verify_flag") private String requireSystemVerifyFlag;
     /** 读取需往来系统核销标识（require_system_verify_flag）；null表示未提供。 */
-    public JsonNode getRequireSystemVerifyFlag() { return requireSystemVerifyFlag == null ? null : requireSystemVerifyFlag.deepCopy(); }
+    public String getRequireSystemVerifyFlag() { return requireSystemVerifyFlag; }
     /** 设置需往来系统核销标识（require_system_verify_flag）；不做未获证实的类型转换或默认值填充。 */
-    public void setRequireSystemVerifyFlag(JsonNode value) { requireSystemVerifyFlag = value == null ? null : value.deepCopy(); }
+    public void setRequireSystemVerifyFlag(String value) { requireSystemVerifyFlag = value; }
 
     /** 业务员编号；外部字段salesman_no。 */
-    @JsonProperty("salesman_no") private JsonNode salesmanNo;
+    @JsonProperty("salesman_no") private String salesmanNo;
     /** 读取业务员编号（salesman_no）；null表示未提供。 */
-    public JsonNode getSalesmanNo() { return salesmanNo == null ? null : salesmanNo.deepCopy(); }
+    public String getSalesmanNo() { return salesmanNo; }
     /** 设置业务员编号（salesman_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesmanNo(JsonNode value) { salesmanNo = value == null ? null : value.deepCopy(); }
+    public void setSalesmanNo(String value) { salesmanNo = value; }
 
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private String bookkeepingDate;
@@ -113,25 +112,25 @@ public final class CpDocCreateRequest {
     public void setBookkeepingDate(String value) { bookkeepingDate = value; }
 
     /** 收付项目编号；外部字段payment_project_no。 */
-    @JsonProperty("payment_project_no") private JsonNode paymentProjectNo;
+    @JsonProperty("payment_project_no") private String paymentProjectNo;
     /** 读取收付项目编号（payment_project_no）；null表示未提供。 */
-    public JsonNode getPaymentProjectNo() { return paymentProjectNo == null ? null : paymentProjectNo.deepCopy(); }
+    public String getPaymentProjectNo() { return paymentProjectNo; }
     /** 设置收付项目编号（payment_project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentProjectNo(JsonNode value) { paymentProjectNo = value == null ? null : value.deepCopy(); }
+    public void setPaymentProjectNo(String value) { paymentProjectNo = value; }
 
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private JsonNode projectNo;
+    @JsonProperty("project_no") private String projectNo;
     /** 读取项目编号（project_no）；null表示未提供。 */
-    public JsonNode getProjectNo() { return projectNo == null ? null : projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
     /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectNo(JsonNode value) { projectNo = value == null ? null : value.deepCopy(); }
+    public void setProjectNo(String value) { projectNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 收支单收付项目；外部字段expense_receipt_doc_payment_project。 */
     @JsonProperty("expense_receipt_doc_payment_project") private List<CpDocCreateRequestCpDocArpi> expenseReceiptDocPaymentProject;

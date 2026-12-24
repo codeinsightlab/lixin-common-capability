@@ -15,7 +15,7 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 摘要；外部字段summary。 */
-    @JsonProperty("summary") private final JsonNode summary;
+    @JsonProperty("summary") private final String summary;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 交易货币金额；外部字段trade_amount。 */
@@ -25,67 +25,67 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     /** 单价；外部字段price。 */
     @JsonProperty("price") private final BigDecimal price;
     /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
+    @JsonProperty("settlement_no") private final String settlementNo;
     /** 结算日期；外部字段settlement_date。 */
     @JsonProperty("settlement_date") private final String settlementDate;
     /** 科目编号；外部字段account_no。 */
-    @JsonProperty("account_no") private final JsonNode accountNo;
+    @JsonProperty("account_no") private final String accountNo;
     /** 科目名称；外部字段account_name。 */
-    @JsonProperty("account_name") private final JsonNode accountName;
+    @JsonProperty("account_name") private final String accountName;
     /** 交易货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 部门编号；外部字段department_no。 */
     @JsonProperty("department_no") private final String departmentNo;
     /** 部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
+    @JsonProperty("department_name") private final String departmentName;
     /** 人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
     /** 人员姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
+    @JsonProperty("employee_name") private final String employeeName;
     /** 本币金额；外部字段local_curr_amount。 */
     @JsonProperty("local_curr_amount") private final BigDecimal localCurrAmount;
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private final String settlementMethodNo;
     /** 结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
+    @JsonProperty("settlement_method_name") private final String settlementMethodName;
     /** 客户编号；外部字段customer_no。 */
     @JsonProperty("customer_no") private final String customerNo;
     /** 客户全称；外部字段customer_full_name。 */
-    @JsonProperty("customer_full_name") private final JsonNode customerFullName;
+    @JsonProperty("customer_full_name") private final String customerFullName;
     /** 客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
+    @JsonProperty("supplier_full_name") private final String supplierFullName;
     /** 供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 工厂编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private final JsonNode plantNo;
+    @JsonProperty("plant_no") private final String plantNo;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
+    @JsonProperty("sales_center_no") private final String salesCenterNo;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
+    @JsonProperty("supply_center_no") private final String supplyCenterNo;
     /** 采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
+    @JsonProperty("supply_center_name") private final String supplyCenterName;
     /** 平衡方向(借/贷)；外部字段balance_direction。 */
     @JsonProperty("balance_direction") private final BigInteger balanceDirection;
     /** 自定义辅助核算项目1编号；外部字段user_defined_auxiliary_item1_no。 */
-    @JsonProperty("user_defined_auxiliary_item1_no") private final JsonNode userDefinedAuxiliaryItem1No;
+    @JsonProperty("user_defined_auxiliary_item1_no") private final String userDefinedAuxiliaryItem1No;
     /** 自定义辅助核算项目1名称；外部字段user_defined_auxiliary_item1_name。 */
-    @JsonProperty("user_defined_auxiliary_item1_name") private final JsonNode userDefinedAuxiliaryItem1Name;
+    @JsonProperty("user_defined_auxiliary_item1_name") private final String userDefinedAuxiliaryItem1Name;
     /** 自定义辅助核算项目2编号；外部字段user_defined_auxiliary_item2_no。 */
-    @JsonProperty("user_defined_auxiliary_item2_no") private final JsonNode userDefinedAuxiliaryItem2No;
+    @JsonProperty("user_defined_auxiliary_item2_no") private final String userDefinedAuxiliaryItem2No;
     /** 自定义辅助核算项目2名称；外部字段user_defined_auxiliary_item2_name。 */
-    @JsonProperty("user_defined_auxiliary_item2_name") private final JsonNode userDefinedAuxiliaryItem2Name;
+    @JsonProperty("user_defined_auxiliary_item2_name") private final String userDefinedAuxiliaryItem2Name;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -99,17 +99,17 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -122,54 +122,54 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     private VoucherReadResponseDataVoucherD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        summary = value("summary");
+        summary = text("summary");
         exchangeRate = exchangeDecimal("exchange_rate");
         tradeAmount = exchangeDecimal("trade_amount");
         qty = exchangeDecimal("qty");
         price = exchangeDecimal("price");
-        settlementNo = value("settlement_no");
+        settlementNo = text("settlement_no");
         settlementDate = text("settlement_date");
-        accountNo = value("account_no");
-        accountName = value("account_name");
-        currencyNo = value("currency_no");
+        accountNo = text("account_no");
+        accountName = text("account_name");
+        currencyNo = text("currency_no");
         projectNo = text("project_no");
-        projectName = value("project_name");
+        projectName = text("project_name");
         departmentNo = text("department_no");
-        departmentName = value("department_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
+        departmentName = text("department_name");
+        employeeNo = text("employee_no");
+        employeeName = text("employee_name");
         localCurrAmount = exchangeDecimal("local_curr_amount");
-        settlementMethodNo = value("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
+        settlementMethodNo = text("settlement_method_no");
+        settlementMethodName = text("settlement_method_name");
         customerNo = text("customer_no");
-        customerFullName = value("customer_full_name");
-        customerName = value("customer_name");
-        supplierNo = value("supplier_no");
-        supplierFullName = value("supplier_full_name");
-        supplierName = value("supplier_name");
-        plantNo = value("plant_no");
-        plantName = value("plant_name");
-        salesCenterNo = value("sales_center_no");
-        salesCenterName = value("sales_center_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
+        customerFullName = text("customer_full_name");
+        customerName = text("customer_name");
+        supplierNo = text("supplier_no");
+        supplierFullName = text("supplier_full_name");
+        supplierName = text("supplier_name");
+        plantNo = text("plant_no");
+        plantName = text("plant_name");
+        salesCenterNo = text("sales_center_no");
+        salesCenterName = text("sales_center_name");
+        supplyCenterNo = text("supply_center_no");
+        supplyCenterName = text("supply_center_name");
         balanceDirection = exchangeInteger("balance_direction");
-        userDefinedAuxiliaryItem1No = value("user_defined_auxiliary_item1_no");
-        userDefinedAuxiliaryItem1Name = value("user_defined_auxiliary_item1_name");
-        userDefinedAuxiliaryItem2No = value("user_defined_auxiliary_item2_no");
-        userDefinedAuxiliaryItem2Name = value("user_defined_auxiliary_item2_name");
+        userDefinedAuxiliaryItem1No = text("user_defined_auxiliary_item1_no");
+        userDefinedAuxiliaryItem1Name = text("user_defined_auxiliary_item1_name");
+        userDefinedAuxiliaryItem2No = text("user_defined_auxiliary_item2_no");
+        userDefinedAuxiliaryItem2Name = text("user_defined_auxiliary_item2_name");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         voucherSubDetail = records("voucher_sub_detail", VoucherReadResponseDataVoucherDVoucherSd::from);
@@ -184,7 +184,7 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     public BigInteger getSeq() { return seq; }
 
     /** 读取摘要（summary）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSummary() { return summary.deepCopy(); }
+    public String getSummary() { return summary; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
@@ -199,97 +199,97 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     public BigDecimal getPrice() { return price; }
 
     /** 读取结算号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
     public String getSettlementDate() { return settlementDate; }
 
     /** 读取科目编号（account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountNo() { return accountNo.deepCopy(); }
+    public String getAccountNo() { return accountNo; }
 
     /** 读取科目名称（account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountName() { return accountName.deepCopy(); }
+    public String getAccountName() { return accountName; }
 
     /** 读取交易货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDepartmentNo() { return departmentNo; }
 
     /** 读取部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
+    public String getDepartmentName() { return departmentName; }
 
     /** 读取人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
     /** 读取人员姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
 
     /** 读取本币金额（local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLocalCurrAmount() { return localCurrAmount; }
 
     /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
 
     /** 读取结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
+    public String getSettlementMethodName() { return settlementMethodName; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
     public String getCustomerNo() { return customerNo; }
 
     /** 读取客户全称（customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerFullName() { return customerFullName.deepCopy(); }
+    public String getCustomerFullName() { return customerFullName; }
 
     /** 读取客户简称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
+    public String getSupplierFullName() { return supplierFullName; }
 
     /** 读取供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取工厂编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantNo() { return plantNo.deepCopy(); }
+    public String getPlantNo() { return plantNo; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }
+    public String getSalesCenterNo() { return salesCenterNo; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
+    public String getSupplyCenterNo() { return supplyCenterNo; }
 
     /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
+    public String getSupplyCenterName() { return supplyCenterName; }
 
     /** 读取平衡方向(借/贷)（balance_direction）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getBalanceDirection() { return balanceDirection; }
 
     /** 读取自定义辅助核算项目1编号（user_defined_auxiliary_item1_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefinedAuxiliaryItem1No() { return userDefinedAuxiliaryItem1No.deepCopy(); }
+    public String getUserDefinedAuxiliaryItem1No() { return userDefinedAuxiliaryItem1No; }
 
     /** 读取自定义辅助核算项目1名称（user_defined_auxiliary_item1_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefinedAuxiliaryItem1Name() { return userDefinedAuxiliaryItem1Name.deepCopy(); }
+    public String getUserDefinedAuxiliaryItem1Name() { return userDefinedAuxiliaryItem1Name; }
 
     /** 读取自定义辅助核算项目2编号（user_defined_auxiliary_item2_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefinedAuxiliaryItem2No() { return userDefinedAuxiliaryItem2No.deepCopy(); }
+    public String getUserDefinedAuxiliaryItem2No() { return userDefinedAuxiliaryItem2No; }
 
     /** 读取自定义辅助核算项目2名称（user_defined_auxiliary_item2_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUserDefinedAuxiliaryItem2Name() { return userDefinedAuxiliaryItem2Name.deepCopy(); }
+    public String getUserDefinedAuxiliaryItem2Name() { return userDefinedAuxiliaryItem2Name; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -310,22 +310,22 @@ public final class VoucherReadResponseDataVoucherD extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

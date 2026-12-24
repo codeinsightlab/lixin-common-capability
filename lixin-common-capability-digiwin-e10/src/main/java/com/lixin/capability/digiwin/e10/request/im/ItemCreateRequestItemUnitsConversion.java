@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM Create_0001 request path=ITEM_UNITS_CONVERSION；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,31 +9,31 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemCreateRequestItemUnitsConversion {
     /** 库存单位数量；外部字段inventory_unit_qty。 */
-    @JsonProperty("inventory_unit_qty") private JsonNode inventoryUnitQty;
+    @JsonProperty("inventory_unit_qty") private String inventoryUnitQty;
     /** 读取库存单位数量（inventory_unit_qty）；null表示未提供。 */
-    public JsonNode getInventoryUnitQty() { return inventoryUnitQty == null ? null : inventoryUnitQty.deepCopy(); }
+    public String getInventoryUnitQty() { return inventoryUnitQty; }
     /** 设置库存单位数量（inventory_unit_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setInventoryUnitQty(JsonNode value) { inventoryUnitQty = value == null ? null : value.deepCopy(); }
+    public void setInventoryUnitQty(String value) { inventoryUnitQty = value; }
 
     /** 换算单位数量；外部字段conversion_unit_qty。 */
-    @JsonProperty("conversion_unit_qty") private JsonNode conversionUnitQty;
+    @JsonProperty("conversion_unit_qty") private String conversionUnitQty;
     /** 读取换算单位数量（conversion_unit_qty）；null表示未提供。 */
-    public JsonNode getConversionUnitQty() { return conversionUnitQty == null ? null : conversionUnitQty.deepCopy(); }
+    public String getConversionUnitQty() { return conversionUnitQty; }
     /** 设置换算单位数量（conversion_unit_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setConversionUnitQty(JsonNode value) { conversionUnitQty = value == null ? null : value.deepCopy(); }
+    public void setConversionUnitQty(String value) { conversionUnitQty = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private JsonNode approveStatus;
+    @JsonProperty("approve_status") private String approveStatus;
     /** 读取单据状态属性（approve_status）；null表示未提供。 */
-    public JsonNode getApproveStatus() { return approveStatus == null ? null : approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
     /** 设置单据状态属性（approve_status）；不做未获证实的类型转换或默认值填充。 */
-    public void setApproveStatus(JsonNode value) { approveStatus = value == null ? null : value.deepCopy(); }
+    public void setApproveStatus(String value) { approveStatus = value; }
 
 }

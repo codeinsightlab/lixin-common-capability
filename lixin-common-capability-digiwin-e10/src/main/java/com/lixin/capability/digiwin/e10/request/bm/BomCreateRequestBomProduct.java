@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_BM_BOM Create_0001 request path=BOM_PRODUCT；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,52 +9,52 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomCreateRequestBomProduct {
     /** 主产品特征码编号；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取主产品特征码编号（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置主产品特征码编号（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 产出类型；外部字段output_type。 */
-    @JsonProperty("output_type") private JsonNode outputType;
+    @JsonProperty("output_type") private String outputType;
     /** 读取产出类型（output_type）；null表示未提供。 */
-    public JsonNode getOutputType() { return outputType == null ? null : outputType.deepCopy(); }
+    public String getOutputType() { return outputType; }
     /** 设置产出类型（output_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setOutputType(JsonNode value) { outputType = value == null ? null : value.deepCopy(); }
+    public void setOutputType(String value) { outputType = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 特征码编号；外部字段item_feature_no1。 */
-    @JsonProperty("item_feature_no1") private JsonNode itemFeatureNo1;
+    @JsonProperty("item_feature_no1") private String itemFeatureNo1;
     /** 读取特征码编号（item_feature_no1）；null表示未提供。 */
-    public JsonNode getItemFeatureNo1() { return itemFeatureNo1 == null ? null : itemFeatureNo1.deepCopy(); }
+    public String getItemFeatureNo1() { return itemFeatureNo1; }
     /** 设置特征码编号（item_feature_no1）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo1(JsonNode value) { itemFeatureNo1 = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo1(String value) { itemFeatureNo1 = value; }
 
     /** 产出比率；外部字段output_rate。 */
-    @JsonProperty("output_rate") private JsonNode outputRate;
+    @JsonProperty("output_rate") private String outputRate;
     /** 读取产出比率（output_rate）；null表示未提供。 */
-    public JsonNode getOutputRate() { return outputRate == null ? null : outputRate.deepCopy(); }
+    public String getOutputRate() { return outputRate; }
     /** 设置产出比率（output_rate）；不做未获证实的类型转换或默认值填充。 */
-    public void setOutputRate(JsonNode value) { outputRate = value == null ? null : value.deepCopy(); }
+    public void setOutputRate(String value) { outputRate = value; }
 
     /** 产出量；外部字段output_qty。 */
-    @JsonProperty("output_qty") private JsonNode outputQty;
+    @JsonProperty("output_qty") private String outputQty;
     /** 读取产出量（output_qty）；null表示未提供。 */
-    public JsonNode getOutputQty() { return outputQty == null ? null : outputQty.deepCopy(); }
+    public String getOutputQty() { return outputQty; }
     /** 设置产出量（output_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setOutputQty(JsonNode value) { outputQty = value == null ? null : value.deepCopy(); }
+    public void setOutputQty(String value) { outputQty = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

@@ -14,21 +14,21 @@ public final class EcrReadResponseDataEcrTask extends E10ObservedRecord {
     /** 序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** 部门.行政单元编码；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
+    @JsonProperty("department_no") private final String departmentNo;
     /** 部门.行政单元名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
+    @JsonProperty("department_name") private final String departmentName;
     /** 主办人.员工编号；外部字段host_no。 */
-    @JsonProperty("host_no") private final JsonNode hostNo;
+    @JsonProperty("host_no") private final String hostNo;
     /** 主办人.员工姓名；外部字段host_name。 */
-    @JsonProperty("host_name") private final JsonNode hostName;
+    @JsonProperty("host_name") private final String hostName;
     /** 工作说明；外部字段work_illustrate。 */
-    @JsonProperty("work_illustrate") private final JsonNode workIllustrate;
+    @JsonProperty("work_illustrate") private final String workIllustrate;
     /** 工作编号；外部字段work_no。 */
-    @JsonProperty("work_no") private final JsonNode workNo;
+    @JsonProperty("work_no") private final String workNo;
     /** 工作名称；外部字段work_name。 */
-    @JsonProperty("work_name") private final JsonNode workName;
+    @JsonProperty("work_name") private final String workName;
     /** 执行状况；外部字段execute_status。 */
-    @JsonProperty("execute_status") private final JsonNode executeStatus;
+    @JsonProperty("execute_status") private final String executeStatus;
     /** 实际完成日；外部字段actual_finish_date。 */
     @JsonProperty("actual_finish_date") private final String actualFinishDate;
     /** 预计完成日；外部字段plan_date。 */
@@ -48,17 +48,17 @@ public final class EcrReadResponseDataEcrTask extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -67,14 +67,14 @@ public final class EcrReadResponseDataEcrTask extends E10ObservedRecord {
     private EcrReadResponseDataEcrTask(JsonNode node) {
         super(node);
         docNoSeq = exchangeInteger("doc_no_seq");
-        departmentNo = value("department_no");
-        departmentName = value("department_name");
-        hostNo = value("host_no");
-        hostName = value("host_name");
-        workIllustrate = value("work_illustrate");
-        workNo = value("work_no");
-        workName = value("work_name");
-        executeStatus = value("execute_status");
+        departmentNo = text("department_no");
+        departmentName = text("department_name");
+        hostNo = text("host_no");
+        hostName = text("host_name");
+        workIllustrate = text("work_illustrate");
+        workNo = text("work_no");
+        workName = text("work_name");
+        executeStatus = text("execute_status");
         actualFinishDate = text("actual_finish_date");
         planDate = text("plan_date");
         startDate = text("start_date");
@@ -84,12 +84,12 @@ public final class EcrReadResponseDataEcrTask extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -102,28 +102,28 @@ public final class EcrReadResponseDataEcrTask extends E10ObservedRecord {
     public BigInteger getDocNoSeq() { return docNoSeq; }
 
     /** 读取部门.行政单元编码（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
 
     /** 读取部门.行政单元名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
+    public String getDepartmentName() { return departmentName; }
 
     /** 读取主办人.员工编号（host_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHostNo() { return hostNo.deepCopy(); }
+    public String getHostNo() { return hostNo; }
 
     /** 读取主办人.员工姓名（host_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHostName() { return hostName.deepCopy(); }
+    public String getHostName() { return hostName; }
 
     /** 读取工作说明（work_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkIllustrate() { return workIllustrate.deepCopy(); }
+    public String getWorkIllustrate() { return workIllustrate; }
 
     /** 读取工作编号（work_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkNo() { return workNo.deepCopy(); }
+    public String getWorkNo() { return workNo; }
 
     /** 读取工作名称（work_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkName() { return workName.deepCopy(); }
+    public String getWorkName() { return workName; }
 
     /** 读取执行状况（execute_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExecuteStatus() { return executeStatus.deepCopy(); }
+    public String getExecuteStatus() { return executeStatus; }
 
     /** 读取实际完成日（actual_finish_date）；缺失/null和未知字段可由getSource区分。 */
     public String getActualFinishDate() { return actualFinishDate; }
@@ -153,22 +153,22 @@ public final class EcrReadResponseDataEcrTask extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

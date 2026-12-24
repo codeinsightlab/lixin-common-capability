@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,53 +12,53 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingUpdateRequest {
     /** 工艺路线名称；外部字段product_process_name。 */
-    @JsonProperty("product_process_name") private JsonNode productProcessName;
+    @JsonProperty("product_process_name") private String productProcessName;
     /** 读取工艺路线名称（product_process_name）；null表示未提供。 */
-    public JsonNode getProductProcessName() { return productProcessName == null ? null : productProcessName.deepCopy(); }
+    public String getProductProcessName() { return productProcessName; }
     /** 设置工艺路线名称（product_process_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductProcessName(JsonNode value) { productProcessName = value == null ? null : value.deepCopy(); }
+    public void setProductProcessName(String value) { productProcessName = value; }
 
     /** 控制工序超入；外部字段control_op_over_stock_in。 */
-    @JsonProperty("control_op_over_stock_in") private JsonNode controlOpOverStockIn;
+    @JsonProperty("control_op_over_stock_in") private String controlOpOverStockIn;
     /** 读取控制工序超入（control_op_over_stock_in）；null表示未提供。 */
-    public JsonNode getControlOpOverStockIn() { return controlOpOverStockIn == null ? null : controlOpOverStockIn.deepCopy(); }
+    public String getControlOpOverStockIn() { return controlOpOverStockIn; }
     /** 设置控制工序超入（control_op_over_stock_in）；不做未获证实的类型转换或默认值填充。 */
-    public void setControlOpOverStockIn(JsonNode value) { controlOpOverStockIn = value == null ? null : value.deepCopy(); }
+    public void setControlOpOverStockIn(String value) { controlOpOverStockIn = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取工厂编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置工厂编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 工艺路线编号；外部字段product_process_no。 */
-    @JsonProperty("product_process_no") private JsonNode productProcessNo;
+    @JsonProperty("product_process_no") private String productProcessNo;
     /** 读取工艺路线编号（product_process_no）；null表示未提供。 */
-    public JsonNode getProductProcessNo() { return productProcessNo == null ? null : productProcessNo.deepCopy(); }
+    public String getProductProcessNo() { return productProcessNo; }
     /** 设置工艺路线编号（product_process_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductProcessNo(JsonNode value) { productProcessNo = value == null ? null : value.deepCopy(); }
+    public void setProductProcessNo(String value) { productProcessNo = value; }
 
     /** 产品工艺路线单身信息；外部字段product_process_detail。 */
     @JsonProperty("product_process_detail") private List<ItemRoutingUpdateDetail> productProcessDetail;

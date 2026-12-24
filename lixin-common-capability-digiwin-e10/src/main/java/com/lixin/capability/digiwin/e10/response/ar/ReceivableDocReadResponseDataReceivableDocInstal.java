@@ -10,113 +10,113 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ReceivableDocReadResponseDataReceivableDocInstal extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 分期名称；外部字段instalment_name。 */
-    @JsonProperty("instalment_name") private final JsonNode instalmentName;
+    @JsonProperty("instalment_name") private final String instalmentName;
     /** 分期比率；外部字段instalment_rate。 */
-    @JsonProperty("instalment_rate") private final JsonNode instalmentRate;
+    @JsonProperty("instalment_rate") private final String instalmentRate;
     /** 累计已结算金额(原币)；外部字段accumulative_settlement_trans_curr_amount。 */
-    @JsonProperty("accumulative_settlement_trans_curr_amount") private final JsonNode accumulativeSettlementTransCurrAmount;
+    @JsonProperty("accumulative_settlement_trans_curr_amount") private final String accumulativeSettlementTransCurrAmount;
     /** 累计未结算金额(原币)；外部字段accumulative_not_settlement_trans_curr_amount。 */
-    @JsonProperty("accumulative_not_settlement_trans_curr_amount") private final JsonNode accumulativeNotSettlementTransCurrAmount;
+    @JsonProperty("accumulative_not_settlement_trans_curr_amount") private final String accumulativeNotSettlementTransCurrAmount;
     /** 本次结算金额(本币)；外部字段this_time_settlement_local_curr_amount。 */
-    @JsonProperty("this_time_settlement_local_curr_amount") private final JsonNode thisTimeSettlementLocalCurrAmount;
+    @JsonProperty("this_time_settlement_local_curr_amount") private final String thisTimeSettlementLocalCurrAmount;
     /** 本次结算金额(原币)；外部字段this_time_settlement_trans_curr_amount。 */
-    @JsonProperty("this_time_settlement_trans_curr_amount") private final JsonNode thisTimeSettlementTransCurrAmount;
+    @JsonProperty("this_time_settlement_trans_curr_amount") private final String thisTimeSettlementTransCurrAmount;
     /** 基准日；外部字段base_date。 */
-    @JsonProperty("base_date") private final JsonNode baseDate;
+    @JsonProperty("base_date") private final String baseDate;
     /** 基准日来源；外部字段base_date_source。 */
-    @JsonProperty("base_date_source") private final JsonNode baseDateSource;
+    @JsonProperty("base_date_source") private final String baseDateSource;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 兑现日；外部字段cashing_date。 */
-    @JsonProperty("cashing_date") private final JsonNode cashingDate;
+    @JsonProperty("cashing_date") private final String cashingDate;
     /** 付款日；外部字段payment_date。 */
-    @JsonProperty("payment_date") private final JsonNode paymentDate;
+    @JsonProperty("payment_date") private final String paymentDate;
     /** 现金折扣到期日1；外部字段cash_discount_due_date1。 */
-    @JsonProperty("cash_discount_due_date1") private final JsonNode cashDiscountDueDate1;
+    @JsonProperty("cash_discount_due_date1") private final String cashDiscountDueDate1;
     /** 现金折扣到期日2；外部字段cash_discount_due_date2。 */
-    @JsonProperty("cash_discount_due_date2") private final JsonNode cashDiscountDueDate2;
+    @JsonProperty("cash_discount_due_date2") private final String cashDiscountDueDate2;
     /** 现金折扣到期日3；外部字段cash_discount_due_date3。 */
-    @JsonProperty("cash_discount_due_date3") private final JsonNode cashDiscountDueDate3;
+    @JsonProperty("cash_discount_due_date3") private final String cashDiscountDueDate3;
     /** 现金折扣方式；外部字段cash_discount_mode。 */
-    @JsonProperty("cash_discount_mode") private final JsonNode cashDiscountMode;
+    @JsonProperty("cash_discount_mode") private final String cashDiscountMode;
     /** 现金折扣率1；外部字段cash_discount_rate1。 */
-    @JsonProperty("cash_discount_rate1") private final JsonNode cashDiscountRate1;
+    @JsonProperty("cash_discount_rate1") private final String cashDiscountRate1;
     /** 现金折扣率2；外部字段cash_discount_rate2。 */
-    @JsonProperty("cash_discount_rate2") private final JsonNode cashDiscountRate2;
+    @JsonProperty("cash_discount_rate2") private final String cashDiscountRate2;
     /** 现金折扣率3；外部字段cash_discount_rate3。 */
-    @JsonProperty("cash_discount_rate3") private final JsonNode cashDiscountRate3;
+    @JsonProperty("cash_discount_rate3") private final String cashDiscountRate3;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private ReceivableDocReadResponseDataReceivableDocInstal(JsonNode node) {
         super(node);
-        seq = value("seq");
-        instalmentName = value("instalment_name");
-        instalmentRate = value("instalment_rate");
-        accumulativeSettlementTransCurrAmount = value("accumulative_settlement_trans_curr_amount");
-        accumulativeNotSettlementTransCurrAmount = value("accumulative_not_settlement_trans_curr_amount");
-        thisTimeSettlementLocalCurrAmount = value("this_time_settlement_local_curr_amount");
-        thisTimeSettlementTransCurrAmount = value("this_time_settlement_trans_curr_amount");
-        baseDate = value("base_date");
-        baseDateSource = value("base_date_source");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        cashingDate = value("cashing_date");
-        paymentDate = value("payment_date");
-        cashDiscountDueDate1 = value("cash_discount_due_date1");
-        cashDiscountDueDate2 = value("cash_discount_due_date2");
-        cashDiscountDueDate3 = value("cash_discount_due_date3");
-        cashDiscountMode = value("cash_discount_mode");
-        cashDiscountRate1 = value("cash_discount_rate1");
-        cashDiscountRate2 = value("cash_discount_rate2");
-        cashDiscountRate3 = value("cash_discount_rate3");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        seq = text("seq");
+        instalmentName = text("instalment_name");
+        instalmentRate = text("instalment_rate");
+        accumulativeSettlementTransCurrAmount = text("accumulative_settlement_trans_curr_amount");
+        accumulativeNotSettlementTransCurrAmount = text("accumulative_not_settlement_trans_curr_amount");
+        thisTimeSettlementLocalCurrAmount = text("this_time_settlement_local_curr_amount");
+        thisTimeSettlementTransCurrAmount = text("this_time_settlement_trans_curr_amount");
+        baseDate = text("base_date");
+        baseDateSource = text("base_date_source");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionName = text("payment_condition_name");
+        cashingDate = text("cashing_date");
+        paymentDate = text("payment_date");
+        cashDiscountDueDate1 = text("cash_discount_due_date1");
+        cashDiscountDueDate2 = text("cash_discount_due_date2");
+        cashDiscountDueDate3 = text("cash_discount_due_date3");
+        cashDiscountMode = text("cash_discount_mode");
+        cashDiscountRate1 = text("cash_discount_rate1");
+        cashDiscountRate2 = text("cash_discount_rate2");
+        cashDiscountRate3 = text("cash_discount_rate3");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -124,108 +124,108 @@ public final class ReceivableDocReadResponseDataReceivableDocInstal extends E10O
     public static ReceivableDocReadResponseDataReceivableDocInstal from(JsonNode node) { return new ReceivableDocReadResponseDataReceivableDocInstal(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取分期名称（instalment_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentName() { return instalmentName.deepCopy(); }
+    public String getInstalmentName() { return instalmentName; }
 
     /** 读取分期比率（instalment_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentRate() { return instalmentRate.deepCopy(); }
+    public String getInstalmentRate() { return instalmentRate; }
 
     /** 读取累计已结算金额(原币)（accumulative_settlement_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccumulativeSettlementTransCurrAmount() { return accumulativeSettlementTransCurrAmount.deepCopy(); }
+    public String getAccumulativeSettlementTransCurrAmount() { return accumulativeSettlementTransCurrAmount; }
 
     /** 读取累计未结算金额(原币)（accumulative_not_settlement_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccumulativeNotSettlementTransCurrAmount() { return accumulativeNotSettlementTransCurrAmount.deepCopy(); }
+    public String getAccumulativeNotSettlementTransCurrAmount() { return accumulativeNotSettlementTransCurrAmount; }
 
     /** 读取本次结算金额(本币)（this_time_settlement_local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getThisTimeSettlementLocalCurrAmount() { return thisTimeSettlementLocalCurrAmount.deepCopy(); }
+    public String getThisTimeSettlementLocalCurrAmount() { return thisTimeSettlementLocalCurrAmount; }
 
     /** 读取本次结算金额(原币)（this_time_settlement_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getThisTimeSettlementTransCurrAmount() { return thisTimeSettlementTransCurrAmount.deepCopy(); }
+    public String getThisTimeSettlementTransCurrAmount() { return thisTimeSettlementTransCurrAmount; }
 
     /** 读取基准日（base_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBaseDate() { return baseDate.deepCopy(); }
+    public String getBaseDate() { return baseDate; }
 
     /** 读取基准日来源（base_date_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBaseDateSource() { return baseDateSource.deepCopy(); }
+    public String getBaseDateSource() { return baseDateSource; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取兑现日（cashing_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashingDate() { return cashingDate.deepCopy(); }
+    public String getCashingDate() { return cashingDate; }
 
     /** 读取付款日（payment_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentDate() { return paymentDate.deepCopy(); }
+    public String getPaymentDate() { return paymentDate; }
 
     /** 读取现金折扣到期日1（cash_discount_due_date1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate1() { return cashDiscountDueDate1.deepCopy(); }
+    public String getCashDiscountDueDate1() { return cashDiscountDueDate1; }
 
     /** 读取现金折扣到期日2（cash_discount_due_date2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate2() { return cashDiscountDueDate2.deepCopy(); }
+    public String getCashDiscountDueDate2() { return cashDiscountDueDate2; }
 
     /** 读取现金折扣到期日3（cash_discount_due_date3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountDueDate3() { return cashDiscountDueDate3.deepCopy(); }
+    public String getCashDiscountDueDate3() { return cashDiscountDueDate3; }
 
     /** 读取现金折扣方式（cash_discount_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountMode() { return cashDiscountMode.deepCopy(); }
+    public String getCashDiscountMode() { return cashDiscountMode; }
 
     /** 读取现金折扣率1（cash_discount_rate1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountRate1() { return cashDiscountRate1.deepCopy(); }
+    public String getCashDiscountRate1() { return cashDiscountRate1; }
 
     /** 读取现金折扣率2（cash_discount_rate2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountRate2() { return cashDiscountRate2.deepCopy(); }
+    public String getCashDiscountRate2() { return cashDiscountRate2; }
 
     /** 读取现金折扣率3（cash_discount_rate3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscountRate3() { return cashDiscountRate3.deepCopy(); }
+    public String getCashDiscountRate3() { return cashDiscountRate3; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

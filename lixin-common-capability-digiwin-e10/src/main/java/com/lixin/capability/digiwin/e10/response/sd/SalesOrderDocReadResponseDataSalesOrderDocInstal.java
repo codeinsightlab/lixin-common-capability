@@ -14,9 +14,9 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 分期类型；外部字段instalment_type。 */
-    @JsonProperty("instalment_type") private final JsonNode instalmentType;
+    @JsonProperty("instalment_type") private final String instalmentType;
     /** 分期名称；外部字段instalment_stage_name。 */
-    @JsonProperty("instalment_stage_name") private final JsonNode instalmentStageName;
+    @JsonProperty("instalment_stage_name") private final String instalmentStageName;
     /** 分期比率；外部字段instalment_rate。 */
     @JsonProperty("instalment_rate") private final BigDecimal instalmentRate;
     /** 原币分期金额；外部字段instalment_trans_curr_amount。 */
@@ -56,13 +56,13 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 税种.税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 备注意见；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -76,17 +76,17 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -95,8 +95,8 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     private SalesOrderDocReadResponseDataSalesOrderDocInstal(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        instalmentType = value("instalment_type");
-        instalmentStageName = value("instalment_stage_name");
+        instalmentType = text("instalment_type");
+        instalmentStageName = text("instalment_stage_name");
         instalmentRate = exchangeDecimal("instalment_rate");
         instalmentTransCurrAmount = exchangeDecimal("instalment_trans_curr_amount");
         executeDate = text("execute_date");
@@ -116,22 +116,22 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
         cashDiscountDueDate3 = text("cash_discount_due_date3");
         taxIncluded = exchangeBool("tax_included");
         taxRate = exchangeDecimal("tax_rate");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        taxNo = value("tax_no");
-        remark = value("remark");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionName = text("payment_condition_name");
+        taxNo = text("tax_no");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -144,10 +144,10 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     public BigInteger getSeq() { return seq; }
 
     /** 读取分期类型（instalment_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentType() { return instalmentType.deepCopy(); }
+    public String getInstalmentType() { return instalmentType; }
 
     /** 读取分期名称（instalment_stage_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentStageName() { return instalmentStageName.deepCopy(); }
+    public String getInstalmentStageName() { return instalmentStageName; }
 
     /** 读取分期比率（instalment_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInstalmentRate() { return instalmentRate; }
@@ -207,16 +207,16 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     public BigDecimal getTaxRate() { return taxRate; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取税种.税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取备注意见（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -237,22 +237,22 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocInstal extends E10O
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

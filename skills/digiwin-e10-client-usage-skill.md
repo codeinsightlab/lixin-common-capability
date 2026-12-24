@@ -57,7 +57,7 @@ python3 scripts/find-e10.py OAPI_MO_MO -o Read --fields
 2. 唯一命中后加 `--fields`。index.parameters 给出顶层 Alias 和原始默认值，java 给出源码位置、签名和调用路径。Query 的 queryFields 列出 Java 属性，hiddenQueryFields 仅供核对隐藏列，不能据此生成 getter 调用。交换看 exchange.projectId、request、response 及每个 path 的 fields、child、unbound。仅列已有模型。三项审核的默认项目为 Confirm_0001，创建为 Create_0001。类型化交换自动发送默认项目。
 3. 核对 [分组索引](../docs/contracts/digiwin-e10/index.json) 和原始 ZIP 的目标 DCXML。例如 `python3 scripts/import-e10-integration-objects.py --type OAPI_IM_TRANSACTION_DOC --show exchange --operation Create`。未展开的 contractPath 不代表没有契约。对照第 7 节的已知缺口，禁止填造字段。历史样本只补充实际表示。
 4. 分别记录官方定义、Java 入口、本地回环、目标 ERP 实测。前三级不能推断目标租户已开放、身份有权限或审核成功。回环 1022 项仅校验本地行为。无新授权不调用目标 ERP。
-5. 客户端用匹配版本的独立 JAR，按 endpoint 和身份复用 Client。制造质检结果 Read 的复合键绑定待实测。以下方法彼此独立，每个调用一次，创建所需完整单头和明细由调用方核实。明细类型是 TransactionDocCreateDetail，使用 setStockInDetail，对应 stock_in_detail，不能按出库方向自行改名。审核定位使用 DOC_NO，响应 doc_no 由 getDocNo() 读取。三项审核传 String 单号。返回的 doc_no 也是 String，保留前导零。
+5. 客户端用匹配版本的独立 JAR，按 endpoint 和身份复用 Client。制造质检结果 Read 的复合键绑定待实测。以下方法彼此独立，每个调用一次，创建所需完整单头和明细由调用方核实。明细类型是 TransactionDocCreateDetail，使用 setStockInDetail，对应 stock_in_detail，不能按出库方向自行改名。这三项审核定位按定义发送 doc_no，响应 doc_no 由 getDocNo() 读取。三项审核传 String 单号。返回的 doc_no 也是 String，保留前导零。
 
 ```java
 import com.fasterxml.jackson.databind.JsonNode;
@@ -110,10 +110,10 @@ public final class E10WarehouseCalls {
     }
 
     public static List<MfgQcResultReadResponseData> inspect(E10GatewayRegistry registry,
-            JsonNode parentDocNo, java.math.BigInteger sequenceNumber) {
+            String parentDocNo, java.math.BigInteger sequenceNumber) {
         MfgQcResultReadRequest req = new MfgQcResultReadRequest();
-        req.setSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo(parentDocNo);
-        req.setSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber(sequenceNumber);
+        req.setStockInNo(parentDocNo);
+        req.setSeq(sequenceNumber);
         return registry.get(MfgQcResultGateway.class).read(req).getRecords();
     }
 
@@ -180,7 +180,7 @@ public final class E10UsageExample {
 - 原始查询结果可用 `E10QueryResult.mapRows(mapper)` 逐行映射为只读列表。每次传入单行副本，返回 null 或抛 IllegalArgumentException 时按 PROTOCOL 报错，保留响应和从 0 开始的行索引。该方法不发起 HTTP，也不改变执行状态。
 - 默认 Query 行模型只排除 DCXML 明确标记 `Visible=False` 的列。省略 Visible 的列仍生成属性。此规则不影响 Read、Create 等交换模型，也不改变请求或服务器返回的列。
 - **迁移** 旧隐藏列 getter 已移除，调用方需重新编译。以工单为例，`MoQueryRow` 现有 70 个属性。若需要检查隐藏列，先取一次 `JsonNode source = row.getSource();`，再用 `source.get("warehouse_no")` 等原始 Alias 读取。缺失时返回 Java null，显式 null 返回 NullNode。原始行及 JSON 回写保留实际返回的隐藏字段。
-- 工单 QPD_001 在本次 dev 样本里仅首页有 `cnt`。翻页前保存有效总数，后续 `getCnt().isMissingNode()` 不表示零。行上的 JsonNode getter 对缺失返回 MissingNode，对显式 null 返回 NullNode。原始行 `getSource().get(alias)` 对缺失返回 Java null。见[真实只读结果和字段表](../docs/reviews/e10-api-round4.md)。
+- 工单 QPD_001 在本次 dev 样本里仅首页有 `cnt`。翻页前保存有效总数，后续 `getCnt().isMissingNode()` 不表示零。标量 getter 对缺失和显式 null 均返回 Java null。原始行 `getSource().get(alias)` 对缺失返回 Java null。见[真实只读结果和字段表](../docs/reviews/e10-api-round4.md)。
 - 按页处理并释放对整页结果的引用。Gateway 成功结果保留业务行和额外字段，`getCnt()` 只复制总数节点。按服务响应大小限制页长和并发，响应字节上限不能直接作为堆内存上限。
 - `getRows()` 是只读列表，合法空查询得到空列表。`getCnt()` 返回原始 JsonNode：缺失为 MissingNode，JSON null 为 NullNode，不补 0，不保证所有服务均返回相同数值类型。
 - 示例只查询第一页。SDK 不自动翻页，不定义过滤操作符；按对应服务证据构造 conditions/orders，禁止猜测条件结构。
@@ -244,10 +244,12 @@ public final class E10SkillInputExample {
 
 - 单条传 Request，批量传同类型 List。空列表发送 []，null 请求或 null 项触发 INVALID_REQUEST / NOT_SENT。Gateway 调用时取快照，期间不要修改请求、列表或明细。部分成功从 E10Exception.getResponse() 逐项核对，不整批重试。
 - 先读 `find-e10.py --fields` 中与调用方向和明细路径对应的 kind、typeSource。Query.DataType 为查询列类型，Query.Path 是同对象内部路径关联，Metadata 和 Datatable 来自实体与临时表定义，DOC_NO 是根单号映射，KTG.Create 来自已核对的创建代码。Query.sample 仅表示查询有样本。不要把任何关联推导当作目标 ERP 写入验收。
-- String、BigDecimal、BigInteger 属性直接用 Java 值。日期时间保留 String。工单 Create 的 stock_in_application 和 is_emergency 使用 String。未确认写入格式的标记、缺少依据或冲突的字段保留 JsonNode。禁止按字段名猜类型或把复合定位器简化为单号。
+- String、BigDecimal、BigInteger 属性直接用 Java 值。日期时间保留 String。工单 Create 的 stock_in_application 和 is_emergency 使用 String。禁止按字段名猜类型或把复合定位器简化为单号。
+- 生成器离线运行。Query、Request、Response 中类型未确定的普通标量默认使用 String，清单标记为 `default.String`。仅确认逻辑布尔类型、尚未核实写入格式的请求字段也按字符串发送，标记含 `unconfirmed-wire`。这是 SDK 本地约定，不能据此推断 ERP 默认类型或布尔值拼写。明确冲突及未建模的动态结构保留 JsonNode。
+- 迁移时将原 JsonNode 标量参数改为 String 并重新编译。保留空串和前导零，Java null 省略。显式 JSON null 请用 registry.execute。String 响应字段收到数字、布尔或复杂对象会触发 PROTOCOL，排查时按操作、路径和 Alias 修正生成规则。
 - Query 对数字、布尔严格校验。交换响应支持数值和对应的数字字符串，布尔支持 JSON 布尔和大小写不同的 true/false 字符串。整数不截断小数。错误类型触发 PROTOCOL。标量缺失与显式 null 均为 Java null，getSource()/toJson() 保留原值和 JSON 类型。错误项 data 仍为原始 JSON。
 - 字段白名单不是必填清单，default 不是必须发送标记。不补齐未返回列，不猜业务枚举或服务端默认行为。
-- 用户确认的简单审核/删除单据键为 `DOC_NO`。不得推广到所有服务；复合定位键使用对应操作请求，内部定位属性与真实 data_keys 绑定仍需目标环境确认。请求定位键与响应 doc_no 不能互相替代。
+- `data_keys` 用定位器的 Property 选字段，按对应对象和路径的 DCXML Alias 原样发送。工单 Read 继续调用 `setDocNo`，JSON 键由 `DOC_NO` 改为 `doc_no`。复合键也按 Alias 命名，工单变更用 `setDocNo`、`setChangeVersion`，工单拆分用 `setWoNo`、`setSplitSeq`。调用方需重新编译，手写参数须核对 Alias。工单 Read 的验证结论不能推广到复合键和写入操作。
 
 ## 5. 失败、部分成功与未知结果
 

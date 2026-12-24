@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,11 +11,11 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseArrivalCreateDetail {
     /** 源单来源类型；外部字段source_doc_type。 */
-    @JsonProperty("source_doc_type") private JsonNode sourceDocType;
+    @JsonProperty("source_doc_type") private String sourceDocType;
     /** 读取源单来源类型（source_doc_type）；null表示未提供。 */
-    public JsonNode getSourceDocType() { return sourceDocType == null ? null : sourceDocType.deepCopy(); }
+    public String getSourceDocType() { return sourceDocType; }
     /** 设置源单来源类型（source_doc_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceDocType(JsonNode value) { sourceDocType = value == null ? null : value.deepCopy(); }
+    public void setSourceDocType(String value) { sourceDocType = value; }
 
     /** 源单次序号；外部字段source_doc_sub_seq。 */
     @JsonProperty("source_doc_sub_seq") private BigInteger sourceDocSubSeq;
@@ -33,32 +32,32 @@ public final class PurchaseArrivalCreateDetail {
     public void setSourceDocSeq(BigInteger value) { sourceDocSeq = value; }
 
     /** 源单来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private String sourceDocNo;
     /** 读取源单来源单号（source_doc_no）；null表示未提供。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo == null ? null : sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
     /** 设置源单来源单号（source_doc_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceDocNo(JsonNode value) { sourceDocNo = value == null ? null : value.deepCopy(); }
+    public void setSourceDocNo(String value) { sourceDocNo = value; }
 
     /** 商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private JsonNode itemType;
+    @JsonProperty("item_type") private String itemType;
     /** 读取商品类型（item_type）；null表示未提供。 */
-    public JsonNode getItemType() { return itemType == null ? null : itemType.deepCopy(); }
+    public String getItemType() { return itemType; }
     /** 设置商品类型（item_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemType(JsonNode value) { itemType = value == null ? null : value.deepCopy(); }
+    public void setItemType(String value) { itemType = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private BigDecimal businessQty;
@@ -68,53 +67,53 @@ public final class PurchaseArrivalCreateDetail {
     public void setBusinessQty(BigDecimal value) { businessQty = value; }
 
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private String businessUnitNo;
     /** 读取业务单位编号（business_unit_no）；null表示未提供。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo == null ? null : businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
     /** 设置业务单位编号（business_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBusinessUnitNo(JsonNode value) { businessUnitNo = value == null ? null : value.deepCopy(); }
+    public void setBusinessUnitNo(String value) { businessUnitNo = value; }
 
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 入库仓库编号；外部字段stock_in_warehouse_no。 */
-    @JsonProperty("stock_in_warehouse_no") private JsonNode stockInWarehouseNo;
+    @JsonProperty("stock_in_warehouse_no") private String stockInWarehouseNo;
     /** 读取入库仓库编号（stock_in_warehouse_no）；null表示未提供。 */
-    public JsonNode getStockInWarehouseNo() { return stockInWarehouseNo == null ? null : stockInWarehouseNo.deepCopy(); }
+    public String getStockInWarehouseNo() { return stockInWarehouseNo; }
     /** 设置入库仓库编号（stock_in_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStockInWarehouseNo(JsonNode value) { stockInWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setStockInWarehouseNo(String value) { stockInWarehouseNo = value; }
 
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private String storageSpacesNo;
     /** 读取库位编号（storage_spaces_no）；null表示未提供。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo == null ? null : storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
     /** 设置库位编号（storage_spaces_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStorageSpacesNo(JsonNode value) { storageSpacesNo = value == null ? null : value.deepCopy(); }
+    public void setStorageSpacesNo(String value) { storageSpacesNo = value; }
 
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private JsonNode projectNo;
+    @JsonProperty("project_no") private String projectNo;
     /** 读取项目编号（project_no）；null表示未提供。 */
-    public JsonNode getProjectNo() { return projectNo == null ? null : projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
     /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectNo(JsonNode value) { projectNo = value == null ? null : value.deepCopy(); }
+    public void setProjectNo(String value) { projectNo = value; }
 
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private JsonNode lotNo;
+    @JsonProperty("lot_no") private String lotNo;
     /** 读取批号（lot_no）；null表示未提供。 */
-    public JsonNode getLotNo() { return lotNo == null ? null : lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
     /** 设置批号（lot_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLotNo(JsonNode value) { lotNo = value == null ? null : value.deepCopy(); }
+    public void setLotNo(String value) { lotNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 折扣后单价；外部字段after_discount_price。 */
     @JsonProperty("after_discount_price") private BigDecimal afterDiscountPrice;

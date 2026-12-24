@@ -7,26 +7,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM_WAREHOUSE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM_WAREHOUSE Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
+    @JsonProperty("warehouse_name") private final String warehouseName;
     /** 最近入库库位编号；外部字段lately_stock_in_storage_spaces_no。 */
-    @JsonProperty("lately_stock_in_storage_spaces_no") private final JsonNode latelyStockInStorageSpacesNo;
+    @JsonProperty("lately_stock_in_storage_spaces_no") private final String latelyStockInStorageSpacesNo;
     /** 最近入库库位名称；外部字段lately_stock_in_storage_spaces_name。 */
-    @JsonProperty("lately_stock_in_storage_spaces_name") private final JsonNode latelyStockInStorageSpacesName;
+    @JsonProperty("lately_stock_in_storage_spaces_name") private final String latelyStockInStorageSpacesName;
     /** 经济批量；外部字段economy_batch_qty。 */
     @JsonProperty("economy_batch_qty") private final BigDecimal economyBatchQty;
     /** 库存数量；外部字段inventory_qty。 */
@@ -48,84 +48,84 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     /** 标准周转次数；外部字段standard_turnover_rate。 */
     @JsonProperty("standard_turnover_rate") private final BigDecimal standardTurnoverRate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 最高存量；外部字段highest_inventory_qty。 */
     @JsonProperty("highest_inventory_qty") private final BigDecimal highestInventoryQty;
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 库存数量单位名称；外部字段inventory_qty_unit_name。 */
-    @JsonProperty("inventory_qty_unit_name") private final JsonNode inventoryQtyUnitName;
+    @JsonProperty("inventory_qty_unit_name") private final String inventoryQtyUnitName;
     /** 库存数量单位编号；外部字段inventory_qty_unit_no。 */
-    @JsonProperty("inventory_qty_unit_no") private final JsonNode inventoryQtyUnitNo;
+    @JsonProperty("inventory_qty_unit_no") private final String inventoryQtyUnitNo;
     /** 第二数量单位编号；外部字段second_qty_unit_no。 */
-    @JsonProperty("second_qty_unit_no") private final JsonNode secondQtyUnitNo;
+    @JsonProperty("second_qty_unit_no") private final String secondQtyUnitNo;
     /** 第二数量单位名称；外部字段second_qty_unit_name。 */
-    @JsonProperty("second_qty_unit_name") private final JsonNode secondQtyUnitName;
+    @JsonProperty("second_qty_unit_name") private final String secondQtyUnitName;
     /** 标准存货量单位编号；外部字段standard_inventory_qty_unit_no。 */
-    @JsonProperty("standard_inventory_qty_unit_no") private final JsonNode standardInventoryQtyUnitNo;
+    @JsonProperty("standard_inventory_qty_unit_no") private final String standardInventoryQtyUnitNo;
     /** 标准存货量单位名称；外部字段standard_inventory_qty_unit_name。 */
-    @JsonProperty("standard_inventory_qty_unit_name") private final JsonNode standardInventoryQtyUnitName;
+    @JsonProperty("standard_inventory_qty_unit_name") private final String standardInventoryQtyUnitName;
     /** 最高存量单位编号；外部字段highest_inventory_qty_unit_no。 */
-    @JsonProperty("highest_inventory_qty_unit_no") private final JsonNode highestInventoryQtyUnitNo;
+    @JsonProperty("highest_inventory_qty_unit_no") private final String highestInventoryQtyUnitNo;
     /** 最高存量单位名称；外部字段highest_inventory_qty_unit_name。 */
-    @JsonProperty("highest_inventory_qty_unit_name") private final JsonNode highestInventoryQtyUnitName;
+    @JsonProperty("highest_inventory_qty_unit_name") private final String highestInventoryQtyUnitName;
     /** 安全存量单位编号；外部字段safety_inventory_qty_unit_no。 */
-    @JsonProperty("safety_inventory_qty_unit_no") private final JsonNode safetyInventoryQtyUnitNo;
+    @JsonProperty("safety_inventory_qty_unit_no") private final String safetyInventoryQtyUnitNo;
     /** 安全存量单位名称；外部字段safety_inventory_qty_unit_name。 */
-    @JsonProperty("safety_inventory_qty_unit_name") private final JsonNode safetyInventoryQtyUnitName;
+    @JsonProperty("safety_inventory_qty_unit_name") private final String safetyInventoryQtyUnitName;
     /** 补货点单位编号；外部字段replenish_point_unit_no。 */
-    @JsonProperty("replenish_point_unit_no") private final JsonNode replenishPointUnitNo;
+    @JsonProperty("replenish_point_unit_no") private final String replenishPointUnitNo;
     /** 补货点单位名称；外部字段replenish_point_unit_name。 */
-    @JsonProperty("replenish_point_unit_name") private final JsonNode replenishPointUnitName;
+    @JsonProperty("replenish_point_unit_name") private final String replenishPointUnitName;
     /** 经济批量单位编号；外部字段economy_batch_qty_unit_no。 */
-    @JsonProperty("economy_batch_qty_unit_no") private final JsonNode economyBatchQtyUnitNo;
+    @JsonProperty("economy_batch_qty_unit_no") private final String economyBatchQtyUnitNo;
     /** 经济批量单位名称；外部字段economy_batch_qty_unit_name。 */
-    @JsonProperty("economy_batch_qty_unit_name") private final JsonNode economyBatchQtyUnitName;
+    @JsonProperty("economy_batch_qty_unit_name") private final String economyBatchQtyUnitName;
 
     private ItemWarehouseQueryRow(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemFeatureNo = value("item_feature_no");
-        itemSpec = value("item_spec");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        latelyStockInStorageSpacesNo = value("lately_stock_in_storage_spaces_no");
-        latelyStockInStorageSpacesName = value("lately_stock_in_storage_spaces_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemFeatureNo = text("item_feature_no");
+        itemSpec = text("item_spec");
+        warehouseNo = text("warehouse_no");
+        warehouseName = text("warehouse_name");
+        latelyStockInStorageSpacesNo = text("lately_stock_in_storage_spaces_no");
+        latelyStockInStorageSpacesName = text("lately_stock_in_storage_spaces_name");
         economyBatchQty = decimal("economy_batch_qty");
         inventoryQty = decimal("inventory_qty");
         lastStockOutDate = text("last_stock_out_date");
@@ -136,40 +136,40 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
         secondQty = decimal("second_qty");
         standardInventoryQty = decimal("standard_inventory_qty");
         standardTurnoverRate = decimal("standard_turnover_rate");
-        remark = value("remark");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        itemFeatureSpec = value("item_feature_spec");
+        remark = text("remark");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        itemFeatureSpec = text("item_feature_spec");
         highestInventoryQty = decimal("highest_inventory_qty");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        inventoryQtyUnitName = value("inventory_qty_unit_name");
-        inventoryQtyUnitNo = value("inventory_qty_unit_no");
-        secondQtyUnitNo = value("second_qty_unit_no");
-        secondQtyUnitName = value("second_qty_unit_name");
-        standardInventoryQtyUnitNo = value("standard_inventory_qty_unit_no");
-        standardInventoryQtyUnitName = value("standard_inventory_qty_unit_name");
-        highestInventoryQtyUnitNo = value("highest_inventory_qty_unit_no");
-        highestInventoryQtyUnitName = value("highest_inventory_qty_unit_name");
-        safetyInventoryQtyUnitNo = value("safety_inventory_qty_unit_no");
-        safetyInventoryQtyUnitName = value("safety_inventory_qty_unit_name");
-        replenishPointUnitNo = value("replenish_point_unit_no");
-        replenishPointUnitName = value("replenish_point_unit_name");
-        economyBatchQtyUnitNo = value("economy_batch_qty_unit_no");
-        economyBatchQtyUnitName = value("economy_batch_qty_unit_name");
+        inventoryQtyUnitName = text("inventory_qty_unit_name");
+        inventoryQtyUnitNo = text("inventory_qty_unit_no");
+        secondQtyUnitNo = text("second_qty_unit_no");
+        secondQtyUnitName = text("second_qty_unit_name");
+        standardInventoryQtyUnitNo = text("standard_inventory_qty_unit_no");
+        standardInventoryQtyUnitName = text("standard_inventory_qty_unit_name");
+        highestInventoryQtyUnitNo = text("highest_inventory_qty_unit_no");
+        highestInventoryQtyUnitName = text("highest_inventory_qty_unit_name");
+        safetyInventoryQtyUnitNo = text("safety_inventory_qty_unit_no");
+        safetyInventoryQtyUnitName = text("safety_inventory_qty_unit_name");
+        replenishPointUnitNo = text("replenish_point_unit_no");
+        replenishPointUnitName = text("replenish_point_unit_name");
+        economyBatchQtyUnitNo = text("economy_batch_qty_unit_no");
+        economyBatchQtyUnitName = text("economy_batch_qty_unit_name");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -177,28 +177,28 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public static ItemWarehouseQueryRow from(JsonNode node) { return new ItemWarehouseQueryRow(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
+    public String getWarehouseName() { return warehouseName; }
 
     /** 读取最近入库库位编号（lately_stock_in_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLatelyStockInStorageSpacesNo() { return latelyStockInStorageSpacesNo.deepCopy(); }
+    public String getLatelyStockInStorageSpacesNo() { return latelyStockInStorageSpacesNo; }
 
     /** 读取最近入库库位名称（lately_stock_in_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLatelyStockInStorageSpacesName() { return latelyStockInStorageSpacesName.deepCopy(); }
+    public String getLatelyStockInStorageSpacesName() { return latelyStockInStorageSpacesName; }
 
     /** 读取经济批量（economy_batch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getEconomyBatchQty() { return economyBatchQty; }
@@ -231,105 +231,105 @@ public final class ItemWarehouseQueryRow extends E10ObservedRecord {
     public BigDecimal getStandardTurnoverRate() { return standardTurnoverRate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取最高存量（highest_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getHighestInventoryQty() { return highestInventoryQty; }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取库存数量单位名称（inventory_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryQtyUnitName() { return inventoryQtyUnitName.deepCopy(); }
+    public String getInventoryQtyUnitName() { return inventoryQtyUnitName; }
 
     /** 读取库存数量单位编号（inventory_qty_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryQtyUnitNo() { return inventoryQtyUnitNo.deepCopy(); }
+    public String getInventoryQtyUnitNo() { return inventoryQtyUnitNo; }
 
     /** 读取第二数量单位编号（second_qty_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondQtyUnitNo() { return secondQtyUnitNo.deepCopy(); }
+    public String getSecondQtyUnitNo() { return secondQtyUnitNo; }
 
     /** 读取第二数量单位名称（second_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondQtyUnitName() { return secondQtyUnitName.deepCopy(); }
+    public String getSecondQtyUnitName() { return secondQtyUnitName; }
 
     /** 读取标准存货量单位编号（standard_inventory_qty_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardInventoryQtyUnitNo() { return standardInventoryQtyUnitNo.deepCopy(); }
+    public String getStandardInventoryQtyUnitNo() { return standardInventoryQtyUnitNo; }
 
     /** 读取标准存货量单位名称（standard_inventory_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardInventoryQtyUnitName() { return standardInventoryQtyUnitName.deepCopy(); }
+    public String getStandardInventoryQtyUnitName() { return standardInventoryQtyUnitName; }
 
     /** 读取最高存量单位编号（highest_inventory_qty_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHighestInventoryQtyUnitNo() { return highestInventoryQtyUnitNo.deepCopy(); }
+    public String getHighestInventoryQtyUnitNo() { return highestInventoryQtyUnitNo; }
 
     /** 读取最高存量单位名称（highest_inventory_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHighestInventoryQtyUnitName() { return highestInventoryQtyUnitName.deepCopy(); }
+    public String getHighestInventoryQtyUnitName() { return highestInventoryQtyUnitName; }
 
     /** 读取安全存量单位编号（safety_inventory_qty_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSafetyInventoryQtyUnitNo() { return safetyInventoryQtyUnitNo.deepCopy(); }
+    public String getSafetyInventoryQtyUnitNo() { return safetyInventoryQtyUnitNo; }
 
     /** 读取安全存量单位名称（safety_inventory_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSafetyInventoryQtyUnitName() { return safetyInventoryQtyUnitName.deepCopy(); }
+    public String getSafetyInventoryQtyUnitName() { return safetyInventoryQtyUnitName; }
 
     /** 读取补货点单位编号（replenish_point_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReplenishPointUnitNo() { return replenishPointUnitNo.deepCopy(); }
+    public String getReplenishPointUnitNo() { return replenishPointUnitNo; }
 
     /** 读取补货点单位名称（replenish_point_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReplenishPointUnitName() { return replenishPointUnitName.deepCopy(); }
+    public String getReplenishPointUnitName() { return replenishPointUnitName; }
 
     /** 读取经济批量单位编号（economy_batch_qty_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEconomyBatchQtyUnitNo() { return economyBatchQtyUnitNo.deepCopy(); }
+    public String getEconomyBatchQtyUnitNo() { return economyBatchQtyUnitNo; }
 
     /** 读取经济批量单位名称（economy_batch_qty_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEconomyBatchQtyUnitName() { return economyBatchQtyUnitName.deepCopy(); }
+    public String getEconomyBatchQtyUnitName() { return economyBatchQtyUnitName; }
 
 }

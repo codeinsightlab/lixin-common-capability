@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -54,18 +53,18 @@ public final class MoCreateRequestMoDemand {
     public void setProdItemNo(String value) { prodItemNo = value; }
 
     /** 供给特征码；外部字段prod_item_feature_no。 */
-    @JsonProperty("prod_item_feature_no") private JsonNode prodItemFeatureNo;
+    @JsonProperty("prod_item_feature_no") private String prodItemFeatureNo;
     /** 读取供给特征码（prod_item_feature_no）；null表示未提供。 */
-    public JsonNode getProdItemFeatureNo() { return prodItemFeatureNo == null ? null : prodItemFeatureNo.deepCopy(); }
+    public String getProdItemFeatureNo() { return prodItemFeatureNo; }
     /** 设置供给特征码（prod_item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProdItemFeatureNo(JsonNode value) { prodItemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setProdItemFeatureNo(String value) { prodItemFeatureNo = value; }
 
     /** 供需关连锁定；外部字段is_lock。 */
-    @JsonProperty("is_lock") private JsonNode isLock;
+    @JsonProperty("is_lock") private String isLock;
     /** 读取供需关连锁定（is_lock）；null表示未提供。 */
-    public JsonNode getIsLock() { return isLock == null ? null : isLock.deepCopy(); }
+    public String getIsLock() { return isLock; }
     /** 设置供需关连锁定（is_lock）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsLock(JsonNode value) { isLock = value == null ? null : value.deepCopy(); }
+    public void setIsLock(String value) { isLock = value; }
 
     /** 备注意见；外部字段remark。 */
     @JsonProperty("remark") private String remark;

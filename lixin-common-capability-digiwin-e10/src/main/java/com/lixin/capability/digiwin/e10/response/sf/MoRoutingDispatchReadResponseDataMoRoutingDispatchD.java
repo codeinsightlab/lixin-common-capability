@@ -12,23 +12,23 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingDispatchReadResponseDataMoRoutingDispatchD extends E10ObservedRecord {
     /** 状态；外部字段status。 */
-    @JsonProperty("status") private final JsonNode status;
+    @JsonProperty("status") private final String status;
     /** 派工数量；外部字段dispatch_qty。 */
     @JsonProperty("dispatch_qty") private final BigDecimal dispatchQty;
     /** 类型；外部字段machine_type。 */
-    @JsonProperty("machine_type") private final JsonNode machineType;
+    @JsonProperty("machine_type") private final String machineType;
     /** 机器编号；外部字段machine_no。 */
-    @JsonProperty("machine_no") private final JsonNode machineNo;
+    @JsonProperty("machine_no") private final String machineNo;
     /** 机器名称；外部字段machine_name。 */
-    @JsonProperty("machine_name") private final JsonNode machineName;
+    @JsonProperty("machine_name") private final String machineName;
     /** 班组编号；外部字段team_no。 */
-    @JsonProperty("team_no") private final JsonNode teamNo;
+    @JsonProperty("team_no") private final String teamNo;
     /** 班组名称；外部字段team_name。 */
-    @JsonProperty("team_name") private final JsonNode teamName;
+    @JsonProperty("team_name") private final String teamName;
     /** 人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
     /** 人员姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
+    @JsonProperty("employee_name") private final String employeeName;
     /** 派工机时；外部字段dispatch_machine_hours。 */
     @JsonProperty("dispatch_machine_hours") private final BigInteger dispatchMachineHours;
     /** 派工人时；外部字段dispatch_labor_hours。 */
@@ -38,84 +38,84 @@ public final class MoRoutingDispatchReadResponseDataMoRoutingDispatchD extends E
     /** 计划完工；外部字段plan_complete_date。 */
     @JsonProperty("plan_complete_date") private final String planCompleteDate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 已报工数量；外部字段completed_qty。 */
-    @JsonProperty("completed_qty") private final JsonNode completedQty;
+    @JsonProperty("completed_qty") private final String completedQty;
     /** 已报工机时；外部字段completed_machine_hours。 */
-    @JsonProperty("completed_machine_hours") private final JsonNode completedMachineHours;
+    @JsonProperty("completed_machine_hours") private final String completedMachineHours;
     /** 已报工人时；外部字段completed_man_hours。 */
-    @JsonProperty("completed_man_hours") private final JsonNode completedManHours;
+    @JsonProperty("completed_man_hours") private final String completedManHours;
     /** 实际完工；外部字段actual_complete_date。 */
     @JsonProperty("actual_complete_date") private final String actualCompleteDate;
     /** 实际开工；外部字段actual_start_date。 */
     @JsonProperty("actual_start_date") private final String actualStartDate;
     /** 结束码；外部字段end_code。 */
-    @JsonProperty("end_code") private final JsonNode endCode;
+    @JsonProperty("end_code") private final String endCode;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private MoRoutingDispatchReadResponseDataMoRoutingDispatchD(JsonNode node) {
         super(node);
-        status = value("status");
+        status = text("status");
         dispatchQty = exchangeDecimal("dispatch_qty");
-        machineType = value("machine_type");
-        machineNo = value("machine_no");
-        machineName = value("machine_name");
-        teamNo = value("team_no");
-        teamName = value("team_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
+        machineType = text("machine_type");
+        machineNo = text("machine_no");
+        machineName = text("machine_name");
+        teamNo = text("team_no");
+        teamName = text("team_name");
+        employeeNo = text("employee_no");
+        employeeName = text("employee_name");
         dispatchMachineHours = exchangeInteger("dispatch_machine_hours");
         dispatchLaborHours = exchangeInteger("dispatch_labor_hours");
         planStartDate = text("plan_start_date");
         planCompleteDate = text("plan_complete_date");
-        remark = value("remark");
-        completedQty = value("completed_qty");
-        completedMachineHours = value("completed_machine_hours");
-        completedManHours = value("completed_man_hours");
+        remark = text("remark");
+        completedQty = text("completed_qty");
+        completedMachineHours = text("completed_machine_hours");
+        completedManHours = text("completed_man_hours");
         actualCompleteDate = text("actual_complete_date");
         actualStartDate = text("actual_start_date");
-        endCode = value("end_code");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        endCode = text("end_code");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -123,31 +123,31 @@ public final class MoRoutingDispatchReadResponseDataMoRoutingDispatchD extends E
     public static MoRoutingDispatchReadResponseDataMoRoutingDispatchD from(JsonNode node) { return new MoRoutingDispatchReadResponseDataMoRoutingDispatchD(node); }
 
     /** 读取状态（status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStatus() { return status.deepCopy(); }
+    public String getStatus() { return status; }
 
     /** 读取派工数量（dispatch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDispatchQty() { return dispatchQty; }
 
     /** 读取类型（machine_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineType() { return machineType.deepCopy(); }
+    public String getMachineType() { return machineType; }
 
     /** 读取机器编号（machine_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineNo() { return machineNo.deepCopy(); }
+    public String getMachineNo() { return machineNo; }
 
     /** 读取机器名称（machine_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineName() { return machineName.deepCopy(); }
+    public String getMachineName() { return machineName; }
 
     /** 读取班组编号（team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamNo() { return teamNo.deepCopy(); }
+    public String getTeamNo() { return teamNo; }
 
     /** 读取班组名称（team_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamName() { return teamName.deepCopy(); }
+    public String getTeamName() { return teamName; }
 
     /** 读取人员编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
     /** 读取人员姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
 
     /** 读取派工机时（dispatch_machine_hours）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDispatchMachineHours() { return dispatchMachineHours; }
@@ -162,16 +162,16 @@ public final class MoRoutingDispatchReadResponseDataMoRoutingDispatchD extends E
     public String getPlanCompleteDate() { return planCompleteDate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取已报工数量（completed_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompletedQty() { return completedQty.deepCopy(); }
+    public String getCompletedQty() { return completedQty; }
 
     /** 读取已报工机时（completed_machine_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompletedMachineHours() { return completedMachineHours.deepCopy(); }
+    public String getCompletedMachineHours() { return completedMachineHours; }
 
     /** 读取已报工人时（completed_man_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompletedManHours() { return completedManHours.deepCopy(); }
+    public String getCompletedManHours() { return completedManHours; }
 
     /** 读取实际完工（actual_complete_date）；缺失/null和未知字段可由getSource区分。 */
     public String getActualCompleteDate() { return actualCompleteDate; }
@@ -180,48 +180,48 @@ public final class MoRoutingDispatchReadResponseDataMoRoutingDispatchD extends E
     public String getActualStartDate() { return actualStartDate; }
 
     /** 读取结束码（end_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndCode() { return endCode.deepCopy(); }
+    public String getEndCode() { return endCode; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

@@ -21,25 +21,25 @@ public final class IssueReceiptReadResponseData extends E10ObservedRecord {
     /** 单据性质码；外部字段doc_category。 */
     @JsonProperty("doc_category") private final String docCategory;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 组织类型.工厂/储运信息.工厂/储运编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 组织类型.工厂/储运信息.工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 工作中心/供应商.RTK；外部字段property_type。 */
-    @JsonProperty("property_type") private final JsonNode propertyType;
+    @JsonProperty("property_type") private final String propertyType;
     /** 工作中心/供应商.工作中心信息.工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心/供应商.工作中心信息.工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 来源单据.RTK；外部字段source_doc_type。 */
     @JsonProperty("source_doc_type") private final String sourceDocType;
     /** 来源单据.领料申请单.单号；外部字段source_no。 */
-    @JsonProperty("source_no") private final JsonNode sourceNo;
+    @JsonProperty("source_no") private final String sourceNo;
     /** 协同关系.协同关系编号；外部字段teamwork_no。 */
-    @JsonProperty("teamwork_no") private final JsonNode teamworkNo;
+    @JsonProperty("teamwork_no") private final String teamworkNo;
     /** 协同关系.协同关系名称；外部字段teamwork_name。 */
-    @JsonProperty("teamwork_name") private final JsonNode teamworkName;
+    @JsonProperty("teamwork_name") private final String teamworkName;
     /** 领退料日期；外部字段picking_return_date。 */
     @JsonProperty("picking_return_date") private final String pickingReturnDate;
     /** 关联员工.员工编号；外部字段picking_return_employee_no。 */
@@ -79,33 +79,33 @@ public final class IssueReceiptReadResponseData extends E10ObservedRecord {
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 领/退料单单身；外部字段picking_return_detail。 */
     @JsonProperty("picking_return_detail") private final List<IssueReceiptReadResponseDataIssueReceiptD> pickingReturnDetail;
     /** 领/退料工单信息；外部字段picking_return_wo_detail。 */
@@ -118,16 +118,16 @@ public final class IssueReceiptReadResponseData extends E10ObservedRecord {
         docTypeNo = text("doc_type_no");
         docTypeName = text("doc_type_name");
         docCategory = text("doc_category");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        propertyType = value("property_type");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        propertyType = text("property_type");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
         sourceDocType = text("source_doc_type");
-        sourceNo = value("source_no");
-        teamworkNo = value("teamwork_no");
-        teamworkName = value("teamwork_name");
+        sourceNo = text("source_no");
+        teamworkNo = text("teamwork_no");
+        teamworkName = text("teamwork_name");
         pickingReturnDate = text("picking_return_date");
         pickingReturnEmployeeNo = text("picking_return_employee_no");
         pickingReturnEmployeeName = text("picking_return_employee_name");
@@ -147,20 +147,20 @@ public final class IssueReceiptReadResponseData extends E10ObservedRecord {
         modifyUserNo = text("modify_user_no");
         modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         pickingReturnDetail = records("picking_return_detail", IssueReceiptReadResponseDataIssueReceiptD::from);
         pickingReturnWoDetail = records("picking_return_wo_detail", IssueReceiptReadResponseDataIssueReceiptMo::from);
     }
@@ -185,34 +185,34 @@ public final class IssueReceiptReadResponseData extends E10ObservedRecord {
     public String getDocCategory() { return docCategory; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取组织类型.工厂/储运信息.工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取组织类型.工厂/储运信息.工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取工作中心/供应商.RTK（property_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyType() { return propertyType.deepCopy(); }
+    public String getPropertyType() { return propertyType; }
 
     /** 读取工作中心/供应商.工作中心信息.工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心/供应商.工作中心信息.工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取来源单据.RTK（source_doc_type）；缺失/null和未知字段可由getSource区分。 */
     public String getSourceDocType() { return sourceDocType; }
 
     /** 读取来源单据.领料申请单.单号（source_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceNo() { return sourceNo.deepCopy(); }
+    public String getSourceNo() { return sourceNo; }
 
     /** 读取协同关系.协同关系编号（teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamworkNo() { return teamworkNo.deepCopy(); }
+    public String getTeamworkNo() { return teamworkNo; }
 
     /** 读取协同关系.协同关系名称（teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamworkName() { return teamworkName.deepCopy(); }
+    public String getTeamworkName() { return teamworkName; }
 
     /** 读取领退料日期（picking_return_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPickingReturnDate() { return pickingReturnDate; }
@@ -272,46 +272,46 @@ public final class IssueReceiptReadResponseData extends E10ObservedRecord {
     public String getModifyDate() { return modifyDate; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取领/退料单单身（picking_return_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<IssueReceiptReadResponseDataIssueReceiptD> getPickingReturnDetail() { return pickingReturnDetail; }

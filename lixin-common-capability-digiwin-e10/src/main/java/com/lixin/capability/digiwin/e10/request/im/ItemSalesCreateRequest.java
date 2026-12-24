@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,53 +13,53 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemSalesCreateRequest {
     /** 销售计价单位编号；外部字段sales_valuation_unit_no。 */
-    @JsonProperty("sales_valuation_unit_no") private JsonNode salesValuationUnitNo;
+    @JsonProperty("sales_valuation_unit_no") private String salesValuationUnitNo;
     /** 读取销售计价单位编号（sales_valuation_unit_no）；null表示未提供。 */
-    public JsonNode getSalesValuationUnitNo() { return salesValuationUnitNo == null ? null : salesValuationUnitNo.deepCopy(); }
+    public String getSalesValuationUnitNo() { return salesValuationUnitNo; }
     /** 设置销售计价单位编号（sales_valuation_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesValuationUnitNo(JsonNode value) { salesValuationUnitNo = value == null ? null : value.deepCopy(); }
+    public void setSalesValuationUnitNo(String value) { salesValuationUnitNo = value; }
 
     /** 销售单位编号；外部字段sales_unit_no。 */
-    @JsonProperty("sales_unit_no") private JsonNode salesUnitNo;
+    @JsonProperty("sales_unit_no") private String salesUnitNo;
     /** 读取销售单位编号（sales_unit_no）；null表示未提供。 */
-    public JsonNode getSalesUnitNo() { return salesUnitNo == null ? null : salesUnitNo.deepCopy(); }
+    public String getSalesUnitNo() { return salesUnitNo; }
     /** 设置销售单位编号（sales_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesUnitNo(JsonNode value) { salesUnitNo = value == null ? null : value.deepCopy(); }
+    public void setSalesUnitNo(String value) { salesUnitNo = value; }
 
     /** 计价单位和业务单位必须相同；外部字段valuation_unit_business_unit_must_same。 */
-    @JsonProperty("valuation_unit_business_unit_must_same") private JsonNode valuationUnitBusinessUnitMustSame;
+    @JsonProperty("valuation_unit_business_unit_must_same") private String valuationUnitBusinessUnitMustSame;
     /** 读取计价单位和业务单位必须相同（valuation_unit_business_unit_must_same）；null表示未提供。 */
-    public JsonNode getValuationUnitBusinessUnitMustSame() { return valuationUnitBusinessUnitMustSame == null ? null : valuationUnitBusinessUnitMustSame.deepCopy(); }
+    public String getValuationUnitBusinessUnitMustSame() { return valuationUnitBusinessUnitMustSame; }
     /** 设置计价单位和业务单位必须相同（valuation_unit_business_unit_must_same）；不做未获证实的类型转换或默认值填充。 */
-    public void setValuationUnitBusinessUnitMustSame(JsonNode value) { valuationUnitBusinessUnitMustSame = value == null ? null : value.deepCopy(); }
+    public void setValuationUnitBusinessUnitMustSame(String value) { valuationUnitBusinessUnitMustSame = value; }
 
     /** 税分类编号；外部字段tax_classification_no。 */
-    @JsonProperty("tax_classification_no") private JsonNode taxClassificationNo;
+    @JsonProperty("tax_classification_no") private String taxClassificationNo;
     /** 读取税分类编号（tax_classification_no）；null表示未提供。 */
-    public JsonNode getTaxClassificationNo() { return taxClassificationNo == null ? null : taxClassificationNo.deepCopy(); }
+    public String getTaxClassificationNo() { return taxClassificationNo; }
     /** 设置税分类编号（tax_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxClassificationNo(JsonNode value) { taxClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setTaxClassificationNo(String value) { taxClassificationNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 发货工厂编号；外部字段delivery_plant_no。 */
-    @JsonProperty("delivery_plant_no") private JsonNode deliveryPlantNo;
+    @JsonProperty("delivery_plant_no") private String deliveryPlantNo;
     /** 读取发货工厂编号（delivery_plant_no）；null表示未提供。 */
-    public JsonNode getDeliveryPlantNo() { return deliveryPlantNo == null ? null : deliveryPlantNo.deepCopy(); }
+    public String getDeliveryPlantNo() { return deliveryPlantNo; }
     /** 设置发货工厂编号（delivery_plant_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDeliveryPlantNo(JsonNode value) { deliveryPlantNo = value == null ? null : value.deepCopy(); }
+    public void setDeliveryPlantNo(String value) { deliveryPlantNo = value; }
 
     /** 一般商品超交管理；外部字段general_item_over_delivery_control。 */
-    @JsonProperty("general_item_over_delivery_control") private JsonNode generalItemOverDeliveryControl;
+    @JsonProperty("general_item_over_delivery_control") private String generalItemOverDeliveryControl;
     /** 读取一般商品超交管理（general_item_over_delivery_control）；null表示未提供。 */
-    public JsonNode getGeneralItemOverDeliveryControl() { return generalItemOverDeliveryControl == null ? null : generalItemOverDeliveryControl.deepCopy(); }
+    public String getGeneralItemOverDeliveryControl() { return generalItemOverDeliveryControl; }
     /** 设置一般商品超交管理（general_item_over_delivery_control）；不做未获证实的类型转换或默认值填充。 */
-    public void setGeneralItemOverDeliveryControl(JsonNode value) { generalItemOverDeliveryControl = value == null ? null : value.deepCopy(); }
+    public void setGeneralItemOverDeliveryControl(String value) { generalItemOverDeliveryControl = value; }
 
     /** 一般商品超交率；外部字段general_item_over_delivery_rate。 */
     @JsonProperty("general_item_over_delivery_rate") private BigDecimal generalItemOverDeliveryRate;
@@ -70,11 +69,11 @@ public final class ItemSalesCreateRequest {
     public void setGeneralItemOverDeliveryRate(BigDecimal value) { generalItemOverDeliveryRate = value; }
 
     /** 赠备品超交管理；外部字段gift_prepare_item_over_delivery_control。 */
-    @JsonProperty("gift_prepare_item_over_delivery_control") private JsonNode giftPrepareItemOverDeliveryControl;
+    @JsonProperty("gift_prepare_item_over_delivery_control") private String giftPrepareItemOverDeliveryControl;
     /** 读取赠备品超交管理（gift_prepare_item_over_delivery_control）；null表示未提供。 */
-    public JsonNode getGiftPrepareItemOverDeliveryControl() { return giftPrepareItemOverDeliveryControl == null ? null : giftPrepareItemOverDeliveryControl.deepCopy(); }
+    public String getGiftPrepareItemOverDeliveryControl() { return giftPrepareItemOverDeliveryControl; }
     /** 设置赠备品超交管理（gift_prepare_item_over_delivery_control）；不做未获证实的类型转换或默认值填充。 */
-    public void setGiftPrepareItemOverDeliveryControl(JsonNode value) { giftPrepareItemOverDeliveryControl = value == null ? null : value.deepCopy(); }
+    public void setGiftPrepareItemOverDeliveryControl(String value) { giftPrepareItemOverDeliveryControl = value; }
 
     /** 赠备品超交率；外部字段gift_prepare_item_over_delivery_rate。 */
     @JsonProperty("gift_prepare_item_over_delivery_rate") private BigDecimal giftPrepareItemOverDeliveryRate;
@@ -84,11 +83,11 @@ public final class ItemSalesCreateRequest {
     public void setGiftPrepareItemOverDeliveryRate(BigDecimal value) { giftPrepareItemOverDeliveryRate = value; }
 
     /** 允限销管制品；外部字段permissible_limited_sale_of_controlled_products。 */
-    @JsonProperty("permissible_limited_sale_of_controlled_products") private JsonNode permissibleLimitedSaleOfControlledProducts;
+    @JsonProperty("permissible_limited_sale_of_controlled_products") private String permissibleLimitedSaleOfControlledProducts;
     /** 读取允限销管制品（permissible_limited_sale_of_controlled_products）；null表示未提供。 */
-    public JsonNode getPermissibleLimitedSaleOfControlledProducts() { return permissibleLimitedSaleOfControlledProducts == null ? null : permissibleLimitedSaleOfControlledProducts.deepCopy(); }
+    public String getPermissibleLimitedSaleOfControlledProducts() { return permissibleLimitedSaleOfControlledProducts; }
     /** 设置允限销管制品（permissible_limited_sale_of_controlled_products）；不做未获证实的类型转换或默认值填充。 */
-    public void setPermissibleLimitedSaleOfControlledProducts(JsonNode value) { permissibleLimitedSaleOfControlledProducts = value == null ? null : value.deepCopy(); }
+    public void setPermissibleLimitedSaleOfControlledProducts(String value) { permissibleLimitedSaleOfControlledProducts = value; }
 
     /** 品号销售属性值信息；外部字段item_sales_feature_value。 */
     @JsonProperty("item_sales_feature_value") private List<ItemSalesCreateRequestItemSalFeatureValue> itemSalesFeatureValue;

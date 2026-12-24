@@ -11,19 +11,19 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class VoucherCreateResponseData extends E10ObservedRecord {
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 账簿；外部字段ledger。 */
     @JsonProperty("ledger") private final BigInteger ledger;
     /** 凭证号；外部字段voucher_no。 */
-    @JsonProperty("voucher_no") private final JsonNode voucherNo;
+    @JsonProperty("voucher_no") private final String voucherNo;
     /** 会计期间-总号；外部字段accounting_period_total_no。 */
     @JsonProperty("accounting_period_total_no") private final BigInteger accountingPeriodTotalNo;
 
     private VoucherCreateResponseData(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
+        omCompanyId = text("om_company_id");
         ledger = exchangeInteger("ledger");
-        voucherNo = value("voucher_no");
+        voucherNo = text("voucher_no");
         accountingPeriodTotalNo = exchangeInteger("accounting_period_total_no");
     }
 
@@ -32,13 +32,13 @@ public final class VoucherCreateResponseData extends E10ObservedRecord {
     public static VoucherCreateResponseData from(JsonNode node) { return new VoucherCreateResponseData(node); }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取账簿（ledger）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getLedger() { return ledger; }
 
     /** 读取凭证号（voucher_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherNo() { return voucherNo.deepCopy(); }
+    public String getVoucherNo() { return voucherNo; }
 
     /** 读取会计期间-总号（accounting_period_total_no）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAccountingPeriodTotalNo() { return accountingPeriodTotalNo; }

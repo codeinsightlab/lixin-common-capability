@@ -10,20 +10,20 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WorkCenterReadResponseDataWorkCenterD extends E10ObservedRecord {
     /** 机器编号；外部字段machine_no。 */
-    @JsonProperty("machine_no") private final JsonNode machineNo;
+    @JsonProperty("machine_no") private final String machineNo;
     /** 机器名称；外部字段machine_name。 */
-    @JsonProperty("machine_name") private final JsonNode machineName;
+    @JsonProperty("machine_name") private final String machineName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 机器类型；外部字段machine_type。 */
-    @JsonProperty("machine_type") private final JsonNode machineType;
+    @JsonProperty("machine_type") private final String machineType;
 
     private WorkCenterReadResponseDataWorkCenterD(JsonNode node) {
         super(node);
-        machineNo = value("machine_no");
-        machineName = value("machine_name");
-        remark = value("remark");
-        machineType = value("machine_type");
+        machineNo = text("machine_no");
+        machineName = text("machine_name");
+        remark = text("remark");
+        machineType = text("machine_type");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -31,15 +31,15 @@ public final class WorkCenterReadResponseDataWorkCenterD extends E10ObservedReco
     public static WorkCenterReadResponseDataWorkCenterD from(JsonNode node) { return new WorkCenterReadResponseDataWorkCenterD(node); }
 
     /** 读取机器编号（machine_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineNo() { return machineNo.deepCopy(); }
+    public String getMachineNo() { return machineNo; }
 
     /** 读取机器名称（machine_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineName() { return machineName.deepCopy(); }
+    public String getMachineName() { return machineName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取机器类型（machine_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineType() { return machineType.deepCopy(); }
+    public String getMachineType() { return machineType; }
 
 }

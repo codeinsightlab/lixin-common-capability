@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomCreateResponseData extends E10ObservedRecord {
     /** 主件品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
 
     private BomCreateResponseData(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
+        itemNo = text("item_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class BomCreateResponseData extends E10ObservedRecord {
     public static BomCreateResponseData from(JsonNode node) { return new BomCreateResponseData(node); }
 
     /** 读取主件品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
 }

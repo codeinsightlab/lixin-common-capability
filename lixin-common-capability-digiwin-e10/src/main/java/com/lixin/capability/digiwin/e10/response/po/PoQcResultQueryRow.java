@@ -7,22 +7,22 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_PO_QC_RESULT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_PO_QC_RESULT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoQcResultQueryRow extends E10ObservedRecord {
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 到货序号；外部字段purchase_arrival_seq。 */
     @JsonProperty("purchase_arrival_seq") private final BigInteger purchaseArrivalSeq;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 允收业务数量；外部字段accepted_business_qty。 */
@@ -36,21 +36,21 @@ public final class PoQcResultQueryRow extends E10ObservedRecord {
     /** 已退回业务数量；外部字段returned_business_qty。 */
     @JsonProperty("returned_business_qty") private final BigDecimal returnedBusinessQty;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 业务单位；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
+    @JsonProperty("business_unit_name") private final String businessUnitName;
     /** 已检验业务数量；外部字段inspection_business_qty。 */
     @JsonProperty("inspection_business_qty") private final BigDecimal inspectionBusinessQty;
     /** 检验状态；外部字段qc_status。 */
-    @JsonProperty("qc_status") private final JsonNode qcStatus;
+    @JsonProperty("qc_status") private final String qcStatus;
     /** 已判定业务数量；外部字段judged_business_qty。 */
     @JsonProperty("judged_business_qty") private final BigDecimal judgedBusinessQty;
     /** 状态；外部字段status。 */
-    @JsonProperty("status") private final JsonNode status;
+    @JsonProperty("status") private final String status;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 最后修改日期；外部字段last_modify_date。 */
@@ -60,68 +60,68 @@ public final class PoQcResultQueryRow extends E10ObservedRecord {
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 到货单号；外部字段purchase_arrival_doc_no。 */
-    @JsonProperty("purchase_arrival_doc_no") private final JsonNode purchaseArrivalDocNo;
+    @JsonProperty("purchase_arrival_doc_no") private final String purchaseArrivalDocNo;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 单据性质；外部字段doc_property。 */
-    @JsonProperty("doc_property") private final JsonNode docProperty;
+    @JsonProperty("doc_property") private final String docProperty;
 
     private PoQcResultQueryRow(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         purchaseArrivalSeq = integer("purchase_arrival_seq");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
         businessQty = decimal("business_qty");
         acceptedBusinessQty = decimal("accepted_business_qty");
         acceptDeviationBusinessQty = decimal("accept_deviation_business_qty");
         rejectedBusinessQty = decimal("rejected_business_qty");
         scrapBusinessQty = decimal("scrap_business_qty");
         returnedBusinessQty = decimal("returned_business_qty");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        businessUnitName = value("business_unit_name");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        businessUnitName = text("business_unit_name");
         inspectionBusinessQty = decimal("inspection_business_qty");
-        qcStatus = value("qc_status");
+        qcStatus = text("qc_status");
         judgedBusinessQty = decimal("judged_business_qty");
-        status = value("status");
-        approveStatus = value("approve_status");
+        status = text("status");
+        approveStatus = text("approve_status");
         approveDate = text("approve_date");
         lastModifyDate = text("last_modify_date");
         modifyDate = text("modify_date");
         createDate = text("create_date");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
-        purchaseArrivalDocNo = value("purchase_arrival_doc_no");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        docProperty = value("doc_property");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
+        purchaseArrivalDocNo = text("purchase_arrival_doc_no");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        docProperty = text("doc_property");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -129,22 +129,22 @@ public final class PoQcResultQueryRow extends E10ObservedRecord {
     public static PoQcResultQueryRow from(JsonNode node) { return new PoQcResultQueryRow(node); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取到货序号（purchase_arrival_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPurchaseArrivalSeq() { return purchaseArrivalSeq; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBusinessQty() { return businessQty; }
@@ -165,28 +165,28 @@ public final class PoQcResultQueryRow extends E10ObservedRecord {
     public BigDecimal getReturnedBusinessQty() { return returnedBusinessQty; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取业务单位（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
+    public String getBusinessUnitName() { return businessUnitName; }
 
     /** 读取已检验业务数量（inspection_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInspectionBusinessQty() { return inspectionBusinessQty; }
 
     /** 读取检验状态（qc_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQcStatus() { return qcStatus.deepCopy(); }
+    public String getQcStatus() { return qcStatus; }
 
     /** 读取已判定业务数量（judged_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getJudgedBusinessQty() { return judgedBusinessQty; }
 
     /** 读取状态（status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStatus() { return status.deepCopy(); }
+    public String getStatus() { return status; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
@@ -201,39 +201,39 @@ public final class PoQcResultQueryRow extends E10ObservedRecord {
     public String getCreateDate() { return createDate; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取到货单号（purchase_arrival_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseArrivalDocNo() { return purchaseArrivalDocNo.deepCopy(); }
+    public String getPurchaseArrivalDocNo() { return purchaseArrivalDocNo; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取单据性质（doc_property）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocProperty() { return docProperty.deepCopy(); }
+    public String getDocProperty() { return docProperty; }
 
 }

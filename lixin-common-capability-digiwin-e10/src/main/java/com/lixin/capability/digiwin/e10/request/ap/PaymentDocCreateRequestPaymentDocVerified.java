@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.ap;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
 /** OAPI_AP_PAYMENT_DOC Create_0001 request path=PAYMENT_DOC_VERIFIED；只收录已定义字段，字段白名单不是必填规则。 */
@@ -32,25 +31,25 @@ public final class PaymentDocCreateRequestPaymentDocVerified {
     public void setApSeq(BigInteger value) { apSeq = value; }
 
     /** 核销金额-原币；外部字段trans_curr_verification_amount。 */
-    @JsonProperty("trans_curr_verification_amount") private JsonNode transCurrVerificationAmount;
+    @JsonProperty("trans_curr_verification_amount") private String transCurrVerificationAmount;
     /** 读取核销金额-原币（trans_curr_verification_amount）；null表示未提供。 */
-    public JsonNode getTransCurrVerificationAmount() { return transCurrVerificationAmount == null ? null : transCurrVerificationAmount.deepCopy(); }
+    public String getTransCurrVerificationAmount() { return transCurrVerificationAmount; }
     /** 设置核销金额-原币（trans_curr_verification_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setTransCurrVerificationAmount(JsonNode value) { transCurrVerificationAmount = value == null ? null : value.deepCopy(); }
+    public void setTransCurrVerificationAmount(String value) { transCurrVerificationAmount = value; }
 
     /** 现金折扣-原币；外部字段trans_curr_cash_discount_amount。 */
-    @JsonProperty("trans_curr_cash_discount_amount") private JsonNode transCurrCashDiscountAmount;
+    @JsonProperty("trans_curr_cash_discount_amount") private String transCurrCashDiscountAmount;
     /** 读取现金折扣-原币（trans_curr_cash_discount_amount）；null表示未提供。 */
-    public JsonNode getTransCurrCashDiscountAmount() { return transCurrCashDiscountAmount == null ? null : transCurrCashDiscountAmount.deepCopy(); }
+    public String getTransCurrCashDiscountAmount() { return transCurrCashDiscountAmount; }
     /** 设置现金折扣-原币（trans_curr_cash_discount_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setTransCurrCashDiscountAmount(JsonNode value) { transCurrCashDiscountAmount = value == null ? null : value.deepCopy(); }
+    public void setTransCurrCashDiscountAmount(String value) { transCurrCashDiscountAmount = value; }
 
     /** 原币利得；外部字段profit_trans_curr_amount。 */
-    @JsonProperty("profit_trans_curr_amount") private JsonNode profitTransCurrAmount;
+    @JsonProperty("profit_trans_curr_amount") private String profitTransCurrAmount;
     /** 读取原币利得（profit_trans_curr_amount）；null表示未提供。 */
-    public JsonNode getProfitTransCurrAmount() { return profitTransCurrAmount == null ? null : profitTransCurrAmount.deepCopy(); }
+    public String getProfitTransCurrAmount() { return profitTransCurrAmount; }
     /** 设置原币利得（profit_trans_curr_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setProfitTransCurrAmount(JsonNode value) { profitTransCurrAmount = value == null ? null : value.deepCopy(); }
+    public void setProfitTransCurrAmount(String value) { profitTransCurrAmount = value; }
 
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private String remark;

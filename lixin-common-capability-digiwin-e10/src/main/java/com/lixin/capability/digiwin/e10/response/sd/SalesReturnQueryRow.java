@@ -7,56 +7,56 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_SALES_RETURN Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_SALES_RETURN Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesReturnQueryRow extends E10ObservedRecord {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 销退日期；外部字段shipping_return_date。 */
     @JsonProperty("shipping_return_date") private final String shippingReturnDate;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 客户快捷码；外部字段shortcut。 */
-    @JsonProperty("shortcut") private final JsonNode shortcut;
+    @JsonProperty("shortcut") private final String shortcut;
     /** 客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
     /** 业务员名称；外部字段salesman_name。 */
-    @JsonProperty("salesman_name") private final JsonNode salesmanName;
+    @JsonProperty("salesman_name") private final String salesmanName;
     /** 销售部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
+    @JsonProperty("department_name") private final String departmentName;
     /** 结算公司名称；外部字段settlement_company_name。 */
-    @JsonProperty("settlement_company_name") private final JsonNode settlementCompanyName;
+    @JsonProperty("settlement_company_name") private final String settlementCompanyName;
     /** 币种；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 含税；外部字段tax_included。 */
     @JsonProperty("tax_included") private final Boolean taxIncluded;
     /** 收货客户编号；外部字段delivery_customer_no。 */
-    @JsonProperty("delivery_customer_no") private final JsonNode deliveryCustomerNo;
+    @JsonProperty("delivery_customer_no") private final String deliveryCustomerNo;
     /** 收货客户简称；外部字段delivery_customer_name。 */
-    @JsonProperty("delivery_customer_name") private final JsonNode deliveryCustomerName;
+    @JsonProperty("delivery_customer_name") private final String deliveryCustomerName;
     /** 退货工厂名称；外部字段return_factory_name。 */
-    @JsonProperty("return_factory_name") private final JsonNode returnFactoryName;
+    @JsonProperty("return_factory_name") private final String returnFactoryName;
     /** 限定仓库名称；外部字段limit_warehouse_name。 */
-    @JsonProperty("limit_warehouse_name") private final JsonNode limitWarehouseName;
+    @JsonProperty("limit_warehouse_name") private final String limitWarehouseName;
     /** 运输方式；外部字段transport_mode。 */
-    @JsonProperty("transport_mode") private final JsonNode transportMode;
+    @JsonProperty("transport_mode") private final String transportMode;
     /** 结算客户编号；外部字段settlement_customer_no。 */
-    @JsonProperty("settlement_customer_no") private final JsonNode settlementCustomerNo;
+    @JsonProperty("settlement_customer_no") private final String settlementCustomerNo;
     /** 结算客户简称；外部字段settlement_customer_name。 */
-    @JsonProperty("settlement_customer_name") private final JsonNode settlementCustomerName;
+    @JsonProperty("settlement_customer_name") private final String settlementCustomerName;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 原币未税金额；外部字段trans_curr_not_tax_amount。 */
     @JsonProperty("trans_curr_not_tax_amount") private final BigDecimal transCurrNotTaxAmount;
     /** 原币税额；外部字段trans_curr_tax。 */
@@ -72,89 +72,89 @@ public final class SalesReturnQueryRow extends E10ObservedRecord {
     /** 当前可结算；外部字段current_settlement。 */
     @JsonProperty("current_settlement") private final Boolean currentSettlement;
     /** 入库状态；外部字段stock_in_status。 */
-    @JsonProperty("stock_in_status") private final JsonNode stockInStatus;
+    @JsonProperty("stock_in_status") private final String stockInStatus;
     /** 审核；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 最终客户简称；外部字段final_customer_name。 */
-    @JsonProperty("final_customer_name") private final JsonNode finalCustomerName;
+    @JsonProperty("final_customer_name") private final String finalCustomerName;
     /** 最终客户编号；外部字段last_customer_no。 */
-    @JsonProperty("last_customer_no") private final JsonNode lastCustomerNo;
+    @JsonProperty("last_customer_no") private final String lastCustomerNo;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 客户全称；外部字段customer_full_name。 */
-    @JsonProperty("customer_full_name") private final JsonNode customerFullName;
+    @JsonProperty("customer_full_name") private final String customerFullName;
     /** 收货客户全称；外部字段delivery_customer_full_name。 */
-    @JsonProperty("delivery_customer_full_name") private final JsonNode deliveryCustomerFullName;
+    @JsonProperty("delivery_customer_full_name") private final String deliveryCustomerFullName;
     /** 客户全称；外部字段final_customer_full_name。 */
-    @JsonProperty("final_customer_full_name") private final JsonNode finalCustomerFullName;
+    @JsonProperty("final_customer_full_name") private final String finalCustomerFullName;
     /** 结算客户全称；外部字段settlement_customer_full_name。 */
-    @JsonProperty("settlement_customer_full_name") private final JsonNode settlementCustomerFullName;
+    @JsonProperty("settlement_customer_full_name") private final String settlementCustomerFullName;
     /** 销售部门编码；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
+    @JsonProperty("department_no") private final String departmentNo;
     /** 业务员编号；外部字段salesman_no。 */
-    @JsonProperty("salesman_no") private final JsonNode salesmanNo;
+    @JsonProperty("salesman_no") private final String salesmanNo;
     /** 退货工厂编号；外部字段return_factory_no。 */
-    @JsonProperty("return_factory_no") private final JsonNode returnFactoryNo;
+    @JsonProperty("return_factory_no") private final String returnFactoryNo;
     /** 限定仓库编号；外部字段limit_warehouse_no。 */
-    @JsonProperty("limit_warehouse_no") private final JsonNode limitWarehouseNo;
+    @JsonProperty("limit_warehouse_no") private final String limitWarehouseNo;
     /** 结算公司编号；外部字段settlement_company_no。 */
-    @JsonProperty("settlement_company_no") private final JsonNode settlementCompanyNo;
+    @JsonProperty("settlement_company_no") private final String settlementCompanyNo;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 运输方式编号；外部字段transport_mode_no。 */
-    @JsonProperty("transport_mode_no") private final JsonNode transportModeNo;
+    @JsonProperty("transport_mode_no") private final String transportModeNo;
 
     private SalesReturnQueryRow(JsonNode node) {
         super(node);
-        omRegionId = value("om_region_id");
-        salesCenterName = value("sales_center_name");
-        docTypeName = value("doc_type_name");
-        docNo = value("doc_no");
+        omRegionId = text("om_region_id");
+        salesCenterName = text("sales_center_name");
+        docTypeName = text("doc_type_name");
+        docNo = text("doc_no");
         docDate = text("doc_date");
         shippingReturnDate = text("shipping_return_date");
-        customerNo = value("customer_no");
-        shortcut = value("shortcut");
-        customerName = value("customer_name");
-        salesmanName = value("salesman_name");
-        departmentName = value("department_name");
-        settlementCompanyName = value("settlement_company_name");
-        currencyNo = value("currency_no");
+        customerNo = text("customer_no");
+        shortcut = text("shortcut");
+        customerName = text("customer_name");
+        salesmanName = text("salesman_name");
+        departmentName = text("department_name");
+        settlementCompanyName = text("settlement_company_name");
+        currencyNo = text("currency_no");
         exchangeRate = decimal("exchange_rate");
         taxIncluded = bool("tax_included");
-        deliveryCustomerNo = value("delivery_customer_no");
-        deliveryCustomerName = value("delivery_customer_name");
-        returnFactoryName = value("return_factory_name");
-        limitWarehouseName = value("limit_warehouse_name");
-        transportMode = value("transport_mode");
-        settlementCustomerNo = value("settlement_customer_no");
-        settlementCustomerName = value("settlement_customer_name");
-        paymentConditionName = value("payment_condition_name");
+        deliveryCustomerNo = text("delivery_customer_no");
+        deliveryCustomerName = text("delivery_customer_name");
+        returnFactoryName = text("return_factory_name");
+        limitWarehouseName = text("limit_warehouse_name");
+        transportMode = text("transport_mode");
+        settlementCustomerNo = text("settlement_customer_no");
+        settlementCustomerName = text("settlement_customer_name");
+        paymentConditionName = text("payment_condition_name");
         transCurrNotTaxAmount = decimal("trans_curr_not_tax_amount");
         transCurrTax = decimal("trans_curr_tax");
         localCurrNotTaxAmount = decimal("local_curr_not_tax_amount");
@@ -162,35 +162,35 @@ public final class SalesReturnQueryRow extends E10ObservedRecord {
         directSettlement = bool("direct_settlement");
         directInvoicing = bool("direct_invoicing");
         currentSettlement = bool("current_settlement");
-        stockInStatus = value("stock_in_status");
-        approveStatus = value("approve_status");
-        finalCustomerName = value("final_customer_name");
-        lastCustomerNo = value("last_customer_no");
-        docTypeNo = value("doc_type_no");
-        customerFullName = value("customer_full_name");
-        deliveryCustomerFullName = value("delivery_customer_full_name");
-        finalCustomerFullName = value("final_customer_full_name");
-        settlementCustomerFullName = value("settlement_customer_full_name");
-        departmentNo = value("department_no");
-        salesmanNo = value("salesman_no");
-        returnFactoryNo = value("return_factory_no");
-        limitWarehouseNo = value("limit_warehouse_no");
-        settlementCompanyNo = value("settlement_company_no");
-        paymentConditionNo = value("payment_condition_no");
-        remark = value("remark");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        stockInStatus = text("stock_in_status");
+        approveStatus = text("approve_status");
+        finalCustomerName = text("final_customer_name");
+        lastCustomerNo = text("last_customer_no");
+        docTypeNo = text("doc_type_no");
+        customerFullName = text("customer_full_name");
+        deliveryCustomerFullName = text("delivery_customer_full_name");
+        finalCustomerFullName = text("final_customer_full_name");
+        settlementCustomerFullName = text("settlement_customer_full_name");
+        departmentNo = text("department_no");
+        salesmanNo = text("salesman_no");
+        returnFactoryNo = text("return_factory_no");
+        limitWarehouseNo = text("limit_warehouse_no");
+        settlementCompanyNo = text("settlement_company_no");
+        paymentConditionNo = text("payment_condition_no");
+        remark = text("remark");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        transportModeNo = value("transport_mode_no");
+        transportModeNo = text("transport_mode_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -198,16 +198,16 @@ public final class SalesReturnQueryRow extends E10ObservedRecord {
     public static SalesReturnQueryRow from(JsonNode node) { return new SalesReturnQueryRow(node); }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -216,25 +216,25 @@ public final class SalesReturnQueryRow extends E10ObservedRecord {
     public String getShippingReturnDate() { return shippingReturnDate; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取客户快捷码（shortcut）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShortcut() { return shortcut.deepCopy(); }
+    public String getShortcut() { return shortcut; }
 
     /** 读取客户简称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
     /** 读取业务员名称（salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesmanName() { return salesmanName.deepCopy(); }
+    public String getSalesmanName() { return salesmanName; }
 
     /** 读取销售部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
+    public String getDepartmentName() { return departmentName; }
 
     /** 读取结算公司名称（settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyName() { return settlementCompanyName.deepCopy(); }
+    public String getSettlementCompanyName() { return settlementCompanyName; }
 
     /** 读取币种（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
@@ -243,28 +243,28 @@ public final class SalesReturnQueryRow extends E10ObservedRecord {
     public Boolean getTaxIncluded() { return taxIncluded; }
 
     /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
+    public String getDeliveryCustomerNo() { return deliveryCustomerNo; }
 
     /** 读取收货客户简称（delivery_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerName() { return deliveryCustomerName.deepCopy(); }
+    public String getDeliveryCustomerName() { return deliveryCustomerName; }
 
     /** 读取退货工厂名称（return_factory_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReturnFactoryName() { return returnFactoryName.deepCopy(); }
+    public String getReturnFactoryName() { return returnFactoryName; }
 
     /** 读取限定仓库名称（limit_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitWarehouseName() { return limitWarehouseName.deepCopy(); }
+    public String getLimitWarehouseName() { return limitWarehouseName; }
 
     /** 读取运输方式（transport_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportMode() { return transportMode.deepCopy(); }
+    public String getTransportMode() { return transportMode; }
 
     /** 读取结算客户编号（settlement_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerNo() { return settlementCustomerNo.deepCopy(); }
+    public String getSettlementCustomerNo() { return settlementCustomerNo; }
 
     /** 读取结算客户简称（settlement_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerName() { return settlementCustomerName.deepCopy(); }
+    public String getSettlementCustomerName() { return settlementCustomerName; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取原币未税金额（trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransCurrNotTaxAmount() { return transCurrNotTaxAmount; }
@@ -288,90 +288,90 @@ public final class SalesReturnQueryRow extends E10ObservedRecord {
     public Boolean getCurrentSettlement() { return currentSettlement; }
 
     /** 读取入库状态（stock_in_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInStatus() { return stockInStatus.deepCopy(); }
+    public String getStockInStatus() { return stockInStatus; }
 
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取最终客户简称（final_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinalCustomerName() { return finalCustomerName.deepCopy(); }
+    public String getFinalCustomerName() { return finalCustomerName; }
 
     /** 读取最终客户编号（last_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastCustomerNo() { return lastCustomerNo.deepCopy(); }
+    public String getLastCustomerNo() { return lastCustomerNo; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取客户全称（customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerFullName() { return customerFullName.deepCopy(); }
+    public String getCustomerFullName() { return customerFullName; }
 
     /** 读取收货客户全称（delivery_customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerFullName() { return deliveryCustomerFullName.deepCopy(); }
+    public String getDeliveryCustomerFullName() { return deliveryCustomerFullName; }
 
     /** 读取客户全称（final_customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinalCustomerFullName() { return finalCustomerFullName.deepCopy(); }
+    public String getFinalCustomerFullName() { return finalCustomerFullName; }
 
     /** 读取结算客户全称（settlement_customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerFullName() { return settlementCustomerFullName.deepCopy(); }
+    public String getSettlementCustomerFullName() { return settlementCustomerFullName; }
 
     /** 读取销售部门编码（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
 
     /** 读取业务员编号（salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesmanNo() { return salesmanNo.deepCopy(); }
+    public String getSalesmanNo() { return salesmanNo; }
 
     /** 读取退货工厂编号（return_factory_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReturnFactoryNo() { return returnFactoryNo.deepCopy(); }
+    public String getReturnFactoryNo() { return returnFactoryNo; }
 
     /** 读取限定仓库编号（limit_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitWarehouseNo() { return limitWarehouseNo.deepCopy(); }
+    public String getLimitWarehouseNo() { return limitWarehouseNo; }
 
     /** 读取结算公司编号（settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyNo() { return settlementCompanyNo.deepCopy(); }
+    public String getSettlementCompanyNo() { return settlementCompanyNo; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取运输方式编号（transport_mode_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeNo() { return transportModeNo.deepCopy(); }
+    public String getTransportModeNo() { return transportModeNo; }
 
 }

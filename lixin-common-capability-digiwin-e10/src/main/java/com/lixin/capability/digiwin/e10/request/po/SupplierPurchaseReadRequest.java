@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_PO_SUPPLIER_PURCHASE Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_SUPPLIER_PURCHASE Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierPurchaseReadRequest {
-    /** 供应商编号；外部字段SUPPLIER_ID_SUPPLIER_CODE。 */
-    @JsonProperty("SUPPLIER_ID_SUPPLIER_CODE") private JsonNode supplierIdSupplierCode;
-    /** 读取供应商编号（SUPPLIER_ID_SUPPLIER_CODE）；null表示未提供。 */
-    public JsonNode getSupplierIdSupplierCode() { return supplierIdSupplierCode == null ? null : supplierIdSupplierCode.deepCopy(); }
-    /** 设置供应商编号（SUPPLIER_ID_SUPPLIER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierIdSupplierCode(JsonNode value) { supplierIdSupplierCode = value == null ? null : value.deepCopy(); }
+    /** 供应商编号；外部字段supplier_no。 */
+    @JsonProperty("supplier_no") private String supplierNo;
+    /** 读取供应商编号（supplier_no）；null表示未提供。 */
+    public String getSupplierNo() { return supplierNo; }
+    /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setSupplierNo(String value) { supplierNo = value; }
 
-    /** 采购域编号；外部字段Owner_Org_SUPPLY_CENTER_SUPPLY_CENTER_CODE。 */
-    @JsonProperty("Owner_Org_SUPPLY_CENTER_SUPPLY_CENTER_CODE") private JsonNode ownerOrgSupplyCenterSupplyCenterCode;
-    /** 读取采购域编号（Owner_Org_SUPPLY_CENTER_SUPPLY_CENTER_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgSupplyCenterSupplyCenterCode() { return ownerOrgSupplyCenterSupplyCenterCode == null ? null : ownerOrgSupplyCenterSupplyCenterCode.deepCopy(); }
-    /** 设置采购域编号（Owner_Org_SUPPLY_CENTER_SUPPLY_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgSupplyCenterSupplyCenterCode(JsonNode value) { ownerOrgSupplyCenterSupplyCenterCode = value == null ? null : value.deepCopy(); }
+    /** 采购域编号；外部字段om_region_id。 */
+    @JsonProperty("om_region_id") private String omRegionId;
+    /** 读取采购域编号（om_region_id）；null表示未提供。 */
+    public String getOmRegionId() { return omRegionId; }
+    /** 设置采购域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmRegionId(String value) { omRegionId = value; }
 
 }

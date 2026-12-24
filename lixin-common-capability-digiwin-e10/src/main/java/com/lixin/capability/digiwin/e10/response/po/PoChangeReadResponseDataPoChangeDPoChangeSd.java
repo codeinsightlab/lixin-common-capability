@@ -13,31 +13,31 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10ObservedRecord {
     /** 变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private final JsonNode changeType;
+    @JsonProperty("change_type") private final String changeType;
     /** 预到货日；外部字段plan_arrival_date。 */
     @JsonProperty("plan_arrival_date") private final String planArrivalDate;
     /** 收货机构.RTK；外部字段receipt_institution_type_key。 */
-    @JsonProperty("receipt_institution_type_key") private final JsonNode receiptInstitutionTypeKey;
+    @JsonProperty("receipt_institution_type_key") private final String receiptInstitutionTypeKey;
     /** 收货机构；外部字段receipt_institution_no。 */
-    @JsonProperty("receipt_institution_no") private final JsonNode receiptInstitutionNo;
+    @JsonProperty("receipt_institution_no") private final String receiptInstitutionNo;
     /** 收货机构.工厂/储运信息.工厂/储运名称；外部字段receipt_institution_name。 */
-    @JsonProperty("receipt_institution_name") private final JsonNode receiptInstitutionName;
+    @JsonProperty("receipt_institution_name") private final String receiptInstitutionName;
     /** 仓库.仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 仓库.仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
+    @JsonProperty("warehouse_name") private final String warehouseName;
     /** 收货地址；外部字段receipt_address。 */
-    @JsonProperty("receipt_address") private final JsonNode receiptAddress;
+    @JsonProperty("receipt_address") private final String receiptAddress;
     /** 供应协同关系.协同关系编号；外部字段supply_teamwork_no。 */
-    @JsonProperty("supply_teamwork_no") private final JsonNode supplyTeamworkNo;
+    @JsonProperty("supply_teamwork_no") private final String supplyTeamworkNo;
     /** 供应协同关系.协同关系名称；外部字段supply_teamwork_name。 */
-    @JsonProperty("supply_teamwork_name") private final JsonNode supplyTeamworkName;
+    @JsonProperty("supply_teamwork_name") private final String supplyTeamworkName;
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 库存单位数量；外部字段inventory_qty。 */
     @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
     /** 包装数量描述；外部字段packing_qty。 */
-    @JsonProperty("packing_qty") private final JsonNode packingQty;
+    @JsonProperty("packing_qty") private final String packingQty;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 第二数量；外部字段second_qty。 */
@@ -45,17 +45,17 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     /** 件数；外部字段pieces。 */
     @JsonProperty("pieces") private final BigInteger pieces;
     /** 备注意见；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 变更原因；外部字段change_reason。 */
-    @JsonProperty("change_reason") private final JsonNode changeReason;
+    @JsonProperty("change_reason") private final String changeReason;
     /** 原入库结束码；外部字段old_stock_in_close_code。 */
-    @JsonProperty("old_stock_in_close_code") private final JsonNode oldStockInCloseCode;
+    @JsonProperty("old_stock_in_close_code") private final String oldStockInCloseCode;
     /** 原已入库业务数量；外部字段old_stock_in_business_qty。 */
     @JsonProperty("old_stock_in_business_qty") private final BigDecimal oldStockInBusinessQty;
     /** 原已入库计价数量；外部字段old_stock_in_valuation_qty。 */
     @JsonProperty("old_stock_in_valuation_qty") private final BigDecimal oldStockInValuationQty;
     /** APS单号；外部字段aps_doc_no。 */
-    @JsonProperty("aps_doc_no") private final JsonNode apsDocNo;
+    @JsonProperty("aps_doc_no") private final String apsDocNo;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -69,17 +69,17 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -89,99 +89,99 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     /** 原次序号；外部字段purchase_sub_seq。 */
     @JsonProperty("purchase_sub_seq") private final BigInteger purchaseSubSeq;
     /** 收货机构类型；外部字段ori_receipt_institution_type_key。 */
-    @JsonProperty("ori_receipt_institution_type_key") private final JsonNode oriReceiptInstitutionTypeKey;
+    @JsonProperty("ori_receipt_institution_type_key") private final String oriReceiptInstitutionTypeKey;
     /** 收货机构编号；外部字段ori_receipt_institution_no。 */
-    @JsonProperty("ori_receipt_institution_no") private final JsonNode oriReceiptInstitutionNo;
+    @JsonProperty("ori_receipt_institution_no") private final String oriReceiptInstitutionNo;
     /** 收货机构名称；外部字段ori_receipt_institution_name。 */
-    @JsonProperty("ori_receipt_institution_name") private final JsonNode oriReceiptInstitutionName;
+    @JsonProperty("ori_receipt_institution_name") private final String oriReceiptInstitutionName;
     /** 来源单据；外部字段source_order_type。 */
-    @JsonProperty("source_order_type") private final JsonNode sourceOrderType;
+    @JsonProperty("source_order_type") private final String sourceOrderType;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源序号；外部字段source_doc_seq。 */
     @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
     /** 来源次序号；外部字段source_doc_sub_seq。 */
     @JsonProperty("source_doc_sub_seq") private final BigInteger sourceDocSubSeq;
     /** 工序；外部字段subop_no。 */
-    @JsonProperty("subop_no") private final JsonNode subopNo;
+    @JsonProperty("subop_no") private final String subopNo;
     /** 预计付款日；外部字段plan_payment_date。 */
-    @JsonProperty("plan_payment_date") private final JsonNode planPaymentDate;
+    @JsonProperty("plan_payment_date") private final String planPaymentDate;
     /** 纳入计划；外部字段in_plan。 */
-    @JsonProperty("in_plan") private final JsonNode inPlan;
+    @JsonProperty("in_plan") private final String inPlan;
     /** 金额；外部字段amount。 */
-    @JsonProperty("amount") private final JsonNode amount;
+    @JsonProperty("amount") private final String amount;
     /** 预算部门编号；外部字段budget_department_name。 */
-    @JsonProperty("budget_department_name") private final JsonNode budgetDepartmentName;
+    @JsonProperty("budget_department_name") private final String budgetDepartmentName;
     /** 预算部门名称；外部字段budget_department_no。 */
-    @JsonProperty("budget_department_no") private final JsonNode budgetDepartmentNo;
+    @JsonProperty("budget_department_no") private final String budgetDepartmentNo;
     /** 预算组编号；外部字段budget_group_no。 */
-    @JsonProperty("budget_group_no") private final JsonNode budgetGroupNo;
+    @JsonProperty("budget_group_no") private final String budgetGroupNo;
     /** 预算组名称；外部字段budget_group_name。 */
-    @JsonProperty("budget_group_name") private final JsonNode budgetGroupName;
+    @JsonProperty("budget_group_name") private final String budgetGroupName;
     /** 预算项编号；外部字段budget_item_no。 */
-    @JsonProperty("budget_item_no") private final JsonNode budgetItemNo;
+    @JsonProperty("budget_item_no") private final String budgetItemNo;
     /** 预算项名称；外部字段budget_item_name。 */
-    @JsonProperty("budget_item_name") private final JsonNode budgetItemName;
+    @JsonProperty("budget_item_name") private final String budgetItemName;
     /** 采购需求信息变更；外部字段purchase_change_demand_info。 */
     @JsonProperty("purchase_change_demand_info") private final List<PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd> purchaseChangeDemandInfo;
 
     private PoChangeReadResponseDataPoChangeDPoChangeSd(JsonNode node) {
         super(node);
-        changeType = value("change_type");
+        changeType = text("change_type");
         planArrivalDate = text("plan_arrival_date");
-        receiptInstitutionTypeKey = value("receipt_institution_type_key");
-        receiptInstitutionNo = value("receipt_institution_no");
-        receiptInstitutionName = value("receipt_institution_name");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        receiptAddress = value("receipt_address");
-        supplyTeamworkNo = value("supply_teamwork_no");
-        supplyTeamworkName = value("supply_teamwork_name");
+        receiptInstitutionTypeKey = text("receipt_institution_type_key");
+        receiptInstitutionNo = text("receipt_institution_no");
+        receiptInstitutionName = text("receipt_institution_name");
+        warehouseNo = text("warehouse_no");
+        warehouseName = text("warehouse_name");
+        receiptAddress = text("receipt_address");
+        supplyTeamworkNo = text("supply_teamwork_no");
+        supplyTeamworkName = text("supply_teamwork_name");
         businessQty = exchangeDecimal("business_qty");
         inventoryQty = exchangeDecimal("inventory_qty");
-        packingQty = value("packing_qty");
+        packingQty = text("packing_qty");
         valuationQty = exchangeDecimal("valuation_qty");
         secondQty = exchangeDecimal("second_qty");
         pieces = exchangeInteger("pieces");
-        remark = value("remark");
-        changeReason = value("change_reason");
-        oldStockInCloseCode = value("old_stock_in_close_code");
+        remark = text("remark");
+        changeReason = text("change_reason");
+        oldStockInCloseCode = text("old_stock_in_close_code");
         oldStockInBusinessQty = exchangeDecimal("old_stock_in_business_qty");
         oldStockInValuationQty = exchangeDecimal("old_stock_in_valuation_qty");
-        apsDocNo = value("aps_doc_no");
+        apsDocNo = text("aps_doc_no");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         purchaseChangeSubSeq = exchangeInteger("purchase_change_sub_seq");
         purchaseSubSeq = exchangeInteger("purchase_sub_seq");
-        oriReceiptInstitutionTypeKey = value("ori_receipt_institution_type_key");
-        oriReceiptInstitutionNo = value("ori_receipt_institution_no");
-        oriReceiptInstitutionName = value("ori_receipt_institution_name");
-        sourceOrderType = value("source_order_type");
-        sourceDocNo = value("source_doc_no");
+        oriReceiptInstitutionTypeKey = text("ori_receipt_institution_type_key");
+        oriReceiptInstitutionNo = text("ori_receipt_institution_no");
+        oriReceiptInstitutionName = text("ori_receipt_institution_name");
+        sourceOrderType = text("source_order_type");
+        sourceDocNo = text("source_doc_no");
         sourceDocSeq = exchangeInteger("source_doc_seq");
         sourceDocSubSeq = exchangeInteger("source_doc_sub_seq");
-        subopNo = value("subop_no");
-        planPaymentDate = value("plan_payment_date");
-        inPlan = value("in_plan");
-        amount = value("amount");
-        budgetDepartmentName = value("budget_department_name");
-        budgetDepartmentNo = value("budget_department_no");
-        budgetGroupNo = value("budget_group_no");
-        budgetGroupName = value("budget_group_name");
-        budgetItemNo = value("budget_item_no");
-        budgetItemName = value("budget_item_name");
+        subopNo = text("subop_no");
+        planPaymentDate = text("plan_payment_date");
+        inPlan = text("in_plan");
+        amount = text("amount");
+        budgetDepartmentName = text("budget_department_name");
+        budgetDepartmentNo = text("budget_department_no");
+        budgetGroupNo = text("budget_group_no");
+        budgetGroupName = text("budget_group_name");
+        budgetItemNo = text("budget_item_no");
+        budgetItemName = text("budget_item_name");
         purchaseChangeDemandInfo = records("purchase_change_demand_info", PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd::from);
     }
 
@@ -190,34 +190,34 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public static PoChangeReadResponseDataPoChangeDPoChangeSd from(JsonNode node) { return new PoChangeReadResponseDataPoChangeDPoChangeSd(node); }
 
     /** 读取变更类型（change_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeType() { return changeType.deepCopy(); }
+    public String getChangeType() { return changeType; }
 
     /** 读取预到货日（plan_arrival_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanArrivalDate() { return planArrivalDate; }
 
     /** 读取收货机构.RTK（receipt_institution_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptInstitutionTypeKey() { return receiptInstitutionTypeKey.deepCopy(); }
+    public String getReceiptInstitutionTypeKey() { return receiptInstitutionTypeKey; }
 
     /** 读取收货机构（receipt_institution_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptInstitutionNo() { return receiptInstitutionNo.deepCopy(); }
+    public String getReceiptInstitutionNo() { return receiptInstitutionNo; }
 
     /** 读取收货机构.工厂/储运信息.工厂/储运名称（receipt_institution_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptInstitutionName() { return receiptInstitutionName.deepCopy(); }
+    public String getReceiptInstitutionName() { return receiptInstitutionName; }
 
     /** 读取仓库.仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取仓库.仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
+    public String getWarehouseName() { return warehouseName; }
 
     /** 读取收货地址（receipt_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptAddress() { return receiptAddress.deepCopy(); }
+    public String getReceiptAddress() { return receiptAddress; }
 
     /** 读取供应协同关系.协同关系编号（supply_teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyTeamworkNo() { return supplyTeamworkNo.deepCopy(); }
+    public String getSupplyTeamworkNo() { return supplyTeamworkNo; }
 
     /** 读取供应协同关系.协同关系名称（supply_teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyTeamworkName() { return supplyTeamworkName.deepCopy(); }
+    public String getSupplyTeamworkName() { return supplyTeamworkName; }
 
     /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBusinessQty() { return businessQty; }
@@ -226,7 +226,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public BigDecimal getInventoryQty() { return inventoryQty; }
 
     /** 读取包装数量描述（packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingQty() { return packingQty.deepCopy(); }
+    public String getPackingQty() { return packingQty; }
 
     /** 读取计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationQty() { return valuationQty; }
@@ -238,13 +238,13 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public BigInteger getPieces() { return pieces; }
 
     /** 读取备注意见（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取变更原因（change_reason）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeReason() { return changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
 
     /** 读取原入库结束码（old_stock_in_close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOldStockInCloseCode() { return oldStockInCloseCode.deepCopy(); }
+    public String getOldStockInCloseCode() { return oldStockInCloseCode; }
 
     /** 读取原已入库业务数量（old_stock_in_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getOldStockInBusinessQty() { return oldStockInBusinessQty; }
@@ -253,7 +253,7 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public BigDecimal getOldStockInValuationQty() { return oldStockInValuationQty; }
 
     /** 读取APS单号（aps_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApsDocNo() { return apsDocNo.deepCopy(); }
+    public String getApsDocNo() { return apsDocNo; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -274,22 +274,22 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -304,19 +304,19 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public BigInteger getPurchaseSubSeq() { return purchaseSubSeq; }
 
     /** 读取收货机构类型（ori_receipt_institution_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriReceiptInstitutionTypeKey() { return oriReceiptInstitutionTypeKey.deepCopy(); }
+    public String getOriReceiptInstitutionTypeKey() { return oriReceiptInstitutionTypeKey; }
 
     /** 读取收货机构编号（ori_receipt_institution_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriReceiptInstitutionNo() { return oriReceiptInstitutionNo.deepCopy(); }
+    public String getOriReceiptInstitutionNo() { return oriReceiptInstitutionNo; }
 
     /** 读取收货机构名称（ori_receipt_institution_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriReceiptInstitutionName() { return oriReceiptInstitutionName.deepCopy(); }
+    public String getOriReceiptInstitutionName() { return oriReceiptInstitutionName; }
 
     /** 读取来源单据（source_order_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceOrderType() { return sourceOrderType.deepCopy(); }
+    public String getSourceOrderType() { return sourceOrderType; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceDocSeq() { return sourceDocSeq; }
@@ -325,34 +325,34 @@ public final class PoChangeReadResponseDataPoChangeDPoChangeSd extends E10Observ
     public BigInteger getSourceDocSubSeq() { return sourceDocSubSeq; }
 
     /** 读取工序（subop_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubopNo() { return subopNo.deepCopy(); }
+    public String getSubopNo() { return subopNo; }
 
     /** 读取预计付款日（plan_payment_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanPaymentDate() { return planPaymentDate.deepCopy(); }
+    public String getPlanPaymentDate() { return planPaymentDate; }
 
     /** 读取纳入计划（in_plan）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInPlan() { return inPlan.deepCopy(); }
+    public String getInPlan() { return inPlan; }
 
     /** 读取金额（amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmount() { return amount.deepCopy(); }
+    public String getAmount() { return amount; }
 
     /** 读取预算部门编号（budget_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetDepartmentName() { return budgetDepartmentName.deepCopy(); }
+    public String getBudgetDepartmentName() { return budgetDepartmentName; }
 
     /** 读取预算部门名称（budget_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetDepartmentNo() { return budgetDepartmentNo.deepCopy(); }
+    public String getBudgetDepartmentNo() { return budgetDepartmentNo; }
 
     /** 读取预算组编号（budget_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetGroupNo() { return budgetGroupNo.deepCopy(); }
+    public String getBudgetGroupNo() { return budgetGroupNo; }
 
     /** 读取预算组名称（budget_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetGroupName() { return budgetGroupName.deepCopy(); }
+    public String getBudgetGroupName() { return budgetGroupName; }
 
     /** 读取预算项编号（budget_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetItemNo() { return budgetItemNo.deepCopy(); }
+    public String getBudgetItemNo() { return budgetItemNo; }
 
     /** 读取预算项名称（budget_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetItemName() { return budgetItemName.deepCopy(); }
+    public String getBudgetItemName() { return budgetItemName; }
 
     /** 读取采购需求信息变更（purchase_change_demand_info）；缺失/null和未知字段可由getSource区分。 */
     public List<PoChangeReadResponseDataPoChangeDPoChangeSdPoChangeSsd> getPurchaseChangeDemandInfo() { return purchaseChangeDemandInfo; }

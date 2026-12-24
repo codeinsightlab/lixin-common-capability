@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierPurchaseReqConfirmResponseData extends E10ObservedRecord {
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 采购域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
 
     private SupplierPurchaseReqConfirmResponseData(JsonNode node) {
         super(node);
-        supplierNo = value("supplier_no");
-        omRegionId = value("om_region_id");
+        supplierNo = text("supplier_no");
+        omRegionId = text("om_region_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class SupplierPurchaseReqConfirmResponseData extends E10ObservedRec
     public static SupplierPurchaseReqConfirmResponseData from(JsonNode node) { return new SupplierPurchaseReqConfirmResponseData(node); }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取采购域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
 }

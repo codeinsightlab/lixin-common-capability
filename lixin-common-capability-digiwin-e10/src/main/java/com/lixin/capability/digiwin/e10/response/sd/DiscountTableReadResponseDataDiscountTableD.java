@@ -12,25 +12,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class DiscountTableReadResponseDataDiscountTableD extends E10ObservedRecord {
     /** 属性编号；外部字段feature_no。 */
-    @JsonProperty("feature_no") private final JsonNode featureNo;
+    @JsonProperty("feature_no") private final String featureNo;
     /** 属性名称；外部字段feature_name。 */
-    @JsonProperty("feature_name") private final JsonNode featureName;
+    @JsonProperty("feature_name") private final String featureName;
     /** 品号属性值；外部字段feature_value。 */
-    @JsonProperty("feature_value") private final JsonNode featureValue;
+    @JsonProperty("feature_value") private final String featureValue;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_specification。 */
-    @JsonProperty("item_specification") private final JsonNode itemSpecification;
+    @JsonProperty("item_specification") private final String itemSpecification;
     /** 特征码描述；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
+    @JsonProperty("item_desc") private final String itemDesc;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 折扣；外部字段discount。 */
     @JsonProperty("discount") private final BigDecimal discount;
     /** 生效日期；外部字段effective_date。 */
@@ -40,27 +40,27 @@ public final class DiscountTableReadResponseDataDiscountTableD extends E10Observ
     /** 分量计折；外部字段component_discount。 */
     @JsonProperty("component_discount") private final Boolean componentDiscount;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 折扣表分量计折；外部字段discount_table_sd。 */
     @JsonProperty("discount_table_sd") private final List<DiscountTableReadResponseDataDiscountTableDDiscountTableSd> discountTableSd;
 
     private DiscountTableReadResponseDataDiscountTableD(JsonNode node) {
         super(node);
-        featureNo = value("feature_no");
-        featureName = value("feature_name");
-        featureValue = value("feature_value");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpecification = value("item_specification");
-        itemDesc = value("item_desc");
-        itemFeatureNo = value("item_feature_no");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
+        featureNo = text("feature_no");
+        featureName = text("feature_name");
+        featureValue = text("feature_value");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpecification = text("item_specification");
+        itemDesc = text("item_desc");
+        itemFeatureNo = text("item_feature_no");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
         discount = exchangeDecimal("discount");
         effectiveDate = text("effective_date");
         ineffectiveDate = text("ineffective_date");
         componentDiscount = exchangeBool("component_discount");
-        remark = value("remark");
+        remark = text("remark");
         discountTableSd = records("discount_table_sd", DiscountTableReadResponseDataDiscountTableDDiscountTableSd::from);
     }
 
@@ -69,34 +69,34 @@ public final class DiscountTableReadResponseDataDiscountTableD extends E10Observ
     public static DiscountTableReadResponseDataDiscountTableD from(JsonNode node) { return new DiscountTableReadResponseDataDiscountTableD(node); }
 
     /** 读取属性编号（feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNo() { return featureNo.deepCopy(); }
+    public String getFeatureNo() { return featureNo; }
 
     /** 读取属性名称（feature_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureName() { return featureName.deepCopy(); }
+    public String getFeatureName() { return featureName; }
 
     /** 读取品号属性值（feature_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureValue() { return featureValue.deepCopy(); }
+    public String getFeatureValue() { return featureValue; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_specification）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecification() { return itemSpecification.deepCopy(); }
+    public String getItemSpecification() { return itemSpecification; }
 
     /** 读取特征码描述（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取折扣（discount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDiscount() { return discount; }
@@ -111,7 +111,7 @@ public final class DiscountTableReadResponseDataDiscountTableD extends E10Observ
     public Boolean getComponentDiscount() { return componentDiscount; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取折扣表分量计折（discount_table_sd）；缺失/null和未知字段可由getSource区分。 */
     public List<DiscountTableReadResponseDataDiscountTableDDiscountTableSd> getDiscountTableSd() { return discountTableSd; }

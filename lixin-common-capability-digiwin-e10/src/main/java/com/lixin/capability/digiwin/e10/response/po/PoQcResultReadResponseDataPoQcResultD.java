@@ -12,7 +12,7 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoQcResultReadResponseDataPoQcResultD extends E10ObservedRecord {
     /** 检验单号；外部字段po_inspection_no。 */
-    @JsonProperty("po_inspection_no") private final JsonNode poInspectionNo;
+    @JsonProperty("po_inspection_no") private final String poInspectionNo;
     /** 检验日期；外部字段inspection_date。 */
     @JsonProperty("inspection_date") private final String inspectionDate;
     /** 合格数量；外部字段eligible_qty。 */
@@ -24,25 +24,25 @@ public final class PoQcResultReadResponseDataPoQcResultD extends E10ObservedReco
     /** 不合格数量；外部字段uneligible_qty。 */
     @JsonProperty("uneligible_qty") private final BigDecimal uneligibleQty;
     /** 判定状态；外部字段result_status。 */
-    @JsonProperty("result_status") private final JsonNode resultStatus;
+    @JsonProperty("result_status") private final String resultStatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 检验次数；外部字段qc_times。 */
-    @JsonProperty("qc_times") private final JsonNode qcTimes;
+    @JsonProperty("qc_times") private final String qcTimes;
     /** 采购业务判定信息；外部字段po_qc_result_sub_detail。 */
     @JsonProperty("po_qc_result_sub_detail") private final List<PoQcResultReadResponseDataPoQcResultDPoQcResultSd> poQcResultSubDetail;
 
     private PoQcResultReadResponseDataPoQcResultD(JsonNode node) {
         super(node);
-        poInspectionNo = value("po_inspection_no");
+        poInspectionNo = text("po_inspection_no");
         inspectionDate = text("inspection_date");
         eligibleQty = exchangeDecimal("eligible_qty");
         inspectionDamageQty = exchangeDecimal("inspection_damage_qty");
         waitJudgeQty = exchangeDecimal("wait_judge_qty");
         uneligibleQty = exchangeDecimal("uneligible_qty");
-        resultStatus = value("result_status");
-        remark = value("remark");
-        qcTimes = value("qc_times");
+        resultStatus = text("result_status");
+        remark = text("remark");
+        qcTimes = text("qc_times");
         poQcResultSubDetail = records("po_qc_result_sub_detail", PoQcResultReadResponseDataPoQcResultDPoQcResultSd::from);
     }
 
@@ -51,7 +51,7 @@ public final class PoQcResultReadResponseDataPoQcResultD extends E10ObservedReco
     public static PoQcResultReadResponseDataPoQcResultD from(JsonNode node) { return new PoQcResultReadResponseDataPoQcResultD(node); }
 
     /** 读取检验单号（po_inspection_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPoInspectionNo() { return poInspectionNo.deepCopy(); }
+    public String getPoInspectionNo() { return poInspectionNo; }
 
     /** 读取检验日期（inspection_date）；缺失/null和未知字段可由getSource区分。 */
     public String getInspectionDate() { return inspectionDate; }
@@ -69,13 +69,13 @@ public final class PoQcResultReadResponseDataPoQcResultD extends E10ObservedReco
     public BigDecimal getUneligibleQty() { return uneligibleQty; }
 
     /** 读取判定状态（result_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResultStatus() { return resultStatus.deepCopy(); }
+    public String getResultStatus() { return resultStatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取检验次数（qc_times）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQcTimes() { return qcTimes.deepCopy(); }
+    public String getQcTimes() { return qcTimes; }
 
     /** 读取采购业务判定信息（po_qc_result_sub_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<PoQcResultReadResponseDataPoQcResultDPoQcResultSd> getPoQcResultSubDetail() { return poQcResultSubDetail; }

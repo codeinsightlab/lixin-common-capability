@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SD_CUSTOMER_FI ReqConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SD_CUSTOMER_FI ReqConfirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerFiReqConfirmRequest {
-    /** 组织类型.公司.公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
-    @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-    /** 读取组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgCompanyCompanyCode() { return ownerOrgCompanyCompanyCode == null ? null : ownerOrgCompanyCompanyCode.deepCopy(); }
-    /** 设置组织类型.公司.公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = value == null ? null : value.deepCopy(); }
+    /** 组织类型.公司.公司编号；外部字段om_company_id。 */
+    @JsonProperty("om_company_id") private String omCompanyId;
+    /** 读取组织类型.公司.公司编号（om_company_id）；null表示未提供。 */
+    public String getOmCompanyId() { return omCompanyId; }
+    /** 设置组织类型.公司.公司编号（om_company_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmCompanyId(String value) { omCompanyId = value; }
 
-    /** 客户.客户编号；外部字段CUSTOMER_ID_CUSTOMER_CODE。 */
-    @JsonProperty("CUSTOMER_ID_CUSTOMER_CODE") private JsonNode customerIdCustomerCode;
-    /** 读取客户.客户编号（CUSTOMER_ID_CUSTOMER_CODE）；null表示未提供。 */
-    public JsonNode getCustomerIdCustomerCode() { return customerIdCustomerCode == null ? null : customerIdCustomerCode.deepCopy(); }
-    /** 设置客户.客户编号（CUSTOMER_ID_CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerIdCustomerCode(JsonNode value) { customerIdCustomerCode = value == null ? null : value.deepCopy(); }
+    /** 客户.客户编号；外部字段customer_no。 */
+    @JsonProperty("customer_no") private String customerNo;
+    /** 读取客户.客户编号（customer_no）；null表示未提供。 */
+    public String getCustomerNo() { return customerNo; }
+    /** 设置客户.客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setCustomerNo(String value) { customerNo = value; }
 
 }

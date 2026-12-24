@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_PO_SUPPLIER_PURCHASE Create_0001 request path=SUPPLIER_ADDRESS；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,66 +9,66 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierPurchaseCreateRequestSupplierAddress {
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private JsonNode approveStatus;
+    @JsonProperty("approve_status") private String approveStatus;
     /** 读取单据状态属性（approve_status）；null表示未提供。 */
-    public JsonNode getApproveStatus() { return approveStatus == null ? null : approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
     /** 设置单据状态属性（approve_status）；不做未获证实的类型转换或默认值填充。 */
-    public void setApproveStatus(JsonNode value) { approveStatus = value == null ? null : value.deepCopy(); }
+    public void setApproveStatus(String value) { approveStatus = value; }
 
     /** 传真；外部字段fax_no。 */
-    @JsonProperty("fax_no") private JsonNode faxNo;
+    @JsonProperty("fax_no") private String faxNo;
     /** 读取传真（fax_no）；null表示未提供。 */
-    public JsonNode getFaxNo() { return faxNo == null ? null : faxNo.deepCopy(); }
+    public String getFaxNo() { return faxNo; }
     /** 设置传真（fax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setFaxNo(JsonNode value) { faxNo = value == null ? null : value.deepCopy(); }
+    public void setFaxNo(String value) { faxNo = value; }
 
     /** 主要发货地址；外部字段main_delivery_address。 */
-    @JsonProperty("main_delivery_address") private JsonNode mainDeliveryAddress;
+    @JsonProperty("main_delivery_address") private String mainDeliveryAddress;
     /** 读取主要发货地址（main_delivery_address）；null表示未提供。 */
-    public JsonNode getMainDeliveryAddress() { return mainDeliveryAddress == null ? null : mainDeliveryAddress.deepCopy(); }
+    public String getMainDeliveryAddress() { return mainDeliveryAddress; }
     /** 设置主要发货地址（main_delivery_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setMainDeliveryAddress(JsonNode value) { mainDeliveryAddress = value == null ? null : value.deepCopy(); }
+    public void setMainDeliveryAddress(String value) { mainDeliveryAddress = value; }
 
     /** 主要结算地址；外部字段main_settlement_address。 */
-    @JsonProperty("main_settlement_address") private JsonNode mainSettlementAddress;
+    @JsonProperty("main_settlement_address") private String mainSettlementAddress;
     /** 读取主要结算地址（main_settlement_address）；null表示未提供。 */
-    public JsonNode getMainSettlementAddress() { return mainSettlementAddress == null ? null : mainSettlementAddress.deepCopy(); }
+    public String getMainSettlementAddress() { return mainSettlementAddress; }
     /** 设置主要结算地址（main_settlement_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setMainSettlementAddress(JsonNode value) { mainSettlementAddress = value == null ? null : value.deepCopy(); }
+    public void setMainSettlementAddress(String value) { mainSettlementAddress = value; }
 
     /** 主要接单地址；外部字段main_order_taker_address。 */
-    @JsonProperty("main_order_taker_address") private JsonNode mainOrderTakerAddress;
+    @JsonProperty("main_order_taker_address") private String mainOrderTakerAddress;
     /** 读取主要接单地址（main_order_taker_address）；null表示未提供。 */
-    public JsonNode getMainOrderTakerAddress() { return mainOrderTakerAddress == null ? null : mainOrderTakerAddress.deepCopy(); }
+    public String getMainOrderTakerAddress() { return mainOrderTakerAddress; }
     /** 设置主要接单地址（main_order_taker_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setMainOrderTakerAddress(JsonNode value) { mainOrderTakerAddress = value == null ? null : value.deepCopy(); }
+    public void setMainOrderTakerAddress(String value) { mainOrderTakerAddress = value; }
 
     /** 主要收款地址；外部字段main_receive_address。 */
-    @JsonProperty("main_receive_address") private JsonNode mainReceiveAddress;
+    @JsonProperty("main_receive_address") private String mainReceiveAddress;
     /** 读取主要收款地址（main_receive_address）；null表示未提供。 */
-    public JsonNode getMainReceiveAddress() { return mainReceiveAddress == null ? null : mainReceiveAddress.deepCopy(); }
+    public String getMainReceiveAddress() { return mainReceiveAddress; }
     /** 设置主要收款地址（main_receive_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setMainReceiveAddress(JsonNode value) { mainReceiveAddress = value == null ? null : value.deepCopy(); }
+    public void setMainReceiveAddress(String value) { mainReceiveAddress = value; }
 
     /** 邮编；外部字段zip_code。 */
-    @JsonProperty("zip_code") private JsonNode zipCode;
+    @JsonProperty("zip_code") private String zipCode;
     /** 读取邮编（zip_code）；null表示未提供。 */
-    public JsonNode getZipCode() { return zipCode == null ? null : zipCode.deepCopy(); }
+    public String getZipCode() { return zipCode; }
     /** 设置邮编（zip_code）；不做未获证实的类型转换或默认值填充。 */
-    public void setZipCode(JsonNode value) { zipCode = value == null ? null : value.deepCopy(); }
+    public void setZipCode(String value) { zipCode = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 电话；外部字段telephone。 */
-    @JsonProperty("telephone") private JsonNode telephone;
+    @JsonProperty("telephone") private String telephone;
     /** 读取电话（telephone）；null表示未提供。 */
-    public JsonNode getTelephone() { return telephone == null ? null : telephone.deepCopy(); }
+    public String getTelephone() { return telephone; }
     /** 设置电话（telephone）；不做未获证实的类型转换或默认值填充。 */
-    public void setTelephone(JsonNode value) { telephone = value == null ? null : value.deepCopy(); }
+    public void setTelephone(String value) { telephone = value; }
 
 }

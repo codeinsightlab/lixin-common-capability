@@ -7,46 +7,46 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CNNM_BANK_TRANSFER_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CNNM_BANK_TRANSFER_DOC Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BankTransferDocQueryRow extends E10ObservedRecord {
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_shortname。 */
-    @JsonProperty("company_shortname") private final JsonNode companyShortname;
+    @JsonProperty("company_shortname") private final String companyShortname;
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 业务日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 期间；外部字段period。 */
-    @JsonProperty("period") private final JsonNode period;
+    @JsonProperty("period") private final String period;
     /** 结算方式；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
+    @JsonProperty("settlement_method_name") private final String settlementMethodName;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
+    @JsonProperty("settlement_no") private final String settlementNo;
     /** 转出银行账号；外部字段transfer_out_bank_account_no。 */
-    @JsonProperty("transfer_out_bank_account_no") private final JsonNode transferOutBankAccountNo;
+    @JsonProperty("transfer_out_bank_account_no") private final String transferOutBankAccountNo;
     /** 转入银行账号；外部字段transfer_in_bank_account_no。 */
-    @JsonProperty("transfer_in_bank_account_no") private final JsonNode transferInBankAccountNo;
+    @JsonProperty("transfer_in_bank_account_no") private final String transferInBankAccountNo;
     /** 全称；外部字段company_full_name。 */
-    @JsonProperty("company_full_name") private final JsonNode companyFullName;
+    @JsonProperty("company_full_name") private final String companyFullName;
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private final String settlementMethodNo;
     /** 异货币标识；外部字段is_multi_currency。 */
     @JsonProperty("is_multi_currency") private final Boolean isMultiCurrency;
     /** 货币编号；外部字段transfer_out_currency_no。 */
-    @JsonProperty("transfer_out_currency_no") private final JsonNode transferOutCurrencyNo;
+    @JsonProperty("transfer_out_currency_no") private final String transferOutCurrencyNo;
     /** 货币名称；外部字段transfer_out_currency_name。 */
-    @JsonProperty("transfer_out_currency_name") private final JsonNode transferOutCurrencyName;
+    @JsonProperty("transfer_out_currency_name") private final String transferOutCurrencyName;
     /** 转出汇率；外部字段transfer_out_exchange_rate。 */
     @JsonProperty("transfer_out_exchange_rate") private final BigDecimal transferOutExchangeRate;
     /** 转出金额(本币)；外部字段transfer_out_local_curr_amount。 */
@@ -54,9 +54,9 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     /** 转出金额(原币)；外部字段transfer_out_trans_curr_amount。 */
     @JsonProperty("transfer_out_trans_curr_amount") private final BigDecimal transferOutTransCurrAmount;
     /** 顺序号；外部字段seq_no。 */
-    @JsonProperty("seq_no") private final JsonNode seqNo;
+    @JsonProperty("seq_no") private final String seqNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 汇兑损失；外部字段exchange_loss_amount。 */
     @JsonProperty("exchange_loss_amount") private final BigDecimal exchangeLossAmount;
     /** 已生成管理账簿分录；外部字段is_generate_manage_ledger_entry。 */
@@ -72,61 +72,61 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     /** 转入金额(原币)；外部字段transfer_in_trans_curr_amount。 */
     @JsonProperty("transfer_in_trans_curr_amount") private final BigDecimal transferInTransCurrAmount;
     /** 货币编号；外部字段transfer_in_currency_no。 */
-    @JsonProperty("transfer_in_currency_no") private final JsonNode transferInCurrencyNo;
+    @JsonProperty("transfer_in_currency_no") private final String transferInCurrencyNo;
     /** 货币名称；外部字段transfer_in_currency_name。 */
-    @JsonProperty("transfer_in_currency_name") private final JsonNode transferInCurrencyName;
+    @JsonProperty("transfer_in_currency_name") private final String transferInCurrencyName;
     /** 转入汇率；外部字段transfer_in_exchange_rate。 */
     @JsonProperty("transfer_in_exchange_rate") private final BigDecimal transferInExchangeRate;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private BankTransferDocQueryRow(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyShortname = value("company_shortname");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
-        docNo = value("doc_no");
+        omCompanyId = text("om_company_id");
+        companyShortname = text("company_shortname");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
+        docNo = text("doc_no");
         docDate = text("doc_date");
         bookkeepingDate = text("bookkeeping_date");
-        period = value("period");
-        settlementMethodName = value("settlement_method_name");
-        approveStatus = value("approve_status");
-        settlementNo = value("settlement_no");
-        transferOutBankAccountNo = value("transfer_out_bank_account_no");
-        transferInBankAccountNo = value("transfer_in_bank_account_no");
-        companyFullName = value("company_full_name");
-        settlementMethodNo = value("settlement_method_no");
+        period = text("period");
+        settlementMethodName = text("settlement_method_name");
+        approveStatus = text("approve_status");
+        settlementNo = text("settlement_no");
+        transferOutBankAccountNo = text("transfer_out_bank_account_no");
+        transferInBankAccountNo = text("transfer_in_bank_account_no");
+        companyFullName = text("company_full_name");
+        settlementMethodNo = text("settlement_method_no");
         isMultiCurrency = bool("is_multi_currency");
-        transferOutCurrencyNo = value("transfer_out_currency_no");
-        transferOutCurrencyName = value("transfer_out_currency_name");
+        transferOutCurrencyNo = text("transfer_out_currency_no");
+        transferOutCurrencyName = text("transfer_out_currency_name");
         transferOutExchangeRate = decimal("transfer_out_exchange_rate");
         transferOutLocalCurrAmount = decimal("transfer_out_local_curr_amount");
         transferOutTransCurrAmount = decimal("transfer_out_trans_curr_amount");
-        seqNo = value("seq_no");
-        remark = value("remark");
+        seqNo = text("seq_no");
+        remark = text("remark");
         exchangeLossAmount = decimal("exchange_loss_amount");
         isGenerateManageLedgerEntry = bool("is_generate_manage_ledger_entry");
         isGenerateOrgLedgerEntry = bool("is_generate_org_ledger_entry");
@@ -134,20 +134,20 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
         totalTransCurrSettlementExpense = decimal("total_trans_curr_settlement_expense");
         transferInLocalCurrAmount = decimal("transfer_in_local_curr_amount");
         transferInTransCurrAmount = decimal("transfer_in_trans_curr_amount");
-        transferInCurrencyNo = value("transfer_in_currency_no");
-        transferInCurrencyName = value("transfer_in_currency_name");
+        transferInCurrencyNo = text("transfer_in_currency_no");
+        transferInCurrencyName = text("transfer_in_currency_name");
         transferInExchangeRate = decimal("transfer_in_exchange_rate");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -156,19 +156,19 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public static BankTransferDocQueryRow from(JsonNode node) { return new BankTransferDocQueryRow(node); }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyShortname() { return companyShortname.deepCopy(); }
+    public String getCompanyShortname() { return companyShortname; }
 
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -177,37 +177,37 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取期间（period）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPeriod() { return period.deepCopy(); }
+    public String getPeriod() { return period; }
 
     /** 读取结算方式（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
+    public String getSettlementMethodName() { return settlementMethodName; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取结算号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
 
     /** 读取转出银行账号（transfer_out_bank_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutBankAccountNo() { return transferOutBankAccountNo.deepCopy(); }
+    public String getTransferOutBankAccountNo() { return transferOutBankAccountNo; }
 
     /** 读取转入银行账号（transfer_in_bank_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInBankAccountNo() { return transferInBankAccountNo.deepCopy(); }
+    public String getTransferInBankAccountNo() { return transferInBankAccountNo; }
 
     /** 读取全称（company_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyFullName() { return companyFullName.deepCopy(); }
+    public String getCompanyFullName() { return companyFullName; }
 
     /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
 
     /** 读取异货币标识（is_multi_currency）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsMultiCurrency() { return isMultiCurrency; }
 
     /** 读取货币编号（transfer_out_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutCurrencyNo() { return transferOutCurrencyNo.deepCopy(); }
+    public String getTransferOutCurrencyNo() { return transferOutCurrencyNo; }
 
     /** 读取货币名称（transfer_out_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutCurrencyName() { return transferOutCurrencyName.deepCopy(); }
+    public String getTransferOutCurrencyName() { return transferOutCurrencyName; }
 
     /** 读取转出汇率（transfer_out_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransferOutExchangeRate() { return transferOutExchangeRate; }
@@ -219,10 +219,10 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public BigDecimal getTransferOutTransCurrAmount() { return transferOutTransCurrAmount; }
 
     /** 读取顺序号（seq_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeqNo() { return seqNo.deepCopy(); }
+    public String getSeqNo() { return seqNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取汇兑损失（exchange_loss_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeLossAmount() { return exchangeLossAmount; }
@@ -246,46 +246,46 @@ public final class BankTransferDocQueryRow extends E10ObservedRecord {
     public BigDecimal getTransferInTransCurrAmount() { return transferInTransCurrAmount; }
 
     /** 读取货币编号（transfer_in_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInCurrencyNo() { return transferInCurrencyNo.deepCopy(); }
+    public String getTransferInCurrencyNo() { return transferInCurrencyNo; }
 
     /** 读取货币名称（transfer_in_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInCurrencyName() { return transferInCurrencyName.deepCopy(); }
+    public String getTransferInCurrencyName() { return transferInCurrencyName; }
 
     /** 读取转入汇率（transfer_in_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransferInExchangeRate() { return transferInExchangeRate; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

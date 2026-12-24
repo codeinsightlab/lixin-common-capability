@@ -7,72 +7,72 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_SUPPLIER_FI Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_SUPPLIER_FI Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierFiQueryRow extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司简称；外部字段company_shortname。 */
-    @JsonProperty("company_shortname") private final JsonNode companyShortname;
+    @JsonProperty("company_shortname") private final String companyShortname;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商简称；外部字段supplier_shortname。 */
-    @JsonProperty("supplier_shortname") private final JsonNode supplierShortname;
+    @JsonProperty("supplier_shortname") private final String supplierShortname;
     /** 供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
+    @JsonProperty("supplier_full_name") private final String supplierFullName;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 含税否；外部字段is_tax_included。 */
     @JsonProperty("is_tax_included") private final Boolean isTaxIncluded;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 会计分类编号；外部字段accounting_classification_no。 */
-    @JsonProperty("accounting_classification_no") private final JsonNode accountingClassificationNo;
+    @JsonProperty("accounting_classification_no") private final String accountingClassificationNo;
     /** 会计分类名称；外部字段accounting_classification_name。 */
-    @JsonProperty("accounting_classification_name") private final JsonNode accountingClassificationName;
+    @JsonProperty("accounting_classification_name") private final String accountingClassificationName;
     /** 发票类型编号；外部字段invoice_type_no。 */
-    @JsonProperty("invoice_type_no") private final JsonNode invoiceTypeNo;
+    @JsonProperty("invoice_type_no") private final String invoiceTypeNo;
     /** 发票类型说明；外部字段invoice_type_name。 */
-    @JsonProperty("invoice_type_name") private final JsonNode invoiceTypeName;
+    @JsonProperty("invoice_type_name") private final String invoiceTypeName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private final String settlementMethodNo;
     /** 结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
+    @JsonProperty("settlement_method_name") private final String settlementMethodName;
     /** 员工编号；外部字段payment_salesman_no。 */
-    @JsonProperty("payment_salesman_no") private final JsonNode paymentSalesmanNo;
+    @JsonProperty("payment_salesman_no") private final String paymentSalesmanNo;
     /** 员工姓名；外部字段payment_salesman_name。 */
-    @JsonProperty("payment_salesman_name") private final JsonNode paymentSalesmanName;
+    @JsonProperty("payment_salesman_name") private final String paymentSalesmanName;
     /** 外埠交换所；外部字段out_of_town_clearing_house。 */
     @JsonProperty("out_of_town_clearing_house") private final Boolean outOfTownClearingHouse;
     /** 票据寄领方式；外部字段bill_mailing_picking_method。 */
@@ -80,7 +80,7 @@ public final class SupplierFiQueryRow extends E10ObservedRecord {
     /** 手续费负担方式；外部字段handle_fee_burden_mode。 */
     @JsonProperty("handle_fee_burden_mode") private final BigInteger handleFeeBurdenMode;
     /** 票据抬头全称；外部字段bill_title_full_name。 */
-    @JsonProperty("bill_title_full_name") private final JsonNode billTitleFullName;
+    @JsonProperty("bill_title_full_name") private final String billTitleFullName;
     /** 加值中心寄送发票标识；外部字段value_added_center_send_invoice_flag。 */
     @JsonProperty("value_added_center_send_invoice_flag") private final Boolean valueAddedCenterSendInvoiceFlag;
     /** 买方开立折让单标识；外部字段buyer_issue_credit_note_flag。 */
@@ -88,41 +88,41 @@ public final class SupplierFiQueryRow extends E10ObservedRecord {
 
     private SupplierFiQueryRow(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyShortname = value("company_shortname");
-        supplierNo = value("supplier_no");
-        supplierShortname = value("supplier_shortname");
-        supplierFullName = value("supplier_full_name");
-        approveStatus = value("approve_status");
-        remark = value("remark");
+        omCompanyId = text("om_company_id");
+        companyShortname = text("company_shortname");
+        supplierNo = text("supplier_no");
+        supplierShortname = text("supplier_shortname");
+        supplierFullName = text("supplier_full_name");
+        approveStatus = text("approve_status");
+        remark = text("remark");
         isTaxIncluded = bool("is_tax_included");
-        currencyNo = value("currency_no");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        accountingClassificationNo = value("accounting_classification_no");
-        accountingClassificationName = value("accounting_classification_name");
-        invoiceTypeNo = value("invoice_type_no");
-        invoiceTypeName = value("invoice_type_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        currencyNo = text("currency_no");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionName = text("payment_condition_name");
+        accountingClassificationNo = text("accounting_classification_no");
+        accountingClassificationName = text("accounting_classification_name");
+        invoiceTypeNo = text("invoice_type_no");
+        invoiceTypeName = text("invoice_type_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        settlementMethodNo = value("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
-        paymentSalesmanNo = value("payment_salesman_no");
-        paymentSalesmanName = value("payment_salesman_name");
+        settlementMethodNo = text("settlement_method_no");
+        settlementMethodName = text("settlement_method_name");
+        paymentSalesmanNo = text("payment_salesman_no");
+        paymentSalesmanName = text("payment_salesman_name");
         outOfTownClearingHouse = bool("out_of_town_clearing_house");
         billMailingPickingMethod = integer("bill_mailing_picking_method");
         handleFeeBurdenMode = integer("handle_fee_burden_mode");
-        billTitleFullName = value("bill_title_full_name");
+        billTitleFullName = text("bill_title_full_name");
         valueAddedCenterSendInvoiceFlag = bool("value_added_center_send_invoice_flag");
         buyerIssueCreditNoteFlag = bool("buyer_issue_credit_note_flag");
     }
@@ -132,97 +132,97 @@ public final class SupplierFiQueryRow extends E10ObservedRecord {
     public static SupplierFiQueryRow from(JsonNode node) { return new SupplierFiQueryRow(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司简称（company_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyShortname() { return companyShortname.deepCopy(); }
+    public String getCompanyShortname() { return companyShortname; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商简称（supplier_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierShortname() { return supplierShortname.deepCopy(); }
+    public String getSupplierShortname() { return supplierShortname; }
 
     /** 读取供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
+    public String getSupplierFullName() { return supplierFullName; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取含税否（is_tax_included）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsTaxIncluded() { return isTaxIncluded; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取会计分类编号（accounting_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingClassificationNo() { return accountingClassificationNo.deepCopy(); }
+    public String getAccountingClassificationNo() { return accountingClassificationNo; }
 
     /** 读取会计分类名称（accounting_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingClassificationName() { return accountingClassificationName.deepCopy(); }
+    public String getAccountingClassificationName() { return accountingClassificationName; }
 
     /** 读取发票类型编号（invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceTypeNo() { return invoiceTypeNo.deepCopy(); }
+    public String getInvoiceTypeNo() { return invoiceTypeNo; }
 
     /** 读取发票类型说明（invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceTypeName() { return invoiceTypeName.deepCopy(); }
+    public String getInvoiceTypeName() { return invoiceTypeName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
 
     /** 读取结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
+    public String getSettlementMethodName() { return settlementMethodName; }
 
     /** 读取员工编号（payment_salesman_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentSalesmanNo() { return paymentSalesmanNo.deepCopy(); }
+    public String getPaymentSalesmanNo() { return paymentSalesmanNo; }
 
     /** 读取员工姓名（payment_salesman_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentSalesmanName() { return paymentSalesmanName.deepCopy(); }
+    public String getPaymentSalesmanName() { return paymentSalesmanName; }
 
     /** 读取外埠交换所（out_of_town_clearing_house）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getOutOfTownClearingHouse() { return outOfTownClearingHouse; }
@@ -234,7 +234,7 @@ public final class SupplierFiQueryRow extends E10ObservedRecord {
     public BigInteger getHandleFeeBurdenMode() { return handleFeeBurdenMode; }
 
     /** 读取票据抬头全称（bill_title_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBillTitleFullName() { return billTitleFullName.deepCopy(); }
+    public String getBillTitleFullName() { return billTitleFullName; }
 
     /** 读取加值中心寄送发票标识（value_added_center_send_invoice_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getValueAddedCenterSendInvoiceFlag() { return valueAddedCenterSendInvoiceFlag; }

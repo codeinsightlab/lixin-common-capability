@@ -10,110 +10,110 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PaymentReqDocReadResponseDataPaymentReqDocDPaymentReqDocSd extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 账款类型；外部字段payment_type。 */
-    @JsonProperty("payment_type") private final JsonNode paymentType;
+    @JsonProperty("payment_type") private final String paymentType;
     /** 应付余额；外部字段payable_balance。 */
-    @JsonProperty("payable_balance") private final JsonNode payableBalance;
+    @JsonProperty("payable_balance") private final String payableBalance;
     /** 记账日期；外部字段bookkeeping_date。 */
-    @JsonProperty("bookkeeping_date") private final JsonNode bookkeepingDate;
+    @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 已冻结金额；外部字段freeze_amount。 */
-    @JsonProperty("freeze_amount") private final JsonNode freezeAmount;
+    @JsonProperty("freeze_amount") private final String freezeAmount;
     /** 可核销金额；外部字段verifiable_amount。 */
-    @JsonProperty("verifiable_amount") private final JsonNode verifiableAmount;
+    @JsonProperty("verifiable_amount") private final String verifiableAmount;
     /** 核销金额；外部字段verification_amount。 */
-    @JsonProperty("verification_amount") private final JsonNode verificationAmount;
+    @JsonProperty("verification_amount") private final String verificationAmount;
     /** 核销金额合计；外部字段total_verification_amount。 */
-    @JsonProperty("total_verification_amount") private final JsonNode totalVerificationAmount;
+    @JsonProperty("total_verification_amount") private final String totalVerificationAmount;
     /** 付款货币等值金额；外部字段payment_trans_curr_equiv_amount。 */
-    @JsonProperty("payment_trans_curr_equiv_amount") private final JsonNode paymentTransCurrEquivAmount;
+    @JsonProperty("payment_trans_curr_equiv_amount") private final String paymentTransCurrEquivAmount;
     /** 现金折扣；外部字段cash_discount。 */
-    @JsonProperty("cash_discount") private final JsonNode cashDiscount;
+    @JsonProperty("cash_discount") private final String cashDiscount;
     /** 利得；外部字段profit。 */
-    @JsonProperty("profit") private final JsonNode profit;
+    @JsonProperty("profit") private final String profit;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 付款核销_现金折扣；外部字段payment_verification_cash_discount。 */
-    @JsonProperty("payment_verification_cash_discount") private final JsonNode paymentVerificationCashDiscount;
+    @JsonProperty("payment_verification_cash_discount") private final String paymentVerificationCashDiscount;
     /** 付款核销_等值金额；外部字段payment_verification_equivalence_amount。 */
-    @JsonProperty("payment_verification_equivalence_amount") private final JsonNode paymentVerificationEquivalenceAmount;
+    @JsonProperty("payment_verification_equivalence_amount") private final String paymentVerificationEquivalenceAmount;
     /** 付款核销_利得；外部字段payment_verification_profit。 */
-    @JsonProperty("payment_verification_profit") private final JsonNode paymentVerificationProfit;
+    @JsonProperty("payment_verification_profit") private final String paymentVerificationProfit;
     /** 付款核销_状态；外部字段payment_verification_status。 */
-    @JsonProperty("payment_verification_status") private final JsonNode paymentVerificationStatus;
+    @JsonProperty("payment_verification_status") private final String paymentVerificationStatus;
     /** 付款核销_核销金额；外部字段payment_verification_verification_amount。 */
-    @JsonProperty("payment_verification_verification_amount") private final JsonNode paymentVerificationVerificationAmount;
+    @JsonProperty("payment_verification_verification_amount") private final String paymentVerificationVerificationAmount;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 应付单据RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 应付单据单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 应付单据序号；外部字段source_doc_seq。 */
-    @JsonProperty("source_doc_seq") private final JsonNode sourceDocSeq;
+    @JsonProperty("source_doc_seq") private final String sourceDocSeq;
 
     private PaymentReqDocReadResponseDataPaymentReqDocDPaymentReqDocSd(JsonNode node) {
         super(node);
-        seq = value("seq");
-        paymentType = value("payment_type");
-        payableBalance = value("payable_balance");
-        bookkeepingDate = value("bookkeeping_date");
-        freezeAmount = value("freeze_amount");
-        verifiableAmount = value("verifiable_amount");
-        verificationAmount = value("verification_amount");
-        totalVerificationAmount = value("total_verification_amount");
-        paymentTransCurrEquivAmount = value("payment_trans_curr_equiv_amount");
-        cashDiscount = value("cash_discount");
-        profit = value("profit");
-        remark = value("remark");
-        paymentVerificationCashDiscount = value("payment_verification_cash_discount");
-        paymentVerificationEquivalenceAmount = value("payment_verification_equivalence_amount");
-        paymentVerificationProfit = value("payment_verification_profit");
-        paymentVerificationStatus = value("payment_verification_status");
-        paymentVerificationVerificationAmount = value("payment_verification_verification_amount");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        sourceTypeKey = value("source_type_key");
-        sourceDocNo = value("source_doc_no");
-        sourceDocSeq = value("source_doc_seq");
+        seq = text("seq");
+        paymentType = text("payment_type");
+        payableBalance = text("payable_balance");
+        bookkeepingDate = text("bookkeeping_date");
+        freezeAmount = text("freeze_amount");
+        verifiableAmount = text("verifiable_amount");
+        verificationAmount = text("verification_amount");
+        totalVerificationAmount = text("total_verification_amount");
+        paymentTransCurrEquivAmount = text("payment_trans_curr_equiv_amount");
+        cashDiscount = text("cash_discount");
+        profit = text("profit");
+        remark = text("remark");
+        paymentVerificationCashDiscount = text("payment_verification_cash_discount");
+        paymentVerificationEquivalenceAmount = text("payment_verification_equivalence_amount");
+        paymentVerificationProfit = text("payment_verification_profit");
+        paymentVerificationStatus = text("payment_verification_status");
+        paymentVerificationVerificationAmount = text("payment_verification_verification_amount");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
+        sourceTypeKey = text("source_type_key");
+        sourceDocNo = text("source_doc_no");
+        sourceDocSeq = text("source_doc_seq");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -121,105 +121,105 @@ public final class PaymentReqDocReadResponseDataPaymentReqDocDPaymentReqDocSd ex
     public static PaymentReqDocReadResponseDataPaymentReqDocDPaymentReqDocSd from(JsonNode node) { return new PaymentReqDocReadResponseDataPaymentReqDocDPaymentReqDocSd(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取账款类型（payment_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentType() { return paymentType.deepCopy(); }
+    public String getPaymentType() { return paymentType; }
 
     /** 读取应付余额（payable_balance）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPayableBalance() { return payableBalance.deepCopy(); }
+    public String getPayableBalance() { return payableBalance; }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookkeepingDate() { return bookkeepingDate.deepCopy(); }
+    public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取已冻结金额（freeze_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFreezeAmount() { return freezeAmount.deepCopy(); }
+    public String getFreezeAmount() { return freezeAmount; }
 
     /** 读取可核销金额（verifiable_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVerifiableAmount() { return verifiableAmount.deepCopy(); }
+    public String getVerifiableAmount() { return verifiableAmount; }
 
     /** 读取核销金额（verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVerificationAmount() { return verificationAmount.deepCopy(); }
+    public String getVerificationAmount() { return verificationAmount; }
 
     /** 读取核销金额合计（total_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTotalVerificationAmount() { return totalVerificationAmount.deepCopy(); }
+    public String getTotalVerificationAmount() { return totalVerificationAmount; }
 
     /** 读取付款货币等值金额（payment_trans_curr_equiv_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentTransCurrEquivAmount() { return paymentTransCurrEquivAmount.deepCopy(); }
+    public String getPaymentTransCurrEquivAmount() { return paymentTransCurrEquivAmount; }
 
     /** 读取现金折扣（cash_discount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashDiscount() { return cashDiscount.deepCopy(); }
+    public String getCashDiscount() { return cashDiscount; }
 
     /** 读取利得（profit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProfit() { return profit.deepCopy(); }
+    public String getProfit() { return profit; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取付款核销_现金折扣（payment_verification_cash_discount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentVerificationCashDiscount() { return paymentVerificationCashDiscount.deepCopy(); }
+    public String getPaymentVerificationCashDiscount() { return paymentVerificationCashDiscount; }
 
     /** 读取付款核销_等值金额（payment_verification_equivalence_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentVerificationEquivalenceAmount() { return paymentVerificationEquivalenceAmount.deepCopy(); }
+    public String getPaymentVerificationEquivalenceAmount() { return paymentVerificationEquivalenceAmount; }
 
     /** 读取付款核销_利得（payment_verification_profit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentVerificationProfit() { return paymentVerificationProfit.deepCopy(); }
+    public String getPaymentVerificationProfit() { return paymentVerificationProfit; }
 
     /** 读取付款核销_状态（payment_verification_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentVerificationStatus() { return paymentVerificationStatus.deepCopy(); }
+    public String getPaymentVerificationStatus() { return paymentVerificationStatus; }
 
     /** 读取付款核销_核销金额（payment_verification_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentVerificationVerificationAmount() { return paymentVerificationVerificationAmount.deepCopy(); }
+    public String getPaymentVerificationVerificationAmount() { return paymentVerificationVerificationAmount; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取应付单据RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取应付单据单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取应付单据序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocSeq() { return sourceDocSeq.deepCopy(); }
+    public String getSourceDocSeq() { return sourceDocSeq; }
 
 }

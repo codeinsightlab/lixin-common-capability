@@ -7,97 +7,97 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SF_OPERATION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SF_OPERATION Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class OperationQueryRow extends E10ObservedRecord {
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 工艺编号；外部字段op_no。 */
-    @JsonProperty("op_no") private final JsonNode opNo;
+    @JsonProperty("op_no") private final String opNo;
     /** 工艺名称；外部字段op_name。 */
-    @JsonProperty("op_name") private final JsonNode opName;
+    @JsonProperty("op_name") private final String opName;
     /** 工艺说明；外部字段op_description。 */
-    @JsonProperty("op_description") private final JsonNode opDescription;
+    @JsonProperty("op_description") private final String opDescription;
     /** 加工前单位；外部字段before_process_unit_name。 */
-    @JsonProperty("before_process_unit_name") private final JsonNode beforeProcessUnitName;
+    @JsonProperty("before_process_unit_name") private final String beforeProcessUnitName;
     /** 加工后单位；外部字段after_process_unit_name。 */
-    @JsonProperty("after_process_unit_name") private final JsonNode afterProcessUnitName;
+    @JsonProperty("after_process_unit_name") private final String afterProcessUnitName;
     /** 工作中心约束；外部字段workstation_constrain。 */
     @JsonProperty("workstation_constrain") private final Boolean workstationConstrain;
     /** 质检模式；外部字段quality_inspection_mode。 */
-    @JsonProperty("quality_inspection_mode") private final JsonNode qualityInspectionMode;
+    @JsonProperty("quality_inspection_mode") private final String qualityInspectionMode;
     /** 自动判定；外部字段auto_judge。 */
     @JsonProperty("auto_judge") private final Boolean autoJudge;
     /** 类型；外部字段type。 */
-    @JsonProperty("type") private final JsonNode type;
+    @JsonProperty("type") private final String type;
     /** 超入率；外部字段over_stock_in_rate。 */
     @JsonProperty("over_stock_in_rate") private final BigDecimal overStockInRate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 子工艺；外部字段sub_op_control。 */
     @JsonProperty("sub_op_control") private final Boolean subOpControl;
     /** 性质；外部字段op_property。 */
-    @JsonProperty("op_property") private final JsonNode opProperty;
+    @JsonProperty("op_property") private final String opProperty;
 
     private OperationQueryRow(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        opNo = value("op_no");
-        opName = value("op_name");
-        opDescription = value("op_description");
-        beforeProcessUnitName = value("before_process_unit_name");
-        afterProcessUnitName = value("after_process_unit_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        opNo = text("op_no");
+        opName = text("op_name");
+        opDescription = text("op_description");
+        beforeProcessUnitName = text("before_process_unit_name");
+        afterProcessUnitName = text("after_process_unit_name");
         workstationConstrain = bool("workstation_constrain");
-        qualityInspectionMode = value("quality_inspection_mode");
+        qualityInspectionMode = text("quality_inspection_mode");
         autoJudge = bool("auto_judge");
-        type = value("type");
+        type = text("type");
         overStockInRate = decimal("over_stock_in_rate");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         subOpControl = bool("sub_op_control");
-        opProperty = value("op_property");
+        opProperty = text("op_property");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -105,79 +105,79 @@ public final class OperationQueryRow extends E10ObservedRecord {
     public static OperationQueryRow from(JsonNode node) { return new OperationQueryRow(node); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取工艺编号（op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpNo() { return opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
 
     /** 读取工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpName() { return opName.deepCopy(); }
+    public String getOpName() { return opName; }
 
     /** 读取工艺说明（op_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpDescription() { return opDescription.deepCopy(); }
+    public String getOpDescription() { return opDescription; }
 
     /** 读取加工前单位（before_process_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeforeProcessUnitName() { return beforeProcessUnitName.deepCopy(); }
+    public String getBeforeProcessUnitName() { return beforeProcessUnitName; }
 
     /** 读取加工后单位（after_process_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAfterProcessUnitName() { return afterProcessUnitName.deepCopy(); }
+    public String getAfterProcessUnitName() { return afterProcessUnitName; }
 
     /** 读取工作中心约束（workstation_constrain）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getWorkstationConstrain() { return workstationConstrain; }
 
     /** 读取质检模式（quality_inspection_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQualityInspectionMode() { return qualityInspectionMode.deepCopy(); }
+    public String getQualityInspectionMode() { return qualityInspectionMode; }
 
     /** 读取自动判定（auto_judge）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAutoJudge() { return autoJudge; }
 
     /** 读取类型（type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getType() { return type.deepCopy(); }
+    public String getType() { return type; }
 
     /** 读取超入率（over_stock_in_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getOverStockInRate() { return overStockInRate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -186,6 +186,6 @@ public final class OperationQueryRow extends E10ObservedRecord {
     public Boolean getSubOpControl() { return subOpControl; }
 
     /** 读取性质（op_property）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpProperty() { return opProperty.deepCopy(); }
+    public String getOpProperty() { return opProperty; }
 
 }

@@ -7,32 +7,32 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AP_EMP_LOAN_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AP_EMP_LOAN_DOC Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 单据名称；外部字段doc_name。 */
-    @JsonProperty("doc_name") private final JsonNode docName;
+    @JsonProperty("doc_name") private final String docName;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 申请日期；外部字段application_date。 */
     @JsonProperty("application_date") private final String applicationDate;
     /** 借款人收款方式；外部字段borrower_receive_method。 */
     @JsonProperty("borrower_receive_method") private final BigInteger borrowerReceiveMethod;
     /** 借款人银行全称；外部字段borrower_bank_full_name。 */
-    @JsonProperty("borrower_bank_full_name") private final JsonNode borrowerBankFullName;
+    @JsonProperty("borrower_bank_full_name") private final String borrowerBankFullName;
     /** 借款人账号；外部字段borrower_account_no。 */
-    @JsonProperty("borrower_account_no") private final JsonNode borrowerAccountNo;
+    @JsonProperty("borrower_account_no") private final String borrowerAccountNo;
     /** 其他应收项目；外部字段other_receivable_project_name。 */
-    @JsonProperty("other_receivable_project_name") private final JsonNode otherReceivableProjectName;
+    @JsonProperty("other_receivable_project_name") private final String otherReceivableProjectName;
     /** 借款原因；外部字段borrow_reason。 */
-    @JsonProperty("borrow_reason") private final JsonNode borrowReason;
+    @JsonProperty("borrow_reason") private final String borrowReason;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 借款金额；外部字段borrow_amount。 */
     @JsonProperty("borrow_amount") private final BigDecimal borrowAmount;
     /** 申请确认日期；外部字段application_confirm_date。 */
@@ -46,7 +46,7 @@ public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     /** 核准结果；外部字段approve_result。 */
     @JsonProperty("approve_result") private final BigInteger approveResult;
     /** 退单人员；外部字段return_doc_person。 */
-    @JsonProperty("return_doc_person") private final JsonNode returnDocPerson;
+    @JsonProperty("return_doc_person") private final String returnDocPerson;
     /** 退单日期；外部字段return_doc_date。 */
     @JsonProperty("return_doc_date") private final String returnDocDate;
     /** 退回补充；外部字段return_replenish。 */
@@ -58,87 +58,87 @@ public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     /** 零用金标识；外部字段petty_cash_flag。 */
     @JsonProperty("petty_cash_flag") private final Boolean pettyCashFlag;
     /** 零用金账户名称；外部字段petty_cash_account_name。 */
-    @JsonProperty("petty_cash_account_name") private final JsonNode pettyCashAccountName;
+    @JsonProperty("petty_cash_account_name") private final String pettyCashAccountName;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 借款人编号；外部字段borrower_no。 */
-    @JsonProperty("borrower_no") private final JsonNode borrowerNo;
+    @JsonProperty("borrower_no") private final String borrowerNo;
     /** 借款人姓名；外部字段borrower_name。 */
-    @JsonProperty("borrower_name") private final JsonNode borrowerName;
+    @JsonProperty("borrower_name") private final String borrowerName;
     /** 责任部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private EmpLoanDocQueryRow(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        docName = value("doc_name");
-        docNo = value("doc_no");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        docName = text("doc_name");
+        docNo = text("doc_no");
         applicationDate = text("application_date");
         borrowerReceiveMethod = integer("borrower_receive_method");
-        borrowerBankFullName = value("borrower_bank_full_name");
-        borrowerAccountNo = value("borrower_account_no");
-        otherReceivableProjectName = value("other_receivable_project_name");
-        borrowReason = value("borrow_reason");
-        currencyNo = value("currency_no");
+        borrowerBankFullName = text("borrower_bank_full_name");
+        borrowerAccountNo = text("borrower_account_no");
+        otherReceivableProjectName = text("other_receivable_project_name");
+        borrowReason = text("borrow_reason");
+        currencyNo = text("currency_no");
         borrowAmount = decimal("borrow_amount");
         applicationConfirmDate = text("application_confirm_date");
         applicationStatus = integer("application_status");
         approveAmount = decimal("approve_amount");
         approveDay = text("approve_day");
         approveResult = integer("approve_result");
-        returnDocPerson = value("return_doc_person");
+        returnDocPerson = text("return_doc_person");
         returnDocDate = text("return_doc_date");
         returnReplenish = bool("return_replenish");
         paymentAmount = decimal("payment_amount");
         notPaymentAmount = decimal("not_payment_amount");
         pettyCashFlag = bool("petty_cash_flag");
-        pettyCashAccountName = value("petty_cash_account_name");
-        approveStatus = value("approve_status");
-        borrowerNo = value("borrower_no");
-        borrowerName = value("borrower_name");
-        responsibilityDepartmentName = value("responsibility_department_name");
-        projectName = value("project_name");
-        remark = value("remark");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        pettyCashAccountName = text("petty_cash_account_name");
+        approveStatus = text("approve_status");
+        borrowerNo = text("borrower_no");
+        borrowerName = text("borrower_name");
+        responsibilityDepartmentName = text("responsibility_department_name");
+        projectName = text("project_name");
+        remark = text("remark");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -147,16 +147,16 @@ public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     public static EmpLoanDocQueryRow from(JsonNode node) { return new EmpLoanDocQueryRow(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取单据名称（doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocName() { return docName.deepCopy(); }
+    public String getDocName() { return docName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取申请日期（application_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApplicationDate() { return applicationDate; }
@@ -165,19 +165,19 @@ public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     public BigInteger getBorrowerReceiveMethod() { return borrowerReceiveMethod; }
 
     /** 读取借款人银行全称（borrower_bank_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowerBankFullName() { return borrowerBankFullName.deepCopy(); }
+    public String getBorrowerBankFullName() { return borrowerBankFullName; }
 
     /** 读取借款人账号（borrower_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowerAccountNo() { return borrowerAccountNo.deepCopy(); }
+    public String getBorrowerAccountNo() { return borrowerAccountNo; }
 
     /** 读取其他应收项目（other_receivable_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOtherReceivableProjectName() { return otherReceivableProjectName.deepCopy(); }
+    public String getOtherReceivableProjectName() { return otherReceivableProjectName; }
 
     /** 读取借款原因（borrow_reason）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowReason() { return borrowReason.deepCopy(); }
+    public String getBorrowReason() { return borrowReason; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取借款金额（borrow_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBorrowAmount() { return borrowAmount; }
@@ -198,7 +198,7 @@ public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     public BigInteger getApproveResult() { return approveResult; }
 
     /** 读取退单人员（return_doc_person）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReturnDocPerson() { return returnDocPerson.deepCopy(); }
+    public String getReturnDocPerson() { return returnDocPerson; }
 
     /** 读取退单日期（return_doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getReturnDocDate() { return returnDocDate; }
@@ -216,58 +216,58 @@ public final class EmpLoanDocQueryRow extends E10ObservedRecord {
     public Boolean getPettyCashFlag() { return pettyCashFlag; }
 
     /** 读取零用金账户名称（petty_cash_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPettyCashAccountName() { return pettyCashAccountName.deepCopy(); }
+    public String getPettyCashAccountName() { return pettyCashAccountName; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取借款人编号（borrower_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowerNo() { return borrowerNo.deepCopy(); }
+    public String getBorrowerNo() { return borrowerNo; }
 
     /** 读取借款人姓名（borrower_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowerName() { return borrowerName.deepCopy(); }
+    public String getBorrowerName() { return borrowerName; }
 
     /** 读取责任部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

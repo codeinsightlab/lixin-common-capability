@@ -14,39 +14,39 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 调出方来源类型关键；外部字段transferor_source_type_key。 */
-    @JsonProperty("transferor_source_type_key") private final JsonNode transferorSourceTypeKey;
+    @JsonProperty("transferor_source_type_key") private final String transferorSourceTypeKey;
     /** 转出单号；外部字段transfer_out_no。 */
-    @JsonProperty("transfer_out_no") private final JsonNode transferOutNo;
+    @JsonProperty("transfer_out_no") private final String transferOutNo;
     /** 调入方来源类型关键；外部字段transferee_source_type_key。 */
-    @JsonProperty("transferee_source_type_key") private final JsonNode transfereeSourceTypeKey;
+    @JsonProperty("transferee_source_type_key") private final String transfereeSourceTypeKey;
     /** 转入单号；外部字段transfer_in_no。 */
-    @JsonProperty("transfer_in_no") private final JsonNode transferInNo;
+    @JsonProperty("transfer_in_no") private final String transferInNo;
     /** 商品类型；外部字段goods_type。 */
-    @JsonProperty("goods_type") private final JsonNode goodsType;
+    @JsonProperty("goods_type") private final String goodsType;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
+    @JsonProperty("item_desc") private final String itemDesc;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private final String businessUnitNo;
     /** 业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
+    @JsonProperty("business_unit_name") private final String businessUnitName;
     /** 取价方式；外部字段valuation_method。 */
-    @JsonProperty("valuation_method") private final JsonNode valuationMethod;
+    @JsonProperty("valuation_method") private final String valuationMethod;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 比例；外部字段rate。 */
     @JsonProperty("rate") private final BigDecimal rate;
     /** 计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
+    @JsonProperty("valuation_unit_no") private final String valuationUnitNo;
     /** 计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
+    @JsonProperty("valuation_unit_name") private final String valuationUnitName;
     /** 单价；外部字段price。 */
     @JsonProperty("price") private final BigDecimal price;
     /** 折扣率；外部字段discount_rate。 */
@@ -58,9 +58,9 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     /** 折扣金额；外部字段discount_amount。 */
     @JsonProperty("discount_amount") private final BigDecimal discountAmount;
     /** 调出方税种编号；外部字段transferor_tax_no。 */
-    @JsonProperty("transferor_tax_no") private final JsonNode transferorTaxNo;
+    @JsonProperty("transferor_tax_no") private final String transferorTaxNo;
     /** 调出方税种名称；外部字段transferor_tax_name。 */
-    @JsonProperty("transferor_tax_name") private final JsonNode transferorTaxName;
+    @JsonProperty("transferor_tax_name") private final String transferorTaxName;
     /** 调出方税率；外部字段transferor_tax_rate。 */
     @JsonProperty("transferor_tax_rate") private final BigDecimal transferorTaxRate;
     /** 调出方原币未税金额；外部字段transferor_trans_curr_not_tax_amount。 */
@@ -72,13 +72,13 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     /** 调出方本币税额；外部字段transferor_local_curr_tax。 */
     @JsonProperty("transferor_local_curr_tax") private final BigDecimal transferorLocalCurrTax;
     /** 调出方项目编号；外部字段transferor_project_no。 */
-    @JsonProperty("transferor_project_no") private final JsonNode transferorProjectNo;
+    @JsonProperty("transferor_project_no") private final String transferorProjectNo;
     /** 调出方项目名称；外部字段transferor_project_name。 */
-    @JsonProperty("transferor_project_name") private final JsonNode transferorProjectName;
+    @JsonProperty("transferor_project_name") private final String transferorProjectName;
     /** 调入方税种编号；外部字段transferee_tax_no。 */
-    @JsonProperty("transferee_tax_no") private final JsonNode transfereeTaxNo;
+    @JsonProperty("transferee_tax_no") private final String transfereeTaxNo;
     /** 调入方税种名称；外部字段transferee_tax_name。 */
-    @JsonProperty("transferee_tax_name") private final JsonNode transfereeTaxName;
+    @JsonProperty("transferee_tax_name") private final String transfereeTaxName;
     /** 调入方税率；外部字段transferee_tax_rate。 */
     @JsonProperty("transferee_tax_rate") private final BigDecimal transfereeTaxRate;
     /** 调入方原币未税金额；外部字段transferee_trans_curr_not_tax_amount。 */
@@ -90,110 +90,110 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     /** 调入方本币税额；外部字段transferee_local_curr_tax。 */
     @JsonProperty("transferee_local_curr_tax") private final BigDecimal transfereeLocalCurrTax;
     /** 调入方项目编号；外部字段transferee_project_no。 */
-    @JsonProperty("transferee_project_no") private final JsonNode transfereeProjectNo;
+    @JsonProperty("transferee_project_no") private final String transfereeProjectNo;
     /** 调入方项目名称；外部字段transferee_project_name。 */
-    @JsonProperty("transferee_project_name") private final JsonNode transfereeProjectName;
+    @JsonProperty("transferee_project_name") private final String transfereeProjectName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private final String customerItemNo;
     /** 客户品名；外部字段customer_item_desc。 */
-    @JsonProperty("customer_item_desc") private final JsonNode customerItemDesc;
+    @JsonProperty("customer_item_desc") private final String customerItemDesc;
     /** 客户规格；外部字段customer_item_spec。 */
-    @JsonProperty("customer_item_spec") private final JsonNode customerItemSpec;
+    @JsonProperty("customer_item_spec") private final String customerItemSpec;
     /** 客户特征码；外部字段customer_item_feature_no。 */
-    @JsonProperty("customer_item_feature_no") private final JsonNode customerItemFeatureNo;
+    @JsonProperty("customer_item_feature_no") private final String customerItemFeatureNo;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private InnerSettlementDocReadResponseDataInnerSettlementDocD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        transferorSourceTypeKey = value("transferor_source_type_key");
-        transferOutNo = value("transfer_out_no");
-        transfereeSourceTypeKey = value("transferee_source_type_key");
-        transferInNo = value("transfer_in_no");
-        goodsType = value("goods_type");
-        itemNo = value("item_no");
-        itemDesc = value("item_desc");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
+        transferorSourceTypeKey = text("transferor_source_type_key");
+        transferOutNo = text("transfer_out_no");
+        transfereeSourceTypeKey = text("transferee_source_type_key");
+        transferInNo = text("transfer_in_no");
+        goodsType = text("goods_type");
+        itemNo = text("item_no");
+        itemDesc = text("item_desc");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
         businessQty = exchangeDecimal("business_qty");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        valuationMethod = value("valuation_method");
+        businessUnitNo = text("business_unit_no");
+        businessUnitName = text("business_unit_name");
+        valuationMethod = text("valuation_method");
         valuationQty = exchangeDecimal("valuation_qty");
         rate = exchangeDecimal("rate");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
+        valuationUnitNo = text("valuation_unit_no");
+        valuationUnitName = text("valuation_unit_name");
         price = exchangeDecimal("price");
         discountRate = exchangeDecimal("discount_rate");
         afterDiscountPrice = exchangeDecimal("after_discount_price");
         amount = exchangeDecimal("amount");
         discountAmount = exchangeDecimal("discount_amount");
-        transferorTaxNo = value("transferor_tax_no");
-        transferorTaxName = value("transferor_tax_name");
+        transferorTaxNo = text("transferor_tax_no");
+        transferorTaxName = text("transferor_tax_name");
         transferorTaxRate = exchangeDecimal("transferor_tax_rate");
         transferorTransCurrNotTaxAmount = exchangeDecimal("transferor_trans_curr_not_tax_amount");
         transferorTransCurrTax = exchangeDecimal("transferor_trans_curr_tax");
         transferorLocalCurrNotTaxAmount = exchangeDecimal("transferor_local_curr_not_tax_amount");
         transferorLocalCurrTax = exchangeDecimal("transferor_local_curr_tax");
-        transferorProjectNo = value("transferor_project_no");
-        transferorProjectName = value("transferor_project_name");
-        transfereeTaxNo = value("transferee_tax_no");
-        transfereeTaxName = value("transferee_tax_name");
+        transferorProjectNo = text("transferor_project_no");
+        transferorProjectName = text("transferor_project_name");
+        transfereeTaxNo = text("transferee_tax_no");
+        transfereeTaxName = text("transferee_tax_name");
         transfereeTaxRate = exchangeDecimal("transferee_tax_rate");
         transfereeTransCurrNotTaxAmount = exchangeDecimal("transferee_trans_curr_not_tax_amount");
         transfereeTransCurrTax = exchangeDecimal("transferee_trans_curr_tax");
         transfereeLocalCurrNotTaxAmount = exchangeDecimal("transferee_local_curr_not_tax_amount");
         transfereeLocalCurrTax = exchangeDecimal("transferee_local_curr_tax");
-        transfereeProjectNo = value("transferee_project_no");
-        transfereeProjectName = value("transferee_project_name");
-        remark = value("remark");
-        customerItemNo = value("customer_item_no");
-        customerItemDesc = value("customer_item_desc");
-        customerItemSpec = value("customer_item_spec");
-        customerItemFeatureNo = value("customer_item_feature_no");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        transfereeProjectNo = text("transferee_project_no");
+        transfereeProjectName = text("transferee_project_name");
+        remark = text("remark");
+        customerItemNo = text("customer_item_no");
+        customerItemDesc = text("customer_item_desc");
+        customerItemSpec = text("customer_item_spec");
+        customerItemFeatureNo = text("customer_item_feature_no");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -204,43 +204,43 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     public BigInteger getSeq() { return seq; }
 
     /** 读取调出方来源类型关键（transferor_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorSourceTypeKey() { return transferorSourceTypeKey.deepCopy(); }
+    public String getTransferorSourceTypeKey() { return transferorSourceTypeKey; }
 
     /** 读取转出单号（transfer_out_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutNo() { return transferOutNo.deepCopy(); }
+    public String getTransferOutNo() { return transferOutNo; }
 
     /** 读取调入方来源类型关键（transferee_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeSourceTypeKey() { return transfereeSourceTypeKey.deepCopy(); }
+    public String getTransfereeSourceTypeKey() { return transfereeSourceTypeKey; }
 
     /** 读取转入单号（transfer_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInNo() { return transferInNo.deepCopy(); }
+    public String getTransferInNo() { return transferInNo; }
 
     /** 读取商品类型（goods_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGoodsType() { return goodsType.deepCopy(); }
+    public String getGoodsType() { return goodsType; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBusinessQty() { return businessQty; }
 
     /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
 
     /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
+    public String getBusinessUnitName() { return businessUnitName; }
 
     /** 读取取价方式（valuation_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationMethod() { return valuationMethod.deepCopy(); }
+    public String getValuationMethod() { return valuationMethod; }
 
     /** 读取计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationQty() { return valuationQty; }
@@ -249,10 +249,10 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     public BigDecimal getRate() { return rate; }
 
     /** 读取计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
+    public String getValuationUnitNo() { return valuationUnitNo; }
 
     /** 读取计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
+    public String getValuationUnitName() { return valuationUnitName; }
 
     /** 读取单价（price）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPrice() { return price; }
@@ -270,10 +270,10 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     public BigDecimal getDiscountAmount() { return discountAmount; }
 
     /** 读取调出方税种编号（transferor_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorTaxNo() { return transferorTaxNo.deepCopy(); }
+    public String getTransferorTaxNo() { return transferorTaxNo; }
 
     /** 读取调出方税种名称（transferor_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorTaxName() { return transferorTaxName.deepCopy(); }
+    public String getTransferorTaxName() { return transferorTaxName; }
 
     /** 读取调出方税率（transferor_tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransferorTaxRate() { return transferorTaxRate; }
@@ -291,16 +291,16 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     public BigDecimal getTransferorLocalCurrTax() { return transferorLocalCurrTax; }
 
     /** 读取调出方项目编号（transferor_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorProjectNo() { return transferorProjectNo.deepCopy(); }
+    public String getTransferorProjectNo() { return transferorProjectNo; }
 
     /** 读取调出方项目名称（transferor_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferorProjectName() { return transferorProjectName.deepCopy(); }
+    public String getTransferorProjectName() { return transferorProjectName; }
 
     /** 读取调入方税种编号（transferee_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeTaxNo() { return transfereeTaxNo.deepCopy(); }
+    public String getTransfereeTaxNo() { return transfereeTaxNo; }
 
     /** 读取调入方税种名称（transferee_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeTaxName() { return transfereeTaxName.deepCopy(); }
+    public String getTransfereeTaxName() { return transfereeTaxName; }
 
     /** 读取调入方税率（transferee_tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransfereeTaxRate() { return transfereeTaxRate; }
@@ -318,66 +318,66 @@ public final class InnerSettlementDocReadResponseDataInnerSettlementDocD extends
     public BigDecimal getTransfereeLocalCurrTax() { return transfereeLocalCurrTax; }
 
     /** 读取调入方项目编号（transferee_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeProjectNo() { return transfereeProjectNo.deepCopy(); }
+    public String getTransfereeProjectNo() { return transfereeProjectNo; }
 
     /** 读取调入方项目名称（transferee_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransfereeProjectName() { return transfereeProjectName.deepCopy(); }
+    public String getTransfereeProjectName() { return transfereeProjectName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
 
     /** 读取客户品名（customer_item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemDesc() { return customerItemDesc.deepCopy(); }
+    public String getCustomerItemDesc() { return customerItemDesc; }
 
     /** 读取客户规格（customer_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemSpec() { return customerItemSpec.deepCopy(); }
+    public String getCustomerItemSpec() { return customerItemSpec; }
 
     /** 读取客户特征码（customer_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemFeatureNo() { return customerItemFeatureNo.deepCopy(); }
+    public String getCustomerItemFeatureNo() { return customerItemFeatureNo; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

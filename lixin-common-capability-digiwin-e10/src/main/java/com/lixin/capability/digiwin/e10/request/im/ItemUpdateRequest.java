@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,46 +12,46 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemUpdateRequest {
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private JsonNode itemName;
+    @JsonProperty("item_name") private String itemName;
     /** 读取品名（item_name）；null表示未提供。 */
-    public JsonNode getItemName() { return itemName == null ? null : itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
     /** 设置品名（item_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemName(JsonNode value) { itemName = value == null ? null : value.deepCopy(); }
+    public void setItemName(String value) { itemName = value; }
 
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private JsonNode itemSpec;
+    @JsonProperty("item_spec") private String itemSpec;
     /** 读取规格（item_spec）；null表示未提供。 */
-    public JsonNode getItemSpec() { return itemSpec == null ? null : itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
     /** 设置规格（item_spec）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemSpec(JsonNode value) { itemSpec = value == null ? null : value.deepCopy(); }
+    public void setItemSpec(String value) { itemSpec = value; }
 
     /** 快捷码；外部字段shortcut。 */
-    @JsonProperty("shortcut") private JsonNode shortcut;
+    @JsonProperty("shortcut") private String shortcut;
     /** 读取快捷码（shortcut）；null表示未提供。 */
-    public JsonNode getShortcut() { return shortcut == null ? null : shortcut.deepCopy(); }
+    public String getShortcut() { return shortcut; }
     /** 设置快捷码（shortcut）；不做未获证实的类型转换或默认值填充。 */
-    public void setShortcut(JsonNode value) { shortcut = value == null ? null : value.deepCopy(); }
+    public void setShortcut(String value) { shortcut = value; }
 
     /** 品号描述；外部字段item_desc。 */
-    @JsonProperty("item_desc") private JsonNode itemDesc;
+    @JsonProperty("item_desc") private String itemDesc;
     /** 读取品号描述（item_desc）；null表示未提供。 */
-    public JsonNode getItemDesc() { return itemDesc == null ? null : itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
     /** 设置品号描述（item_desc）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemDesc(JsonNode value) { itemDesc = value == null ? null : value.deepCopy(); }
+    public void setItemDesc(String value) { itemDesc = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 通用品号特征码信息；外部字段item_feature_detail。 */
     @JsonProperty("item_feature_detail") private List<ItemUpdateRequestItemFeature> itemFeatureDetail;

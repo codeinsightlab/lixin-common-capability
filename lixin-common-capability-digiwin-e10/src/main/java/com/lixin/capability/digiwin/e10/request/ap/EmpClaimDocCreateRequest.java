@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.ap;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -22,18 +21,18 @@ public final class EmpClaimDocCreateRequest {
     public void setApplicationDate(String value) { applicationDate = value; }
 
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 报销人编号；外部字段reimburser_no。 */
-    @JsonProperty("reimburser_no") private JsonNode reimburserNo;
+    @JsonProperty("reimburser_no") private String reimburserNo;
     /** 读取报销人编号（reimburser_no）；null表示未提供。 */
-    public JsonNode getReimburserNo() { return reimburserNo == null ? null : reimburserNo.deepCopy(); }
+    public String getReimburserNo() { return reimburserNo; }
     /** 设置报销人编号（reimburser_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReimburserNo(JsonNode value) { reimburserNo = value == null ? null : value.deepCopy(); }
+    public void setReimburserNo(String value) { reimburserNo = value; }
 
     /** 报销人收款方式；外部字段claimer_payment_method。 */
     @JsonProperty("claimer_payment_method") private BigInteger claimerPaymentMethod;
@@ -43,32 +42,32 @@ public final class EmpClaimDocCreateRequest {
     public void setClaimerPaymentMethod(BigInteger value) { claimerPaymentMethod = value; }
 
     /** 报销人银行编号；外部字段reimburser_fin_institution_no。 */
-    @JsonProperty("reimburser_fin_institution_no") private JsonNode reimburserFinInstitutionNo;
+    @JsonProperty("reimburser_fin_institution_no") private String reimburserFinInstitutionNo;
     /** 读取报销人银行编号（reimburser_fin_institution_no）；null表示未提供。 */
-    public JsonNode getReimburserFinInstitutionNo() { return reimburserFinInstitutionNo == null ? null : reimburserFinInstitutionNo.deepCopy(); }
+    public String getReimburserFinInstitutionNo() { return reimburserFinInstitutionNo; }
     /** 设置报销人银行编号（reimburser_fin_institution_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReimburserFinInstitutionNo(JsonNode value) { reimburserFinInstitutionNo = value == null ? null : value.deepCopy(); }
+    public void setReimburserFinInstitutionNo(String value) { reimburserFinInstitutionNo = value; }
 
     /** 报销人账号；外部字段reimburser_account_no。 */
-    @JsonProperty("reimburser_account_no") private JsonNode reimburserAccountNo;
+    @JsonProperty("reimburser_account_no") private String reimburserAccountNo;
     /** 读取报销人账号（reimburser_account_no）；null表示未提供。 */
-    public JsonNode getReimburserAccountNo() { return reimburserAccountNo == null ? null : reimburserAccountNo.deepCopy(); }
+    public String getReimburserAccountNo() { return reimburserAccountNo; }
     /** 设置报销人账号（reimburser_account_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReimburserAccountNo(JsonNode value) { reimburserAccountNo = value == null ? null : value.deepCopy(); }
+    public void setReimburserAccountNo(String value) { reimburserAccountNo = value; }
 
     /** 单一报销货币标识；外部字段single_reimbursement_currency_flag。 */
-    @JsonProperty("single_reimbursement_currency_flag") private JsonNode singleReimbursementCurrencyFlag;
+    @JsonProperty("single_reimbursement_currency_flag") private String singleReimbursementCurrencyFlag;
     /** 读取单一报销货币标识（single_reimbursement_currency_flag）；null表示未提供。 */
-    public JsonNode getSingleReimbursementCurrencyFlag() { return singleReimbursementCurrencyFlag == null ? null : singleReimbursementCurrencyFlag.deepCopy(); }
+    public String getSingleReimbursementCurrencyFlag() { return singleReimbursementCurrencyFlag; }
     /** 设置单一报销货币标识（single_reimbursement_currency_flag）；不做未获证实的类型转换或默认值填充。 */
-    public void setSingleReimbursementCurrencyFlag(JsonNode value) { singleReimbursementCurrencyFlag = value == null ? null : value.deepCopy(); }
+    public void setSingleReimbursementCurrencyFlag(String value) { singleReimbursementCurrencyFlag = value; }
 
     /** 报销货币编号；外部字段reimbursement_currency_no。 */
-    @JsonProperty("reimbursement_currency_no") private JsonNode reimbursementCurrencyNo;
+    @JsonProperty("reimbursement_currency_no") private String reimbursementCurrencyNo;
     /** 读取报销货币编号（reimbursement_currency_no）；null表示未提供。 */
-    public JsonNode getReimbursementCurrencyNo() { return reimbursementCurrencyNo == null ? null : reimbursementCurrencyNo.deepCopy(); }
+    public String getReimbursementCurrencyNo() { return reimbursementCurrencyNo; }
     /** 设置报销货币编号（reimbursement_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReimbursementCurrencyNo(JsonNode value) { reimbursementCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setReimbursementCurrencyNo(String value) { reimbursementCurrencyNo = value; }
 
     /** 报销汇率；外部字段claim_exchange_rate。 */
     @JsonProperty("claim_exchange_rate") private BigDecimal claimExchangeRate;
@@ -78,18 +77,18 @@ public final class EmpClaimDocCreateRequest {
     public void setClaimExchangeRate(BigDecimal value) { claimExchangeRate = value; }
 
     /** 单一收付货币标识；外部字段single_payment_currency_flag。 */
-    @JsonProperty("single_payment_currency_flag") private JsonNode singlePaymentCurrencyFlag;
+    @JsonProperty("single_payment_currency_flag") private String singlePaymentCurrencyFlag;
     /** 读取单一收付货币标识（single_payment_currency_flag）；null表示未提供。 */
-    public JsonNode getSinglePaymentCurrencyFlag() { return singlePaymentCurrencyFlag == null ? null : singlePaymentCurrencyFlag.deepCopy(); }
+    public String getSinglePaymentCurrencyFlag() { return singlePaymentCurrencyFlag; }
     /** 设置单一收付货币标识（single_payment_currency_flag）；不做未获证实的类型转换或默认值填充。 */
-    public void setSinglePaymentCurrencyFlag(JsonNode value) { singlePaymentCurrencyFlag = value == null ? null : value.deepCopy(); }
+    public void setSinglePaymentCurrencyFlag(String value) { singlePaymentCurrencyFlag = value; }
 
     /** 收付货币编号；外部字段payment_currency_no。 */
-    @JsonProperty("payment_currency_no") private JsonNode paymentCurrencyNo;
+    @JsonProperty("payment_currency_no") private String paymentCurrencyNo;
     /** 读取收付货币编号（payment_currency_no）；null表示未提供。 */
-    public JsonNode getPaymentCurrencyNo() { return paymentCurrencyNo == null ? null : paymentCurrencyNo.deepCopy(); }
+    public String getPaymentCurrencyNo() { return paymentCurrencyNo; }
     /** 设置收付货币编号（payment_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentCurrencyNo(JsonNode value) { paymentCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setPaymentCurrencyNo(String value) { paymentCurrencyNo = value; }
 
     /** 收付汇率；外部字段payment_exchange_rate。 */
     @JsonProperty("payment_exchange_rate") private BigDecimal paymentExchangeRate;
@@ -99,18 +98,18 @@ public final class EmpClaimDocCreateRequest {
     public void setPaymentExchangeRate(BigDecimal value) { paymentExchangeRate = value; }
 
     /** 申请详细说明；外部字段application_detail_illustrate。 */
-    @JsonProperty("application_detail_illustrate") private JsonNode applicationDetailIllustrate;
+    @JsonProperty("application_detail_illustrate") private String applicationDetailIllustrate;
     /** 读取申请详细说明（application_detail_illustrate）；null表示未提供。 */
-    public JsonNode getApplicationDetailIllustrate() { return applicationDetailIllustrate == null ? null : applicationDetailIllustrate.deepCopy(); }
+    public String getApplicationDetailIllustrate() { return applicationDetailIllustrate; }
     /** 设置申请详细说明（application_detail_illustrate）；不做未获证实的类型转换或默认值填充。 */
-    public void setApplicationDetailIllustrate(JsonNode value) { applicationDetailIllustrate = value == null ? null : value.deepCopy(); }
+    public void setApplicationDetailIllustrate(String value) { applicationDetailIllustrate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 员工报销单单身；外部字段employee_claim_doc_detail。 */
     @JsonProperty("employee_claim_doc_detail") private List<EmpClaimDocCreateDetail> employeeClaimDocDetail;

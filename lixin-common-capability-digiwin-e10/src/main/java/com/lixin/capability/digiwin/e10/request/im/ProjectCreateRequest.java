@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ProjectCreateRequest {
     /** 项目描述；外部字段project_desc。 */
-    @JsonProperty("project_desc") private JsonNode projectDesc;
+    @JsonProperty("project_desc") private String projectDesc;
     /** 读取项目描述（project_desc）；null表示未提供。 */
-    public JsonNode getProjectDesc() { return projectDesc == null ? null : projectDesc.deepCopy(); }
+    public String getProjectDesc() { return projectDesc; }
     /** 设置项目描述（project_desc）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectDesc(JsonNode value) { projectDesc = value == null ? null : value.deepCopy(); }
+    public void setProjectDesc(String value) { projectDesc = value; }
 
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private JsonNode projectName;
+    @JsonProperty("project_name") private String projectName;
     /** 读取项目名称（project_name）；null表示未提供。 */
-    public JsonNode getProjectName() { return projectName == null ? null : projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
     /** 设置项目名称（project_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectName(JsonNode value) { projectName = value == null ? null : value.deepCopy(); }
+    public void setProjectName(String value) { projectName = value; }
 
     /** 截止日期；外部字段end_date。 */
     @JsonProperty("end_date") private String endDate;
@@ -41,46 +40,46 @@ public final class ProjectCreateRequest {
     public void setStartDate(String value) { startDate = value; }
 
     /** 责任人员编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private JsonNode responsibilityEmployeeNo;
+    @JsonProperty("responsibility_employee_no") private String responsibilityEmployeeNo;
     /** 读取责任人员编号（responsibility_employee_no）；null表示未提供。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo == null ? null : responsibilityEmployeeNo.deepCopy(); }
+    public String getResponsibilityEmployeeNo() { return responsibilityEmployeeNo; }
     /** 设置责任人员编号（responsibility_employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setResponsibilityEmployeeNo(JsonNode value) { responsibilityEmployeeNo = value == null ? null : value.deepCopy(); }
+    public void setResponsibilityEmployeeNo(String value) { responsibilityEmployeeNo = value; }
 
     /** 责任部门编码；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private JsonNode responsibilityDepartmentNo;
+    @JsonProperty("responsibility_department_no") private String responsibilityDepartmentNo;
     /** 读取责任部门编码（responsibility_department_no）；null表示未提供。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo == null ? null : responsibilityDepartmentNo.deepCopy(); }
+    public String getResponsibilityDepartmentNo() { return responsibilityDepartmentNo; }
     /** 设置责任部门编码（responsibility_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setResponsibilityDepartmentNo(JsonNode value) { responsibilityDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setResponsibilityDepartmentNo(String value) { responsibilityDepartmentNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 创建公司编号；外部字段company_no。 */
-    @JsonProperty("company_no") private JsonNode companyNo;
+    @JsonProperty("company_no") private String companyNo;
     /** 读取创建公司编号（company_no）；null表示未提供。 */
-    public JsonNode getCompanyNo() { return companyNo == null ? null : companyNo.deepCopy(); }
+    public String getCompanyNo() { return companyNo; }
     /** 设置创建公司编号（company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCompanyNo(JsonNode value) { companyNo = value == null ? null : value.deepCopy(); }
+    public void setCompanyNo(String value) { companyNo = value; }
 
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private String sourceTypeKey;
     /** 读取组织类型.RTK（source_type_key）；null表示未提供。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey == null ? null : sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
     /** 设置组织类型.RTK（source_type_key）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceTypeKey(JsonNode value) { sourceTypeKey = value == null ? null : value.deepCopy(); }
+    public void setSourceTypeKey(String value) { sourceTypeKey = value; }
 
     /** 结案状态；外部字段close_status。 */
-    @JsonProperty("close_status") private JsonNode closeStatus;
+    @JsonProperty("close_status") private String closeStatus;
     /** 读取结案状态（close_status）；null表示未提供。 */
-    public JsonNode getCloseStatus() { return closeStatus == null ? null : closeStatus.deepCopy(); }
+    public String getCloseStatus() { return closeStatus; }
     /** 设置结案状态（close_status）；不做未获证实的类型转换或默认值填充。 */
-    public void setCloseStatus(JsonNode value) { closeStatus = value == null ? null : value.deepCopy(); }
+    public void setCloseStatus(String value) { closeStatus = value; }
 
     /** 限用公司信息；外部字段project_detail。 */
     @JsonProperty("project_detail") private List<ProjectCreateDetail> projectDetail;

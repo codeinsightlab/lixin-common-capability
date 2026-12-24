@@ -10,59 +10,59 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesCenterReadResponseDataSalesCenterPlant extends E10ObservedRecord {
     /** 工厂/储运.工厂/储运编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private final JsonNode plantNo;
+    @JsonProperty("plant_no") private final String plantNo;
     /** 工厂/储运.工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 工厂/储运.地址；外部字段plant_address。 */
-    @JsonProperty("plant_address") private final JsonNode plantAddress;
+    @JsonProperty("plant_address") private final String plantAddress;
     /** 使用零组件配送；外部字段is_parts_distribution。 */
-    @JsonProperty("is_parts_distribution") private final JsonNode isPartsDistribution;
+    @JsonProperty("is_parts_distribution") private final String isPartsDistribution;
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final JsonNode isMain;
+    @JsonProperty("is_main") private final String isMain;
     /** 零组件接收仓库.仓库编号；外部字段component_warehouse_no。 */
-    @JsonProperty("component_warehouse_no") private final JsonNode componentWarehouseNo;
+    @JsonProperty("component_warehouse_no") private final String componentWarehouseNo;
     /** 零组件接收仓库.仓库名称；外部字段component_warehouse_name。 */
-    @JsonProperty("component_warehouse_name") private final JsonNode componentWarehouseName;
+    @JsonProperty("component_warehouse_name") private final String componentWarehouseName;
     /** 库位.库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位.库位说明；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 工单.单据类型；外部字段wo_doc_type_no。 */
-    @JsonProperty("wo_doc_type_no") private final JsonNode woDocTypeNo;
+    @JsonProperty("wo_doc_type_no") private final String woDocTypeNo;
     /** 工单.单据名称；外部字段wo_doc_type_name。 */
-    @JsonProperty("wo_doc_type_name") private final JsonNode woDocTypeName;
+    @JsonProperty("wo_doc_type_name") private final String woDocTypeName;
     /** 领料单.单据类型；外部字段picking_doc_type_no。 */
-    @JsonProperty("picking_doc_type_no") private final JsonNode pickingDocTypeNo;
+    @JsonProperty("picking_doc_type_no") private final String pickingDocTypeNo;
     /** 领料单.单据名称；外部字段picking_doc_type_name。 */
-    @JsonProperty("picking_doc_type_name") private final JsonNode pickingDocTypeName;
+    @JsonProperty("picking_doc_type_name") private final String pickingDocTypeName;
     /** 生产入库单.单据类型；外部字段production_doc_type_no。 */
-    @JsonProperty("production_doc_type_no") private final JsonNode productionDocTypeNo;
+    @JsonProperty("production_doc_type_no") private final String productionDocTypeNo;
     /** 生产入库单.单据名称；外部字段production_doc_type_name。 */
-    @JsonProperty("production_doc_type_name") private final JsonNode productionDocTypeName;
+    @JsonProperty("production_doc_type_name") private final String productionDocTypeName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
 
     private SalesCenterReadResponseDataSalesCenterPlant(JsonNode node) {
         super(node);
-        plantNo = value("plant_no");
-        plantName = value("plant_name");
-        plantAddress = value("plant_address");
-        isPartsDistribution = value("is_parts_distribution");
-        isMain = value("is_main");
-        componentWarehouseNo = value("component_warehouse_no");
-        componentWarehouseName = value("component_warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        woDocTypeNo = value("wo_doc_type_no");
-        woDocTypeName = value("wo_doc_type_name");
-        pickingDocTypeNo = value("picking_doc_type_no");
-        pickingDocTypeName = value("picking_doc_type_name");
-        productionDocTypeNo = value("production_doc_type_no");
-        productionDocTypeName = value("production_doc_type_name");
-        remark = value("remark");
-        approveStatus = value("approve_status");
+        plantNo = text("plant_no");
+        plantName = text("plant_name");
+        plantAddress = text("plant_address");
+        isPartsDistribution = text("is_parts_distribution");
+        isMain = text("is_main");
+        componentWarehouseNo = text("component_warehouse_no");
+        componentWarehouseName = text("component_warehouse_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
+        woDocTypeNo = text("wo_doc_type_no");
+        woDocTypeName = text("wo_doc_type_name");
+        pickingDocTypeNo = text("picking_doc_type_no");
+        pickingDocTypeName = text("picking_doc_type_name");
+        productionDocTypeNo = text("production_doc_type_no");
+        productionDocTypeName = text("production_doc_type_name");
+        remark = text("remark");
+        approveStatus = text("approve_status");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -70,54 +70,54 @@ public final class SalesCenterReadResponseDataSalesCenterPlant extends E10Observ
     public static SalesCenterReadResponseDataSalesCenterPlant from(JsonNode node) { return new SalesCenterReadResponseDataSalesCenterPlant(node); }
 
     /** 读取工厂/储运.工厂/储运编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantNo() { return plantNo.deepCopy(); }
+    public String getPlantNo() { return plantNo; }
 
     /** 读取工厂/储运.工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取工厂/储运.地址（plant_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantAddress() { return plantAddress.deepCopy(); }
+    public String getPlantAddress() { return plantAddress; }
 
     /** 读取使用零组件配送（is_parts_distribution）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsPartsDistribution() { return isPartsDistribution.deepCopy(); }
+    public String getIsPartsDistribution() { return isPartsDistribution; }
 
     /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsMain() { return isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
 
     /** 读取零组件接收仓库.仓库编号（component_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentWarehouseNo() { return componentWarehouseNo.deepCopy(); }
+    public String getComponentWarehouseNo() { return componentWarehouseNo; }
 
     /** 读取零组件接收仓库.仓库名称（component_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentWarehouseName() { return componentWarehouseName.deepCopy(); }
+    public String getComponentWarehouseName() { return componentWarehouseName; }
 
     /** 读取库位.库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位.库位说明（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取工单.单据类型（wo_doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDocTypeNo() { return woDocTypeNo.deepCopy(); }
+    public String getWoDocTypeNo() { return woDocTypeNo; }
 
     /** 读取工单.单据名称（wo_doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWoDocTypeName() { return woDocTypeName.deepCopy(); }
+    public String getWoDocTypeName() { return woDocTypeName; }
 
     /** 读取领料单.单据类型（picking_doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingDocTypeNo() { return pickingDocTypeNo.deepCopy(); }
+    public String getPickingDocTypeNo() { return pickingDocTypeNo; }
 
     /** 读取领料单.单据名称（picking_doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingDocTypeName() { return pickingDocTypeName.deepCopy(); }
+    public String getPickingDocTypeName() { return pickingDocTypeName; }
 
     /** 读取生产入库单.单据类型（production_doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionDocTypeNo() { return productionDocTypeNo.deepCopy(); }
+    public String getProductionDocTypeNo() { return productionDocTypeNo; }
 
     /** 读取生产入库单.单据名称（production_doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionDocTypeName() { return productionDocTypeName.deepCopy(); }
+    public String getProductionDocTypeName() { return productionDocTypeName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
 }

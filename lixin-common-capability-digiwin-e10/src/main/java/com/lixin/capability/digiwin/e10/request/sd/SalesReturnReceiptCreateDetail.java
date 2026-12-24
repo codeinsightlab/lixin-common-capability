@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -33,11 +32,11 @@ public final class SalesReturnReceiptCreateDetail {
     public void setWarehouseNo(String value) { warehouseNo = value; }
 
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private String storageSpacesNo;
     /** 读取库位编号（storage_spaces_no）；null表示未提供。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo == null ? null : storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
     /** 设置库位编号（storage_spaces_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStorageSpacesNo(JsonNode value) { storageSpacesNo = value == null ? null : value.deepCopy(); }
+    public void setStorageSpacesNo(String value) { storageSpacesNo = value; }
 
     /** 批号；外部字段lot_no。 */
     @JsonProperty("lot_no") private String lotNo;
@@ -54,11 +53,11 @@ public final class SalesReturnReceiptCreateDetail {
     public void setBusinessQty(BigDecimal value) { businessQty = value; }
 
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private String businessUnitNo;
     /** 读取业务单位编号（business_unit_no）；null表示未提供。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo == null ? null : businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
     /** 设置业务单位编号（business_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBusinessUnitNo(JsonNode value) { businessUnitNo = value == null ? null : value.deepCopy(); }
+    public void setBusinessUnitNo(String value) { businessUnitNo = value; }
 
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private String remark;

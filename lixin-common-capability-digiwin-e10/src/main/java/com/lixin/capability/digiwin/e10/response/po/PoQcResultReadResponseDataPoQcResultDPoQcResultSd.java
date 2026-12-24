@@ -10,32 +10,32 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoQcResultReadResponseDataPoQcResultDPoQcResultSd extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 允收数量；外部字段accepted_qty。 */
-    @JsonProperty("accepted_qty") private final JsonNode acceptedQty;
+    @JsonProperty("accepted_qty") private final String acceptedQty;
     /** 特采数量；外部字段accept_deviation_business_qty。 */
-    @JsonProperty("accept_deviation_business_qty") private final JsonNode acceptDeviationBusinessQty;
+    @JsonProperty("accept_deviation_business_qty") private final String acceptDeviationBusinessQty;
     /** 拒收数量；外部字段rejected_qty。 */
-    @JsonProperty("rejected_qty") private final JsonNode rejectedQty;
+    @JsonProperty("rejected_qty") private final String rejectedQty;
     /** 报废数量；外部字段scrap_qty。 */
-    @JsonProperty("scrap_qty") private final JsonNode scrapQty;
+    @JsonProperty("scrap_qty") private final String scrapQty;
     /** 扣已到货量；外部字段deduct_arrived_qty。 */
-    @JsonProperty("deduct_arrived_qty") private final JsonNode deductArrivedQty;
+    @JsonProperty("deduct_arrived_qty") private final String deductArrivedQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 审核；外部字段approve。 */
-    @JsonProperty("approve") private final JsonNode approve;
+    @JsonProperty("approve") private final String approve;
 
     private PoQcResultReadResponseDataPoQcResultDPoQcResultSd(JsonNode node) {
         super(node);
-        seq = value("seq");
-        acceptedQty = value("accepted_qty");
-        acceptDeviationBusinessQty = value("accept_deviation_business_qty");
-        rejectedQty = value("rejected_qty");
-        scrapQty = value("scrap_qty");
-        deductArrivedQty = value("deduct_arrived_qty");
-        remark = value("remark");
-        approve = value("approve");
+        seq = text("seq");
+        acceptedQty = text("accepted_qty");
+        acceptDeviationBusinessQty = text("accept_deviation_business_qty");
+        rejectedQty = text("rejected_qty");
+        scrapQty = text("scrap_qty");
+        deductArrivedQty = text("deduct_arrived_qty");
+        remark = text("remark");
+        approve = text("approve");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -43,27 +43,27 @@ public final class PoQcResultReadResponseDataPoQcResultDPoQcResultSd extends E10
     public static PoQcResultReadResponseDataPoQcResultDPoQcResultSd from(JsonNode node) { return new PoQcResultReadResponseDataPoQcResultDPoQcResultSd(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取允收数量（accepted_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAcceptedQty() { return acceptedQty.deepCopy(); }
+    public String getAcceptedQty() { return acceptedQty; }
 
     /** 读取特采数量（accept_deviation_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAcceptDeviationBusinessQty() { return acceptDeviationBusinessQty.deepCopy(); }
+    public String getAcceptDeviationBusinessQty() { return acceptDeviationBusinessQty; }
 
     /** 读取拒收数量（rejected_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRejectedQty() { return rejectedQty.deepCopy(); }
+    public String getRejectedQty() { return rejectedQty; }
 
     /** 读取报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getScrapQty() { return scrapQty.deepCopy(); }
+    public String getScrapQty() { return scrapQty; }
 
     /** 读取扣已到货量（deduct_arrived_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeductArrivedQty() { return deductArrivedQty.deepCopy(); }
+    public String getDeductArrivedQty() { return deductArrivedQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取审核（approve）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprove() { return approve.deepCopy(); }
+    public String getApprove() { return approve; }
 
 }

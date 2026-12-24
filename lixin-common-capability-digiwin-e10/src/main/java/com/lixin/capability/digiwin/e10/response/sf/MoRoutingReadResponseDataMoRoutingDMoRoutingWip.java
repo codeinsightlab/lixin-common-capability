@@ -11,29 +11,29 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10ObservedRecord {
     /** 工作中心RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 协同关系编号；外部字段teamwork_no。 */
-    @JsonProperty("teamwork_no") private final JsonNode teamworkNo;
+    @JsonProperty("teamwork_no") private final String teamworkNo;
     /** 协同关系名称；外部字段teamwork_name。 */
-    @JsonProperty("teamwork_name") private final JsonNode teamworkName;
+    @JsonProperty("teamwork_name") private final String teamworkName;
     /** 投入量；外部字段input_qty。 */
     @JsonProperty("input_qty") private final BigDecimal inputQty;
     /** 投入调整量；外部字段input_adjust_qty。 */
     @JsonProperty("input_adjust_qty") private final BigDecimal inputAdjustQty;
     /** 返工投入量；外部字段rework_input_qty。 */
-    @JsonProperty("rework_input_qty") private final JsonNode reworkInputQty;
+    @JsonProperty("rework_input_qty") private final String reworkInputQty;
     /** 待派工量；外部字段wait_dispatch_qty。 */
     @JsonProperty("wait_dispatch_qty") private final BigDecimal waitDispatchQty;
     /** 派工数量；外部字段dispatch_qty。 */
-    @JsonProperty("dispatch_qty") private final JsonNode dispatchQty;
+    @JsonProperty("dispatch_qty") private final String dispatchQty;
     /** 委外待收货量；外部字段outsourcing_wait_receipt_qty。 */
     @JsonProperty("outsourcing_wait_receipt_qty") private final BigDecimal outsourcingWaitReceiptQty;
     /** 待上线量；外部字段online_qty。 */
@@ -41,7 +41,7 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     /** 待下线量；外部字段wait_offline_qty。 */
     @JsonProperty("wait_offline_qty") private final BigDecimal waitOfflineQty;
     /** 委外待退货量；外部字段outsourcing_wait_return_qty。 */
-    @JsonProperty("outsourcing_wait_return_qty") private final JsonNode outsourcingWaitReturnQty;
+    @JsonProperty("outsourcing_wait_return_qty") private final String outsourcingWaitReturnQty;
     /** 待判定量；外部字段wait_judge_qty。 */
     @JsonProperty("wait_judge_qty") private final BigDecimal waitJudgeQty;
     /** 待检验量；外部字段wait_inspection_qty。 */
@@ -53,7 +53,7 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     /** 完成数量；外部字段complete_qty。 */
     @JsonProperty("complete_qty") private final BigDecimal completeQty;
     /** 返工完成数量；外部字段rework_complete_qty。 */
-    @JsonProperty("rework_complete_qty") private final JsonNode reworkCompleteQty;
+    @JsonProperty("rework_complete_qty") private final String reworkCompleteQty;
     /** 返工数量；外部字段rework_qty。 */
     @JsonProperty("rework_qty") private final BigDecimal reworkQty;
     /** 跳站转出；外部字段transfer_out_qty。 */
@@ -77,90 +77,90 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     /** 检验报废量；外部字段inspection_scrap_qty。 */
     @JsonProperty("inspection_scrap_qty") private final BigDecimal inspectionScrapQty;
     /** 报工数量；外部字段report_qty。 */
-    @JsonProperty("report_qty") private final JsonNode reportQty;
+    @JsonProperty("report_qty") private final String reportQty;
     /** 最早上线时间；外部字段earliest_online_time。 */
-    @JsonProperty("earliest_online_time") private final JsonNode earliestOnlineTime;
+    @JsonProperty("earliest_online_time") private final String earliestOnlineTime;
     /** 最晚下线时间；外部字段last_offline_time。 */
-    @JsonProperty("last_offline_time") private final JsonNode lastOfflineTime;
+    @JsonProperty("last_offline_time") private final String lastOfflineTime;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 修改人.登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 修改人.用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approver_date。 */
     @JsonProperty("approver_date") private final String approverDate;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private MoRoutingReadResponseDataMoRoutingDMoRoutingWip(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        teamworkNo = value("teamwork_no");
-        teamworkName = value("teamwork_name");
+        sourceTypeKey = text("source_type_key");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        teamworkNo = text("teamwork_no");
+        teamworkName = text("teamwork_name");
         inputQty = exchangeDecimal("input_qty");
         inputAdjustQty = exchangeDecimal("input_adjust_qty");
-        reworkInputQty = value("rework_input_qty");
+        reworkInputQty = text("rework_input_qty");
         waitDispatchQty = exchangeDecimal("wait_dispatch_qty");
-        dispatchQty = value("dispatch_qty");
+        dispatchQty = text("dispatch_qty");
         outsourcingWaitReceiptQty = exchangeDecimal("outsourcing_wait_receipt_qty");
         onlineQty = exchangeDecimal("online_qty");
         waitOfflineQty = exchangeDecimal("wait_offline_qty");
-        outsourcingWaitReturnQty = value("outsourcing_wait_return_qty");
+        outsourcingWaitReturnQty = text("outsourcing_wait_return_qty");
         waitJudgeQty = exchangeDecimal("wait_judge_qty");
         waitInspectionQty = exchangeDecimal("wait_inspection_qty");
         waitTransferQty = exchangeDecimal("wait_transfer_qty");
         overStockInQty = exchangeDecimal("over_stock_in_qty");
         completeQty = exchangeDecimal("complete_qty");
-        reworkCompleteQty = value("rework_complete_qty");
+        reworkCompleteQty = text("rework_complete_qty");
         reworkQty = exchangeDecimal("rework_qty");
         transferOutQty = exchangeDecimal("transfer_out_qty");
         damageQty = exchangeDecimal("damage_qty");
@@ -172,35 +172,35 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
         receivedQty = exchangeDecimal("received_qty");
         inspectionDamageQty = exchangeDecimal("inspection_damage_qty");
         inspectionScrapQty = exchangeDecimal("inspection_scrap_qty");
-        reportQty = value("report_qty");
-        earliestOnlineTime = value("earliest_online_time");
-        lastOfflineTime = value("last_offline_time");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        reportQty = text("report_qty");
+        earliestOnlineTime = text("earliest_online_time");
+        lastOfflineTime = text("last_offline_time");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approverDate = text("approver_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -209,25 +209,25 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     public static MoRoutingReadResponseDataMoRoutingDMoRoutingWip from(JsonNode node) { return new MoRoutingReadResponseDataMoRoutingDMoRoutingWip(node); }
 
     /** 读取工作中心RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取协同关系编号（teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamworkNo() { return teamworkNo.deepCopy(); }
+    public String getTeamworkNo() { return teamworkNo; }
 
     /** 读取协同关系名称（teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTeamworkName() { return teamworkName.deepCopy(); }
+    public String getTeamworkName() { return teamworkName; }
 
     /** 读取投入量（input_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInputQty() { return inputQty; }
@@ -236,13 +236,13 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     public BigDecimal getInputAdjustQty() { return inputAdjustQty; }
 
     /** 读取返工投入量（rework_input_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReworkInputQty() { return reworkInputQty.deepCopy(); }
+    public String getReworkInputQty() { return reworkInputQty; }
 
     /** 读取待派工量（wait_dispatch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getWaitDispatchQty() { return waitDispatchQty; }
 
     /** 读取派工数量（dispatch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchQty() { return dispatchQty.deepCopy(); }
+    public String getDispatchQty() { return dispatchQty; }
 
     /** 读取委外待收货量（outsourcing_wait_receipt_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getOutsourcingWaitReceiptQty() { return outsourcingWaitReceiptQty; }
@@ -254,7 +254,7 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     public BigDecimal getWaitOfflineQty() { return waitOfflineQty; }
 
     /** 读取委外待退货量（outsourcing_wait_return_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsourcingWaitReturnQty() { return outsourcingWaitReturnQty.deepCopy(); }
+    public String getOutsourcingWaitReturnQty() { return outsourcingWaitReturnQty; }
 
     /** 读取待判定量（wait_judge_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getWaitJudgeQty() { return waitJudgeQty; }
@@ -272,7 +272,7 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     public BigDecimal getCompleteQty() { return completeQty; }
 
     /** 读取返工完成数量（rework_complete_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReworkCompleteQty() { return reworkCompleteQty.deepCopy(); }
+    public String getReworkCompleteQty() { return reworkCompleteQty; }
 
     /** 读取返工数量（rework_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getReworkQty() { return reworkQty; }
@@ -308,91 +308,91 @@ public final class MoRoutingReadResponseDataMoRoutingDMoRoutingWip extends E10Ob
     public BigDecimal getInspectionScrapQty() { return inspectionScrapQty; }
 
     /** 读取报工数量（report_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportQty() { return reportQty.deepCopy(); }
+    public String getReportQty() { return reportQty; }
 
     /** 读取最早上线时间（earliest_online_time）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEarliestOnlineTime() { return earliestOnlineTime.deepCopy(); }
+    public String getEarliestOnlineTime() { return earliestOnlineTime; }
 
     /** 读取最晚下线时间（last_offline_time）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastOfflineTime() { return lastOfflineTime.deepCopy(); }
+    public String getLastOfflineTime() { return lastOfflineTime; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取修改人.登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取修改人.用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approver_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverDate() { return approverDate; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

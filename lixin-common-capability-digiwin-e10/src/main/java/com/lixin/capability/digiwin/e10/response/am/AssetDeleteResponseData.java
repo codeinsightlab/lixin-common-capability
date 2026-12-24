@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetDeleteResponseData extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
+    @JsonProperty("asset_no") private final String assetNo;
 
     private AssetDeleteResponseData(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        assetNo = value("asset_no");
+        omCompanyId = text("om_company_id");
+        assetNo = text("asset_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class AssetDeleteResponseData extends E10ObservedRecord {
     public static AssetDeleteResponseData from(JsonNode node) { return new AssetDeleteResponseData(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
+    public String getAssetNo() { return assetNo; }
 
 }

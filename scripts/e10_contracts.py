@@ -242,7 +242,7 @@ class IntegrationContracts:
             path = item['path']
             props = config['declaredProperties']
             declared_props = list(props or [])
-            # Keys are locator property names, not exchange aliases. Composite spellings remain deployment-unverified.
+            # The locator selects internal properties. PropertyMapping supplies their external names.
             locator = direction == 'request' and key_mode
             if direction == 'request' and (key_mode or props is None):
                 props = config['businessKeyProperties']
@@ -262,11 +262,15 @@ class IntegrationContracts:
                           project['id'] + '/' + path + '/' + p['property'])
             fields = []
             for p in props or []:
-                if not p['mappingResolved'] or p['exchangeAlias'] is None:
-                    if not locator:
-                        self.warn('EXCHANGE_ALIAS_UNRESOLVED', project['id'] + '/' + path + '/' + p['property'])
-                        continue
-                alias = p['property'] if locator and direction == 'request' else p['exchangeAlias']
+                alias = p['exchangeAlias']
+                if not p['mappingResolved'] or not alias or not alias.strip():
+                    location = project['id'] + '/' + path + '/' + p['property']
+                    if locator:
+                        raise ValueError('Missing locator Alias: ' + location)
+                    self.warn('EXCHANGE_ALIAS_UNRESOLVED', location)
+                    continue
+                if locator and any(f['alias'] == alias for f in fields):
+                    raise ValueError('Duplicate locator Alias: ' + project['id'] + '/' + path + '/' + alias)
                 resolved = types.resolve(project, direction, path, p['property'], alias)
                 fields.append(dict(alias=alias, name=camel(alias), **resolved,
                                    description=self.field_description(data, path, p['property'], p['description']), property=p['property']))
@@ -323,7 +327,7 @@ import java.math.BigInteger;
             if has_query:
                 visible, _ = split_query_fields(query_fields)
                 outputs[query_path] = HEADER + imports + self.immutable_record(
-                    query_cls, visible, type_name + ' Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode')
+                    query_cls, visible, type_name + ' Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String')
             tm = dict(type=type_name, queryClass=query_cls if has_query else None, queryFields=query_fields, operations=[])
             mappings = self.mappings(data)
             projects = {p['id']: p for p in data['summary']['exchangeProjects']}
@@ -367,7 +371,7 @@ import java.math.BigInteger;
                         dto_cls = classes[path]
                         desc = f'{type_name} {project_id} {dr} path={path or "根"}'
                         if dr == 'request' and node['locator']:
-                            desc += '；定位器内部键名；复合键外部绑定待联调'
+                            desc += '；定位键按交换Alias序列化，部署绑定需逐操作核验'
                         if node['unresolvedRequestProperties']:
                             desc += '；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用'
                         if not node['declared']:

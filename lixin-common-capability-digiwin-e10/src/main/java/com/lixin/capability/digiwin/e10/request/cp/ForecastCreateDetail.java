@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cp;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,11 +13,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ForecastCreateDetail {
     /** 独立需求；外部字段is_independent_demand。 */
-    @JsonProperty("is_independent_demand") private JsonNode isIndependentDemand;
+    @JsonProperty("is_independent_demand") private String isIndependentDemand;
     /** 读取独立需求（is_independent_demand）；null表示未提供。 */
-    public JsonNode getIsIndependentDemand() { return isIndependentDemand == null ? null : isIndependentDemand.deepCopy(); }
+    public String getIsIndependentDemand() { return isIndependentDemand; }
     /** 设置独立需求（is_independent_demand）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsIndependentDemand(JsonNode value) { isIndependentDemand = value == null ? null : value.deepCopy(); }
+    public void setIsIndependentDemand(String value) { isIndependentDemand = value; }
 
     /** 预测数量；外部字段forecast_qty。 */
     @JsonProperty("forecast_qty") private BigDecimal forecastQty;

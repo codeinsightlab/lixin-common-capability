@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class UnitCreateResponseData extends E10ObservedRecord {
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
 
     private UnitCreateResponseData(JsonNode node) {
         super(node);
-        unitNo = value("unit_no");
+        unitNo = text("unit_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class UnitCreateResponseData extends E10ObservedRecord {
     public static UnitCreateResponseData from(JsonNode node) { return new UnitCreateResponseData(node); }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
 }

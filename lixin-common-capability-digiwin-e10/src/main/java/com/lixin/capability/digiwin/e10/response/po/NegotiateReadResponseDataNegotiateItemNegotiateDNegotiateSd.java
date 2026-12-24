@@ -21,7 +21,7 @@ public final class NegotiateReadResponseDataNegotiateItemNegotiateDNegotiateSd e
     /** 调整幅度%；外部字段adjust_margin。 */
     @JsonProperty("adjust_margin") private final BigDecimal adjustMargin;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private NegotiateReadResponseDataNegotiateItemNegotiateDNegotiateSd(JsonNode node) {
         super(node);
@@ -30,7 +30,7 @@ public final class NegotiateReadResponseDataNegotiateItemNegotiateDNegotiateSd e
         approvePrice = exchangeDecimal("approve_price");
         latestApprovePrice = exchangeDecimal("latest_approve_price");
         adjustMargin = exchangeDecimal("adjust_margin");
-        remark = value("remark");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -53,6 +53,6 @@ public final class NegotiateReadResponseDataNegotiateItemNegotiateDNegotiateSd e
     public BigDecimal getAdjustMargin() { return adjustMargin; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

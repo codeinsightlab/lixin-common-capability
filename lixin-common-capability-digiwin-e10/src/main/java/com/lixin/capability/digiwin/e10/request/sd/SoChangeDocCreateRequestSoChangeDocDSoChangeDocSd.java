@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,11 +11,11 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SoChangeDocCreateRequestSoChangeDocDSoChangeDocSd {
     /** 变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private JsonNode changeType;
+    @JsonProperty("change_type") private String changeType;
     /** 读取变更类型（change_type）；null表示未提供。 */
-    public JsonNode getChangeType() { return changeType == null ? null : changeType.deepCopy(); }
+    public String getChangeType() { return changeType; }
     /** 设置变更类型（change_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeType(JsonNode value) { changeType = value == null ? null : value.deepCopy(); }
+    public void setChangeType(String value) { changeType = value; }
 
     /** 原订单次序号.序号；外部字段so_sub_seq。 */
     @JsonProperty("so_sub_seq") private BigInteger soSubSeq;
@@ -47,17 +46,17 @@ public final class SoChangeDocCreateRequestSoChangeDocDSoChangeDocSd {
     public void setPlanShippingDate(String value) { planShippingDate = value; }
 
     /** 独立需求；外部字段is_independent_demand。 */
-    @JsonProperty("is_independent_demand") private JsonNode isIndependentDemand;
+    @JsonProperty("is_independent_demand") private String isIndependentDemand;
     /** 读取独立需求（is_independent_demand）；null表示未提供。 */
-    public JsonNode getIsIndependentDemand() { return isIndependentDemand == null ? null : isIndependentDemand.deepCopy(); }
+    public String getIsIndependentDemand() { return isIndependentDemand; }
     /** 设置独立需求（is_independent_demand）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsIndependentDemand(JsonNode value) { isIndependentDemand = value == null ? null : value.deepCopy(); }
+    public void setIsIndependentDemand(String value) { isIndependentDemand = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

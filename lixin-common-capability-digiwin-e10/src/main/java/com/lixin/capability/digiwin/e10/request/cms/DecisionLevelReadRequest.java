@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_DECISION_LEVEL Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_DECISION_LEVEL Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class DecisionLevelReadRequest {
-    /** 编号；外部字段DECISION_LEVEL_CODE。 */
-    @JsonProperty("DECISION_LEVEL_CODE") private JsonNode decisionLevelCode;
-    /** 读取编号（DECISION_LEVEL_CODE）；null表示未提供。 */
-    public JsonNode getDecisionLevelCode() { return decisionLevelCode == null ? null : decisionLevelCode.deepCopy(); }
-    /** 设置编号（DECISION_LEVEL_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setDecisionLevelCode(JsonNode value) { decisionLevelCode = value == null ? null : value.deepCopy(); }
+    /** 编号；外部字段verify_level_no。 */
+    @JsonProperty("verify_level_no") private String verifyLevelNo;
+    /** 读取编号（verify_level_no）；null表示未提供。 */
+    public String getVerifyLevelNo() { return verifyLevelNo; }
+    /** 设置编号（verify_level_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setVerifyLevelNo(String value) { verifyLevelNo = value; }
 
 }

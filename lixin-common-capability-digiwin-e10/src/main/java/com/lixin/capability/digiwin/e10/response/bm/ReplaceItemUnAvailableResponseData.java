@@ -10,26 +10,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ReplaceItemUnAvailableResponseData extends E10ObservedRecord {
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工厂/储运编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 元件品号；外部字段component_item_no。 */
-    @JsonProperty("component_item_no") private final JsonNode componentItemNo;
+    @JsonProperty("component_item_no") private final String componentItemNo;
     /** 主件品号；外部字段master_no。 */
-    @JsonProperty("master_no") private final JsonNode masterNo;
+    @JsonProperty("master_no") private final String masterNo;
     /** 元件特征码；外部字段component_feature_no。 */
-    @JsonProperty("component_feature_no") private final JsonNode componentFeatureNo;
+    @JsonProperty("component_feature_no") private final String componentFeatureNo;
     /** 主件特征码；外部字段master_feature_no。 */
-    @JsonProperty("master_feature_no") private final JsonNode masterFeatureNo;
+    @JsonProperty("master_feature_no") private final String masterFeatureNo;
 
     private ReplaceItemUnAvailableResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        componentItemNo = value("component_item_no");
-        masterNo = value("master_no");
-        componentFeatureNo = value("component_feature_no");
-        masterFeatureNo = value("master_feature_no");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        componentItemNo = text("component_item_no");
+        masterNo = text("master_no");
+        componentFeatureNo = text("component_feature_no");
+        masterFeatureNo = text("master_feature_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,21 +37,21 @@ public final class ReplaceItemUnAvailableResponseData extends E10ObservedRecord 
     public static ReplaceItemUnAvailableResponseData from(JsonNode node) { return new ReplaceItemUnAvailableResponseData(node); }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取元件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
+    public String getComponentItemNo() { return componentItemNo; }
 
     /** 读取主件品号（master_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterNo() { return masterNo.deepCopy(); }
+    public String getMasterNo() { return masterNo; }
 
     /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentFeatureNo() { return componentFeatureNo.deepCopy(); }
+    public String getComponentFeatureNo() { return componentFeatureNo; }
 
     /** 读取主件特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
+    public String getMasterFeatureNo() { return masterFeatureNo; }
 
 }

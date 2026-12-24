@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -28,18 +27,18 @@ public final class EcnCreateDetail {
     public void setMasterNo(String value) { masterNo = value; }
 
     /** 引用工厂编号；外部字段quote_factory_no。 */
-    @JsonProperty("quote_factory_no") private JsonNode quoteFactoryNo;
+    @JsonProperty("quote_factory_no") private String quoteFactoryNo;
     /** 读取引用工厂编号（quote_factory_no）；null表示未提供。 */
-    public JsonNode getQuoteFactoryNo() { return quoteFactoryNo == null ? null : quoteFactoryNo.deepCopy(); }
+    public String getQuoteFactoryNo() { return quoteFactoryNo; }
     /** 设置引用工厂编号（quote_factory_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setQuoteFactoryNo(JsonNode value) { quoteFactoryNo = value == null ? null : value.deepCopy(); }
+    public void setQuoteFactoryNo(String value) { quoteFactoryNo = value; }
 
     /** 版次；外部字段version。 */
-    @JsonProperty("version") private JsonNode version;
+    @JsonProperty("version") private String version;
     /** 读取版次（version）；null表示未提供。 */
-    public JsonNode getVersion() { return version == null ? null : version.deepCopy(); }
+    public String getVersion() { return version; }
     /** 设置版次（version）；不做未获证实的类型转换或默认值填充。 */
-    public void setVersion(JsonNode value) { version = value == null ? null : value.deepCopy(); }
+    public void setVersion(String value) { version = value; }
 
     /** 标准批量；外部字段standard_batch_qty。 */
     @JsonProperty("standard_batch_qty") private BigDecimal standardBatchQty;

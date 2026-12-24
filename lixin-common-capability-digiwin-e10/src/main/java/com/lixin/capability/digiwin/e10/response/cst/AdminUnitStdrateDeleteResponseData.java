@@ -10,26 +10,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AdminUnitStdrateDeleteResponseData extends E10ObservedRecord {
     /** 标准成本组公司编号；外部字段standard_cost_group_company_no。 */
-    @JsonProperty("standard_cost_group_company_no") private final JsonNode standardCostGroupCompanyNo;
+    @JsonProperty("standard_cost_group_company_no") private final String standardCostGroupCompanyNo;
     /** 标准成本组编号；外部字段standard_cost_group_no。 */
-    @JsonProperty("standard_cost_group_no") private final JsonNode standardCostGroupNo;
+    @JsonProperty("standard_cost_group_no") private final String standardCostGroupNo;
     /** 工厂/储运编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private final JsonNode plantNo;
+    @JsonProperty("plant_no") private final String plantNo;
     /** 部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
+    @JsonProperty("department_no") private final String departmentNo;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心工厂/储运编号；外部字段workstation_factory_no。 */
-    @JsonProperty("workstation_factory_no") private final JsonNode workstationFactoryNo;
+    @JsonProperty("workstation_factory_no") private final String workstationFactoryNo;
 
     private AdminUnitStdrateDeleteResponseData(JsonNode node) {
         super(node);
-        standardCostGroupCompanyNo = value("standard_cost_group_company_no");
-        standardCostGroupNo = value("standard_cost_group_no");
-        plantNo = value("plant_no");
-        departmentNo = value("department_no");
-        workstationNo = value("workstation_no");
-        workstationFactoryNo = value("workstation_factory_no");
+        standardCostGroupCompanyNo = text("standard_cost_group_company_no");
+        standardCostGroupNo = text("standard_cost_group_no");
+        plantNo = text("plant_no");
+        departmentNo = text("department_no");
+        workstationNo = text("workstation_no");
+        workstationFactoryNo = text("workstation_factory_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,21 +37,21 @@ public final class AdminUnitStdrateDeleteResponseData extends E10ObservedRecord 
     public static AdminUnitStdrateDeleteResponseData from(JsonNode node) { return new AdminUnitStdrateDeleteResponseData(node); }
 
     /** 读取标准成本组公司编号（standard_cost_group_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardCostGroupCompanyNo() { return standardCostGroupCompanyNo.deepCopy(); }
+    public String getStandardCostGroupCompanyNo() { return standardCostGroupCompanyNo; }
 
     /** 读取标准成本组编号（standard_cost_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardCostGroupNo() { return standardCostGroupNo.deepCopy(); }
+    public String getStandardCostGroupNo() { return standardCostGroupNo; }
 
     /** 读取工厂/储运编号（plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantNo() { return plantNo.deepCopy(); }
+    public String getPlantNo() { return plantNo; }
 
     /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心工厂/储运编号（workstation_factory_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationFactoryNo() { return workstationFactoryNo.deepCopy(); }
+    public String getWorkstationFactoryNo() { return workstationFactoryNo; }
 
 }

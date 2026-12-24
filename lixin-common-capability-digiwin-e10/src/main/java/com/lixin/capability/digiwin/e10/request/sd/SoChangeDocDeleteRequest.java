@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SD_SO_CHANGE_DOC Delete_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SD_SO_CHANGE_DOC Delete_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SoChangeDocDeleteRequest {
-    /** 原订单单号；外部字段SALES_ORDER_DOC_ID_DOC_NO。 */
-    @JsonProperty("SALES_ORDER_DOC_ID_DOC_NO") private JsonNode salesOrderDocIdDocNo;
-    /** 读取原订单单号（SALES_ORDER_DOC_ID_DOC_NO）；null表示未提供。 */
-    public JsonNode getSalesOrderDocIdDocNo() { return salesOrderDocIdDocNo == null ? null : salesOrderDocIdDocNo.deepCopy(); }
-    /** 设置原订单单号（SALES_ORDER_DOC_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesOrderDocIdDocNo(JsonNode value) { salesOrderDocIdDocNo = value == null ? null : value.deepCopy(); }
+    /** 原订单单号；外部字段so_no。 */
+    @JsonProperty("so_no") private String soNo;
+    /** 读取原订单单号（so_no）；null表示未提供。 */
+    public String getSoNo() { return soNo; }
+    /** 设置原订单单号（so_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setSoNo(String value) { soNo = value; }
 
-    /** 变更版本；外部字段CHANGE_VERSION。 */
-    @JsonProperty("CHANGE_VERSION") private JsonNode changeVersion;
-    /** 读取变更版本（CHANGE_VERSION）；null表示未提供。 */
-    public JsonNode getChangeVersion() { return changeVersion == null ? null : changeVersion.deepCopy(); }
-    /** 设置变更版本（CHANGE_VERSION）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeVersion(JsonNode value) { changeVersion = value == null ? null : value.deepCopy(); }
+    /** 变更版本；外部字段change_version。 */
+    @JsonProperty("change_version") private String changeVersion;
+    /** 读取变更版本（change_version）；null表示未提供。 */
+    public String getChangeVersion() { return changeVersion; }
+    /** 设置变更版本（change_version）；不做未获证实的类型转换或默认值填充。 */
+    public void setChangeVersion(String value) { changeVersion = value; }
 
 }

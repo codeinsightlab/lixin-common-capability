@@ -11,20 +11,20 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class VoucherDeleteResponseData extends E10ObservedRecord {
     /** 组织类型RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 账簿；外部字段ledger。 */
     @JsonProperty("ledger") private final BigInteger ledger;
     /** 凭证号；外部字段voucher_no。 */
-    @JsonProperty("voucher_no") private final JsonNode voucherNo;
+    @JsonProperty("voucher_no") private final String voucherNo;
 
     private VoucherDeleteResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omCompanyId = value("om_company_id");
+        sourceTypeKey = text("source_type_key");
+        omCompanyId = text("om_company_id");
         ledger = exchangeInteger("ledger");
-        voucherNo = value("voucher_no");
+        voucherNo = text("voucher_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -32,15 +32,15 @@ public final class VoucherDeleteResponseData extends E10ObservedRecord {
     public static VoucherDeleteResponseData from(JsonNode node) { return new VoucherDeleteResponseData(node); }
 
     /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取账簿（ledger）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getLedger() { return ledger; }
 
     /** 读取凭证号（voucher_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVoucherNo() { return voucherNo.deepCopy(); }
+    public String getVoucherNo() { return voucherNo; }
 
 }

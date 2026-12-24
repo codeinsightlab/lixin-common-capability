@@ -12,7 +12,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E10ObservedRecord {
     /** 应付单号；外部字段ap_no。 */
-    @JsonProperty("ap_no") private final JsonNode apNo;
+    @JsonProperty("ap_no") private final String apNo;
     /** 序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** 应付单序号；外部字段ap_seq。 */
@@ -28,13 +28,13 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
     /** 已结算冲减原币税额；外部字段settlement_write_off_trans_curr_tax。 */
     @JsonProperty("settlement_write_off_trans_curr_tax") private final BigDecimal settlementWriteOffTransCurrTax;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 订金冲减订金源单号；外部字段write_off_deposit_source_doc_no。 */
-    @JsonProperty("write_off_deposit_source_doc_no") private final JsonNode writeOffDepositSourceDocNo;
+    @JsonProperty("write_off_deposit_source_doc_no") private final String writeOffDepositSourceDocNo;
     /** 订金冲减订金源单序号；外部字段write_off_deposit_source_doc_seq。 */
     @JsonProperty("write_off_deposit_source_doc_seq") private final BigInteger writeOffDepositSourceDocSeq;
     /** 自定义字段0；外部字段udf001。 */
@@ -50,17 +50,17 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -68,7 +68,7 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
 
     private PurchaseArrivalReadResponseDataPurArrivalOffsetdep(JsonNode node) {
         super(node);
-        apNo = value("ap_no");
+        apNo = text("ap_no");
         docNoSeq = exchangeInteger("doc_no_seq");
         apSeq = exchangeInteger("ap_seq");
         writeOffTransCurrNotTaxAmount = exchangeDecimal("write_off_trans_curr_not_tax_amount");
@@ -76,10 +76,10 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
         writeOffLocalCurrTax = exchangeDecimal("write_off_local_curr_tax");
         settlementWriteOffTransCurrNotTaxAmount = exchangeDecimal("settlement_write_off_trans_curr_not_tax_amount");
         settlementWriteOffTransCurrTax = exchangeDecimal("settlement_write_off_trans_curr_tax");
-        remark = value("remark");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        writeOffDepositSourceDocNo = value("write_off_deposit_source_doc_no");
+        remark = text("remark");
+        projectNo = text("project_no");
+        projectName = text("project_name");
+        writeOffDepositSourceDocNo = text("write_off_deposit_source_doc_no");
         writeOffDepositSourceDocSeq = exchangeInteger("write_off_deposit_source_doc_seq");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -87,12 +87,12 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -102,7 +102,7 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
     public static PurchaseArrivalReadResponseDataPurArrivalOffsetdep from(JsonNode node) { return new PurchaseArrivalReadResponseDataPurArrivalOffsetdep(node); }
 
     /** 读取应付单号（ap_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApNo() { return apNo.deepCopy(); }
+    public String getApNo() { return apNo; }
 
     /** 读取序号（doc_no_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDocNoSeq() { return docNoSeq; }
@@ -126,16 +126,16 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
     public BigDecimal getSettlementWriteOffTransCurrTax() { return settlementWriteOffTransCurrTax; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取订金冲减订金源单号（write_off_deposit_source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWriteOffDepositSourceDocNo() { return writeOffDepositSourceDocNo.deepCopy(); }
+    public String getWriteOffDepositSourceDocNo() { return writeOffDepositSourceDocNo; }
 
     /** 读取订金冲减订金源单序号（write_off_deposit_source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getWriteOffDepositSourceDocSeq() { return writeOffDepositSourceDocSeq; }
@@ -159,22 +159,22 @@ public final class PurchaseArrivalReadResponseDataPurArrivalOffsetdep extends E1
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

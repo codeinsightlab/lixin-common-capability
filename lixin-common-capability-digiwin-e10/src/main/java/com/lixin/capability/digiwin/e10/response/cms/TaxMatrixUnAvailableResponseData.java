@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TaxMatrixUnAvailableResponseData extends E10ObservedRecord {
     /** 存货/服务税分类编号；外部字段item_tax_classification_no。 */
-    @JsonProperty("item_tax_classification_no") private final JsonNode itemTaxClassificationNo;
+    @JsonProperty("item_tax_classification_no") private final String itemTaxClassificationNo;
     /** 客户/供应商税分类编号；外部字段cs_tax_classification_no。 */
-    @JsonProperty("cs_tax_classification_no") private final JsonNode csTaxClassificationNo;
+    @JsonProperty("cs_tax_classification_no") private final String csTaxClassificationNo;
 
     private TaxMatrixUnAvailableResponseData(JsonNode node) {
         super(node);
-        itemTaxClassificationNo = value("item_tax_classification_no");
-        csTaxClassificationNo = value("cs_tax_classification_no");
+        itemTaxClassificationNo = text("item_tax_classification_no");
+        csTaxClassificationNo = text("cs_tax_classification_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class TaxMatrixUnAvailableResponseData extends E10ObservedRecord {
     public static TaxMatrixUnAvailableResponseData from(JsonNode node) { return new TaxMatrixUnAvailableResponseData(node); }
 
     /** 读取存货/服务税分类编号（item_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemTaxClassificationNo() { return itemTaxClassificationNo.deepCopy(); }
+    public String getItemTaxClassificationNo() { return itemTaxClassificationNo; }
 
     /** 读取客户/供应商税分类编号（cs_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCsTaxClassificationNo() { return csTaxClassificationNo.deepCopy(); }
+    public String getCsTaxClassificationNo() { return csTaxClassificationNo; }
 
 }

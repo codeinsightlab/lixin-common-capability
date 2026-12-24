@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_IM_ITEM UnAvailable_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_IM_ITEM UnAvailable_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemUnAvailableRequest {
-    /** 品号；外部字段ITEM_CODE。 */
-    @JsonProperty("ITEM_CODE") private JsonNode itemCode;
-    /** 读取品号（ITEM_CODE）；null表示未提供。 */
-    public JsonNode getItemCode() { return itemCode == null ? null : itemCode.deepCopy(); }
-    /** 设置品号（ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemCode(JsonNode value) { itemCode = value == null ? null : value.deepCopy(); }
+    /** 品号；外部字段item_no。 */
+    @JsonProperty("item_no") private String itemNo;
+    /** 读取品号（item_no）；null表示未提供。 */
+    public String getItemNo() { return itemNo; }
+    /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setItemNo(String value) { itemNo = value; }
 
 }

@@ -7,56 +7,56 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_SETTLEMENT_METHOD Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_SETTLEMENT_METHOD Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SettlementMethodQueryRow extends E10ObservedRecord {
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private final String settlementMethodNo;
     /** 结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
+    @JsonProperty("settlement_method_name") private final String settlementMethodName;
     /** 类别；外部字段category。 */
     @JsonProperty("category") private final BigInteger category;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 类别明细；外部字段category_detail。 */
     @JsonProperty("category_detail") private final BigInteger categoryDetail;
     /** 电子版；外部字段electronic_flag。 */
     @JsonProperty("electronic_flag") private final Boolean electronicFlag;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 运营科目来源1；外部字段account_no_source1。 */
     @JsonProperty("account_no_source1") private final BigInteger accountNoSource1;
     /** 科目组编号；外部字段account_group_no1。 */
-    @JsonProperty("account_group_no1") private final JsonNode accountGroupNo1;
+    @JsonProperty("account_group_no1") private final String accountGroupNo1;
     /** 运营科目来源2；外部字段account_no_source2。 */
     @JsonProperty("account_no_source2") private final BigInteger accountNoSource2;
     /** 管理科目来源1；外部字段account_no_source3。 */
@@ -64,55 +64,55 @@ public final class SettlementMethodQueryRow extends E10ObservedRecord {
     /** 管理科目来源2；外部字段account_no_source4。 */
     @JsonProperty("account_no_source4") private final BigInteger accountNoSource4;
     /** 科目组名称；外部字段account_group_name1。 */
-    @JsonProperty("account_group_name1") private final JsonNode accountGroupName1;
+    @JsonProperty("account_group_name1") private final String accountGroupName1;
     /** 科目组编号；外部字段account_group_no2。 */
-    @JsonProperty("account_group_no2") private final JsonNode accountGroupNo2;
+    @JsonProperty("account_group_no2") private final String accountGroupNo2;
     /** 科目组名称；外部字段account_group_name2。 */
-    @JsonProperty("account_group_name2") private final JsonNode accountGroupName2;
+    @JsonProperty("account_group_name2") private final String accountGroupName2;
     /** 科目组编号；外部字段account_group_no3。 */
-    @JsonProperty("account_group_no3") private final JsonNode accountGroupNo3;
+    @JsonProperty("account_group_no3") private final String accountGroupNo3;
     /** 科目组名称；外部字段account_group_name3。 */
-    @JsonProperty("account_group_name3") private final JsonNode accountGroupName3;
+    @JsonProperty("account_group_name3") private final String accountGroupName3;
     /** 科目组名称；外部字段account_group_name4。 */
-    @JsonProperty("account_group_name4") private final JsonNode accountGroupName4;
+    @JsonProperty("account_group_name4") private final String accountGroupName4;
     /** 科目组编号；外部字段account_group_no4。 */
-    @JsonProperty("account_group_no4") private final JsonNode accountGroupNo4;
+    @JsonProperty("account_group_no4") private final String accountGroupNo4;
 
     private SettlementMethodQueryRow(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        settlementMethodNo = value("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        settlementMethodNo = text("settlement_method_no");
+        settlementMethodName = text("settlement_method_name");
         category = integer("category");
-        remark = value("remark");
+        remark = text("remark");
         categoryDetail = integer("category_detail");
         electronicFlag = bool("electronic_flag");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         accountNoSource1 = integer("account_no_source1");
-        accountGroupNo1 = value("account_group_no1");
+        accountGroupNo1 = text("account_group_no1");
         accountNoSource2 = integer("account_no_source2");
         accountNoSource3 = integer("account_no_source3");
         accountNoSource4 = integer("account_no_source4");
-        accountGroupName1 = value("account_group_name1");
-        accountGroupNo2 = value("account_group_no2");
-        accountGroupName2 = value("account_group_name2");
-        accountGroupNo3 = value("account_group_no3");
-        accountGroupName3 = value("account_group_name3");
-        accountGroupName4 = value("account_group_name4");
-        accountGroupNo4 = value("account_group_no4");
+        accountGroupName1 = text("account_group_name1");
+        accountGroupNo2 = text("account_group_no2");
+        accountGroupName2 = text("account_group_name2");
+        accountGroupNo3 = text("account_group_no3");
+        accountGroupName3 = text("account_group_name3");
+        accountGroupName4 = text("account_group_name4");
+        accountGroupNo4 = text("account_group_no4");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -120,22 +120,22 @@ public final class SettlementMethodQueryRow extends E10ObservedRecord {
     public static SettlementMethodQueryRow from(JsonNode node) { return new SettlementMethodQueryRow(node); }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
 
     /** 读取结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
+    public String getSettlementMethodName() { return settlementMethodName; }
 
     /** 读取类别（category）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getCategory() { return category; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取类别明细（category_detail）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getCategoryDetail() { return categoryDetail; }
@@ -144,40 +144,40 @@ public final class SettlementMethodQueryRow extends E10ObservedRecord {
     public Boolean getElectronicFlag() { return electronicFlag; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -186,7 +186,7 @@ public final class SettlementMethodQueryRow extends E10ObservedRecord {
     public BigInteger getAccountNoSource1() { return accountNoSource1; }
 
     /** 读取科目组编号（account_group_no1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupNo1() { return accountGroupNo1.deepCopy(); }
+    public String getAccountGroupNo1() { return accountGroupNo1; }
 
     /** 读取运营科目来源2（account_no_source2）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAccountNoSource2() { return accountNoSource2; }
@@ -198,24 +198,24 @@ public final class SettlementMethodQueryRow extends E10ObservedRecord {
     public BigInteger getAccountNoSource4() { return accountNoSource4; }
 
     /** 读取科目组名称（account_group_name1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupName1() { return accountGroupName1.deepCopy(); }
+    public String getAccountGroupName1() { return accountGroupName1; }
 
     /** 读取科目组编号（account_group_no2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupNo2() { return accountGroupNo2.deepCopy(); }
+    public String getAccountGroupNo2() { return accountGroupNo2; }
 
     /** 读取科目组名称（account_group_name2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupName2() { return accountGroupName2.deepCopy(); }
+    public String getAccountGroupName2() { return accountGroupName2; }
 
     /** 读取科目组编号（account_group_no3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupNo3() { return accountGroupNo3.deepCopy(); }
+    public String getAccountGroupNo3() { return accountGroupNo3; }
 
     /** 读取科目组名称（account_group_name3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupName3() { return accountGroupName3.deepCopy(); }
+    public String getAccountGroupName3() { return accountGroupName3; }
 
     /** 读取科目组名称（account_group_name4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupName4() { return accountGroupName4.deepCopy(); }
+    public String getAccountGroupName4() { return accountGroupName4; }
 
     /** 读取科目组编号（account_group_no4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountGroupNo4() { return accountGroupNo4.deepCopy(); }
+    public String getAccountGroupNo4() { return accountGroupNo4; }
 
 }

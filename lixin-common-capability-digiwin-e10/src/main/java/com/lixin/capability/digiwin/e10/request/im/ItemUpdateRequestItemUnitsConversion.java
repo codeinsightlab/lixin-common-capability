@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM Update_0001 request path=ITEM_UNITS_CONVERSION；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,10 +9,10 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemUpdateRequestItemUnitsConversion {
     /** 换算单位编号；外部字段conversion_unit_no。 */
-    @JsonProperty("conversion_unit_no") private JsonNode conversionUnitNo;
+    @JsonProperty("conversion_unit_no") private String conversionUnitNo;
     /** 读取换算单位编号（conversion_unit_no）；null表示未提供。 */
-    public JsonNode getConversionUnitNo() { return conversionUnitNo == null ? null : conversionUnitNo.deepCopy(); }
+    public String getConversionUnitNo() { return conversionUnitNo; }
     /** 设置换算单位编号（conversion_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setConversionUnitNo(JsonNode value) { conversionUnitNo = value == null ? null : value.deepCopy(); }
+    public void setConversionUnitNo(String value) { conversionUnitNo = value; }
 
 }

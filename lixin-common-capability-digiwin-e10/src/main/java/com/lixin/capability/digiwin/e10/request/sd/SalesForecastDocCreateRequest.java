@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesForecastDocCreateRequest {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private JsonNode omRegionId;
+    @JsonProperty("om_region_id") private String omRegionId;
     /** 读取营运域编号（om_region_id）；null表示未提供。 */
-    public JsonNode getOmRegionId() { return omRegionId == null ? null : omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
     /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmRegionId(JsonNode value) { omRegionId = value == null ? null : value.deepCopy(); }
+    public void setOmRegionId(String value) { omRegionId = value; }
 
     /** 预测分类编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取预测分类编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置预测分类编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -34,25 +33,25 @@ public final class SalesForecastDocCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 销售部门编号；外部字段sales_department_no。 */
-    @JsonProperty("sales_department_no") private JsonNode salesDepartmentNo;
+    @JsonProperty("sales_department_no") private String salesDepartmentNo;
     /** 读取销售部门编号（sales_department_no）；null表示未提供。 */
-    public JsonNode getSalesDepartmentNo() { return salesDepartmentNo == null ? null : salesDepartmentNo.deepCopy(); }
+    public String getSalesDepartmentNo() { return salesDepartmentNo; }
     /** 设置销售部门编号（sales_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesDepartmentNo(JsonNode value) { salesDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setSalesDepartmentNo(String value) { salesDepartmentNo = value; }
 
     /** 销售业务编号；外部字段sales_business_no。 */
-    @JsonProperty("sales_business_no") private JsonNode salesBusinessNo;
+    @JsonProperty("sales_business_no") private String salesBusinessNo;
     /** 读取销售业务编号（sales_business_no）；null表示未提供。 */
-    public JsonNode getSalesBusinessNo() { return salesBusinessNo == null ? null : salesBusinessNo.deepCopy(); }
+    public String getSalesBusinessNo() { return salesBusinessNo; }
     /** 设置销售业务编号（sales_business_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesBusinessNo(JsonNode value) { salesBusinessNo = value == null ? null : value.deepCopy(); }
+    public void setSalesBusinessNo(String value) { salesBusinessNo = value; }
 
     /** 起始日期；外部字段start_date。 */
     @JsonProperty("start_date") private String startDate;
@@ -62,25 +61,25 @@ public final class SalesForecastDocCreateRequest {
     public void setStartDate(String value) { startDate = value; }
 
     /** 预测公司编号；外部字段forecast_company_no。 */
-    @JsonProperty("forecast_company_no") private JsonNode forecastCompanyNo;
+    @JsonProperty("forecast_company_no") private String forecastCompanyNo;
     /** 读取预测公司编号（forecast_company_no）；null表示未提供。 */
-    public JsonNode getForecastCompanyNo() { return forecastCompanyNo == null ? null : forecastCompanyNo.deepCopy(); }
+    public String getForecastCompanyNo() { return forecastCompanyNo; }
     /** 设置预测公司编号（forecast_company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setForecastCompanyNo(JsonNode value) { forecastCompanyNo = value == null ? null : value.deepCopy(); }
+    public void setForecastCompanyNo(String value) { forecastCompanyNo = value; }
 
     /** 预测币种；外部字段forecast_currency。 */
-    @JsonProperty("forecast_currency") private JsonNode forecastCurrency;
+    @JsonProperty("forecast_currency") private String forecastCurrency;
     /** 读取预测币种（forecast_currency）；null表示未提供。 */
-    public JsonNode getForecastCurrency() { return forecastCurrency == null ? null : forecastCurrency.deepCopy(); }
+    public String getForecastCurrency() { return forecastCurrency; }
     /** 设置预测币种（forecast_currency）；不做未获证实的类型转换或默认值填充。 */
-    public void setForecastCurrency(JsonNode value) { forecastCurrency = value == null ? null : value.deepCopy(); }
+    public void setForecastCurrency(String value) { forecastCurrency = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 销售预测明细；外部字段sales_forecast_doc_detail。 */
     @JsonProperty("sales_forecast_doc_detail") private List<SalesForecastDocCreateDetail> salesForecastDocDetail;

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cnnm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,32 +11,32 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CpDocCreateRequestCpDocArpi {
     /** 收付项目编号；外部字段payment_project_no。 */
-    @JsonProperty("payment_project_no") private JsonNode paymentProjectNo;
+    @JsonProperty("payment_project_no") private String paymentProjectNo;
     /** 读取收付项目编号（payment_project_no）；null表示未提供。 */
-    public JsonNode getPaymentProjectNo() { return paymentProjectNo == null ? null : paymentProjectNo.deepCopy(); }
+    public String getPaymentProjectNo() { return paymentProjectNo; }
     /** 设置收付项目编号（payment_project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentProjectNo(JsonNode value) { paymentProjectNo = value == null ? null : value.deepCopy(); }
+    public void setPaymentProjectNo(String value) { paymentProjectNo = value; }
 
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private JsonNode projectNo;
+    @JsonProperty("project_no") private String projectNo;
     /** 读取项目编号（project_no）；null表示未提供。 */
-    public JsonNode getProjectNo() { return projectNo == null ? null : projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
     /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectNo(JsonNode value) { projectNo = value == null ? null : value.deepCopy(); }
+    public void setProjectNo(String value) { projectNo = value; }
 
     /** 归属部门编号；外部字段attribution_department_no。 */
-    @JsonProperty("attribution_department_no") private JsonNode attributionDepartmentNo;
+    @JsonProperty("attribution_department_no") private String attributionDepartmentNo;
     /** 读取归属部门编号（attribution_department_no）；null表示未提供。 */
-    public JsonNode getAttributionDepartmentNo() { return attributionDepartmentNo == null ? null : attributionDepartmentNo.deepCopy(); }
+    public String getAttributionDepartmentNo() { return attributionDepartmentNo; }
     /** 设置归属部门编号（attribution_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAttributionDepartmentNo(JsonNode value) { attributionDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setAttributionDepartmentNo(String value) { attributionDepartmentNo = value; }
 
     /** 归属人员编号；外部字段attribution_employee_no。 */
-    @JsonProperty("attribution_employee_no") private JsonNode attributionEmployeeNo;
+    @JsonProperty("attribution_employee_no") private String attributionEmployeeNo;
     /** 读取归属人员编号（attribution_employee_no）；null表示未提供。 */
-    public JsonNode getAttributionEmployeeNo() { return attributionEmployeeNo == null ? null : attributionEmployeeNo.deepCopy(); }
+    public String getAttributionEmployeeNo() { return attributionEmployeeNo; }
     /** 设置归属人员编号（attribution_employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAttributionEmployeeNo(JsonNode value) { attributionEmployeeNo = value == null ? null : value.deepCopy(); }
+    public void setAttributionEmployeeNo(String value) { attributionEmployeeNo = value; }
 
     /** 税务发票类型；外部字段tax_invoice_type。 */
     @JsonProperty("tax_invoice_type") private BigInteger taxInvoiceType;
@@ -47,25 +46,25 @@ public final class CpDocCreateRequestCpDocArpi {
     public void setTaxInvoiceType(BigInteger value) { taxInvoiceType = value; }
 
     /** 税务发票号码；外部字段tax_invoice_no。 */
-    @JsonProperty("tax_invoice_no") private JsonNode taxInvoiceNo;
+    @JsonProperty("tax_invoice_no") private String taxInvoiceNo;
     /** 读取税务发票号码（tax_invoice_no）；null表示未提供。 */
-    public JsonNode getTaxInvoiceNo() { return taxInvoiceNo == null ? null : taxInvoiceNo.deepCopy(); }
+    public String getTaxInvoiceNo() { return taxInvoiceNo; }
     /** 设置税务发票号码（tax_invoice_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxInvoiceNo(JsonNode value) { taxInvoiceNo = value == null ? null : value.deepCopy(); }
+    public void setTaxInvoiceNo(String value) { taxInvoiceNo = value; }
 
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 含税标识；外部字段is_tax_included。 */
-    @JsonProperty("is_tax_included") private JsonNode isTaxIncluded;
+    @JsonProperty("is_tax_included") private String isTaxIncluded;
     /** 读取含税标识（is_tax_included）；null表示未提供。 */
-    public JsonNode getIsTaxIncluded() { return isTaxIncluded == null ? null : isTaxIncluded.deepCopy(); }
+    public String getIsTaxIncluded() { return isTaxIncluded; }
     /** 设置含税标识（is_tax_included）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsTaxIncluded(JsonNode value) { isTaxIncluded = value == null ? null : value.deepCopy(); }
+    public void setIsTaxIncluded(String value) { isTaxIncluded = value; }
 
     /** 价税合计(原币)；外部字段total_trans_curr_tax。 */
     @JsonProperty("total_trans_curr_tax") private BigDecimal totalTransCurrTax;
@@ -96,10 +95,10 @@ public final class CpDocCreateRequestCpDocArpi {
     public void setLocalCurrTaxAmount(BigDecimal value) { localCurrTaxAmount = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

@@ -10,59 +10,59 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CostDocReadResponseDataCostDocDisassembly extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 产出品号成本单；外部字段output_item_cost_doc_no。 */
-    @JsonProperty("output_item_cost_doc_no") private final JsonNode outputItemCostDocNo;
+    @JsonProperty("output_item_cost_doc_no") private final String outputItemCostDocNo;
     /** 产出品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 生产入库；外部字段production_stock_in_qty。 */
-    @JsonProperty("production_stock_in_qty") private final JsonNode productionStockInQty;
+    @JsonProperty("production_stock_in_qty") private final String productionStockInQty;
     /** 委外入库；外部字段outsourcing_stock_in_qty。 */
-    @JsonProperty("outsourcing_stock_in_qty") private final JsonNode outsourcingStockInQty;
+    @JsonProperty("outsourcing_stock_in_qty") private final String outsourcingStockInQty;
     /** 报废数量；外部字段scrap_qty。 */
-    @JsonProperty("scrap_qty") private final JsonNode scrapQty;
+    @JsonProperty("scrap_qty") private final String scrapQty;
     /** 破坏数量；外部字段damage_qty。 */
-    @JsonProperty("damage_qty") private final JsonNode damageQty;
+    @JsonProperty("damage_qty") private final String damageQty;
     /** 默认单位成本拆分比率；外部字段default_unit_cost_split_rate。 */
-    @JsonProperty("default_unit_cost_split_rate") private final JsonNode defaultUnitCostSplitRate;
+    @JsonProperty("default_unit_cost_split_rate") private final String defaultUnitCostSplitRate;
     /** 单位成本拆分比率；外部字段unit_cost_split_rate。 */
-    @JsonProperty("unit_cost_split_rate") private final JsonNode unitCostSplitRate;
+    @JsonProperty("unit_cost_split_rate") private final String unitCostSplitRate;
     /** 成本拆分比率；外部字段cost_split_rate。 */
-    @JsonProperty("cost_split_rate") private final JsonNode costSplitRate;
+    @JsonProperty("cost_split_rate") private final String costSplitRate;
     /** 成本金额；外部字段cost_amt。 */
-    @JsonProperty("cost_amt") private final JsonNode costAmt;
+    @JsonProperty("cost_amt") private final String costAmt;
     /** 单位成本；外部字段unit_cost。 */
-    @JsonProperty("unit_cost") private final JsonNode unitCost;
+    @JsonProperty("unit_cost") private final String unitCost;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private CostDocReadResponseDataCostDocDisassembly(JsonNode node) {
         super(node);
-        seq = value("seq");
-        outputItemCostDocNo = value("output_item_cost_doc_no");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        productionStockInQty = value("production_stock_in_qty");
-        outsourcingStockInQty = value("outsourcing_stock_in_qty");
-        scrapQty = value("scrap_qty");
-        damageQty = value("damage_qty");
-        defaultUnitCostSplitRate = value("default_unit_cost_split_rate");
-        unitCostSplitRate = value("unit_cost_split_rate");
-        costSplitRate = value("cost_split_rate");
-        costAmt = value("cost_amt");
-        unitCost = value("unit_cost");
-        remark = value("remark");
+        seq = text("seq");
+        outputItemCostDocNo = text("output_item_cost_doc_no");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        productionStockInQty = text("production_stock_in_qty");
+        outsourcingStockInQty = text("outsourcing_stock_in_qty");
+        scrapQty = text("scrap_qty");
+        damageQty = text("damage_qty");
+        defaultUnitCostSplitRate = text("default_unit_cost_split_rate");
+        unitCostSplitRate = text("unit_cost_split_rate");
+        costSplitRate = text("cost_split_rate");
+        costAmt = text("cost_amt");
+        unitCost = text("unit_cost");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -70,54 +70,54 @@ public final class CostDocReadResponseDataCostDocDisassembly extends E10Observed
     public static CostDocReadResponseDataCostDocDisassembly from(JsonNode node) { return new CostDocReadResponseDataCostDocDisassembly(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取产出品号成本单（output_item_cost_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputItemCostDocNo() { return outputItemCostDocNo.deepCopy(); }
+    public String getOutputItemCostDocNo() { return outputItemCostDocNo; }
 
     /** 读取产出品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取生产入库（production_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInQty() { return productionStockInQty.deepCopy(); }
+    public String getProductionStockInQty() { return productionStockInQty; }
 
     /** 读取委外入库（outsourcing_stock_in_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsourcingStockInQty() { return outsourcingStockInQty.deepCopy(); }
+    public String getOutsourcingStockInQty() { return outsourcingStockInQty; }
 
     /** 读取报废数量（scrap_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getScrapQty() { return scrapQty.deepCopy(); }
+    public String getScrapQty() { return scrapQty; }
 
     /** 读取破坏数量（damage_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDamageQty() { return damageQty.deepCopy(); }
+    public String getDamageQty() { return damageQty; }
 
     /** 读取默认单位成本拆分比率（default_unit_cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultUnitCostSplitRate() { return defaultUnitCostSplitRate.deepCopy(); }
+    public String getDefaultUnitCostSplitRate() { return defaultUnitCostSplitRate; }
 
     /** 读取单位成本拆分比率（unit_cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCostSplitRate() { return unitCostSplitRate.deepCopy(); }
+    public String getUnitCostSplitRate() { return unitCostSplitRate; }
 
     /** 读取成本拆分比率（cost_split_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostSplitRate() { return costSplitRate.deepCopy(); }
+    public String getCostSplitRate() { return costSplitRate; }
 
     /** 读取成本金额（cost_amt）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostAmt() { return costAmt.deepCopy(); }
+    public String getCostAmt() { return costAmt; }
 
     /** 读取单位成本（unit_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCost() { return unitCost.deepCopy(); }
+    public String getUnitCost() { return unitCost; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

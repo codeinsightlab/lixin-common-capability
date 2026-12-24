@@ -13,17 +13,17 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoInspectionReadResponseDataMoInspectionD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 检验顺序；外部字段inspection_order。 */
     @JsonProperty("inspection_order") private final BigInteger inspectionOrder;
     /** 检验项目编号；外部字段inspection_item_no。 */
-    @JsonProperty("inspection_item_no") private final JsonNode inspectionItemNo;
+    @JsonProperty("inspection_item_no") private final String inspectionItemNo;
     /** 检验项目名称；外部字段inspection_item_name。 */
-    @JsonProperty("inspection_item_name") private final JsonNode inspectionItemName;
+    @JsonProperty("inspection_item_name") private final String inspectionItemName;
     /** 检验项目说明；外部字段inspection_item_description。 */
-    @JsonProperty("inspection_item_description") private final JsonNode inspectionItemDescription;
+    @JsonProperty("inspection_item_description") private final String inspectionItemDescription;
     /** 缺点等级；外部字段defect_grade。 */
-    @JsonProperty("defect_grade") private final JsonNode defectGrade;
+    @JsonProperty("defect_grade") private final String defectGrade;
     /** 抽样数量；外部字段sampling_qty。 */
     @JsonProperty("sampling_qty") private final BigDecimal samplingQty;
     /** 允收数量Ac；外部字段receive_qty_ac。 */
@@ -33,27 +33,27 @@ public final class MoInspectionReadResponseDataMoInspectionD extends E10Observed
     /** 不良数量；外部字段defect_qty。 */
     @JsonProperty("defect_qty") private final BigDecimal defectQty;
     /** 不良原因编号；外部字段defect_reason_no。 */
-    @JsonProperty("defect_reason_no") private final JsonNode defectReasonNo;
+    @JsonProperty("defect_reason_no") private final String defectReasonNo;
     /** 不良原因说明；外部字段defect_reason_description。 */
-    @JsonProperty("defect_reason_description") private final JsonNode defectReasonDescription;
+    @JsonProperty("defect_reason_description") private final String defectReasonDescription;
     /** 合格；外部字段eligible。 */
     @JsonProperty("eligible") private final Boolean eligible;
     /** 检验标准说明；外部字段inspection_standard_description。 */
-    @JsonProperty("inspection_standard_description") private final JsonNode inspectionStandardDescription;
+    @JsonProperty("inspection_standard_description") private final String inspectionStandardDescription;
     /** 规范上限；外部字段specification_upper_limit。 */
-    @JsonProperty("specification_upper_limit") private final JsonNode specificationUpperLimit;
+    @JsonProperty("specification_upper_limit") private final String specificationUpperLimit;
     /** 规范下限；外部字段specification_lower_limit。 */
-    @JsonProperty("specification_lower_limit") private final JsonNode specificationLowerLimit;
+    @JsonProperty("specification_lower_limit") private final String specificationLowerLimit;
     /** 检验标准值；外部字段inspection_standard_value。 */
-    @JsonProperty("inspection_standard_value") private final JsonNode inspectionStandardValue;
+    @JsonProperty("inspection_standard_value") private final String inspectionStandardValue;
     /** 检验上限；外部字段inspection_upper_limit。 */
-    @JsonProperty("inspection_upper_limit") private final JsonNode inspectionUpperLimit;
+    @JsonProperty("inspection_upper_limit") private final String inspectionUpperLimit;
     /** 检验下限；外部字段inspection_lower_limit。 */
-    @JsonProperty("inspection_lower_limit") private final JsonNode inspectionLowerLimit;
+    @JsonProperty("inspection_lower_limit") private final String inspectionLowerLimit;
     /** 影响判定结果；外部字段effect_judge_result。 */
     @JsonProperty("effect_judge_result") private final Boolean effectJudgeResult;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -67,17 +67,17 @@ public final class MoInspectionReadResponseDataMoInspectionD extends E10Observed
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -89,39 +89,39 @@ public final class MoInspectionReadResponseDataMoInspectionD extends E10Observed
 
     private MoInspectionReadResponseDataMoInspectionD(JsonNode node) {
         super(node);
-        seq = value("seq");
+        seq = text("seq");
         inspectionOrder = exchangeInteger("inspection_order");
-        inspectionItemNo = value("inspection_item_no");
-        inspectionItemName = value("inspection_item_name");
-        inspectionItemDescription = value("inspection_item_description");
-        defectGrade = value("defect_grade");
+        inspectionItemNo = text("inspection_item_no");
+        inspectionItemName = text("inspection_item_name");
+        inspectionItemDescription = text("inspection_item_description");
+        defectGrade = text("defect_grade");
         samplingQty = exchangeDecimal("sampling_qty");
         receiveQtyAc = exchangeDecimal("receive_qty_ac");
         rejectQtyRe = exchangeDecimal("reject_qty_re");
         defectQty = exchangeDecimal("defect_qty");
-        defectReasonNo = value("defect_reason_no");
-        defectReasonDescription = value("defect_reason_description");
+        defectReasonNo = text("defect_reason_no");
+        defectReasonDescription = text("defect_reason_description");
         eligible = exchangeBool("eligible");
-        inspectionStandardDescription = value("inspection_standard_description");
-        specificationUpperLimit = value("specification_upper_limit");
-        specificationLowerLimit = value("specification_lower_limit");
-        inspectionStandardValue = value("inspection_standard_value");
-        inspectionUpperLimit = value("inspection_upper_limit");
-        inspectionLowerLimit = value("inspection_lower_limit");
+        inspectionStandardDescription = text("inspection_standard_description");
+        specificationUpperLimit = text("specification_upper_limit");
+        specificationLowerLimit = text("specification_lower_limit");
+        inspectionStandardValue = text("inspection_standard_value");
+        inspectionUpperLimit = text("inspection_upper_limit");
+        inspectionLowerLimit = text("inspection_lower_limit");
         effectJudgeResult = exchangeBool("effect_judge_result");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         moInspectionDetail = records("mo_inspection_detail", MoInspectionReadResponseDataMoInspectionDMoInspectionSd::from);
@@ -133,22 +133,22 @@ public final class MoInspectionReadResponseDataMoInspectionD extends E10Observed
     public static MoInspectionReadResponseDataMoInspectionD from(JsonNode node) { return new MoInspectionReadResponseDataMoInspectionD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取检验顺序（inspection_order）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getInspectionOrder() { return inspectionOrder; }
 
     /** 读取检验项目编号（inspection_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemNo() { return inspectionItemNo.deepCopy(); }
+    public String getInspectionItemNo() { return inspectionItemNo; }
 
     /** 读取检验项目名称（inspection_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemName() { return inspectionItemName.deepCopy(); }
+    public String getInspectionItemName() { return inspectionItemName; }
 
     /** 读取检验项目说明（inspection_item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemDescription() { return inspectionItemDescription.deepCopy(); }
+    public String getInspectionItemDescription() { return inspectionItemDescription; }
 
     /** 读取缺点等级（defect_grade）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectGrade() { return defectGrade.deepCopy(); }
+    public String getDefectGrade() { return defectGrade; }
 
     /** 读取抽样数量（sampling_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSamplingQty() { return samplingQty; }
@@ -163,37 +163,37 @@ public final class MoInspectionReadResponseDataMoInspectionD extends E10Observed
     public BigDecimal getDefectQty() { return defectQty; }
 
     /** 读取不良原因编号（defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonNo() { return defectReasonNo.deepCopy(); }
+    public String getDefectReasonNo() { return defectReasonNo; }
 
     /** 读取不良原因说明（defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonDescription() { return defectReasonDescription.deepCopy(); }
+    public String getDefectReasonDescription() { return defectReasonDescription; }
 
     /** 读取合格（eligible）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEligible() { return eligible; }
 
     /** 读取检验标准说明（inspection_standard_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionStandardDescription() { return inspectionStandardDescription.deepCopy(); }
+    public String getInspectionStandardDescription() { return inspectionStandardDescription; }
 
     /** 读取规范上限（specification_upper_limit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSpecificationUpperLimit() { return specificationUpperLimit.deepCopy(); }
+    public String getSpecificationUpperLimit() { return specificationUpperLimit; }
 
     /** 读取规范下限（specification_lower_limit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSpecificationLowerLimit() { return specificationLowerLimit.deepCopy(); }
+    public String getSpecificationLowerLimit() { return specificationLowerLimit; }
 
     /** 读取检验标准值（inspection_standard_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionStandardValue() { return inspectionStandardValue.deepCopy(); }
+    public String getInspectionStandardValue() { return inspectionStandardValue; }
 
     /** 读取检验上限（inspection_upper_limit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionUpperLimit() { return inspectionUpperLimit.deepCopy(); }
+    public String getInspectionUpperLimit() { return inspectionUpperLimit; }
 
     /** 读取检验下限（inspection_lower_limit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionLowerLimit() { return inspectionLowerLimit.deepCopy(); }
+    public String getInspectionLowerLimit() { return inspectionLowerLimit; }
 
     /** 读取影响判定结果（effect_judge_result）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEffectJudgeResult() { return effectJudgeResult; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -214,22 +214,22 @@ public final class MoInspectionReadResponseDataMoInspectionD extends E10Observed
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

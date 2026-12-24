@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,32 +12,32 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class NegotiateCreateRequestNegotiateItem {
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 价格类型；外部字段price_type。 */
-    @JsonProperty("price_type") private JsonNode priceType;
+    @JsonProperty("price_type") private String priceType;
     /** 读取价格类型（price_type）；null表示未提供。 */
-    public JsonNode getPriceType() { return priceType == null ? null : priceType.deepCopy(); }
+    public String getPriceType() { return priceType; }
     /** 设置价格类型（price_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setPriceType(JsonNode value) { priceType = value == null ? null : value.deepCopy(); }
+    public void setPriceType(String value) { priceType = value; }
 
     /** 工艺编号；外部字段operation_no。 */
-    @JsonProperty("operation_no") private JsonNode operationNo;
+    @JsonProperty("operation_no") private String operationNo;
     /** 读取工艺编号（operation_no）；null表示未提供。 */
-    public JsonNode getOperationNo() { return operationNo == null ? null : operationNo.deepCopy(); }
+    public String getOperationNo() { return operationNo; }
     /** 设置工艺编号（operation_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setOperationNo(JsonNode value) { operationNo = value == null ? null : value.deepCopy(); }
+    public void setOperationNo(String value) { operationNo = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 议价审核单明细；外部字段negotiate_detail。 */
     @JsonProperty("negotiate_detail") private List<NegotiateCreateRequestNegotiateItemNegotiateD> negotiateDetail;

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,11 +12,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseRejectReturnCreateRequest {
     /** 采购域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private JsonNode omRegionId;
+    @JsonProperty("om_region_id") private String omRegionId;
     /** 读取采购域编号（om_region_id）；null表示未提供。 */
-    public JsonNode getOmRegionId() { return omRegionId == null ? null : omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
     /** 设置采购域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmRegionId(JsonNode value) { omRegionId = value == null ? null : value.deepCopy(); }
+    public void setOmRegionId(String value) { omRegionId = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -27,60 +26,60 @@ public final class PurchaseRejectReturnCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 行政单元编码；外部字段administration_unit_no。 */
-    @JsonProperty("administration_unit_no") private JsonNode administrationUnitNo;
+    @JsonProperty("administration_unit_no") private String administrationUnitNo;
     /** 读取行政单元编码（administration_unit_no）；null表示未提供。 */
-    public JsonNode getAdministrationUnitNo() { return administrationUnitNo == null ? null : administrationUnitNo.deepCopy(); }
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
     /** 设置行政单元编码（administration_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdministrationUnitNo(JsonNode value) { administrationUnitNo = value == null ? null : value.deepCopy(); }
+    public void setAdministrationUnitNo(String value) { administrationUnitNo = value; }
 
     /** 关联员工编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private JsonNode employeeNo;
+    @JsonProperty("employee_no") private String employeeNo;
     /** 读取关联员工编号（employee_no）；null表示未提供。 */
-    public JsonNode getEmployeeNo() { return employeeNo == null ? null : employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
     /** 设置关联员工编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmployeeNo(JsonNode value) { employeeNo = value == null ? null : value.deepCopy(); }
+    public void setEmployeeNo(String value) { employeeNo = value; }
 
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private JsonNode supplierNo;
+    @JsonProperty("supplier_no") private String supplierNo;
     /** 读取供应商编号（supplier_no）；null表示未提供。 */
-    public JsonNode getSupplierNo() { return supplierNo == null ? null : supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
     /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierNo(JsonNode value) { supplierNo = value == null ? null : value.deepCopy(); }
+    public void setSupplierNo(String value) { supplierNo = value; }
 
     /** 工厂/储运编号；外部字段plant_no。 */
-    @JsonProperty("plant_no") private JsonNode plantNo;
+    @JsonProperty("plant_no") private String plantNo;
     /** 读取工厂/储运编号（plant_no）；null表示未提供。 */
-    public JsonNode getPlantNo() { return plantNo == null ? null : plantNo.deepCopy(); }
+    public String getPlantNo() { return plantNo; }
     /** 设置工厂/储运编号（plant_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlantNo(JsonNode value) { plantNo = value == null ? null : value.deepCopy(); }
+    public void setPlantNo(String value) { plantNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 退货方式；外部字段return_mode。 */
-    @JsonProperty("return_mode") private JsonNode returnMode;
+    @JsonProperty("return_mode") private String returnMode;
     /** 读取退货方式（return_mode）；null表示未提供。 */
-    public JsonNode getReturnMode() { return returnMode == null ? null : returnMode.deepCopy(); }
+    public String getReturnMode() { return returnMode; }
     /** 设置退货方式（return_mode）；不做未获证实的类型转换或默认值填充。 */
-    public void setReturnMode(JsonNode value) { returnMode = value == null ? null : value.deepCopy(); }
+    public void setReturnMode(String value) { returnMode = value; }
 
     /** 退货说明；外部字段return_reason。 */
-    @JsonProperty("return_reason") private JsonNode returnReason;
+    @JsonProperty("return_reason") private String returnReason;
     /** 读取退货说明（return_reason）；null表示未提供。 */
-    public JsonNode getReturnReason() { return returnReason == null ? null : returnReason.deepCopy(); }
+    public String getReturnReason() { return returnReason; }
     /** 设置退货说明（return_reason）；不做未获证实的类型转换或默认值填充。 */
-    public void setReturnReason(JsonNode value) { returnReason = value == null ? null : value.deepCopy(); }
+    public void setReturnReason(String value) { returnReason = value; }
 
     /** 维护拒收退货单单身；外部字段purchase_rejected_return_detail。 */
     @JsonProperty("purchase_rejected_return_detail") private List<PurchaseRejectReturnCreateDetail> purchaseRejectedReturnDetail;

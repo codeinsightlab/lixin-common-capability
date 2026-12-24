@@ -18,55 +18,55 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 包装数量描述；外部字段packing_qty。 */
-    @JsonProperty("packing_qty") private final JsonNode packingQty;
+    @JsonProperty("packing_qty") private final String packingQty;
     /** 供货类型；外部字段supply_type。 */
-    @JsonProperty("supply_type") private final JsonNode supplyType;
+    @JsonProperty("supply_type") private final String supplyType;
     /** 直运；外部字段direct_transport。 */
     @JsonProperty("direct_transport") private final Boolean directTransport;
     /** 采购结算公司编号；外部字段purchase_settlement_company_no。 */
-    @JsonProperty("purchase_settlement_company_no") private final JsonNode purchaseSettlementCompanyNo;
+    @JsonProperty("purchase_settlement_company_no") private final String purchaseSettlementCompanyNo;
     /** 采购结算公司名称；外部字段purchase_settlement_company_name。 */
-    @JsonProperty("purchase_settlement_company_name") private final JsonNode purchaseSettlementCompanyName;
+    @JsonProperty("purchase_settlement_company_name") private final String purchaseSettlementCompanyName;
     /** 发货工厂编号；外部字段delivery_plant_no。 */
-    @JsonProperty("delivery_plant_no") private final JsonNode deliveryPlantNo;
+    @JsonProperty("delivery_plant_no") private final String deliveryPlantNo;
     /** 发货工厂名称；外部字段delivery_plant_name。 */
-    @JsonProperty("delivery_plant_name") private final JsonNode deliveryPlantName;
+    @JsonProperty("delivery_plant_name") private final String deliveryPlantName;
     /** 发货仓库编号；外部字段issue_warehouse_no。 */
-    @JsonProperty("issue_warehouse_no") private final JsonNode issueWarehouseNo;
+    @JsonProperty("issue_warehouse_no") private final String issueWarehouseNo;
     /** 发货仓库名称；外部字段issue_warehouse_name。 */
-    @JsonProperty("issue_warehouse_name") private final JsonNode issueWarehouseName;
+    @JsonProperty("issue_warehouse_name") private final String issueWarehouseName;
     /** 协同关系编号；外部字段sales_teamwork_no。 */
-    @JsonProperty("sales_teamwork_no") private final JsonNode salesTeamworkNo;
+    @JsonProperty("sales_teamwork_no") private final String salesTeamworkNo;
     /** 协同关系名称；外部字段sales_teamwork_name。 */
-    @JsonProperty("sales_teamwork_name") private final JsonNode salesTeamworkName;
+    @JsonProperty("sales_teamwork_name") private final String salesTeamworkName;
     /** 零组件接收仓库编号；外部字段component_receive_warehouse_no。 */
-    @JsonProperty("component_receive_warehouse_no") private final JsonNode componentReceiveWarehouseNo;
+    @JsonProperty("component_receive_warehouse_no") private final String componentReceiveWarehouseNo;
     /** 零组件接收仓库名称；外部字段component_receive_warehouse_name。 */
-    @JsonProperty("component_receive_warehouse_name") private final JsonNode componentReceiveWarehouseName;
+    @JsonProperty("component_receive_warehouse_name") private final String componentReceiveWarehouseName;
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位说明；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
+    @JsonProperty("supply_center_no") private final String supplyCenterNo;
     /** 采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
+    @JsonProperty("supply_center_name") private final String supplyCenterName;
     /** 预发货日；外部字段plan_shipping_date。 */
     @JsonProperty("plan_shipping_date") private final String planShippingDate;
     /** 收货地址；外部字段receipt_address。 */
-    @JsonProperty("receipt_address") private final JsonNode receiptAddress;
+    @JsonProperty("receipt_address") private final String receiptAddress;
     /** 收货联系人；外部字段receiver_name。 */
-    @JsonProperty("receiver_name") private final JsonNode receiverName;
+    @JsonProperty("receiver_name") private final String receiverName;
     /** 预交货日；外部字段plan_delivery_date。 */
     @JsonProperty("plan_delivery_date") private final String planDeliveryDate;
     /** 件数；外部字段number_of_pieces。 */
     @JsonProperty("number_of_pieces") private final BigInteger numberOfPieces;
     /** 计划状态；外部字段plan_status。 */
-    @JsonProperty("plan_status") private final JsonNode planStatus;
+    @JsonProperty("plan_status") private final String planStatus;
     /** 独立需求；外部字段is_independent_demand。 */
     @JsonProperty("is_independent_demand") private final Boolean isIndependentDemand;
     /** 结束码；外部字段close_code。 */
-    @JsonProperty("close_code") private final JsonNode closeCode;
+    @JsonProperty("close_code") private final String closeCode;
     /** 已交业务数量；外部字段delivery_business_qty。 */
     @JsonProperty("delivery_business_qty") private final BigDecimal deliveryBusinessQty;
     /** 已交计价数量；外部字段delivery_valuation_qty。 */
@@ -80,23 +80,23 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     /** 已保留业务数量；外部字段reserve_business_qty。 */
     @JsonProperty("reserve_business_qty") private final BigDecimal reserveBusinessQty;
     /** 转采结束码；外部字段transfer_purchase_close_code。 */
-    @JsonProperty("transfer_purchase_close_code") private final JsonNode transferPurchaseCloseCode;
+    @JsonProperty("transfer_purchase_close_code") private final String transferPurchaseCloseCode;
     /** 预计付款日；外部字段plan_payment_date。 */
     @JsonProperty("plan_payment_date") private final String planPaymentDate;
     /** 库存单位数量；外部字段inventory_qty。 */
     @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 第二数量；外部字段second_qty。 */
     @JsonProperty("second_qty") private final BigDecimal secondQty;
     /** 收货客户编号；外部字段delivery_customer_no。 */
-    @JsonProperty("delivery_customer_no") private final JsonNode deliveryCustomerNo;
+    @JsonProperty("delivery_customer_no") private final String deliveryCustomerNo;
     /** 收货客户简称；外部字段delivery_customer_name。 */
-    @JsonProperty("delivery_customer_name") private final JsonNode deliveryCustomerName;
+    @JsonProperty("delivery_customer_name") private final String deliveryCustomerName;
     /** 运输方式编号；外部字段transport_mode_no。 */
-    @JsonProperty("transport_mode_no") private final JsonNode transportModeNo;
+    @JsonProperty("transport_mode_no") private final String transportModeNo;
     /** 运输方式描述；外部字段transport_mode_description。 */
-    @JsonProperty("transport_mode_description") private final JsonNode transportModeDescription;
+    @JsonProperty("transport_mode_description") private final String transportModeDescription;
     /** 纳入计划；外部字段in_plan。 */
     @JsonProperty("in_plan") private final Boolean inPlan;
     /** 自定义字段0；外部字段udf001。 */
@@ -112,71 +112,71 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 已销货业务数量；外部字段sales_delivery_business_qty。 */
-    @JsonProperty("sales_delivery_business_qty") private final JsonNode salesDeliveryBusinessQty;
+    @JsonProperty("sales_delivery_business_qty") private final String salesDeliveryBusinessQty;
     /** 已销货计价数量；外部字段sales_delivery_valuation_qty。 */
-    @JsonProperty("sales_delivery_valuation_qty") private final JsonNode salesDeliveryValuationQty;
+    @JsonProperty("sales_delivery_valuation_qty") private final String salesDeliveryValuationQty;
 
     private SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
         businessQty = exchangeDecimal("business_qty");
         valuationQty = exchangeDecimal("valuation_qty");
-        packingQty = value("packing_qty");
-        supplyType = value("supply_type");
+        packingQty = text("packing_qty");
+        supplyType = text("supply_type");
         directTransport = exchangeBool("direct_transport");
-        purchaseSettlementCompanyNo = value("purchase_settlement_company_no");
-        purchaseSettlementCompanyName = value("purchase_settlement_company_name");
-        deliveryPlantNo = value("delivery_plant_no");
-        deliveryPlantName = value("delivery_plant_name");
-        issueWarehouseNo = value("issue_warehouse_no");
-        issueWarehouseName = value("issue_warehouse_name");
-        salesTeamworkNo = value("sales_teamwork_no");
-        salesTeamworkName = value("sales_teamwork_name");
-        componentReceiveWarehouseNo = value("component_receive_warehouse_no");
-        componentReceiveWarehouseName = value("component_receive_warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
+        purchaseSettlementCompanyNo = text("purchase_settlement_company_no");
+        purchaseSettlementCompanyName = text("purchase_settlement_company_name");
+        deliveryPlantNo = text("delivery_plant_no");
+        deliveryPlantName = text("delivery_plant_name");
+        issueWarehouseNo = text("issue_warehouse_no");
+        issueWarehouseName = text("issue_warehouse_name");
+        salesTeamworkNo = text("sales_teamwork_no");
+        salesTeamworkName = text("sales_teamwork_name");
+        componentReceiveWarehouseNo = text("component_receive_warehouse_no");
+        componentReceiveWarehouseName = text("component_receive_warehouse_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
+        supplyCenterNo = text("supply_center_no");
+        supplyCenterName = text("supply_center_name");
         planShippingDate = text("plan_shipping_date");
-        receiptAddress = value("receipt_address");
-        receiverName = value("receiver_name");
+        receiptAddress = text("receipt_address");
+        receiverName = text("receiver_name");
         planDeliveryDate = text("plan_delivery_date");
         numberOfPieces = exchangeInteger("number_of_pieces");
-        planStatus = value("plan_status");
+        planStatus = text("plan_status");
         isIndependentDemand = exchangeBool("is_independent_demand");
-        closeCode = value("close_code");
+        closeCode = text("close_code");
         deliveryBusinessQty = exchangeDecimal("delivery_business_qty");
         deliveryValuationQty = exchangeDecimal("delivery_valuation_qty");
         distributeBusinessQty = exchangeDecimal("distribute_business_qty");
         transferPurchaseBusinessQty = exchangeDecimal("transfer_purchase_business_qty");
         transferPurchaseValuationQty = exchangeDecimal("transfer_purchase_valuation_qty");
         reserveBusinessQty = exchangeDecimal("reserve_business_qty");
-        transferPurchaseCloseCode = value("transfer_purchase_close_code");
+        transferPurchaseCloseCode = text("transfer_purchase_close_code");
         planPaymentDate = text("plan_payment_date");
         inventoryQty = exchangeDecimal("inventory_qty");
-        remark = value("remark");
+        remark = text("remark");
         secondQty = exchangeDecimal("second_qty");
-        deliveryCustomerNo = value("delivery_customer_no");
-        deliveryCustomerName = value("delivery_customer_name");
-        transportModeNo = value("transport_mode_no");
-        transportModeDescription = value("transport_mode_description");
+        deliveryCustomerNo = text("delivery_customer_no");
+        deliveryCustomerName = text("delivery_customer_name");
+        transportModeNo = text("transport_mode_no");
+        transportModeDescription = text("transport_mode_description");
         inPlan = exchangeBool("in_plan");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -184,16 +184,16 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        salesDeliveryBusinessQty = value("sales_delivery_business_qty");
-        salesDeliveryValuationQty = value("sales_delivery_valuation_qty");
+        salesDeliveryBusinessQty = text("sales_delivery_business_qty");
+        salesDeliveryValuationQty = text("sales_delivery_valuation_qty");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -210,64 +210,64 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     public BigDecimal getValuationQty() { return valuationQty; }
 
     /** 读取包装数量描述（packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingQty() { return packingQty.deepCopy(); }
+    public String getPackingQty() { return packingQty; }
 
     /** 读取供货类型（supply_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyType() { return supplyType.deepCopy(); }
+    public String getSupplyType() { return supplyType; }
 
     /** 读取直运（direct_transport）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getDirectTransport() { return directTransport; }
 
     /** 读取采购结算公司编号（purchase_settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseSettlementCompanyNo() { return purchaseSettlementCompanyNo.deepCopy(); }
+    public String getPurchaseSettlementCompanyNo() { return purchaseSettlementCompanyNo; }
 
     /** 读取采购结算公司名称（purchase_settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseSettlementCompanyName() { return purchaseSettlementCompanyName.deepCopy(); }
+    public String getPurchaseSettlementCompanyName() { return purchaseSettlementCompanyName; }
 
     /** 读取发货工厂编号（delivery_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlantNo() { return deliveryPlantNo.deepCopy(); }
+    public String getDeliveryPlantNo() { return deliveryPlantNo; }
 
     /** 读取发货工厂名称（delivery_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlantName() { return deliveryPlantName.deepCopy(); }
+    public String getDeliveryPlantName() { return deliveryPlantName; }
 
     /** 读取发货仓库编号（issue_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueWarehouseNo() { return issueWarehouseNo.deepCopy(); }
+    public String getIssueWarehouseNo() { return issueWarehouseNo; }
 
     /** 读取发货仓库名称（issue_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIssueWarehouseName() { return issueWarehouseName.deepCopy(); }
+    public String getIssueWarehouseName() { return issueWarehouseName; }
 
     /** 读取协同关系编号（sales_teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesTeamworkNo() { return salesTeamworkNo.deepCopy(); }
+    public String getSalesTeamworkNo() { return salesTeamworkNo; }
 
     /** 读取协同关系名称（sales_teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesTeamworkName() { return salesTeamworkName.deepCopy(); }
+    public String getSalesTeamworkName() { return salesTeamworkName; }
 
     /** 读取零组件接收仓库编号（component_receive_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentReceiveWarehouseNo() { return componentReceiveWarehouseNo.deepCopy(); }
+    public String getComponentReceiveWarehouseNo() { return componentReceiveWarehouseNo; }
 
     /** 读取零组件接收仓库名称（component_receive_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentReceiveWarehouseName() { return componentReceiveWarehouseName.deepCopy(); }
+    public String getComponentReceiveWarehouseName() { return componentReceiveWarehouseName; }
 
     /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位说明（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
+    public String getSupplyCenterNo() { return supplyCenterNo; }
 
     /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
+    public String getSupplyCenterName() { return supplyCenterName; }
 
     /** 读取预发货日（plan_shipping_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanShippingDate() { return planShippingDate; }
 
     /** 读取收货地址（receipt_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiptAddress() { return receiptAddress.deepCopy(); }
+    public String getReceiptAddress() { return receiptAddress; }
 
     /** 读取收货联系人（receiver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiverName() { return receiverName.deepCopy(); }
+    public String getReceiverName() { return receiverName; }
 
     /** 读取预交货日（plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanDeliveryDate() { return planDeliveryDate; }
@@ -276,13 +276,13 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     public BigInteger getNumberOfPieces() { return numberOfPieces; }
 
     /** 读取计划状态（plan_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanStatus() { return planStatus.deepCopy(); }
+    public String getPlanStatus() { return planStatus; }
 
     /** 读取独立需求（is_independent_demand）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsIndependentDemand() { return isIndependentDemand; }
 
     /** 读取结束码（close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCloseCode() { return closeCode.deepCopy(); }
+    public String getCloseCode() { return closeCode; }
 
     /** 读取已交业务数量（delivery_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDeliveryBusinessQty() { return deliveryBusinessQty; }
@@ -303,7 +303,7 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     public BigDecimal getReserveBusinessQty() { return reserveBusinessQty; }
 
     /** 读取转采结束码（transfer_purchase_close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPurchaseCloseCode() { return transferPurchaseCloseCode.deepCopy(); }
+    public String getTransferPurchaseCloseCode() { return transferPurchaseCloseCode; }
 
     /** 读取预计付款日（plan_payment_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanPaymentDate() { return planPaymentDate; }
@@ -312,22 +312,22 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     public BigDecimal getInventoryQty() { return inventoryQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSecondQty() { return secondQty; }
 
     /** 读取收货客户编号（delivery_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo.deepCopy(); }
+    public String getDeliveryCustomerNo() { return deliveryCustomerNo; }
 
     /** 读取收货客户简称（delivery_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCustomerName() { return deliveryCustomerName.deepCopy(); }
+    public String getDeliveryCustomerName() { return deliveryCustomerName; }
 
     /** 读取运输方式编号（transport_mode_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeNo() { return transportModeNo.deepCopy(); }
+    public String getTransportModeNo() { return transportModeNo; }
 
     /** 读取运输方式描述（transport_mode_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransportModeDescription() { return transportModeDescription.deepCopy(); }
+    public String getTransportModeDescription() { return transportModeDescription; }
 
     /** 读取纳入计划（in_plan）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getInPlan() { return inPlan; }
@@ -351,22 +351,22 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -375,9 +375,9 @@ public final class SalesOrderDocReadResponseDataSalesOrderDocDSalesOrderDocSd ex
     public String getUdf042() { return udf042; }
 
     /** 读取已销货业务数量（sales_delivery_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesDeliveryBusinessQty() { return salesDeliveryBusinessQty.deepCopy(); }
+    public String getSalesDeliveryBusinessQty() { return salesDeliveryBusinessQty; }
 
     /** 读取已销货计价数量（sales_delivery_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesDeliveryValuationQty() { return salesDeliveryValuationQty.deepCopy(); }
+    public String getSalesDeliveryValuationQty() { return salesDeliveryValuationQty; }
 
 }

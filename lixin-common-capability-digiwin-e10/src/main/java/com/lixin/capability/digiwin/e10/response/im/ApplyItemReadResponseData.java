@@ -15,37 +15,37 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 申请说明；外部字段application_illustrate。 */
-    @JsonProperty("application_illustrate") private final JsonNode applicationIllustrate;
+    @JsonProperty("application_illustrate") private final String applicationIllustrate;
     /** 申请类型；外部字段application_type。 */
-    @JsonProperty("application_type") private final JsonNode applicationType;
+    @JsonProperty("application_type") private final String applicationType;
     /** 变更日期；外部字段change_date。 */
     @JsonProperty("change_date") private final String changeDate;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 快捷码；外部字段shortcuts。 */
-    @JsonProperty("shortcuts") private final JsonNode shortcuts;
+    @JsonProperty("shortcuts") private final String shortcuts;
     /** 品号群组编号；外部字段item_group_no。 */
-    @JsonProperty("item_group_no") private final JsonNode itemGroupNo;
+    @JsonProperty("item_group_no") private final String itemGroupNo;
     /** 品号群组名称；外部字段item_group_name。 */
-    @JsonProperty("item_group_name") private final JsonNode itemGroupName;
+    @JsonProperty("item_group_name") private final String itemGroupName;
     /** 产品生命周期名称；外部字段product_life_cycle_name。 */
-    @JsonProperty("product_life_cycle_name") private final JsonNode productLifeCycleName;
+    @JsonProperty("product_life_cycle_name") private final String productLifeCycleName;
     /** 产品生命周期代码；外部字段life_cycle_no。 */
-    @JsonProperty("life_cycle_no") private final JsonNode lifeCycleNo;
+    @JsonProperty("life_cycle_no") private final String lifeCycleNo;
     /** 周期种类；外部字段period_type。 */
-    @JsonProperty("period_type") private final JsonNode periodType;
+    @JsonProperty("period_type") private final String periodType;
     /** 品号描述；外部字段item_description。 */
-    @JsonProperty("item_description") private final JsonNode itemDescription;
+    @JsonProperty("item_description") private final String itemDescription;
     /** 启用特征码；外部字段item_feature_control。 */
     @JsonProperty("item_feature_control") private final Boolean itemFeatureControl;
     /** 资产；外部字段is_asset。 */
@@ -55,37 +55,37 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     /** 服务；外部字段is_service。 */
     @JsonProperty("is_service") private final Boolean isService;
     /** 品号状态；外部字段item_status。 */
-    @JsonProperty("item_status") private final JsonNode itemStatus;
+    @JsonProperty("item_status") private final String itemStatus;
     /** 品号图片；外部字段item_picture。 */
-    @JsonProperty("item_picture") private final JsonNode itemPicture;
+    @JsonProperty("item_picture") private final String itemPicture;
     /** 计量体系；外部字段measure_system。 */
-    @JsonProperty("measure_system") private final JsonNode measureSystem;
+    @JsonProperty("measure_system") private final String measureSystem;
     /** 物流单位编号；外部字段logistics_unit_no。 */
-    @JsonProperty("logistics_unit_no") private final JsonNode logisticsUnitNo;
+    @JsonProperty("logistics_unit_no") private final String logisticsUnitNo;
     /** 物流单位名称；外部字段logistics_unit_name。 */
-    @JsonProperty("logistics_unit_name") private final JsonNode logisticsUnitName;
+    @JsonProperty("logistics_unit_name") private final String logisticsUnitName;
     /** 第二单位编号；外部字段second_unit_no。 */
-    @JsonProperty("second_unit_no") private final JsonNode secondUnitNo;
+    @JsonProperty("second_unit_no") private final String secondUnitNo;
     /** 第二单位名称；外部字段second_unit_name。 */
-    @JsonProperty("second_unit_name") private final JsonNode secondUnitName;
+    @JsonProperty("second_unit_name") private final String secondUnitName;
     /** 库存单位编号；外部字段inv_unit_no。 */
-    @JsonProperty("inv_unit_no") private final JsonNode invUnitNo;
+    @JsonProperty("inv_unit_no") private final String invUnitNo;
     /** 库存单位名称；外部字段inventory_unit_name。 */
-    @JsonProperty("inventory_unit_name") private final JsonNode inventoryUnitName;
+    @JsonProperty("inventory_unit_name") private final String inventoryUnitName;
     /** 库存检查方式；外部字段inv_check_mode。 */
-    @JsonProperty("inv_check_mode") private final JsonNode invCheckMode;
+    @JsonProperty("inv_check_mode") private final String invCheckMode;
     /** 是否归类品；外部字段is_classification_item。 */
     @JsonProperty("is_classification_item") private final Boolean isClassificationItem;
     /** 批号管理；外部字段lot_control。 */
-    @JsonProperty("lot_control") private final JsonNode lotControl;
+    @JsonProperty("lot_control") private final String lotControl;
     /** 批号有效天数；外部字段lot_effective_days。 */
     @JsonProperty("lot_effective_days") private final BigInteger lotEffectiveDays;
     /** 修改批号有效日期；外部字段modify_lot_expiry_date。 */
-    @JsonProperty("modify_lot_expiry_date") private final JsonNode modifyLotExpiryDate;
+    @JsonProperty("modify_lot_expiry_date") private final String modifyLotExpiryDate;
     /** 批号编码规则；外部字段lot_coding_rule。 */
-    @JsonProperty("lot_coding_rule") private final JsonNode lotCodingRule;
+    @JsonProperty("lot_coding_rule") private final String lotCodingRule;
     /** 批号编码说明；外部字段lot_coding_illustrate。 */
-    @JsonProperty("lot_coding_illustrate") private final JsonNode lotCodingIllustrate;
+    @JsonProperty("lot_coding_illustrate") private final String lotCodingIllustrate;
     /** 批号复检天数；外部字段lot_reinspection_days。 */
     @JsonProperty("lot_reinspection_days") private final BigInteger lotReinspectionDays;
     /** 批号等待天数；外部字段lot_wait_days。 */
@@ -97,87 +97,87 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     /** 序列号管理；外部字段is_sn_control。 */
     @JsonProperty("is_sn_control") private final Boolean isSnControl;
     /** 序号编码规则编号；外部字段coding_rule_no。 */
-    @JsonProperty("coding_rule_no") private final JsonNode codingRuleNo;
+    @JsonProperty("coding_rule_no") private final String codingRuleNo;
     /** 序号编码规则名称；外部字段coding_rule_name。 */
-    @JsonProperty("coding_rule_name") private final JsonNode codingRuleName;
+    @JsonProperty("coding_rule_name") private final String codingRuleName;
     /** 图号；外部字段graph_no。 */
-    @JsonProperty("graph_no") private final JsonNode graphNo;
+    @JsonProperty("graph_no") private final String graphNo;
     /** 图号取自；外部字段graph_no_source。 */
-    @JsonProperty("graph_no_source") private final JsonNode graphNoSource;
+    @JsonProperty("graph_no_source") private final String graphNoSource;
     /** 特征码产生模式；外部字段feature_generate_mode。 */
-    @JsonProperty("feature_generate_mode") private final JsonNode featureGenerateMode;
+    @JsonProperty("feature_generate_mode") private final String featureGenerateMode;
     /** 品号净重；外部字段item_net_weight。 */
     @JsonProperty("item_net_weight") private final BigDecimal itemNetWeight;
     /** 重量单位编号；外部字段weight_unit_no。 */
-    @JsonProperty("weight_unit_no") private final JsonNode weightUnitNo;
+    @JsonProperty("weight_unit_no") private final String weightUnitNo;
     /** 重量单位名称；外部字段weight_unit_name。 */
-    @JsonProperty("weight_unit_name") private final JsonNode weightUnitName;
+    @JsonProperty("weight_unit_name") private final String weightUnitName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 是否电子称重；外部字段is_electronic_scale。 */
     @JsonProperty("is_electronic_scale") private final Boolean isElectronicScale;
     /** 电子称PLU；外部字段electronic_scale_plu。 */
-    @JsonProperty("electronic_scale_plu") private final JsonNode electronicScalePlu;
+    @JsonProperty("electronic_scale_plu") private final String electronicScalePlu;
     /** 电子称变价；外部字段electronic_scale_change_price。 */
     @JsonProperty("electronic_scale_change_price") private final Boolean electronicScaleChangePrice;
     /** 电子称单位编号；外部字段electronic_scale_unit_no。 */
-    @JsonProperty("electronic_scale_unit_no") private final JsonNode electronicScaleUnitNo;
+    @JsonProperty("electronic_scale_unit_no") private final String electronicScaleUnitNo;
     /** 电子称单位名称；外部字段electronic_scale_unit_name。 */
-    @JsonProperty("electronic_scale_unit_name") private final JsonNode electronicScaleUnitName;
+    @JsonProperty("electronic_scale_unit_name") private final String electronicScaleUnitName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 申请品号特征码明细；外部字段application_item_feature_detail。 */
     @JsonProperty("application_item_feature_detail") private final List<ApplyItemReadResponseDataApplyFeature> applicationItemFeatureDetail;
     /** 申请品号属性值明细1；外部字段application_item_attribute_value_detail。 */
@@ -190,88 +190,88 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     private ApplyItemReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
-        applicationIllustrate = value("application_illustrate");
-        applicationType = value("application_type");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
+        applicationIllustrate = text("application_illustrate");
+        applicationType = text("application_type");
         changeDate = text("change_date");
         docDate = text("doc_date");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        shortcuts = value("shortcuts");
-        itemGroupNo = value("item_group_no");
-        itemGroupName = value("item_group_name");
-        productLifeCycleName = value("product_life_cycle_name");
-        lifeCycleNo = value("life_cycle_no");
-        periodType = value("period_type");
-        itemDescription = value("item_description");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        shortcuts = text("shortcuts");
+        itemGroupNo = text("item_group_no");
+        itemGroupName = text("item_group_name");
+        productLifeCycleName = text("product_life_cycle_name");
+        lifeCycleNo = text("life_cycle_no");
+        periodType = text("period_type");
+        itemDescription = text("item_description");
         itemFeatureControl = exchangeBool("item_feature_control");
         isAsset = exchangeBool("is_asset");
         isInventory = exchangeBool("is_inventory");
         isService = exchangeBool("is_service");
-        itemStatus = value("item_status");
-        itemPicture = value("item_picture");
-        measureSystem = value("measure_system");
-        logisticsUnitNo = value("logistics_unit_no");
-        logisticsUnitName = value("logistics_unit_name");
-        secondUnitNo = value("second_unit_no");
-        secondUnitName = value("second_unit_name");
-        invUnitNo = value("inv_unit_no");
-        inventoryUnitName = value("inventory_unit_name");
-        invCheckMode = value("inv_check_mode");
+        itemStatus = text("item_status");
+        itemPicture = text("item_picture");
+        measureSystem = text("measure_system");
+        logisticsUnitNo = text("logistics_unit_no");
+        logisticsUnitName = text("logistics_unit_name");
+        secondUnitNo = text("second_unit_no");
+        secondUnitName = text("second_unit_name");
+        invUnitNo = text("inv_unit_no");
+        inventoryUnitName = text("inventory_unit_name");
+        invCheckMode = text("inv_check_mode");
         isClassificationItem = exchangeBool("is_classification_item");
-        lotControl = value("lot_control");
+        lotControl = text("lot_control");
         lotEffectiveDays = exchangeInteger("lot_effective_days");
-        modifyLotExpiryDate = value("modify_lot_expiry_date");
-        lotCodingRule = value("lot_coding_rule");
-        lotCodingIllustrate = value("lot_coding_illustrate");
+        modifyLotExpiryDate = text("modify_lot_expiry_date");
+        lotCodingRule = text("lot_coding_rule");
+        lotCodingIllustrate = text("lot_coding_illustrate");
         lotReinspectionDays = exchangeInteger("lot_reinspection_days");
         lotWaitDays = exchangeInteger("lot_wait_days");
         samplingCheck = exchangeBool("sampling_check");
         isMultipleOutput = exchangeBool("is_multiple_output");
         isSnControl = exchangeBool("is_sn_control");
-        codingRuleNo = value("coding_rule_no");
-        codingRuleName = value("coding_rule_name");
-        graphNo = value("graph_no");
-        graphNoSource = value("graph_no_source");
-        featureGenerateMode = value("feature_generate_mode");
+        codingRuleNo = text("coding_rule_no");
+        codingRuleName = text("coding_rule_name");
+        graphNo = text("graph_no");
+        graphNoSource = text("graph_no_source");
+        featureGenerateMode = text("feature_generate_mode");
         itemNetWeight = exchangeDecimal("item_net_weight");
-        weightUnitNo = value("weight_unit_no");
-        weightUnitName = value("weight_unit_name");
-        remark = value("remark");
+        weightUnitNo = text("weight_unit_no");
+        weightUnitName = text("weight_unit_name");
+        remark = text("remark");
         isElectronicScale = exchangeBool("is_electronic_scale");
-        electronicScalePlu = value("electronic_scale_plu");
+        electronicScalePlu = text("electronic_scale_plu");
         electronicScaleChangePrice = exchangeBool("electronic_scale_change_price");
-        electronicScaleUnitNo = value("electronic_scale_unit_no");
-        electronicScaleUnitName = value("electronic_scale_unit_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        electronicScaleUnitNo = text("electronic_scale_unit_no");
+        electronicScaleUnitName = text("electronic_scale_unit_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         applicationItemFeatureDetail = records("application_item_feature_detail", ApplyItemReadResponseDataApplyFeature::from);
         applicationItemAttributeValueDetail = records("application_item_attribute_value_detail", ApplyItemReadResponseDataApplyFeatureValue1::from);
         applicationItemPackingInfo = records("application_item_packing_info", ApplyItemReadResponseDataApplyPackingMode::from);
@@ -286,16 +286,16 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     public String getDocNo() { return docNo; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取申请说明（application_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationIllustrate() { return applicationIllustrate.deepCopy(); }
+    public String getApplicationIllustrate() { return applicationIllustrate; }
 
     /** 读取申请类型（application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationType() { return applicationType.deepCopy(); }
+    public String getApplicationType() { return applicationType; }
 
     /** 读取变更日期（change_date）；缺失/null和未知字段可由getSource区分。 */
     public String getChangeDate() { return changeDate; }
@@ -304,34 +304,34 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     public String getDocDate() { return docDate; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取快捷码（shortcuts）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShortcuts() { return shortcuts.deepCopy(); }
+    public String getShortcuts() { return shortcuts; }
 
     /** 读取品号群组编号（item_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupNo() { return itemGroupNo.deepCopy(); }
+    public String getItemGroupNo() { return itemGroupNo; }
 
     /** 读取品号群组名称（item_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemGroupName() { return itemGroupName.deepCopy(); }
+    public String getItemGroupName() { return itemGroupName; }
 
     /** 读取产品生命周期名称（product_life_cycle_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductLifeCycleName() { return productLifeCycleName.deepCopy(); }
+    public String getProductLifeCycleName() { return productLifeCycleName; }
 
     /** 读取产品生命周期代码（life_cycle_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLifeCycleNo() { return lifeCycleNo.deepCopy(); }
+    public String getLifeCycleNo() { return lifeCycleNo; }
 
     /** 读取周期种类（period_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPeriodType() { return periodType.deepCopy(); }
+    public String getPeriodType() { return periodType; }
 
     /** 读取品号描述（item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDescription() { return itemDescription.deepCopy(); }
+    public String getItemDescription() { return itemDescription; }
 
     /** 读取启用特征码（item_feature_control）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getItemFeatureControl() { return itemFeatureControl; }
@@ -346,52 +346,52 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     public Boolean getIsService() { return isService; }
 
     /** 读取品号状态（item_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemStatus() { return itemStatus.deepCopy(); }
+    public String getItemStatus() { return itemStatus; }
 
     /** 读取品号图片（item_picture）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemPicture() { return itemPicture.deepCopy(); }
+    public String getItemPicture() { return itemPicture; }
 
     /** 读取计量体系（measure_system）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMeasureSystem() { return measureSystem.deepCopy(); }
+    public String getMeasureSystem() { return measureSystem; }
 
     /** 读取物流单位编号（logistics_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLogisticsUnitNo() { return logisticsUnitNo.deepCopy(); }
+    public String getLogisticsUnitNo() { return logisticsUnitNo; }
 
     /** 读取物流单位名称（logistics_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLogisticsUnitName() { return logisticsUnitName.deepCopy(); }
+    public String getLogisticsUnitName() { return logisticsUnitName; }
 
     /** 读取第二单位编号（second_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitNo() { return secondUnitNo.deepCopy(); }
+    public String getSecondUnitNo() { return secondUnitNo; }
 
     /** 读取第二单位名称（second_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitName() { return secondUnitName.deepCopy(); }
+    public String getSecondUnitName() { return secondUnitName; }
 
     /** 读取库存单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvUnitNo() { return invUnitNo.deepCopy(); }
+    public String getInvUnitNo() { return invUnitNo; }
 
     /** 读取库存单位名称（inventory_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryUnitName() { return inventoryUnitName.deepCopy(); }
+    public String getInventoryUnitName() { return inventoryUnitName; }
 
     /** 读取库存检查方式（inv_check_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvCheckMode() { return invCheckMode.deepCopy(); }
+    public String getInvCheckMode() { return invCheckMode; }
 
     /** 读取是否归类品（is_classification_item）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsClassificationItem() { return isClassificationItem; }
 
     /** 读取批号管理（lot_control）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotControl() { return lotControl.deepCopy(); }
+    public String getLotControl() { return lotControl; }
 
     /** 读取批号有效天数（lot_effective_days）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getLotEffectiveDays() { return lotEffectiveDays; }
 
     /** 读取修改批号有效日期（modify_lot_expiry_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyLotExpiryDate() { return modifyLotExpiryDate.deepCopy(); }
+    public String getModifyLotExpiryDate() { return modifyLotExpiryDate; }
 
     /** 读取批号编码规则（lot_coding_rule）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotCodingRule() { return lotCodingRule.deepCopy(); }
+    public String getLotCodingRule() { return lotCodingRule; }
 
     /** 读取批号编码说明（lot_coding_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotCodingIllustrate() { return lotCodingIllustrate.deepCopy(); }
+    public String getLotCodingIllustrate() { return lotCodingIllustrate; }
 
     /** 读取批号复检天数（lot_reinspection_days）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getLotReinspectionDays() { return lotReinspectionDays; }
@@ -409,127 +409,127 @@ public final class ApplyItemReadResponseData extends E10ObservedRecord {
     public Boolean getIsSnControl() { return isSnControl; }
 
     /** 读取序号编码规则编号（coding_rule_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCodingRuleNo() { return codingRuleNo.deepCopy(); }
+    public String getCodingRuleNo() { return codingRuleNo; }
 
     /** 读取序号编码规则名称（coding_rule_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCodingRuleName() { return codingRuleName.deepCopy(); }
+    public String getCodingRuleName() { return codingRuleName; }
 
     /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGraphNo() { return graphNo.deepCopy(); }
+    public String getGraphNo() { return graphNo; }
 
     /** 读取图号取自（graph_no_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGraphNoSource() { return graphNoSource.deepCopy(); }
+    public String getGraphNoSource() { return graphNoSource; }
 
     /** 读取特征码产生模式（feature_generate_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureGenerateMode() { return featureGenerateMode.deepCopy(); }
+    public String getFeatureGenerateMode() { return featureGenerateMode; }
 
     /** 读取品号净重（item_net_weight）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getItemNetWeight() { return itemNetWeight; }
 
     /** 读取重量单位编号（weight_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightUnitNo() { return weightUnitNo.deepCopy(); }
+    public String getWeightUnitNo() { return weightUnitNo; }
 
     /** 读取重量单位名称（weight_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWeightUnitName() { return weightUnitName.deepCopy(); }
+    public String getWeightUnitName() { return weightUnitName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取是否电子称重（is_electronic_scale）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsElectronicScale() { return isElectronicScale; }
 
     /** 读取电子称PLU（electronic_scale_plu）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getElectronicScalePlu() { return electronicScalePlu.deepCopy(); }
+    public String getElectronicScalePlu() { return electronicScalePlu; }
 
     /** 读取电子称变价（electronic_scale_change_price）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getElectronicScaleChangePrice() { return electronicScaleChangePrice; }
 
     /** 读取电子称单位编号（electronic_scale_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getElectronicScaleUnitNo() { return electronicScaleUnitNo.deepCopy(); }
+    public String getElectronicScaleUnitNo() { return electronicScaleUnitNo; }
 
     /** 读取电子称单位名称（electronic_scale_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getElectronicScaleUnitName() { return electronicScaleUnitName.deepCopy(); }
+    public String getElectronicScaleUnitName() { return electronicScaleUnitName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取申请品号特征码明细（application_item_feature_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<ApplyItemReadResponseDataApplyFeature> getApplicationItemFeatureDetail() { return applicationItemFeatureDetail; }

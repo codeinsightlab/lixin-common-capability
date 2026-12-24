@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_CURRENCY Delete_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_CURRENCY Delete_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CurrencyDeleteRequest {
-    /** 货币编号；外部字段CURRENCY_CODE。 */
-    @JsonProperty("CURRENCY_CODE") private JsonNode currencyCode;
-    /** 读取货币编号（CURRENCY_CODE）；null表示未提供。 */
-    public JsonNode getCurrencyCode() { return currencyCode == null ? null : currencyCode.deepCopy(); }
-    /** 设置货币编号（CURRENCY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyCode(JsonNode value) { currencyCode = value == null ? null : value.deepCopy(); }
+    /** 货币编号；外部字段currency_no。 */
+    @JsonProperty("currency_no") private String currencyNo;
+    /** 读取货币编号（currency_no）；null表示未提供。 */
+    public String getCurrencyNo() { return currencyNo; }
+    /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
 }

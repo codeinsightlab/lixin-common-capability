@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_SD_CONTRACT Create_0001 request path=CONTRACT_D.CONTRACT_SD；只收录已定义字段，字段白名单不是必填规则。 */
@@ -11,11 +10,11 @@ import java.math.BigDecimal;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ContractCreateRequestContractDContractSd {
     /** 收货客户编号；外部字段receipt_customer_no。 */
-    @JsonProperty("receipt_customer_no") private JsonNode receiptCustomerNo;
+    @JsonProperty("receipt_customer_no") private String receiptCustomerNo;
     /** 读取收货客户编号（receipt_customer_no）；null表示未提供。 */
-    public JsonNode getReceiptCustomerNo() { return receiptCustomerNo == null ? null : receiptCustomerNo.deepCopy(); }
+    public String getReceiptCustomerNo() { return receiptCustomerNo; }
     /** 设置收货客户编号（receipt_customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReceiptCustomerNo(JsonNode value) { receiptCustomerNo = value == null ? null : value.deepCopy(); }
+    public void setReceiptCustomerNo(String value) { receiptCustomerNo = value; }
 
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private BigDecimal businessQty;
@@ -32,10 +31,10 @@ public final class ContractCreateRequestContractDContractSd {
     public void setPlanDeliveryDate(String value) { planDeliveryDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

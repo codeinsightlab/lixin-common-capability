@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BpPropertyDeleteResponseData extends E10ObservedRecord {
     /** 属性编号；外部字段bp_property_no。 */
-    @JsonProperty("bp_property_no") private final JsonNode bpPropertyNo;
+    @JsonProperty("bp_property_no") private final String bpPropertyNo;
     /** 组织类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 组织类型编号；外部字段center_no。 */
-    @JsonProperty("center_no") private final JsonNode centerNo;
+    @JsonProperty("center_no") private final String centerNo;
 
     private BpPropertyDeleteResponseData(JsonNode node) {
         super(node);
-        bpPropertyNo = value("bp_property_no");
-        sourceTypeKey = value("source_type_key");
-        centerNo = value("center_no");
+        bpPropertyNo = text("bp_property_no");
+        sourceTypeKey = text("source_type_key");
+        centerNo = text("center_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class BpPropertyDeleteResponseData extends E10ObservedRecord {
     public static BpPropertyDeleteResponseData from(JsonNode node) { return new BpPropertyDeleteResponseData(node); }
 
     /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
+    public String getBpPropertyNo() { return bpPropertyNo; }
 
     /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取组织类型编号（center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCenterNo() { return centerNo.deepCopy(); }
+    public String getCenterNo() { return centerNo; }
 
 }

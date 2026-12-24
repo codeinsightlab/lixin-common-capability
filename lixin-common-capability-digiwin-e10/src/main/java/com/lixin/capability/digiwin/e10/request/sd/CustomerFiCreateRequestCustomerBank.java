@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_CUSTOMER_FI Create_0001 request path=CUSTOMER_BANK；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,38 +9,38 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerFiCreateRequestCustomerBank {
     /** 账户名；外部字段account_name。 */
-    @JsonProperty("account_name") private JsonNode accountName;
+    @JsonProperty("account_name") private String accountName;
     /** 读取账户名（account_name）；null表示未提供。 */
-    public JsonNode getAccountName() { return accountName == null ? null : accountName.deepCopy(); }
+    public String getAccountName() { return accountName; }
     /** 设置账户名（account_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setAccountName(JsonNode value) { accountName = value == null ? null : value.deepCopy(); }
+    public void setAccountName(String value) { accountName = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private JsonNode approveStatus;
+    @JsonProperty("approve_status") private String approveStatus;
     /** 读取单据状态属性（approve_status）；null表示未提供。 */
-    public JsonNode getApproveStatus() { return approveStatus == null ? null : approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
     /** 设置单据状态属性（approve_status）；不做未获证实的类型转换或默认值填充。 */
-    public void setApproveStatus(JsonNode value) { approveStatus = value == null ? null : value.deepCopy(); }
+    public void setApproveStatus(String value) { approveStatus = value; }
 
     /** 主要；外部字段main。 */
-    @JsonProperty("main") private JsonNode main;
+    @JsonProperty("main") private String main;
     /** 读取主要（main）；null表示未提供。 */
-    public JsonNode getMain() { return main == null ? null : main.deepCopy(); }
+    public String getMain() { return main; }
     /** 设置主要（main）；不做未获证实的类型转换或默认值填充。 */
-    public void setMain(JsonNode value) { main = value == null ? null : value.deepCopy(); }
+    public void setMain(String value) { main = value; }
 
     /** 金融机构.金融机构编号；外部字段fin_institution_no。 */
-    @JsonProperty("fin_institution_no") private JsonNode finInstitutionNo;
+    @JsonProperty("fin_institution_no") private String finInstitutionNo;
     /** 读取金融机构.金融机构编号（fin_institution_no）；null表示未提供。 */
-    public JsonNode getFinInstitutionNo() { return finInstitutionNo == null ? null : finInstitutionNo.deepCopy(); }
+    public String getFinInstitutionNo() { return finInstitutionNo; }
     /** 设置金融机构.金融机构编号（fin_institution_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setFinInstitutionNo(JsonNode value) { finInstitutionNo = value == null ? null : value.deepCopy(); }
+    public void setFinInstitutionNo(String value) { finInstitutionNo = value; }
 
 }

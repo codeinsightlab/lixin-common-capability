@@ -7,50 +7,50 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_TRANSFER_REQUISITION Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_TRANSFER_REQUISITION Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TransferRequisitionQueryRow extends E10ObservedRecord {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 转入工厂/储运名称；外部字段transfer_in_factory_name。 */
-    @JsonProperty("transfer_in_factory_name") private final JsonNode transferInFactoryName;
+    @JsonProperty("transfer_in_factory_name") private final String transferInFactoryName;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 申请日期；外部字段application_date。 */
     @JsonProperty("application_date") private final String applicationDate;
     /** 转出工厂/储运编号；外部字段transfer_out_factory_no。 */
-    @JsonProperty("transfer_out_factory_no") private final JsonNode transferOutFactoryNo;
+    @JsonProperty("transfer_out_factory_no") private final String transferOutFactoryNo;
     /** 转出工厂/储运名称；外部字段transfer_out_factory_name。 */
-    @JsonProperty("transfer_out_factory_name") private final JsonNode transferOutFactoryName;
+    @JsonProperty("transfer_out_factory_name") private final String transferOutFactoryName;
     /** 部门名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
+    @JsonProperty("department_name") private final String departmentName;
     /** 负责人员编号；外部字段liable_person_no。 */
-    @JsonProperty("liable_person_no") private final JsonNode liablePersonNo;
+    @JsonProperty("liable_person_no") private final String liablePersonNo;
     /** 负责人员名称；外部字段liable_person_name。 */
-    @JsonProperty("liable_person_name") private final JsonNode liablePersonName;
+    @JsonProperty("liable_person_name") private final String liablePersonName;
     /** 件数；外部字段number_of_pieces。 */
     @JsonProperty("number_of_pieces") private final BigInteger numberOfPieces;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
+    @JsonProperty("department_no") private final String departmentNo;
     /** 限用转出仓库编号；外部字段limit_transfer_out_warehouse_no。 */
-    @JsonProperty("limit_transfer_out_warehouse_no") private final JsonNode limitTransferOutWarehouseNo;
+    @JsonProperty("limit_transfer_out_warehouse_no") private final String limitTransferOutWarehouseNo;
     /** 限用转出仓库名称；外部字段limit_transfer_out_warehouse_name。 */
-    @JsonProperty("limit_transfer_out_warehouse_name") private final JsonNode limitTransferOutWarehouseName;
+    @JsonProperty("limit_transfer_out_warehouse_name") private final String limitTransferOutWarehouseName;
     /** 限用转入仓库名称；外部字段limit_transfer_in_warehouse_no。 */
-    @JsonProperty("limit_transfer_in_warehouse_no") private final JsonNode limitTransferInWarehouseNo;
+    @JsonProperty("limit_transfer_in_warehouse_no") private final String limitTransferInWarehouseNo;
     /** 限用转入仓库名称；外部字段limit_transfer_in_warehouse_name。 */
-    @JsonProperty("limit_transfer_in_warehouse_name") private final JsonNode limitTransferInWarehouseName;
+    @JsonProperty("limit_transfer_in_warehouse_name") private final String limitTransferInWarehouseName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改日期；外部字段last_modify_date。 */
@@ -58,58 +58,58 @@ public final class TransferRequisitionQueryRow extends E10ObservedRecord {
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
 
     private TransferRequisitionQueryRow(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        transferInFactoryName = value("transfer_in_factory_name");
-        docTypeName = value("doc_type_name");
-        docNo = value("doc_no");
+        omSiteId = text("om_site_id");
+        transferInFactoryName = text("transfer_in_factory_name");
+        docTypeName = text("doc_type_name");
+        docNo = text("doc_no");
         docDate = text("doc_date");
         applicationDate = text("application_date");
-        transferOutFactoryNo = value("transfer_out_factory_no");
-        transferOutFactoryName = value("transfer_out_factory_name");
-        departmentName = value("department_name");
-        liablePersonNo = value("liable_person_no");
-        liablePersonName = value("liable_person_name");
+        transferOutFactoryNo = text("transfer_out_factory_no");
+        transferOutFactoryName = text("transfer_out_factory_name");
+        departmentName = text("department_name");
+        liablePersonNo = text("liable_person_no");
+        liablePersonName = text("liable_person_name");
         numberOfPieces = integer("number_of_pieces");
-        approveStatus = value("approve_status");
-        remark = value("remark");
-        docTypeNo = value("doc_type_no");
-        departmentNo = value("department_no");
-        limitTransferOutWarehouseNo = value("limit_transfer_out_warehouse_no");
-        limitTransferOutWarehouseName = value("limit_transfer_out_warehouse_name");
-        limitTransferInWarehouseNo = value("limit_transfer_in_warehouse_no");
-        limitTransferInWarehouseName = value("limit_transfer_in_warehouse_name");
+        approveStatus = text("approve_status");
+        remark = text("remark");
+        docTypeNo = text("doc_type_no");
+        departmentNo = text("department_no");
+        limitTransferOutWarehouseNo = text("limit_transfer_out_warehouse_no");
+        limitTransferOutWarehouseName = text("limit_transfer_out_warehouse_name");
+        limitTransferInWarehouseNo = text("limit_transfer_in_warehouse_no");
+        limitTransferInWarehouseName = text("limit_transfer_in_warehouse_name");
         createDate = text("create_date");
         lastModifyDate = text("last_modify_date");
         modifyDate = text("modify_date");
-        createUserName = value("create_user_name");
-        lastModifyUserName = value("last_modify_user_name");
-        modifyUserName = value("modify_user_name");
+        createUserName = text("create_user_name");
+        lastModifyUserName = text("last_modify_user_name");
+        modifyUserName = text("modify_user_name");
         approveDate = text("approve_date");
-        approverName = value("approver_name");
-        approverNo = value("approver_no");
-        createUserNo = value("create_user_no");
-        lastModifyUserNo = value("last_modify_user_no");
-        modifyUserNo = value("modify_user_no");
+        approverName = text("approver_name");
+        approverNo = text("approver_no");
+        createUserNo = text("create_user_no");
+        lastModifyUserNo = text("last_modify_user_no");
+        modifyUserNo = text("modify_user_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -117,16 +117,16 @@ public final class TransferRequisitionQueryRow extends E10ObservedRecord {
     public static TransferRequisitionQueryRow from(JsonNode node) { return new TransferRequisitionQueryRow(node); }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取转入工厂/储运名称（transfer_in_factory_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInFactoryName() { return transferInFactoryName.deepCopy(); }
+    public String getTransferInFactoryName() { return transferInFactoryName; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -135,46 +135,46 @@ public final class TransferRequisitionQueryRow extends E10ObservedRecord {
     public String getApplicationDate() { return applicationDate; }
 
     /** 读取转出工厂/储运编号（transfer_out_factory_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutFactoryNo() { return transferOutFactoryNo.deepCopy(); }
+    public String getTransferOutFactoryNo() { return transferOutFactoryNo; }
 
     /** 读取转出工厂/储运名称（transfer_out_factory_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutFactoryName() { return transferOutFactoryName.deepCopy(); }
+    public String getTransferOutFactoryName() { return transferOutFactoryName; }
 
     /** 读取部门名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
+    public String getDepartmentName() { return departmentName; }
 
     /** 读取负责人员编号（liable_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLiablePersonNo() { return liablePersonNo.deepCopy(); }
+    public String getLiablePersonNo() { return liablePersonNo; }
 
     /** 读取负责人员名称（liable_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLiablePersonName() { return liablePersonName.deepCopy(); }
+    public String getLiablePersonName() { return liablePersonName; }
 
     /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNumberOfPieces() { return numberOfPieces; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取部门编号（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
 
     /** 读取限用转出仓库编号（limit_transfer_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitTransferOutWarehouseNo() { return limitTransferOutWarehouseNo.deepCopy(); }
+    public String getLimitTransferOutWarehouseNo() { return limitTransferOutWarehouseNo; }
 
     /** 读取限用转出仓库名称（limit_transfer_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitTransferOutWarehouseName() { return limitTransferOutWarehouseName.deepCopy(); }
+    public String getLimitTransferOutWarehouseName() { return limitTransferOutWarehouseName; }
 
     /** 读取限用转入仓库名称（limit_transfer_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitTransferInWarehouseNo() { return limitTransferInWarehouseNo.deepCopy(); }
+    public String getLimitTransferInWarehouseNo() { return limitTransferInWarehouseNo; }
 
     /** 读取限用转入仓库名称（limit_transfer_in_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLimitTransferInWarehouseName() { return limitTransferInWarehouseName.deepCopy(); }
+    public String getLimitTransferInWarehouseName() { return limitTransferInWarehouseName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
@@ -186,30 +186,30 @@ public final class TransferRequisitionQueryRow extends E10ObservedRecord {
     public String getModifyDate() { return modifyDate; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
 }

@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_JOB_SYSTEM Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_JOB_SYSTEM Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class JobSystemReadRequest {
-    /** 职位体系编号；外部字段JOB_SYSTEM_CODE。 */
-    @JsonProperty("JOB_SYSTEM_CODE") private JsonNode jobSystemCode;
-    /** 读取职位体系编号（JOB_SYSTEM_CODE）；null表示未提供。 */
-    public JsonNode getJobSystemCode() { return jobSystemCode == null ? null : jobSystemCode.deepCopy(); }
-    /** 设置职位体系编号（JOB_SYSTEM_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setJobSystemCode(JsonNode value) { jobSystemCode = value == null ? null : value.deepCopy(); }
+    /** 职位体系编号；外部字段position_system_no。 */
+    @JsonProperty("position_system_no") private String positionSystemNo;
+    /** 读取职位体系编号（position_system_no）；null表示未提供。 */
+    public String getPositionSystemNo() { return positionSystemNo; }
+    /** 设置职位体系编号（position_system_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setPositionSystemNo(String value) { positionSystemNo = value; }
 
 }

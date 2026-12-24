@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_PROJECT Update_0001 request path=PROJECT_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,17 +9,17 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ProjectUpdateDetail {
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 限用公司编号；外部字段company_no。 */
-    @JsonProperty("company_no") private JsonNode companyNo;
+    @JsonProperty("company_no") private String companyNo;
     /** 读取限用公司编号（company_no）；null表示未提供。 */
-    public JsonNode getCompanyNo() { return companyNo == null ? null : companyNo.deepCopy(); }
+    public String getCompanyNo() { return companyNo; }
     /** 设置限用公司编号（company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCompanyNo(JsonNode value) { companyNo = value == null ? null : value.deepCopy(); }
+    public void setCompanyNo(String value) { companyNo = value; }
 
 }

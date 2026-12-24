@@ -7,52 +7,52 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_TAX_MATRIX Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_TAX_MATRIX Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TaxMatrixQueryRow extends E10ObservedRecord {
     /** 税区编号；外部字段tax_area_no。 */
-    @JsonProperty("tax_area_no") private final JsonNode taxAreaNo;
+    @JsonProperty("tax_area_no") private final String taxAreaNo;
     /** 税区名称；外部字段tax_area_name。 */
-    @JsonProperty("tax_area_name") private final JsonNode taxAreaName;
+    @JsonProperty("tax_area_name") private final String taxAreaName;
     /** 存货/服务税分类编号；外部字段item_tax_classification_no。 */
-    @JsonProperty("item_tax_classification_no") private final JsonNode itemTaxClassificationNo;
+    @JsonProperty("item_tax_classification_no") private final String itemTaxClassificationNo;
     /** 存货/服务税分类名称；外部字段item_tax_classification_name。 */
-    @JsonProperty("item_tax_classification_name") private final JsonNode itemTaxClassificationName;
+    @JsonProperty("item_tax_classification_name") private final String itemTaxClassificationName;
     /** 客户/供应商税分类编号；外部字段cs_tax_classification_no。 */
-    @JsonProperty("cs_tax_classification_no") private final JsonNode csTaxClassificationNo;
+    @JsonProperty("cs_tax_classification_no") private final String csTaxClassificationNo;
     /** 客户/供应商税分类名称；外部字段cs_tax_classification_name。 */
-    @JsonProperty("cs_tax_classification_name") private final JsonNode csTaxClassificationName;
+    @JsonProperty("cs_tax_classification_name") private final String csTaxClassificationName;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 税率；外部字段tax_rate。 */
@@ -60,27 +60,27 @@ public final class TaxMatrixQueryRow extends E10ObservedRecord {
 
     private TaxMatrixQueryRow(JsonNode node) {
         super(node);
-        taxAreaNo = value("tax_area_no");
-        taxAreaName = value("tax_area_name");
-        itemTaxClassificationNo = value("item_tax_classification_no");
-        itemTaxClassificationName = value("item_tax_classification_name");
-        csTaxClassificationNo = value("cs_tax_classification_no");
-        csTaxClassificationName = value("cs_tax_classification_name");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        taxAreaNo = text("tax_area_no");
+        taxAreaName = text("tax_area_name");
+        itemTaxClassificationNo = text("item_tax_classification_no");
+        itemTaxClassificationName = text("item_tax_classification_name");
+        csTaxClassificationNo = text("cs_tax_classification_no");
+        csTaxClassificationName = text("cs_tax_classification_name");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         taxRate = decimal("tax_rate");
     }
@@ -90,67 +90,67 @@ public final class TaxMatrixQueryRow extends E10ObservedRecord {
     public static TaxMatrixQueryRow from(JsonNode node) { return new TaxMatrixQueryRow(node); }
 
     /** 读取税区编号（tax_area_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAreaNo() { return taxAreaNo.deepCopy(); }
+    public String getTaxAreaNo() { return taxAreaNo; }
 
     /** 读取税区名称（tax_area_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAreaName() { return taxAreaName.deepCopy(); }
+    public String getTaxAreaName() { return taxAreaName; }
 
     /** 读取存货/服务税分类编号（item_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemTaxClassificationNo() { return itemTaxClassificationNo.deepCopy(); }
+    public String getItemTaxClassificationNo() { return itemTaxClassificationNo; }
 
     /** 读取存货/服务税分类名称（item_tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemTaxClassificationName() { return itemTaxClassificationName.deepCopy(); }
+    public String getItemTaxClassificationName() { return itemTaxClassificationName; }
 
     /** 读取客户/供应商税分类编号（cs_tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCsTaxClassificationNo() { return csTaxClassificationNo.deepCopy(); }
+    public String getCsTaxClassificationNo() { return csTaxClassificationNo; }
 
     /** 读取客户/供应商税分类名称（cs_tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCsTaxClassificationName() { return csTaxClassificationName.deepCopy(); }
+    public String getCsTaxClassificationName() { return csTaxClassificationName; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

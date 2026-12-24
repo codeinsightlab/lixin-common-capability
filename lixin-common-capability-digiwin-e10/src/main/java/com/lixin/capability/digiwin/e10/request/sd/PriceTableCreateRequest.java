@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,46 +12,46 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PriceTableCreateRequest {
     /** 价格类型；外部字段price_type。 */
-    @JsonProperty("price_type") private JsonNode priceType;
+    @JsonProperty("price_type") private String priceType;
     /** 读取价格类型（price_type）；null表示未提供。 */
-    public JsonNode getPriceType() { return priceType == null ? null : priceType.deepCopy(); }
+    public String getPriceType() { return priceType; }
     /** 设置价格类型（price_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setPriceType(JsonNode value) { priceType = value == null ? null : value.deepCopy(); }
+    public void setPriceType(String value) { priceType = value; }
 
     /** 价格表名称；外部字段price_table_name。 */
-    @JsonProperty("price_table_name") private JsonNode priceTableName;
+    @JsonProperty("price_table_name") private String priceTableName;
     /** 读取价格表名称（price_table_name）；null表示未提供。 */
-    public JsonNode getPriceTableName() { return priceTableName == null ? null : priceTableName.deepCopy(); }
+    public String getPriceTableName() { return priceTableName; }
     /** 设置价格表名称（price_table_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setPriceTableName(JsonNode value) { priceTableName = value == null ? null : value.deepCopy(); }
+    public void setPriceTableName(String value) { priceTableName = value; }
 
     /** 币种编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取币种编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置币种编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 含税；外部字段tax_included。 */
-    @JsonProperty("tax_included") private JsonNode taxIncluded;
+    @JsonProperty("tax_included") private String taxIncluded;
     /** 读取含税（tax_included）；null表示未提供。 */
-    public JsonNode getTaxIncluded() { return taxIncluded == null ? null : taxIncluded.deepCopy(); }
+    public String getTaxIncluded() { return taxIncluded; }
     /** 设置含税（tax_included）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxIncluded(JsonNode value) { taxIncluded = value == null ? null : value.deepCopy(); }
+    public void setTaxIncluded(String value) { taxIncluded = value; }
 
     /** 价格表客户；外部字段price_table_customer。 */
     @JsonProperty("price_table_customer") private List<PriceTableCreateRequestPriceTableCustomer> priceTableCustomer;

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,11 +13,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseOrderCreateRequestPurchaseOrderDPurchaseOrderSd {
     /** 收货机构工厂/储运编号；外部字段receipt_institution_no。 */
-    @JsonProperty("receipt_institution_no") private JsonNode receiptInstitutionNo;
+    @JsonProperty("receipt_institution_no") private String receiptInstitutionNo;
     /** 读取收货机构工厂/储运编号（receipt_institution_no）；null表示未提供。 */
-    public JsonNode getReceiptInstitutionNo() { return receiptInstitutionNo == null ? null : receiptInstitutionNo.deepCopy(); }
+    public String getReceiptInstitutionNo() { return receiptInstitutionNo; }
     /** 设置收货机构工厂/储运编号（receipt_institution_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReceiptInstitutionNo(JsonNode value) { receiptInstitutionNo = value == null ? null : value.deepCopy(); }
+    public void setReceiptInstitutionNo(String value) { receiptInstitutionNo = value; }
 
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private BigDecimal businessQty;
@@ -28,32 +27,32 @@ public final class PurchaseOrderCreateRequestPurchaseOrderDPurchaseOrderSd {
     public void setBusinessQty(BigDecimal value) { businessQty = value; }
 
     /** 预到货日；外部字段plan_arrival_date。 */
-    @JsonProperty("plan_arrival_date") private JsonNode planArrivalDate;
+    @JsonProperty("plan_arrival_date") private String planArrivalDate;
     /** 读取预到货日（plan_arrival_date）；null表示未提供。 */
-    public JsonNode getPlanArrivalDate() { return planArrivalDate == null ? null : planArrivalDate.deepCopy(); }
+    public String getPlanArrivalDate() { return planArrivalDate; }
     /** 设置预到货日（plan_arrival_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlanArrivalDate(JsonNode value) { planArrivalDate = value == null ? null : value.deepCopy(); }
+    public void setPlanArrivalDate(String value) { planArrivalDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private JsonNode lotNo;
+    @JsonProperty("lot_no") private String lotNo;
     /** 读取批号（lot_no）；null表示未提供。 */
-    public JsonNode getLotNo() { return lotNo == null ? null : lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
     /** 设置批号（lot_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLotNo(JsonNode value) { lotNo = value == null ? null : value.deepCopy(); }
+    public void setLotNo(String value) { lotNo = value; }
 
     /** 供应协同关系编号；外部字段supplier_synergy_no。 */
-    @JsonProperty("supplier_synergy_no") private JsonNode supplierSynergyNo;
+    @JsonProperty("supplier_synergy_no") private String supplierSynergyNo;
     /** 读取供应协同关系编号（supplier_synergy_no）；null表示未提供。 */
-    public JsonNode getSupplierSynergyNo() { return supplierSynergyNo == null ? null : supplierSynergyNo.deepCopy(); }
+    public String getSupplierSynergyNo() { return supplierSynergyNo; }
     /** 设置供应协同关系编号（supplier_synergy_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierSynergyNo(JsonNode value) { supplierSynergyNo = value == null ? null : value.deepCopy(); }
+    public void setSupplierSynergyNo(String value) { supplierSynergyNo = value; }
 
     /** 采购订单需求信息；外部字段purchase_demand_info。 */
     @JsonProperty("purchase_demand_info") private List<PurchaseOrderCreateRequestPurchaseOrderDPurchaseOrderSdPurchaseOrderSsd> purchaseDemandInfo;

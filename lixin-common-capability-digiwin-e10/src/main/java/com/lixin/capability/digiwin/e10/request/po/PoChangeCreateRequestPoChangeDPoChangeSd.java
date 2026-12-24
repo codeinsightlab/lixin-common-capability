@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,11 +11,11 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoChangeCreateRequestPoChangeDPoChangeSd {
     /** 变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private JsonNode changeType;
+    @JsonProperty("change_type") private String changeType;
     /** 读取变更类型（change_type）；null表示未提供。 */
-    public JsonNode getChangeType() { return changeType == null ? null : changeType.deepCopy(); }
+    public String getChangeType() { return changeType; }
     /** 设置变更类型（change_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeType(JsonNode value) { changeType = value == null ? null : value.deepCopy(); }
+    public void setChangeType(String value) { changeType = value; }
 
     /** 原次序号；外部字段purchase_sub_seq。 */
     @JsonProperty("purchase_sub_seq") private BigInteger purchaseSubSeq;
@@ -40,32 +39,32 @@ public final class PoChangeCreateRequestPoChangeDPoChangeSd {
     public void setPlanArrivalDate(String value) { planArrivalDate = value; }
 
     /** 备注意见；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注意见（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注意见（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 变更原因；外部字段change_reason。 */
-    @JsonProperty("change_reason") private JsonNode changeReason;
+    @JsonProperty("change_reason") private String changeReason;
     /** 读取变更原因（change_reason）；null表示未提供。 */
-    public JsonNode getChangeReason() { return changeReason == null ? null : changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
     /** 设置变更原因（change_reason）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeReason(JsonNode value) { changeReason = value == null ? null : value.deepCopy(); }
+    public void setChangeReason(String value) { changeReason = value; }
 
     /** 收货机构；外部字段receipt_institution_no。 */
-    @JsonProperty("receipt_institution_no") private JsonNode receiptInstitutionNo;
+    @JsonProperty("receipt_institution_no") private String receiptInstitutionNo;
     /** 读取收货机构（receipt_institution_no）；null表示未提供。 */
-    public JsonNode getReceiptInstitutionNo() { return receiptInstitutionNo == null ? null : receiptInstitutionNo.deepCopy(); }
+    public String getReceiptInstitutionNo() { return receiptInstitutionNo; }
     /** 设置收货机构（receipt_institution_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setReceiptInstitutionNo(JsonNode value) { receiptInstitutionNo = value == null ? null : value.deepCopy(); }
+    public void setReceiptInstitutionNo(String value) { receiptInstitutionNo = value; }
 
     /** 来源单据；外部字段source_order_type。 */
-    @JsonProperty("source_order_type") private JsonNode sourceOrderType;
+    @JsonProperty("source_order_type") private String sourceOrderType;
     /** 读取来源单据（source_order_type）；null表示未提供。 */
-    public JsonNode getSourceOrderType() { return sourceOrderType == null ? null : sourceOrderType.deepCopy(); }
+    public String getSourceOrderType() { return sourceOrderType; }
     /** 设置来源单据（source_order_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceOrderType(JsonNode value) { sourceOrderType = value == null ? null : value.deepCopy(); }
+    public void setSourceOrderType(String value) { sourceOrderType = value; }
 
     /** 来源次序号；外部字段source_doc_sub_seq。 */
     @JsonProperty("source_doc_sub_seq") private BigInteger sourceDocSubSeq;
@@ -82,10 +81,10 @@ public final class PoChangeCreateRequestPoChangeDPoChangeSd {
     public void setSourceDocSeq(BigInteger value) { sourceDocSeq = value; }
 
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private String sourceDocNo;
     /** 读取来源单号（source_doc_no）；null表示未提供。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo == null ? null : sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
     /** 设置来源单号（source_doc_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceDocNo(JsonNode value) { sourceDocNo = value == null ? null : value.deepCopy(); }
+    public void setSourceDocNo(String value) { sourceDocNo = value; }
 
 }

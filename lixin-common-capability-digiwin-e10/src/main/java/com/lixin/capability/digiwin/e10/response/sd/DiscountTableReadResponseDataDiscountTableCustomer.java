@@ -14,9 +14,9 @@ public final class DiscountTableReadResponseDataDiscountTableCustomer extends E1
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 客户简称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private final String effectiveDate;
     /** 失效日期；外部字段ineffective_date。 */
@@ -24,71 +24,71 @@ public final class DiscountTableReadResponseDataDiscountTableCustomer extends E1
     /** 折扣；外部字段discount。 */
     @JsonProperty("discount") private final BigDecimal discount;
     /** 交易对象属性编号；外部字段bp_property_no1。 */
-    @JsonProperty("bp_property_no1") private final JsonNode bpPropertyNo1;
+    @JsonProperty("bp_property_no1") private final String bpPropertyNo1;
     /** 交易对象属性名称；外部字段bp_property_name1。 */
-    @JsonProperty("bp_property_name1") private final JsonNode bpPropertyName1;
+    @JsonProperty("bp_property_name1") private final String bpPropertyName1;
     /** 客户属性值1；外部字段cust_feature_value1。 */
-    @JsonProperty("cust_feature_value1") private final JsonNode custFeatureValue1;
+    @JsonProperty("cust_feature_value1") private final String custFeatureValue1;
     /** 交易对象属性编号；外部字段bp_property_no2。 */
-    @JsonProperty("bp_property_no2") private final JsonNode bpPropertyNo2;
+    @JsonProperty("bp_property_no2") private final String bpPropertyNo2;
     /** 交易对象属性名称；外部字段bp_property_name2。 */
-    @JsonProperty("bp_property_name2") private final JsonNode bpPropertyName2;
+    @JsonProperty("bp_property_name2") private final String bpPropertyName2;
     /** 客户属性值2；外部字段cust_feature_value2。 */
-    @JsonProperty("cust_feature_value2") private final JsonNode custFeatureValue2;
+    @JsonProperty("cust_feature_value2") private final String custFeatureValue2;
     /** 交易对象属性编号；外部字段bp_property_no3。 */
-    @JsonProperty("bp_property_no3") private final JsonNode bpPropertyNo3;
+    @JsonProperty("bp_property_no3") private final String bpPropertyNo3;
     /** 交易对象属性名称；外部字段bp_property_name3。 */
-    @JsonProperty("bp_property_name3") private final JsonNode bpPropertyName3;
+    @JsonProperty("bp_property_name3") private final String bpPropertyName3;
     /** 客户属性值3；外部字段cust_feature_value3。 */
-    @JsonProperty("cust_feature_value3") private final JsonNode custFeatureValue3;
+    @JsonProperty("cust_feature_value3") private final String custFeatureValue3;
     /** 交易对象属性编号；外部字段bp_property_no4。 */
-    @JsonProperty("bp_property_no4") private final JsonNode bpPropertyNo4;
+    @JsonProperty("bp_property_no4") private final String bpPropertyNo4;
     /** 交易对象属性名称；外部字段bp_property_name4。 */
-    @JsonProperty("bp_property_name4") private final JsonNode bpPropertyName4;
+    @JsonProperty("bp_property_name4") private final String bpPropertyName4;
     /** 客户属性值4；外部字段cust_feature_value4。 */
-    @JsonProperty("cust_feature_value4") private final JsonNode custFeatureValue4;
+    @JsonProperty("cust_feature_value4") private final String custFeatureValue4;
     /** 交易对象属性编号；外部字段bp_property_no5。 */
-    @JsonProperty("bp_property_no5") private final JsonNode bpPropertyNo5;
+    @JsonProperty("bp_property_no5") private final String bpPropertyNo5;
     /** 交易对象属性名称；外部字段bp_property_name5。 */
-    @JsonProperty("bp_property_name5") private final JsonNode bpPropertyName5;
+    @JsonProperty("bp_property_name5") private final String bpPropertyName5;
     /** 客户属性值5；外部字段cust_feature_value5。 */
-    @JsonProperty("cust_feature_value5") private final JsonNode custFeatureValue5;
+    @JsonProperty("cust_feature_value5") private final String custFeatureValue5;
     /** 交易对象属性编号；外部字段bp_property_no6。 */
-    @JsonProperty("bp_property_no6") private final JsonNode bpPropertyNo6;
+    @JsonProperty("bp_property_no6") private final String bpPropertyNo6;
     /** 交易对象属性名称；外部字段bp_property_name6。 */
-    @JsonProperty("bp_property_name6") private final JsonNode bpPropertyName6;
+    @JsonProperty("bp_property_name6") private final String bpPropertyName6;
     /** 客户属性值6；外部字段cust_feature_value6。 */
-    @JsonProperty("cust_feature_value6") private final JsonNode custFeatureValue6;
+    @JsonProperty("cust_feature_value6") private final String custFeatureValue6;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private DiscountTableReadResponseDataDiscountTableCustomer(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        customerNo = value("customer_no");
-        customerName = value("customer_name");
+        customerNo = text("customer_no");
+        customerName = text("customer_name");
         effectiveDate = text("effective_date");
         ineffectiveDate = text("ineffective_date");
         discount = exchangeDecimal("discount");
-        bpPropertyNo1 = value("bp_property_no1");
-        bpPropertyName1 = value("bp_property_name1");
-        custFeatureValue1 = value("cust_feature_value1");
-        bpPropertyNo2 = value("bp_property_no2");
-        bpPropertyName2 = value("bp_property_name2");
-        custFeatureValue2 = value("cust_feature_value2");
-        bpPropertyNo3 = value("bp_property_no3");
-        bpPropertyName3 = value("bp_property_name3");
-        custFeatureValue3 = value("cust_feature_value3");
-        bpPropertyNo4 = value("bp_property_no4");
-        bpPropertyName4 = value("bp_property_name4");
-        custFeatureValue4 = value("cust_feature_value4");
-        bpPropertyNo5 = value("bp_property_no5");
-        bpPropertyName5 = value("bp_property_name5");
-        custFeatureValue5 = value("cust_feature_value5");
-        bpPropertyNo6 = value("bp_property_no6");
-        bpPropertyName6 = value("bp_property_name6");
-        custFeatureValue6 = value("cust_feature_value6");
-        remark = value("remark");
+        bpPropertyNo1 = text("bp_property_no1");
+        bpPropertyName1 = text("bp_property_name1");
+        custFeatureValue1 = text("cust_feature_value1");
+        bpPropertyNo2 = text("bp_property_no2");
+        bpPropertyName2 = text("bp_property_name2");
+        custFeatureValue2 = text("cust_feature_value2");
+        bpPropertyNo3 = text("bp_property_no3");
+        bpPropertyName3 = text("bp_property_name3");
+        custFeatureValue3 = text("cust_feature_value3");
+        bpPropertyNo4 = text("bp_property_no4");
+        bpPropertyName4 = text("bp_property_name4");
+        custFeatureValue4 = text("cust_feature_value4");
+        bpPropertyNo5 = text("bp_property_no5");
+        bpPropertyName5 = text("bp_property_name5");
+        custFeatureValue5 = text("cust_feature_value5");
+        bpPropertyNo6 = text("bp_property_no6");
+        bpPropertyName6 = text("bp_property_name6");
+        custFeatureValue6 = text("cust_feature_value6");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -99,10 +99,10 @@ public final class DiscountTableReadResponseDataDiscountTableCustomer extends E1
     public BigInteger getSeq() { return seq; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取客户简称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public String getEffectiveDate() { return effectiveDate; }
@@ -114,60 +114,60 @@ public final class DiscountTableReadResponseDataDiscountTableCustomer extends E1
     public BigDecimal getDiscount() { return discount; }
 
     /** 读取交易对象属性编号（bp_property_no1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo1() { return bpPropertyNo1.deepCopy(); }
+    public String getBpPropertyNo1() { return bpPropertyNo1; }
 
     /** 读取交易对象属性名称（bp_property_name1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName1() { return bpPropertyName1.deepCopy(); }
+    public String getBpPropertyName1() { return bpPropertyName1; }
 
     /** 读取客户属性值1（cust_feature_value1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue1() { return custFeatureValue1.deepCopy(); }
+    public String getCustFeatureValue1() { return custFeatureValue1; }
 
     /** 读取交易对象属性编号（bp_property_no2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo2() { return bpPropertyNo2.deepCopy(); }
+    public String getBpPropertyNo2() { return bpPropertyNo2; }
 
     /** 读取交易对象属性名称（bp_property_name2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName2() { return bpPropertyName2.deepCopy(); }
+    public String getBpPropertyName2() { return bpPropertyName2; }
 
     /** 读取客户属性值2（cust_feature_value2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue2() { return custFeatureValue2.deepCopy(); }
+    public String getCustFeatureValue2() { return custFeatureValue2; }
 
     /** 读取交易对象属性编号（bp_property_no3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo3() { return bpPropertyNo3.deepCopy(); }
+    public String getBpPropertyNo3() { return bpPropertyNo3; }
 
     /** 读取交易对象属性名称（bp_property_name3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName3() { return bpPropertyName3.deepCopy(); }
+    public String getBpPropertyName3() { return bpPropertyName3; }
 
     /** 读取客户属性值3（cust_feature_value3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue3() { return custFeatureValue3.deepCopy(); }
+    public String getCustFeatureValue3() { return custFeatureValue3; }
 
     /** 读取交易对象属性编号（bp_property_no4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo4() { return bpPropertyNo4.deepCopy(); }
+    public String getBpPropertyNo4() { return bpPropertyNo4; }
 
     /** 读取交易对象属性名称（bp_property_name4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName4() { return bpPropertyName4.deepCopy(); }
+    public String getBpPropertyName4() { return bpPropertyName4; }
 
     /** 读取客户属性值4（cust_feature_value4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue4() { return custFeatureValue4.deepCopy(); }
+    public String getCustFeatureValue4() { return custFeatureValue4; }
 
     /** 读取交易对象属性编号（bp_property_no5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo5() { return bpPropertyNo5.deepCopy(); }
+    public String getBpPropertyNo5() { return bpPropertyNo5; }
 
     /** 读取交易对象属性名称（bp_property_name5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName5() { return bpPropertyName5.deepCopy(); }
+    public String getBpPropertyName5() { return bpPropertyName5; }
 
     /** 读取客户属性值5（cust_feature_value5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue5() { return custFeatureValue5.deepCopy(); }
+    public String getCustFeatureValue5() { return custFeatureValue5; }
 
     /** 读取交易对象属性编号（bp_property_no6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo6() { return bpPropertyNo6.deepCopy(); }
+    public String getBpPropertyNo6() { return bpPropertyNo6; }
 
     /** 读取交易对象属性名称（bp_property_name6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName6() { return bpPropertyName6.deepCopy(); }
+    public String getBpPropertyName6() { return bpPropertyName6; }
 
     /** 读取客户属性值6（cust_feature_value6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustFeatureValue6() { return custFeatureValue6.deepCopy(); }
+    public String getCustFeatureValue6() { return custFeatureValue6; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_SUPPLY_CENTER Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_SUPPLY_CENTER Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplyCenterReadRequest {
-    /** 采购域编号；外部字段SUPPLY_CENTER_CODE。 */
-    @JsonProperty("SUPPLY_CENTER_CODE") private JsonNode supplyCenterCode;
-    /** 读取采购域编号（SUPPLY_CENTER_CODE）；null表示未提供。 */
-    public JsonNode getSupplyCenterCode() { return supplyCenterCode == null ? null : supplyCenterCode.deepCopy(); }
-    /** 设置采购域编号（SUPPLY_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplyCenterCode(JsonNode value) { supplyCenterCode = value == null ? null : value.deepCopy(); }
+    /** 采购域编号；外部字段om_region_id。 */
+    @JsonProperty("om_region_id") private String omRegionId;
+    /** 读取采购域编号（om_region_id）；null表示未提供。 */
+    public String getOmRegionId() { return omRegionId; }
+    /** 设置采购域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmRegionId(String value) { omRegionId = value; }
 
 }

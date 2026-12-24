@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,53 +12,53 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemFinancialCreateRequest {
     /** 按特征码区分成本；外部字段differentiate_costs_by_item_feature_no。 */
-    @JsonProperty("differentiate_costs_by_item_feature_no") private JsonNode differentiateCostsByItemFeatureNo;
+    @JsonProperty("differentiate_costs_by_item_feature_no") private String differentiateCostsByItemFeatureNo;
     /** 读取按特征码区分成本（differentiate_costs_by_item_feature_no）；null表示未提供。 */
-    public JsonNode getDifferentiateCostsByItemFeatureNo() { return differentiateCostsByItemFeatureNo == null ? null : differentiateCostsByItemFeatureNo.deepCopy(); }
+    public String getDifferentiateCostsByItemFeatureNo() { return differentiateCostsByItemFeatureNo; }
     /** 设置按特征码区分成本（differentiate_costs_by_item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDifferentiateCostsByItemFeatureNo(JsonNode value) { differentiateCostsByItemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setDifferentiateCostsByItemFeatureNo(String value) { differentiateCostsByItemFeatureNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 存货成本分类.分类编号；外部字段inv_cost_classification_no。 */
-    @JsonProperty("inv_cost_classification_no") private JsonNode invCostClassificationNo;
+    @JsonProperty("inv_cost_classification_no") private String invCostClassificationNo;
     /** 读取存货成本分类.分类编号（inv_cost_classification_no）；null表示未提供。 */
-    public JsonNode getInvCostClassificationNo() { return invCostClassificationNo == null ? null : invCostClassificationNo.deepCopy(); }
+    public String getInvCostClassificationNo() { return invCostClassificationNo; }
     /** 设置存货成本分类.分类编号（inv_cost_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInvCostClassificationNo(JsonNode value) { invCostClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setInvCostClassificationNo(String value) { invCostClassificationNo = value; }
 
     /** 存货会计分类.分类编号；外部字段inv_accounting_classification_no。 */
-    @JsonProperty("inv_accounting_classification_no") private JsonNode invAccountingClassificationNo;
+    @JsonProperty("inv_accounting_classification_no") private String invAccountingClassificationNo;
     /** 读取存货会计分类.分类编号（inv_accounting_classification_no）；null表示未提供。 */
-    public JsonNode getInvAccountingClassificationNo() { return invAccountingClassificationNo == null ? null : invAccountingClassificationNo.deepCopy(); }
+    public String getInvAccountingClassificationNo() { return invAccountingClassificationNo; }
     /** 设置存货会计分类.分类编号（inv_accounting_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInvAccountingClassificationNo(JsonNode value) { invAccountingClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setInvAccountingClassificationNo(String value) { invAccountingClassificationNo = value; }
 
     /** 品号销售保修分类.分类编号；外部字段item_sales_warranty_classification_no。 */
-    @JsonProperty("item_sales_warranty_classification_no") private JsonNode itemSalesWarrantyClassificationNo;
+    @JsonProperty("item_sales_warranty_classification_no") private String itemSalesWarrantyClassificationNo;
     /** 读取品号销售保修分类.分类编号（item_sales_warranty_classification_no）；null表示未提供。 */
-    public JsonNode getItemSalesWarrantyClassificationNo() { return itemSalesWarrantyClassificationNo == null ? null : itemSalesWarrantyClassificationNo.deepCopy(); }
+    public String getItemSalesWarrantyClassificationNo() { return itemSalesWarrantyClassificationNo; }
     /** 设置品号销售保修分类.分类编号（item_sales_warranty_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemSalesWarrantyClassificationNo(JsonNode value) { itemSalesWarrantyClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setItemSalesWarrantyClassificationNo(String value) { itemSalesWarrantyClassificationNo = value; }
 
     /** 预算控制分类.分类编号；外部字段budget_control_classification_no。 */
-    @JsonProperty("budget_control_classification_no") private JsonNode budgetControlClassificationNo;
+    @JsonProperty("budget_control_classification_no") private String budgetControlClassificationNo;
     /** 读取预算控制分类.分类编号（budget_control_classification_no）；null表示未提供。 */
-    public JsonNode getBudgetControlClassificationNo() { return budgetControlClassificationNo == null ? null : budgetControlClassificationNo.deepCopy(); }
+    public String getBudgetControlClassificationNo() { return budgetControlClassificationNo; }
     /** 设置预算控制分类.分类编号（budget_control_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBudgetControlClassificationNo(JsonNode value) { budgetControlClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setBudgetControlClassificationNo(String value) { budgetControlClassificationNo = value; }
 
     /** 在制约量估算分类.分类编号；外部字段in_process_approximate_qty_estimate_classification_no。 */
-    @JsonProperty("in_process_approximate_qty_estimate_classification_no") private JsonNode inProcessApproximateQtyEstimateClassificationNo;
+    @JsonProperty("in_process_approximate_qty_estimate_classification_no") private String inProcessApproximateQtyEstimateClassificationNo;
     /** 读取在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；null表示未提供。 */
-    public JsonNode getInProcessApproximateQtyEstimateClassificationNo() { return inProcessApproximateQtyEstimateClassificationNo == null ? null : inProcessApproximateQtyEstimateClassificationNo.deepCopy(); }
+    public String getInProcessApproximateQtyEstimateClassificationNo() { return inProcessApproximateQtyEstimateClassificationNo; }
     /** 设置在制约量估算分类.分类编号（in_process_approximate_qty_estimate_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInProcessApproximateQtyEstimateClassificationNo(JsonNode value) { inProcessApproximateQtyEstimateClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setInProcessApproximateQtyEstimateClassificationNo(String value) { inProcessApproximateQtyEstimateClassificationNo = value; }
 
     /** 品号财务属性值信息；外部字段item_finitem_feature_value。 */
     @JsonProperty("item_finitem_feature_value") private List<ItemFinancialCreateRequestItemFiFeatureValue> itemFinitemFeatureValue;

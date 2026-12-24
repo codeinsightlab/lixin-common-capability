@@ -11,104 +11,104 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CollectionDocReadResponseDataCollectionDocD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 来源单据；外部字段source_doc_type。 */
-    @JsonProperty("source_doc_type") private final JsonNode sourceDocType;
+    @JsonProperty("source_doc_type") private final String sourceDocType;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源序号；外部字段source_doc_seq。 */
     @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
     /** 类型；外部字段type。 */
-    @JsonProperty("type") private final JsonNode type;
+    @JsonProperty("type") private final String type;
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private final JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private final String settlementMethodNo;
     /** 结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
+    @JsonProperty("settlement_method_name") private final String settlementMethodName;
     /** 银行账号；外部字段bank_account。 */
-    @JsonProperty("bank_account") private final JsonNode bankAccount;
+    @JsonProperty("bank_account") private final String bankAccount;
     /** 费用编号；外部字段expense_no。 */
-    @JsonProperty("expense_no") private final JsonNode expenseNo;
+    @JsonProperty("expense_no") private final String expenseNo;
     /** 费用名称；外部字段expense_name。 */
-    @JsonProperty("expense_name") private final JsonNode expenseName;
+    @JsonProperty("expense_name") private final String expenseName;
     /** 结算单号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
+    @JsonProperty("settlement_no") private final String settlementNo;
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
+    @JsonProperty("settlement_date") private final String settlementDate;
     /** 到期日；外部字段due_date。 */
-    @JsonProperty("due_date") private final JsonNode dueDate;
+    @JsonProperty("due_date") private final String dueDate;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private final JsonNode exchangeRate;
+    @JsonProperty("exchange_rate") private final String exchangeRate;
     /** 原币金额；外部字段local_curr_amount。 */
-    @JsonProperty("local_curr_amount") private final JsonNode localCurrAmount;
+    @JsonProperty("local_curr_amount") private final String localCurrAmount;
     /** 本币金额；外部字段trans_curr_amount。 */
-    @JsonProperty("trans_curr_amount") private final JsonNode transCurrAmount;
+    @JsonProperty("trans_curr_amount") private final String transCurrAmount;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private CollectionDocReadResponseDataCollectionDocD(JsonNode node) {
         super(node);
-        seq = value("seq");
-        sourceDocType = value("source_doc_type");
-        sourceDocNo = value("source_doc_no");
+        seq = text("seq");
+        sourceDocType = text("source_doc_type");
+        sourceDocNo = text("source_doc_no");
         sourceDocSeq = exchangeInteger("source_doc_seq");
-        type = value("type");
-        settlementMethodNo = value("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
-        bankAccount = value("bank_account");
-        expenseNo = value("expense_no");
-        expenseName = value("expense_name");
-        settlementNo = value("settlement_no");
-        settlementDate = value("settlement_date");
-        dueDate = value("due_date");
-        currencyNo = value("currency_no");
-        exchangeRate = value("exchange_rate");
-        localCurrAmount = value("local_curr_amount");
-        transCurrAmount = value("trans_curr_amount");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        type = text("type");
+        settlementMethodNo = text("settlement_method_no");
+        settlementMethodName = text("settlement_method_name");
+        bankAccount = text("bank_account");
+        expenseNo = text("expense_no");
+        expenseName = text("expense_name");
+        settlementNo = text("settlement_no");
+        settlementDate = text("settlement_date");
+        dueDate = text("due_date");
+        currencyNo = text("currency_no");
+        exchangeRate = text("exchange_rate");
+        localCurrAmount = text("local_curr_amount");
+        transCurrAmount = text("trans_curr_amount");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -116,99 +116,99 @@ public final class CollectionDocReadResponseDataCollectionDocD extends E10Observ
     public static CollectionDocReadResponseDataCollectionDocD from(JsonNode node) { return new CollectionDocReadResponseDataCollectionDocD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取来源单据（source_doc_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocType() { return sourceDocType.deepCopy(); }
+    public String getSourceDocType() { return sourceDocType; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceDocSeq() { return sourceDocSeq; }
 
     /** 读取类型（type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getType() { return type.deepCopy(); }
+    public String getType() { return type; }
 
     /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
 
     /** 读取结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
+    public String getSettlementMethodName() { return settlementMethodName; }
 
     /** 读取银行账号（bank_account）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankAccount() { return bankAccount.deepCopy(); }
+    public String getBankAccount() { return bankAccount; }
 
     /** 读取费用编号（expense_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseNo() { return expenseNo.deepCopy(); }
+    public String getExpenseNo() { return expenseNo; }
 
     /** 读取费用名称（expense_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseName() { return expenseName.deepCopy(); }
+    public String getExpenseName() { return expenseName; }
 
     /** 读取结算单号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
 
     /** 读取到期日（due_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDueDate() { return dueDate.deepCopy(); }
+    public String getDueDate() { return dueDate; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeRate() { return exchangeRate.deepCopy(); }
+    public String getExchangeRate() { return exchangeRate; }
 
     /** 读取原币金额（local_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLocalCurrAmount() { return localCurrAmount.deepCopy(); }
+    public String getLocalCurrAmount() { return localCurrAmount; }
 
     /** 读取本币金额（trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransCurrAmount() { return transCurrAmount.deepCopy(); }
+    public String getTransCurrAmount() { return transCurrAmount; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

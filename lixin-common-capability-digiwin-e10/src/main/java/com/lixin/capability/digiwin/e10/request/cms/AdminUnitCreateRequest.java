@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AdminUnitCreateRequest {
     /** 行政单元名称；外部字段administration_unit_name。 */
-    @JsonProperty("administration_unit_name") private JsonNode administrationUnitName;
+    @JsonProperty("administration_unit_name") private String administrationUnitName;
     /** 读取行政单元名称（administration_unit_name）；null表示未提供。 */
-    public JsonNode getAdministrationUnitName() { return administrationUnitName == null ? null : administrationUnitName.deepCopy(); }
+    public String getAdministrationUnitName() { return administrationUnitName; }
     /** 设置行政单元名称（administration_unit_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdministrationUnitName(JsonNode value) { administrationUnitName = value == null ? null : value.deepCopy(); }
+    public void setAdministrationUnitName(String value) { administrationUnitName = value; }
 
     /** 是否虚拟组织；外部字段is_virtual_organization。 */
-    @JsonProperty("is_virtual_organization") private JsonNode isVirtualOrganization;
+    @JsonProperty("is_virtual_organization") private String isVirtualOrganization;
     /** 读取是否虚拟组织（is_virtual_organization）；null表示未提供。 */
-    public JsonNode getIsVirtualOrganization() { return isVirtualOrganization == null ? null : isVirtualOrganization.deepCopy(); }
+    public String getIsVirtualOrganization() { return isVirtualOrganization; }
     /** 设置是否虚拟组织（is_virtual_organization）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsVirtualOrganization(JsonNode value) { isVirtualOrganization = value == null ? null : value.deepCopy(); }
+    public void setIsVirtualOrganization(String value) { isVirtualOrganization = value; }
 
     /** 失效日；外部字段expiration_date。 */
     @JsonProperty("expiration_date") private String expirationDate;
@@ -34,46 +33,46 @@ public final class AdminUnitCreateRequest {
     public void setExpirationDate(String value) { expirationDate = value; }
 
     /** 行政单元主管编号；外部字段administration_unit_supervisor_no。 */
-    @JsonProperty("administration_unit_supervisor_no") private JsonNode administrationUnitSupervisorNo;
+    @JsonProperty("administration_unit_supervisor_no") private String administrationUnitSupervisorNo;
     /** 读取行政单元主管编号（administration_unit_supervisor_no）；null表示未提供。 */
-    public JsonNode getAdministrationUnitSupervisorNo() { return administrationUnitSupervisorNo == null ? null : administrationUnitSupervisorNo.deepCopy(); }
+    public String getAdministrationUnitSupervisorNo() { return administrationUnitSupervisorNo; }
     /** 设置行政单元主管编号（administration_unit_supervisor_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdministrationUnitSupervisorNo(JsonNode value) { administrationUnitSupervisorNo = value == null ? null : value.deepCopy(); }
+    public void setAdministrationUnitSupervisorNo(String value) { administrationUnitSupervisorNo = value; }
 
     /** 上级行政单元编号；外部字段superior_administration_unit_no。 */
-    @JsonProperty("superior_administration_unit_no") private JsonNode superiorAdministrationUnitNo;
+    @JsonProperty("superior_administration_unit_no") private String superiorAdministrationUnitNo;
     /** 读取上级行政单元编号（superior_administration_unit_no）；null表示未提供。 */
-    public JsonNode getSuperiorAdministrationUnitNo() { return superiorAdministrationUnitNo == null ? null : superiorAdministrationUnitNo.deepCopy(); }
+    public String getSuperiorAdministrationUnitNo() { return superiorAdministrationUnitNo; }
     /** 设置上级行政单元编号（superior_administration_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSuperiorAdministrationUnitNo(JsonNode value) { superiorAdministrationUnitNo = value == null ? null : value.deepCopy(); }
+    public void setSuperiorAdministrationUnitNo(String value) { superiorAdministrationUnitNo = value; }
 
     /** 行政单元收发人编号；外部字段administration_unit_transceiver_person_no。 */
-    @JsonProperty("administration_unit_transceiver_person_no") private JsonNode administrationUnitTransceiverPersonNo;
+    @JsonProperty("administration_unit_transceiver_person_no") private String administrationUnitTransceiverPersonNo;
     /** 读取行政单元收发人编号（administration_unit_transceiver_person_no）；null表示未提供。 */
-    public JsonNode getAdministrationUnitTransceiverPersonNo() { return administrationUnitTransceiverPersonNo == null ? null : administrationUnitTransceiverPersonNo.deepCopy(); }
+    public String getAdministrationUnitTransceiverPersonNo() { return administrationUnitTransceiverPersonNo; }
     /** 设置行政单元收发人编号（administration_unit_transceiver_person_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdministrationUnitTransceiverPersonNo(JsonNode value) { administrationUnitTransceiverPersonNo = value == null ? null : value.deepCopy(); }
+    public void setAdministrationUnitTransceiverPersonNo(String value) { administrationUnitTransceiverPersonNo = value; }
 
     /** 公司编号；外部字段company_no。 */
-    @JsonProperty("company_no") private JsonNode companyNo;
+    @JsonProperty("company_no") private String companyNo;
     /** 读取公司编号（company_no）；null表示未提供。 */
-    public JsonNode getCompanyNo() { return companyNo == null ? null : companyNo.deepCopy(); }
+    public String getCompanyNo() { return companyNo; }
     /** 设置公司编号（company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCompanyNo(JsonNode value) { companyNo = value == null ? null : value.deepCopy(); }
+    public void setCompanyNo(String value) { companyNo = value; }
 
     /** 核决层级编号；外部字段verify_level_no。 */
-    @JsonProperty("verify_level_no") private JsonNode verifyLevelNo;
+    @JsonProperty("verify_level_no") private String verifyLevelNo;
     /** 读取核决层级编号（verify_level_no）；null表示未提供。 */
-    public JsonNode getVerifyLevelNo() { return verifyLevelNo == null ? null : verifyLevelNo.deepCopy(); }
+    public String getVerifyLevelNo() { return verifyLevelNo; }
     /** 设置核决层级编号（verify_level_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setVerifyLevelNo(JsonNode value) { verifyLevelNo = value == null ? null : value.deepCopy(); }
+    public void setVerifyLevelNo(String value) { verifyLevelNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 行政单元属性明细；外部字段attribute_detail。 */
     @JsonProperty("attribute_detail") private List<AdminUnitCreateDetail> attributeDetail;

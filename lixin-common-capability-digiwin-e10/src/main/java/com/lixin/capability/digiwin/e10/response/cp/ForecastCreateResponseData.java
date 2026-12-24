@@ -10,16 +10,16 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ForecastCreateResponseData extends E10ObservedRecord {
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 时距编号；外部字段time_distance_no。 */
-    @JsonProperty("time_distance_no") private final JsonNode timeDistanceNo;
+    @JsonProperty("time_distance_no") private final String timeDistanceNo;
     /** 预测日期；外部字段forecast_date。 */
     @JsonProperty("forecast_date") private final String forecastDate;
 
     private ForecastCreateResponseData(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        timeDistanceNo = value("time_distance_no");
+        omSiteId = text("om_site_id");
+        timeDistanceNo = text("time_distance_no");
         forecastDate = text("forecast_date");
     }
 
@@ -28,10 +28,10 @@ public final class ForecastCreateResponseData extends E10ObservedRecord {
     public static ForecastCreateResponseData from(JsonNode node) { return new ForecastCreateResponseData(node); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取时距编号（time_distance_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTimeDistanceNo() { return timeDistanceNo.deepCopy(); }
+    public String getTimeDistanceNo() { return timeDistanceNo; }
 
     /** 读取预测日期（forecast_date）；缺失/null和未知字段可由getSource区分。 */
     public String getForecastDate() { return forecastDate; }

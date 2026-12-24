@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,46 +19,46 @@ public final class SalesIssueCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 仓管部门编号；外部字段administration_unit_no。 */
-    @JsonProperty("administration_unit_no") private JsonNode administrationUnitNo;
+    @JsonProperty("administration_unit_no") private String administrationUnitNo;
     /** 读取仓管部门编号（administration_unit_no）；null表示未提供。 */
-    public JsonNode getAdministrationUnitNo() { return administrationUnitNo == null ? null : administrationUnitNo.deepCopy(); }
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
     /** 设置仓管部门编号（administration_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdministrationUnitNo(JsonNode value) { administrationUnitNo = value == null ? null : value.deepCopy(); }
+    public void setAdministrationUnitNo(String value) { administrationUnitNo = value; }
 
     /** 仓管员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private JsonNode employeeNo;
+    @JsonProperty("employee_no") private String employeeNo;
     /** 读取仓管员编号（employee_no）；null表示未提供。 */
-    public JsonNode getEmployeeNo() { return employeeNo == null ? null : employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
     /** 设置仓管员编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmployeeNo(JsonNode value) { employeeNo = value == null ? null : value.deepCopy(); }
+    public void setEmployeeNo(String value) { employeeNo = value; }
 
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 销货出库明细；外部字段sales_issue_detail。 */
     @JsonProperty("sales_issue_detail") private List<SalesIssueCreateDetail> salesIssueDetail;

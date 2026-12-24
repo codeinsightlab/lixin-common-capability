@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,46 +19,46 @@ public final class ScrapDocCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 组织类型.工厂/储运.工厂/储运编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取组织类型.工厂/储运.工厂/储运编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置组织类型.工厂/储运.工厂/储运编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 单据类型.单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型.单据类型（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型.单据类型（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 报废原因；外部字段scrap_reason。 */
-    @JsonProperty("scrap_reason") private JsonNode scrapReason;
+    @JsonProperty("scrap_reason") private String scrapReason;
     /** 读取报废原因（scrap_reason）；null表示未提供。 */
-    public JsonNode getScrapReason() { return scrapReason == null ? null : scrapReason.deepCopy(); }
+    public String getScrapReason() { return scrapReason; }
     /** 设置报废原因（scrap_reason）；不做未获证实的类型转换或默认值填充。 */
-    public void setScrapReason(JsonNode value) { scrapReason = value == null ? null : value.deepCopy(); }
+    public void setScrapReason(String value) { scrapReason = value; }
 
     /** 关联部门.行政单元编码；外部字段department_no。 */
-    @JsonProperty("department_no") private JsonNode departmentNo;
+    @JsonProperty("department_no") private String departmentNo;
     /** 读取关联部门.行政单元编码（department_no）；null表示未提供。 */
-    public JsonNode getDepartmentNo() { return departmentNo == null ? null : departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
     /** 设置关联部门.行政单元编码（department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDepartmentNo(JsonNode value) { departmentNo = value == null ? null : value.deepCopy(); }
+    public void setDepartmentNo(String value) { departmentNo = value; }
 
     /** 关联员工.员工编号；外部字段production_control_no。 */
-    @JsonProperty("production_control_no") private JsonNode productionControlNo;
+    @JsonProperty("production_control_no") private String productionControlNo;
     /** 读取关联员工.员工编号（production_control_no）；null表示未提供。 */
-    public JsonNode getProductionControlNo() { return productionControlNo == null ? null : productionControlNo.deepCopy(); }
+    public String getProductionControlNo() { return productionControlNo; }
     /** 设置关联员工.员工编号（production_control_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductionControlNo(JsonNode value) { productionControlNo = value == null ? null : value.deepCopy(); }
+    public void setProductionControlNo(String value) { productionControlNo = value; }
 
     /** 报废单单身；外部字段scrap_detail。 */
     @JsonProperty("scrap_detail") private List<ScrapDocCreateDetail> scrapDetail;

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_PO_PURCHASE_ORDER Update_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,18 +9,18 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseOrderUpdateRequest {
     /** 行政单元编码；外部字段department_no。 */
-    @JsonProperty("department_no") private JsonNode departmentNo;
+    @JsonProperty("department_no") private String departmentNo;
     /** 读取行政单元编码（department_no）；null表示未提供。 */
-    public JsonNode getDepartmentNo() { return departmentNo == null ? null : departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
     /** 设置行政单元编码（department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDepartmentNo(JsonNode value) { departmentNo = value == null ? null : value.deepCopy(); }
+    public void setDepartmentNo(String value) { departmentNo = value; }
 
     /** 员工编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private JsonNode employeeNo;
+    @JsonProperty("employee_no") private String employeeNo;
     /** 读取员工编号（employee_no）；null表示未提供。 */
-    public JsonNode getEmployeeNo() { return employeeNo == null ? null : employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
     /** 设置员工编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmployeeNo(JsonNode value) { employeeNo = value == null ? null : value.deepCopy(); }
+    public void setEmployeeNo(String value) { employeeNo = value; }
 
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private String docNo;

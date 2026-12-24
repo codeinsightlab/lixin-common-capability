@@ -12,446 +12,446 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesForecastDocReadResponseDataSalesForecastDocDV extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 品名；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
+    @JsonProperty("item_desc") private final String itemDesc;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private final String businessUnitNo;
     /** 业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
+    @JsonProperty("business_unit_name") private final String businessUnitName;
     /** 客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private final String customerItemNo;
     /** 客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private final JsonNode customerItemName;
+    @JsonProperty("customer_item_name") private final String customerItemName;
     /** 营运据点编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单价；外部字段valuation_price。 */
     @JsonProperty("valuation_price") private final BigDecimal valuationPrice;
     /** 数量1；外部字段qty1。 */
-    @JsonProperty("qty1") private final JsonNode qty1;
+    @JsonProperty("qty1") private final String qty1;
     /** 数量2；外部字段qty2。 */
-    @JsonProperty("qty2") private final JsonNode qty2;
+    @JsonProperty("qty2") private final String qty2;
     /** 数量3；外部字段qty3。 */
-    @JsonProperty("qty3") private final JsonNode qty3;
+    @JsonProperty("qty3") private final String qty3;
     /** 数量4；外部字段qty4。 */
-    @JsonProperty("qty4") private final JsonNode qty4;
+    @JsonProperty("qty4") private final String qty4;
     /** 数量5；外部字段qty5。 */
-    @JsonProperty("qty5") private final JsonNode qty5;
+    @JsonProperty("qty5") private final String qty5;
     /** 数量6；外部字段qty6。 */
-    @JsonProperty("qty6") private final JsonNode qty6;
+    @JsonProperty("qty6") private final String qty6;
     /** 数量7；外部字段qty7。 */
-    @JsonProperty("qty7") private final JsonNode qty7;
+    @JsonProperty("qty7") private final String qty7;
     /** 数量8；外部字段qty8。 */
-    @JsonProperty("qty8") private final JsonNode qty8;
+    @JsonProperty("qty8") private final String qty8;
     /** 数量9；外部字段qty9。 */
-    @JsonProperty("qty9") private final JsonNode qty9;
+    @JsonProperty("qty9") private final String qty9;
     /** 数量10；外部字段qty10。 */
-    @JsonProperty("qty10") private final JsonNode qty10;
+    @JsonProperty("qty10") private final String qty10;
     /** 数量11；外部字段qty11。 */
-    @JsonProperty("qty11") private final JsonNode qty11;
+    @JsonProperty("qty11") private final String qty11;
     /** 数量12；外部字段qty12。 */
-    @JsonProperty("qty12") private final JsonNode qty12;
+    @JsonProperty("qty12") private final String qty12;
     /** 数量13；外部字段qty13。 */
-    @JsonProperty("qty13") private final JsonNode qty13;
+    @JsonProperty("qty13") private final String qty13;
     /** 数量14；外部字段qty14。 */
-    @JsonProperty("qty14") private final JsonNode qty14;
+    @JsonProperty("qty14") private final String qty14;
     /** 数量15；外部字段qty15。 */
-    @JsonProperty("qty15") private final JsonNode qty15;
+    @JsonProperty("qty15") private final String qty15;
     /** 数量16；外部字段qty16。 */
-    @JsonProperty("qty16") private final JsonNode qty16;
+    @JsonProperty("qty16") private final String qty16;
     /** 数量17；外部字段qty17。 */
-    @JsonProperty("qty17") private final JsonNode qty17;
+    @JsonProperty("qty17") private final String qty17;
     /** 数量18；外部字段qty18。 */
-    @JsonProperty("qty18") private final JsonNode qty18;
+    @JsonProperty("qty18") private final String qty18;
     /** 数量19；外部字段qty19。 */
-    @JsonProperty("qty19") private final JsonNode qty19;
+    @JsonProperty("qty19") private final String qty19;
     /** 数量20；外部字段qty20。 */
-    @JsonProperty("qty20") private final JsonNode qty20;
+    @JsonProperty("qty20") private final String qty20;
     /** 数量21；外部字段qty21。 */
-    @JsonProperty("qty21") private final JsonNode qty21;
+    @JsonProperty("qty21") private final String qty21;
     /** 数量22；外部字段qty22。 */
-    @JsonProperty("qty22") private final JsonNode qty22;
+    @JsonProperty("qty22") private final String qty22;
     /** 数量23；外部字段qty23。 */
-    @JsonProperty("qty23") private final JsonNode qty23;
+    @JsonProperty("qty23") private final String qty23;
     /** 数量24；外部字段qty24。 */
-    @JsonProperty("qty24") private final JsonNode qty24;
+    @JsonProperty("qty24") private final String qty24;
     /** 数量25；外部字段qty25。 */
-    @JsonProperty("qty25") private final JsonNode qty25;
+    @JsonProperty("qty25") private final String qty25;
     /** 数量26；外部字段qty26。 */
-    @JsonProperty("qty26") private final JsonNode qty26;
+    @JsonProperty("qty26") private final String qty26;
     /** 数量27；外部字段qty27。 */
-    @JsonProperty("qty27") private final JsonNode qty27;
+    @JsonProperty("qty27") private final String qty27;
     /** 数量28；外部字段qty28。 */
-    @JsonProperty("qty28") private final JsonNode qty28;
+    @JsonProperty("qty28") private final String qty28;
     /** 数量29；外部字段qty29。 */
-    @JsonProperty("qty29") private final JsonNode qty29;
+    @JsonProperty("qty29") private final String qty29;
     /** 数量30；外部字段qty30。 */
-    @JsonProperty("qty30") private final JsonNode qty30;
+    @JsonProperty("qty30") private final String qty30;
     /** 数量31；外部字段qty31。 */
-    @JsonProperty("qty31") private final JsonNode qty31;
+    @JsonProperty("qty31") private final String qty31;
     /** 数量32；外部字段qty32。 */
-    @JsonProperty("qty32") private final JsonNode qty32;
+    @JsonProperty("qty32") private final String qty32;
     /** 数量33；外部字段qty33。 */
-    @JsonProperty("qty33") private final JsonNode qty33;
+    @JsonProperty("qty33") private final String qty33;
     /** 数量34；外部字段qty34。 */
-    @JsonProperty("qty34") private final JsonNode qty34;
+    @JsonProperty("qty34") private final String qty34;
     /** 数量35；外部字段qty35。 */
-    @JsonProperty("qty35") private final JsonNode qty35;
+    @JsonProperty("qty35") private final String qty35;
     /** 数量36；外部字段qty36。 */
-    @JsonProperty("qty36") private final JsonNode qty36;
+    @JsonProperty("qty36") private final String qty36;
     /** 数量37；外部字段qty37。 */
-    @JsonProperty("qty37") private final JsonNode qty37;
+    @JsonProperty("qty37") private final String qty37;
     /** 数量38；外部字段qty38。 */
-    @JsonProperty("qty38") private final JsonNode qty38;
+    @JsonProperty("qty38") private final String qty38;
     /** 数量39；外部字段qty39。 */
-    @JsonProperty("qty39") private final JsonNode qty39;
+    @JsonProperty("qty39") private final String qty39;
     /** 数量40；外部字段qty40。 */
-    @JsonProperty("qty40") private final JsonNode qty40;
+    @JsonProperty("qty40") private final String qty40;
     /** 数量41；外部字段qty41。 */
-    @JsonProperty("qty41") private final JsonNode qty41;
+    @JsonProperty("qty41") private final String qty41;
     /** 数量42；外部字段qty42。 */
-    @JsonProperty("qty42") private final JsonNode qty42;
+    @JsonProperty("qty42") private final String qty42;
     /** 数量43；外部字段qty43。 */
-    @JsonProperty("qty43") private final JsonNode qty43;
+    @JsonProperty("qty43") private final String qty43;
     /** 数量44；外部字段qty44。 */
-    @JsonProperty("qty44") private final JsonNode qty44;
+    @JsonProperty("qty44") private final String qty44;
     /** 数量45；外部字段qty45。 */
-    @JsonProperty("qty45") private final JsonNode qty45;
+    @JsonProperty("qty45") private final String qty45;
     /** 数量46；外部字段qty46。 */
-    @JsonProperty("qty46") private final JsonNode qty46;
+    @JsonProperty("qty46") private final String qty46;
     /** 数量47；外部字段qty47。 */
-    @JsonProperty("qty47") private final JsonNode qty47;
+    @JsonProperty("qty47") private final String qty47;
     /** 数量48；外部字段qty48。 */
-    @JsonProperty("qty48") private final JsonNode qty48;
+    @JsonProperty("qty48") private final String qty48;
     /** 数量49；外部字段qty49。 */
-    @JsonProperty("qty49") private final JsonNode qty49;
+    @JsonProperty("qty49") private final String qty49;
     /** 数量50；外部字段qty50。 */
-    @JsonProperty("qty50") private final JsonNode qty50;
+    @JsonProperty("qty50") private final String qty50;
     /** 数量51；外部字段qty51。 */
-    @JsonProperty("qty51") private final JsonNode qty51;
+    @JsonProperty("qty51") private final String qty51;
     /** 数量52；外部字段qty52。 */
-    @JsonProperty("qty52") private final JsonNode qty52;
+    @JsonProperty("qty52") private final String qty52;
     /** 数量53；外部字段qty53。 */
-    @JsonProperty("qty53") private final JsonNode qty53;
+    @JsonProperty("qty53") private final String qty53;
     /** 数量54；外部字段qty54。 */
-    @JsonProperty("qty54") private final JsonNode qty54;
+    @JsonProperty("qty54") private final String qty54;
     /** 数量55；外部字段qty55。 */
-    @JsonProperty("qty55") private final JsonNode qty55;
+    @JsonProperty("qty55") private final String qty55;
     /** 数量56；外部字段qty56。 */
-    @JsonProperty("qty56") private final JsonNode qty56;
+    @JsonProperty("qty56") private final String qty56;
     /** 数量57；外部字段qty57。 */
-    @JsonProperty("qty57") private final JsonNode qty57;
+    @JsonProperty("qty57") private final String qty57;
     /** 数量58；外部字段qty58。 */
-    @JsonProperty("qty58") private final JsonNode qty58;
+    @JsonProperty("qty58") private final String qty58;
     /** 数量59；外部字段qty59。 */
-    @JsonProperty("qty59") private final JsonNode qty59;
+    @JsonProperty("qty59") private final String qty59;
     /** 数量60；外部字段qty60。 */
-    @JsonProperty("qty60") private final JsonNode qty60;
+    @JsonProperty("qty60") private final String qty60;
     /** 数量61；外部字段qty61。 */
-    @JsonProperty("qty61") private final JsonNode qty61;
+    @JsonProperty("qty61") private final String qty61;
     /** 数量62；外部字段qty62。 */
-    @JsonProperty("qty62") private final JsonNode qty62;
+    @JsonProperty("qty62") private final String qty62;
     /** 数量63；外部字段qty63。 */
-    @JsonProperty("qty63") private final JsonNode qty63;
+    @JsonProperty("qty63") private final String qty63;
     /** 数量64；外部字段qty64。 */
-    @JsonProperty("qty64") private final JsonNode qty64;
+    @JsonProperty("qty64") private final String qty64;
     /** 数量65；外部字段qty65。 */
-    @JsonProperty("qty65") private final JsonNode qty65;
+    @JsonProperty("qty65") private final String qty65;
     /** 数量66；外部字段qty66。 */
-    @JsonProperty("qty66") private final JsonNode qty66;
+    @JsonProperty("qty66") private final String qty66;
     /** 数量67；外部字段qty67。 */
-    @JsonProperty("qty67") private final JsonNode qty67;
+    @JsonProperty("qty67") private final String qty67;
     /** 数量68；外部字段qty68。 */
-    @JsonProperty("qty68") private final JsonNode qty68;
+    @JsonProperty("qty68") private final String qty68;
     /** 数量69；外部字段qty69。 */
-    @JsonProperty("qty69") private final JsonNode qty69;
+    @JsonProperty("qty69") private final String qty69;
     /** 数量70；外部字段qty70。 */
-    @JsonProperty("qty70") private final JsonNode qty70;
+    @JsonProperty("qty70") private final String qty70;
     /** 数量71；外部字段qty71。 */
-    @JsonProperty("qty71") private final JsonNode qty71;
+    @JsonProperty("qty71") private final String qty71;
     /** 数量72；外部字段qty72。 */
-    @JsonProperty("qty72") private final JsonNode qty72;
+    @JsonProperty("qty72") private final String qty72;
     /** 数量73；外部字段qty73。 */
-    @JsonProperty("qty73") private final JsonNode qty73;
+    @JsonProperty("qty73") private final String qty73;
     /** 数量74；外部字段qty74。 */
-    @JsonProperty("qty74") private final JsonNode qty74;
+    @JsonProperty("qty74") private final String qty74;
     /** 数量75；外部字段qty75。 */
-    @JsonProperty("qty75") private final JsonNode qty75;
+    @JsonProperty("qty75") private final String qty75;
     /** 数量76；外部字段qty76。 */
-    @JsonProperty("qty76") private final JsonNode qty76;
+    @JsonProperty("qty76") private final String qty76;
     /** 数量77；外部字段qty77。 */
-    @JsonProperty("qty77") private final JsonNode qty77;
+    @JsonProperty("qty77") private final String qty77;
     /** 数量78；外部字段qty78。 */
-    @JsonProperty("qty78") private final JsonNode qty78;
+    @JsonProperty("qty78") private final String qty78;
     /** 数量79；外部字段qty79。 */
-    @JsonProperty("qty79") private final JsonNode qty79;
+    @JsonProperty("qty79") private final String qty79;
     /** 数量80；外部字段qty80。 */
-    @JsonProperty("qty80") private final JsonNode qty80;
+    @JsonProperty("qty80") private final String qty80;
     /** 数量81；外部字段qty81。 */
-    @JsonProperty("qty81") private final JsonNode qty81;
+    @JsonProperty("qty81") private final String qty81;
     /** 数量82；外部字段qty82。 */
-    @JsonProperty("qty82") private final JsonNode qty82;
+    @JsonProperty("qty82") private final String qty82;
     /** 数量83；外部字段qty83。 */
-    @JsonProperty("qty83") private final JsonNode qty83;
+    @JsonProperty("qty83") private final String qty83;
     /** 数量84；外部字段qty84。 */
-    @JsonProperty("qty84") private final JsonNode qty84;
+    @JsonProperty("qty84") private final String qty84;
     /** 数量85；外部字段qty85。 */
-    @JsonProperty("qty85") private final JsonNode qty85;
+    @JsonProperty("qty85") private final String qty85;
     /** 数量86；外部字段qty86。 */
-    @JsonProperty("qty86") private final JsonNode qty86;
+    @JsonProperty("qty86") private final String qty86;
     /** 数量87；外部字段qty87。 */
-    @JsonProperty("qty87") private final JsonNode qty87;
+    @JsonProperty("qty87") private final String qty87;
     /** 数量88；外部字段qty88。 */
-    @JsonProperty("qty88") private final JsonNode qty88;
+    @JsonProperty("qty88") private final String qty88;
     /** 数量89；外部字段qty89。 */
-    @JsonProperty("qty89") private final JsonNode qty89;
+    @JsonProperty("qty89") private final String qty89;
     /** 数量90；外部字段qty90。 */
-    @JsonProperty("qty90") private final JsonNode qty90;
+    @JsonProperty("qty90") private final String qty90;
     /** 数量91；外部字段qty91。 */
-    @JsonProperty("qty91") private final JsonNode qty91;
+    @JsonProperty("qty91") private final String qty91;
     /** 数量92；外部字段qty92。 */
-    @JsonProperty("qty92") private final JsonNode qty92;
+    @JsonProperty("qty92") private final String qty92;
     /** 数量93；外部字段qty93。 */
-    @JsonProperty("qty93") private final JsonNode qty93;
+    @JsonProperty("qty93") private final String qty93;
     /** 数量94；外部字段qty94。 */
-    @JsonProperty("qty94") private final JsonNode qty94;
+    @JsonProperty("qty94") private final String qty94;
     /** 数量95；外部字段qty95。 */
-    @JsonProperty("qty95") private final JsonNode qty95;
+    @JsonProperty("qty95") private final String qty95;
     /** 数量96；外部字段qty96。 */
-    @JsonProperty("qty96") private final JsonNode qty96;
+    @JsonProperty("qty96") private final String qty96;
     /** 数量97；外部字段qty97。 */
-    @JsonProperty("qty97") private final JsonNode qty97;
+    @JsonProperty("qty97") private final String qty97;
     /** 数量98；外部字段qty98。 */
-    @JsonProperty("qty98") private final JsonNode qty98;
+    @JsonProperty("qty98") private final String qty98;
     /** 数量99；外部字段qty99。 */
-    @JsonProperty("qty99") private final JsonNode qty99;
+    @JsonProperty("qty99") private final String qty99;
     /** 数量100；外部字段qty100。 */
-    @JsonProperty("qty100") private final JsonNode qty100;
+    @JsonProperty("qty100") private final String qty100;
     /** 数量101；外部字段qty101。 */
-    @JsonProperty("qty101") private final JsonNode qty101;
+    @JsonProperty("qty101") private final String qty101;
     /** 数量102；外部字段qty102。 */
-    @JsonProperty("qty102") private final JsonNode qty102;
+    @JsonProperty("qty102") private final String qty102;
     /** 数量103；外部字段qty103。 */
-    @JsonProperty("qty103") private final JsonNode qty103;
+    @JsonProperty("qty103") private final String qty103;
     /** 数量104；外部字段qty104。 */
-    @JsonProperty("qty104") private final JsonNode qty104;
+    @JsonProperty("qty104") private final String qty104;
     /** 数量105；外部字段qty105。 */
-    @JsonProperty("qty105") private final JsonNode qty105;
+    @JsonProperty("qty105") private final String qty105;
     /** 数量106；外部字段qty106。 */
-    @JsonProperty("qty106") private final JsonNode qty106;
+    @JsonProperty("qty106") private final String qty106;
     /** 数量107；外部字段qty107。 */
-    @JsonProperty("qty107") private final JsonNode qty107;
+    @JsonProperty("qty107") private final String qty107;
     /** 数量108；外部字段qty108。 */
-    @JsonProperty("qty108") private final JsonNode qty108;
+    @JsonProperty("qty108") private final String qty108;
     /** 数量109；外部字段qty109。 */
-    @JsonProperty("qty109") private final JsonNode qty109;
+    @JsonProperty("qty109") private final String qty109;
     /** 数量110；外部字段qty110。 */
-    @JsonProperty("qty110") private final JsonNode qty110;
+    @JsonProperty("qty110") private final String qty110;
     /** 数量111；外部字段qty111。 */
-    @JsonProperty("qty111") private final JsonNode qty111;
+    @JsonProperty("qty111") private final String qty111;
     /** 数量112；外部字段qty112。 */
-    @JsonProperty("qty112") private final JsonNode qty112;
+    @JsonProperty("qty112") private final String qty112;
     /** 数量113；外部字段qty113。 */
-    @JsonProperty("qty113") private final JsonNode qty113;
+    @JsonProperty("qty113") private final String qty113;
     /** 数量114；外部字段qty114。 */
-    @JsonProperty("qty114") private final JsonNode qty114;
+    @JsonProperty("qty114") private final String qty114;
     /** 数量115；外部字段qty115。 */
-    @JsonProperty("qty115") private final JsonNode qty115;
+    @JsonProperty("qty115") private final String qty115;
     /** 数量116；外部字段qty116。 */
-    @JsonProperty("qty116") private final JsonNode qty116;
+    @JsonProperty("qty116") private final String qty116;
     /** 数量117；外部字段qty117。 */
-    @JsonProperty("qty117") private final JsonNode qty117;
+    @JsonProperty("qty117") private final String qty117;
     /** 数量118；外部字段qty118。 */
-    @JsonProperty("qty118") private final JsonNode qty118;
+    @JsonProperty("qty118") private final String qty118;
     /** 数量119；外部字段qty119。 */
-    @JsonProperty("qty119") private final JsonNode qty119;
+    @JsonProperty("qty119") private final String qty119;
     /** 数量120；外部字段qty120。 */
-    @JsonProperty("qty120") private final JsonNode qty120;
+    @JsonProperty("qty120") private final String qty120;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private SalesForecastDocReadResponseDataSalesForecastDocDV(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
+        itemNo = text("item_no");
         seq = exchangeInteger("seq");
-        itemDesc = value("item_desc");
-        itemFeatureNo = value("item_feature_no");
-        itemSpec = value("item_spec");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        customerItemNo = value("customer_item_no");
-        customerItemName = value("customer_item_name");
-        omRegionId = value("om_region_id");
-        plantName = value("plant_name");
-        remark = value("remark");
+        itemDesc = text("item_desc");
+        itemFeatureNo = text("item_feature_no");
+        itemSpec = text("item_spec");
+        businessUnitNo = text("business_unit_no");
+        businessUnitName = text("business_unit_name");
+        customerItemNo = text("customer_item_no");
+        customerItemName = text("customer_item_name");
+        omRegionId = text("om_region_id");
+        plantName = text("plant_name");
+        remark = text("remark");
         valuationPrice = exchangeDecimal("valuation_price");
-        qty1 = value("qty1");
-        qty2 = value("qty2");
-        qty3 = value("qty3");
-        qty4 = value("qty4");
-        qty5 = value("qty5");
-        qty6 = value("qty6");
-        qty7 = value("qty7");
-        qty8 = value("qty8");
-        qty9 = value("qty9");
-        qty10 = value("qty10");
-        qty11 = value("qty11");
-        qty12 = value("qty12");
-        qty13 = value("qty13");
-        qty14 = value("qty14");
-        qty15 = value("qty15");
-        qty16 = value("qty16");
-        qty17 = value("qty17");
-        qty18 = value("qty18");
-        qty19 = value("qty19");
-        qty20 = value("qty20");
-        qty21 = value("qty21");
-        qty22 = value("qty22");
-        qty23 = value("qty23");
-        qty24 = value("qty24");
-        qty25 = value("qty25");
-        qty26 = value("qty26");
-        qty27 = value("qty27");
-        qty28 = value("qty28");
-        qty29 = value("qty29");
-        qty30 = value("qty30");
-        qty31 = value("qty31");
-        qty32 = value("qty32");
-        qty33 = value("qty33");
-        qty34 = value("qty34");
-        qty35 = value("qty35");
-        qty36 = value("qty36");
-        qty37 = value("qty37");
-        qty38 = value("qty38");
-        qty39 = value("qty39");
-        qty40 = value("qty40");
-        qty41 = value("qty41");
-        qty42 = value("qty42");
-        qty43 = value("qty43");
-        qty44 = value("qty44");
-        qty45 = value("qty45");
-        qty46 = value("qty46");
-        qty47 = value("qty47");
-        qty48 = value("qty48");
-        qty49 = value("qty49");
-        qty50 = value("qty50");
-        qty51 = value("qty51");
-        qty52 = value("qty52");
-        qty53 = value("qty53");
-        qty54 = value("qty54");
-        qty55 = value("qty55");
-        qty56 = value("qty56");
-        qty57 = value("qty57");
-        qty58 = value("qty58");
-        qty59 = value("qty59");
-        qty60 = value("qty60");
-        qty61 = value("qty61");
-        qty62 = value("qty62");
-        qty63 = value("qty63");
-        qty64 = value("qty64");
-        qty65 = value("qty65");
-        qty66 = value("qty66");
-        qty67 = value("qty67");
-        qty68 = value("qty68");
-        qty69 = value("qty69");
-        qty70 = value("qty70");
-        qty71 = value("qty71");
-        qty72 = value("qty72");
-        qty73 = value("qty73");
-        qty74 = value("qty74");
-        qty75 = value("qty75");
-        qty76 = value("qty76");
-        qty77 = value("qty77");
-        qty78 = value("qty78");
-        qty79 = value("qty79");
-        qty80 = value("qty80");
-        qty81 = value("qty81");
-        qty82 = value("qty82");
-        qty83 = value("qty83");
-        qty84 = value("qty84");
-        qty85 = value("qty85");
-        qty86 = value("qty86");
-        qty87 = value("qty87");
-        qty88 = value("qty88");
-        qty89 = value("qty89");
-        qty90 = value("qty90");
-        qty91 = value("qty91");
-        qty92 = value("qty92");
-        qty93 = value("qty93");
-        qty94 = value("qty94");
-        qty95 = value("qty95");
-        qty96 = value("qty96");
-        qty97 = value("qty97");
-        qty98 = value("qty98");
-        qty99 = value("qty99");
-        qty100 = value("qty100");
-        qty101 = value("qty101");
-        qty102 = value("qty102");
-        qty103 = value("qty103");
-        qty104 = value("qty104");
-        qty105 = value("qty105");
-        qty106 = value("qty106");
-        qty107 = value("qty107");
-        qty108 = value("qty108");
-        qty109 = value("qty109");
-        qty110 = value("qty110");
-        qty111 = value("qty111");
-        qty112 = value("qty112");
-        qty113 = value("qty113");
-        qty114 = value("qty114");
-        qty115 = value("qty115");
-        qty116 = value("qty116");
-        qty117 = value("qty117");
-        qty118 = value("qty118");
-        qty119 = value("qty119");
-        qty120 = value("qty120");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        qty1 = text("qty1");
+        qty2 = text("qty2");
+        qty3 = text("qty3");
+        qty4 = text("qty4");
+        qty5 = text("qty5");
+        qty6 = text("qty6");
+        qty7 = text("qty7");
+        qty8 = text("qty8");
+        qty9 = text("qty9");
+        qty10 = text("qty10");
+        qty11 = text("qty11");
+        qty12 = text("qty12");
+        qty13 = text("qty13");
+        qty14 = text("qty14");
+        qty15 = text("qty15");
+        qty16 = text("qty16");
+        qty17 = text("qty17");
+        qty18 = text("qty18");
+        qty19 = text("qty19");
+        qty20 = text("qty20");
+        qty21 = text("qty21");
+        qty22 = text("qty22");
+        qty23 = text("qty23");
+        qty24 = text("qty24");
+        qty25 = text("qty25");
+        qty26 = text("qty26");
+        qty27 = text("qty27");
+        qty28 = text("qty28");
+        qty29 = text("qty29");
+        qty30 = text("qty30");
+        qty31 = text("qty31");
+        qty32 = text("qty32");
+        qty33 = text("qty33");
+        qty34 = text("qty34");
+        qty35 = text("qty35");
+        qty36 = text("qty36");
+        qty37 = text("qty37");
+        qty38 = text("qty38");
+        qty39 = text("qty39");
+        qty40 = text("qty40");
+        qty41 = text("qty41");
+        qty42 = text("qty42");
+        qty43 = text("qty43");
+        qty44 = text("qty44");
+        qty45 = text("qty45");
+        qty46 = text("qty46");
+        qty47 = text("qty47");
+        qty48 = text("qty48");
+        qty49 = text("qty49");
+        qty50 = text("qty50");
+        qty51 = text("qty51");
+        qty52 = text("qty52");
+        qty53 = text("qty53");
+        qty54 = text("qty54");
+        qty55 = text("qty55");
+        qty56 = text("qty56");
+        qty57 = text("qty57");
+        qty58 = text("qty58");
+        qty59 = text("qty59");
+        qty60 = text("qty60");
+        qty61 = text("qty61");
+        qty62 = text("qty62");
+        qty63 = text("qty63");
+        qty64 = text("qty64");
+        qty65 = text("qty65");
+        qty66 = text("qty66");
+        qty67 = text("qty67");
+        qty68 = text("qty68");
+        qty69 = text("qty69");
+        qty70 = text("qty70");
+        qty71 = text("qty71");
+        qty72 = text("qty72");
+        qty73 = text("qty73");
+        qty74 = text("qty74");
+        qty75 = text("qty75");
+        qty76 = text("qty76");
+        qty77 = text("qty77");
+        qty78 = text("qty78");
+        qty79 = text("qty79");
+        qty80 = text("qty80");
+        qty81 = text("qty81");
+        qty82 = text("qty82");
+        qty83 = text("qty83");
+        qty84 = text("qty84");
+        qty85 = text("qty85");
+        qty86 = text("qty86");
+        qty87 = text("qty87");
+        qty88 = text("qty88");
+        qty89 = text("qty89");
+        qty90 = text("qty90");
+        qty91 = text("qty91");
+        qty92 = text("qty92");
+        qty93 = text("qty93");
+        qty94 = text("qty94");
+        qty95 = text("qty95");
+        qty96 = text("qty96");
+        qty97 = text("qty97");
+        qty98 = text("qty98");
+        qty99 = text("qty99");
+        qty100 = text("qty100");
+        qty101 = text("qty101");
+        qty102 = text("qty102");
+        qty103 = text("qty103");
+        qty104 = text("qty104");
+        qty105 = text("qty105");
+        qty106 = text("qty106");
+        qty107 = text("qty107");
+        qty108 = text("qty108");
+        qty109 = text("qty109");
+        qty110 = text("qty110");
+        qty111 = text("qty111");
+        qty112 = text("qty112");
+        qty113 = text("qty113");
+        qty114 = text("qty114");
+        qty115 = text("qty115");
+        qty116 = text("qty116");
+        qty117 = text("qty117");
+        qty118 = text("qty118");
+        qty119 = text("qty119");
+        qty120 = text("qty120");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -459,441 +459,441 @@ public final class SalesForecastDocReadResponseDataSalesForecastDocDV extends E1
     public static SalesForecastDocReadResponseDataSalesForecastDocDV from(JsonNode node) { return new SalesForecastDocReadResponseDataSalesForecastDocDV(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSeq() { return seq; }
 
     /** 读取品名（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
 
     /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
+    public String getBusinessUnitName() { return businessUnitName; }
 
     /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
 
     /** 读取客户品名（customer_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemName() { return customerItemName.deepCopy(); }
+    public String getCustomerItemName() { return customerItemName; }
 
     /** 读取营运据点编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单价（valuation_price）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationPrice() { return valuationPrice; }
 
     /** 读取数量1（qty1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty1() { return qty1.deepCopy(); }
+    public String getQty1() { return qty1; }
 
     /** 读取数量2（qty2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty2() { return qty2.deepCopy(); }
+    public String getQty2() { return qty2; }
 
     /** 读取数量3（qty3）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty3() { return qty3.deepCopy(); }
+    public String getQty3() { return qty3; }
 
     /** 读取数量4（qty4）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty4() { return qty4.deepCopy(); }
+    public String getQty4() { return qty4; }
 
     /** 读取数量5（qty5）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty5() { return qty5.deepCopy(); }
+    public String getQty5() { return qty5; }
 
     /** 读取数量6（qty6）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty6() { return qty6.deepCopy(); }
+    public String getQty6() { return qty6; }
 
     /** 读取数量7（qty7）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty7() { return qty7.deepCopy(); }
+    public String getQty7() { return qty7; }
 
     /** 读取数量8（qty8）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty8() { return qty8.deepCopy(); }
+    public String getQty8() { return qty8; }
 
     /** 读取数量9（qty9）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty9() { return qty9.deepCopy(); }
+    public String getQty9() { return qty9; }
 
     /** 读取数量10（qty10）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty10() { return qty10.deepCopy(); }
+    public String getQty10() { return qty10; }
 
     /** 读取数量11（qty11）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty11() { return qty11.deepCopy(); }
+    public String getQty11() { return qty11; }
 
     /** 读取数量12（qty12）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty12() { return qty12.deepCopy(); }
+    public String getQty12() { return qty12; }
 
     /** 读取数量13（qty13）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty13() { return qty13.deepCopy(); }
+    public String getQty13() { return qty13; }
 
     /** 读取数量14（qty14）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty14() { return qty14.deepCopy(); }
+    public String getQty14() { return qty14; }
 
     /** 读取数量15（qty15）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty15() { return qty15.deepCopy(); }
+    public String getQty15() { return qty15; }
 
     /** 读取数量16（qty16）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty16() { return qty16.deepCopy(); }
+    public String getQty16() { return qty16; }
 
     /** 读取数量17（qty17）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty17() { return qty17.deepCopy(); }
+    public String getQty17() { return qty17; }
 
     /** 读取数量18（qty18）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty18() { return qty18.deepCopy(); }
+    public String getQty18() { return qty18; }
 
     /** 读取数量19（qty19）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty19() { return qty19.deepCopy(); }
+    public String getQty19() { return qty19; }
 
     /** 读取数量20（qty20）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty20() { return qty20.deepCopy(); }
+    public String getQty20() { return qty20; }
 
     /** 读取数量21（qty21）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty21() { return qty21.deepCopy(); }
+    public String getQty21() { return qty21; }
 
     /** 读取数量22（qty22）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty22() { return qty22.deepCopy(); }
+    public String getQty22() { return qty22; }
 
     /** 读取数量23（qty23）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty23() { return qty23.deepCopy(); }
+    public String getQty23() { return qty23; }
 
     /** 读取数量24（qty24）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty24() { return qty24.deepCopy(); }
+    public String getQty24() { return qty24; }
 
     /** 读取数量25（qty25）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty25() { return qty25.deepCopy(); }
+    public String getQty25() { return qty25; }
 
     /** 读取数量26（qty26）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty26() { return qty26.deepCopy(); }
+    public String getQty26() { return qty26; }
 
     /** 读取数量27（qty27）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty27() { return qty27.deepCopy(); }
+    public String getQty27() { return qty27; }
 
     /** 读取数量28（qty28）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty28() { return qty28.deepCopy(); }
+    public String getQty28() { return qty28; }
 
     /** 读取数量29（qty29）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty29() { return qty29.deepCopy(); }
+    public String getQty29() { return qty29; }
 
     /** 读取数量30（qty30）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty30() { return qty30.deepCopy(); }
+    public String getQty30() { return qty30; }
 
     /** 读取数量31（qty31）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty31() { return qty31.deepCopy(); }
+    public String getQty31() { return qty31; }
 
     /** 读取数量32（qty32）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty32() { return qty32.deepCopy(); }
+    public String getQty32() { return qty32; }
 
     /** 读取数量33（qty33）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty33() { return qty33.deepCopy(); }
+    public String getQty33() { return qty33; }
 
     /** 读取数量34（qty34）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty34() { return qty34.deepCopy(); }
+    public String getQty34() { return qty34; }
 
     /** 读取数量35（qty35）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty35() { return qty35.deepCopy(); }
+    public String getQty35() { return qty35; }
 
     /** 读取数量36（qty36）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty36() { return qty36.deepCopy(); }
+    public String getQty36() { return qty36; }
 
     /** 读取数量37（qty37）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty37() { return qty37.deepCopy(); }
+    public String getQty37() { return qty37; }
 
     /** 读取数量38（qty38）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty38() { return qty38.deepCopy(); }
+    public String getQty38() { return qty38; }
 
     /** 读取数量39（qty39）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty39() { return qty39.deepCopy(); }
+    public String getQty39() { return qty39; }
 
     /** 读取数量40（qty40）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty40() { return qty40.deepCopy(); }
+    public String getQty40() { return qty40; }
 
     /** 读取数量41（qty41）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty41() { return qty41.deepCopy(); }
+    public String getQty41() { return qty41; }
 
     /** 读取数量42（qty42）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty42() { return qty42.deepCopy(); }
+    public String getQty42() { return qty42; }
 
     /** 读取数量43（qty43）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty43() { return qty43.deepCopy(); }
+    public String getQty43() { return qty43; }
 
     /** 读取数量44（qty44）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty44() { return qty44.deepCopy(); }
+    public String getQty44() { return qty44; }
 
     /** 读取数量45（qty45）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty45() { return qty45.deepCopy(); }
+    public String getQty45() { return qty45; }
 
     /** 读取数量46（qty46）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty46() { return qty46.deepCopy(); }
+    public String getQty46() { return qty46; }
 
     /** 读取数量47（qty47）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty47() { return qty47.deepCopy(); }
+    public String getQty47() { return qty47; }
 
     /** 读取数量48（qty48）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty48() { return qty48.deepCopy(); }
+    public String getQty48() { return qty48; }
 
     /** 读取数量49（qty49）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty49() { return qty49.deepCopy(); }
+    public String getQty49() { return qty49; }
 
     /** 读取数量50（qty50）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty50() { return qty50.deepCopy(); }
+    public String getQty50() { return qty50; }
 
     /** 读取数量51（qty51）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty51() { return qty51.deepCopy(); }
+    public String getQty51() { return qty51; }
 
     /** 读取数量52（qty52）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty52() { return qty52.deepCopy(); }
+    public String getQty52() { return qty52; }
 
     /** 读取数量53（qty53）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty53() { return qty53.deepCopy(); }
+    public String getQty53() { return qty53; }
 
     /** 读取数量54（qty54）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty54() { return qty54.deepCopy(); }
+    public String getQty54() { return qty54; }
 
     /** 读取数量55（qty55）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty55() { return qty55.deepCopy(); }
+    public String getQty55() { return qty55; }
 
     /** 读取数量56（qty56）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty56() { return qty56.deepCopy(); }
+    public String getQty56() { return qty56; }
 
     /** 读取数量57（qty57）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty57() { return qty57.deepCopy(); }
+    public String getQty57() { return qty57; }
 
     /** 读取数量58（qty58）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty58() { return qty58.deepCopy(); }
+    public String getQty58() { return qty58; }
 
     /** 读取数量59（qty59）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty59() { return qty59.deepCopy(); }
+    public String getQty59() { return qty59; }
 
     /** 读取数量60（qty60）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty60() { return qty60.deepCopy(); }
+    public String getQty60() { return qty60; }
 
     /** 读取数量61（qty61）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty61() { return qty61.deepCopy(); }
+    public String getQty61() { return qty61; }
 
     /** 读取数量62（qty62）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty62() { return qty62.deepCopy(); }
+    public String getQty62() { return qty62; }
 
     /** 读取数量63（qty63）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty63() { return qty63.deepCopy(); }
+    public String getQty63() { return qty63; }
 
     /** 读取数量64（qty64）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty64() { return qty64.deepCopy(); }
+    public String getQty64() { return qty64; }
 
     /** 读取数量65（qty65）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty65() { return qty65.deepCopy(); }
+    public String getQty65() { return qty65; }
 
     /** 读取数量66（qty66）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty66() { return qty66.deepCopy(); }
+    public String getQty66() { return qty66; }
 
     /** 读取数量67（qty67）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty67() { return qty67.deepCopy(); }
+    public String getQty67() { return qty67; }
 
     /** 读取数量68（qty68）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty68() { return qty68.deepCopy(); }
+    public String getQty68() { return qty68; }
 
     /** 读取数量69（qty69）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty69() { return qty69.deepCopy(); }
+    public String getQty69() { return qty69; }
 
     /** 读取数量70（qty70）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty70() { return qty70.deepCopy(); }
+    public String getQty70() { return qty70; }
 
     /** 读取数量71（qty71）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty71() { return qty71.deepCopy(); }
+    public String getQty71() { return qty71; }
 
     /** 读取数量72（qty72）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty72() { return qty72.deepCopy(); }
+    public String getQty72() { return qty72; }
 
     /** 读取数量73（qty73）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty73() { return qty73.deepCopy(); }
+    public String getQty73() { return qty73; }
 
     /** 读取数量74（qty74）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty74() { return qty74.deepCopy(); }
+    public String getQty74() { return qty74; }
 
     /** 读取数量75（qty75）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty75() { return qty75.deepCopy(); }
+    public String getQty75() { return qty75; }
 
     /** 读取数量76（qty76）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty76() { return qty76.deepCopy(); }
+    public String getQty76() { return qty76; }
 
     /** 读取数量77（qty77）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty77() { return qty77.deepCopy(); }
+    public String getQty77() { return qty77; }
 
     /** 读取数量78（qty78）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty78() { return qty78.deepCopy(); }
+    public String getQty78() { return qty78; }
 
     /** 读取数量79（qty79）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty79() { return qty79.deepCopy(); }
+    public String getQty79() { return qty79; }
 
     /** 读取数量80（qty80）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty80() { return qty80.deepCopy(); }
+    public String getQty80() { return qty80; }
 
     /** 读取数量81（qty81）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty81() { return qty81.deepCopy(); }
+    public String getQty81() { return qty81; }
 
     /** 读取数量82（qty82）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty82() { return qty82.deepCopy(); }
+    public String getQty82() { return qty82; }
 
     /** 读取数量83（qty83）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty83() { return qty83.deepCopy(); }
+    public String getQty83() { return qty83; }
 
     /** 读取数量84（qty84）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty84() { return qty84.deepCopy(); }
+    public String getQty84() { return qty84; }
 
     /** 读取数量85（qty85）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty85() { return qty85.deepCopy(); }
+    public String getQty85() { return qty85; }
 
     /** 读取数量86（qty86）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty86() { return qty86.deepCopy(); }
+    public String getQty86() { return qty86; }
 
     /** 读取数量87（qty87）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty87() { return qty87.deepCopy(); }
+    public String getQty87() { return qty87; }
 
     /** 读取数量88（qty88）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty88() { return qty88.deepCopy(); }
+    public String getQty88() { return qty88; }
 
     /** 读取数量89（qty89）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty89() { return qty89.deepCopy(); }
+    public String getQty89() { return qty89; }
 
     /** 读取数量90（qty90）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty90() { return qty90.deepCopy(); }
+    public String getQty90() { return qty90; }
 
     /** 读取数量91（qty91）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty91() { return qty91.deepCopy(); }
+    public String getQty91() { return qty91; }
 
     /** 读取数量92（qty92）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty92() { return qty92.deepCopy(); }
+    public String getQty92() { return qty92; }
 
     /** 读取数量93（qty93）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty93() { return qty93.deepCopy(); }
+    public String getQty93() { return qty93; }
 
     /** 读取数量94（qty94）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty94() { return qty94.deepCopy(); }
+    public String getQty94() { return qty94; }
 
     /** 读取数量95（qty95）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty95() { return qty95.deepCopy(); }
+    public String getQty95() { return qty95; }
 
     /** 读取数量96（qty96）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty96() { return qty96.deepCopy(); }
+    public String getQty96() { return qty96; }
 
     /** 读取数量97（qty97）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty97() { return qty97.deepCopy(); }
+    public String getQty97() { return qty97; }
 
     /** 读取数量98（qty98）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty98() { return qty98.deepCopy(); }
+    public String getQty98() { return qty98; }
 
     /** 读取数量99（qty99）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty99() { return qty99.deepCopy(); }
+    public String getQty99() { return qty99; }
 
     /** 读取数量100（qty100）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty100() { return qty100.deepCopy(); }
+    public String getQty100() { return qty100; }
 
     /** 读取数量101（qty101）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty101() { return qty101.deepCopy(); }
+    public String getQty101() { return qty101; }
 
     /** 读取数量102（qty102）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty102() { return qty102.deepCopy(); }
+    public String getQty102() { return qty102; }
 
     /** 读取数量103（qty103）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty103() { return qty103.deepCopy(); }
+    public String getQty103() { return qty103; }
 
     /** 读取数量104（qty104）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty104() { return qty104.deepCopy(); }
+    public String getQty104() { return qty104; }
 
     /** 读取数量105（qty105）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty105() { return qty105.deepCopy(); }
+    public String getQty105() { return qty105; }
 
     /** 读取数量106（qty106）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty106() { return qty106.deepCopy(); }
+    public String getQty106() { return qty106; }
 
     /** 读取数量107（qty107）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty107() { return qty107.deepCopy(); }
+    public String getQty107() { return qty107; }
 
     /** 读取数量108（qty108）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty108() { return qty108.deepCopy(); }
+    public String getQty108() { return qty108; }
 
     /** 读取数量109（qty109）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty109() { return qty109.deepCopy(); }
+    public String getQty109() { return qty109; }
 
     /** 读取数量110（qty110）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty110() { return qty110.deepCopy(); }
+    public String getQty110() { return qty110; }
 
     /** 读取数量111（qty111）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty111() { return qty111.deepCopy(); }
+    public String getQty111() { return qty111; }
 
     /** 读取数量112（qty112）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty112() { return qty112.deepCopy(); }
+    public String getQty112() { return qty112; }
 
     /** 读取数量113（qty113）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty113() { return qty113.deepCopy(); }
+    public String getQty113() { return qty113; }
 
     /** 读取数量114（qty114）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty114() { return qty114.deepCopy(); }
+    public String getQty114() { return qty114; }
 
     /** 读取数量115（qty115）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty115() { return qty115.deepCopy(); }
+    public String getQty115() { return qty115; }
 
     /** 读取数量116（qty116）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty116() { return qty116.deepCopy(); }
+    public String getQty116() { return qty116; }
 
     /** 读取数量117（qty117）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty117() { return qty117.deepCopy(); }
+    public String getQty117() { return qty117; }
 
     /** 读取数量118（qty118）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty118() { return qty118.deepCopy(); }
+    public String getQty118() { return qty118; }
 
     /** 读取数量119（qty119）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty119() { return qty119.deepCopy(); }
+    public String getQty119() { return qty119; }
 
     /** 读取数量120（qty120）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQty120() { return qty120.deepCopy(); }
+    public String getQty120() { return qty120; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

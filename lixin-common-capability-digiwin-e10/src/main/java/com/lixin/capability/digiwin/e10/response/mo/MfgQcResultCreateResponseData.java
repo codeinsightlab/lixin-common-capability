@@ -11,16 +11,16 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MfgQcResultCreateResponseData extends E10ObservedRecord {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 入库单号；外部字段stock_in_no。 */
-    @JsonProperty("stock_in_no") private final JsonNode stockInNo;
+    @JsonProperty("stock_in_no") private final String stockInNo;
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
 
     private MfgQcResultCreateResponseData(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        stockInNo = value("stock_in_no");
+        omSiteId = text("om_site_id");
+        stockInNo = text("stock_in_no");
         seq = exchangeInteger("seq");
     }
 
@@ -29,10 +29,10 @@ public final class MfgQcResultCreateResponseData extends E10ObservedRecord {
     public static MfgQcResultCreateResponseData from(JsonNode node) { return new MfgQcResultCreateResponseData(node); }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
+    public String getStockInNo() { return stockInNo; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSeq() { return seq; }

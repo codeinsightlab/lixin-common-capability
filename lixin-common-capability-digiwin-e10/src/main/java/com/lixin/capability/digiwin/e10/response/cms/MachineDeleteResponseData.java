@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MachineDeleteResponseData extends E10ObservedRecord {
     /** 机器编号；外部字段machine_no。 */
-    @JsonProperty("machine_no") private final JsonNode machineNo;
+    @JsonProperty("machine_no") private final String machineNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
 
     private MachineDeleteResponseData(JsonNode node) {
         super(node);
-        machineNo = value("machine_no");
-        omSiteId = value("om_site_id");
+        machineNo = text("machine_no");
+        omSiteId = text("om_site_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class MachineDeleteResponseData extends E10ObservedRecord {
     public static MachineDeleteResponseData from(JsonNode node) { return new MachineDeleteResponseData(node); }
 
     /** 读取机器编号（machine_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineNo() { return machineNo.deepCopy(); }
+    public String getMachineNo() { return machineNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
 }

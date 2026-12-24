@@ -14,113 +14,113 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 报修单；外部字段repair_doc_no。 */
-    @JsonProperty("repair_doc_no") private final JsonNode repairDocNo;
+    @JsonProperty("repair_doc_no") private final String repairDocNo;
     /** 需求日期；外部字段demand_date。 */
     @JsonProperty("demand_date") private final String demandDate;
     /** 紧急；外部字段urgency。 */
     @JsonProperty("urgency") private final Boolean urgency;
     /** 审核日期；外部字段confirm_date。 */
-    @JsonProperty("confirm_date") private final JsonNode confirmDate;
+    @JsonProperty("confirm_date") private final String confirmDate;
     /** 负责人编号；外部字段responsible_person_no。 */
-    @JsonProperty("responsible_person_no") private final JsonNode responsiblePersonNo;
+    @JsonProperty("responsible_person_no") private final String responsiblePersonNo;
     /** 负责人姓名；外部字段responsible_person_name。 */
-    @JsonProperty("responsible_person_name") private final JsonNode responsiblePersonName;
+    @JsonProperty("responsible_person_name") private final String responsiblePersonName;
     /** 负责部门编号；外部字段responsible_department_no。 */
-    @JsonProperty("responsible_department_no") private final JsonNode responsibleDepartmentNo;
+    @JsonProperty("responsible_department_no") private final String responsibleDepartmentNo;
     /** 负责部门名称；外部字段responsible_department_name。 */
-    @JsonProperty("responsible_department_name") private final JsonNode responsibleDepartmentName;
+    @JsonProperty("responsible_department_name") private final String responsibleDepartmentName;
     /** 采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
+    @JsonProperty("supply_center_no") private final String supplyCenterNo;
     /** 采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
+    @JsonProperty("supply_center_name") private final String supplyCenterName;
     /** 结算公司编号；外部字段settlement_company_no。 */
-    @JsonProperty("settlement_company_no") private final JsonNode settlementCompanyNo;
+    @JsonProperty("settlement_company_no") private final String settlementCompanyNo;
     /** 结算公司名称；外部字段settlement_company_name。 */
-    @JsonProperty("settlement_company_name") private final JsonNode settlementCompanyName;
+    @JsonProperty("settlement_company_name") private final String settlementCompanyName;
     /** 设备编号；外部字段equipment_no。 */
-    @JsonProperty("equipment_no") private final JsonNode equipmentNo;
+    @JsonProperty("equipment_no") private final String equipmentNo;
     /** 设备状态编号；外部字段equipment_status_no。 */
-    @JsonProperty("equipment_status_no") private final JsonNode equipmentStatusNo;
+    @JsonProperty("equipment_status_no") private final String equipmentStatusNo;
     /** 设备状态名称；外部字段equipment_status_name。 */
-    @JsonProperty("equipment_status_name") private final JsonNode equipmentStatusName;
+    @JsonProperty("equipment_status_name") private final String equipmentStatusName;
     /** 维修状态；外部字段repair_status。 */
-    @JsonProperty("repair_status") private final JsonNode repairStatus;
+    @JsonProperty("repair_status") private final String repairStatus;
     /** 维修结果编号；外部字段repair_result_no。 */
-    @JsonProperty("repair_result_no") private final JsonNode repairResultNo;
+    @JsonProperty("repair_result_no") private final String repairResultNo;
     /** 维修结果名称；外部字段repair_result_name。 */
-    @JsonProperty("repair_result_name") private final JsonNode repairResultName;
+    @JsonProperty("repair_result_name") private final String repairResultName;
     /** 预计完成日期；外部字段plan_date_e。 */
     @JsonProperty("plan_date_e") private final String planDateE;
     /** 实际完成日期；外部字段actual_date_e。 */
     @JsonProperty("actual_date_e") private final String actualDateE;
     /** 协助处理人员；外部字段assit_process_person。 */
-    @JsonProperty("assit_process_person") private final JsonNode assitProcessPerson;
+    @JsonProperty("assit_process_person") private final String assitProcessPerson;
     /** 停机时数；外部字段shutdown_hours。 */
-    @JsonProperty("shutdown_hours") private final JsonNode shutdownHours;
+    @JsonProperty("shutdown_hours") private final String shutdownHours;
     /** 已停机；外部字段shutdown。 */
     @JsonProperty("shutdown") private final Boolean shutdown;
     /** 完成后设备状态编号；外部字段complete_equipment_status_no。 */
-    @JsonProperty("complete_equipment_status_no") private final JsonNode completeEquipmentStatusNo;
+    @JsonProperty("complete_equipment_status_no") private final String completeEquipmentStatusNo;
     /** 完成后设备状态名称；外部字段complete_equipment_status_name。 */
-    @JsonProperty("complete_equipment_status_name") private final JsonNode completeEquipmentStatusName;
+    @JsonProperty("complete_equipment_status_name") private final String completeEquipmentStatusName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 签收；外部字段sign_for。 */
-    @JsonProperty("sign_for") private final JsonNode signFor;
+    @JsonProperty("sign_for") private final String signFor;
     /** 签收人员编号；外部字段receiver_no。 */
-    @JsonProperty("receiver_no") private final JsonNode receiverNo;
+    @JsonProperty("receiver_no") private final String receiverNo;
     /** 签收人员姓名；外部字段receiver_name。 */
-    @JsonProperty("receiver_name") private final JsonNode receiverName;
+    @JsonProperty("receiver_name") private final String receiverName;
     /** 签收日期；外部字段receive_date。 */
-    @JsonProperty("receive_date") private final JsonNode receiveDate;
+    @JsonProperty("receive_date") private final String receiveDate;
     /** 签收意见；外部字段receive_opinion。 */
-    @JsonProperty("receive_opinion") private final JsonNode receiveOpinion;
+    @JsonProperty("receive_opinion") private final String receiveOpinion;
     /** 审查通过；外部字段review_pass。 */
-    @JsonProperty("review_pass") private final JsonNode reviewPass;
+    @JsonProperty("review_pass") private final String reviewPass;
     /** 审查意见；外部字段review_opinion。 */
-    @JsonProperty("review_opinion") private final JsonNode reviewOpinion;
+    @JsonProperty("review_opinion") private final String reviewOpinion;
     /** 审查人员编号；外部字段review_person_no。 */
-    @JsonProperty("review_person_no") private final JsonNode reviewPersonNo;
+    @JsonProperty("review_person_no") private final String reviewPersonNo;
     /** 审查人员姓名；外部字段review_person_name。 */
-    @JsonProperty("review_person_name") private final JsonNode reviewPersonName;
+    @JsonProperty("review_person_name") private final String reviewPersonName;
     /** 审查日期；外部字段review_date。 */
-    @JsonProperty("review_date") private final JsonNode reviewDate;
+    @JsonProperty("review_date") private final String reviewDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -136,17 +136,17 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -167,60 +167,60 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     private RepairDocReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        sourceTypeKey = value("source_type_key");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        sourceTypeKey = text("source_type_key");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         docDate = text("doc_date");
-        repairDocNo = value("repair_doc_no");
+        repairDocNo = text("repair_doc_no");
         demandDate = text("demand_date");
         urgency = exchangeBool("urgency");
-        confirmDate = value("confirm_date");
-        responsiblePersonNo = value("responsible_person_no");
-        responsiblePersonName = value("responsible_person_name");
-        responsibleDepartmentNo = value("responsible_department_no");
-        responsibleDepartmentName = value("responsible_department_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
-        settlementCompanyNo = value("settlement_company_no");
-        settlementCompanyName = value("settlement_company_name");
-        equipmentNo = value("equipment_no");
-        equipmentStatusNo = value("equipment_status_no");
-        equipmentStatusName = value("equipment_status_name");
-        repairStatus = value("repair_status");
-        repairResultNo = value("repair_result_no");
-        repairResultName = value("repair_result_name");
+        confirmDate = text("confirm_date");
+        responsiblePersonNo = text("responsible_person_no");
+        responsiblePersonName = text("responsible_person_name");
+        responsibleDepartmentNo = text("responsible_department_no");
+        responsibleDepartmentName = text("responsible_department_name");
+        supplyCenterNo = text("supply_center_no");
+        supplyCenterName = text("supply_center_name");
+        settlementCompanyNo = text("settlement_company_no");
+        settlementCompanyName = text("settlement_company_name");
+        equipmentNo = text("equipment_no");
+        equipmentStatusNo = text("equipment_status_no");
+        equipmentStatusName = text("equipment_status_name");
+        repairStatus = text("repair_status");
+        repairResultNo = text("repair_result_no");
+        repairResultName = text("repair_result_name");
         planDateE = text("plan_date_e");
         actualDateE = text("actual_date_e");
-        assitProcessPerson = value("assit_process_person");
-        shutdownHours = value("shutdown_hours");
+        assitProcessPerson = text("assit_process_person");
+        shutdownHours = text("shutdown_hours");
         shutdown = exchangeBool("shutdown");
-        completeEquipmentStatusNo = value("complete_equipment_status_no");
-        completeEquipmentStatusName = value("complete_equipment_status_name");
-        remark = value("remark");
-        signFor = value("sign_for");
-        receiverNo = value("receiver_no");
-        receiverName = value("receiver_name");
-        receiveDate = value("receive_date");
-        receiveOpinion = value("receive_opinion");
-        reviewPass = value("review_pass");
-        reviewOpinion = value("review_opinion");
-        reviewPersonNo = value("review_person_no");
-        reviewPersonName = value("review_person_name");
-        reviewDate = value("review_date");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        completeEquipmentStatusNo = text("complete_equipment_status_no");
+        completeEquipmentStatusName = text("complete_equipment_status_name");
+        remark = text("remark");
+        signFor = text("sign_for");
+        receiverNo = text("receiver_no");
+        receiverName = text("receiver_name");
+        receiveDate = text("receive_date");
+        receiveOpinion = text("receive_opinion");
+        reviewPass = text("review_pass");
+        reviewOpinion = text("review_opinion");
+        reviewPersonNo = text("review_person_no");
+        reviewPersonName = text("review_person_name");
+        reviewDate = text("review_date");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -228,12 +228,12 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         repairSuggest = records("repair_suggest", RepairDocReadResponseDataRepairDocAdvice::from);
@@ -252,25 +252,25 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     public String getDocNo() { return docNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
 
     /** 读取报修单（repair_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairDocNo() { return repairDocNo.deepCopy(); }
+    public String getRepairDocNo() { return repairDocNo; }
 
     /** 读取需求日期（demand_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDemandDate() { return demandDate; }
@@ -279,49 +279,49 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     public Boolean getUrgency() { return urgency; }
 
     /** 读取审核日期（confirm_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConfirmDate() { return confirmDate.deepCopy(); }
+    public String getConfirmDate() { return confirmDate; }
 
     /** 读取负责人编号（responsible_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsiblePersonNo() { return responsiblePersonNo.deepCopy(); }
+    public String getResponsiblePersonNo() { return responsiblePersonNo; }
 
     /** 读取负责人姓名（responsible_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsiblePersonName() { return responsiblePersonName.deepCopy(); }
+    public String getResponsiblePersonName() { return responsiblePersonName; }
 
     /** 读取负责部门编号（responsible_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibleDepartmentNo() { return responsibleDepartmentNo.deepCopy(); }
+    public String getResponsibleDepartmentNo() { return responsibleDepartmentNo; }
 
     /** 读取负责部门名称（responsible_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibleDepartmentName() { return responsibleDepartmentName.deepCopy(); }
+    public String getResponsibleDepartmentName() { return responsibleDepartmentName; }
 
     /** 读取采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
+    public String getSupplyCenterNo() { return supplyCenterNo; }
 
     /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
+    public String getSupplyCenterName() { return supplyCenterName; }
 
     /** 读取结算公司编号（settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyNo() { return settlementCompanyNo.deepCopy(); }
+    public String getSettlementCompanyNo() { return settlementCompanyNo; }
 
     /** 读取结算公司名称（settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyName() { return settlementCompanyName.deepCopy(); }
+    public String getSettlementCompanyName() { return settlementCompanyName; }
 
     /** 读取设备编号（equipment_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentNo() { return equipmentNo.deepCopy(); }
+    public String getEquipmentNo() { return equipmentNo; }
 
     /** 读取设备状态编号（equipment_status_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentStatusNo() { return equipmentStatusNo.deepCopy(); }
+    public String getEquipmentStatusNo() { return equipmentStatusNo; }
 
     /** 读取设备状态名称（equipment_status_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentStatusName() { return equipmentStatusName.deepCopy(); }
+    public String getEquipmentStatusName() { return equipmentStatusName; }
 
     /** 读取维修状态（repair_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairStatus() { return repairStatus.deepCopy(); }
+    public String getRepairStatus() { return repairStatus; }
 
     /** 读取维修结果编号（repair_result_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairResultNo() { return repairResultNo.deepCopy(); }
+    public String getRepairResultNo() { return repairResultNo; }
 
     /** 读取维修结果名称（repair_result_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRepairResultName() { return repairResultName.deepCopy(); }
+    public String getRepairResultName() { return repairResultName; }
 
     /** 读取预计完成日期（plan_date_e）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanDateE() { return planDateE; }
@@ -330,88 +330,88 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     public String getActualDateE() { return actualDateE; }
 
     /** 读取协助处理人员（assit_process_person）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssitProcessPerson() { return assitProcessPerson.deepCopy(); }
+    public String getAssitProcessPerson() { return assitProcessPerson; }
 
     /** 读取停机时数（shutdown_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShutdownHours() { return shutdownHours.deepCopy(); }
+    public String getShutdownHours() { return shutdownHours; }
 
     /** 读取已停机（shutdown）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getShutdown() { return shutdown; }
 
     /** 读取完成后设备状态编号（complete_equipment_status_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompleteEquipmentStatusNo() { return completeEquipmentStatusNo.deepCopy(); }
+    public String getCompleteEquipmentStatusNo() { return completeEquipmentStatusNo; }
 
     /** 读取完成后设备状态名称（complete_equipment_status_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompleteEquipmentStatusName() { return completeEquipmentStatusName.deepCopy(); }
+    public String getCompleteEquipmentStatusName() { return completeEquipmentStatusName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取签收（sign_for）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSignFor() { return signFor.deepCopy(); }
+    public String getSignFor() { return signFor; }
 
     /** 读取签收人员编号（receiver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiverNo() { return receiverNo.deepCopy(); }
+    public String getReceiverNo() { return receiverNo; }
 
     /** 读取签收人员姓名（receiver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiverName() { return receiverName.deepCopy(); }
+    public String getReceiverName() { return receiverName; }
 
     /** 读取签收日期（receive_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiveDate() { return receiveDate.deepCopy(); }
+    public String getReceiveDate() { return receiveDate; }
 
     /** 读取签收意见（receive_opinion）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceiveOpinion() { return receiveOpinion.deepCopy(); }
+    public String getReceiveOpinion() { return receiveOpinion; }
 
     /** 读取审查通过（review_pass）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewPass() { return reviewPass.deepCopy(); }
+    public String getReviewPass() { return reviewPass; }
 
     /** 读取审查意见（review_opinion）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewOpinion() { return reviewOpinion.deepCopy(); }
+    public String getReviewOpinion() { return reviewOpinion; }
 
     /** 读取审查人员编号（review_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewPersonNo() { return reviewPersonNo.deepCopy(); }
+    public String getReviewPersonNo() { return reviewPersonNo; }
 
     /** 读取审查人员姓名（review_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewPersonName() { return reviewPersonName.deepCopy(); }
+    public String getReviewPersonName() { return reviewPersonName; }
 
     /** 读取审查日期（review_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewDate() { return reviewDate.deepCopy(); }
+    public String getReviewDate() { return reviewDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -435,22 +435,22 @@ public final class RepairDocReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

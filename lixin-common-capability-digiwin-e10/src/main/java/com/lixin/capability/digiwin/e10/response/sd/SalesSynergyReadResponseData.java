@@ -12,29 +12,29 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     /** 销售域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 协同关系编号；外部字段synergy_relation_no。 */
-    @JsonProperty("synergy_relation_no") private final JsonNode synergyRelationNo;
+    @JsonProperty("synergy_relation_no") private final String synergyRelationNo;
     /** 协同关系名称；外部字段synergy_relation_name。 */
-    @JsonProperty("synergy_relation_name") private final JsonNode synergyRelationName;
+    @JsonProperty("synergy_relation_name") private final String synergyRelationName;
     /** 主要协同关系；外部字段main_synergy_relation。 */
     @JsonProperty("main_synergy_relation") private final Boolean mainSynergyRelation;
     /** 结算公司编号；外部字段settlement_company_no。 */
-    @JsonProperty("settlement_company_no") private final JsonNode settlementCompanyNo;
+    @JsonProperty("settlement_company_no") private final String settlementCompanyNo;
     /** 结算公司全称；外部字段settlement_company_full_name。 */
-    @JsonProperty("settlement_company_full_name") private final JsonNode settlementCompanyFullName;
+    @JsonProperty("settlement_company_full_name") private final String settlementCompanyFullName;
     /** 结算公司简称；外部字段settlement_company_name。 */
-    @JsonProperty("settlement_company_name") private final JsonNode settlementCompanyName;
+    @JsonProperty("settlement_company_name") private final String settlementCompanyName;
     /** 发货工厂/储运编号；外部字段delivery_plant_no。 */
-    @JsonProperty("delivery_plant_no") private final JsonNode deliveryPlantNo;
+    @JsonProperty("delivery_plant_no") private final String deliveryPlantNo;
     /** 发货工厂/储运名称；外部字段delivery_plant_name。 */
-    @JsonProperty("delivery_plant_name") private final JsonNode deliveryPlantName;
+    @JsonProperty("delivery_plant_name") private final String deliveryPlantName;
     /** 发货公司编号；外部字段delivery_company_no。 */
-    @JsonProperty("delivery_company_no") private final JsonNode deliveryCompanyNo;
+    @JsonProperty("delivery_company_no") private final String deliveryCompanyNo;
     /** 发货公司名称；外部字段delivery_company_name。 */
-    @JsonProperty("delivery_company_name") private final JsonNode deliveryCompanyName;
+    @JsonProperty("delivery_company_name") private final String deliveryCompanyName;
     /** 整单协同；外部字段whole_synergy。 */
     @JsonProperty("whole_synergy") private final Boolean wholeSynergy;
     /** 结算路径类型；外部字段settlement_path_type。 */
@@ -44,45 +44,45 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     /** 结算公司对外独立立账；外部字段independent_settlement。 */
     @JsonProperty("independent_settlement") private final Boolean independentSettlement;
     /** 结算公司应收单类型编号；外部字段receivable_doc_no。 */
-    @JsonProperty("receivable_doc_no") private final JsonNode receivableDocNo;
+    @JsonProperty("receivable_doc_no") private final String receivableDocNo;
     /** 结算公司应收单类型名称；外部字段receivable_doc_name。 */
-    @JsonProperty("receivable_doc_name") private final JsonNode receivableDocName;
+    @JsonProperty("receivable_doc_name") private final String receivableDocName;
     /** 抛转方向；外部字段generate_dire。 */
-    @JsonProperty("generate_dire") private final JsonNode generateDire;
+    @JsonProperty("generate_dire") private final String generateDire;
     /** 自动抛转；外部字段generate_auto。 */
     @JsonProperty("generate_auto") private final Boolean generateAuto;
     /** 对外销货单编号；外部字段out_sales_delivery_no。 */
-    @JsonProperty("out_sales_delivery_no") private final JsonNode outSalesDeliveryNo;
+    @JsonProperty("out_sales_delivery_no") private final String outSalesDeliveryNo;
     /** 对外销货单名称；外部字段out_sales_delivery_name。 */
-    @JsonProperty("out_sales_delivery_name") private final JsonNode outSalesDeliveryName;
+    @JsonProperty("out_sales_delivery_name") private final String outSalesDeliveryName;
     /** 对外销退单编号；外部字段out_shipping_return_no。 */
-    @JsonProperty("out_shipping_return_no") private final JsonNode outShippingReturnNo;
+    @JsonProperty("out_shipping_return_no") private final String outShippingReturnNo;
     /** 对外销退单名称；外部字段out_shipping_return_name。 */
-    @JsonProperty("out_shipping_return_name") private final JsonNode outShippingReturnName;
+    @JsonProperty("out_shipping_return_name") private final String outShippingReturnName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
     @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
     @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
     @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
     @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
@@ -92,42 +92,42 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
 
     private SalesSynergyReadResponseData(JsonNode node) {
         super(node);
-        omRegionId = value("om_region_id");
-        salesCenterName = value("sales_center_name");
-        synergyRelationNo = value("synergy_relation_no");
-        synergyRelationName = value("synergy_relation_name");
+        omRegionId = text("om_region_id");
+        salesCenterName = text("sales_center_name");
+        synergyRelationNo = text("synergy_relation_no");
+        synergyRelationName = text("synergy_relation_name");
         mainSynergyRelation = exchangeBool("main_synergy_relation");
-        settlementCompanyNo = value("settlement_company_no");
-        settlementCompanyFullName = value("settlement_company_full_name");
-        settlementCompanyName = value("settlement_company_name");
-        deliveryPlantNo = value("delivery_plant_no");
-        deliveryPlantName = value("delivery_plant_name");
-        deliveryCompanyNo = value("delivery_company_no");
-        deliveryCompanyName = value("delivery_company_name");
+        settlementCompanyNo = text("settlement_company_no");
+        settlementCompanyFullName = text("settlement_company_full_name");
+        settlementCompanyName = text("settlement_company_name");
+        deliveryPlantNo = text("delivery_plant_no");
+        deliveryPlantName = text("delivery_plant_name");
+        deliveryCompanyNo = text("delivery_company_no");
+        deliveryCompanyName = text("delivery_company_name");
         wholeSynergy = exchangeBool("whole_synergy");
         settlementPathType = exchangeInteger("settlement_path_type");
         settlementSource = exchangeInteger("settlement_source");
         independentSettlement = exchangeBool("independent_settlement");
-        receivableDocNo = value("receivable_doc_no");
-        receivableDocName = value("receivable_doc_name");
-        generateDire = value("generate_dire");
+        receivableDocNo = text("receivable_doc_no");
+        receivableDocName = text("receivable_doc_name");
+        generateDire = text("generate_dire");
         generateAuto = exchangeBool("generate_auto");
-        outSalesDeliveryNo = value("out_sales_delivery_no");
-        outSalesDeliveryName = value("out_sales_delivery_name");
-        outShippingReturnNo = value("out_shipping_return_no");
-        outShippingReturnName = value("out_shipping_return_name");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
+        outSalesDeliveryNo = text("out_sales_delivery_no");
+        outSalesDeliveryName = text("out_sales_delivery_name");
+        outShippingReturnNo = text("out_shipping_return_no");
+        outShippingReturnName = text("out_shipping_return_name");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
         approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
+        createUserNo = text("create_user_no");
         createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
+        lastModifyUserNo = text("last_modify_user_no");
         lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
+        modifyUserNo = text("modify_user_no");
         modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         salesSynergyFiDetails = records("sales_synergy_fi_details", SalesSynergyReadResponseDataSalesSynergyFiD::from);
@@ -138,40 +138,40 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     public static SalesSynergyReadResponseData from(JsonNode node) { return new SalesSynergyReadResponseData(node); }
 
     /** 读取销售域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取协同关系编号（synergy_relation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyRelationNo() { return synergyRelationNo.deepCopy(); }
+    public String getSynergyRelationNo() { return synergyRelationNo; }
 
     /** 读取协同关系名称（synergy_relation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyRelationName() { return synergyRelationName.deepCopy(); }
+    public String getSynergyRelationName() { return synergyRelationName; }
 
     /** 读取主要协同关系（main_synergy_relation）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getMainSynergyRelation() { return mainSynergyRelation; }
 
     /** 读取结算公司编号（settlement_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyNo() { return settlementCompanyNo.deepCopy(); }
+    public String getSettlementCompanyNo() { return settlementCompanyNo; }
 
     /** 读取结算公司全称（settlement_company_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyFullName() { return settlementCompanyFullName.deepCopy(); }
+    public String getSettlementCompanyFullName() { return settlementCompanyFullName; }
 
     /** 读取结算公司简称（settlement_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCompanyName() { return settlementCompanyName.deepCopy(); }
+    public String getSettlementCompanyName() { return settlementCompanyName; }
 
     /** 读取发货工厂/储运编号（delivery_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlantNo() { return deliveryPlantNo.deepCopy(); }
+    public String getDeliveryPlantNo() { return deliveryPlantNo; }
 
     /** 读取发货工厂/储运名称（delivery_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlantName() { return deliveryPlantName.deepCopy(); }
+    public String getDeliveryPlantName() { return deliveryPlantName; }
 
     /** 读取发货公司编号（delivery_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCompanyNo() { return deliveryCompanyNo.deepCopy(); }
+    public String getDeliveryCompanyNo() { return deliveryCompanyNo; }
 
     /** 读取发货公司名称（delivery_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryCompanyName() { return deliveryCompanyName.deepCopy(); }
+    public String getDeliveryCompanyName() { return deliveryCompanyName; }
 
     /** 读取整单协同（whole_synergy）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getWholeSynergy() { return wholeSynergy; }
@@ -186,37 +186,37 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     public Boolean getIndependentSettlement() { return independentSettlement; }
 
     /** 读取结算公司应收单类型编号（receivable_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableDocNo() { return receivableDocNo.deepCopy(); }
+    public String getReceivableDocNo() { return receivableDocNo; }
 
     /** 读取结算公司应收单类型名称（receivable_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableDocName() { return receivableDocName.deepCopy(); }
+    public String getReceivableDocName() { return receivableDocName; }
 
     /** 读取抛转方向（generate_dire）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGenerateDire() { return generateDire.deepCopy(); }
+    public String getGenerateDire() { return generateDire; }
 
     /** 读取自动抛转（generate_auto）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateAuto() { return generateAuto; }
 
     /** 读取对外销货单编号（out_sales_delivery_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutSalesDeliveryNo() { return outSalesDeliveryNo.deepCopy(); }
+    public String getOutSalesDeliveryNo() { return outSalesDeliveryNo; }
 
     /** 读取对外销货单名称（out_sales_delivery_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutSalesDeliveryName() { return outSalesDeliveryName.deepCopy(); }
+    public String getOutSalesDeliveryName() { return outSalesDeliveryName; }
 
     /** 读取对外销退单编号（out_shipping_return_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutShippingReturnNo() { return outShippingReturnNo.deepCopy(); }
+    public String getOutShippingReturnNo() { return outShippingReturnNo; }
 
     /** 读取对外销退单名称（out_shipping_return_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutShippingReturnName() { return outShippingReturnName.deepCopy(); }
+    public String getOutShippingReturnName() { return outShippingReturnName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
     public String getApproverName() { return approverName; }
@@ -225,7 +225,7 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateUserName() { return createUserName; }
@@ -234,7 +234,7 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyUserName() { return lastModifyUserName; }
@@ -243,7 +243,7 @@ public final class SalesSynergyReadResponseData extends E10ObservedRecord {
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyUserName() { return modifyUserName; }

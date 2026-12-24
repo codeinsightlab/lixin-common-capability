@@ -32,9 +32,9 @@ public final class MoReadResponseDataMoDemand extends E10ObservedRecord {
     /** 需求配送清单序号；外部字段demand_distribution_list_seq。 */
     @JsonProperty("demand_distribution_list_seq") private final BigInteger demandDistributionListSeq;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 客户名称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
 
     private MoReadResponseDataMoDemand(JsonNode node) {
         super(node);
@@ -48,8 +48,8 @@ public final class MoReadResponseDataMoDemand extends E10ObservedRecord {
         demandSeq = exchangeInteger("demand_seq");
         demandSubSeq = exchangeInteger("demand_sub_seq");
         demandDistributionListSeq = exchangeInteger("demand_distribution_list_seq");
-        customerNo = value("customer_no");
-        customerName = value("customer_name");
+        customerNo = text("customer_no");
+        customerName = text("customer_name");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -87,9 +87,9 @@ public final class MoReadResponseDataMoDemand extends E10ObservedRecord {
     public BigInteger getDemandDistributionListSeq() { return demandDistributionListSeq; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取客户名称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
 }

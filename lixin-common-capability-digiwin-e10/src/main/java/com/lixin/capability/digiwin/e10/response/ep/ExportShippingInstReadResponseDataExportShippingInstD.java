@@ -14,17 +14,17 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 出货通知单；外部字段sales_delivery_no。 */
-    @JsonProperty("sales_delivery_no") private final JsonNode salesDeliveryNo;
+    @JsonProperty("sales_delivery_no") private final String salesDeliveryNo;
     /** INVOCIE单号；外部字段invoice_no。 */
-    @JsonProperty("invoice_no") private final JsonNode invoiceNo;
+    @JsonProperty("invoice_no") private final String invoiceNo;
     /** 税务发票号码；外部字段tax_invoice_no。 */
-    @JsonProperty("tax_invoice_no") private final JsonNode taxInvoiceNo;
+    @JsonProperty("tax_invoice_no") private final String taxInvoiceNo;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 客户简称；外部字段customer_shortname。 */
-    @JsonProperty("customer_shortname") private final JsonNode customerShortname;
+    @JsonProperty("customer_shortname") private final String customerShortname;
     /** 客户全称；外部字段customer_full_name。 */
-    @JsonProperty("customer_full_name") private final JsonNode customerFullName;
+    @JsonProperty("customer_full_name") private final String customerFullName;
     /** 重量；外部字段weight。 */
     @JsonProperty("weight") private final BigDecimal weight;
     /** 材积；外部字段volume。 */
@@ -32,9 +32,9 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     /** 件数；外部字段number_of_pieces。 */
     @JsonProperty("number_of_pieces") private final BigInteger numberOfPieces;
     /** 注记号；外部字段remark_no。 */
-    @JsonProperty("remark_no") private final JsonNode remarkNo;
+    @JsonProperty("remark_no") private final String remarkNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -48,17 +48,17 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -67,29 +67,29 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     private ExportShippingInstReadResponseDataExportShippingInstD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        salesDeliveryNo = value("sales_delivery_no");
-        invoiceNo = value("invoice_no");
-        taxInvoiceNo = value("tax_invoice_no");
-        customerNo = value("customer_no");
-        customerShortname = value("customer_shortname");
-        customerFullName = value("customer_full_name");
+        salesDeliveryNo = text("sales_delivery_no");
+        invoiceNo = text("invoice_no");
+        taxInvoiceNo = text("tax_invoice_no");
+        customerNo = text("customer_no");
+        customerShortname = text("customer_shortname");
+        customerFullName = text("customer_full_name");
         weight = exchangeDecimal("weight");
         volume = exchangeDecimal("volume");
         numberOfPieces = exchangeInteger("number_of_pieces");
-        remarkNo = value("remark_no");
-        remark = value("remark");
+        remarkNo = text("remark_no");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -102,22 +102,22 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     public BigInteger getSeq() { return seq; }
 
     /** 读取出货通知单（sales_delivery_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesDeliveryNo() { return salesDeliveryNo.deepCopy(); }
+    public String getSalesDeliveryNo() { return salesDeliveryNo; }
 
     /** 读取INVOCIE单号（invoice_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceNo() { return invoiceNo.deepCopy(); }
+    public String getInvoiceNo() { return invoiceNo; }
 
     /** 读取税务发票号码（tax_invoice_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceNo() { return taxInvoiceNo.deepCopy(); }
+    public String getTaxInvoiceNo() { return taxInvoiceNo; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取客户简称（customer_shortname）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerShortname() { return customerShortname.deepCopy(); }
+    public String getCustomerShortname() { return customerShortname; }
 
     /** 读取客户全称（customer_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerFullName() { return customerFullName.deepCopy(); }
+    public String getCustomerFullName() { return customerFullName; }
 
     /** 读取重量（weight）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getWeight() { return weight; }
@@ -129,10 +129,10 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     public BigInteger getNumberOfPieces() { return numberOfPieces; }
 
     /** 读取注记号（remark_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemarkNo() { return remarkNo.deepCopy(); }
+    public String getRemarkNo() { return remarkNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -153,22 +153,22 @@ public final class ExportShippingInstReadResponseDataExportShippingInstD extends
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

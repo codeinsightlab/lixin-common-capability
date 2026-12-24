@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,46 +12,46 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoChangeCreateRequest {
     /** 付款条件；外部字段payment_condition。 */
-    @JsonProperty("payment_condition") private JsonNode paymentCondition;
+    @JsonProperty("payment_condition") private String paymentCondition;
     /** 读取付款条件（payment_condition）；null表示未提供。 */
-    public JsonNode getPaymentCondition() { return paymentCondition == null ? null : paymentCondition.deepCopy(); }
+    public String getPaymentCondition() { return paymentCondition; }
     /** 设置付款条件（payment_condition）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentCondition(JsonNode value) { paymentCondition = value == null ? null : value.deepCopy(); }
+    public void setPaymentCondition(String value) { paymentCondition = value; }
 
     /** 发票种类；外部字段invoice_type。 */
-    @JsonProperty("invoice_type") private JsonNode invoiceType;
+    @JsonProperty("invoice_type") private String invoiceType;
     /** 读取发票种类（invoice_type）；null表示未提供。 */
-    public JsonNode getInvoiceType() { return invoiceType == null ? null : invoiceType.deepCopy(); }
+    public String getInvoiceType() { return invoiceType; }
     /** 设置发票种类（invoice_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setInvoiceType(JsonNode value) { invoiceType = value == null ? null : value.deepCopy(); }
+    public void setInvoiceType(String value) { invoiceType = value; }
 
     /** 整张结束；外部字段full_close。 */
-    @JsonProperty("full_close") private JsonNode fullClose;
+    @JsonProperty("full_close") private String fullClose;
     /** 读取整张结束（full_close）；null表示未提供。 */
-    public JsonNode getFullClose() { return fullClose == null ? null : fullClose.deepCopy(); }
+    public String getFullClose() { return fullClose; }
     /** 设置整张结束（full_close）；不做未获证实的类型转换或默认值填充。 */
-    public void setFullClose(JsonNode value) { fullClose = value == null ? null : value.deepCopy(); }
+    public void setFullClose(String value) { fullClose = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 变更原因；外部字段change_reason。 */
-    @JsonProperty("change_reason") private JsonNode changeReason;
+    @JsonProperty("change_reason") private String changeReason;
     /** 读取变更原因（change_reason）；null表示未提供。 */
-    public JsonNode getChangeReason() { return changeReason == null ? null : changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
     /** 设置变更原因（change_reason）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeReason(JsonNode value) { changeReason = value == null ? null : value.deepCopy(); }
+    public void setChangeReason(String value) { changeReason = value; }
 
     /** 采购员编号；外部字段purchaser_no。 */
-    @JsonProperty("purchaser_no") private JsonNode purchaserNo;
+    @JsonProperty("purchaser_no") private String purchaserNo;
     /** 读取采购员编号（purchaser_no）；null表示未提供。 */
-    public JsonNode getPurchaserNo() { return purchaserNo == null ? null : purchaserNo.deepCopy(); }
+    public String getPurchaserNo() { return purchaserNo; }
     /** 设置采购员编号（purchaser_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPurchaserNo(JsonNode value) { purchaserNo = value == null ? null : value.deepCopy(); }
+    public void setPurchaserNo(String value) { purchaserNo = value; }
 
     /** 采购订单变更单单身；外部字段po_change_detail。 */
     @JsonProperty("po_change_detail") private List<PoChangeCreateDetail> poChangeDetail;

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_SD_SALES_ORDER_DOC Create_0001 request path=SALES_ORDER_DOC_D.SALES_ORDER_DOC_SD；只收录已定义字段，字段白名单不是必填规则。 */
@@ -18,11 +17,11 @@ public final class SalesOrderDocCreateRequestSalesOrderDocDSalesOrderDocSd {
     public void setBusinessQty(BigDecimal value) { businessQty = value; }
 
     /** 供货方编号；外部字段delivery_partner_no。 */
-    @JsonProperty("delivery_partner_no") private JsonNode deliveryPartnerNo;
+    @JsonProperty("delivery_partner_no") private String deliveryPartnerNo;
     /** 读取供货方编号（delivery_partner_no）；null表示未提供。 */
-    public JsonNode getDeliveryPartnerNo() { return deliveryPartnerNo == null ? null : deliveryPartnerNo.deepCopy(); }
+    public String getDeliveryPartnerNo() { return deliveryPartnerNo; }
     /** 设置供货方编号（delivery_partner_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDeliveryPartnerNo(JsonNode value) { deliveryPartnerNo = value == null ? null : value.deepCopy(); }
+    public void setDeliveryPartnerNo(String value) { deliveryPartnerNo = value; }
 
     /** 预交货日；外部字段plan_delivery_date。 */
     @JsonProperty("plan_delivery_date") private String planDeliveryDate;
@@ -39,38 +38,38 @@ public final class SalesOrderDocCreateRequestSalesOrderDocDSalesOrderDocSd {
     public void setPlanShippingDate(String value) { planShippingDate = value; }
 
     /** 独立需求；外部字段is_independent_demand。 */
-    @JsonProperty("is_independent_demand") private JsonNode isIndependentDemand;
+    @JsonProperty("is_independent_demand") private String isIndependentDemand;
     /** 读取独立需求（is_independent_demand）；null表示未提供。 */
-    public JsonNode getIsIndependentDemand() { return isIndependentDemand == null ? null : isIndependentDemand.deepCopy(); }
+    public String getIsIndependentDemand() { return isIndependentDemand; }
     /** 设置独立需求（is_independent_demand）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsIndependentDemand(JsonNode value) { isIndependentDemand = value == null ? null : value.deepCopy(); }
+    public void setIsIndependentDemand(String value) { isIndependentDemand = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 销售协同关系编号；外部字段sales_teamwork_source_no。 */
-    @JsonProperty("sales_teamwork_source_no") private JsonNode salesTeamworkSourceNo;
+    @JsonProperty("sales_teamwork_source_no") private String salesTeamworkSourceNo;
     /** 读取销售协同关系编号（sales_teamwork_source_no）；null表示未提供。 */
-    public JsonNode getSalesTeamworkSourceNo() { return salesTeamworkSourceNo == null ? null : salesTeamworkSourceNo.deepCopy(); }
+    public String getSalesTeamworkSourceNo() { return salesTeamworkSourceNo; }
     /** 设置销售协同关系编号（sales_teamwork_source_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSalesTeamworkSourceNo(JsonNode value) { salesTeamworkSourceNo = value == null ? null : value.deepCopy(); }
+    public void setSalesTeamworkSourceNo(String value) { salesTeamworkSourceNo = value; }
 
     /** 供货类型；外部字段supply_type。 */
-    @JsonProperty("supply_type") private JsonNode supplyType;
+    @JsonProperty("supply_type") private String supplyType;
     /** 读取供货类型（supply_type）；null表示未提供。 */
-    public JsonNode getSupplyType() { return supplyType == null ? null : supplyType.deepCopy(); }
+    public String getSupplyType() { return supplyType; }
     /** 设置供货类型（supply_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplyType(JsonNode value) { supplyType = value == null ? null : value.deepCopy(); }
+    public void setSupplyType(String value) { supplyType = value; }
 
     /** 发货仓库编号；外部字段issue_warehouse_no。 */
-    @JsonProperty("issue_warehouse_no") private JsonNode issueWarehouseNo;
+    @JsonProperty("issue_warehouse_no") private String issueWarehouseNo;
     /** 读取发货仓库编号（issue_warehouse_no）；null表示未提供。 */
-    public JsonNode getIssueWarehouseNo() { return issueWarehouseNo == null ? null : issueWarehouseNo.deepCopy(); }
+    public String getIssueWarehouseNo() { return issueWarehouseNo; }
     /** 设置发货仓库编号（issue_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setIssueWarehouseNo(JsonNode value) { issueWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setIssueWarehouseNo(String value) { issueWarehouseNo = value; }
 
 }

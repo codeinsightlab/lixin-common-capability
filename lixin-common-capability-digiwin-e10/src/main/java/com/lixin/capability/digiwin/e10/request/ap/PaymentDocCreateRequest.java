@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.ap;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,11 +13,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PaymentDocCreateRequest {
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -35,18 +34,18 @@ public final class PaymentDocCreateRequest {
     public void setBookkeepingDate(String value) { bookkeepingDate = value; }
 
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private JsonNode supplierNo;
+    @JsonProperty("supplier_no") private String supplierNo;
     /** 读取供应商编号（supplier_no）；null表示未提供。 */
-    public JsonNode getSupplierNo() { return supplierNo == null ? null : supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
     /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierNo(JsonNode value) { supplierNo = value == null ? null : value.deepCopy(); }
+    public void setSupplierNo(String value) { supplierNo = value; }
 
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private BigDecimal exchangeRate;
@@ -56,25 +55,25 @@ public final class PaymentDocCreateRequest {
     public void setExchangeRate(BigDecimal value) { exchangeRate = value; }
 
     /** 财务损失(原币)；外部字段financial_loss_trans_curr_amount。 */
-    @JsonProperty("financial_loss_trans_curr_amount") private JsonNode financialLossTransCurrAmount;
+    @JsonProperty("financial_loss_trans_curr_amount") private String financialLossTransCurrAmount;
     /** 读取财务损失(原币)（financial_loss_trans_curr_amount）；null表示未提供。 */
-    public JsonNode getFinancialLossTransCurrAmount() { return financialLossTransCurrAmount == null ? null : financialLossTransCurrAmount.deepCopy(); }
+    public String getFinancialLossTransCurrAmount() { return financialLossTransCurrAmount; }
     /** 设置财务损失(原币)（financial_loss_trans_curr_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setFinancialLossTransCurrAmount(JsonNode value) { financialLossTransCurrAmount = value == null ? null : value.deepCopy(); }
+    public void setFinancialLossTransCurrAmount(String value) { financialLossTransCurrAmount = value; }
 
     /** 财务损失备注；外部字段financial_loss_ramark。 */
-    @JsonProperty("financial_loss_ramark") private JsonNode financialLossRamark;
+    @JsonProperty("financial_loss_ramark") private String financialLossRamark;
     /** 读取财务损失备注（financial_loss_ramark）；null表示未提供。 */
-    public JsonNode getFinancialLossRamark() { return financialLossRamark == null ? null : financialLossRamark.deepCopy(); }
+    public String getFinancialLossRamark() { return financialLossRamark; }
     /** 设置财务损失备注（financial_loss_ramark）；不做未获证实的类型转换或默认值填充。 */
-    public void setFinancialLossRamark(JsonNode value) { financialLossRamark = value == null ? null : value.deepCopy(); }
+    public void setFinancialLossRamark(String value) { financialLossRamark = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 付款单单身；外部字段payment_doc_detail。 */
     @JsonProperty("payment_doc_detail") private List<PaymentDocCreateDetail> paymentDocDetail;

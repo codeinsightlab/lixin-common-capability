@@ -14,9 +14,9 @@ public final class MoReadResponseDataMoD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 材料品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 材料规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 取替代方式；外部字段replaced_mode。 */
     @JsonProperty("replaced_mode") private final String replacedMode;
     /** 预计用量；外部字段plan_qty。 */
@@ -48,49 +48,49 @@ public final class MoReadResponseDataMoD extends E10ObservedRecord {
     /** 材料品号；外部字段item_no。 */
     @JsonProperty("item_no") private final String itemNo;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 工艺编号；外部字段operation_no。 */
     @JsonProperty("operation_no") private final String operationNo;
     /** 工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
+    @JsonProperty("operation_name") private final String operationName;
     /** 仓库编号；外部字段warehouse_no。 */
     @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
+    @JsonProperty("warehouse_name") private final String warehouseName;
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位说明；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 批号；外部字段lot_no。 */
     @JsonProperty("lot_no") private final String lotNo;
     /** 批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
+    @JsonProperty("lot_description") private final String lotDescription;
     /** 被取替代数量；外部字段replaced_qty。 */
     @JsonProperty("replaced_qty") private final BigDecimal replacedQty;
     /** 上阶主件品号；外部字段upper_level_item_no。 */
     @JsonProperty("upper_level_item_no") private final String upperLevelItemNo;
     /** 上阶主件品名；外部字段upper_level_item_name。 */
-    @JsonProperty("upper_level_item_name") private final JsonNode upperLevelItemName;
+    @JsonProperty("upper_level_item_name") private final String upperLevelItemName;
     /** 上阶主件规格；外部字段upper_level_item_spec。 */
-    @JsonProperty("upper_level_item_spec") private final JsonNode upperLevelItemSpec;
+    @JsonProperty("upper_level_item_spec") private final String upperLevelItemSpec;
     /** 上阶主件特征码；外部字段upper_level_item_feature_no。 */
     @JsonProperty("upper_level_item_feature_no") private final String upperLevelItemFeatureNo;
     /** 上阶主件特征码规格；外部字段upper_level_item_feature_spec。 */
-    @JsonProperty("upper_level_item_feature_spec") private final JsonNode upperLevelItemFeatureSpec;
+    @JsonProperty("upper_level_item_feature_spec") private final String upperLevelItemFeatureSpec;
     /** 工序；外部字段subop_no。 */
     @JsonProperty("subop_no") private final String subopNo;
 
     private MoReadResponseDataMoD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
         replacedMode = text("replaced_mode");
         planQty = exchangeDecimal("plan_qty");
         requiredQty = exchangeDecimal("required_qty");
@@ -106,24 +106,24 @@ public final class MoReadResponseDataMoD extends E10ObservedRecord {
         applicationSecondQty = exchangeDecimal("application_second_qty");
         leastRequiredQty = exchangeDecimal("least_required_qty");
         itemNo = text("item_no");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
         operationNo = text("operation_no");
-        operationName = value("operation_name");
+        operationName = text("operation_name");
         warehouseNo = text("warehouse_no");
-        warehouseName = value("warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
+        warehouseName = text("warehouse_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
         lotNo = text("lot_no");
-        lotDescription = value("lot_description");
+        lotDescription = text("lot_description");
         replacedQty = exchangeDecimal("replaced_qty");
         upperLevelItemNo = text("upper_level_item_no");
-        upperLevelItemName = value("upper_level_item_name");
-        upperLevelItemSpec = value("upper_level_item_spec");
+        upperLevelItemName = text("upper_level_item_name");
+        upperLevelItemSpec = text("upper_level_item_spec");
         upperLevelItemFeatureNo = text("upper_level_item_feature_no");
-        upperLevelItemFeatureSpec = value("upper_level_item_feature_spec");
+        upperLevelItemFeatureSpec = text("upper_level_item_feature_spec");
         subopNo = text("subop_no");
     }
 
@@ -135,10 +135,10 @@ public final class MoReadResponseDataMoD extends E10ObservedRecord {
     public BigInteger getSeq() { return seq; }
 
     /** 读取材料品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取材料规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取取替代方式（replaced_mode）；缺失/null和未知字段可由getSource区分。 */
     public String getReplacedMode() { return replacedMode; }
@@ -186,40 +186,40 @@ public final class MoReadResponseDataMoD extends E10ObservedRecord {
     public String getItemNo() { return itemNo; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取工艺编号（operation_no）；缺失/null和未知字段可由getSource区分。 */
     public String getOperationNo() { return operationNo; }
 
     /** 读取工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
+    public String getOperationName() { return operationName; }
 
     /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
     public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
+    public String getWarehouseName() { return warehouseName; }
 
     /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位说明（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
     public String getLotNo() { return lotNo; }
 
     /** 读取批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
+    public String getLotDescription() { return lotDescription; }
 
     /** 读取被取替代数量（replaced_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getReplacedQty() { return replacedQty; }
@@ -228,16 +228,16 @@ public final class MoReadResponseDataMoD extends E10ObservedRecord {
     public String getUpperLevelItemNo() { return upperLevelItemNo; }
 
     /** 读取上阶主件品名（upper_level_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUpperLevelItemName() { return upperLevelItemName.deepCopy(); }
+    public String getUpperLevelItemName() { return upperLevelItemName; }
 
     /** 读取上阶主件规格（upper_level_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUpperLevelItemSpec() { return upperLevelItemSpec.deepCopy(); }
+    public String getUpperLevelItemSpec() { return upperLevelItemSpec; }
 
     /** 读取上阶主件特征码（upper_level_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public String getUpperLevelItemFeatureNo() { return upperLevelItemFeatureNo; }
 
     /** 读取上阶主件特征码规格（upper_level_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUpperLevelItemFeatureSpec() { return upperLevelItemFeatureSpec.deepCopy(); }
+    public String getUpperLevelItemFeatureSpec() { return upperLevelItemFeatureSpec; }
 
     /** 读取工序（subop_no）；缺失/null和未知字段可由getSource区分。 */
     public String getSubopNo() { return subopNo; }

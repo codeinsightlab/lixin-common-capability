@@ -10,89 +10,89 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemCertificationReadResponseDataItemCertificationD extends E10ObservedRecord {
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 认可文号；外部字段certificate_no。 */
-    @JsonProperty("certificate_no") private final JsonNode certificateNo;
+    @JsonProperty("certificate_no") private final String certificateNo;
     /** 品牌信息；外部字段brand。 */
-    @JsonProperty("brand") private final JsonNode brand;
+    @JsonProperty("brand") private final String brand;
     /** 认可型号；外部字段certificate_model_no。 */
-    @JsonProperty("certificate_model_no") private final JsonNode certificateModelNo;
+    @JsonProperty("certificate_model_no") private final String certificateModelNo;
     /** 认可状态；外部字段certificate_status。 */
-    @JsonProperty("certificate_status") private final JsonNode certificateStatus;
+    @JsonProperty("certificate_status") private final String certificateStatus;
     /** 主要来源；外部字段main_source。 */
-    @JsonProperty("main_source") private final JsonNode mainSource;
+    @JsonProperty("main_source") private final String mainSource;
     /** 建议供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 建议供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 送样日期；外部字段sample_date。 */
-    @JsonProperty("sample_date") private final JsonNode sampleDate;
+    @JsonProperty("sample_date") private final String sampleDate;
     /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
+    @JsonProperty("effective_date") private final String effectiveDate;
     /** 失效日期；外部字段expiration_date。 */
-    @JsonProperty("expiration_date") private final JsonNode expirationDate;
+    @JsonProperty("expiration_date") private final String expirationDate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private ItemCertificationReadResponseDataItemCertificationD(JsonNode node) {
         super(node);
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        certificateNo = value("certificate_no");
-        brand = value("brand");
-        certificateModelNo = value("certificate_model_no");
-        certificateStatus = value("certificate_status");
-        mainSource = value("main_source");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        sampleDate = value("sample_date");
-        effectiveDate = value("effective_date");
-        expirationDate = value("expiration_date");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        certificateNo = text("certificate_no");
+        brand = text("brand");
+        certificateModelNo = text("certificate_model_no");
+        certificateStatus = text("certificate_status");
+        mainSource = text("main_source");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        sampleDate = text("sample_date");
+        effectiveDate = text("effective_date");
+        expirationDate = text("expiration_date");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -100,84 +100,84 @@ public final class ItemCertificationReadResponseDataItemCertificationD extends E
     public static ItemCertificationReadResponseDataItemCertificationD from(JsonNode node) { return new ItemCertificationReadResponseDataItemCertificationD(node); }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取认可文号（certificate_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCertificateNo() { return certificateNo.deepCopy(); }
+    public String getCertificateNo() { return certificateNo; }
 
     /** 读取品牌信息（brand）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBrand() { return brand.deepCopy(); }
+    public String getBrand() { return brand; }
 
     /** 读取认可型号（certificate_model_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCertificateModelNo() { return certificateModelNo.deepCopy(); }
+    public String getCertificateModelNo() { return certificateModelNo; }
 
     /** 读取认可状态（certificate_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCertificateStatus() { return certificateStatus.deepCopy(); }
+    public String getCertificateStatus() { return certificateStatus; }
 
     /** 读取主要来源（main_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMainSource() { return mainSource.deepCopy(); }
+    public String getMainSource() { return mainSource; }
 
     /** 读取建议供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取建议供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取送样日期（sample_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSampleDate() { return sampleDate.deepCopy(); }
+    public String getSampleDate() { return sampleDate; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
+    public String getEffectiveDate() { return effectiveDate; }
 
     /** 读取失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
+    public String getExpirationDate() { return expirationDate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_CMS_EMPLOYEE Create_0001 request path=EMPLOYEE_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,45 +9,45 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmployeeCreateDetail {
     /** 直属主管编号；外部字段direct_supervisor_no。 */
-    @JsonProperty("direct_supervisor_no") private JsonNode directSupervisorNo;
+    @JsonProperty("direct_supervisor_no") private String directSupervisorNo;
     /** 读取直属主管编号（direct_supervisor_no）；null表示未提供。 */
-    public JsonNode getDirectSupervisorNo() { return directSupervisorNo == null ? null : directSupervisorNo.deepCopy(); }
+    public String getDirectSupervisorNo() { return directSupervisorNo; }
     /** 设置直属主管编号（direct_supervisor_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDirectSupervisorNo(JsonNode value) { directSupervisorNo = value == null ? null : value.deepCopy(); }
+    public void setDirectSupervisorNo(String value) { directSupervisorNo = value; }
 
     /** 是否主要行政单元；外部字段is_main_administration_unit。 */
-    @JsonProperty("is_main_administration_unit") private JsonNode isMainAdministrationUnit;
+    @JsonProperty("is_main_administration_unit") private String isMainAdministrationUnit;
     /** 读取是否主要行政单元（is_main_administration_unit）；null表示未提供。 */
-    public JsonNode getIsMainAdministrationUnit() { return isMainAdministrationUnit == null ? null : isMainAdministrationUnit.deepCopy(); }
+    public String getIsMainAdministrationUnit() { return isMainAdministrationUnit; }
     /** 设置是否主要行政单元（is_main_administration_unit）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsMainAdministrationUnit(JsonNode value) { isMainAdministrationUnit = value == null ? null : value.deepCopy(); }
+    public void setIsMainAdministrationUnit(String value) { isMainAdministrationUnit = value; }
 
     /** 职等编号；外部字段function_level_no。 */
-    @JsonProperty("function_level_no") private JsonNode functionLevelNo;
+    @JsonProperty("function_level_no") private String functionLevelNo;
     /** 读取职等编号（function_level_no）；null表示未提供。 */
-    public JsonNode getFunctionLevelNo() { return functionLevelNo == null ? null : functionLevelNo.deepCopy(); }
+    public String getFunctionLevelNo() { return functionLevelNo; }
     /** 设置职等编号（function_level_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setFunctionLevelNo(JsonNode value) { functionLevelNo = value == null ? null : value.deepCopy(); }
+    public void setFunctionLevelNo(String value) { functionLevelNo = value; }
 
     /** 失效日期；外部字段expiration_date。 */
-    @JsonProperty("expiration_date") private JsonNode expirationDate;
+    @JsonProperty("expiration_date") private String expirationDate;
     /** 读取失效日期（expiration_date）；null表示未提供。 */
-    public JsonNode getExpirationDate() { return expirationDate == null ? null : expirationDate.deepCopy(); }
+    public String getExpirationDate() { return expirationDate; }
     /** 设置失效日期（expiration_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setExpirationDate(JsonNode value) { expirationDate = value == null ? null : value.deepCopy(); }
+    public void setExpirationDate(String value) { expirationDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private JsonNode effectiveDate;
+    @JsonProperty("effective_date") private String effectiveDate;
     /** 读取生效日期（effective_date）；null表示未提供。 */
-    public JsonNode getEffectiveDate() { return effectiveDate == null ? null : effectiveDate.deepCopy(); }
+    public String getEffectiveDate() { return effectiveDate; }
     /** 设置生效日期（effective_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setEffectiveDate(JsonNode value) { effectiveDate = value == null ? null : value.deepCopy(); }
+    public void setEffectiveDate(String value) { effectiveDate = value; }
 
 }

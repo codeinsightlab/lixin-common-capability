@@ -33,7 +33,9 @@ def query_type(declared, observed):
         sample = OBSERVED.get(next(iter(samples)))
         if sample:
             return scalar(sample, 'Query.sample')
-    return scalar('JsonNode', 'unresolved')
+    if samples:
+        return scalar('JsonNode', 'conflict')
+    return scalar('String', 'default.String')
 
 
 # Source-only evidence, never a runtime dependency. Entries apply exclusively to Create_0001 input.
@@ -130,11 +132,13 @@ class ExchangeTypes:
                 candidates.add('BigDecimal' if declared == 'Quantity' else 'String')
             else:
                 candidates.add(SCALARS.get(declared.lower()))
-        if len(candidates) != 1 or None in candidates:
-            return scalar('JsonNode', 'conflict' if len(candidates) > 1 else 'unresolved')
+        if not candidates or candidates == {None}:
+            return scalar('String', 'default.String')
+        if len(candidates) > 1:
+            return scalar('JsonNode', 'conflict')
         kind = candidates.pop()
         origin = '+'.join(src + ':' + dt for src, dt in signals)
         # Query flags alone cannot distinguish true from "True" on a write.
         if request and kind == 'Boolean':
-            return scalar('JsonNode', 'unconfirmed-wire:' + origin)
+            return scalar('String', 'default.String:unconfirmed-wire:' + origin)
         return scalar(kind, origin, exchange=not request)

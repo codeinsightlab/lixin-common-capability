@@ -2,53 +2,52 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_BM_REPLACE_ITEM UnAvailable_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_BM_REPLACE_ITEM UnAvailable_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ReplaceItemUnAvailableRequest {
-    /** 组织类型.RTK；外部字段Owner_Org.RTK。 */
-    @JsonProperty("Owner_Org.RTK") private JsonNode ownerOrgRtk;
-    /** 读取组织类型.RTK（Owner_Org.RTK）；null表示未提供。 */
-    public JsonNode getOwnerOrgRtk() { return ownerOrgRtk == null ? null : ownerOrgRtk.deepCopy(); }
-    /** 设置组织类型.RTK（Owner_Org.RTK）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgRtk(JsonNode value) { ownerOrgRtk = value == null ? null : value.deepCopy(); }
+    /** 组织类型.RTK；外部字段source_type_key。 */
+    @JsonProperty("source_type_key") private String sourceTypeKey;
+    /** 读取组织类型.RTK（source_type_key）；null表示未提供。 */
+    public String getSourceTypeKey() { return sourceTypeKey; }
+    /** 设置组织类型.RTK（source_type_key）；不做未获证实的类型转换或默认值填充。 */
+    public void setSourceTypeKey(String value) { sourceTypeKey = value; }
 
-    /** 工厂/储运编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
-    @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-    /** 读取工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgPlantPlantCode() { return ownerOrgPlantPlantCode == null ? null : ownerOrgPlantPlantCode.deepCopy(); }
-    /** 设置工厂/储运编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = value == null ? null : value.deepCopy(); }
+    /** 工厂/储运编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取工厂/储运编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置工厂/储运编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 元件品号；外部字段SUB_ITEM_ID_ITEM_CODE。 */
-    @JsonProperty("SUB_ITEM_ID_ITEM_CODE") private JsonNode subItemIdItemCode;
-    /** 读取元件品号（SUB_ITEM_ID_ITEM_CODE）；null表示未提供。 */
-    public JsonNode getSubItemIdItemCode() { return subItemIdItemCode == null ? null : subItemIdItemCode.deepCopy(); }
-    /** 设置元件品号（SUB_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSubItemIdItemCode(JsonNode value) { subItemIdItemCode = value == null ? null : value.deepCopy(); }
+    /** 元件品号；外部字段component_item_no。 */
+    @JsonProperty("component_item_no") private String componentItemNo;
+    /** 读取元件品号（component_item_no）；null表示未提供。 */
+    public String getComponentItemNo() { return componentItemNo; }
+    /** 设置元件品号（component_item_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setComponentItemNo(String value) { componentItemNo = value; }
 
-    /** 主件品号；外部字段PARENT_ITEM_ID_ITEM_CODE。 */
-    @JsonProperty("PARENT_ITEM_ID_ITEM_CODE") private JsonNode parentItemIdItemCode;
-    /** 读取主件品号（PARENT_ITEM_ID_ITEM_CODE）；null表示未提供。 */
-    public JsonNode getParentItemIdItemCode() { return parentItemIdItemCode == null ? null : parentItemIdItemCode.deepCopy(); }
-    /** 设置主件品号（PARENT_ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setParentItemIdItemCode(JsonNode value) { parentItemIdItemCode = value == null ? null : value.deepCopy(); }
+    /** 主件品号；外部字段master_no。 */
+    @JsonProperty("master_no") private String masterNo;
+    /** 读取主件品号（master_no）；null表示未提供。 */
+    public String getMasterNo() { return masterNo; }
+    /** 设置主件品号（master_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setMasterNo(String value) { masterNo = value; }
 
-    /** 元件特征码；外部字段SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
-    @JsonProperty("SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode subItemFeatureIdItemFeatureCode;
-    /** 读取元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
-    public JsonNode getSubItemFeatureIdItemFeatureCode() { return subItemFeatureIdItemFeatureCode == null ? null : subItemFeatureIdItemFeatureCode.deepCopy(); }
-    /** 设置元件特征码（SUB_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSubItemFeatureIdItemFeatureCode(JsonNode value) { subItemFeatureIdItemFeatureCode = value == null ? null : value.deepCopy(); }
+    /** 元件特征码；外部字段component_feature_no。 */
+    @JsonProperty("component_feature_no") private String componentFeatureNo;
+    /** 读取元件特征码（component_feature_no）；null表示未提供。 */
+    public String getComponentFeatureNo() { return componentFeatureNo; }
+    /** 设置元件特征码（component_feature_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setComponentFeatureNo(String value) { componentFeatureNo = value; }
 
-    /** 主件特征码；外部字段PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
-    @JsonProperty("PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode parentItemFeatureIdItemFeatureCode;
-    /** 读取主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
-    public JsonNode getParentItemFeatureIdItemFeatureCode() { return parentItemFeatureIdItemFeatureCode == null ? null : parentItemFeatureIdItemFeatureCode.deepCopy(); }
-    /** 设置主件特征码（PARENT_ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setParentItemFeatureIdItemFeatureCode(JsonNode value) { parentItemFeatureIdItemFeatureCode = value == null ? null : value.deepCopy(); }
+    /** 主件特征码；外部字段master_feature_no。 */
+    @JsonProperty("master_feature_no") private String masterFeatureNo;
+    /** 读取主件特征码（master_feature_no）；null表示未提供。 */
+    public String getMasterFeatureNo() { return masterFeatureNo; }
+    /** 设置主件特征码（master_feature_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setMasterFeatureNo(String value) { masterFeatureNo = value; }
 
 }

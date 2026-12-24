@@ -2,46 +2,45 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_MO_SF_DATA_COLLECT Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_MO_SF_DATA_COLLECT Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SfDataCollectReadRequest {
-    /** 收集日期；外部字段SF_DATA_COLLECT_DATE。 */
-    @JsonProperty("SF_DATA_COLLECT_DATE") private String sfDataCollectDate;
-    /** 读取收集日期（SF_DATA_COLLECT_DATE）；null表示未提供。 */
-    public String getSfDataCollectDate() { return sfDataCollectDate; }
-    /** 设置收集日期（SF_DATA_COLLECT_DATE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSfDataCollectDate(String value) { sfDataCollectDate = value; }
+    /** 收集日期；外部字段collection_date。 */
+    @JsonProperty("collection_date") private String collectionDate;
+    /** 读取收集日期（collection_date）；null表示未提供。 */
+    public String getCollectionDate() { return collectionDate; }
+    /** 设置收集日期（collection_date）；不做未获证实的类型转换或默认值填充。 */
+    public void setCollectionDate(String value) { collectionDate = value; }
 
-    /** 工作中心编号；外部字段WORK_CENTER_ID_WORK_CENTER_CODE。 */
-    @JsonProperty("WORK_CENTER_ID_WORK_CENTER_CODE") private JsonNode workCenterIdWorkCenterCode;
-    /** 读取工作中心编号（WORK_CENTER_ID_WORK_CENTER_CODE）；null表示未提供。 */
-    public JsonNode getWorkCenterIdWorkCenterCode() { return workCenterIdWorkCenterCode == null ? null : workCenterIdWorkCenterCode.deepCopy(); }
-    /** 设置工作中心编号（WORK_CENTER_ID_WORK_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkCenterIdWorkCenterCode(JsonNode value) { workCenterIdWorkCenterCode = value == null ? null : value.deepCopy(); }
+    /** 工作中心编号；外部字段workstation_no。 */
+    @JsonProperty("workstation_no") private String workstationNo;
+    /** 读取工作中心编号（workstation_no）；null表示未提供。 */
+    public String getWorkstationNo() { return workstationNo; }
+    /** 设置工作中心编号（workstation_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setWorkstationNo(String value) { workstationNo = value; }
 
-    /** 营运据点编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
-    @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-    /** 读取营运据点编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgPlantPlantCode() { return ownerOrgPlantPlantCode == null ? null : ownerOrgPlantPlantCode.deepCopy(); }
-    /** 设置营运据点编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = value == null ? null : value.deepCopy(); }
+    /** 营运据点编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取营运据点编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 模板编号；外部字段SF_DATA_PATTERN_ID_DATA_PATTERN_CODE。 */
-    @JsonProperty("SF_DATA_PATTERN_ID_DATA_PATTERN_CODE") private JsonNode sfDataPatternIdDataPatternCode;
-    /** 读取模板编号（SF_DATA_PATTERN_ID_DATA_PATTERN_CODE）；null表示未提供。 */
-    public JsonNode getSfDataPatternIdDataPatternCode() { return sfDataPatternIdDataPatternCode == null ? null : sfDataPatternIdDataPatternCode.deepCopy(); }
-    /** 设置模板编号（SF_DATA_PATTERN_ID_DATA_PATTERN_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSfDataPatternIdDataPatternCode(JsonNode value) { sfDataPatternIdDataPatternCode = value == null ? null : value.deepCopy(); }
+    /** 模板编号；外部字段template_no。 */
+    @JsonProperty("template_no") private String templateNo;
+    /** 读取模板编号（template_no）；null表示未提供。 */
+    public String getTemplateNo() { return templateNo; }
+    /** 设置模板编号（template_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setTemplateNo(String value) { templateNo = value; }
 
-    /** 收集次数；外部字段TIMES。 */
-    @JsonProperty("TIMES") private JsonNode times;
-    /** 读取收集次数（TIMES）；null表示未提供。 */
-    public JsonNode getTimes() { return times == null ? null : times.deepCopy(); }
-    /** 设置收集次数（TIMES）；不做未获证实的类型转换或默认值填充。 */
-    public void setTimes(JsonNode value) { times = value == null ? null : value.deepCopy(); }
+    /** 收集次数；外部字段collect_times。 */
+    @JsonProperty("collect_times") private String collectTimes;
+    /** 读取收集次数（collect_times）；null表示未提供。 */
+    public String getCollectTimes() { return collectTimes; }
+    /** 设置收集次数（collect_times）；不做未获证实的类型转换或默认值填充。 */
+    public void setCollectTimes(String value) { collectTimes = value; }
 
 }

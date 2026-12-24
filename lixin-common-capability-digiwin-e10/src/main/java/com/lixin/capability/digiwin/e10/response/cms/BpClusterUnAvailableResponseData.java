@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BpClusterUnAvailableResponseData extends E10ObservedRecord {
     /** 群组编号；外部字段group_no。 */
-    @JsonProperty("group_no") private final JsonNode groupNo;
+    @JsonProperty("group_no") private final String groupNo;
     /** 组织类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 组织编号；外部字段center_no。 */
-    @JsonProperty("center_no") private final JsonNode centerNo;
+    @JsonProperty("center_no") private final String centerNo;
 
     private BpClusterUnAvailableResponseData(JsonNode node) {
         super(node);
-        groupNo = value("group_no");
-        sourceTypeKey = value("source_type_key");
-        centerNo = value("center_no");
+        groupNo = text("group_no");
+        sourceTypeKey = text("source_type_key");
+        centerNo = text("center_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class BpClusterUnAvailableResponseData extends E10ObservedRecord {
     public static BpClusterUnAvailableResponseData from(JsonNode node) { return new BpClusterUnAvailableResponseData(node); }
 
     /** 读取群组编号（group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGroupNo() { return groupNo.deepCopy(); }
+    public String getGroupNo() { return groupNo; }
 
     /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取组织编号（center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCenterNo() { return centerNo.deepCopy(); }
+    public String getCenterNo() { return centerNo; }
 
 }

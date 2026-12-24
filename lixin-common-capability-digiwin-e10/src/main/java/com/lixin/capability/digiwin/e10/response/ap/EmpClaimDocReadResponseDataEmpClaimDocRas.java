@@ -16,13 +16,13 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
     /** 账款类型；外部字段type。 */
     @JsonProperty("type") private final BigInteger type;
     /** 其他应付项目.其他收付项目编号；外部字段other_payable_item_no。 */
-    @JsonProperty("other_payable_item_no") private final JsonNode otherPayableItemNo;
+    @JsonProperty("other_payable_item_no") private final String otherPayableItemNo;
     /** 其他应付项目.其他收付项目名称；外部字段other_payable_item_name。 */
-    @JsonProperty("other_payable_item_name") private final JsonNode otherPayableItemName;
+    @JsonProperty("other_payable_item_name") private final String otherPayableItemName;
     /** 货币.货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 货币.货币名称；外部字段currency_name。 */
-    @JsonProperty("currency_name") private final JsonNode currencyName;
+    @JsonProperty("currency_name") private final String currencyName;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 金额(原币)；外部字段trans_curr_amount。 */
@@ -32,21 +32,21 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
     /** 责任域类型；外部字段responsibility_org_type。 */
     @JsonProperty("responsibility_org_type") private final BigInteger responsibilityOrgType;
     /** 责任域编号；外部字段responsibility_region_no。 */
-    @JsonProperty("responsibility_region_no") private final JsonNode responsibilityRegionNo;
+    @JsonProperty("responsibility_region_no") private final String responsibilityRegionNo;
     /** 责任域名称；外部字段responsibility_region_name。 */
-    @JsonProperty("responsibility_region_name") private final JsonNode responsibilityRegionName;
+    @JsonProperty("responsibility_region_name") private final String responsibilityRegionName;
     /** 责任部门.行政单元编码；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
+    @JsonProperty("responsibility_department_no") private final String responsibilityDepartmentNo;
     /** 责任部门.行政单元名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 付款日；外部字段payment_day。 */
     @JsonProperty("payment_day") private final String paymentDay;
     /** 项目.项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目.项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -60,17 +60,17 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -80,34 +80,34 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
         super(node);
         seq = exchangeInteger("seq");
         type = exchangeInteger("type");
-        otherPayableItemNo = value("other_payable_item_no");
-        otherPayableItemName = value("other_payable_item_name");
-        currencyNo = value("currency_no");
-        currencyName = value("currency_name");
+        otherPayableItemNo = text("other_payable_item_no");
+        otherPayableItemName = text("other_payable_item_name");
+        currencyNo = text("currency_no");
+        currencyName = text("currency_name");
         exchangeRate = exchangeDecimal("exchange_rate");
         transCurrAmount = exchangeDecimal("trans_curr_amount");
         localCurrAmount = exchangeDecimal("local_curr_amount");
         responsibilityOrgType = exchangeInteger("responsibility_org_type");
-        responsibilityRegionNo = value("responsibility_region_no");
-        responsibilityRegionName = value("responsibility_region_name");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsibilityDepartmentName = value("responsibility_department_name");
+        responsibilityRegionNo = text("responsibility_region_no");
+        responsibilityRegionName = text("responsibility_region_name");
+        responsibilityDepartmentNo = text("responsibility_department_no");
+        responsibilityDepartmentName = text("responsibility_department_name");
         paymentDay = text("payment_day");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        remark = value("remark");
+        projectNo = text("project_no");
+        projectName = text("project_name");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -123,16 +123,16 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
     public BigInteger getType() { return type; }
 
     /** 读取其他应付项目.其他收付项目编号（other_payable_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOtherPayableItemNo() { return otherPayableItemNo.deepCopy(); }
+    public String getOtherPayableItemNo() { return otherPayableItemNo; }
 
     /** 读取其他应付项目.其他收付项目名称（other_payable_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOtherPayableItemName() { return otherPayableItemName.deepCopy(); }
+    public String getOtherPayableItemName() { return otherPayableItemName; }
 
     /** 读取货币.货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取货币.货币名称（currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyName() { return currencyName.deepCopy(); }
+    public String getCurrencyName() { return currencyName; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
@@ -147,28 +147,28 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
     public BigInteger getResponsibilityOrgType() { return responsibilityOrgType; }
 
     /** 读取责任域编号（responsibility_region_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityRegionNo() { return responsibilityRegionNo.deepCopy(); }
+    public String getResponsibilityRegionNo() { return responsibilityRegionNo; }
 
     /** 读取责任域名称（responsibility_region_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityRegionName() { return responsibilityRegionName.deepCopy(); }
+    public String getResponsibilityRegionName() { return responsibilityRegionName; }
 
     /** 读取责任部门.行政单元编码（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
+    public String getResponsibilityDepartmentNo() { return responsibilityDepartmentNo; }
 
     /** 读取责任部门.行政单元名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取付款日（payment_day）；缺失/null和未知字段可由getSource区分。 */
     public String getPaymentDay() { return paymentDay; }
 
     /** 读取项目.项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目.项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -189,22 +189,22 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocRas extends E10Observed
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

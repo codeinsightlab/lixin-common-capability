@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,32 +12,32 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WorkCenterCreateRequest {
     /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private JsonNode workstationName;
+    @JsonProperty("workstation_name") private String workstationName;
     /** 读取工作中心名称（workstation_name）；null表示未提供。 */
-    public JsonNode getWorkstationName() { return workstationName == null ? null : workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
     /** 设置工作中心名称（workstation_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkstationName(JsonNode value) { workstationName = value == null ? null : value.deepCopy(); }
+    public void setWorkstationName(String value) { workstationName = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private JsonNode departmentNo;
+    @JsonProperty("department_no") private String departmentNo;
     /** 读取部门编号（department_no）；null表示未提供。 */
-    public JsonNode getDepartmentNo() { return departmentNo == null ? null : departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
     /** 设置部门编号（department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDepartmentNo(JsonNode value) { departmentNo = value == null ? null : value.deepCopy(); }
+    public void setDepartmentNo(String value) { departmentNo = value; }
 
     /** WIP仓库编号；外部字段wip_warehouse_no。 */
-    @JsonProperty("wip_warehouse_no") private JsonNode wipWarehouseNo;
+    @JsonProperty("wip_warehouse_no") private String wipWarehouseNo;
     /** 读取WIP仓库编号（wip_warehouse_no）；null表示未提供。 */
-    public JsonNode getWipWarehouseNo() { return wipWarehouseNo == null ? null : wipWarehouseNo.deepCopy(); }
+    public String getWipWarehouseNo() { return wipWarehouseNo; }
     /** 设置WIP仓库编号（wip_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWipWarehouseNo(JsonNode value) { wipWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setWipWarehouseNo(String value) { wipWarehouseNo = value; }
 
     /** 工作中心信息单身；外部字段workstation_detail。 */
     @JsonProperty("workstation_detail") private List<WorkCenterCreateDetail> workstationDetail;

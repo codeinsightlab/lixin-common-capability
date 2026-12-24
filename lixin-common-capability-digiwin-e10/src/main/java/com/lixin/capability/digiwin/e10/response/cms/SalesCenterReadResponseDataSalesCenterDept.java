@@ -10,26 +10,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesCenterReadResponseDataSalesCenterDept extends E10ObservedRecord {
     /** 销售部门.行政单元编码；外部字段department_no。 */
-    @JsonProperty("department_no") private final JsonNode departmentNo;
+    @JsonProperty("department_no") private final String departmentNo;
     /** 销售部门.行政单元名称；外部字段department_name。 */
-    @JsonProperty("department_name") private final JsonNode departmentName;
+    @JsonProperty("department_name") private final String departmentName;
     /** 业务员.员工编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private final JsonNode employeeNo;
+    @JsonProperty("employee_no") private final String employeeNo;
     /** 业务员.员工姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private final JsonNode employeeName;
+    @JsonProperty("employee_name") private final String employeeName;
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final JsonNode isMain;
+    @JsonProperty("is_main") private final String isMain;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private SalesCenterReadResponseDataSalesCenterDept(JsonNode node) {
         super(node);
-        departmentNo = value("department_no");
-        departmentName = value("department_name");
-        employeeNo = value("employee_no");
-        employeeName = value("employee_name");
-        isMain = value("is_main");
-        remark = value("remark");
+        departmentNo = text("department_no");
+        departmentName = text("department_name");
+        employeeNo = text("employee_no");
+        employeeName = text("employee_name");
+        isMain = text("is_main");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,21 +37,21 @@ public final class SalesCenterReadResponseDataSalesCenterDept extends E10Observe
     public static SalesCenterReadResponseDataSalesCenterDept from(JsonNode node) { return new SalesCenterReadResponseDataSalesCenterDept(node); }
 
     /** 读取销售部门.行政单元编码（department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentNo() { return departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
 
     /** 读取销售部门.行政单元名称（department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepartmentName() { return departmentName.deepCopy(); }
+    public String getDepartmentName() { return departmentName; }
 
     /** 读取业务员.员工编号（employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeNo() { return employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
 
     /** 读取业务员.员工姓名（employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmployeeName() { return employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
 
     /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsMain() { return isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

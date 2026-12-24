@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,32 +12,32 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TransferDocCreateRequest {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 负责人员编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private JsonNode responsibilityEmployeeNo;
+    @JsonProperty("responsibility_employee_no") private String responsibilityEmployeeNo;
     /** 读取负责人员编号（responsibility_employee_no）；null表示未提供。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo == null ? null : responsibilityEmployeeNo.deepCopy(); }
+    public String getResponsibilityEmployeeNo() { return responsibilityEmployeeNo; }
     /** 设置负责人员编号（responsibility_employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setResponsibilityEmployeeNo(JsonNode value) { responsibilityEmployeeNo = value == null ? null : value.deepCopy(); }
+    public void setResponsibilityEmployeeNo(String value) { responsibilityEmployeeNo = value; }
 
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 部门编号；外部字段department_no。 */
-    @JsonProperty("department_no") private JsonNode departmentNo;
+    @JsonProperty("department_no") private String departmentNo;
     /** 读取部门编号（department_no）；null表示未提供。 */
-    public JsonNode getDepartmentNo() { return departmentNo == null ? null : departmentNo.deepCopy(); }
+    public String getDepartmentNo() { return departmentNo; }
     /** 设置部门编号（department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDepartmentNo(JsonNode value) { departmentNo = value == null ? null : value.deepCopy(); }
+    public void setDepartmentNo(String value) { departmentNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -48,18 +47,18 @@ public final class TransferDocCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 转入工厂编号；外部字段transfer_in_factory_no。 */
-    @JsonProperty("transfer_in_factory_no") private JsonNode transferInFactoryNo;
+    @JsonProperty("transfer_in_factory_no") private String transferInFactoryNo;
     /** 读取转入工厂编号（transfer_in_factory_no）；null表示未提供。 */
-    public JsonNode getTransferInFactoryNo() { return transferInFactoryNo == null ? null : transferInFactoryNo.deepCopy(); }
+    public String getTransferInFactoryNo() { return transferInFactoryNo; }
     /** 设置转入工厂编号（transfer_in_factory_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTransferInFactoryNo(JsonNode value) { transferInFactoryNo = value == null ? null : value.deepCopy(); }
+    public void setTransferInFactoryNo(String value) { transferInFactoryNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 调拨单单身；外部字段transfer_doc_detail。 */
     @JsonProperty("transfer_doc_detail") private List<TransferDocCreateDetail> transferDocDetail;

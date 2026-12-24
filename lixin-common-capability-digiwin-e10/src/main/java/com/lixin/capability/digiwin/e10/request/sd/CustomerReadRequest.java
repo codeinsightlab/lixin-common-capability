@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SD_CUSTOMER Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SD_CUSTOMER Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerReadRequest {
-    /** 客户编号；外部字段CUSTOMER_CODE。 */
-    @JsonProperty("CUSTOMER_CODE") private JsonNode customerCode;
-    /** 读取客户编号（CUSTOMER_CODE）；null表示未提供。 */
-    public JsonNode getCustomerCode() { return customerCode == null ? null : customerCode.deepCopy(); }
-    /** 设置客户编号（CUSTOMER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerCode(JsonNode value) { customerCode = value == null ? null : value.deepCopy(); }
+    /** 客户编号；外部字段customer_no。 */
+    @JsonProperty("customer_no") private String customerNo;
+    /** 读取客户编号（customer_no）；null表示未提供。 */
+    public String getCustomerNo() { return customerNo; }
+    /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setCustomerNo(String value) { customerNo = value; }
 
-    /** 客户群组.交易对象群组编号；外部字段BP_CLUSTER_ID_BP_CLUSTER_CODE。 */
-    @JsonProperty("BP_CLUSTER_ID_BP_CLUSTER_CODE") private JsonNode bpClusterIdBpClusterCode;
-    /** 读取客户群组.交易对象群组编号（BP_CLUSTER_ID_BP_CLUSTER_CODE）；null表示未提供。 */
-    public JsonNode getBpClusterIdBpClusterCode() { return bpClusterIdBpClusterCode == null ? null : bpClusterIdBpClusterCode.deepCopy(); }
-    /** 设置客户群组.交易对象群组编号（BP_CLUSTER_ID_BP_CLUSTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setBpClusterIdBpClusterCode(JsonNode value) { bpClusterIdBpClusterCode = value == null ? null : value.deepCopy(); }
+    /** 客户群组.交易对象群组编号；外部字段customer_group_no。 */
+    @JsonProperty("customer_group_no") private String customerGroupNo;
+    /** 读取客户群组.交易对象群组编号（customer_group_no）；null表示未提供。 */
+    public String getCustomerGroupNo() { return customerGroupNo; }
+    /** 设置客户群组.交易对象群组编号（customer_group_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setCustomerGroupNo(String value) { customerGroupNo = value; }
 
 }

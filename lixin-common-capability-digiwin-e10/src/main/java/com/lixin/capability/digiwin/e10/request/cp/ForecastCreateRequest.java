@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cp;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,18 +19,18 @@ public final class ForecastCreateRequest {
     public void setStartDate(String value) { startDate = value; }
 
     /** 预测方式；外部字段forecast_method。 */
-    @JsonProperty("forecast_method") private JsonNode forecastMethod;
+    @JsonProperty("forecast_method") private String forecastMethod;
     /** 读取预测方式（forecast_method）；null表示未提供。 */
-    public JsonNode getForecastMethod() { return forecastMethod == null ? null : forecastMethod.deepCopy(); }
+    public String getForecastMethod() { return forecastMethod; }
     /** 设置预测方式（forecast_method）；不做未获证实的类型转换或默认值填充。 */
-    public void setForecastMethod(JsonNode value) { forecastMethod = value == null ? null : value.deepCopy(); }
+    public void setForecastMethod(String value) { forecastMethod = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 预测单身信息；外部字段forecast_details。 */
     @JsonProperty("forecast_details") private List<ForecastCreateDetail> forecastDetails;

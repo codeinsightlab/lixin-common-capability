@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.gl;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_GL_VOUCHER Create_0001 request path=VOUCHER_D.VOUCHER_SD；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,10 +9,10 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class VoucherCreateRequestVoucherDVoucherSd {
     /** 现金流量项目编号；外部字段cashflow_item_no。 */
-    @JsonProperty("cashflow_item_no") private JsonNode cashflowItemNo;
+    @JsonProperty("cashflow_item_no") private String cashflowItemNo;
     /** 读取现金流量项目编号（cashflow_item_no）；null表示未提供。 */
-    public JsonNode getCashflowItemNo() { return cashflowItemNo == null ? null : cashflowItemNo.deepCopy(); }
+    public String getCashflowItemNo() { return cashflowItemNo; }
     /** 设置现金流量项目编号（cashflow_item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCashflowItemNo(JsonNode value) { cashflowItemNo = value == null ? null : value.deepCopy(); }
+    public void setCashflowItemNo(String value) { cashflowItemNo = value; }
 
 }

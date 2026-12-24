@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_CONSIGN Create_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,17 +9,17 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ConsignCreateRequest {
     /** 出库仓库编号；外部字段stock_out_warehouse_no。 */
-    @JsonProperty("stock_out_warehouse_no") private JsonNode stockOutWarehouseNo;
+    @JsonProperty("stock_out_warehouse_no") private String stockOutWarehouseNo;
     /** 读取出库仓库编号（stock_out_warehouse_no）；null表示未提供。 */
-    public JsonNode getStockOutWarehouseNo() { return stockOutWarehouseNo == null ? null : stockOutWarehouseNo.deepCopy(); }
+    public String getStockOutWarehouseNo() { return stockOutWarehouseNo; }
     /** 设置出库仓库编号（stock_out_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStockOutWarehouseNo(JsonNode value) { stockOutWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setStockOutWarehouseNo(String value) { stockOutWarehouseNo = value; }
 
     /** 寄售仓库编号；外部字段consignment_warehouse_no。 */
-    @JsonProperty("consignment_warehouse_no") private JsonNode consignmentWarehouseNo;
+    @JsonProperty("consignment_warehouse_no") private String consignmentWarehouseNo;
     /** 读取寄售仓库编号（consignment_warehouse_no）；null表示未提供。 */
-    public JsonNode getConsignmentWarehouseNo() { return consignmentWarehouseNo == null ? null : consignmentWarehouseNo.deepCopy(); }
+    public String getConsignmentWarehouseNo() { return consignmentWarehouseNo; }
     /** 设置寄售仓库编号（consignment_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setConsignmentWarehouseNo(JsonNode value) { consignmentWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setConsignmentWarehouseNo(String value) { consignmentWarehouseNo = value; }
 
 }

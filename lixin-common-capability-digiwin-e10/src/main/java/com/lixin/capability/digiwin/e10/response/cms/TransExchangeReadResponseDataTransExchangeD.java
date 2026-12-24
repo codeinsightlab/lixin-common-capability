@@ -10,77 +10,77 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TransExchangeReadResponseDataTransExchangeD extends E10ObservedRecord {
     /** 交易货币；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率小数取位；外部字段exchange_rate_decimal_places。 */
-    @JsonProperty("exchange_rate_decimal_places") private final JsonNode exchangeRateDecimalPlaces;
+    @JsonProperty("exchange_rate_decimal_places") private final String exchangeRateDecimalPlaces;
     /** 调整汇率；外部字段adjust_exchange_rate。 */
-    @JsonProperty("adjust_exchange_rate") private final JsonNode adjustExchangeRate;
+    @JsonProperty("adjust_exchange_rate") private final String adjustExchangeRate;
     /** 银行中间价；外部字段bank_central_parity_exchange_rate。 */
-    @JsonProperty("bank_central_parity_exchange_rate") private final JsonNode bankCentralParityExchangeRate;
+    @JsonProperty("bank_central_parity_exchange_rate") private final String bankCentralParityExchangeRate;
     /** 银行买入汇率；外部字段bank_buying_exchange_rate。 */
-    @JsonProperty("bank_buying_exchange_rate") private final JsonNode bankBuyingExchangeRate;
+    @JsonProperty("bank_buying_exchange_rate") private final String bankBuyingExchangeRate;
     /** 银行卖出汇率；外部字段bank_selling_exchange_rate。 */
-    @JsonProperty("bank_selling_exchange_rate") private final JsonNode bankSellingExchangeRate;
+    @JsonProperty("bank_selling_exchange_rate") private final String bankSellingExchangeRate;
     /** 海关买入汇率；外部字段customs_buying_exchange_rate。 */
-    @JsonProperty("customs_buying_exchange_rate") private final JsonNode customsBuyingExchangeRate;
+    @JsonProperty("customs_buying_exchange_rate") private final String customsBuyingExchangeRate;
     /** 海关卖出汇率；外部字段customs_selling_exchange_rate。 */
-    @JsonProperty("customs_selling_exchange_rate") private final JsonNode customsSellingExchangeRate;
+    @JsonProperty("customs_selling_exchange_rate") private final String customsSellingExchangeRate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private TransExchangeReadResponseDataTransExchangeD(JsonNode node) {
         super(node);
-        currencyNo = value("currency_no");
-        exchangeRateDecimalPlaces = value("exchange_rate_decimal_places");
-        adjustExchangeRate = value("adjust_exchange_rate");
-        bankCentralParityExchangeRate = value("bank_central_parity_exchange_rate");
-        bankBuyingExchangeRate = value("bank_buying_exchange_rate");
-        bankSellingExchangeRate = value("bank_selling_exchange_rate");
-        customsBuyingExchangeRate = value("customs_buying_exchange_rate");
-        customsSellingExchangeRate = value("customs_selling_exchange_rate");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        currencyNo = text("currency_no");
+        exchangeRateDecimalPlaces = text("exchange_rate_decimal_places");
+        adjustExchangeRate = text("adjust_exchange_rate");
+        bankCentralParityExchangeRate = text("bank_central_parity_exchange_rate");
+        bankBuyingExchangeRate = text("bank_buying_exchange_rate");
+        bankSellingExchangeRate = text("bank_selling_exchange_rate");
+        customsBuyingExchangeRate = text("customs_buying_exchange_rate");
+        customsSellingExchangeRate = text("customs_selling_exchange_rate");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -88,72 +88,72 @@ public final class TransExchangeReadResponseDataTransExchangeD extends E10Observ
     public static TransExchangeReadResponseDataTransExchangeD from(JsonNode node) { return new TransExchangeReadResponseDataTransExchangeD(node); }
 
     /** 读取交易货币（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率小数取位（exchange_rate_decimal_places）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeRateDecimalPlaces() { return exchangeRateDecimalPlaces.deepCopy(); }
+    public String getExchangeRateDecimalPlaces() { return exchangeRateDecimalPlaces; }
 
     /** 读取调整汇率（adjust_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdjustExchangeRate() { return adjustExchangeRate.deepCopy(); }
+    public String getAdjustExchangeRate() { return adjustExchangeRate; }
 
     /** 读取银行中间价（bank_central_parity_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankCentralParityExchangeRate() { return bankCentralParityExchangeRate.deepCopy(); }
+    public String getBankCentralParityExchangeRate() { return bankCentralParityExchangeRate; }
 
     /** 读取银行买入汇率（bank_buying_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankBuyingExchangeRate() { return bankBuyingExchangeRate.deepCopy(); }
+    public String getBankBuyingExchangeRate() { return bankBuyingExchangeRate; }
 
     /** 读取银行卖出汇率（bank_selling_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankSellingExchangeRate() { return bankSellingExchangeRate.deepCopy(); }
+    public String getBankSellingExchangeRate() { return bankSellingExchangeRate; }
 
     /** 读取海关买入汇率（customs_buying_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomsBuyingExchangeRate() { return customsBuyingExchangeRate.deepCopy(); }
+    public String getCustomsBuyingExchangeRate() { return customsBuyingExchangeRate; }
 
     /** 读取海关卖出汇率（customs_selling_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomsSellingExchangeRate() { return customsSellingExchangeRate.deepCopy(); }
+    public String getCustomsSellingExchangeRate() { return customsSellingExchangeRate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

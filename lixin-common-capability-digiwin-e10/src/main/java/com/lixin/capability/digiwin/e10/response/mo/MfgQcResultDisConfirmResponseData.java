@@ -11,13 +11,13 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MfgQcResultDisConfirmResponseData extends E10ObservedRecord {
     /** 入库单号；外部字段stock_in_no。 */
-    @JsonProperty("stock_in_no") private final JsonNode stockInNo;
+    @JsonProperty("stock_in_no") private final String stockInNo;
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
 
     private MfgQcResultDisConfirmResponseData(JsonNode node) {
         super(node);
-        stockInNo = value("stock_in_no");
+        stockInNo = text("stock_in_no");
         seq = exchangeInteger("seq");
     }
 
@@ -26,7 +26,7 @@ public final class MfgQcResultDisConfirmResponseData extends E10ObservedRecord {
     public static MfgQcResultDisConfirmResponseData from(JsonNode node) { return new MfgQcResultDisConfirmResponseData(node); }
 
     /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
+    public String getStockInNo() { return stockInNo; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSeq() { return seq; }

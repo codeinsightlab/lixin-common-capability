@@ -10,23 +10,23 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupPlantReadResponseDataItemGroupPlantCstaf extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 生产报工项目编号；外部字段production_report_item_no。 */
-    @JsonProperty("production_report_item_no") private final JsonNode productionReportItemNo;
+    @JsonProperty("production_report_item_no") private final String productionReportItemNo;
     /** 生产报工项目名称；外部字段production_report_item_name。 */
-    @JsonProperty("production_report_item_name") private final JsonNode productionReportItemName;
+    @JsonProperty("production_report_item_name") private final String productionReportItemName;
     /** 标准值；外部字段standard_value。 */
-    @JsonProperty("standard_value") private final JsonNode standardValue;
+    @JsonProperty("standard_value") private final String standardValue;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private ItemGroupPlantReadResponseDataItemGroupPlantCstaf(JsonNode node) {
         super(node);
-        seq = value("seq");
-        productionReportItemNo = value("production_report_item_no");
-        productionReportItemName = value("production_report_item_name");
-        standardValue = value("standard_value");
-        remark = value("remark");
+        seq = text("seq");
+        productionReportItemNo = text("production_report_item_no");
+        productionReportItemName = text("production_report_item_name");
+        standardValue = text("standard_value");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -34,18 +34,18 @@ public final class ItemGroupPlantReadResponseDataItemGroupPlantCstaf extends E10
     public static ItemGroupPlantReadResponseDataItemGroupPlantCstaf from(JsonNode node) { return new ItemGroupPlantReadResponseDataItemGroupPlantCstaf(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取生产报工项目编号（production_report_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionReportItemNo() { return productionReportItemNo.deepCopy(); }
+    public String getProductionReportItemNo() { return productionReportItemNo; }
 
     /** 读取生产报工项目名称（production_report_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionReportItemName() { return productionReportItemName.deepCopy(); }
+    public String getProductionReportItemName() { return productionReportItemName; }
 
     /** 读取标准值（standard_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardValue() { return standardValue.deepCopy(); }
+    public String getStandardValue() { return standardValue; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

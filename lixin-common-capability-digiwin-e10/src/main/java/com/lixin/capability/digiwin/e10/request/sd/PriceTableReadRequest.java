@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SD_PRICE_TABLE Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SD_PRICE_TABLE Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PriceTableReadRequest {
-    /** 销售域编号；外部字段Owner_Org_SALES_CENTER_SALES_CENTER_CODE。 */
-    @JsonProperty("Owner_Org_SALES_CENTER_SALES_CENTER_CODE") private JsonNode ownerOrgSalesCenterSalesCenterCode;
-    /** 读取销售域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgSalesCenterSalesCenterCode() { return ownerOrgSalesCenterSalesCenterCode == null ? null : ownerOrgSalesCenterSalesCenterCode.deepCopy(); }
-    /** 设置销售域编号（Owner_Org_SALES_CENTER_SALES_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgSalesCenterSalesCenterCode(JsonNode value) { ownerOrgSalesCenterSalesCenterCode = value == null ? null : value.deepCopy(); }
+    /** 销售域编号；外部字段om_region_id。 */
+    @JsonProperty("om_region_id") private String omRegionId;
+    /** 读取销售域编号（om_region_id）；null表示未提供。 */
+    public String getOmRegionId() { return omRegionId; }
+    /** 设置销售域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmRegionId(String value) { omRegionId = value; }
 
-    /** 价格表编号；外部字段PRICE_TABLE_CODE。 */
-    @JsonProperty("PRICE_TABLE_CODE") private JsonNode priceTableCode;
-    /** 读取价格表编号（PRICE_TABLE_CODE）；null表示未提供。 */
-    public JsonNode getPriceTableCode() { return priceTableCode == null ? null : priceTableCode.deepCopy(); }
-    /** 设置价格表编号（PRICE_TABLE_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setPriceTableCode(JsonNode value) { priceTableCode = value == null ? null : value.deepCopy(); }
+    /** 价格表编号；外部字段price_table_no。 */
+    @JsonProperty("price_table_no") private String priceTableNo;
+    /** 读取价格表编号（price_table_no）；null表示未提供。 */
+    public String getPriceTableNo() { return priceTableNo; }
+    /** 设置价格表编号（price_table_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setPriceTableNo(String value) { priceTableNo = value; }
 
 }

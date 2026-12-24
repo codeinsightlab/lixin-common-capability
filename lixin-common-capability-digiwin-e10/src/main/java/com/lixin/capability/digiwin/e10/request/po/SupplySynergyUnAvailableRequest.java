@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_PO_SUPPLY_SYNERGY UnAvailable_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_SUPPLY_SYNERGY UnAvailable_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplySynergyUnAvailableRequest {
-    /** 协同关系编号；外部字段SUPPLY_SYNERGY_CODE。 */
-    @JsonProperty("SUPPLY_SYNERGY_CODE") private JsonNode supplySynergyCode;
-    /** 读取协同关系编号（SUPPLY_SYNERGY_CODE）；null表示未提供。 */
-    public JsonNode getSupplySynergyCode() { return supplySynergyCode == null ? null : supplySynergyCode.deepCopy(); }
-    /** 设置协同关系编号（SUPPLY_SYNERGY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplySynergyCode(JsonNode value) { supplySynergyCode = value == null ? null : value.deepCopy(); }
+    /** 协同关系编号；外部字段synergy_relation_no。 */
+    @JsonProperty("synergy_relation_no") private String synergyRelationNo;
+    /** 读取协同关系编号（synergy_relation_no）；null表示未提供。 */
+    public String getSynergyRelationNo() { return synergyRelationNo; }
+    /** 设置协同关系编号（synergy_relation_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setSynergyRelationNo(String value) { synergyRelationNo = value; }
 
 }

@@ -14,31 +14,31 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 源单单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 设备编号；外部字段equipment_no。 */
-    @JsonProperty("equipment_no") private final JsonNode equipmentNo;
+    @JsonProperty("equipment_no") private final String equipmentNo;
     /** 设备名称；外部字段equipment_name。 */
-    @JsonProperty("equipment_name") private final JsonNode equipmentName;
+    @JsonProperty("equipment_name") private final String equipmentName;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 受益部门编号；外部字段beneficiary_department_no。 */
-    @JsonProperty("beneficiary_department_no") private final JsonNode beneficiaryDepartmentNo;
+    @JsonProperty("beneficiary_department_no") private final String beneficiaryDepartmentNo;
     /** 受益部门名称；外部字段beneficiary_department_name。 */
-    @JsonProperty("beneficiary_department_name") private final JsonNode beneficiaryDepartmentName;
+    @JsonProperty("beneficiary_department_name") private final String beneficiaryDepartmentName;
     /** 受益人员编号；外部字段beneficiary_no。 */
-    @JsonProperty("beneficiary_no") private final JsonNode beneficiaryNo;
+    @JsonProperty("beneficiary_no") private final String beneficiaryNo;
     /** 受益人员姓名；外部字段beneficiary_name。 */
-    @JsonProperty("beneficiary_name") private final JsonNode beneficiaryName;
+    @JsonProperty("beneficiary_name") private final String beneficiaryName;
     /** 预计金额；外部字段plan_amount。 */
     @JsonProperty("plan_amount") private final BigDecimal planAmount;
     /** 实际金额；外部字段real_amount。 */
@@ -62,7 +62,7 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     /** 本币费用金额；外部字段expense_local_curr_amount。 */
     @JsonProperty("expense_local_curr_amount") private final BigDecimal expenseLocalCurrAmount;
     /** 结算状态；外部字段settlement_status。 */
-    @JsonProperty("settlement_status") private final JsonNode settlementStatus;
+    @JsonProperty("settlement_status") private final String settlementStatus;
     /** 已结算原币未税金额；外部字段settled_trans_curr_not_tax_amount。 */
     @JsonProperty("settled_trans_curr_not_tax_amount") private final BigDecimal settledTransCurrNotTaxAmount;
     /** 已结算原币税额；外部字段settled_trans_curr_tax。 */
@@ -76,7 +76,7 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     /** 已结算本币费用金额；外部字段settled_expense_local_curr_amount。 */
     @JsonProperty("settled_expense_local_curr_amount") private final BigDecimal settledExpenseLocalCurrAmount;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -90,17 +90,17 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -109,19 +109,19 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     private EqtSettlementDocReadResponseDataEqtSettlementDocSum(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        docNo = value("doc_no");
-        equipmentNo = value("equipment_no");
-        equipmentName = value("equipment_name");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
+        docNo = text("doc_no");
+        equipmentNo = text("equipment_no");
+        equipmentName = text("equipment_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
         taxRate = exchangeDecimal("tax_rate");
-        beneficiaryDepartmentNo = value("beneficiary_department_no");
-        beneficiaryDepartmentName = value("beneficiary_department_name");
-        beneficiaryNo = value("beneficiary_no");
-        beneficiaryName = value("beneficiary_name");
+        beneficiaryDepartmentNo = text("beneficiary_department_no");
+        beneficiaryDepartmentName = text("beneficiary_department_name");
+        beneficiaryNo = text("beneficiary_no");
+        beneficiaryName = text("beneficiary_name");
         planAmount = exchangeDecimal("plan_amount");
         realAmount = exchangeDecimal("real_amount");
         planNotTaxAmount = exchangeDecimal("plan_not_tax_amount");
@@ -133,26 +133,26 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
         localCurrNotTaxAmount = exchangeDecimal("local_curr_not_tax_amount");
         localCurrTax = exchangeDecimal("local_curr_tax");
         expenseLocalCurrAmount = exchangeDecimal("expense_local_curr_amount");
-        settlementStatus = value("settlement_status");
+        settlementStatus = text("settlement_status");
         settledTransCurrNotTaxAmount = exchangeDecimal("settled_trans_curr_not_tax_amount");
         settledTransCurrTax = exchangeDecimal("settled_trans_curr_tax");
         settledExpenseTransCurrAmount = exchangeDecimal("settled_expense_trans_curr_amount");
         settledLocalCurrNotTaxAmount = exchangeDecimal("settled_local_curr_not_tax_amount");
         settledLocalCurrTax = exchangeDecimal("settled_local_curr_tax");
         settledExpenseLocalCurrAmount = exchangeDecimal("settled_expense_local_curr_amount");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -165,43 +165,43 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     public BigInteger getSeq() { return seq; }
 
     /** 读取源单单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取设备编号（equipment_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentNo() { return equipmentNo.deepCopy(); }
+    public String getEquipmentNo() { return equipmentNo; }
 
     /** 读取设备名称（equipment_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentName() { return equipmentName.deepCopy(); }
+    public String getEquipmentName() { return equipmentName; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
 
     /** 读取受益部门编号（beneficiary_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeneficiaryDepartmentNo() { return beneficiaryDepartmentNo.deepCopy(); }
+    public String getBeneficiaryDepartmentNo() { return beneficiaryDepartmentNo; }
 
     /** 读取受益部门名称（beneficiary_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeneficiaryDepartmentName() { return beneficiaryDepartmentName.deepCopy(); }
+    public String getBeneficiaryDepartmentName() { return beneficiaryDepartmentName; }
 
     /** 读取受益人员编号（beneficiary_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeneficiaryNo() { return beneficiaryNo.deepCopy(); }
+    public String getBeneficiaryNo() { return beneficiaryNo; }
 
     /** 读取受益人员姓名（beneficiary_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeneficiaryName() { return beneficiaryName.deepCopy(); }
+    public String getBeneficiaryName() { return beneficiaryName; }
 
     /** 读取预计金额（plan_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPlanAmount() { return planAmount; }
@@ -237,7 +237,7 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     public BigDecimal getExpenseLocalCurrAmount() { return expenseLocalCurrAmount; }
 
     /** 读取结算状态（settlement_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementStatus() { return settlementStatus.deepCopy(); }
+    public String getSettlementStatus() { return settlementStatus; }
 
     /** 读取已结算原币未税金额（settled_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSettledTransCurrNotTaxAmount() { return settledTransCurrNotTaxAmount; }
@@ -258,7 +258,7 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     public BigDecimal getSettledExpenseLocalCurrAmount() { return settledExpenseLocalCurrAmount; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -279,22 +279,22 @@ public final class EqtSettlementDocReadResponseDataEqtSettlementDocSum extends E
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

@@ -15,25 +15,25 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 入库申请单单号；外部字段stock_in_application_no。 */
-    @JsonProperty("stock_in_application_no") private final JsonNode stockInApplicationNo;
+    @JsonProperty("stock_in_application_no") private final String stockInApplicationNo;
     /** 入库工单；外部字段stock_in_wo_no。 */
-    @JsonProperty("stock_in_wo_no") private final JsonNode stockInWoNo;
+    @JsonProperty("stock_in_wo_no") private final String stockInWoNo;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 产出类型；外部字段output_type。 */
-    @JsonProperty("output_type") private final JsonNode outputType;
+    @JsonProperty("output_type") private final String outputType;
     /** 产品品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 允收数量；外部字段accepted_qty。 */
     @JsonProperty("accepted_qty") private final BigDecimal acceptedQty;
     /** 报废数量；外部字段scrap_qty。 */
@@ -41,9 +41,9 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     /** 破坏数量；外部字段damage_qty。 */
     @JsonProperty("damage_qty") private final BigDecimal damageQty;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 允收库存数量；外部字段accepted_inventory_qty。 */
     @JsonProperty("accepted_inventory_qty") private final BigDecimal acceptedInventoryQty;
     /** 允收第二数量；外部字段accepted_second_qty。 */
@@ -55,17 +55,17 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     /** 已报废数量；外部字段scrapped_qty。 */
     @JsonProperty("scrapped_qty") private final BigDecimal scrappedQty;
     /** 仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
+    @JsonProperty("warehouse_name") private final String warehouseName;
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位说明；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
+    @JsonProperty("lot_no") private final String lotNo;
     /** 批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
+    @JsonProperty("lot_description") private final String lotDescription;
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private final String effectiveDate;
     /** 有效截止日期；外部字段effective_deadline。 */
@@ -75,9 +75,9 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     /** 生产日期；外部字段production_date。 */
     @JsonProperty("production_date") private final String productionDate;
     /** 生产入库单；外部字段production_stock_in_no。 */
-    @JsonProperty("production_stock_in_no") private final JsonNode productionStockInNo;
+    @JsonProperty("production_stock_in_no") private final String productionStockInNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -91,17 +91,17 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -112,50 +112,50 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     private MoReceiptToIssueReadResponseDataMoReceiptToIssueD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        stockInApplicationNo = value("stock_in_application_no");
-        stockInWoNo = value("stock_in_wo_no");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
-        outputType = value("output_type");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
+        stockInApplicationNo = text("stock_in_application_no");
+        stockInWoNo = text("stock_in_wo_no");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
+        outputType = text("output_type");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
         acceptedQty = exchangeDecimal("accepted_qty");
         scrapQty = exchangeDecimal("scrap_qty");
         damageQty = exchangeDecimal("damage_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
         acceptedInventoryQty = exchangeDecimal("accepted_inventory_qty");
         acceptedSecondQty = exchangeDecimal("accepted_second_qty");
         scrapSecondQty = exchangeDecimal("scrap_second_qty");
         damageSecondQty = exchangeDecimal("damage_second_qty");
         scrappedQty = exchangeDecimal("scrapped_qty");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
+        warehouseNo = text("warehouse_no");
+        warehouseName = text("warehouse_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
+        lotNo = text("lot_no");
+        lotDescription = text("lot_description");
         effectiveDate = text("effective_date");
         effectiveDeadline = text("effective_deadline");
         docSeq = exchangeInteger("doc_seq");
         productionDate = text("production_date");
-        productionStockInNo = value("production_stock_in_no");
-        remark = value("remark");
+        productionStockInNo = text("production_stock_in_no");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         stockInTransferPickingSubDetail = records("stock_in_transfer_picking_sub_detail", MoReceiptToIssueReadResponseDataMoReceiptToIssueDMoReceiptToIssueSd::from);
@@ -169,34 +169,34 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     public BigInteger getSeq() { return seq; }
 
     /** 读取入库申请单单号（stock_in_application_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInApplicationNo() { return stockInApplicationNo.deepCopy(); }
+    public String getStockInApplicationNo() { return stockInApplicationNo; }
 
     /** 读取入库工单（stock_in_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInWoNo() { return stockInWoNo.deepCopy(); }
+    public String getStockInWoNo() { return stockInWoNo; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取产出类型（output_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputType() { return outputType.deepCopy(); }
+    public String getOutputType() { return outputType; }
 
     /** 读取产品品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取允收数量（accepted_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAcceptedQty() { return acceptedQty; }
@@ -208,10 +208,10 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     public BigDecimal getDamageQty() { return damageQty; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取允收库存数量（accepted_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAcceptedInventoryQty() { return acceptedInventoryQty; }
@@ -229,22 +229,22 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     public BigDecimal getScrappedQty() { return scrappedQty; }
 
     /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
+    public String getWarehouseName() { return warehouseName; }
 
     /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位说明（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
 
     /** 读取批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
+    public String getLotDescription() { return lotDescription; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public String getEffectiveDate() { return effectiveDate; }
@@ -259,10 +259,10 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     public String getProductionDate() { return productionDate; }
 
     /** 读取生产入库单（production_stock_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionStockInNo() { return productionStockInNo.deepCopy(); }
+    public String getProductionStockInNo() { return productionStockInNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -283,22 +283,22 @@ public final class MoReceiptToIssueReadResponseDataMoReceiptToIssueD extends E10
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

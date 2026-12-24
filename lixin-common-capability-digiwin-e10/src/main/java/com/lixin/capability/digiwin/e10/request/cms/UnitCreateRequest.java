@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_CMS_UNIT Create_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,52 +9,52 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class UnitCreateRequest {
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private JsonNode unitName;
+    @JsonProperty("unit_name") private String unitName;
     /** 读取单位名称（unit_name）；null表示未提供。 */
-    public JsonNode getUnitName() { return unitName == null ? null : unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
     /** 设置单位名称（unit_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setUnitName(JsonNode value) { unitName = value == null ? null : value.deepCopy(); }
+    public void setUnitName(String value) { unitName = value; }
 
     /** 类型；外部字段type。 */
-    @JsonProperty("type") private JsonNode type;
+    @JsonProperty("type") private String type;
     /** 读取类型（type）；null表示未提供。 */
-    public JsonNode getType() { return type == null ? null : type.deepCopy(); }
+    public String getType() { return type; }
     /** 设置类型（type）；不做未获证实的类型转换或默认值填充。 */
-    public void setType(JsonNode value) { type = value == null ? null : value.deepCopy(); }
+    public void setType(String value) { type = value; }
 
     /** 体积单位.单位编号；外部字段volume_unit_no。 */
-    @JsonProperty("volume_unit_no") private JsonNode volumeUnitNo;
+    @JsonProperty("volume_unit_no") private String volumeUnitNo;
     /** 读取体积单位.单位编号（volume_unit_no）；null表示未提供。 */
-    public JsonNode getVolumeUnitNo() { return volumeUnitNo == null ? null : volumeUnitNo.deepCopy(); }
+    public String getVolumeUnitNo() { return volumeUnitNo; }
     /** 设置体积单位.单位编号（volume_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setVolumeUnitNo(JsonNode value) { volumeUnitNo = value == null ? null : value.deepCopy(); }
+    public void setVolumeUnitNo(String value) { volumeUnitNo = value; }
 
     /** 小数位数；外部字段decimal_places。 */
-    @JsonProperty("decimal_places") private JsonNode decimalPlaces;
+    @JsonProperty("decimal_places") private String decimalPlaces;
     /** 读取小数位数（decimal_places）；null表示未提供。 */
-    public JsonNode getDecimalPlaces() { return decimalPlaces == null ? null : decimalPlaces.deepCopy(); }
+    public String getDecimalPlaces() { return decimalPlaces; }
     /** 设置小数位数（decimal_places）；不做未获证实的类型转换或默认值填充。 */
-    public void setDecimalPlaces(JsonNode value) { decimalPlaces = value == null ? null : value.deepCopy(); }
+    public void setDecimalPlaces(String value) { decimalPlaces = value; }
 
     /** 在制约量小数位数；外部字段in_process_approximate_qty_decimal_places。 */
-    @JsonProperty("in_process_approximate_qty_decimal_places") private JsonNode inProcessApproximateQtyDecimalPlaces;
+    @JsonProperty("in_process_approximate_qty_decimal_places") private String inProcessApproximateQtyDecimalPlaces;
     /** 读取在制约量小数位数（in_process_approximate_qty_decimal_places）；null表示未提供。 */
-    public JsonNode getInProcessApproximateQtyDecimalPlaces() { return inProcessApproximateQtyDecimalPlaces == null ? null : inProcessApproximateQtyDecimalPlaces.deepCopy(); }
+    public String getInProcessApproximateQtyDecimalPlaces() { return inProcessApproximateQtyDecimalPlaces; }
     /** 设置在制约量小数位数（in_process_approximate_qty_decimal_places）；不做未获证实的类型转换或默认值填充。 */
-    public void setInProcessApproximateQtyDecimalPlaces(JsonNode value) { inProcessApproximateQtyDecimalPlaces = value == null ? null : value.deepCopy(); }
+    public void setInProcessApproximateQtyDecimalPlaces(String value) { inProcessApproximateQtyDecimalPlaces = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 基本单位；外部字段base_unit。 */
-    @JsonProperty("base_unit") private JsonNode baseUnit;
+    @JsonProperty("base_unit") private String baseUnit;
     /** 读取基本单位（base_unit）；null表示未提供。 */
-    public JsonNode getBaseUnit() { return baseUnit == null ? null : baseUnit.deepCopy(); }
+    public String getBaseUnit() { return baseUnit; }
     /** 设置基本单位（base_unit）；不做未获证实的类型转换或默认值填充。 */
-    public void setBaseUnit(JsonNode value) { baseUnit = value == null ? null : value.deepCopy(); }
+    public void setBaseUnit(String value) { baseUnit = value; }
 
 }

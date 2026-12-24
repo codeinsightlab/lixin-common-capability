@@ -10,26 +10,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TransactionDocReadResponseDataTransactionDocDTransactionDocSd extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 单位成本；外部字段unit_cost。 */
-    @JsonProperty("unit_cost") private final JsonNode unitCost;
+    @JsonProperty("unit_cost") private final String unitCost;
     /** 成本金额；外部字段cost_amount。 */
-    @JsonProperty("cost_amount") private final JsonNode costAmount;
+    @JsonProperty("cost_amount") private final String costAmount;
     /** 成本要素编号；外部字段cost_element_no。 */
-    @JsonProperty("cost_element_no") private final JsonNode costElementNo;
+    @JsonProperty("cost_element_no") private final String costElementNo;
     /** 成本要素名称；外部字段cost_element_name。 */
-    @JsonProperty("cost_element_name") private final JsonNode costElementName;
+    @JsonProperty("cost_element_name") private final String costElementName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private TransactionDocReadResponseDataTransactionDocDTransactionDocSd(JsonNode node) {
         super(node);
-        seq = value("seq");
-        unitCost = value("unit_cost");
-        costAmount = value("cost_amount");
-        costElementNo = value("cost_element_no");
-        costElementName = value("cost_element_name");
-        remark = value("remark");
+        seq = text("seq");
+        unitCost = text("unit_cost");
+        costAmount = text("cost_amount");
+        costElementNo = text("cost_element_no");
+        costElementName = text("cost_element_name");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,21 +37,21 @@ public final class TransactionDocReadResponseDataTransactionDocDTransactionDocSd
     public static TransactionDocReadResponseDataTransactionDocDTransactionDocSd from(JsonNode node) { return new TransactionDocReadResponseDataTransactionDocDTransactionDocSd(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取单位成本（unit_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitCost() { return unitCost.deepCopy(); }
+    public String getUnitCost() { return unitCost; }
 
     /** 读取成本金额（cost_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostAmount() { return costAmount.deepCopy(); }
+    public String getCostAmount() { return costAmount; }
 
     /** 读取成本要素编号（cost_element_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostElementNo() { return costElementNo.deepCopy(); }
+    public String getCostElementNo() { return costElementNo; }
 
     /** 读取成本要素名称（cost_element_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostElementName() { return costElementName.deepCopy(); }
+    public String getCostElementName() { return costElementName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

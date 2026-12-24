@@ -10,26 +10,26 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupPurchaseReadResponseDataGroupPurFeatureValue extends E10ObservedRecord {
     /** 属性编号；外部字段attribute_no。 */
-    @JsonProperty("attribute_no") private final JsonNode attributeNo;
+    @JsonProperty("attribute_no") private final String attributeNo;
     /** 属性名称；外部字段attribute_name。 */
-    @JsonProperty("attribute_name") private final JsonNode attributeName;
+    @JsonProperty("attribute_name") private final String attributeName;
     /** 属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private final JsonNode attributeValue;
+    @JsonProperty("attribute_value") private final String attributeValue;
     /** 属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private final JsonNode attributeValueDescription;
+    @JsonProperty("attribute_value_description") private final String attributeValueDescription;
     /** 类别；外部字段attribute_category。 */
-    @JsonProperty("attribute_category") private final JsonNode attributeCategory;
+    @JsonProperty("attribute_category") private final String attributeCategory;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private ItemGroupPurchaseReadResponseDataGroupPurFeatureValue(JsonNode node) {
         super(node);
-        attributeNo = value("attribute_no");
-        attributeName = value("attribute_name");
-        attributeValue = value("attribute_value");
-        attributeValueDescription = value("attribute_value_description");
-        attributeCategory = value("attribute_category");
-        remark = value("remark");
+        attributeNo = text("attribute_no");
+        attributeName = text("attribute_name");
+        attributeValue = text("attribute_value");
+        attributeValueDescription = text("attribute_value_description");
+        attributeCategory = text("attribute_category");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,21 +37,21 @@ public final class ItemGroupPurchaseReadResponseDataGroupPurFeatureValue extends
     public static ItemGroupPurchaseReadResponseDataGroupPurFeatureValue from(JsonNode node) { return new ItemGroupPurchaseReadResponseDataGroupPurFeatureValue(node); }
 
     /** 读取属性编号（attribute_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeNo() { return attributeNo.deepCopy(); }
+    public String getAttributeNo() { return attributeNo; }
 
     /** 读取属性名称（attribute_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeName() { return attributeName.deepCopy(); }
+    public String getAttributeName() { return attributeName; }
 
     /** 读取属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
+    public String getAttributeValue() { return attributeValue; }
 
     /** 读取属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
+    public String getAttributeValueDescription() { return attributeValueDescription; }
 
     /** 读取类别（attribute_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeCategory() { return attributeCategory.deepCopy(); }
+    public String getAttributeCategory() { return attributeCategory; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

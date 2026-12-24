@@ -12,49 +12,49 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class DiscountTableReadResponseData extends E10ObservedRecord {
     /** 销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
+    @JsonProperty("sales_center_no") private final String salesCenterNo;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 折扣表编号；外部字段discount_table_no。 */
-    @JsonProperty("discount_table_no") private final JsonNode discountTableNo;
+    @JsonProperty("discount_table_no") private final String discountTableNo;
     /** 折扣表名称；外部字段discount_table_name。 */
-    @JsonProperty("discount_table_name") private final JsonNode discountTableName;
+    @JsonProperty("discount_table_name") private final String discountTableName;
     /** 折扣类型；外部字段discount_type。 */
-    @JsonProperty("discount_type") private final JsonNode discountType;
+    @JsonProperty("discount_type") private final String discountType;
     /** 币种；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 单据状态属性；外部字段approvestatus。 */
-    @JsonProperty("approvestatus") private final JsonNode approvestatus;
+    @JsonProperty("approvestatus") private final String approvestatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 修改人编号；外部字段approver_user_no。 */
-    @JsonProperty("approver_user_no") private final JsonNode approverUserNo;
+    @JsonProperty("approver_user_no") private final String approverUserNo;
     /** 修改人姓名；外部字段approver_user_name。 */
-    @JsonProperty("approver_user_name") private final JsonNode approverUserName;
+    @JsonProperty("approver_user_name") private final String approverUserName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 折扣表客户；外部字段discount_table_customer。 */
@@ -64,28 +64,28 @@ public final class DiscountTableReadResponseData extends E10ObservedRecord {
 
     private DiscountTableReadResponseData(JsonNode node) {
         super(node);
-        salesCenterNo = value("sales_center_no");
-        salesCenterName = value("sales_center_name");
-        discountTableNo = value("discount_table_no");
-        discountTableName = value("discount_table_name");
-        discountType = value("discount_type");
-        currencyNo = value("currency_no");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
+        salesCenterNo = text("sales_center_no");
+        salesCenterName = text("sales_center_name");
+        discountTableNo = text("discount_table_no");
+        discountTableName = text("discount_table_name");
+        discountType = text("discount_type");
+        currencyNo = text("currency_no");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
         taxRate = exchangeDecimal("tax_rate");
-        approvestatus = value("approvestatus");
-        remark = value("remark");
-        approverUserNo = value("approver_user_no");
-        approverUserName = value("approver_user_name");
+        approvestatus = text("approvestatus");
+        remark = text("remark");
+        approverUserNo = text("approver_user_no");
+        approverUserName = text("approver_user_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         discountTableCustomer = records("discount_table_customer", DiscountTableReadResponseDataDiscountTableCustomer::from);
         discountTableD = records("discount_table_d", DiscountTableReadResponseDataDiscountTableD::from);
@@ -96,70 +96,70 @@ public final class DiscountTableReadResponseData extends E10ObservedRecord {
     public static DiscountTableReadResponseData from(JsonNode node) { return new DiscountTableReadResponseData(node); }
 
     /** 读取销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }
+    public String getSalesCenterNo() { return salesCenterNo; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取折扣表编号（discount_table_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountTableNo() { return discountTableNo.deepCopy(); }
+    public String getDiscountTableNo() { return discountTableNo; }
 
     /** 读取折扣表名称（discount_table_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountTableName() { return discountTableName.deepCopy(); }
+    public String getDiscountTableName() { return discountTableName; }
 
     /** 读取折扣类型（discount_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscountType() { return discountType.deepCopy(); }
+    public String getDiscountType() { return discountType; }
 
     /** 读取币种（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
 
     /** 读取单据状态属性（approvestatus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
+    public String getApprovestatus() { return approvestatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取修改人编号（approver_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverUserNo() { return approverUserNo.deepCopy(); }
+    public String getApproverUserNo() { return approverUserNo; }
 
     /** 读取修改人姓名（approver_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverUserName() { return approverUserName.deepCopy(); }
+    public String getApproverUserName() { return approverUserName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

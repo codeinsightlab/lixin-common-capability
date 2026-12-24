@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_CONSIGN Update_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,38 +9,38 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ConsignUpdateRequest {
     /** 出库仓库编号；外部字段stock_out_warehouse_no。 */
-    @JsonProperty("stock_out_warehouse_no") private JsonNode stockOutWarehouseNo;
+    @JsonProperty("stock_out_warehouse_no") private String stockOutWarehouseNo;
     /** 读取出库仓库编号（stock_out_warehouse_no）；null表示未提供。 */
-    public JsonNode getStockOutWarehouseNo() { return stockOutWarehouseNo == null ? null : stockOutWarehouseNo.deepCopy(); }
+    public String getStockOutWarehouseNo() { return stockOutWarehouseNo; }
     /** 设置出库仓库编号（stock_out_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStockOutWarehouseNo(JsonNode value) { stockOutWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setStockOutWarehouseNo(String value) { stockOutWarehouseNo = value; }
 
     /** 寄售仓库编号；外部字段consignment_warehouse_no。 */
-    @JsonProperty("consignment_warehouse_no") private JsonNode consignmentWarehouseNo;
+    @JsonProperty("consignment_warehouse_no") private String consignmentWarehouseNo;
     /** 读取寄售仓库编号（consignment_warehouse_no）；null表示未提供。 */
-    public JsonNode getConsignmentWarehouseNo() { return consignmentWarehouseNo == null ? null : consignmentWarehouseNo.deepCopy(); }
+    public String getConsignmentWarehouseNo() { return consignmentWarehouseNo; }
     /** 设置寄售仓库编号（consignment_warehouse_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setConsignmentWarehouseNo(JsonNode value) { consignmentWarehouseNo = value == null ? null : value.deepCopy(); }
+    public void setConsignmentWarehouseNo(String value) { consignmentWarehouseNo = value; }
 
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private JsonNode omRegionId;
+    @JsonProperty("om_region_id") private String omRegionId;
     /** 读取营运域编号（om_region_id）；null表示未提供。 */
-    public JsonNode getOmRegionId() { return omRegionId == null ? null : omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
     /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmRegionId(JsonNode value) { omRegionId = value == null ? null : value.deepCopy(); }
+    public void setOmRegionId(String value) { omRegionId = value; }
 
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 收货客户编号；外部字段delivery_customer_no。 */
-    @JsonProperty("delivery_customer_no") private JsonNode deliveryCustomerNo;
+    @JsonProperty("delivery_customer_no") private String deliveryCustomerNo;
     /** 读取收货客户编号（delivery_customer_no）；null表示未提供。 */
-    public JsonNode getDeliveryCustomerNo() { return deliveryCustomerNo == null ? null : deliveryCustomerNo.deepCopy(); }
+    public String getDeliveryCustomerNo() { return deliveryCustomerNo; }
     /** 设置收货客户编号（delivery_customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDeliveryCustomerNo(JsonNode value) { deliveryCustomerNo = value == null ? null : value.deepCopy(); }
+    public void setDeliveryCustomerNo(String value) { deliveryCustomerNo = value; }
 
 }

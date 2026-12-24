@@ -16,11 +16,11 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     /** 变更版本；外部字段change_version。 */
     @JsonProperty("change_version") private final String changeVersion;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 性质；外部字段wo_property。 */
     @JsonProperty("wo_property") private final String woProperty;
     /** 状态码；外部字段status。 */
@@ -66,9 +66,9 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     /** 最晚完工日期；外部字段actual_complete_date。 */
     @JsonProperty("actual_complete_date") private final String actualCompleteDate;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 生产部门编码；外部字段production_department_no。 */
     @JsonProperty("production_department_no") private final String productionDepartmentNo;
     /** 生产部门名称；外部字段production_department_name。 */
@@ -100,7 +100,7 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     /** 依工序领料；外部字段picking_by_op_seq。 */
     @JsonProperty("picking_by_op_seq") private final Boolean pickingByOpSeq;
     /** 生产批号；外部字段plot_no。 */
-    @JsonProperty("plot_no") private final JsonNode plotNo;
+    @JsonProperty("plot_no") private final String plotNo;
     /** 预计产量第二数量；外部字段plan_output_second_qty。 */
     @JsonProperty("plan_output_second_qty") private final BigDecimal planOutputSecondQty;
     /** 审核人编号；外部字段approver_no。 */
@@ -140,25 +140,25 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 工艺路线品号；外部字段process_item_no。 */
-    @JsonProperty("process_item_no") private final JsonNode processItemNo;
+    @JsonProperty("process_item_no") private final String processItemNo;
     /** 工艺路线特征码；外部字段process_item_feature_no。 */
-    @JsonProperty("process_item_feature_no") private final JsonNode processItemFeatureNo;
+    @JsonProperty("process_item_feature_no") private final String processItemFeatureNo;
     /** 工单变更单单身；外部字段wo_change_detail。 */
     @JsonProperty("wo_change_detail") private final List<MoChangeReadResponseDataMoChangeD> woChangeDetail;
 
@@ -166,9 +166,9 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
         super(node);
         docNo = text("doc_no");
         changeVersion = text("change_version");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         woProperty = text("wo_property");
         status = text("status");
         isEmergency = exchangeBool("is_emergency");
@@ -191,8 +191,8 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
         planCompleteDate = text("plan_complete_date");
         actualStartDate = text("actual_start_date");
         actualCompleteDate = text("actual_complete_date");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
         productionDepartmentNo = text("production_department_no");
         productionDepartmentName = text("production_department_name");
         productionControlNo = text("production_control_no");
@@ -208,7 +208,7 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
         approveStatus = text("approve_status");
         stockInApplication = exchangeBool("stock_in_application");
         pickingByOpSeq = exchangeBool("picking_by_op_seq");
-        plotNo = value("plot_no");
+        plotNo = text("plot_no");
         planOutputSecondQty = exchangeDecimal("plan_output_second_qty");
         approverNo = text("approver_no");
         approverName = text("approver_name");
@@ -228,16 +228,16 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        processItemNo = value("process_item_no");
-        processItemFeatureNo = value("process_item_feature_no");
+        processItemNo = text("process_item_no");
+        processItemFeatureNo = text("process_item_feature_no");
         woChangeDetail = records("wo_change_detail", MoChangeReadResponseDataMoChangeD::from);
     }
 
@@ -252,13 +252,13 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     public String getChangeVersion() { return changeVersion; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取性质（wo_property）；缺失/null和未知字段可由getSource区分。 */
     public String getWoProperty() { return woProperty; }
@@ -327,10 +327,10 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     public String getActualCompleteDate() { return actualCompleteDate; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取生产部门编码（production_department_no）；缺失/null和未知字段可由getSource区分。 */
     public String getProductionDepartmentNo() { return productionDepartmentNo; }
@@ -378,7 +378,7 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     public Boolean getPickingByOpSeq() { return pickingByOpSeq; }
 
     /** 读取生产批号（plot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlotNo() { return plotNo.deepCopy(); }
+    public String getPlotNo() { return plotNo; }
 
     /** 读取预计产量第二数量（plan_output_second_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPlanOutputSecondQty() { return planOutputSecondQty; }
@@ -438,22 +438,22 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -462,10 +462,10 @@ public final class MoChangeReadResponseData extends E10ObservedRecord {
     public String getUdf042() { return udf042; }
 
     /** 读取工艺路线品号（process_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessItemNo() { return processItemNo.deepCopy(); }
+    public String getProcessItemNo() { return processItemNo; }
 
     /** 读取工艺路线特征码（process_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessItemFeatureNo() { return processItemFeatureNo.deepCopy(); }
+    public String getProcessItemFeatureNo() { return processItemFeatureNo; }
 
     /** 读取工单变更单单身（wo_change_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<MoChangeReadResponseDataMoChangeD> getWoChangeDetail() { return woChangeDetail; }

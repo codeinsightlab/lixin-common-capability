@@ -17,11 +17,11 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     /** 检验顺序；外部字段inspection_order。 */
     @JsonProperty("inspection_order") private final BigInteger inspectionOrder;
     /** 检验项目编号；外部字段inspection_item_no。 */
-    @JsonProperty("inspection_item_no") private final JsonNode inspectionItemNo;
+    @JsonProperty("inspection_item_no") private final String inspectionItemNo;
     /** 检验项目名称；外部字段inspection_item_name。 */
-    @JsonProperty("inspection_item_name") private final JsonNode inspectionItemName;
+    @JsonProperty("inspection_item_name") private final String inspectionItemName;
     /** 缺点等级；外部字段defect_grade。 */
-    @JsonProperty("defect_grade") private final JsonNode defectGrade;
+    @JsonProperty("defect_grade") private final String defectGrade;
     /** 抽样数量；外部字段sampling_qty。 */
     @JsonProperty("sampling_qty") private final BigDecimal samplingQty;
     /** 允收数量Ac；外部字段accepted_qty。 */
@@ -31,15 +31,15 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     /** 不良数量；外部字段defect_qty。 */
     @JsonProperty("defect_qty") private final BigDecimal defectQty;
     /** 不良原因编号；外部字段defect_reason_no。 */
-    @JsonProperty("defect_reason_no") private final JsonNode defectReasonNo;
+    @JsonProperty("defect_reason_no") private final String defectReasonNo;
     /** 不良原因说明；外部字段defect_reason_description。 */
-    @JsonProperty("defect_reason_description") private final JsonNode defectReasonDescription;
+    @JsonProperty("defect_reason_description") private final String defectReasonDescription;
     /** 合格；外部字段eligible。 */
     @JsonProperty("eligible") private final Boolean eligible;
     /** 影响判定；外部字段effect_judge。 */
     @JsonProperty("effect_judge") private final Boolean effectJudge;
     /** 检验标准说明；外部字段inspection_standard_description。 */
-    @JsonProperty("inspection_standard_description") private final JsonNode inspectionStandardDescription;
+    @JsonProperty("inspection_standard_description") private final String inspectionStandardDescription;
     /** 规范上限；外部字段specification_upper_limit。 */
     @JsonProperty("specification_upper_limit") private final BigDecimal specificationUpperLimit;
     /** 检验上限；外部字段inspection_upper_limit。 */
@@ -51,7 +51,7 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     /** 检验下限；外部字段inspection_lower_limit。 */
     @JsonProperty("inspection_lower_limit") private final BigDecimal inspectionLowerLimit;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -65,17 +65,17 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -91,36 +91,36 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
         super(node);
         seq = exchangeInteger("seq");
         inspectionOrder = exchangeInteger("inspection_order");
-        inspectionItemNo = value("inspection_item_no");
-        inspectionItemName = value("inspection_item_name");
-        defectGrade = value("defect_grade");
+        inspectionItemNo = text("inspection_item_no");
+        inspectionItemName = text("inspection_item_name");
+        defectGrade = text("defect_grade");
         samplingQty = exchangeDecimal("sampling_qty");
         acceptedQty = exchangeDecimal("accepted_qty");
         rejectedQty = exchangeDecimal("rejected_qty");
         defectQty = exchangeDecimal("defect_qty");
-        defectReasonNo = value("defect_reason_no");
-        defectReasonDescription = value("defect_reason_description");
+        defectReasonNo = text("defect_reason_no");
+        defectReasonDescription = text("defect_reason_description");
         eligible = exchangeBool("eligible");
         effectJudge = exchangeBool("effect_judge");
-        inspectionStandardDescription = value("inspection_standard_description");
+        inspectionStandardDescription = text("inspection_standard_description");
         specificationUpperLimit = exchangeDecimal("specification_upper_limit");
         inspectionUpperLimit = exchangeDecimal("inspection_upper_limit");
         inspectionStandardValue = exchangeDecimal("inspection_standard_value");
         specificationLowerLimit = exchangeDecimal("specification_lower_limit");
         inspectionLowerLimit = exchangeDecimal("inspection_lower_limit");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         repeatInspection = records("repeat_inspection", StockQcInspectionReadResponseDataStockQcInspectionDStockQcInspectionSd::from);
@@ -139,13 +139,13 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     public BigInteger getInspectionOrder() { return inspectionOrder; }
 
     /** 读取检验项目编号（inspection_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemNo() { return inspectionItemNo.deepCopy(); }
+    public String getInspectionItemNo() { return inspectionItemNo; }
 
     /** 读取检验项目名称（inspection_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionItemName() { return inspectionItemName.deepCopy(); }
+    public String getInspectionItemName() { return inspectionItemName; }
 
     /** 读取缺点等级（defect_grade）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectGrade() { return defectGrade.deepCopy(); }
+    public String getDefectGrade() { return defectGrade; }
 
     /** 读取抽样数量（sampling_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSamplingQty() { return samplingQty; }
@@ -160,10 +160,10 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     public BigDecimal getDefectQty() { return defectQty; }
 
     /** 读取不良原因编号（defect_reason_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonNo() { return defectReasonNo.deepCopy(); }
+    public String getDefectReasonNo() { return defectReasonNo; }
 
     /** 读取不良原因说明（defect_reason_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefectReasonDescription() { return defectReasonDescription.deepCopy(); }
+    public String getDefectReasonDescription() { return defectReasonDescription; }
 
     /** 读取合格（eligible）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEligible() { return eligible; }
@@ -172,7 +172,7 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     public Boolean getEffectJudge() { return effectJudge; }
 
     /** 读取检验标准说明（inspection_standard_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionStandardDescription() { return inspectionStandardDescription.deepCopy(); }
+    public String getInspectionStandardDescription() { return inspectionStandardDescription; }
 
     /** 读取规范上限（specification_upper_limit）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSpecificationUpperLimit() { return specificationUpperLimit; }
@@ -190,7 +190,7 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     public BigDecimal getInspectionLowerLimit() { return inspectionLowerLimit; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -211,22 +211,22 @@ public final class StockQcInspectionReadResponseDataStockQcInspectionD extends E
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

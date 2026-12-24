@@ -11,9 +11,9 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoSplitReadResponseData extends E10ObservedRecord {
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 工单单号；外部字段wo_no。 */
     @JsonProperty("wo_no") private final String woNo;
     /** 批工单；外部字段lot_wo_flag。 */
@@ -31,33 +31,33 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     /** 拆分日期；外部字段split_date。 */
     @JsonProperty("split_date") private final String splitDate;
     /** 性质；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 工作中心名称；外部字段workstation_name。 */
-    @JsonProperty("workstation_name") private final JsonNode workstationName;
+    @JsonProperty("workstation_name") private final String workstationName;
     /** 产品品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 产品品号；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 产品规格；外部字段item_spec。 */
     @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 工程码；外部字段e_code。 */
-    @JsonProperty("e_code") private final JsonNode eCode;
+    @JsonProperty("e_code") private final String eCode;
     /** 图号；外部字段drawing_no。 */
-    @JsonProperty("drawing_no") private final JsonNode drawingNo;
+    @JsonProperty("drawing_no") private final String drawingNo;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 工艺管理；外部字段item_routing_control。 */
     @JsonProperty("item_routing_control") private final String itemRoutingControl;
     /** 工艺路线；外部字段routing_des。 */
-    @JsonProperty("routing_des") private final JsonNode routingDes;
+    @JsonProperty("routing_des") private final String routingDes;
     /** 预计产量；外部字段plan_qty。 */
     @JsonProperty("plan_qty") private final BigDecimal planQty;
     /** 预计开工日期；外部字段plan_start_date。 */
@@ -79,9 +79,9 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     /** 新性质；外部字段new_source_type_key。 */
     @JsonProperty("new_source_type_key") private final String newSourceTypeKey;
     /** 新工作中心编号；外部字段new_workstation_no。 */
-    @JsonProperty("new_workstation_no") private final JsonNode newWorkstationNo;
+    @JsonProperty("new_workstation_no") private final String newWorkstationNo;
     /** 新工作中心名称；外部字段new_workstation_name。 */
-    @JsonProperty("new_workstation_name") private final JsonNode newWorkstationName;
+    @JsonProperty("new_workstation_name") private final String newWorkstationName;
     /** 新预计开工日期；外部字段new_plan_start_date。 */
     @JsonProperty("new_plan_start_date") private final String newPlanStartDate;
     /** 新预计完工日期；外部字段new_plan_complete_date。 */
@@ -121,9 +121,9 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 新工单单号；外部字段new_wo_no。 */
-    @JsonProperty("new_wo_no") private final JsonNode newWoNo;
+    @JsonProperty("new_wo_no") private final String newWoNo;
     /** 可拆分数量；外部字段split_qty。 */
-    @JsonProperty("split_qty") private final JsonNode splitQty;
+    @JsonProperty("split_qty") private final String splitQty;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -137,17 +137,17 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -155,8 +155,8 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
 
     private MoSplitReadResponseData(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         woNo = text("wo_no");
         lotWoFlag = exchangeBool("lot_wo_flag");
         lotNo = text("lot_no");
@@ -165,20 +165,20 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
         ineffectiveDate = text("ineffective_date");
         splitSeq = text("split_seq");
         splitDate = text("split_date");
-        sourceTypeKey = value("source_type_key");
-        workstationNo = value("workstation_no");
-        workstationName = value("workstation_name");
-        itemNo = value("item_no");
-        itemName = value("item_name");
+        sourceTypeKey = text("source_type_key");
+        workstationNo = text("workstation_no");
+        workstationName = text("workstation_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
         itemSpec = text("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        eCode = value("e_code");
-        drawingNo = value("drawing_no");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        eCode = text("e_code");
+        drawingNo = text("drawing_no");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
         itemRoutingControl = text("item_routing_control");
-        routingDes = value("routing_des");
+        routingDes = text("routing_des");
         planQty = exchangeDecimal("plan_qty");
         planStartDate = text("plan_start_date");
         planCompleteDate = text("plan_complete_date");
@@ -189,8 +189,8 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
         newDocTypeNo = text("new_doc_type_no");
         newDocTypeName = text("new_doc_type_name");
         newSourceTypeKey = text("new_source_type_key");
-        newWorkstationNo = value("new_workstation_no");
-        newWorkstationName = value("new_workstation_name");
+        newWorkstationNo = text("new_workstation_no");
+        newWorkstationName = text("new_workstation_name");
         newPlanStartDate = text("new_plan_start_date");
         newPlanCompleteDate = text("new_plan_complete_date");
         newPlannedQty = exchangeDecimal("new_planned_qty");
@@ -210,20 +210,20 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
         modifyUserNo = text("modify_user_no");
         modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        newWoNo = value("new_wo_no");
-        splitQty = value("split_qty");
+        newWoNo = text("new_wo_no");
+        splitQty = text("split_qty");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -233,10 +233,10 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     public static MoSplitReadResponseData from(JsonNode node) { return new MoSplitReadResponseData(node); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取工单单号（wo_no）；缺失/null和未知字段可由getSource区分。 */
     public String getWoNo() { return woNo; }
@@ -263,46 +263,46 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     public String getSplitDate() { return splitDate; }
 
     /** 读取性质（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取工作中心名称（workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationName() { return workstationName.deepCopy(); }
+    public String getWorkstationName() { return workstationName; }
 
     /** 读取产品品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取产品品号（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取产品规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
     public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取工程码（e_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getECode() { return eCode.deepCopy(); }
+    public String getECode() { return eCode; }
 
     /** 读取图号（drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNo() { return drawingNo.deepCopy(); }
+    public String getDrawingNo() { return drawingNo; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取工艺管理（item_routing_control）；缺失/null和未知字段可由getSource区分。 */
     public String getItemRoutingControl() { return itemRoutingControl; }
 
     /** 读取工艺路线（routing_des）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRoutingDes() { return routingDes.deepCopy(); }
+    public String getRoutingDes() { return routingDes; }
 
     /** 读取预计产量（plan_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPlanQty() { return planQty; }
@@ -335,10 +335,10 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     public String getNewSourceTypeKey() { return newSourceTypeKey; }
 
     /** 读取新工作中心编号（new_workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewWorkstationNo() { return newWorkstationNo.deepCopy(); }
+    public String getNewWorkstationNo() { return newWorkstationNo; }
 
     /** 读取新工作中心名称（new_workstation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewWorkstationName() { return newWorkstationName.deepCopy(); }
+    public String getNewWorkstationName() { return newWorkstationName; }
 
     /** 读取新预计开工日期（new_plan_start_date）；缺失/null和未知字段可由getSource区分。 */
     public String getNewPlanStartDate() { return newPlanStartDate; }
@@ -398,10 +398,10 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     public String getModifyDate() { return modifyDate; }
 
     /** 读取新工单单号（new_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewWoNo() { return newWoNo.deepCopy(); }
+    public String getNewWoNo() { return newWoNo; }
 
     /** 读取可拆分数量（split_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSplitQty() { return splitQty.deepCopy(); }
+    public String getSplitQty() { return splitQty; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -422,22 +422,22 @@ public final class MoSplitReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

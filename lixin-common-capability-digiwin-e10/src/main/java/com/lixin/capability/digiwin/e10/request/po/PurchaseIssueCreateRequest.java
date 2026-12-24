@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseIssueCreateRequest {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private String docTypeNo;
     /** 读取单据类型编号（doc_type_no）；null表示未提供。 */
-    public JsonNode getDocTypeNo() { return docTypeNo == null ? null : docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
     /** 设置单据类型编号（doc_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocTypeNo(JsonNode value) { docTypeNo = value == null ? null : value.deepCopy(); }
+    public void setDocTypeNo(String value) { docTypeNo = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -34,32 +33,32 @@ public final class PurchaseIssueCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private JsonNode supplierNo;
+    @JsonProperty("supplier_no") private String supplierNo;
     /** 读取供应商编号（supplier_no）；null表示未提供。 */
-    public JsonNode getSupplierNo() { return supplierNo == null ? null : supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
     /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierNo(JsonNode value) { supplierNo = value == null ? null : value.deepCopy(); }
+    public void setSupplierNo(String value) { supplierNo = value; }
 
     /** 仓管员编号；外部字段storage_staff_no。 */
-    @JsonProperty("storage_staff_no") private JsonNode storageStaffNo;
+    @JsonProperty("storage_staff_no") private String storageStaffNo;
     /** 读取仓管员编号（storage_staff_no）；null表示未提供。 */
-    public JsonNode getStorageStaffNo() { return storageStaffNo == null ? null : storageStaffNo.deepCopy(); }
+    public String getStorageStaffNo() { return storageStaffNo; }
     /** 设置仓管员编号（storage_staff_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setStorageStaffNo(JsonNode value) { storageStaffNo = value == null ? null : value.deepCopy(); }
+    public void setStorageStaffNo(String value) { storageStaffNo = value; }
 
     /** 仓库部门编号；外部字段warehouse_manage_department_no。 */
-    @JsonProperty("warehouse_manage_department_no") private JsonNode warehouseManageDepartmentNo;
+    @JsonProperty("warehouse_manage_department_no") private String warehouseManageDepartmentNo;
     /** 读取仓库部门编号（warehouse_manage_department_no）；null表示未提供。 */
-    public JsonNode getWarehouseManageDepartmentNo() { return warehouseManageDepartmentNo == null ? null : warehouseManageDepartmentNo.deepCopy(); }
+    public String getWarehouseManageDepartmentNo() { return warehouseManageDepartmentNo; }
     /** 设置仓库部门编号（warehouse_manage_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWarehouseManageDepartmentNo(JsonNode value) { warehouseManageDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setWarehouseManageDepartmentNo(String value) { warehouseManageDepartmentNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 采购退货出库单单身；外部字段purchase_return_stock_out_detail。 */
     @JsonProperty("purchase_return_stock_out_detail") private List<PurchaseIssueCreateDetail> purchaseReturnStockOutDetail;

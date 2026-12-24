@@ -2,33 +2,32 @@
 package com.lixin.capability.digiwin.e10.request.gl;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
-/** OAPI_GL_COMPANY_ACCPERIOD_INFO Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_GL_COMPANY_ACCPERIOD_INFO Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CompanyAccperiodInfoReadRequest {
-    /** 营运公司编号；外部字段Owner_Org_COMPANY_COMPANY_CODE。 */
-    @JsonProperty("Owner_Org_COMPANY_COMPANY_CODE") private JsonNode ownerOrgCompanyCompanyCode;
-    /** 读取营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgCompanyCompanyCode() { return ownerOrgCompanyCompanyCode == null ? null : ownerOrgCompanyCompanyCode.deepCopy(); }
-    /** 设置营运公司编号（Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgCompanyCompanyCode(JsonNode value) { ownerOrgCompanyCompanyCode = value == null ? null : value.deepCopy(); }
+    /** 营运公司编号；外部字段om_company_id。 */
+    @JsonProperty("om_company_id") private String omCompanyId;
+    /** 读取营运公司编号（om_company_id）；null表示未提供。 */
+    public String getOmCompanyId() { return omCompanyId; }
+    /** 设置营运公司编号（om_company_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmCompanyId(String value) { omCompanyId = value; }
 
-    /** 作用范围；外部字段EFFECT_AREA。 */
-    @JsonProperty("EFFECT_AREA") private BigInteger effectArea;
-    /** 读取作用范围（EFFECT_AREA）；null表示未提供。 */
-    public BigInteger getEffectArea() { return effectArea; }
-    /** 设置作用范围（EFFECT_AREA）；不做未获证实的类型转换或默认值填充。 */
-    public void setEffectArea(BigInteger value) { effectArea = value; }
+    /** 作用范围；外部字段effect_range。 */
+    @JsonProperty("effect_range") private BigInteger effectRange;
+    /** 读取作用范围（effect_range）；null表示未提供。 */
+    public BigInteger getEffectRange() { return effectRange; }
+    /** 设置作用范围（effect_range）；不做未获证实的类型转换或默认值填充。 */
+    public void setEffectRange(BigInteger value) { effectRange = value; }
 
-    /** 会计年度；外部字段ACCOUNT_YEAR。 */
-    @JsonProperty("ACCOUNT_YEAR") private JsonNode accountYear;
-    /** 读取会计年度（ACCOUNT_YEAR）；null表示未提供。 */
-    public JsonNode getAccountYear() { return accountYear == null ? null : accountYear.deepCopy(); }
-    /** 设置会计年度（ACCOUNT_YEAR）；不做未获证实的类型转换或默认值填充。 */
-    public void setAccountYear(JsonNode value) { accountYear = value == null ? null : value.deepCopy(); }
+    /** 会计年度；外部字段accounting_year。 */
+    @JsonProperty("accounting_year") private String accountingYear;
+    /** 读取会计年度（accounting_year）；null表示未提供。 */
+    public String getAccountingYear() { return accountingYear; }
+    /** 设置会计年度（accounting_year）；不做未获证实的类型转换或默认值填充。 */
+    public void setAccountingYear(String value) { accountingYear = value; }
 
 }

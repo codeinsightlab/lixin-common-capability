@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM_SALES Create_0001 request path=ITEM_SAL_FEATURE_VALUE；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,24 +9,24 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemSalesCreateRequestItemSalFeatureValue {
     /** 属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private JsonNode attributeValue;
+    @JsonProperty("attribute_value") private String attributeValue;
     /** 读取属性值（attribute_value）；null表示未提供。 */
-    public JsonNode getAttributeValue() { return attributeValue == null ? null : attributeValue.deepCopy(); }
+    public String getAttributeValue() { return attributeValue; }
     /** 设置属性值（attribute_value）；不做未获证实的类型转换或默认值填充。 */
-    public void setAttributeValue(JsonNode value) { attributeValue = value == null ? null : value.deepCopy(); }
+    public void setAttributeValue(String value) { attributeValue = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private JsonNode attributeValueDescription;
+    @JsonProperty("attribute_value_description") private String attributeValueDescription;
     /** 读取属性值描述（attribute_value_description）；null表示未提供。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription == null ? null : attributeValueDescription.deepCopy(); }
+    public String getAttributeValueDescription() { return attributeValueDescription; }
     /** 设置属性值描述（attribute_value_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setAttributeValueDescription(JsonNode value) { attributeValueDescription = value == null ? null : value.deepCopy(); }
+    public void setAttributeValueDescription(String value) { attributeValueDescription = value; }
 
 }

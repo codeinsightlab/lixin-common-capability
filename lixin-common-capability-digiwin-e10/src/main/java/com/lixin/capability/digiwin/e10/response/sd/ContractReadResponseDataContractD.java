@@ -15,33 +15,33 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private final String businessUnitNo;
     /** 业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
+    @JsonProperty("business_unit_name") private final String businessUnitName;
     /** 品名；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
+    @JsonProperty("item_desc") private final String itemDesc;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
+    @JsonProperty("valuation_unit_no") private final String valuationUnitNo;
     /** 计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
+    @JsonProperty("valuation_unit_name") private final String valuationUnitName;
     /** 属性值；外部字段attribute_value。 */
-    @JsonProperty("attribute_value") private final JsonNode attributeValue;
+    @JsonProperty("attribute_value") private final String attributeValue;
     /** 属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private final JsonNode attributeValueDescription;
+    @JsonProperty("attribute_value_description") private final String attributeValueDescription;
     /** 群组品号；外部字段group_item_no。 */
-    @JsonProperty("group_item_no") private final JsonNode groupItemNo;
+    @JsonProperty("group_item_no") private final String groupItemNo;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 商品类型；外部字段goods_type。 */
-    @JsonProperty("goods_type") private final JsonNode goodsType;
+    @JsonProperty("goods_type") private final String goodsType;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 金额；外部字段amount。 */
     @JsonProperty("amount") private final BigDecimal amount;
     /** 金额控制；外部字段amount_control。 */
@@ -55,9 +55,9 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     /** 业务数量上限；外部字段business_qty_upper_limit。 */
     @JsonProperty("business_qty_upper_limit") private final BigDecimal businessQtyUpperLimit;
     /** 结束码；外部字段end_code。 */
-    @JsonProperty("end_code") private final JsonNode endCode;
+    @JsonProperty("end_code") private final String endCode;
     /** 客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private final String customerItemNo;
     /** 折扣额；外部字段discount_amount。 */
     @JsonProperty("discount_amount") private final BigDecimal discountAmount;
     /** 折扣率；外部字段discount_rate。 */
@@ -75,95 +75,95 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     /** 单价控制；外部字段price_control。 */
     @JsonProperty("price_control") private final Boolean priceControl;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 数量限制；外部字段qty_limit。 */
     @JsonProperty("qty_limit") private final Boolean qtyLimit;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 本币税额；外部字段local_curr_tax。 */
     @JsonProperty("local_curr_tax") private final BigDecimal localCurrTax;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 原币税额；外部字段trans_curr_tax。 */
     @JsonProperty("trans_curr_tax") private final BigDecimal transCurrTax;
     /** 稅率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 来源单号；外部字段source_no。 */
-    @JsonProperty("source_no") private final JsonNode sourceNo;
+    @JsonProperty("source_no") private final String sourceNo;
     /** 来源序号；外部字段source_seq。 */
     @JsonProperty("source_seq") private final BigInteger sourceSeq;
     /** 预交货日；外部字段plan_delivery_date。 */
-    @JsonProperty("plan_delivery_date") private final JsonNode planDeliveryDate;
+    @JsonProperty("plan_delivery_date") private final String planDeliveryDate;
     /** 库存数量；外部字段inventory_qty。 */
     @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
     /** 已订计价数量；外部字段ordered_price_qty。 */
-    @JsonProperty("ordered_price_qty") private final JsonNode orderedPriceQty;
+    @JsonProperty("ordered_price_qty") private final String orderedPriceQty;
     /** 标准折扣率；外部字段standard_discount_rate。 */
-    @JsonProperty("standard_discount_rate") private final JsonNode standardDiscountRate;
+    @JsonProperty("standard_discount_rate") private final String standardDiscountRate;
     /** 标准单价；外部字段standard_price。 */
-    @JsonProperty("standard_price") private final JsonNode standardPrice;
+    @JsonProperty("standard_price") private final String standardPrice;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 销售合同发货计划；外部字段sales_contract_delivery_plan。 */
     @JsonProperty("sales_contract_delivery_plan") private final List<ContractReadResponseDataContractDContractSd> salesContractDeliveryPlan;
 
     private ContractReadResponseDataContractD(JsonNode node) {
         super(node);
         businessQty = exchangeDecimal("business_qty");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
-        itemDesc = value("item_desc");
-        itemSpec = value("item_spec");
+        businessUnitNo = text("business_unit_no");
+        businessUnitName = text("business_unit_name");
+        itemDesc = text("item_desc");
+        itemSpec = text("item_spec");
         valuationQty = exchangeDecimal("valuation_qty");
         seq = exchangeInteger("seq");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
-        attributeValue = value("attribute_value");
-        attributeValueDescription = value("attribute_value_description");
-        groupItemNo = value("group_item_no");
-        itemNo = value("item_no");
-        goodsType = value("goods_type");
-        itemFeatureNo = value("item_feature_no");
+        valuationUnitNo = text("valuation_unit_no");
+        valuationUnitName = text("valuation_unit_name");
+        attributeValue = text("attribute_value");
+        attributeValueDescription = text("attribute_value_description");
+        groupItemNo = text("group_item_no");
+        itemNo = text("item_no");
+        goodsType = text("goods_type");
+        itemFeatureNo = text("item_feature_no");
         amount = exchangeDecimal("amount");
         amountControl = exchangeBool("amount_control");
         transCurrAmountUpperLimit = exchangeDecimal("trans_curr_amount_upper_limit");
         localCurrNotTaxAmount = exchangeDecimal("local_curr_not_tax_amount");
         transCurrNotTaxAmount = exchangeDecimal("trans_curr_not_tax_amount");
         businessQtyUpperLimit = exchangeDecimal("business_qty_upper_limit");
-        endCode = value("end_code");
-        customerItemNo = value("customer_item_no");
+        endCode = text("end_code");
+        customerItemNo = text("customer_item_no");
         discountAmount = exchangeDecimal("discount_amount");
         discountRate = exchangeDecimal("discount_rate");
         afterDiscountPrice = exchangeDecimal("after_discount_price");
@@ -172,37 +172,37 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
         numberOfPieces = exchangeInteger("number_of_pieces");
         price = exchangeDecimal("price");
         priceControl = exchangeBool("price_control");
-        projectNo = value("project_no");
-        projectName = value("project_name");
+        projectNo = text("project_no");
+        projectName = text("project_name");
         qtyLimit = exchangeBool("qty_limit");
-        remark = value("remark");
-        sourceTypeKey = value("source_type_key");
+        remark = text("remark");
+        sourceTypeKey = text("source_type_key");
         localCurrTax = exchangeDecimal("local_curr_tax");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
         transCurrTax = exchangeDecimal("trans_curr_tax");
         taxRate = exchangeDecimal("tax_rate");
-        sourceNo = value("source_no");
+        sourceNo = text("source_no");
         sourceSeq = exchangeInteger("source_seq");
-        planDeliveryDate = value("plan_delivery_date");
+        planDeliveryDate = text("plan_delivery_date");
         inventoryQty = exchangeDecimal("inventory_qty");
-        orderedPriceQty = value("ordered_price_qty");
-        standardDiscountRate = value("standard_discount_rate");
-        standardPrice = value("standard_price");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        orderedPriceQty = text("ordered_price_qty");
+        standardDiscountRate = text("standard_discount_rate");
+        standardPrice = text("standard_price");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         salesContractDeliveryPlan = records("sales_contract_delivery_plan", ContractReadResponseDataContractDContractSd::from);
     }
 
@@ -214,16 +214,16 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     public BigDecimal getBusinessQty() { return businessQty; }
 
     /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
 
     /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
+    public String getBusinessUnitName() { return businessUnitName; }
 
     /** 读取品名（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationQty() { return valuationQty; }
@@ -232,28 +232,28 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     public BigInteger getSeq() { return seq; }
 
     /** 读取计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
+    public String getValuationUnitNo() { return valuationUnitNo; }
 
     /** 读取计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
+    public String getValuationUnitName() { return valuationUnitName; }
 
     /** 读取属性值（attribute_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValue() { return attributeValue.deepCopy(); }
+    public String getAttributeValue() { return attributeValue; }
 
     /** 读取属性值描述（attribute_value_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription.deepCopy(); }
+    public String getAttributeValueDescription() { return attributeValueDescription; }
 
     /** 读取群组品号（group_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGroupItemNo() { return groupItemNo.deepCopy(); }
+    public String getGroupItemNo() { return groupItemNo; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取商品类型（goods_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGoodsType() { return goodsType.deepCopy(); }
+    public String getGoodsType() { return goodsType; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取金额（amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAmount() { return amount; }
@@ -274,10 +274,10 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     public BigDecimal getBusinessQtyUpperLimit() { return businessQtyUpperLimit; }
 
     /** 读取结束码（end_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndCode() { return endCode.deepCopy(); }
+    public String getEndCode() { return endCode; }
 
     /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
 
     /** 读取折扣额（discount_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDiscountAmount() { return discountAmount; }
@@ -304,28 +304,28 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     public Boolean getPriceControl() { return priceControl; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取数量限制（qty_limit）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getQtyLimit() { return qtyLimit; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取本币税额（local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLocalCurrTax() { return localCurrTax; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取原币税额（trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransCurrTax() { return transCurrTax; }
@@ -334,67 +334,67 @@ public final class ContractReadResponseDataContractD extends E10ObservedRecord {
     public BigDecimal getTaxRate() { return taxRate; }
 
     /** 读取来源单号（source_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceNo() { return sourceNo.deepCopy(); }
+    public String getSourceNo() { return sourceNo; }
 
     /** 读取来源序号（source_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceSeq() { return sourceSeq; }
 
     /** 读取预交货日（plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanDeliveryDate() { return planDeliveryDate.deepCopy(); }
+    public String getPlanDeliveryDate() { return planDeliveryDate; }
 
     /** 读取库存数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInventoryQty() { return inventoryQty; }
 
     /** 读取已订计价数量（ordered_price_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrderedPriceQty() { return orderedPriceQty.deepCopy(); }
+    public String getOrderedPriceQty() { return orderedPriceQty; }
 
     /** 读取标准折扣率（standard_discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardDiscountRate() { return standardDiscountRate.deepCopy(); }
+    public String getStandardDiscountRate() { return standardDiscountRate; }
 
     /** 读取标准单价（standard_price）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardPrice() { return standardPrice.deepCopy(); }
+    public String getStandardPrice() { return standardPrice; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取销售合同发货计划（sales_contract_delivery_plan）；缺失/null和未知字段可由getSource区分。 */
     public List<ContractReadResponseDataContractDContractSd> getSalesContractDeliveryPlan() { return salesContractDeliveryPlan; }

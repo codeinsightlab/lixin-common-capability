@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_PO_NEGOTIATE Create_0001 request path=NEGOTIATE_ITEM.NEGOTIATE_D；只收录已定义字段，字段白名单不是必填规则。 */
@@ -11,25 +10,25 @@ import java.math.BigDecimal;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class NegotiateCreateRequestNegotiateItemNegotiateD {
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 含税；外部字段tax_included。 */
-    @JsonProperty("tax_included") private JsonNode taxIncluded;
+    @JsonProperty("tax_included") private String taxIncluded;
     /** 读取含税（tax_included）；null表示未提供。 */
-    public JsonNode getTaxIncluded() { return taxIncluded == null ? null : taxIncluded.deepCopy(); }
+    public String getTaxIncluded() { return taxIncluded; }
     /** 设置含税（tax_included）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxIncluded(JsonNode value) { taxIncluded = value == null ? null : value.deepCopy(); }
+    public void setTaxIncluded(String value) { taxIncluded = value; }
 
     /** 议价单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private JsonNode unitNo;
+    @JsonProperty("unit_no") private String unitNo;
     /** 读取议价单位编号（unit_no）；null表示未提供。 */
-    public JsonNode getUnitNo() { return unitNo == null ? null : unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
     /** 设置议价单位编号（unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUnitNo(JsonNode value) { unitNo = value == null ? null : value.deepCopy(); }
+    public void setUnitNo(String value) { unitNo = value; }
 
     /** 议价数量；外部字段negotiate_qty。 */
     @JsonProperty("negotiate_qty") private BigDecimal negotiateQty;
@@ -46,11 +45,11 @@ public final class NegotiateCreateRequestNegotiateItemNegotiateD {
     public void setPrice(BigDecimal value) { price = value; }
 
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 询价日期；外部字段inquiry_date。 */
     @JsonProperty("inquiry_date") private String inquiryDate;
@@ -81,10 +80,10 @@ public final class NegotiateCreateRequestNegotiateItemNegotiateD {
     public void setApprovePrice(BigDecimal value) { approvePrice = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

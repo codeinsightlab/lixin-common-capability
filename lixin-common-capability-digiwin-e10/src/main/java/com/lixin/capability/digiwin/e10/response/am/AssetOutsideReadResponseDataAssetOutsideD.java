@@ -14,35 +14,35 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
+    @JsonProperty("asset_no") private final String assetNo;
     /** 资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
+    @JsonProperty("asset_name") private final String assetName;
     /** 资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
+    @JsonProperty("asset_spec") private final String assetSpec;
     /** 资产状态；外部字段asset_status。 */
     @JsonProperty("asset_status") private final BigInteger assetStatus;
     /** 上次外送收回日期；外部字段previous_delivery_return_date。 */
     @JsonProperty("previous_delivery_return_date") private final String previousDeliveryReturnDate;
     /** 责任人编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private final JsonNode responsibilityEmployeeNo;
+    @JsonProperty("responsibility_employee_no") private final String responsibilityEmployeeNo;
     /** 责任人姓名；外部字段responsibility_employee_name。 */
-    @JsonProperty("responsibility_employee_name") private final JsonNode responsibilityEmployeeName;
+    @JsonProperty("responsibility_employee_name") private final String responsibilityEmployeeName;
     /** 责任部门编号；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
+    @JsonProperty("responsibility_department_no") private final String responsibilityDepartmentNo;
     /** 责任部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 外送地点；外部字段delivery_place。 */
-    @JsonProperty("delivery_place") private final JsonNode deliveryPlace;
+    @JsonProperty("delivery_place") private final String deliveryPlace;
     /** 预计收回日期；外部字段plan_return_date。 */
     @JsonProperty("plan_return_date") private final String planReturnDate;
     /** 收回状态；外部字段return_status。 */
     @JsonProperty("return_status") private final BigInteger returnStatus;
     /** 资产收回单；外部字段asset_return_no。 */
-    @JsonProperty("asset_return_no") private final JsonNode assetReturnNo;
+    @JsonProperty("asset_return_no") private final String assetReturnNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 备注2；外部字段remark2。 */
-    @JsonProperty("remark2") private final JsonNode remark2;
+    @JsonProperty("remark2") private final String remark2;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -56,17 +56,17 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -75,33 +75,33 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     private AssetOutsideReadResponseDataAssetOutsideD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        assetNo = value("asset_no");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
+        assetNo = text("asset_no");
+        assetName = text("asset_name");
+        assetSpec = text("asset_spec");
         assetStatus = exchangeInteger("asset_status");
         previousDeliveryReturnDate = text("previous_delivery_return_date");
-        responsibilityEmployeeNo = value("responsibility_employee_no");
-        responsibilityEmployeeName = value("responsibility_employee_name");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsibilityDepartmentName = value("responsibility_department_name");
-        deliveryPlace = value("delivery_place");
+        responsibilityEmployeeNo = text("responsibility_employee_no");
+        responsibilityEmployeeName = text("responsibility_employee_name");
+        responsibilityDepartmentNo = text("responsibility_department_no");
+        responsibilityDepartmentName = text("responsibility_department_name");
+        deliveryPlace = text("delivery_place");
         planReturnDate = text("plan_return_date");
         returnStatus = exchangeInteger("return_status");
-        assetReturnNo = value("asset_return_no");
-        remark = value("remark");
-        remark2 = value("remark2");
+        assetReturnNo = text("asset_return_no");
+        remark = text("remark");
+        remark2 = text("remark2");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -114,13 +114,13 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     public BigInteger getSeq() { return seq; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
+    public String getAssetNo() { return assetNo; }
 
     /** 读取资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
+    public String getAssetName() { return assetName; }
 
     /** 读取资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
+    public String getAssetSpec() { return assetSpec; }
 
     /** 读取资产状态（asset_status）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAssetStatus() { return assetStatus; }
@@ -129,19 +129,19 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     public String getPreviousDeliveryReturnDate() { return previousDeliveryReturnDate; }
 
     /** 读取责任人编号（responsibility_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo.deepCopy(); }
+    public String getResponsibilityEmployeeNo() { return responsibilityEmployeeNo; }
 
     /** 读取责任人姓名（responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeName() { return responsibilityEmployeeName.deepCopy(); }
+    public String getResponsibilityEmployeeName() { return responsibilityEmployeeName; }
 
     /** 读取责任部门编号（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
+    public String getResponsibilityDepartmentNo() { return responsibilityDepartmentNo; }
 
     /** 读取责任部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取外送地点（delivery_place）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeliveryPlace() { return deliveryPlace.deepCopy(); }
+    public String getDeliveryPlace() { return deliveryPlace; }
 
     /** 读取预计收回日期（plan_return_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanReturnDate() { return planReturnDate; }
@@ -150,13 +150,13 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     public BigInteger getReturnStatus() { return returnStatus; }
 
     /** 读取资产收回单（asset_return_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetReturnNo() { return assetReturnNo.deepCopy(); }
+    public String getAssetReturnNo() { return assetReturnNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取备注2（remark2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark2() { return remark2.deepCopy(); }
+    public String getRemark2() { return remark2; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -177,22 +177,22 @@ public final class AssetOutsideReadResponseDataAssetOutsideD extends E10Observed
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

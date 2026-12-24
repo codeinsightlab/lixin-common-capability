@@ -10,152 +10,152 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemReadResponseDataPackingMode extends E10ObservedRecord {
     /** 包装方式；外部字段packing_method。 */
-    @JsonProperty("packing_method") private final JsonNode packingMethod;
+    @JsonProperty("packing_method") private final String packingMethod;
     /** 描述；外部字段description。 */
-    @JsonProperty("description") private final JsonNode description;
+    @JsonProperty("description") private final String description;
     /** 主要包装方式；外部字段main_packing_mode。 */
-    @JsonProperty("main_packing_mode") private final JsonNode mainPackingMode;
+    @JsonProperty("main_packing_mode") private final String mainPackingMode;
     /** 最小包装单位编号；外部字段min_packing_unit_no。 */
-    @JsonProperty("min_packing_unit_no") private final JsonNode minPackingUnitNo;
+    @JsonProperty("min_packing_unit_no") private final String minPackingUnitNo;
     /** 最小包装单位名称；外部字段min_packing_unit_name。 */
-    @JsonProperty("min_packing_unit_name") private final JsonNode minPackingUnitName;
+    @JsonProperty("min_packing_unit_name") private final String minPackingUnitName;
     /** 最小包装容量；外部字段min_package_capacity。 */
-    @JsonProperty("min_package_capacity") private final JsonNode minPackageCapacity;
+    @JsonProperty("min_package_capacity") private final String minPackageCapacity;
     /** 最小包装重量；外部字段min_packing_weight。 */
-    @JsonProperty("min_packing_weight") private final JsonNode minPackingWeight;
+    @JsonProperty("min_packing_weight") private final String minPackingWeight;
     /** 小包装单位编号；外部字段small_packing_unit_no。 */
-    @JsonProperty("small_packing_unit_no") private final JsonNode smallPackingUnitNo;
+    @JsonProperty("small_packing_unit_no") private final String smallPackingUnitNo;
     /** 小包装单位名称；外部字段small_packing_unit_name。 */
-    @JsonProperty("small_packing_unit_name") private final JsonNode smallPackingUnitName;
+    @JsonProperty("small_packing_unit_name") private final String smallPackingUnitName;
     /** 小包装容量；外部字段small_package_capacity。 */
-    @JsonProperty("small_package_capacity") private final JsonNode smallPackageCapacity;
+    @JsonProperty("small_package_capacity") private final String smallPackageCapacity;
     /** 小包装重量；外部字段small_packing_weight。 */
-    @JsonProperty("small_packing_weight") private final JsonNode smallPackingWeight;
+    @JsonProperty("small_packing_weight") private final String smallPackingWeight;
     /** 中包装单位编号；外部字段medium_packing_unit_no。 */
-    @JsonProperty("medium_packing_unit_no") private final JsonNode mediumPackingUnitNo;
+    @JsonProperty("medium_packing_unit_no") private final String mediumPackingUnitNo;
     /** 中包装单位名称；外部字段medium_packing_unit_name。 */
-    @JsonProperty("medium_packing_unit_name") private final JsonNode mediumPackingUnitName;
+    @JsonProperty("medium_packing_unit_name") private final String mediumPackingUnitName;
     /** 中包装容量；外部字段medium_package_capacity。 */
-    @JsonProperty("medium_package_capacity") private final JsonNode mediumPackageCapacity;
+    @JsonProperty("medium_package_capacity") private final String mediumPackageCapacity;
     /** 中包装重量；外部字段medium_packing_weight。 */
-    @JsonProperty("medium_packing_weight") private final JsonNode mediumPackingWeight;
+    @JsonProperty("medium_packing_weight") private final String mediumPackingWeight;
     /** 大包装单位编号；外部字段big_packing_unit_no。 */
-    @JsonProperty("big_packing_unit_no") private final JsonNode bigPackingUnitNo;
+    @JsonProperty("big_packing_unit_no") private final String bigPackingUnitNo;
     /** 大包装单位名称；外部字段big_packing_unit_name。 */
-    @JsonProperty("big_packing_unit_name") private final JsonNode bigPackingUnitName;
+    @JsonProperty("big_packing_unit_name") private final String bigPackingUnitName;
     /** 大包装容量；外部字段big_package_capacity。 */
-    @JsonProperty("big_package_capacity") private final JsonNode bigPackageCapacity;
+    @JsonProperty("big_package_capacity") private final String bigPackageCapacity;
     /** 大包装重量；外部字段big_packing_weight。 */
-    @JsonProperty("big_packing_weight") private final JsonNode bigPackingWeight;
+    @JsonProperty("big_packing_weight") private final String bigPackingWeight;
     /** 包装数量；外部字段packing_qty。 */
-    @JsonProperty("packing_qty") private final JsonNode packingQty;
+    @JsonProperty("packing_qty") private final String packingQty;
     /** 包装净重；外部字段packing_net_weight。 */
-    @JsonProperty("packing_net_weight") private final JsonNode packingNetWeight;
+    @JsonProperty("packing_net_weight") private final String packingNetWeight;
     /** 包装毛重；外部字段packing_gross_weight。 */
-    @JsonProperty("packing_gross_weight") private final JsonNode packingGrossWeight;
+    @JsonProperty("packing_gross_weight") private final String packingGrossWeight;
     /** 长；外部字段length。 */
-    @JsonProperty("length") private final JsonNode length;
+    @JsonProperty("length") private final String length;
     /** 宽；外部字段width。 */
-    @JsonProperty("width") private final JsonNode width;
+    @JsonProperty("width") private final String width;
     /** 高；外部字段heigth。 */
-    @JsonProperty("heigth") private final JsonNode heigth;
+    @JsonProperty("heigth") private final String heigth;
     /** 包装材积；外部字段packing_cuft_size。 */
-    @JsonProperty("packing_cuft_size") private final JsonNode packingCuftSize;
+    @JsonProperty("packing_cuft_size") private final String packingCuftSize;
     /** 包装重量单位编号；外部字段packing_weight_unit_no。 */
-    @JsonProperty("packing_weight_unit_no") private final JsonNode packingWeightUnitNo;
+    @JsonProperty("packing_weight_unit_no") private final String packingWeightUnitNo;
     /** 包装重量单位名称；外部字段packing_weight_unit_name。 */
-    @JsonProperty("packing_weight_unit_name") private final JsonNode packingWeightUnitName;
+    @JsonProperty("packing_weight_unit_name") private final String packingWeightUnitName;
     /** 长度单位编号；外部字段length_unit_no。 */
-    @JsonProperty("length_unit_no") private final JsonNode lengthUnitNo;
+    @JsonProperty("length_unit_no") private final String lengthUnitNo;
     /** 长度单位名称；外部字段length_unit_name。 */
-    @JsonProperty("length_unit_name") private final JsonNode lengthUnitName;
+    @JsonProperty("length_unit_name") private final String lengthUnitName;
     /** 体积单位编号；外部字段volume_unit_no。 */
-    @JsonProperty("volume_unit_no") private final JsonNode volumeUnitNo;
+    @JsonProperty("volume_unit_no") private final String volumeUnitNo;
     /** 体积单位名称；外部字段volume_unit_name。 */
-    @JsonProperty("volume_unit_name") private final JsonNode volumeUnitName;
+    @JsonProperty("volume_unit_name") private final String volumeUnitName;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private ItemReadResponseDataPackingMode(JsonNode node) {
         super(node);
-        packingMethod = value("packing_method");
-        description = value("description");
-        mainPackingMode = value("main_packing_mode");
-        minPackingUnitNo = value("min_packing_unit_no");
-        minPackingUnitName = value("min_packing_unit_name");
-        minPackageCapacity = value("min_package_capacity");
-        minPackingWeight = value("min_packing_weight");
-        smallPackingUnitNo = value("small_packing_unit_no");
-        smallPackingUnitName = value("small_packing_unit_name");
-        smallPackageCapacity = value("small_package_capacity");
-        smallPackingWeight = value("small_packing_weight");
-        mediumPackingUnitNo = value("medium_packing_unit_no");
-        mediumPackingUnitName = value("medium_packing_unit_name");
-        mediumPackageCapacity = value("medium_package_capacity");
-        mediumPackingWeight = value("medium_packing_weight");
-        bigPackingUnitNo = value("big_packing_unit_no");
-        bigPackingUnitName = value("big_packing_unit_name");
-        bigPackageCapacity = value("big_package_capacity");
-        bigPackingWeight = value("big_packing_weight");
-        packingQty = value("packing_qty");
-        packingNetWeight = value("packing_net_weight");
-        packingGrossWeight = value("packing_gross_weight");
-        length = value("length");
-        width = value("width");
-        heigth = value("heigth");
-        packingCuftSize = value("packing_cuft_size");
-        packingWeightUnitNo = value("packing_weight_unit_no");
-        packingWeightUnitName = value("packing_weight_unit_name");
-        lengthUnitNo = value("length_unit_no");
-        lengthUnitName = value("length_unit_name");
-        volumeUnitNo = value("volume_unit_no");
-        volumeUnitName = value("volume_unit_name");
-        approveStatus = value("approve_status");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        packingMethod = text("packing_method");
+        description = text("description");
+        mainPackingMode = text("main_packing_mode");
+        minPackingUnitNo = text("min_packing_unit_no");
+        minPackingUnitName = text("min_packing_unit_name");
+        minPackageCapacity = text("min_package_capacity");
+        minPackingWeight = text("min_packing_weight");
+        smallPackingUnitNo = text("small_packing_unit_no");
+        smallPackingUnitName = text("small_packing_unit_name");
+        smallPackageCapacity = text("small_package_capacity");
+        smallPackingWeight = text("small_packing_weight");
+        mediumPackingUnitNo = text("medium_packing_unit_no");
+        mediumPackingUnitName = text("medium_packing_unit_name");
+        mediumPackageCapacity = text("medium_package_capacity");
+        mediumPackingWeight = text("medium_packing_weight");
+        bigPackingUnitNo = text("big_packing_unit_no");
+        bigPackingUnitName = text("big_packing_unit_name");
+        bigPackageCapacity = text("big_package_capacity");
+        bigPackingWeight = text("big_packing_weight");
+        packingQty = text("packing_qty");
+        packingNetWeight = text("packing_net_weight");
+        packingGrossWeight = text("packing_gross_weight");
+        length = text("length");
+        width = text("width");
+        heigth = text("heigth");
+        packingCuftSize = text("packing_cuft_size");
+        packingWeightUnitNo = text("packing_weight_unit_no");
+        packingWeightUnitName = text("packing_weight_unit_name");
+        lengthUnitNo = text("length_unit_no");
+        lengthUnitName = text("length_unit_name");
+        volumeUnitNo = text("volume_unit_no");
+        volumeUnitName = text("volume_unit_name");
+        approveStatus = text("approve_status");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -163,147 +163,147 @@ public final class ItemReadResponseDataPackingMode extends E10ObservedRecord {
     public static ItemReadResponseDataPackingMode from(JsonNode node) { return new ItemReadResponseDataPackingMode(node); }
 
     /** 读取包装方式（packing_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingMethod() { return packingMethod.deepCopy(); }
+    public String getPackingMethod() { return packingMethod; }
 
     /** 读取描述（description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDescription() { return description.deepCopy(); }
+    public String getDescription() { return description; }
 
     /** 读取主要包装方式（main_packing_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMainPackingMode() { return mainPackingMode.deepCopy(); }
+    public String getMainPackingMode() { return mainPackingMode; }
 
     /** 读取最小包装单位编号（min_packing_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMinPackingUnitNo() { return minPackingUnitNo.deepCopy(); }
+    public String getMinPackingUnitNo() { return minPackingUnitNo; }
 
     /** 读取最小包装单位名称（min_packing_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMinPackingUnitName() { return minPackingUnitName.deepCopy(); }
+    public String getMinPackingUnitName() { return minPackingUnitName; }
 
     /** 读取最小包装容量（min_package_capacity）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMinPackageCapacity() { return minPackageCapacity.deepCopy(); }
+    public String getMinPackageCapacity() { return minPackageCapacity; }
 
     /** 读取最小包装重量（min_packing_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMinPackingWeight() { return minPackingWeight.deepCopy(); }
+    public String getMinPackingWeight() { return minPackingWeight; }
 
     /** 读取小包装单位编号（small_packing_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSmallPackingUnitNo() { return smallPackingUnitNo.deepCopy(); }
+    public String getSmallPackingUnitNo() { return smallPackingUnitNo; }
 
     /** 读取小包装单位名称（small_packing_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSmallPackingUnitName() { return smallPackingUnitName.deepCopy(); }
+    public String getSmallPackingUnitName() { return smallPackingUnitName; }
 
     /** 读取小包装容量（small_package_capacity）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSmallPackageCapacity() { return smallPackageCapacity.deepCopy(); }
+    public String getSmallPackageCapacity() { return smallPackageCapacity; }
 
     /** 读取小包装重量（small_packing_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSmallPackingWeight() { return smallPackingWeight.deepCopy(); }
+    public String getSmallPackingWeight() { return smallPackingWeight; }
 
     /** 读取中包装单位编号（medium_packing_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMediumPackingUnitNo() { return mediumPackingUnitNo.deepCopy(); }
+    public String getMediumPackingUnitNo() { return mediumPackingUnitNo; }
 
     /** 读取中包装单位名称（medium_packing_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMediumPackingUnitName() { return mediumPackingUnitName.deepCopy(); }
+    public String getMediumPackingUnitName() { return mediumPackingUnitName; }
 
     /** 读取中包装容量（medium_package_capacity）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMediumPackageCapacity() { return mediumPackageCapacity.deepCopy(); }
+    public String getMediumPackageCapacity() { return mediumPackageCapacity; }
 
     /** 读取中包装重量（medium_packing_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMediumPackingWeight() { return mediumPackingWeight.deepCopy(); }
+    public String getMediumPackingWeight() { return mediumPackingWeight; }
 
     /** 读取大包装单位编号（big_packing_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBigPackingUnitNo() { return bigPackingUnitNo.deepCopy(); }
+    public String getBigPackingUnitNo() { return bigPackingUnitNo; }
 
     /** 读取大包装单位名称（big_packing_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBigPackingUnitName() { return bigPackingUnitName.deepCopy(); }
+    public String getBigPackingUnitName() { return bigPackingUnitName; }
 
     /** 读取大包装容量（big_package_capacity）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBigPackageCapacity() { return bigPackageCapacity.deepCopy(); }
+    public String getBigPackageCapacity() { return bigPackageCapacity; }
 
     /** 读取大包装重量（big_packing_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBigPackingWeight() { return bigPackingWeight.deepCopy(); }
+    public String getBigPackingWeight() { return bigPackingWeight; }
 
     /** 读取包装数量（packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingQty() { return packingQty.deepCopy(); }
+    public String getPackingQty() { return packingQty; }
 
     /** 读取包装净重（packing_net_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingNetWeight() { return packingNetWeight.deepCopy(); }
+    public String getPackingNetWeight() { return packingNetWeight; }
 
     /** 读取包装毛重（packing_gross_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingGrossWeight() { return packingGrossWeight.deepCopy(); }
+    public String getPackingGrossWeight() { return packingGrossWeight; }
 
     /** 读取长（length）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLength() { return length.deepCopy(); }
+    public String getLength() { return length; }
 
     /** 读取宽（width）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWidth() { return width.deepCopy(); }
+    public String getWidth() { return width; }
 
     /** 读取高（heigth）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHeigth() { return heigth.deepCopy(); }
+    public String getHeigth() { return heigth; }
 
     /** 读取包装材积（packing_cuft_size）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingCuftSize() { return packingCuftSize.deepCopy(); }
+    public String getPackingCuftSize() { return packingCuftSize; }
 
     /** 读取包装重量单位编号（packing_weight_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingWeightUnitNo() { return packingWeightUnitNo.deepCopy(); }
+    public String getPackingWeightUnitNo() { return packingWeightUnitNo; }
 
     /** 读取包装重量单位名称（packing_weight_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingWeightUnitName() { return packingWeightUnitName.deepCopy(); }
+    public String getPackingWeightUnitName() { return packingWeightUnitName; }
 
     /** 读取长度单位编号（length_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLengthUnitNo() { return lengthUnitNo.deepCopy(); }
+    public String getLengthUnitNo() { return lengthUnitNo; }
 
     /** 读取长度单位名称（length_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLengthUnitName() { return lengthUnitName.deepCopy(); }
+    public String getLengthUnitName() { return lengthUnitName; }
 
     /** 读取体积单位编号（volume_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVolumeUnitNo() { return volumeUnitNo.deepCopy(); }
+    public String getVolumeUnitNo() { return volumeUnitNo; }
 
     /** 读取体积单位名称（volume_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVolumeUnitName() { return volumeUnitName.deepCopy(); }
+    public String getVolumeUnitName() { return volumeUnitName; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

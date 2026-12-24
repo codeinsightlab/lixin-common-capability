@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_PO_SUPPLIER Create_0001 request path=SUPPLIER_PROPERTY；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,24 +9,24 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierCreateRequestSupplierProperty {
     /** 属性值；外部字段property_value。 */
-    @JsonProperty("property_value") private JsonNode propertyValue;
+    @JsonProperty("property_value") private String propertyValue;
     /** 读取属性值（property_value）；null表示未提供。 */
-    public JsonNode getPropertyValue() { return propertyValue == null ? null : propertyValue.deepCopy(); }
+    public String getPropertyValue() { return propertyValue; }
     /** 设置属性值（property_value）；不做未获证实的类型转换或默认值填充。 */
-    public void setPropertyValue(JsonNode value) { propertyValue = value == null ? null : value.deepCopy(); }
+    public void setPropertyValue(String value) { propertyValue = value; }
 
     /** 属性值描述；外部字段attribute_value_description。 */
-    @JsonProperty("attribute_value_description") private JsonNode attributeValueDescription;
+    @JsonProperty("attribute_value_description") private String attributeValueDescription;
     /** 读取属性值描述（attribute_value_description）；null表示未提供。 */
-    public JsonNode getAttributeValueDescription() { return attributeValueDescription == null ? null : attributeValueDescription.deepCopy(); }
+    public String getAttributeValueDescription() { return attributeValueDescription; }
     /** 设置属性值描述（attribute_value_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setAttributeValueDescription(JsonNode value) { attributeValueDescription = value == null ? null : value.deepCopy(); }
+    public void setAttributeValueDescription(String value) { attributeValueDescription = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

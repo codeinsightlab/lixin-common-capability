@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerReqVoidResponseData extends E10ObservedRecord {
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
 
     private CustomerReqVoidResponseData(JsonNode node) {
         super(node);
-        customerNo = value("customer_no");
+        customerNo = text("customer_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class CustomerReqVoidResponseData extends E10ObservedRecord {
     public static CustomerReqVoidResponseData from(JsonNode node) { return new CustomerReqVoidResponseData(node); }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
 }

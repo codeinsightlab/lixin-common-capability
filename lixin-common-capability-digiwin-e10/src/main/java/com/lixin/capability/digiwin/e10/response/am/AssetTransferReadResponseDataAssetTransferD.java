@@ -14,55 +14,55 @@ public final class AssetTransferReadResponseDataAssetTransferD extends E10Observ
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
+    @JsonProperty("asset_no") private final String assetNo;
     /** 资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
+    @JsonProperty("asset_name") private final String assetName;
     /** 资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
+    @JsonProperty("asset_spec") private final String assetSpec;
     /** 上次转移日期；外部字段last_transfer_date。 */
     @JsonProperty("last_transfer_date") private final String lastTransferDate;
     /** 原责任组织类型；外部字段original_responsibility_org_type。 */
     @JsonProperty("original_responsibility_org_type") private final BigInteger originalResponsibilityOrgType;
     /** 原责任组织编号；外部字段original_responsibility_region_no。 */
-    @JsonProperty("original_responsibility_region_no") private final JsonNode originalResponsibilityRegionNo;
+    @JsonProperty("original_responsibility_region_no") private final String originalResponsibilityRegionNo;
     /** 原责任组织名称；外部字段original_responsibility_region_name。 */
-    @JsonProperty("original_responsibility_region_name") private final JsonNode originalResponsibilityRegionName;
+    @JsonProperty("original_responsibility_region_name") private final String originalResponsibilityRegionName;
     /** 原责任人编号；外部字段original_responsible_person_no。 */
-    @JsonProperty("original_responsible_person_no") private final JsonNode originalResponsiblePersonNo;
+    @JsonProperty("original_responsible_person_no") private final String originalResponsiblePersonNo;
     /** 原责任人姓名；外部字段original_responsible_person_name。 */
-    @JsonProperty("original_responsible_person_name") private final JsonNode originalResponsiblePersonName;
+    @JsonProperty("original_responsible_person_name") private final String originalResponsiblePersonName;
     /** 原责任部门编号；外部字段original_responsibility_department_no。 */
-    @JsonProperty("original_responsibility_department_no") private final JsonNode originalResponsibilityDepartmentNo;
+    @JsonProperty("original_responsibility_department_no") private final String originalResponsibilityDepartmentNo;
     /** 原责任部门名称；外部字段original_responsibility_department_name。 */
-    @JsonProperty("original_responsibility_department_name") private final JsonNode originalResponsibilityDepartmentName;
+    @JsonProperty("original_responsibility_department_name") private final String originalResponsibilityDepartmentName;
     /** 原费用归属分类编号；外部字段original_expense_attribution_classification_no。 */
-    @JsonProperty("original_expense_attribution_classification_no") private final JsonNode originalExpenseAttributionClassificationNo;
+    @JsonProperty("original_expense_attribution_classification_no") private final String originalExpenseAttributionClassificationNo;
     /** 原费用归属分类名称；外部字段original_expense_attribution_classification_name。 */
-    @JsonProperty("original_expense_attribution_classification_name") private final JsonNode originalExpenseAttributionClassificationName;
+    @JsonProperty("original_expense_attribution_classification_name") private final String originalExpenseAttributionClassificationName;
     /** 原存放地点；外部字段original_storage_location。 */
-    @JsonProperty("original_storage_location") private final JsonNode originalStorageLocation;
+    @JsonProperty("original_storage_location") private final String originalStorageLocation;
     /** 新责任组织类型；外部字段new_responsibility_org_type。 */
     @JsonProperty("new_responsibility_org_type") private final BigInteger newResponsibilityOrgType;
     /** 新责任组织编号；外部字段new_responsibility_region_no。 */
-    @JsonProperty("new_responsibility_region_no") private final JsonNode newResponsibilityRegionNo;
+    @JsonProperty("new_responsibility_region_no") private final String newResponsibilityRegionNo;
     /** 新责任组织名称；外部字段new_responsibility_region_name。 */
-    @JsonProperty("new_responsibility_region_name") private final JsonNode newResponsibilityRegionName;
+    @JsonProperty("new_responsibility_region_name") private final String newResponsibilityRegionName;
     /** 新责任人编号；外部字段new_responsible_person_no。 */
-    @JsonProperty("new_responsible_person_no") private final JsonNode newResponsiblePersonNo;
+    @JsonProperty("new_responsible_person_no") private final String newResponsiblePersonNo;
     /** 新责任人姓名；外部字段new_responsible_person_name。 */
-    @JsonProperty("new_responsible_person_name") private final JsonNode newResponsiblePersonName;
+    @JsonProperty("new_responsible_person_name") private final String newResponsiblePersonName;
     /** 新责任部门编号；外部字段new_responsibility_department_no。 */
-    @JsonProperty("new_responsibility_department_no") private final JsonNode newResponsibilityDepartmentNo;
+    @JsonProperty("new_responsibility_department_no") private final String newResponsibilityDepartmentNo;
     /** 新责任部门名称；外部字段new_responsibility_department_name。 */
-    @JsonProperty("new_responsibility_department_name") private final JsonNode newResponsibilityDepartmentName;
+    @JsonProperty("new_responsibility_department_name") private final String newResponsibilityDepartmentName;
     /** 新费用归属分类编号；外部字段new_expense_attribution_classification_no。 */
-    @JsonProperty("new_expense_attribution_classification_no") private final JsonNode newExpenseAttributionClassificationNo;
+    @JsonProperty("new_expense_attribution_classification_no") private final String newExpenseAttributionClassificationNo;
     /** 新费用归属分类名称；外部字段new_expense_attribution_classification_name。 */
-    @JsonProperty("new_expense_attribution_classification_name") private final JsonNode newExpenseAttributionClassificationName;
+    @JsonProperty("new_expense_attribution_classification_name") private final String newExpenseAttributionClassificationName;
     /** 新存放地点；外部字段new_storage_location。 */
-    @JsonProperty("new_storage_location") private final JsonNode newStorageLocation;
+    @JsonProperty("new_storage_location") private final String newStorageLocation;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -76,17 +76,17 @@ public final class AssetTransferReadResponseDataAssetTransferD extends E10Observ
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -95,43 +95,43 @@ public final class AssetTransferReadResponseDataAssetTransferD extends E10Observ
     private AssetTransferReadResponseDataAssetTransferD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        assetNo = value("asset_no");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
+        assetNo = text("asset_no");
+        assetName = text("asset_name");
+        assetSpec = text("asset_spec");
         lastTransferDate = text("last_transfer_date");
         originalResponsibilityOrgType = exchangeInteger("original_responsibility_org_type");
-        originalResponsibilityRegionNo = value("original_responsibility_region_no");
-        originalResponsibilityRegionName = value("original_responsibility_region_name");
-        originalResponsiblePersonNo = value("original_responsible_person_no");
-        originalResponsiblePersonName = value("original_responsible_person_name");
-        originalResponsibilityDepartmentNo = value("original_responsibility_department_no");
-        originalResponsibilityDepartmentName = value("original_responsibility_department_name");
-        originalExpenseAttributionClassificationNo = value("original_expense_attribution_classification_no");
-        originalExpenseAttributionClassificationName = value("original_expense_attribution_classification_name");
-        originalStorageLocation = value("original_storage_location");
+        originalResponsibilityRegionNo = text("original_responsibility_region_no");
+        originalResponsibilityRegionName = text("original_responsibility_region_name");
+        originalResponsiblePersonNo = text("original_responsible_person_no");
+        originalResponsiblePersonName = text("original_responsible_person_name");
+        originalResponsibilityDepartmentNo = text("original_responsibility_department_no");
+        originalResponsibilityDepartmentName = text("original_responsibility_department_name");
+        originalExpenseAttributionClassificationNo = text("original_expense_attribution_classification_no");
+        originalExpenseAttributionClassificationName = text("original_expense_attribution_classification_name");
+        originalStorageLocation = text("original_storage_location");
         newResponsibilityOrgType = exchangeInteger("new_responsibility_org_type");
-        newResponsibilityRegionNo = value("new_responsibility_region_no");
-        newResponsibilityRegionName = value("new_responsibility_region_name");
-        newResponsiblePersonNo = value("new_responsible_person_no");
-        newResponsiblePersonName = value("new_responsible_person_name");
-        newResponsibilityDepartmentNo = value("new_responsibility_department_no");
-        newResponsibilityDepartmentName = value("new_responsibility_department_name");
-        newExpenseAttributionClassificationNo = value("new_expense_attribution_classification_no");
-        newExpenseAttributionClassificationName = value("new_expense_attribution_classification_name");
-        newStorageLocation = value("new_storage_location");
-        remark = value("remark");
+        newResponsibilityRegionNo = text("new_responsibility_region_no");
+        newResponsibilityRegionName = text("new_responsibility_region_name");
+        newResponsiblePersonNo = text("new_responsible_person_no");
+        newResponsiblePersonName = text("new_responsible_person_name");
+        newResponsibilityDepartmentNo = text("new_responsibility_department_no");
+        newResponsibilityDepartmentName = text("new_responsibility_department_name");
+        newExpenseAttributionClassificationNo = text("new_expense_attribution_classification_no");
+        newExpenseAttributionClassificationName = text("new_expense_attribution_classification_name");
+        newStorageLocation = text("new_storage_location");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -144,13 +144,13 @@ public final class AssetTransferReadResponseDataAssetTransferD extends E10Observ
     public BigInteger getSeq() { return seq; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
+    public String getAssetNo() { return assetNo; }
 
     /** 读取资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
+    public String getAssetName() { return assetName; }
 
     /** 读取资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
+    public String getAssetSpec() { return assetSpec; }
 
     /** 读取上次转移日期（last_transfer_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastTransferDate() { return lastTransferDate; }
@@ -159,64 +159,64 @@ public final class AssetTransferReadResponseDataAssetTransferD extends E10Observ
     public BigInteger getOriginalResponsibilityOrgType() { return originalResponsibilityOrgType; }
 
     /** 读取原责任组织编号（original_responsibility_region_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsibilityRegionNo() { return originalResponsibilityRegionNo.deepCopy(); }
+    public String getOriginalResponsibilityRegionNo() { return originalResponsibilityRegionNo; }
 
     /** 读取原责任组织名称（original_responsibility_region_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsibilityRegionName() { return originalResponsibilityRegionName.deepCopy(); }
+    public String getOriginalResponsibilityRegionName() { return originalResponsibilityRegionName; }
 
     /** 读取原责任人编号（original_responsible_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsiblePersonNo() { return originalResponsiblePersonNo.deepCopy(); }
+    public String getOriginalResponsiblePersonNo() { return originalResponsiblePersonNo; }
 
     /** 读取原责任人姓名（original_responsible_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsiblePersonName() { return originalResponsiblePersonName.deepCopy(); }
+    public String getOriginalResponsiblePersonName() { return originalResponsiblePersonName; }
 
     /** 读取原责任部门编号（original_responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsibilityDepartmentNo() { return originalResponsibilityDepartmentNo.deepCopy(); }
+    public String getOriginalResponsibilityDepartmentNo() { return originalResponsibilityDepartmentNo; }
 
     /** 读取原责任部门名称（original_responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalResponsibilityDepartmentName() { return originalResponsibilityDepartmentName.deepCopy(); }
+    public String getOriginalResponsibilityDepartmentName() { return originalResponsibilityDepartmentName; }
 
     /** 读取原费用归属分类编号（original_expense_attribution_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalExpenseAttributionClassificationNo() { return originalExpenseAttributionClassificationNo.deepCopy(); }
+    public String getOriginalExpenseAttributionClassificationNo() { return originalExpenseAttributionClassificationNo; }
 
     /** 读取原费用归属分类名称（original_expense_attribution_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalExpenseAttributionClassificationName() { return originalExpenseAttributionClassificationName.deepCopy(); }
+    public String getOriginalExpenseAttributionClassificationName() { return originalExpenseAttributionClassificationName; }
 
     /** 读取原存放地点（original_storage_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalStorageLocation() { return originalStorageLocation.deepCopy(); }
+    public String getOriginalStorageLocation() { return originalStorageLocation; }
 
     /** 读取新责任组织类型（new_responsibility_org_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNewResponsibilityOrgType() { return newResponsibilityOrgType; }
 
     /** 读取新责任组织编号（new_responsibility_region_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsibilityRegionNo() { return newResponsibilityRegionNo.deepCopy(); }
+    public String getNewResponsibilityRegionNo() { return newResponsibilityRegionNo; }
 
     /** 读取新责任组织名称（new_responsibility_region_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsibilityRegionName() { return newResponsibilityRegionName.deepCopy(); }
+    public String getNewResponsibilityRegionName() { return newResponsibilityRegionName; }
 
     /** 读取新责任人编号（new_responsible_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsiblePersonNo() { return newResponsiblePersonNo.deepCopy(); }
+    public String getNewResponsiblePersonNo() { return newResponsiblePersonNo; }
 
     /** 读取新责任人姓名（new_responsible_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsiblePersonName() { return newResponsiblePersonName.deepCopy(); }
+    public String getNewResponsiblePersonName() { return newResponsiblePersonName; }
 
     /** 读取新责任部门编号（new_responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsibilityDepartmentNo() { return newResponsibilityDepartmentNo.deepCopy(); }
+    public String getNewResponsibilityDepartmentNo() { return newResponsibilityDepartmentNo; }
 
     /** 读取新责任部门名称（new_responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewResponsibilityDepartmentName() { return newResponsibilityDepartmentName.deepCopy(); }
+    public String getNewResponsibilityDepartmentName() { return newResponsibilityDepartmentName; }
 
     /** 读取新费用归属分类编号（new_expense_attribution_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewExpenseAttributionClassificationNo() { return newExpenseAttributionClassificationNo.deepCopy(); }
+    public String getNewExpenseAttributionClassificationNo() { return newExpenseAttributionClassificationNo; }
 
     /** 读取新费用归属分类名称（new_expense_attribution_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewExpenseAttributionClassificationName() { return newExpenseAttributionClassificationName.deepCopy(); }
+    public String getNewExpenseAttributionClassificationName() { return newExpenseAttributionClassificationName; }
 
     /** 读取新存放地点（new_storage_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNewStorageLocation() { return newStorageLocation.deepCopy(); }
+    public String getNewStorageLocation() { return newStorageLocation; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -237,22 +237,22 @@ public final class AssetTransferReadResponseDataAssetTransferD extends E10Observ
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

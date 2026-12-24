@@ -7,22 +7,22 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_AM_ASSET Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_AM_ASSET Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetQueryRow extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
+    @JsonProperty("asset_no") private final String assetNo;
     /** 资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
+    @JsonProperty("asset_name") private final String assetName;
     /** 资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
+    @JsonProperty("asset_spec") private final String assetSpec;
     /** 资产类别名称；外部字段asset_category_name。 */
-    @JsonProperty("asset_category_name") private final JsonNode assetCategoryName;
+    @JsonProperty("asset_category_name") private final String assetCategoryName;
     /** 资产性质；外部字段asset_nature。 */
     @JsonProperty("asset_nature") private final BigInteger assetNature;
     /** 计量模式；外部字段countway。 */
@@ -30,7 +30,7 @@ public final class AssetQueryRow extends E10ObservedRecord {
     /** 资产状态；外部字段asset_status。 */
     @JsonProperty("asset_status") private final BigInteger assetStatus;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 摊提方法；外部字段amortization_method。 */
     @JsonProperty("amortization_method") private final BigInteger amortizationMethod;
     /** 取得日期；外部字段get_date。 */
@@ -38,7 +38,7 @@ public final class AssetQueryRow extends E10ObservedRecord {
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 期间；外部字段period。 */
-    @JsonProperty("period") private final JsonNode period;
+    @JsonProperty("period") private final String period;
     /** 开始摊提日期；外部字段start_amortization_date。 */
     @JsonProperty("start_amortization_date") private final String startAmortizationDate;
     /** 处置/转换日期；外部字段handle_conversion_date。 */
@@ -46,9 +46,9 @@ public final class AssetQueryRow extends E10ObservedRecord {
     /** 摊提状态；外部字段amortization_status。 */
     @JsonProperty("amortization_status") private final BigInteger amortizationStatus;
     /** 责任部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 来源单据；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源类型；外部字段source_type。 */
     @JsonProperty("source_type") private final BigInteger sourceType;
     /** 来源序号；外部字段source_seq。 */
@@ -56,68 +56,68 @@ public final class AssetQueryRow extends E10ObservedRecord {
     /** 来源日期；外部字段source_date。 */
     @JsonProperty("source_date") private final String sourceDate;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private AssetQueryRow(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        assetNo = value("asset_no");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
-        assetCategoryName = value("asset_category_name");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        assetNo = text("asset_no");
+        assetName = text("asset_name");
+        assetSpec = text("asset_spec");
+        assetCategoryName = text("asset_category_name");
         assetNature = integer("asset_nature");
         countway = integer("countway");
         assetStatus = integer("asset_status");
-        docTypeName = value("doc_type_name");
+        docTypeName = text("doc_type_name");
         amortizationMethod = integer("amortization_method");
         getDate = text("get_date");
         bookkeepingDate = text("bookkeeping_date");
-        period = value("period");
+        period = text("period");
         startAmortizationDate = text("start_amortization_date");
         handleConversionDate = text("handle_conversion_date");
         amortizationStatus = integer("amortization_status");
-        responsibilityDepartmentName = value("responsibility_department_name");
-        sourceDocNo = value("source_doc_no");
+        responsibilityDepartmentName = text("responsibility_department_name");
+        sourceDocNo = text("source_doc_no");
         sourceType = integer("source_type");
         sourceSeq = integer("source_seq");
         sourceDate = text("source_date");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -126,22 +126,22 @@ public final class AssetQueryRow extends E10ObservedRecord {
     public static AssetQueryRow from(JsonNode node) { return new AssetQueryRow(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
+    public String getAssetNo() { return assetNo; }
 
     /** 读取资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
+    public String getAssetName() { return assetName; }
 
     /** 读取资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
+    public String getAssetSpec() { return assetSpec; }
 
     /** 读取资产类别名称（asset_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryName() { return assetCategoryName.deepCopy(); }
+    public String getAssetCategoryName() { return assetCategoryName; }
 
     /** 读取资产性质（asset_nature）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAssetNature() { return assetNature; }
@@ -153,7 +153,7 @@ public final class AssetQueryRow extends E10ObservedRecord {
     public BigInteger getAssetStatus() { return assetStatus; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取摊提方法（amortization_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmortizationMethod() { return amortizationMethod; }
@@ -165,7 +165,7 @@ public final class AssetQueryRow extends E10ObservedRecord {
     public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取期间（period）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPeriod() { return period.deepCopy(); }
+    public String getPeriod() { return period; }
 
     /** 读取开始摊提日期（start_amortization_date）；缺失/null和未知字段可由getSource区分。 */
     public String getStartAmortizationDate() { return startAmortizationDate; }
@@ -177,10 +177,10 @@ public final class AssetQueryRow extends E10ObservedRecord {
     public BigInteger getAmortizationStatus() { return amortizationStatus; }
 
     /** 读取责任部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取来源单据（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源类型（source_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceType() { return sourceType; }
@@ -192,40 +192,40 @@ public final class AssetQueryRow extends E10ObservedRecord {
     public String getSourceDate() { return sourceDate; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

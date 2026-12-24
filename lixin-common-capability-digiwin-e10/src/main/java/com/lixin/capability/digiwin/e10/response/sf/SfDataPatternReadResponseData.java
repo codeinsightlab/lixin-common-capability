@@ -12,15 +12,15 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SfDataPatternReadResponseData extends E10ObservedRecord {
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 模板编号；外部字段template_no。 */
-    @JsonProperty("template_no") private final JsonNode templateNo;
+    @JsonProperty("template_no") private final String templateNo;
     /** 模板名称；外部字段template_name。 */
-    @JsonProperty("template_name") private final JsonNode templateName;
+    @JsonProperty("template_name") private final String templateName;
     /** 工单投产；外部字段wo_production。 */
     @JsonProperty("wo_production") private final Boolean woProduction;
     /** 转移；外部字段transfer。 */
@@ -28,43 +28,43 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
     /** 入库；外部字段stock_in。 */
     @JsonProperty("stock_in") private final Boolean stockIn;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 收集维度；外部字段collect_level。 */
-    @JsonProperty("collect_level") private final JsonNode collectLevel;
+    @JsonProperty("collect_level") private final String collectLevel;
     /** 班组成员报工；外部字段by_team。 */
-    @JsonProperty("by_team") private final JsonNode byTeam;
+    @JsonProperty("by_team") private final String byTeam;
     /** 上线；外部字段check_in。 */
-    @JsonProperty("check_in") private final JsonNode checkIn;
+    @JsonProperty("check_in") private final String checkIn;
     /** 取消上线；外部字段check_in_cancel。 */
-    @JsonProperty("check_in_cancel") private final JsonNode checkInCancel;
+    @JsonProperty("check_in_cancel") private final String checkInCancel;
     /** 下线；外部字段check_out。 */
-    @JsonProperty("check_out") private final JsonNode checkOut;
+    @JsonProperty("check_out") private final String checkOut;
     /** 取消下线；外部字段check_out_cancel。 */
-    @JsonProperty("check_out_cancel") private final JsonNode checkOutCancel;
+    @JsonProperty("check_out_cancel") private final String checkOutCancel;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -80,17 +80,17 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -102,33 +102,33 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
 
     private SfDataPatternReadResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        templateNo = value("template_no");
-        templateName = value("template_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        templateNo = text("template_no");
+        templateName = text("template_name");
         woProduction = exchangeBool("wo_production");
         transfer = exchangeBool("transfer");
         stockIn = exchangeBool("stock_in");
-        remark = value("remark");
-        collectLevel = value("collect_level");
-        byTeam = value("by_team");
-        checkIn = value("check_in");
-        checkInCancel = value("check_in_cancel");
-        checkOut = value("check_out");
-        checkOutCancel = value("check_out_cancel");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        remark = text("remark");
+        collectLevel = text("collect_level");
+        byTeam = text("by_team");
+        checkIn = text("check_in");
+        checkInCancel = text("check_in_cancel");
+        checkOut = text("check_out");
+        checkOutCancel = text("check_out_cancel");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -136,12 +136,12 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         sfDataPatternDetail = records("sf_data_pattern_detail", SfDataPatternReadResponseDataSfDataPatternD::from);
@@ -153,19 +153,19 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
     public static SfDataPatternReadResponseData from(JsonNode node) { return new SfDataPatternReadResponseData(node); }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取模板编号（template_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTemplateNo() { return templateNo.deepCopy(); }
+    public String getTemplateNo() { return templateNo; }
 
     /** 读取模板名称（template_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTemplateName() { return templateName.deepCopy(); }
+    public String getTemplateName() { return templateName; }
 
     /** 读取工单投产（wo_production）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getWoProduction() { return woProduction; }
@@ -177,61 +177,61 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
     public Boolean getStockIn() { return stockIn; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取收集维度（collect_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCollectLevel() { return collectLevel.deepCopy(); }
+    public String getCollectLevel() { return collectLevel; }
 
     /** 读取班组成员报工（by_team）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getByTeam() { return byTeam.deepCopy(); }
+    public String getByTeam() { return byTeam; }
 
     /** 读取上线（check_in）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCheckIn() { return checkIn.deepCopy(); }
+    public String getCheckIn() { return checkIn; }
 
     /** 读取取消上线（check_in_cancel）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCheckInCancel() { return checkInCancel.deepCopy(); }
+    public String getCheckInCancel() { return checkInCancel; }
 
     /** 读取下线（check_out）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCheckOut() { return checkOut.deepCopy(); }
+    public String getCheckOut() { return checkOut; }
 
     /** 读取取消下线（check_out_cancel）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCheckOutCancel() { return checkOutCancel.deepCopy(); }
+    public String getCheckOutCancel() { return checkOutCancel; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -255,22 +255,22 @@ public final class SfDataPatternReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

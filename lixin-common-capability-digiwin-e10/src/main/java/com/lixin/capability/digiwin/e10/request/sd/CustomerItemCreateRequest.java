@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_CUSTOMER_ITEM Create_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,31 +9,31 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerItemCreateRequest {
     /** 客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private JsonNode customerItemName;
+    @JsonProperty("customer_item_name") private String customerItemName;
     /** 读取客户品名（customer_item_name）；null表示未提供。 */
-    public JsonNode getCustomerItemName() { return customerItemName == null ? null : customerItemName.deepCopy(); }
+    public String getCustomerItemName() { return customerItemName; }
     /** 设置客户品名（customer_item_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemName(JsonNode value) { customerItemName = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemName(String value) { customerItemName = value; }
 
     /** 客户规格；外部字段customer_item_spec。 */
-    @JsonProperty("customer_item_spec") private JsonNode customerItemSpec;
+    @JsonProperty("customer_item_spec") private String customerItemSpec;
     /** 读取客户规格（customer_item_spec）；null表示未提供。 */
-    public JsonNode getCustomerItemSpec() { return customerItemSpec == null ? null : customerItemSpec.deepCopy(); }
+    public String getCustomerItemSpec() { return customerItemSpec; }
     /** 设置客户规格（customer_item_spec）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemSpec(JsonNode value) { customerItemSpec = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemSpec(String value) { customerItemSpec = value; }
 
     /** 客户商品描述；外部字段customer_item_description。 */
-    @JsonProperty("customer_item_description") private JsonNode customerItemDescription;
+    @JsonProperty("customer_item_description") private String customerItemDescription;
     /** 读取客户商品描述（customer_item_description）；null表示未提供。 */
-    public JsonNode getCustomerItemDescription() { return customerItemDescription == null ? null : customerItemDescription.deepCopy(); }
+    public String getCustomerItemDescription() { return customerItemDescription; }
     /** 设置客户商品描述（customer_item_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemDescription(JsonNode value) { customerItemDescription = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemDescription(String value) { customerItemDescription = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

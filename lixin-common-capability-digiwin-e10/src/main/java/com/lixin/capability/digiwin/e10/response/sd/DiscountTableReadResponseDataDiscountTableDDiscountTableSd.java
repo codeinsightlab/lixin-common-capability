@@ -10,20 +10,20 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class DiscountTableReadResponseDataDiscountTableDDiscountTableSd extends E10ObservedRecord {
     /** 数量>=；外部字段begin_qty。 */
-    @JsonProperty("begin_qty") private final JsonNode beginQty;
+    @JsonProperty("begin_qty") private final String beginQty;
     /** 数量<；外部字段end_qty。 */
-    @JsonProperty("end_qty") private final JsonNode endQty;
+    @JsonProperty("end_qty") private final String endQty;
     /** 折扣；外部字段discount。 */
-    @JsonProperty("discount") private final JsonNode discount;
+    @JsonProperty("discount") private final String discount;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private DiscountTableReadResponseDataDiscountTableDDiscountTableSd(JsonNode node) {
         super(node);
-        beginQty = value("begin_qty");
-        endQty = value("end_qty");
-        discount = value("discount");
-        remark = value("remark");
+        beginQty = text("begin_qty");
+        endQty = text("end_qty");
+        discount = text("discount");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -31,15 +31,15 @@ public final class DiscountTableReadResponseDataDiscountTableDDiscountTableSd ex
     public static DiscountTableReadResponseDataDiscountTableDDiscountTableSd from(JsonNode node) { return new DiscountTableReadResponseDataDiscountTableDDiscountTableSd(node); }
 
     /** 读取数量>=（begin_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeginQty() { return beginQty.deepCopy(); }
+    public String getBeginQty() { return beginQty; }
 
     /** 读取数量<（end_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndQty() { return endQty.deepCopy(); }
+    public String getEndQty() { return endQty; }
 
     /** 读取折扣（discount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDiscount() { return discount.deepCopy(); }
+    public String getDiscount() { return discount; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

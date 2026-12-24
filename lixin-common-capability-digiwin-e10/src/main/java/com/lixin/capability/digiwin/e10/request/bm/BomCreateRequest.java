@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,18 +20,18 @@ public final class BomCreateRequest {
     public void setStandardBatchQty(BigDecimal value) { standardBatchQty = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 引用工厂编号；外部字段quote_factory_no。 */
-    @JsonProperty("quote_factory_no") private JsonNode quoteFactoryNo;
+    @JsonProperty("quote_factory_no") private String quoteFactoryNo;
     /** 读取引用工厂编号（quote_factory_no）；null表示未提供。 */
-    public JsonNode getQuoteFactoryNo() { return quoteFactoryNo == null ? null : quoteFactoryNo.deepCopy(); }
+    public String getQuoteFactoryNo() { return quoteFactoryNo; }
     /** 设置引用工厂编号（quote_factory_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setQuoteFactoryNo(JsonNode value) { quoteFactoryNo = value == null ? null : value.deepCopy(); }
+    public void setQuoteFactoryNo(String value) { quoteFactoryNo = value; }
 
     /** BOM 用量信息单身；外部字段bom_qty_info。 */
     @JsonProperty("bom_qty_info") private List<BomCreateDetail> bomQtyInfo;

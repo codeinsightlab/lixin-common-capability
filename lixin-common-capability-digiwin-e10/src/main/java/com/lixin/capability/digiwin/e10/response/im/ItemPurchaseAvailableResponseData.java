@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemPurchaseAvailableResponseData extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 组织类型RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 采购域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
 
     private ItemPurchaseAvailableResponseData(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
-        sourceTypeKey = value("source_type_key");
-        omRegionId = value("om_region_id");
+        itemNo = text("item_no");
+        sourceTypeKey = text("source_type_key");
+        omRegionId = text("om_region_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class ItemPurchaseAvailableResponseData extends E10ObservedRecord {
     public static ItemPurchaseAvailableResponseData from(JsonNode node) { return new ItemPurchaseAvailableResponseData(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取采购域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
 }

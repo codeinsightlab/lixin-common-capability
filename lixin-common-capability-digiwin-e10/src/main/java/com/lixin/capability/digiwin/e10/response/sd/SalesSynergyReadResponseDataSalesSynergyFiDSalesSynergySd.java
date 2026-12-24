@@ -10,41 +10,41 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 品号编号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品号名称；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 品名；外部字段item_desc。 */
-    @JsonProperty("item_desc") private final JsonNode itemDesc;
+    @JsonProperty("item_desc") private final String itemDesc;
     /** 规格；外部字段item_name_spec。 */
-    @JsonProperty("item_name_spec") private final JsonNode itemNameSpec;
+    @JsonProperty("item_name_spec") private final String itemNameSpec;
     /** 特征码编号；外部字段item_spec_no。 */
-    @JsonProperty("item_spec_no") private final JsonNode itemSpecNo;
+    @JsonProperty("item_spec_no") private final String itemSpecNo;
     /** 特征码规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 单位编号；外部字段price_unit_no。 */
-    @JsonProperty("price_unit_no") private final JsonNode priceUnitNo;
+    @JsonProperty("price_unit_no") private final String priceUnitNo;
     /** 单位名称；外部字段price_unit_name。 */
-    @JsonProperty("price_unit_name") private final JsonNode priceUnitName;
+    @JsonProperty("price_unit_name") private final String priceUnitName;
     /** 单价；外部字段prices。 */
-    @JsonProperty("prices") private final JsonNode prices;
+    @JsonProperty("prices") private final String prices;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd(JsonNode node) {
         super(node);
-        seq = value("seq");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemDesc = value("item_desc");
-        itemNameSpec = value("item_name_spec");
-        itemSpecNo = value("item_spec_no");
-        itemSpec = value("item_spec");
-        priceUnitNo = value("price_unit_no");
-        priceUnitName = value("price_unit_name");
-        prices = value("prices");
-        remark = value("remark");
+        seq = text("seq");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemDesc = text("item_desc");
+        itemNameSpec = text("item_name_spec");
+        itemSpecNo = text("item_spec_no");
+        itemSpec = text("item_spec");
+        priceUnitNo = text("price_unit_no");
+        priceUnitName = text("price_unit_name");
+        prices = text("prices");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -52,36 +52,36 @@ public final class SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd ext
     public static SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd from(JsonNode node) { return new SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取品号编号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品号名称（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取品名（item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDesc() { return itemDesc.deepCopy(); }
+    public String getItemDesc() { return itemDesc; }
 
     /** 读取规格（item_name_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNameSpec() { return itemNameSpec.deepCopy(); }
+    public String getItemNameSpec() { return itemNameSpec; }
 
     /** 读取特征码编号（item_spec_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecNo() { return itemSpecNo.deepCopy(); }
+    public String getItemSpecNo() { return itemSpecNo; }
 
     /** 读取特征码规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取单位编号（price_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPriceUnitNo() { return priceUnitNo.deepCopy(); }
+    public String getPriceUnitNo() { return priceUnitNo; }
 
     /** 读取单位名称（price_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPriceUnitName() { return priceUnitName.deepCopy(); }
+    public String getPriceUnitName() { return priceUnitName; }
 
     /** 读取单价（prices）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPrices() { return prices.deepCopy(); }
+    public String getPrices() { return prices; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

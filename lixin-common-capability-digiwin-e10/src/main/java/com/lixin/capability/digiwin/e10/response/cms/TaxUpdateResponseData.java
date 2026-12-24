@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TaxUpdateResponseData extends E10ObservedRecord {
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
 
     private TaxUpdateResponseData(JsonNode node) {
         super(node);
-        taxNo = value("tax_no");
+        taxNo = text("tax_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class TaxUpdateResponseData extends E10ObservedRecord {
     public static TaxUpdateResponseData from(JsonNode node) { return new TaxUpdateResponseData(node); }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
 }

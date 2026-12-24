@@ -11,44 +11,44 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BpClusterReadResponseDataBpClusterD extends E10ObservedRecord {
     /** 属性编号；外部字段bp_property_no。 */
-    @JsonProperty("bp_property_no") private final JsonNode bpPropertyNo;
+    @JsonProperty("bp_property_no") private final String bpPropertyNo;
     /** 属性名称；外部字段bp_property_name。 */
-    @JsonProperty("bp_property_name") private final JsonNode bpPropertyName;
+    @JsonProperty("bp_property_name") private final String bpPropertyName;
     /** 属性类型；外部字段bp_property_data_type。 */
-    @JsonProperty("bp_property_data_type") private final JsonNode bpPropertyDataType;
+    @JsonProperty("bp_property_data_type") private final String bpPropertyDataType;
     /** 取值方式；外部字段use_method。 */
-    @JsonProperty("use_method") private final JsonNode useMethod;
+    @JsonProperty("use_method") private final String useMethod;
     /** 纳入编码；外部字段included_coding。 */
     @JsonProperty("included_coding") private final Boolean includedCoding;
     /** 编码段号；外部字段section_no。 */
-    @JsonProperty("section_no") private final JsonNode sectionNo;
+    @JsonProperty("section_no") private final String sectionNo;
     /** 分隔符；外部字段delimiter。 */
-    @JsonProperty("delimiter") private final JsonNode delimiter;
+    @JsonProperty("delimiter") private final String delimiter;
     /** 长度；外部字段data_size。 */
     @JsonProperty("data_size") private final BigInteger dataSize;
     /** 默认值；外部字段property_value。 */
-    @JsonProperty("property_value") private final JsonNode propertyValue;
+    @JsonProperty("property_value") private final String propertyValue;
     /** 默认值描述；外部字段property_value_desc。 */
-    @JsonProperty("property_value_desc") private final JsonNode propertyValueDesc;
+    @JsonProperty("property_value_desc") private final String propertyValueDesc;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approvestatus。 */
-    @JsonProperty("approvestatus") private final JsonNode approvestatus;
+    @JsonProperty("approvestatus") private final String approvestatus;
 
     private BpClusterReadResponseDataBpClusterD(JsonNode node) {
         super(node);
-        bpPropertyNo = value("bp_property_no");
-        bpPropertyName = value("bp_property_name");
-        bpPropertyDataType = value("bp_property_data_type");
-        useMethod = value("use_method");
+        bpPropertyNo = text("bp_property_no");
+        bpPropertyName = text("bp_property_name");
+        bpPropertyDataType = text("bp_property_data_type");
+        useMethod = text("use_method");
         includedCoding = exchangeBool("included_coding");
-        sectionNo = value("section_no");
-        delimiter = value("delimiter");
+        sectionNo = text("section_no");
+        delimiter = text("delimiter");
         dataSize = exchangeInteger("data_size");
-        propertyValue = value("property_value");
-        propertyValueDesc = value("property_value_desc");
-        remark = value("remark");
-        approvestatus = value("approvestatus");
+        propertyValue = text("property_value");
+        propertyValueDesc = text("property_value_desc");
+        remark = text("remark");
+        approvestatus = text("approvestatus");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -56,39 +56,39 @@ public final class BpClusterReadResponseDataBpClusterD extends E10ObservedRecord
     public static BpClusterReadResponseDataBpClusterD from(JsonNode node) { return new BpClusterReadResponseDataBpClusterD(node); }
 
     /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
+    public String getBpPropertyNo() { return bpPropertyNo; }
 
     /** 读取属性名称（bp_property_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName() { return bpPropertyName.deepCopy(); }
+    public String getBpPropertyName() { return bpPropertyName; }
 
     /** 读取属性类型（bp_property_data_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyDataType() { return bpPropertyDataType.deepCopy(); }
+    public String getBpPropertyDataType() { return bpPropertyDataType; }
 
     /** 读取取值方式（use_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUseMethod() { return useMethod.deepCopy(); }
+    public String getUseMethod() { return useMethod; }
 
     /** 读取纳入编码（included_coding）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIncludedCoding() { return includedCoding; }
 
     /** 读取编码段号（section_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSectionNo() { return sectionNo.deepCopy(); }
+    public String getSectionNo() { return sectionNo; }
 
     /** 读取分隔符（delimiter）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDelimiter() { return delimiter.deepCopy(); }
+    public String getDelimiter() { return delimiter; }
 
     /** 读取长度（data_size）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDataSize() { return dataSize; }
 
     /** 读取默认值（property_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyValue() { return propertyValue.deepCopy(); }
+    public String getPropertyValue() { return propertyValue; }
 
     /** 读取默认值描述（property_value_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyValueDesc() { return propertyValueDesc.deepCopy(); }
+    public String getPropertyValueDesc() { return propertyValueDesc; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
+    public String getApprovestatus() { return approvestatus; }
 
 }

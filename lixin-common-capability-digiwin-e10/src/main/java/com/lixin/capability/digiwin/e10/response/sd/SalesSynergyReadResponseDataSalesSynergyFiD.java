@@ -11,175 +11,175 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SalesSynergyReadResponseDataSalesSynergyFiD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 调入工厂/储运编号；外部字段transfer_in_plant_no。 */
-    @JsonProperty("transfer_in_plant_no") private final JsonNode transferInPlantNo;
+    @JsonProperty("transfer_in_plant_no") private final String transferInPlantNo;
     /** 调入工厂/储运名称；外部字段transfer_in_plant_name。 */
-    @JsonProperty("transfer_in_plant_name") private final JsonNode transferInPlantName;
+    @JsonProperty("transfer_in_plant_name") private final String transferInPlantName;
     /** 调入仓库编号；外部字段transfer_in_warehouse_no。 */
-    @JsonProperty("transfer_in_warehouse_no") private final JsonNode transferInWarehouseNo;
+    @JsonProperty("transfer_in_warehouse_no") private final String transferInWarehouseNo;
     /** 调入仓库名称；外部字段transfer_in_warehouse_name。 */
-    @JsonProperty("transfer_in_warehouse_name") private final JsonNode transferInWarehouseName;
+    @JsonProperty("transfer_in_warehouse_name") private final String transferInWarehouseName;
     /** 调入公司编号；外部字段transfer_in_company_no。 */
-    @JsonProperty("transfer_in_company_no") private final JsonNode transferInCompanyNo;
+    @JsonProperty("transfer_in_company_no") private final String transferInCompanyNo;
     /** 调入公司名称；外部字段transfer_in_company_name。 */
-    @JsonProperty("transfer_in_company_name") private final JsonNode transferInCompanyName;
+    @JsonProperty("transfer_in_company_name") private final String transferInCompanyName;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 客户名称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
     /** 采购域编号；外部字段supply_center_no。 */
-    @JsonProperty("supply_center_no") private final JsonNode supplyCenterNo;
+    @JsonProperty("supply_center_no") private final String supplyCenterNo;
     /** 采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
+    @JsonProperty("supply_center_name") private final String supplyCenterName;
     /** 调出工厂/储运编号；外部字段transfer_out_plant_no。 */
-    @JsonProperty("transfer_out_plant_no") private final JsonNode transferOutPlantNo;
+    @JsonProperty("transfer_out_plant_no") private final String transferOutPlantNo;
     /** 调出工厂/储运名称；外部字段transfer_out_plant_name。 */
-    @JsonProperty("transfer_out_plant_name") private final JsonNode transferOutPlantName;
+    @JsonProperty("transfer_out_plant_name") private final String transferOutPlantName;
     /** 调出仓库编号；外部字段transfer_out_warehouse_no。 */
-    @JsonProperty("transfer_out_warehouse_no") private final JsonNode transferOutWarehouseNo;
+    @JsonProperty("transfer_out_warehouse_no") private final String transferOutWarehouseNo;
     /** 调出仓库名称；外部字段transfer_out_warehouse_name。 */
-    @JsonProperty("transfer_out_warehouse_name") private final JsonNode transferOutWarehouseName;
+    @JsonProperty("transfer_out_warehouse_name") private final String transferOutWarehouseName;
     /** 调出公司编号；外部字段transfer_out_company_no。 */
-    @JsonProperty("transfer_out_company_no") private final JsonNode transferOutCompanyNo;
+    @JsonProperty("transfer_out_company_no") private final String transferOutCompanyNo;
     /** 调出公司名称；外部字段transfer_out_company_name。 */
-    @JsonProperty("transfer_out_company_name") private final JsonNode transferOutCompanyName;
+    @JsonProperty("transfer_out_company_name") private final String transferOutCompanyName;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
+    @JsonProperty("sales_center_no") private final String salesCenterNo;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 内部结算发起方；外部字段internal_settlement_source。 */
-    @JsonProperty("internal_settlement_source") private final JsonNode internalSettlementSource;
+    @JsonProperty("internal_settlement_source") private final String internalSettlementSource;
     /** 取价方式；外部字段valuation_method_name。 */
-    @JsonProperty("valuation_method_name") private final JsonNode valuationMethodName;
+    @JsonProperty("valuation_method_name") private final String valuationMethodName;
     /** 比例；外部字段proportion。 */
-    @JsonProperty("proportion") private final JsonNode proportion;
+    @JsonProperty("proportion") private final String proportion;
     /** 币种编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 含税；外部字段tax_included。 */
-    @JsonProperty("tax_included") private final JsonNode taxIncluded;
+    @JsonProperty("tax_included") private final String taxIncluded;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 调入工厂/储运采购入库单编号；外部字段purchase_stock_in_doc_no。 */
-    @JsonProperty("purchase_stock_in_doc_no") private final JsonNode purchaseStockInDocNo;
+    @JsonProperty("purchase_stock_in_doc_no") private final String purchaseStockInDocNo;
     /** 调入工厂/储运采购入库单名称；外部字段purchase_stock_in_doc_name。 */
-    @JsonProperty("purchase_stock_in_doc_name") private final JsonNode purchaseStockInDocName;
+    @JsonProperty("purchase_stock_in_doc_name") private final String purchaseStockInDocName;
     /** 调入工厂/储运采购退货出库单编号；外部字段purchase_return_stock_out_doc_no。 */
-    @JsonProperty("purchase_return_stock_out_doc_no") private final JsonNode purchaseReturnStockOutDocNo;
+    @JsonProperty("purchase_return_stock_out_doc_no") private final String purchaseReturnStockOutDocNo;
     /** 调入工厂/储运采购退货出库单名称；外部字段purchase_return_stock_out_doc_name。 */
-    @JsonProperty("purchase_return_stock_out_doc_name") private final JsonNode purchaseReturnStockOutDocName;
+    @JsonProperty("purchase_return_stock_out_doc_name") private final String purchaseReturnStockOutDocName;
     /** 调入工厂/储运销售销退入库单编号；外部字段sales_return_stock_in_doc_no。 */
-    @JsonProperty("sales_return_stock_in_doc_no") private final JsonNode salesReturnStockInDocNo;
+    @JsonProperty("sales_return_stock_in_doc_no") private final String salesReturnStockInDocNo;
     /** 调入工厂/储运销售销退入库单名称；外部字段sales_return_stock_in_doc_name。 */
-    @JsonProperty("sales_return_stock_in_doc_name") private final JsonNode salesReturnStockInDocName;
+    @JsonProperty("sales_return_stock_in_doc_name") private final String salesReturnStockInDocName;
     /** 调入工厂/储运销售出库单编号；外部字段sales_return_stock_out_doc_no。 */
-    @JsonProperty("sales_return_stock_out_doc_no") private final JsonNode salesReturnStockOutDocNo;
+    @JsonProperty("sales_return_stock_out_doc_no") private final String salesReturnStockOutDocNo;
     /** 调入工厂/储运销售出库单名称；外部字段sales_return_stock_out_doc_name。 */
-    @JsonProperty("sales_return_stock_out_doc_name") private final JsonNode salesReturnStockOutDocName;
+    @JsonProperty("sales_return_stock_out_doc_name") private final String salesReturnStockOutDocName;
     /** 退货结算路径类型；外部字段return_settlement_path_type。 */
-    @JsonProperty("return_settlement_path_type") private final JsonNode returnSettlementPathType;
+    @JsonProperty("return_settlement_path_type") private final String returnSettlementPathType;
     /** 结算路径类型；外部字段settlement_path_type。 */
-    @JsonProperty("settlement_path_type") private final JsonNode settlementPathType;
+    @JsonProperty("settlement_path_type") private final String settlementPathType;
     /** 应付单类型编号；外部字段payable_doc_no。 */
-    @JsonProperty("payable_doc_no") private final JsonNode payableDocNo;
+    @JsonProperty("payable_doc_no") private final String payableDocNo;
     /** 应付单类型名称；外部字段payable_doc_name。 */
-    @JsonProperty("payable_doc_name") private final JsonNode payableDocName;
+    @JsonProperty("payable_doc_name") private final String payableDocName;
     /** 应收单类型编号；外部字段receivable_doc_no。 */
-    @JsonProperty("receivable_doc_no") private final JsonNode receivableDocNo;
+    @JsonProperty("receivable_doc_no") private final String receivableDocNo;
     /** 应收单类型名称；外部字段receivable_doc_name。 */
-    @JsonProperty("receivable_doc_name") private final JsonNode receivableDocName;
+    @JsonProperty("receivable_doc_name") private final String receivableDocName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 调入方采购订单编号；外部字段transfer_purchase_order_doc_no。 */
-    @JsonProperty("transfer_purchase_order_doc_no") private final JsonNode transferPurchaseOrderDocNo;
+    @JsonProperty("transfer_purchase_order_doc_no") private final String transferPurchaseOrderDocNo;
     /** 调入方采购订单名称；外部字段transfer_purchase_order_doc_name。 */
-    @JsonProperty("transfer_purchase_order_doc_name") private final JsonNode transferPurchaseOrderDocName;
+    @JsonProperty("transfer_purchase_order_doc_name") private final String transferPurchaseOrderDocName;
     /** 调入方到货单编号；外部字段transfer_po_arrival_doc_no。 */
-    @JsonProperty("transfer_po_arrival_doc_no") private final JsonNode transferPoArrivalDocNo;
+    @JsonProperty("transfer_po_arrival_doc_no") private final String transferPoArrivalDocNo;
     /** 调入方到货单名称；外部字段transfer_po_arrival_doc_name。 */
-    @JsonProperty("transfer_po_arrival_doc_name") private final JsonNode transferPoArrivalDocName;
+    @JsonProperty("transfer_po_arrival_doc_name") private final String transferPoArrivalDocName;
     /** 调入方采购退货单编号；外部字段transfer_purchase_return_doc_no。 */
-    @JsonProperty("transfer_purchase_return_doc_no") private final JsonNode transferPurchaseReturnDocNo;
+    @JsonProperty("transfer_purchase_return_doc_no") private final String transferPurchaseReturnDocNo;
     /** 调入方采购退货单名称；外部字段transfer_purchase_return_doc_name。 */
-    @JsonProperty("transfer_purchase_return_doc_name") private final JsonNode transferPurchaseReturnDocName;
+    @JsonProperty("transfer_purchase_return_doc_name") private final String transferPurchaseReturnDocName;
     /** 调出方销售订单编号；外部字段transfer_out_sales_order_doc_no。 */
-    @JsonProperty("transfer_out_sales_order_doc_no") private final JsonNode transferOutSalesOrderDocNo;
+    @JsonProperty("transfer_out_sales_order_doc_no") private final String transferOutSalesOrderDocNo;
     /** 调出方销售订单名称；外部字段transfer_out_sales_order_doc_name。 */
-    @JsonProperty("transfer_out_sales_order_doc_name") private final JsonNode transferOutSalesOrderDocName;
+    @JsonProperty("transfer_out_sales_order_doc_name") private final String transferOutSalesOrderDocName;
     /** 调出方销货单编号；外部字段transfer_out_sales_delivery_doc_no。 */
-    @JsonProperty("transfer_out_sales_delivery_doc_no") private final JsonNode transferOutSalesDeliveryDocNo;
+    @JsonProperty("transfer_out_sales_delivery_doc_no") private final String transferOutSalesDeliveryDocNo;
     /** 调出方销货单名称；外部字段transfer_out_sales_delivery_doc_name。 */
-    @JsonProperty("transfer_out_sales_delivery_doc_name") private final JsonNode transferOutSalesDeliveryDocName;
+    @JsonProperty("transfer_out_sales_delivery_doc_name") private final String transferOutSalesDeliveryDocName;
     /** 调出方销退单编号；外部字段transfer_out_shipping_return_doc_no。 */
-    @JsonProperty("transfer_out_shipping_return_doc_no") private final JsonNode transferOutShippingReturnDocNo;
+    @JsonProperty("transfer_out_shipping_return_doc_no") private final String transferOutShippingReturnDocNo;
     /** 调出方销退单名称；外部字段transfer_out_shipping_return_doc_name。 */
-    @JsonProperty("transfer_out_shipping_return_doc_name") private final JsonNode transferOutShippingReturnDocName;
+    @JsonProperty("transfer_out_shipping_return_doc_name") private final String transferOutShippingReturnDocName;
     /** 调拨单价信息；外部字段sales_synergy_sd。 */
     @JsonProperty("sales_synergy_sd") private final List<SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd> salesSynergySd;
 
     private SalesSynergyReadResponseDataSalesSynergyFiD(JsonNode node) {
         super(node);
-        seq = value("seq");
-        transferInPlantNo = value("transfer_in_plant_no");
-        transferInPlantName = value("transfer_in_plant_name");
-        transferInWarehouseNo = value("transfer_in_warehouse_no");
-        transferInWarehouseName = value("transfer_in_warehouse_name");
-        transferInCompanyNo = value("transfer_in_company_no");
-        transferInCompanyName = value("transfer_in_company_name");
-        customerNo = value("customer_no");
-        customerName = value("customer_name");
-        supplyCenterNo = value("supply_center_no");
-        supplyCenterName = value("supply_center_name");
-        transferOutPlantNo = value("transfer_out_plant_no");
-        transferOutPlantName = value("transfer_out_plant_name");
-        transferOutWarehouseNo = value("transfer_out_warehouse_no");
-        transferOutWarehouseName = value("transfer_out_warehouse_name");
-        transferOutCompanyNo = value("transfer_out_company_no");
-        transferOutCompanyName = value("transfer_out_company_name");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        salesCenterNo = value("sales_center_no");
-        salesCenterName = value("sales_center_name");
-        internalSettlementSource = value("internal_settlement_source");
-        valuationMethodName = value("valuation_method_name");
-        proportion = value("proportion");
-        currencyNo = value("currency_no");
-        taxIncluded = value("tax_included");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        purchaseStockInDocNo = value("purchase_stock_in_doc_no");
-        purchaseStockInDocName = value("purchase_stock_in_doc_name");
-        purchaseReturnStockOutDocNo = value("purchase_return_stock_out_doc_no");
-        purchaseReturnStockOutDocName = value("purchase_return_stock_out_doc_name");
-        salesReturnStockInDocNo = value("sales_return_stock_in_doc_no");
-        salesReturnStockInDocName = value("sales_return_stock_in_doc_name");
-        salesReturnStockOutDocNo = value("sales_return_stock_out_doc_no");
-        salesReturnStockOutDocName = value("sales_return_stock_out_doc_name");
-        returnSettlementPathType = value("return_settlement_path_type");
-        settlementPathType = value("settlement_path_type");
-        payableDocNo = value("payable_doc_no");
-        payableDocName = value("payable_doc_name");
-        receivableDocNo = value("receivable_doc_no");
-        receivableDocName = value("receivable_doc_name");
-        remark = value("remark");
-        transferPurchaseOrderDocNo = value("transfer_purchase_order_doc_no");
-        transferPurchaseOrderDocName = value("transfer_purchase_order_doc_name");
-        transferPoArrivalDocNo = value("transfer_po_arrival_doc_no");
-        transferPoArrivalDocName = value("transfer_po_arrival_doc_name");
-        transferPurchaseReturnDocNo = value("transfer_purchase_return_doc_no");
-        transferPurchaseReturnDocName = value("transfer_purchase_return_doc_name");
-        transferOutSalesOrderDocNo = value("transfer_out_sales_order_doc_no");
-        transferOutSalesOrderDocName = value("transfer_out_sales_order_doc_name");
-        transferOutSalesDeliveryDocNo = value("transfer_out_sales_delivery_doc_no");
-        transferOutSalesDeliveryDocName = value("transfer_out_sales_delivery_doc_name");
-        transferOutShippingReturnDocNo = value("transfer_out_shipping_return_doc_no");
-        transferOutShippingReturnDocName = value("transfer_out_shipping_return_doc_name");
+        seq = text("seq");
+        transferInPlantNo = text("transfer_in_plant_no");
+        transferInPlantName = text("transfer_in_plant_name");
+        transferInWarehouseNo = text("transfer_in_warehouse_no");
+        transferInWarehouseName = text("transfer_in_warehouse_name");
+        transferInCompanyNo = text("transfer_in_company_no");
+        transferInCompanyName = text("transfer_in_company_name");
+        customerNo = text("customer_no");
+        customerName = text("customer_name");
+        supplyCenterNo = text("supply_center_no");
+        supplyCenterName = text("supply_center_name");
+        transferOutPlantNo = text("transfer_out_plant_no");
+        transferOutPlantName = text("transfer_out_plant_name");
+        transferOutWarehouseNo = text("transfer_out_warehouse_no");
+        transferOutWarehouseName = text("transfer_out_warehouse_name");
+        transferOutCompanyNo = text("transfer_out_company_no");
+        transferOutCompanyName = text("transfer_out_company_name");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        salesCenterNo = text("sales_center_no");
+        salesCenterName = text("sales_center_name");
+        internalSettlementSource = text("internal_settlement_source");
+        valuationMethodName = text("valuation_method_name");
+        proportion = text("proportion");
+        currencyNo = text("currency_no");
+        taxIncluded = text("tax_included");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionName = text("payment_condition_name");
+        purchaseStockInDocNo = text("purchase_stock_in_doc_no");
+        purchaseStockInDocName = text("purchase_stock_in_doc_name");
+        purchaseReturnStockOutDocNo = text("purchase_return_stock_out_doc_no");
+        purchaseReturnStockOutDocName = text("purchase_return_stock_out_doc_name");
+        salesReturnStockInDocNo = text("sales_return_stock_in_doc_no");
+        salesReturnStockInDocName = text("sales_return_stock_in_doc_name");
+        salesReturnStockOutDocNo = text("sales_return_stock_out_doc_no");
+        salesReturnStockOutDocName = text("sales_return_stock_out_doc_name");
+        returnSettlementPathType = text("return_settlement_path_type");
+        settlementPathType = text("settlement_path_type");
+        payableDocNo = text("payable_doc_no");
+        payableDocName = text("payable_doc_name");
+        receivableDocNo = text("receivable_doc_no");
+        receivableDocName = text("receivable_doc_name");
+        remark = text("remark");
+        transferPurchaseOrderDocNo = text("transfer_purchase_order_doc_no");
+        transferPurchaseOrderDocName = text("transfer_purchase_order_doc_name");
+        transferPoArrivalDocNo = text("transfer_po_arrival_doc_no");
+        transferPoArrivalDocName = text("transfer_po_arrival_doc_name");
+        transferPurchaseReturnDocNo = text("transfer_purchase_return_doc_no");
+        transferPurchaseReturnDocName = text("transfer_purchase_return_doc_name");
+        transferOutSalesOrderDocNo = text("transfer_out_sales_order_doc_no");
+        transferOutSalesOrderDocName = text("transfer_out_sales_order_doc_name");
+        transferOutSalesDeliveryDocNo = text("transfer_out_sales_delivery_doc_no");
+        transferOutSalesDeliveryDocName = text("transfer_out_sales_delivery_doc_name");
+        transferOutShippingReturnDocNo = text("transfer_out_shipping_return_doc_no");
+        transferOutShippingReturnDocName = text("transfer_out_shipping_return_doc_name");
         salesSynergySd = records("sales_synergy_sd", SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd::from);
     }
 
@@ -188,169 +188,169 @@ public final class SalesSynergyReadResponseDataSalesSynergyFiD extends E10Observ
     public static SalesSynergyReadResponseDataSalesSynergyFiD from(JsonNode node) { return new SalesSynergyReadResponseDataSalesSynergyFiD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取调入工厂/储运编号（transfer_in_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInPlantNo() { return transferInPlantNo.deepCopy(); }
+    public String getTransferInPlantNo() { return transferInPlantNo; }
 
     /** 读取调入工厂/储运名称（transfer_in_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInPlantName() { return transferInPlantName.deepCopy(); }
+    public String getTransferInPlantName() { return transferInPlantName; }
 
     /** 读取调入仓库编号（transfer_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInWarehouseNo() { return transferInWarehouseNo.deepCopy(); }
+    public String getTransferInWarehouseNo() { return transferInWarehouseNo; }
 
     /** 读取调入仓库名称（transfer_in_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInWarehouseName() { return transferInWarehouseName.deepCopy(); }
+    public String getTransferInWarehouseName() { return transferInWarehouseName; }
 
     /** 读取调入公司编号（transfer_in_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInCompanyNo() { return transferInCompanyNo.deepCopy(); }
+    public String getTransferInCompanyNo() { return transferInCompanyNo; }
 
     /** 读取调入公司名称（transfer_in_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferInCompanyName() { return transferInCompanyName.deepCopy(); }
+    public String getTransferInCompanyName() { return transferInCompanyName; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取客户名称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
     /** 读取采购域编号（supply_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterNo() { return supplyCenterNo.deepCopy(); }
+    public String getSupplyCenterNo() { return supplyCenterNo; }
 
     /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
+    public String getSupplyCenterName() { return supplyCenterName; }
 
     /** 读取调出工厂/储运编号（transfer_out_plant_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutPlantNo() { return transferOutPlantNo.deepCopy(); }
+    public String getTransferOutPlantNo() { return transferOutPlantNo; }
 
     /** 读取调出工厂/储运名称（transfer_out_plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutPlantName() { return transferOutPlantName.deepCopy(); }
+    public String getTransferOutPlantName() { return transferOutPlantName; }
 
     /** 读取调出仓库编号（transfer_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutWarehouseNo() { return transferOutWarehouseNo.deepCopy(); }
+    public String getTransferOutWarehouseNo() { return transferOutWarehouseNo; }
 
     /** 读取调出仓库名称（transfer_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutWarehouseName() { return transferOutWarehouseName.deepCopy(); }
+    public String getTransferOutWarehouseName() { return transferOutWarehouseName; }
 
     /** 读取调出公司编号（transfer_out_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutCompanyNo() { return transferOutCompanyNo.deepCopy(); }
+    public String getTransferOutCompanyNo() { return transferOutCompanyNo; }
 
     /** 读取调出公司名称（transfer_out_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutCompanyName() { return transferOutCompanyName.deepCopy(); }
+    public String getTransferOutCompanyName() { return transferOutCompanyName; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }
+    public String getSalesCenterNo() { return salesCenterNo; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取内部结算发起方（internal_settlement_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalSettlementSource() { return internalSettlementSource.deepCopy(); }
+    public String getInternalSettlementSource() { return internalSettlementSource; }
 
     /** 读取取价方式（valuation_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationMethodName() { return valuationMethodName.deepCopy(); }
+    public String getValuationMethodName() { return valuationMethodName; }
 
     /** 读取比例（proportion）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProportion() { return proportion.deepCopy(); }
+    public String getProportion() { return proportion; }
 
     /** 读取币种编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取含税（tax_included）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxIncluded() { return taxIncluded.deepCopy(); }
+    public String getTaxIncluded() { return taxIncluded; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取调入工厂/储运采购入库单编号（purchase_stock_in_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseStockInDocNo() { return purchaseStockInDocNo.deepCopy(); }
+    public String getPurchaseStockInDocNo() { return purchaseStockInDocNo; }
 
     /** 读取调入工厂/储运采购入库单名称（purchase_stock_in_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseStockInDocName() { return purchaseStockInDocName.deepCopy(); }
+    public String getPurchaseStockInDocName() { return purchaseStockInDocName; }
 
     /** 读取调入工厂/储运采购退货出库单编号（purchase_return_stock_out_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseReturnStockOutDocNo() { return purchaseReturnStockOutDocNo.deepCopy(); }
+    public String getPurchaseReturnStockOutDocNo() { return purchaseReturnStockOutDocNo; }
 
     /** 读取调入工厂/储运采购退货出库单名称（purchase_return_stock_out_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseReturnStockOutDocName() { return purchaseReturnStockOutDocName.deepCopy(); }
+    public String getPurchaseReturnStockOutDocName() { return purchaseReturnStockOutDocName; }
 
     /** 读取调入工厂/储运销售销退入库单编号（sales_return_stock_in_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesReturnStockInDocNo() { return salesReturnStockInDocNo.deepCopy(); }
+    public String getSalesReturnStockInDocNo() { return salesReturnStockInDocNo; }
 
     /** 读取调入工厂/储运销售销退入库单名称（sales_return_stock_in_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesReturnStockInDocName() { return salesReturnStockInDocName.deepCopy(); }
+    public String getSalesReturnStockInDocName() { return salesReturnStockInDocName; }
 
     /** 读取调入工厂/储运销售出库单编号（sales_return_stock_out_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesReturnStockOutDocNo() { return salesReturnStockOutDocNo.deepCopy(); }
+    public String getSalesReturnStockOutDocNo() { return salesReturnStockOutDocNo; }
 
     /** 读取调入工厂/储运销售出库单名称（sales_return_stock_out_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesReturnStockOutDocName() { return salesReturnStockOutDocName.deepCopy(); }
+    public String getSalesReturnStockOutDocName() { return salesReturnStockOutDocName; }
 
     /** 读取退货结算路径类型（return_settlement_path_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReturnSettlementPathType() { return returnSettlementPathType.deepCopy(); }
+    public String getReturnSettlementPathType() { return returnSettlementPathType; }
 
     /** 读取结算路径类型（settlement_path_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementPathType() { return settlementPathType.deepCopy(); }
+    public String getSettlementPathType() { return settlementPathType; }
 
     /** 读取应付单类型编号（payable_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPayableDocNo() { return payableDocNo.deepCopy(); }
+    public String getPayableDocNo() { return payableDocNo; }
 
     /** 读取应付单类型名称（payable_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPayableDocName() { return payableDocName.deepCopy(); }
+    public String getPayableDocName() { return payableDocName; }
 
     /** 读取应收单类型编号（receivable_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableDocNo() { return receivableDocNo.deepCopy(); }
+    public String getReceivableDocNo() { return receivableDocNo; }
 
     /** 读取应收单类型名称（receivable_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReceivableDocName() { return receivableDocName.deepCopy(); }
+    public String getReceivableDocName() { return receivableDocName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取调入方采购订单编号（transfer_purchase_order_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPurchaseOrderDocNo() { return transferPurchaseOrderDocNo.deepCopy(); }
+    public String getTransferPurchaseOrderDocNo() { return transferPurchaseOrderDocNo; }
 
     /** 读取调入方采购订单名称（transfer_purchase_order_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPurchaseOrderDocName() { return transferPurchaseOrderDocName.deepCopy(); }
+    public String getTransferPurchaseOrderDocName() { return transferPurchaseOrderDocName; }
 
     /** 读取调入方到货单编号（transfer_po_arrival_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPoArrivalDocNo() { return transferPoArrivalDocNo.deepCopy(); }
+    public String getTransferPoArrivalDocNo() { return transferPoArrivalDocNo; }
 
     /** 读取调入方到货单名称（transfer_po_arrival_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPoArrivalDocName() { return transferPoArrivalDocName.deepCopy(); }
+    public String getTransferPoArrivalDocName() { return transferPoArrivalDocName; }
 
     /** 读取调入方采购退货单编号（transfer_purchase_return_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPurchaseReturnDocNo() { return transferPurchaseReturnDocNo.deepCopy(); }
+    public String getTransferPurchaseReturnDocNo() { return transferPurchaseReturnDocNo; }
 
     /** 读取调入方采购退货单名称（transfer_purchase_return_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPurchaseReturnDocName() { return transferPurchaseReturnDocName.deepCopy(); }
+    public String getTransferPurchaseReturnDocName() { return transferPurchaseReturnDocName; }
 
     /** 读取调出方销售订单编号（transfer_out_sales_order_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutSalesOrderDocNo() { return transferOutSalesOrderDocNo.deepCopy(); }
+    public String getTransferOutSalesOrderDocNo() { return transferOutSalesOrderDocNo; }
 
     /** 读取调出方销售订单名称（transfer_out_sales_order_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutSalesOrderDocName() { return transferOutSalesOrderDocName.deepCopy(); }
+    public String getTransferOutSalesOrderDocName() { return transferOutSalesOrderDocName; }
 
     /** 读取调出方销货单编号（transfer_out_sales_delivery_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutSalesDeliveryDocNo() { return transferOutSalesDeliveryDocNo.deepCopy(); }
+    public String getTransferOutSalesDeliveryDocNo() { return transferOutSalesDeliveryDocNo; }
 
     /** 读取调出方销货单名称（transfer_out_sales_delivery_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutSalesDeliveryDocName() { return transferOutSalesDeliveryDocName.deepCopy(); }
+    public String getTransferOutSalesDeliveryDocName() { return transferOutSalesDeliveryDocName; }
 
     /** 读取调出方销退单编号（transfer_out_shipping_return_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutShippingReturnDocNo() { return transferOutShippingReturnDocNo.deepCopy(); }
+    public String getTransferOutShippingReturnDocNo() { return transferOutShippingReturnDocNo; }
 
     /** 读取调出方销退单名称（transfer_out_shipping_return_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutShippingReturnDocName() { return transferOutShippingReturnDocName.deepCopy(); }
+    public String getTransferOutShippingReturnDocName() { return transferOutShippingReturnDocName; }
 
     /** 读取调拨单价信息（sales_synergy_sd）；缺失/null和未知字段可由getSource区分。 */
     public List<SalesSynergyReadResponseDataSalesSynergyFiDSalesSynergySd> getSalesSynergySd() { return salesSynergySd; }

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM_FINANCIAL Update_0001 request path=ITEM_FI_FEATURE_VALUE；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,10 +9,10 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemFinancialUpdateRequestItemFiFeatureValue {
     /** 属性代码.属性编号；外部字段attribute_no。 */
-    @JsonProperty("attribute_no") private JsonNode attributeNo;
+    @JsonProperty("attribute_no") private String attributeNo;
     /** 读取属性代码.属性编号（attribute_no）；null表示未提供。 */
-    public JsonNode getAttributeNo() { return attributeNo == null ? null : attributeNo.deepCopy(); }
+    public String getAttributeNo() { return attributeNo; }
     /** 设置属性代码.属性编号（attribute_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAttributeNo(JsonNode value) { attributeNo = value == null ? null : value.deepCopy(); }
+    public void setAttributeNo(String value) { attributeNo = value; }
 
 }

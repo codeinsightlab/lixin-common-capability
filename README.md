@@ -478,7 +478,7 @@ public final class E10MoQueryExample {
 - 原始查询结果可用 `E10QueryResult.mapRows(mapper)` 逐行映射为只读列表。每次传入单行副本，返回 null 或抛 IllegalArgumentException 时按 PROTOCOL 报错，保留响应和从 0 开始的行索引。该方法不发起 HTTP，也不改变执行状态。
 - 默认 Query 行模型只排除 DCXML 明确标记 `Visible=False` 的列。省略 Visible 的列仍生成属性。此规则不影响 Read、Create 等交换模型，也不改变请求或服务器返回的列。
 - **迁移** 旧隐藏列 getter 已移除，调用方需重新编译。以工单为例，`MoQueryRow` 现有 70 个属性。若需要检查隐藏列，先取一次 `JsonNode source = row.getSource();`，再用 `source.get("warehouse_no")` 等原始 Alias 读取。缺失时返回 Java null，显式 null 返回 NullNode。原始行及 JSON 回写保留实际返回的隐藏字段。
-- 工单 QPD_001 在本次 dev 样本里仅首页有 `cnt`。翻页前保存有效总数，后续 `getCnt().isMissingNode()` 不表示零。行上的 JsonNode getter 对缺失返回 MissingNode，对显式 null 返回 NullNode。原始行 `getSource().get(alias)` 对缺失返回 Java null。见[真实只读结果和字段表](docs/reviews/e10-api-round4.md)。
+- 工单 QPD_001 在本次 dev 样本里仅首页有 `cnt`。翻页前保存有效总数，后续 `getCnt().isMissingNode()` 不表示零。标量 getter 对缺失和显式 null 均返回 Java null。原始行 `getSource().get(alias)` 对缺失返回 Java null。见[真实只读结果和字段表](docs/reviews/e10-api-round4.md)。
 - 按页处理并释放对整页结果的引用。Gateway 成功结果保留业务行和额外字段，`getCnt()` 只复制总数节点。按服务响应大小限制页长和并发，响应字节上限不能直接作为堆内存上限。
 - 全部Query返回`E10QueryBusinessResponse<T>`，非Query返回`E10OperationBusinessResponse<T>`；缺少独立定义时T为JsonNode，参数继续使用E10QueryRequest/E10DataKeysRequest/E10DataRequest，不生成猜测的业务字段。入口与定义覆盖不代表全部真实ERP接口已验收。
 - 品号`OapiImGateway.item().query(request)`统一返回`E10QueryBusinessResponse<E10Item>`，直接getRows/getCnt。E10Item 含 51 个非隐藏定义列和观察补充的 sys_MainId；proudct_life_cycle_name等原别名保留。lotWaitDays/lotReinspectionDays/lotEffectiveDays按Decimal改为BigDecimal，调用方需适配；已删除旧E10ItemBusinessResponse特殊包装。
@@ -503,7 +503,7 @@ python3 scripts/generate-e10-gateways.py --group OAPI_MO --check
 ### 全分组推广范围与缺口
 
 - 分组与包：gateway/{am,ap,ar,bm,bpm,cms,cnnm,cp,cst,ep,eqt,gl,im,mo,po,qm,sd,sf}。有业务定义的请求/响应分别位于contract/{分组}、response/{分组}；品号沿用response.E10Item。
-- 208类型按已导出服务的默认项目生成字段、嵌套集合与显式Alias；207 个 Query DTO 共 6908 个属性，包含 6901 个非隐藏列和 7 个观察补充字段。完整索引保留 15835 个官方定义列，其中 8934 个为隐藏列。Query字段只在有明确DataType/观察表示时用Java标量，其他字段保留JsonNode；交换字段按对象、项目、方向和明细路径单独解析。
+- 208类型按已导出服务的默认项目生成字段、嵌套集合与显式Alias；207 个 Query DTO 共 6908 个属性，包含 6901 个非隐藏列和 7 个观察补充字段。完整索引保留 15835 个官方定义列，其中 8934 个为隐藏列。Query 优先使用明确的 DataType 和已有样本，未确定类型的标量默认使用 String；交换字段按对象、项目、方向和明细路径单独解析。
 - 交换输入共 925 个模型，含 803 个请求和 122 个明细。响应共 1127 个交换模型，含 803 个根记录和 324 个明细。字段清单不代表必填规则。
 - OAPI_AP_EXP_PAYABLE_DOC、OAPI_BPM_GP_SIGN_INFO、OAPI_CP_MDS缺少独立定义，共3个Query/9个非Query仍完整执行公共HTTP/业务检查，但结果为List<JsonNode>，未知参数使用通用datas/data_keys。不得称这12操作已具有完整业务DTO。
 - 另有8个键值操作、10个Request.Properties属性的外部绑定未闭合（AP员工报销/借款ReqConfirm、PO/SD供应商/客户相关ReqConfirm或ReqApproval）。ZIP证明项目声明和交换Alias，但只提供data_keys服务参数及.NET处理器类型引用，不能确认这些属性是否由客户端传入、内部键名或Alias及其逐项JSON路径；不擅自合并到Key DTO，不宣称这8项契约完整。生成清单以lifecycleStatus=DEFERRED、contractStatus=CONTRACT_UNVERIFIED、unresolvedRequestProperties、jsonPath=null和REQUEST_PROPERTY_WIRE_BINDING_UNRESOLVED记录，详见[修复报告](docs/reviews/digiwin-e10-gateway-contract-p2-fixes.md)。
@@ -539,15 +539,17 @@ public final class E10CoverageExample {
 - 57个非Query操作按操作返回对应记录，例如 Read 返回`E10OperationBusinessResponse<MoReadResponseData>`，外部直接`getRecords()`。网关返回前完成已知项目result与成功项/明细结构校验，缺失或畸形数据抛PROTOCOL；不把未知结果或部分成功当作正常成功数据。
 - 成功记录按实际result.success单项对象映射，不猜success[].data包装。操作DTO直接提供getRecords，已移除旧的getSuccessRecords/getOperationResult/getErrors分层提取接口。失败/部分成功从E10Exception.getResponse读取，再由独立E10OperationResult解析原success/error；缺失/null/空数组不混淆，不伪造空成功。
 - 工单创建用 `request.mo.MoCreateRequest`，明细用 `MoCreateDetail`。读取用 `MoReadRequest`。响应记录位于 `response.mo`。
-- 数据请求的标量使用交换Alias；Update额外收录其定位器声明的定位字段（如datas[].doc_no/明细seq），与data_keys内部键名分开，实际部署绑定仍待确认。
+- 数据请求的标量使用交换Alias；Update额外收录其定位器声明的定位字段（如datas[].doc_no/明细seq），data_keys 也使用交换 Alias，实际部署绑定仍待确认。
 - **字段类型迁移** 已确认单据号使用 String，数量用 BigDecimal，整型用 BigInteger。日期与时间按字符串传递，不补时区。工单 Create 的 stock_in_application 传字符串，Read 的对应属性读为 Boolean。旧版 TextNode/DecimalNode 调用需改用相应的 Java 值，重新编译。不要对已返回 String 的 getDocNo() 调用 textValue()。
+- 生成器离线运行。Query、Request、Response 中类型未确定的普通标量默认使用 String，清单标记为 `default.String`。仅确认逻辑布尔类型、尚未核实写入格式的请求字段也按字符串发送，标记含 `unconfirmed-wire`。这是 SDK 本地约定，不能据此推断 ERP 默认类型或布尔值拼写。明确冲突及未建模的动态结构保留 JsonNode。
+- 迁移时将原 JsonNode 标量参数改为 String 并重新编译。保留空串和前导零，Java null 省略。显式 JSON null 请用 registry.execute。String 响应字段收到数字、布尔或复杂对象会触发 PROTOCOL，排查时按操作、路径和 Alias 修正生成规则。
 - Query 按声明和样本严格映射。交换响应的数值、布尔 getter 还接受可解析的数字字符串与大小写不同的 true/false。缺失或显式 null 对 Java 标量均返回 null，原始区别及字符串表示由 getSource()/toJson() 保留。无法解析的类型触发 PROTOCOL。业务错误项仍按原始 JSON 保留。
-- 用 `python3 scripts/find-e10.py MO -o Create --fields` 查看 kind 和 typeSource。生成规则在 [e10_field_types.py](scripts/e10_field_types.py)。类型来源包含同对象属性路径、实体及临时表定义、单据键和已核对的调用方源码。未确定或冲突的字段保留 JsonNode。关联定义给出本地类型选择，目标环境是否接受该 JSON 表示仍需按操作核验。
+- 用 `python3 scripts/find-e10.py MO -o Create --fields` 查看 kind 和 typeSource。生成规则在 [e10_field_types.py](scripts/e10_field_types.py)。类型来源包含同对象属性路径、实体及临时表定义、单据键和已核对的调用方源码。关联定义给出本地类型选择，目标环境是否接受该 JSON 表示仍需按操作核验。
 - Gateway 成功时直接读取 `getRows()` 或 `getRecords()`，单行用 `getSource()` 读取未知字段，未建模记录直接为 JsonNode。`getMetadata()` 返回 parameter 中除查询 rows 或交换 result.success 外的字段副本，保留 cnt、schema、其他扩展及 result.error 原始结构。公共提取器 E10QueryResult / E10OperationResult 也支持 getMetadata()。
 - 成功 DTO 新增 `getHttpStatus()`，保留 `getCorrelationId()`、`getExecution()` 和 `getItemStatus()`。移除成功 DTO 的 getRawResponse、getTransportResponse、getParameter、getStatus、getExecutionStatus 和 isSuccess。需要完整原文时在发请求前选择通用 execute，禁止为补原文重复调用。不要把 SDK 对象直接作为业务接口或日志输出。
 - `E10Exception.getServiceName()` 返回调用边界已知的服务别名，构造请求前或名称非法时可能为空。结合 getCorrelationId、getReason、getOutcome 定位故障。只有完整、未超限且 UTF-8 解码成功的响应才有原文。
 - 响应DTO不可变，getSource/toJson保留完整原始对象，含未知字段和缺失/null区别；集合只读，JsonNode读出复制。`error.data`保留原始任意JSON，不强制套用成功响应DTO；成功与错误数据未证明具有同一字段集。
-- 定位器键与交换Alias分开：单据键使用用户确认的`DOC_NO`；MO_CHANGE、MO_SPLIT、SF_DATA_COLLECT、MFG_QC_RESULT按DCXML内部定位属性生成复合Key，**复合键的真实data_keys拼写/绑定尚未联调**，不能把响应的doc_no直接当作全部请求键。其他项目、额外允许字段可用通用JsonNode入口，但不得猜测。
+- `data_keys` 用定位器的 Property 选字段，按对应对象和路径的 DCXML Alias 原样发送。工单 Read 继续调用 `setDocNo`，JSON 键由 `DOC_NO` 改为 `doc_no`。复合键也按 Alias 命名，工单变更用 `setDocNo`、`setChangeVersion`，工单拆分用 `setWoNo`、`setSplitSeq`。调用方需重新编译，手写参数须核对 Alias。工单 Read 的验证结论不能推广到复合键和写入操作。
 - SF_DATA_COLLECT Read的两个明细路径没有外部Alias，不生成猜测的父集合字段；原始对象保留，见生成清单的`unbound=true`。MO_RECEIPT Read原定义Alias `is_generate_org_ledger_entry `末尾有空格，JsonProperty原样保留，不自动trim，真实部署拼写待确认。
 - **兼容性：** MO与其他分组均改为直接返回业务结果，需更新调用方返回类型并移除外层判断；失败统一catch E10Exception。五个数量getter由BigInteger改BigDecimal需适配；HTTP协议、身份配置和通用execute保持不变。
 

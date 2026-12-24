@@ -2,39 +2,38 @@
 package com.lixin.capability.digiwin.e10.request.cst;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CST_ADMIN_UNIT_STDRATE Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CST_ADMIN_UNIT_STDRATE Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AdminUnitStdrateReadRequest {
-    /** 标准成本组公司编号；外部字段STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE。 */
-    @JsonProperty("STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE") private JsonNode stdcstGroupIdOwnerOrgCompanyCompanyCode;
-    /** 读取标准成本组公司编号（STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE）；null表示未提供。 */
-    public JsonNode getStdcstGroupIdOwnerOrgCompanyCompanyCode() { return stdcstGroupIdOwnerOrgCompanyCompanyCode == null ? null : stdcstGroupIdOwnerOrgCompanyCompanyCode.deepCopy(); }
-    /** 设置标准成本组公司编号（STDCST_GROUP_ID_Owner_Org_COMPANY_COMPANY_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setStdcstGroupIdOwnerOrgCompanyCompanyCode(JsonNode value) { stdcstGroupIdOwnerOrgCompanyCompanyCode = value == null ? null : value.deepCopy(); }
+    /** 标准成本组公司编号；外部字段standard_cost_group_company_no。 */
+    @JsonProperty("standard_cost_group_company_no") private String standardCostGroupCompanyNo;
+    /** 读取标准成本组公司编号（standard_cost_group_company_no）；null表示未提供。 */
+    public String getStandardCostGroupCompanyNo() { return standardCostGroupCompanyNo; }
+    /** 设置标准成本组公司编号（standard_cost_group_company_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setStandardCostGroupCompanyNo(String value) { standardCostGroupCompanyNo = value; }
 
-    /** 标准成本组编号；外部字段STDCST_GROUP_ID_STDCST_GROUP_CODE。 */
-    @JsonProperty("STDCST_GROUP_ID_STDCST_GROUP_CODE") private JsonNode stdcstGroupIdStdcstGroupCode;
-    /** 读取标准成本组编号（STDCST_GROUP_ID_STDCST_GROUP_CODE）；null表示未提供。 */
-    public JsonNode getStdcstGroupIdStdcstGroupCode() { return stdcstGroupIdStdcstGroupCode == null ? null : stdcstGroupIdStdcstGroupCode.deepCopy(); }
-    /** 设置标准成本组编号（STDCST_GROUP_ID_STDCST_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setStdcstGroupIdStdcstGroupCode(JsonNode value) { stdcstGroupIdStdcstGroupCode = value == null ? null : value.deepCopy(); }
+    /** 标准成本组编号；外部字段standard_cost_group_no。 */
+    @JsonProperty("standard_cost_group_no") private String standardCostGroupNo;
+    /** 读取标准成本组编号（standard_cost_group_no）；null表示未提供。 */
+    public String getStandardCostGroupNo() { return standardCostGroupNo; }
+    /** 设置标准成本组编号（standard_cost_group_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setStandardCostGroupNo(String value) { standardCostGroupNo = value; }
 
-    /** 工厂/储运编号；外部字段PLANT_ID_PLANT_CODE。 */
-    @JsonProperty("PLANT_ID_PLANT_CODE") private JsonNode plantIdPlantCode;
-    /** 读取工厂/储运编号（PLANT_ID_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getPlantIdPlantCode() { return plantIdPlantCode == null ? null : plantIdPlantCode.deepCopy(); }
-    /** 设置工厂/储运编号（PLANT_ID_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlantIdPlantCode(JsonNode value) { plantIdPlantCode = value == null ? null : value.deepCopy(); }
+    /** 工厂/储运编号；外部字段plant_no。 */
+    @JsonProperty("plant_no") private String plantNo;
+    /** 读取工厂/储运编号（plant_no）；null表示未提供。 */
+    public String getPlantNo() { return plantNo; }
+    /** 设置工厂/储运编号（plant_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setPlantNo(String value) { plantNo = value; }
 
-    /** 部门编号；外部字段ADMIN_UNIT_ID_ADMIN_UNIT_CODE。 */
-    @JsonProperty("ADMIN_UNIT_ID_ADMIN_UNIT_CODE") private JsonNode adminUnitIdAdminUnitCode;
-    /** 读取部门编号（ADMIN_UNIT_ID_ADMIN_UNIT_CODE）；null表示未提供。 */
-    public JsonNode getAdminUnitIdAdminUnitCode() { return adminUnitIdAdminUnitCode == null ? null : adminUnitIdAdminUnitCode.deepCopy(); }
-    /** 设置部门编号（ADMIN_UNIT_ID_ADMIN_UNIT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdminUnitIdAdminUnitCode(JsonNode value) { adminUnitIdAdminUnitCode = value == null ? null : value.deepCopy(); }
+    /** 部门编号；外部字段department_no。 */
+    @JsonProperty("department_no") private String departmentNo;
+    /** 读取部门编号（department_no）；null表示未提供。 */
+    public String getDepartmentNo() { return departmentNo; }
+    /** 设置部门编号（department_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setDepartmentNo(String value) { departmentNo = value; }
 
 }

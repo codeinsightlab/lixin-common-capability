@@ -14,61 +14,61 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 业务日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 会计年度；外部字段accounting_year。 */
-    @JsonProperty("accounting_year") private final JsonNode accountingYear;
+    @JsonProperty("accounting_year") private final String accountingYear;
     /** 会计期间；外部字段accounting_period。 */
-    @JsonProperty("accounting_period") private final JsonNode accountingPeriod;
+    @JsonProperty("accounting_period") private final String accountingPeriod;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
+    @JsonProperty("asset_no") private final String assetNo;
     /** 资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
+    @JsonProperty("asset_name") private final String assetName;
     /** 资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
+    @JsonProperty("asset_spec") private final String assetSpec;
     /** 资产类别编号；外部字段asset_category_no。 */
-    @JsonProperty("asset_category_no") private final JsonNode assetCategoryNo;
+    @JsonProperty("asset_category_no") private final String assetCategoryNo;
     /** 资产类别名称；外部字段asset_category_name。 */
-    @JsonProperty("asset_category_name") private final JsonNode assetCategoryName;
+    @JsonProperty("asset_category_name") private final String assetCategoryName;
     /** 资产性质；外部字段asset_property。 */
     @JsonProperty("asset_property") private final BigInteger assetProperty;
     /** 计量模式；外部字段countway。 */
@@ -78,13 +78,13 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     /** 影响摊提日期；外部字段effect_amortization_date。 */
     @JsonProperty("effect_amortization_date") private final String effectAmortizationDate;
     /** 处置人员编号；外部字段process_person_no。 */
-    @JsonProperty("process_person_no") private final JsonNode processPersonNo;
+    @JsonProperty("process_person_no") private final String processPersonNo;
     /** 处置人员姓名；外部字段process_person_name。 */
-    @JsonProperty("process_person_name") private final JsonNode processPersonName;
+    @JsonProperty("process_person_name") private final String processPersonName;
     /** 处置部门编号；外部字段process_department_no。 */
-    @JsonProperty("process_department_no") private final JsonNode processDepartmentNo;
+    @JsonProperty("process_department_no") private final String processDepartmentNo;
     /** 处置部门名称；外部字段process_department_name。 */
-    @JsonProperty("process_department_name") private final JsonNode processDepartmentName;
+    @JsonProperty("process_department_name") private final String processDepartmentName;
     /** 取得成本；外部字段get_cost。 */
     @JsonProperty("get_cost") private final BigDecimal getCost;
     /** 改良成本；外部字段improve_cost。 */
@@ -116,7 +116,7 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     /** 公允价值变动收益(转换)；外部字段fair_value_variation_transfer_value。 */
     @JsonProperty("fair_value_variation_transfer_value") private final BigDecimal fairValueVariationTransferValue;
     /** 累计公允价值变动收益；外部字段accumulative_fair_value_variation_value。 */
-    @JsonProperty("accumulative_fair_value_variation_value") private final JsonNode accumulativeFairValueVariationValue;
+    @JsonProperty("accumulative_fair_value_variation_value") private final String accumulativeFairValueVariationValue;
     /** 税务_取得成本；外部字段tax_get_cost。 */
     @JsonProperty("tax_get_cost") private final BigDecimal taxGetCost;
     /** 税务_改良成本；外部字段tax_improve_cost。 */
@@ -152,27 +152,27 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     /** 需往来系统结算标识；外部字段system_settlement_flag。 */
     @JsonProperty("system_settlement_flag") private final Boolean systemSettlementFlag;
     /** 资产品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 销售域编号；外部字段sales_center_no。 */
-    @JsonProperty("sales_center_no") private final JsonNode salesCenterNo;
+    @JsonProperty("sales_center_no") private final String salesCenterNo;
     /** 销售域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 订货客户编号；外部字段order_customer_no。 */
-    @JsonProperty("order_customer_no") private final JsonNode orderCustomerNo;
+    @JsonProperty("order_customer_no") private final String orderCustomerNo;
     /** 订货客户名称；外部字段order_customer_name。 */
-    @JsonProperty("order_customer_name") private final JsonNode orderCustomerName;
+    @JsonProperty("order_customer_name") private final String orderCustomerName;
     /** 结算客户编号；外部字段settlement_customer_no。 */
-    @JsonProperty("settlement_customer_no") private final JsonNode settlementCustomerNo;
+    @JsonProperty("settlement_customer_no") private final String settlementCustomerNo;
     /** 结算客户名称；外部字段settlement_customer_name。 */
-    @JsonProperty("settlement_customer_name") private final JsonNode settlementCustomerName;
+    @JsonProperty("settlement_customer_name") private final String settlementCustomerName;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 税务发票种类编号；外部字段tax_invoice_category_no。 */
-    @JsonProperty("tax_invoice_category_no") private final JsonNode taxInvoiceCategoryNo;
+    @JsonProperty("tax_invoice_category_no") private final String taxInvoiceCategoryNo;
     /** 税务发票种类名称；外部字段tax_invoice_category_name。 */
-    @JsonProperty("tax_invoice_category_name") private final JsonNode taxInvoiceCategoryName;
+    @JsonProperty("tax_invoice_category_name") private final String taxInvoiceCategoryName;
     /** VAT标；外部字段vat_flag。 */
     @JsonProperty("vat_flag") private final Boolean vatFlag;
     /** 含税；外部字段tax_included。 */
@@ -194,11 +194,11 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     /** 出售收益(税务)；外部字段tax_sell_profit。 */
     @JsonProperty("tax_sell_profit") private final BigDecimal taxSellProfit;
     /** 运营账簿分录批号；外部字段org_ledger_entry_lot_no。 */
-    @JsonProperty("org_ledger_entry_lot_no") private final JsonNode orgLedgerEntryLotNo;
+    @JsonProperty("org_ledger_entry_lot_no") private final String orgLedgerEntryLotNo;
     /** 已生成运营账簿分录；外部字段generate_org_ledger_entry。 */
     @JsonProperty("generate_org_ledger_entry") private final Boolean generateOrgLedgerEntry;
     /** 管理账簿分录批号；外部字段manage_ledger_entry_lot_no。 */
-    @JsonProperty("manage_ledger_entry_lot_no") private final JsonNode manageLedgerEntryLotNo;
+    @JsonProperty("manage_ledger_entry_lot_no") private final String manageLedgerEntryLotNo;
     /** 已生成管理账簿分录；外部字段generate_manage_ledger_entry。 */
     @JsonProperty("generate_manage_ledger_entry") private final Boolean generateManageLedgerEntry;
     /** 自定义字段0；外部字段udf001。 */
@@ -214,17 +214,17 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -233,42 +233,42 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     private AssetSellReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        sourceTypeKey = value("source_type_key");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        sourceTypeKey = text("source_type_key");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         docDate = text("doc_date");
         bookkeepingDate = text("bookkeeping_date");
-        accountingYear = value("accounting_year");
-        accountingPeriod = value("accounting_period");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        accountingYear = text("accounting_year");
+        accountingPeriod = text("accounting_period");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        assetNo = value("asset_no");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
-        assetCategoryNo = value("asset_category_no");
-        assetCategoryName = value("asset_category_name");
+        assetNo = text("asset_no");
+        assetName = text("asset_name");
+        assetSpec = text("asset_spec");
+        assetCategoryNo = text("asset_category_no");
+        assetCategoryName = text("asset_category_name");
         assetProperty = exchangeInteger("asset_property");
         countway = exchangeInteger("countway");
         assetStatus = exchangeInteger("asset_status");
         effectAmortizationDate = text("effect_amortization_date");
-        processPersonNo = value("process_person_no");
-        processPersonName = value("process_person_name");
-        processDepartmentNo = value("process_department_no");
-        processDepartmentName = value("process_department_name");
+        processPersonNo = text("process_person_no");
+        processPersonName = text("process_person_name");
+        processDepartmentNo = text("process_department_no");
+        processDepartmentName = text("process_department_name");
         getCost = exchangeDecimal("get_cost");
         improveCost = exchangeDecimal("improve_cost");
         revaluationPriceDifference = exchangeDecimal("revaluation_price_difference");
@@ -284,7 +284,7 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
         ignoreCurrentAmortization = exchangeBool("ignore_current_amortization");
         revaluationSurplus = exchangeDecimal("revaluation_surplus");
         fairValueVariationTransferValue = exchangeDecimal("fair_value_variation_transfer_value");
-        accumulativeFairValueVariationValue = value("accumulative_fair_value_variation_value");
+        accumulativeFairValueVariationValue = text("accumulative_fair_value_variation_value");
         taxGetCost = exchangeDecimal("tax_get_cost");
         taxImproveCost = exchangeDecimal("tax_improve_cost");
         taxRevaluationPriceDifference = exchangeDecimal("tax_revaluation_price_difference");
@@ -302,17 +302,17 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
         taxFairValueVariationTransferValue = exchangeDecimal("tax_fair_value_variation_transfer_value");
         taxAccumulativeFairValueVariationValue = exchangeDecimal("tax_accumulative_fair_value_variation_value");
         systemSettlementFlag = exchangeBool("system_settlement_flag");
-        itemNo = value("item_no");
-        salesCenterNo = value("sales_center_no");
-        salesCenterName = value("sales_center_name");
-        orderCustomerNo = value("order_customer_no");
-        orderCustomerName = value("order_customer_name");
-        settlementCustomerNo = value("settlement_customer_no");
-        settlementCustomerName = value("settlement_customer_name");
-        currencyNo = value("currency_no");
+        itemNo = text("item_no");
+        salesCenterNo = text("sales_center_no");
+        salesCenterName = text("sales_center_name");
+        orderCustomerNo = text("order_customer_no");
+        orderCustomerName = text("order_customer_name");
+        settlementCustomerNo = text("settlement_customer_no");
+        settlementCustomerName = text("settlement_customer_name");
+        currencyNo = text("currency_no");
         exchangeRate = exchangeDecimal("exchange_rate");
-        taxInvoiceCategoryNo = value("tax_invoice_category_no");
-        taxInvoiceCategoryName = value("tax_invoice_category_name");
+        taxInvoiceCategoryNo = text("tax_invoice_category_no");
+        taxInvoiceCategoryName = text("tax_invoice_category_name");
         vatFlag = exchangeBool("vat_flag");
         taxIncluded = exchangeBool("tax_included");
         transCurrNotTaxAmount = exchangeDecimal("trans_curr_not_tax_amount");
@@ -323,9 +323,9 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
         localCurrTotalAmountTax = exchangeDecimal("local_curr_total_amount_tax");
         accountingSellProfit = exchangeDecimal("accounting_sell_profit");
         taxSellProfit = exchangeDecimal("tax_sell_profit");
-        orgLedgerEntryLotNo = value("org_ledger_entry_lot_no");
+        orgLedgerEntryLotNo = text("org_ledger_entry_lot_no");
         generateOrgLedgerEntry = exchangeBool("generate_org_ledger_entry");
-        manageLedgerEntryLotNo = value("manage_ledger_entry_lot_no");
+        manageLedgerEntryLotNo = text("manage_ledger_entry_lot_no");
         generateManageLedgerEntry = exchangeBool("generate_manage_ledger_entry");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -333,12 +333,12 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -351,19 +351,19 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public String getDocNo() { return docNo; }
 
     /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取业务日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
@@ -372,67 +372,67 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取会计年度（accounting_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingYear() { return accountingYear.deepCopy(); }
+    public String getAccountingYear() { return accountingYear; }
 
     /** 读取会计期间（accounting_period）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingPeriod() { return accountingPeriod.deepCopy(); }
+    public String getAccountingPeriod() { return accountingPeriod; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
+    public String getAssetNo() { return assetNo; }
 
     /** 读取资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
+    public String getAssetName() { return assetName; }
 
     /** 读取资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
+    public String getAssetSpec() { return assetSpec; }
 
     /** 读取资产类别编号（asset_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryNo() { return assetCategoryNo.deepCopy(); }
+    public String getAssetCategoryNo() { return assetCategoryNo; }
 
     /** 读取资产类别名称（asset_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryName() { return assetCategoryName.deepCopy(); }
+    public String getAssetCategoryName() { return assetCategoryName; }
 
     /** 读取资产性质（asset_property）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAssetProperty() { return assetProperty; }
@@ -447,16 +447,16 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public String getEffectAmortizationDate() { return effectAmortizationDate; }
 
     /** 读取处置人员编号（process_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessPersonNo() { return processPersonNo.deepCopy(); }
+    public String getProcessPersonNo() { return processPersonNo; }
 
     /** 读取处置人员姓名（process_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessPersonName() { return processPersonName.deepCopy(); }
+    public String getProcessPersonName() { return processPersonName; }
 
     /** 读取处置部门编号（process_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessDepartmentNo() { return processDepartmentNo.deepCopy(); }
+    public String getProcessDepartmentNo() { return processDepartmentNo; }
 
     /** 读取处置部门名称（process_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessDepartmentName() { return processDepartmentName.deepCopy(); }
+    public String getProcessDepartmentName() { return processDepartmentName; }
 
     /** 读取取得成本（get_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getGetCost() { return getCost; }
@@ -504,7 +504,7 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public BigDecimal getFairValueVariationTransferValue() { return fairValueVariationTransferValue; }
 
     /** 读取累计公允价值变动收益（accumulative_fair_value_variation_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccumulativeFairValueVariationValue() { return accumulativeFairValueVariationValue.deepCopy(); }
+    public String getAccumulativeFairValueVariationValue() { return accumulativeFairValueVariationValue; }
 
     /** 读取税务_取得成本（tax_get_cost）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxGetCost() { return taxGetCost; }
@@ -558,37 +558,37 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public Boolean getSystemSettlementFlag() { return systemSettlementFlag; }
 
     /** 读取资产品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取销售域编号（sales_center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterNo() { return salesCenterNo.deepCopy(); }
+    public String getSalesCenterNo() { return salesCenterNo; }
 
     /** 读取销售域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取订货客户编号（order_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrderCustomerNo() { return orderCustomerNo.deepCopy(); }
+    public String getOrderCustomerNo() { return orderCustomerNo; }
 
     /** 读取订货客户名称（order_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrderCustomerName() { return orderCustomerName.deepCopy(); }
+    public String getOrderCustomerName() { return orderCustomerName; }
 
     /** 读取结算客户编号（settlement_customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerNo() { return settlementCustomerNo.deepCopy(); }
+    public String getSettlementCustomerNo() { return settlementCustomerNo; }
 
     /** 读取结算客户名称（settlement_customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementCustomerName() { return settlementCustomerName.deepCopy(); }
+    public String getSettlementCustomerName() { return settlementCustomerName; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }
 
     /** 读取税务发票种类编号（tax_invoice_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo.deepCopy(); }
+    public String getTaxInvoiceCategoryNo() { return taxInvoiceCategoryNo; }
 
     /** 读取税务发票种类名称（tax_invoice_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxInvoiceCategoryName() { return taxInvoiceCategoryName.deepCopy(); }
+    public String getTaxInvoiceCategoryName() { return taxInvoiceCategoryName; }
 
     /** 读取VAT标（vat_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getVatFlag() { return vatFlag; }
@@ -621,13 +621,13 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public BigDecimal getTaxSellProfit() { return taxSellProfit; }
 
     /** 读取运营账簿分录批号（org_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrgLedgerEntryLotNo() { return orgLedgerEntryLotNo.deepCopy(); }
+    public String getOrgLedgerEntryLotNo() { return orgLedgerEntryLotNo; }
 
     /** 读取已生成运营账簿分录（generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateOrgLedgerEntry() { return generateOrgLedgerEntry; }
 
     /** 读取管理账簿分录批号（manage_ledger_entry_lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManageLedgerEntryLotNo() { return manageLedgerEntryLotNo.deepCopy(); }
+    public String getManageLedgerEntryLotNo() { return manageLedgerEntryLotNo; }
 
     /** 读取已生成管理账簿分录（generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getGenerateManageLedgerEntry() { return generateManageLedgerEntry; }
@@ -651,22 +651,22 @@ public final class AssetSellReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

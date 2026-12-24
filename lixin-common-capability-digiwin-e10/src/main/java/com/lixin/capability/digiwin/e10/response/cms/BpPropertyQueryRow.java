@@ -7,90 +7,90 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_BP_PROPERTY Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_BP_PROPERTY Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BpPropertyQueryRow extends E10ObservedRecord {
     /** 属性编号；外部字段bp_property_no。 */
-    @JsonProperty("bp_property_no") private final JsonNode bpPropertyNo;
+    @JsonProperty("bp_property_no") private final String bpPropertyNo;
     /** 属性名称；外部字段bp_property_name。 */
-    @JsonProperty("bp_property_name") private final JsonNode bpPropertyName;
+    @JsonProperty("bp_property_name") private final String bpPropertyName;
     /** 对象类型；外部字段bp_type。 */
-    @JsonProperty("bp_type") private final JsonNode bpType;
+    @JsonProperty("bp_type") private final String bpType;
     /** 组织编号；外部字段center_no。 */
-    @JsonProperty("center_no") private final JsonNode centerNo;
+    @JsonProperty("center_no") private final String centerNo;
     /** 组织名称；外部字段center_name。 */
-    @JsonProperty("center_name") private final JsonNode centerName;
+    @JsonProperty("center_name") private final String centerName;
     /** 数据类型；外部字段data_type。 */
-    @JsonProperty("data_type") private final JsonNode dataType;
+    @JsonProperty("data_type") private final String dataType;
     /** 数据长度；外部字段data_size。 */
     @JsonProperty("data_size") private final BigInteger dataSize;
     /** 取值方式；外部字段use_method。 */
-    @JsonProperty("use_method") private final JsonNode useMethod;
+    @JsonProperty("use_method") private final String useMethod;
     /** 区间-起；外部字段begin_range。 */
-    @JsonProperty("begin_range") private final JsonNode beginRange;
+    @JsonProperty("begin_range") private final String beginRange;
     /** 区间-止；外部字段end_range。 */
-    @JsonProperty("end_range") private final JsonNode endRange;
+    @JsonProperty("end_range") private final String endRange;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approvestatus。 */
-    @JsonProperty("approvestatus") private final JsonNode approvestatus;
+    @JsonProperty("approvestatus") private final String approvestatus;
     /** 属性类型；外部字段property_type。 */
-    @JsonProperty("property_type") private final JsonNode propertyType;
+    @JsonProperty("property_type") private final String propertyType;
     /** 组织类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 审核人编号；外部字段approve_no。 */
-    @JsonProperty("approve_no") private final JsonNode approveNo;
+    @JsonProperty("approve_no") private final String approveNo;
     /** 审核人姓名；外部字段approve_name。 */
-    @JsonProperty("approve_name") private final JsonNode approveName;
+    @JsonProperty("approve_name") private final String approveName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人名称；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private BpPropertyQueryRow(JsonNode node) {
         super(node);
-        bpPropertyNo = value("bp_property_no");
-        bpPropertyName = value("bp_property_name");
-        bpType = value("bp_type");
-        centerNo = value("center_no");
-        centerName = value("center_name");
-        dataType = value("data_type");
+        bpPropertyNo = text("bp_property_no");
+        bpPropertyName = text("bp_property_name");
+        bpType = text("bp_type");
+        centerNo = text("center_no");
+        centerName = text("center_name");
+        dataType = text("data_type");
         dataSize = integer("data_size");
-        useMethod = value("use_method");
-        beginRange = value("begin_range");
-        endRange = value("end_range");
-        remark = value("remark");
-        approvestatus = value("approvestatus");
-        propertyType = value("property_type");
-        sourceTypeKey = value("source_type_key");
-        approveNo = value("approve_no");
-        approveName = value("approve_name");
+        useMethod = text("use_method");
+        beginRange = text("begin_range");
+        endRange = text("end_range");
+        remark = text("remark");
+        approvestatus = text("approvestatus");
+        propertyType = text("property_type");
+        sourceTypeKey = text("source_type_key");
+        approveNo = text("approve_no");
+        approveName = text("approve_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -99,79 +99,79 @@ public final class BpPropertyQueryRow extends E10ObservedRecord {
     public static BpPropertyQueryRow from(JsonNode node) { return new BpPropertyQueryRow(node); }
 
     /** 读取属性编号（bp_property_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyNo() { return bpPropertyNo.deepCopy(); }
+    public String getBpPropertyNo() { return bpPropertyNo; }
 
     /** 读取属性名称（bp_property_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpPropertyName() { return bpPropertyName.deepCopy(); }
+    public String getBpPropertyName() { return bpPropertyName; }
 
     /** 读取对象类型（bp_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBpType() { return bpType.deepCopy(); }
+    public String getBpType() { return bpType; }
 
     /** 读取组织编号（center_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCenterNo() { return centerNo.deepCopy(); }
+    public String getCenterNo() { return centerNo; }
 
     /** 读取组织名称（center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCenterName() { return centerName.deepCopy(); }
+    public String getCenterName() { return centerName; }
 
     /** 读取数据类型（data_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDataType() { return dataType.deepCopy(); }
+    public String getDataType() { return dataType; }
 
     /** 读取数据长度（data_size）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDataSize() { return dataSize; }
 
     /** 读取取值方式（use_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUseMethod() { return useMethod.deepCopy(); }
+    public String getUseMethod() { return useMethod; }
 
     /** 读取区间-起（begin_range）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeginRange() { return beginRange.deepCopy(); }
+    public String getBeginRange() { return beginRange; }
 
     /** 读取区间-止（end_range）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEndRange() { return endRange.deepCopy(); }
+    public String getEndRange() { return endRange; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approvestatus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApprovestatus() { return approvestatus.deepCopy(); }
+    public String getApprovestatus() { return approvestatus; }
 
     /** 读取属性类型（property_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyType() { return propertyType.deepCopy(); }
+    public String getPropertyType() { return propertyType; }
 
     /** 读取组织类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取审核人编号（approve_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveNo() { return approveNo.deepCopy(); }
+    public String getApproveNo() { return approveNo; }
 
     /** 读取审核人姓名（approve_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveName() { return approveName.deepCopy(); }
+    public String getApproveName() { return approveName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人名称（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

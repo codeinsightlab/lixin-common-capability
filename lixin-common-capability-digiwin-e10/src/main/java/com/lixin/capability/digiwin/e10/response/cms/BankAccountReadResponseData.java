@@ -13,55 +13,55 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BankAccountReadResponseData extends E10ObservedRecord {
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 银行编号；外部字段bank_no。 */
-    @JsonProperty("bank_no") private final JsonNode bankNo;
+    @JsonProperty("bank_no") private final String bankNo;
     /** 银行名称；外部字段bank_name。 */
-    @JsonProperty("bank_name") private final JsonNode bankName;
+    @JsonProperty("bank_name") private final String bankName;
     /** 账号；外部字段account_no。 */
-    @JsonProperty("account_no") private final JsonNode accountNo;
+    @JsonProperty("account_no") private final String accountNo;
     /** 类型；外部字段account_type。 */
     @JsonProperty("account_type") private final BigInteger accountType;
     /** 用途；外部字段purpose。 */
-    @JsonProperty("purpose") private final JsonNode purpose;
+    @JsonProperty("purpose") private final String purpose;
     /** 户名；外部字段account_name。 */
-    @JsonProperty("account_name") private final JsonNode accountName;
+    @JsonProperty("account_name") private final String accountName;
     /** 统编/身份证号；外部字段identity_no。 */
-    @JsonProperty("identity_no") private final JsonNode identityNo;
+    @JsonProperty("identity_no") private final String identityNo;
     /** 联系人；外部字段contact_person。 */
-    @JsonProperty("contact_person") private final JsonNode contactPerson;
+    @JsonProperty("contact_person") private final String contactPerson;
     /** 电话；外部字段telephone。 */
-    @JsonProperty("telephone") private final JsonNode telephone;
+    @JsonProperty("telephone") private final String telephone;
     /** 传真；外部字段fax_no。 */
-    @JsonProperty("fax_no") private final JsonNode faxNo;
+    @JsonProperty("fax_no") private final String faxNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -77,17 +77,17 @@ public final class BankAccountReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -97,31 +97,31 @@ public final class BankAccountReadResponseData extends E10ObservedRecord {
 
     private BankAccountReadResponseData(JsonNode node) {
         super(node);
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        bankNo = value("bank_no");
-        bankName = value("bank_name");
-        accountNo = value("account_no");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        bankNo = text("bank_no");
+        bankName = text("bank_name");
+        accountNo = text("account_no");
         accountType = exchangeInteger("account_type");
-        purpose = value("purpose");
-        accountName = value("account_name");
-        identityNo = value("identity_no");
-        contactPerson = value("contact_person");
-        telephone = value("telephone");
-        faxNo = value("fax_no");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        purpose = text("purpose");
+        accountName = text("account_name");
+        identityNo = text("identity_no");
+        contactPerson = text("contact_person");
+        telephone = text("telephone");
+        faxNo = text("fax_no");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -129,12 +129,12 @@ public final class BankAccountReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         bankAccountDetail = records("bank_account_detail", BankAccountReadResponseDataBankAccountD::from);
@@ -145,79 +145,79 @@ public final class BankAccountReadResponseData extends E10ObservedRecord {
     public static BankAccountReadResponseData from(JsonNode node) { return new BankAccountReadResponseData(node); }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取银行编号（bank_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankNo() { return bankNo.deepCopy(); }
+    public String getBankNo() { return bankNo; }
 
     /** 读取银行名称（bank_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankName() { return bankName.deepCopy(); }
+    public String getBankName() { return bankName; }
 
     /** 读取账号（account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountNo() { return accountNo.deepCopy(); }
+    public String getAccountNo() { return accountNo; }
 
     /** 读取类型（account_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAccountType() { return accountType; }
 
     /** 读取用途（purpose）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurpose() { return purpose.deepCopy(); }
+    public String getPurpose() { return purpose; }
 
     /** 读取户名（account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountName() { return accountName.deepCopy(); }
+    public String getAccountName() { return accountName; }
 
     /** 读取统编/身份证号（identity_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIdentityNo() { return identityNo.deepCopy(); }
+    public String getIdentityNo() { return identityNo; }
 
     /** 读取联系人（contact_person）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getContactPerson() { return contactPerson.deepCopy(); }
+    public String getContactPerson() { return contactPerson; }
 
     /** 读取电话（telephone）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTelephone() { return telephone.deepCopy(); }
+    public String getTelephone() { return telephone; }
 
     /** 读取传真（fax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFaxNo() { return faxNo.deepCopy(); }
+    public String getFaxNo() { return faxNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -241,22 +241,22 @@ public final class BankAccountReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

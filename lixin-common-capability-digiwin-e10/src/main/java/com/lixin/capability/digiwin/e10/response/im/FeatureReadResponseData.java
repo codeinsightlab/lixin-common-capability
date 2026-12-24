@@ -13,59 +13,59 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class FeatureReadResponseData extends E10ObservedRecord {
     /** 属性编号；外部字段feature_no。 */
-    @JsonProperty("feature_no") private final JsonNode featureNo;
+    @JsonProperty("feature_no") private final String featureNo;
     /** 组织类型RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 属性名称；外部字段feature_name。 */
-    @JsonProperty("feature_name") private final JsonNode featureName;
+    @JsonProperty("feature_name") private final String featureName;
     /** 数值区间-起始；外部字段data_interval_start。 */
-    @JsonProperty("data_interval_start") private final JsonNode dataIntervalStart;
+    @JsonProperty("data_interval_start") private final String dataIntervalStart;
     /** 数值区间-截止；外部字段data_interval_end。 */
-    @JsonProperty("data_interval_end") private final JsonNode dataIntervalEnd;
+    @JsonProperty("data_interval_end") private final String dataIntervalEnd;
     /** 数据类型；外部字段data_type。 */
-    @JsonProperty("data_type") private final JsonNode dataType;
+    @JsonProperty("data_type") private final String dataType;
     /** 数据长度；外部字段data_length。 */
     @JsonProperty("data_length") private final BigInteger dataLength;
     /** 取值方式；外部字段value_mode。 */
-    @JsonProperty("value_mode") private final JsonNode valueMode;
+    @JsonProperty("value_mode") private final String valueMode;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 属性类别；外部字段attribute_category。 */
-    @JsonProperty("attribute_category") private final JsonNode attributeCategory;
+    @JsonProperty("attribute_category") private final String attributeCategory;
     /** 属性形态；外部字段property_type。 */
-    @JsonProperty("property_type") private final JsonNode propertyType;
+    @JsonProperty("property_type") private final String propertyType;
     /** 业务领域；外部字段business_area_no。 */
-    @JsonProperty("business_area_no") private final JsonNode businessAreaNo;
+    @JsonProperty("business_area_no") private final String businessAreaNo;
     /** 描述；外部字段description。 */
-    @JsonProperty("description") private final JsonNode description;
+    @JsonProperty("description") private final String description;
     /** 来源；外部字段source。 */
-    @JsonProperty("source") private final JsonNode sourceValue;
+    @JsonProperty("source") private final String sourceValue;
     /** 纳入编码长度需一致；外部字段coding_length_control。 */
     @JsonProperty("coding_length_control") private final Boolean codingLengthControl;
     /** 审核；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -81,17 +81,17 @@ public final class FeatureReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -101,33 +101,33 @@ public final class FeatureReadResponseData extends E10ObservedRecord {
 
     private FeatureReadResponseData(JsonNode node) {
         super(node);
-        featureNo = value("feature_no");
-        sourceTypeKey = value("source_type_key");
-        featureName = value("feature_name");
-        dataIntervalStart = value("data_interval_start");
-        dataIntervalEnd = value("data_interval_end");
-        dataType = value("data_type");
+        featureNo = text("feature_no");
+        sourceTypeKey = text("source_type_key");
+        featureName = text("feature_name");
+        dataIntervalStart = text("data_interval_start");
+        dataIntervalEnd = text("data_interval_end");
+        dataType = text("data_type");
         dataLength = exchangeInteger("data_length");
-        valueMode = value("value_mode");
-        remark = value("remark");
-        attributeCategory = value("attribute_category");
-        propertyType = value("property_type");
-        businessAreaNo = value("business_area_no");
-        description = value("description");
-        sourceValue = value("source");
+        valueMode = text("value_mode");
+        remark = text("remark");
+        attributeCategory = text("attribute_category");
+        propertyType = text("property_type");
+        businessAreaNo = text("business_area_no");
+        description = text("description");
+        sourceValue = text("source");
         codingLengthControl = exchangeBool("coding_length_control");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -135,12 +135,12 @@ public final class FeatureReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         itemAttributeValueDetail = records("item_attribute_value_detail", FeatureReadResponseDataFeatureD::from);
@@ -151,85 +151,85 @@ public final class FeatureReadResponseData extends E10ObservedRecord {
     public static FeatureReadResponseData from(JsonNode node) { return new FeatureReadResponseData(node); }
 
     /** 读取属性编号（feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNo() { return featureNo.deepCopy(); }
+    public String getFeatureNo() { return featureNo; }
 
     /** 读取组织类型RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取属性名称（feature_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureName() { return featureName.deepCopy(); }
+    public String getFeatureName() { return featureName; }
 
     /** 读取数值区间-起始（data_interval_start）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDataIntervalStart() { return dataIntervalStart.deepCopy(); }
+    public String getDataIntervalStart() { return dataIntervalStart; }
 
     /** 读取数值区间-截止（data_interval_end）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDataIntervalEnd() { return dataIntervalEnd.deepCopy(); }
+    public String getDataIntervalEnd() { return dataIntervalEnd; }
 
     /** 读取数据类型（data_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDataType() { return dataType.deepCopy(); }
+    public String getDataType() { return dataType; }
 
     /** 读取数据长度（data_length）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDataLength() { return dataLength; }
 
     /** 读取取值方式（value_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValueMode() { return valueMode.deepCopy(); }
+    public String getValueMode() { return valueMode; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取属性类别（attribute_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAttributeCategory() { return attributeCategory.deepCopy(); }
+    public String getAttributeCategory() { return attributeCategory; }
 
     /** 读取属性形态（property_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPropertyType() { return propertyType.deepCopy(); }
+    public String getPropertyType() { return propertyType; }
 
     /** 读取业务领域（business_area_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessAreaNo() { return businessAreaNo.deepCopy(); }
+    public String getBusinessAreaNo() { return businessAreaNo; }
 
     /** 读取描述（description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDescription() { return description.deepCopy(); }
+    public String getDescription() { return description; }
 
     /** 读取来源（source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceValue() { return sourceValue.deepCopy(); }
+    public String getSourceValue() { return sourceValue; }
 
     /** 读取纳入编码长度需一致（coding_length_control）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCodingLengthControl() { return codingLengthControl; }
 
     /** 读取审核（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -253,22 +253,22 @@ public final class FeatureReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

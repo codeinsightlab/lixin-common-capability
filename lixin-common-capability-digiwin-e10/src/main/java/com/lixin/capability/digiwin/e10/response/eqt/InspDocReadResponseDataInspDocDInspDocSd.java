@@ -14,21 +14,21 @@ public final class InspDocReadResponseDataInspDocDInspDocSd extends E10ObservedR
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 巡检项目编号；外部字段patrol_qc_project_no。 */
-    @JsonProperty("patrol_qc_project_no") private final JsonNode patrolQcProjectNo;
+    @JsonProperty("patrol_qc_project_no") private final String patrolQcProjectNo;
     /** 巡检项目名称；外部字段patrol_qc_project_name。 */
-    @JsonProperty("patrol_qc_project_name") private final JsonNode patrolQcProjectName;
+    @JsonProperty("patrol_qc_project_name") private final String patrolQcProjectName;
     /** 已检；外部字段is_check。 */
     @JsonProperty("is_check") private final Boolean isCheck;
     /** 巡检结果；外部字段patrol_qc_result。 */
-    @JsonProperty("patrol_qc_result") private final JsonNode patrolQcResult;
+    @JsonProperty("patrol_qc_result") private final String patrolQcResult;
     /** 不检；外部字段no_check。 */
     @JsonProperty("no_check") private final Boolean noCheck;
     /** 巡检情况说明；外部字段patrol_qc_situation。 */
-    @JsonProperty("patrol_qc_situation") private final JsonNode patrolQcSituation;
+    @JsonProperty("patrol_qc_situation") private final String patrolQcSituation;
     /** 加入知识库；外部字段is_knowledge_base。 */
     @JsonProperty("is_knowledge_base") private final Boolean isKnowledgeBase;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -42,17 +42,17 @@ public final class InspDocReadResponseDataInspDocDInspDocSd extends E10ObservedR
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -61,26 +61,26 @@ public final class InspDocReadResponseDataInspDocDInspDocSd extends E10ObservedR
     private InspDocReadResponseDataInspDocDInspDocSd(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        patrolQcProjectNo = value("patrol_qc_project_no");
-        patrolQcProjectName = value("patrol_qc_project_name");
+        patrolQcProjectNo = text("patrol_qc_project_no");
+        patrolQcProjectName = text("patrol_qc_project_name");
         isCheck = exchangeBool("is_check");
-        patrolQcResult = value("patrol_qc_result");
+        patrolQcResult = text("patrol_qc_result");
         noCheck = exchangeBool("no_check");
-        patrolQcSituation = value("patrol_qc_situation");
+        patrolQcSituation = text("patrol_qc_situation");
         isKnowledgeBase = exchangeBool("is_knowledge_base");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -93,28 +93,28 @@ public final class InspDocReadResponseDataInspDocDInspDocSd extends E10ObservedR
     public BigInteger getSeq() { return seq; }
 
     /** 读取巡检项目编号（patrol_qc_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPatrolQcProjectNo() { return patrolQcProjectNo.deepCopy(); }
+    public String getPatrolQcProjectNo() { return patrolQcProjectNo; }
 
     /** 读取巡检项目名称（patrol_qc_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPatrolQcProjectName() { return patrolQcProjectName.deepCopy(); }
+    public String getPatrolQcProjectName() { return patrolQcProjectName; }
 
     /** 读取已检（is_check）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsCheck() { return isCheck; }
 
     /** 读取巡检结果（patrol_qc_result）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPatrolQcResult() { return patrolQcResult.deepCopy(); }
+    public String getPatrolQcResult() { return patrolQcResult; }
 
     /** 读取不检（no_check）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getNoCheck() { return noCheck; }
 
     /** 读取巡检情况说明（patrol_qc_situation）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPatrolQcSituation() { return patrolQcSituation.deepCopy(); }
+    public String getPatrolQcSituation() { return patrolQcSituation; }
 
     /** 读取加入知识库（is_knowledge_base）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsKnowledgeBase() { return isKnowledgeBase; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -135,22 +135,22 @@ public final class InspDocReadResponseDataInspDocDInspDocSd extends E10ObservedR
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

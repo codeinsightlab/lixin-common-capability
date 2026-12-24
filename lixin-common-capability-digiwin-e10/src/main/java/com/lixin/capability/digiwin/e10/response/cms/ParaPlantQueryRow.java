@@ -7,16 +7,16 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_PARA_PLANT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_PARA_PLANT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ParaPlantQueryRow extends E10ObservedRecord {
     /** 工厂编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 审核日依据；外部字段approve_date_basis。 */
-    @JsonProperty("approve_date_basis") private final JsonNode approveDateBasis;
+    @JsonProperty("approve_date_basis") private final String approveDateBasis;
     /** 仅支持线性工艺；外部字段only_support_linear_op。 */
     @JsonProperty("only_support_linear_op") private final Boolean onlySupportLinearOp;
     /** 工单展料自动取代；外部字段mo_auto_replace。 */
@@ -34,41 +34,41 @@ public final class ParaPlantQueryRow extends E10ObservedRecord {
     /** 生产急料条件；外部字段mo_emergency_condition。 */
     @JsonProperty("mo_emergency_condition") private final BigInteger moEmergencyCondition;
     /** 协同单据计划类型；外部字段synergy_doc_plan_type。 */
-    @JsonProperty("synergy_doc_plan_type") private final JsonNode synergyDocPlanType;
+    @JsonProperty("synergy_doc_plan_type") private final String synergyDocPlanType;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 领料套数取值逻辑；外部字段picking_set_qty_value_logic。 */
-    @JsonProperty("picking_set_qty_value_logic") private final JsonNode pickingSetQtyValueLogic;
+    @JsonProperty("picking_set_qty_value_logic") private final String pickingSetQtyValueLogic;
 
     private ParaPlantQueryRow(JsonNode node) {
         super(node);
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        approveDateBasis = value("approve_date_basis");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        approveDateBasis = text("approve_date_basis");
         onlySupportLinearOp = bool("only_support_linear_op");
         moAutoReplace = bool("mo_auto_replace");
         scrapQtyFeedback = bool("scrap_qty_feedback");
@@ -77,21 +77,21 @@ public final class ParaPlantQueryRow extends E10ObservedRecord {
         completeQtyIncludeDestroy = bool("complete_qty_include_destroy");
         prEmergencyCondition = integer("pr_emergency_condition");
         moEmergencyCondition = integer("mo_emergency_condition");
-        synergyDocPlanType = value("synergy_doc_plan_type");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        synergyDocPlanType = text("synergy_doc_plan_type");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        pickingSetQtyValueLogic = value("picking_set_qty_value_logic");
+        pickingSetQtyValueLogic = text("picking_set_qty_value_logic");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -99,13 +99,13 @@ public final class ParaPlantQueryRow extends E10ObservedRecord {
     public static ParaPlantQueryRow from(JsonNode node) { return new ParaPlantQueryRow(node); }
 
     /** 读取工厂编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取审核日依据（approve_date_basis）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveDateBasis() { return approveDateBasis.deepCopy(); }
+    public String getApproveDateBasis() { return approveDateBasis; }
 
     /** 读取仅支持线性工艺（only_support_linear_op）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getOnlySupportLinearOp() { return onlySupportLinearOp; }
@@ -132,48 +132,48 @@ public final class ParaPlantQueryRow extends E10ObservedRecord {
     public BigInteger getMoEmergencyCondition() { return moEmergencyCondition; }
 
     /** 读取协同单据计划类型（synergy_doc_plan_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyDocPlanType() { return synergyDocPlanType.deepCopy(); }
+    public String getSynergyDocPlanType() { return synergyDocPlanType; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取领料套数取值逻辑（picking_set_qty_value_logic）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingSetQtyValueLogic() { return pickingSetQtyValueLogic.deepCopy(); }
+    public String getPickingSetQtyValueLogic() { return pickingSetQtyValueLogic; }
 
 }

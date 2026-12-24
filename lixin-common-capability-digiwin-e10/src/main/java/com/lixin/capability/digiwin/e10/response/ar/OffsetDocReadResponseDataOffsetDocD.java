@@ -10,110 +10,110 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class OffsetDocReadResponseDataOffsetDocD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 类型；外部字段type。 */
-    @JsonProperty("type") private final JsonNode type;
+    @JsonProperty("type") private final String type;
     /** 单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 历史汇率；外部字段history_exchange_rate。 */
-    @JsonProperty("history_exchange_rate") private final JsonNode historyExchangeRate;
+    @JsonProperty("history_exchange_rate") private final String historyExchangeRate;
     /** 原币余额；外部字段trans_curr_balance。 */
-    @JsonProperty("trans_curr_balance") private final JsonNode transCurrBalance;
+    @JsonProperty("trans_curr_balance") private final String transCurrBalance;
     /** 本币余额；外部字段local_curr_balance。 */
-    @JsonProperty("local_curr_balance") private final JsonNode localCurrBalance;
+    @JsonProperty("local_curr_balance") private final String localCurrBalance;
     /** 现行汇率；外部字段current_exchange_rate。 */
-    @JsonProperty("current_exchange_rate") private final JsonNode currentExchangeRate;
+    @JsonProperty("current_exchange_rate") private final String currentExchangeRate;
     /** 原币核销金额合计；外部字段total_trans_curr_verification_amount。 */
-    @JsonProperty("total_trans_curr_verification_amount") private final JsonNode totalTransCurrVerificationAmount;
+    @JsonProperty("total_trans_curr_verification_amount") private final String totalTransCurrVerificationAmount;
     /** 核销金额；外部字段verification_amount。 */
-    @JsonProperty("verification_amount") private final JsonNode verificationAmount;
+    @JsonProperty("verification_amount") private final String verificationAmount;
     /** 本币核销金额合计；外部字段total_local_curr_verification_amount。 */
-    @JsonProperty("total_local_curr_verification_amount") private final JsonNode totalLocalCurrVerificationAmount;
+    @JsonProperty("total_local_curr_verification_amount") private final String totalLocalCurrVerificationAmount;
     /** 汇兑损失；外部字段exchange_loss_amount。 */
-    @JsonProperty("exchange_loss_amount") private final JsonNode exchangeLossAmount;
+    @JsonProperty("exchange_loss_amount") private final String exchangeLossAmount;
     /** 责任域编号；外部字段responsibility_region_no。 */
-    @JsonProperty("responsibility_region_no") private final JsonNode responsibilityRegionNo;
+    @JsonProperty("responsibility_region_no") private final String responsibilityRegionNo;
     /** 责任域名称；外部字段responsibility_region_name。 */
-    @JsonProperty("responsibility_region_name") private final JsonNode responsibilityRegionName;
+    @JsonProperty("responsibility_region_name") private final String responsibilityRegionName;
     /** 责任部门编号；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
+    @JsonProperty("responsibility_department_no") private final String responsibilityDepartmentNo;
     /** 责任部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 责任人员编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private final JsonNode responsibilityEmployeeNo;
+    @JsonProperty("responsibility_employee_no") private final String responsibilityEmployeeNo;
     /** 责任人员姓名；外部字段responsibility_employee_name。 */
-    @JsonProperty("responsibility_employee_name") private final JsonNode responsibilityEmployeeName;
+    @JsonProperty("responsibility_employee_name") private final String responsibilityEmployeeName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 冻结原币金额；外部字段freeze_trans_curr_amount。 */
-    @JsonProperty("freeze_trans_curr_amount") private final JsonNode freezeTransCurrAmount;
+    @JsonProperty("freeze_trans_curr_amount") private final String freezeTransCurrAmount;
 
     private OffsetDocReadResponseDataOffsetDocD(JsonNode node) {
         super(node);
-        seq = value("seq");
-        type = value("type");
-        docNo = value("doc_no");
-        currencyNo = value("currency_no");
-        historyExchangeRate = value("history_exchange_rate");
-        transCurrBalance = value("trans_curr_balance");
-        localCurrBalance = value("local_curr_balance");
-        currentExchangeRate = value("current_exchange_rate");
-        totalTransCurrVerificationAmount = value("total_trans_curr_verification_amount");
-        verificationAmount = value("verification_amount");
-        totalLocalCurrVerificationAmount = value("total_local_curr_verification_amount");
-        exchangeLossAmount = value("exchange_loss_amount");
-        responsibilityRegionNo = value("responsibility_region_no");
-        responsibilityRegionName = value("responsibility_region_name");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsibilityDepartmentName = value("responsibility_department_name");
-        responsibilityEmployeeNo = value("responsibility_employee_no");
-        responsibilityEmployeeName = value("responsibility_employee_name");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
-        freezeTransCurrAmount = value("freeze_trans_curr_amount");
+        seq = text("seq");
+        type = text("type");
+        docNo = text("doc_no");
+        currencyNo = text("currency_no");
+        historyExchangeRate = text("history_exchange_rate");
+        transCurrBalance = text("trans_curr_balance");
+        localCurrBalance = text("local_curr_balance");
+        currentExchangeRate = text("current_exchange_rate");
+        totalTransCurrVerificationAmount = text("total_trans_curr_verification_amount");
+        verificationAmount = text("verification_amount");
+        totalLocalCurrVerificationAmount = text("total_local_curr_verification_amount");
+        exchangeLossAmount = text("exchange_loss_amount");
+        responsibilityRegionNo = text("responsibility_region_no");
+        responsibilityRegionName = text("responsibility_region_name");
+        responsibilityDepartmentNo = text("responsibility_department_no");
+        responsibilityDepartmentName = text("responsibility_department_name");
+        responsibilityEmployeeNo = text("responsibility_employee_no");
+        responsibilityEmployeeName = text("responsibility_employee_name");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
+        freezeTransCurrAmount = text("freeze_trans_curr_amount");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -121,105 +121,105 @@ public final class OffsetDocReadResponseDataOffsetDocD extends E10ObservedRecord
     public static OffsetDocReadResponseDataOffsetDocD from(JsonNode node) { return new OffsetDocReadResponseDataOffsetDocD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取类型（type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getType() { return type.deepCopy(); }
+    public String getType() { return type; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取历史汇率（history_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHistoryExchangeRate() { return historyExchangeRate.deepCopy(); }
+    public String getHistoryExchangeRate() { return historyExchangeRate; }
 
     /** 读取原币余额（trans_curr_balance）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransCurrBalance() { return transCurrBalance.deepCopy(); }
+    public String getTransCurrBalance() { return transCurrBalance; }
 
     /** 读取本币余额（local_curr_balance）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLocalCurrBalance() { return localCurrBalance.deepCopy(); }
+    public String getLocalCurrBalance() { return localCurrBalance; }
 
     /** 读取现行汇率（current_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentExchangeRate() { return currentExchangeRate.deepCopy(); }
+    public String getCurrentExchangeRate() { return currentExchangeRate; }
 
     /** 读取原币核销金额合计（total_trans_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTotalTransCurrVerificationAmount() { return totalTransCurrVerificationAmount.deepCopy(); }
+    public String getTotalTransCurrVerificationAmount() { return totalTransCurrVerificationAmount; }
 
     /** 读取核销金额（verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVerificationAmount() { return verificationAmount.deepCopy(); }
+    public String getVerificationAmount() { return verificationAmount; }
 
     /** 读取本币核销金额合计（total_local_curr_verification_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTotalLocalCurrVerificationAmount() { return totalLocalCurrVerificationAmount.deepCopy(); }
+    public String getTotalLocalCurrVerificationAmount() { return totalLocalCurrVerificationAmount; }
 
     /** 读取汇兑损失（exchange_loss_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeLossAmount() { return exchangeLossAmount.deepCopy(); }
+    public String getExchangeLossAmount() { return exchangeLossAmount; }
 
     /** 读取责任域编号（responsibility_region_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityRegionNo() { return responsibilityRegionNo.deepCopy(); }
+    public String getResponsibilityRegionNo() { return responsibilityRegionNo; }
 
     /** 读取责任域名称（responsibility_region_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityRegionName() { return responsibilityRegionName.deepCopy(); }
+    public String getResponsibilityRegionName() { return responsibilityRegionName; }
 
     /** 读取责任部门编号（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
+    public String getResponsibilityDepartmentNo() { return responsibilityDepartmentNo; }
 
     /** 读取责任部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取责任人员编号（responsibility_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo.deepCopy(); }
+    public String getResponsibilityEmployeeNo() { return responsibilityEmployeeNo; }
 
     /** 读取责任人员姓名（responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeName() { return responsibilityEmployeeName.deepCopy(); }
+    public String getResponsibilityEmployeeName() { return responsibilityEmployeeName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取冻结原币金额（freeze_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFreezeTransCurrAmount() { return freezeTransCurrAmount.deepCopy(); }
+    public String getFreezeTransCurrAmount() { return freezeTransCurrAmount; }
 
 }

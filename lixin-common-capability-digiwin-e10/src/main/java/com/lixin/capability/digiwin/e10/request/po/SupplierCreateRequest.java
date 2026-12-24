@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -15,46 +14,46 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierCreateRequest {
     /** 供应商群组编号；外部字段supplier_group_no。 */
-    @JsonProperty("supplier_group_no") private JsonNode supplierGroupNo;
+    @JsonProperty("supplier_group_no") private String supplierGroupNo;
     /** 读取供应商群组编号（supplier_group_no）；null表示未提供。 */
-    public JsonNode getSupplierGroupNo() { return supplierGroupNo == null ? null : supplierGroupNo.deepCopy(); }
+    public String getSupplierGroupNo() { return supplierGroupNo; }
     /** 设置供应商群组编号（supplier_group_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierGroupNo(JsonNode value) { supplierGroupNo = value == null ? null : value.deepCopy(); }
+    public void setSupplierGroupNo(String value) { supplierGroupNo = value; }
 
     /** 供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private JsonNode supplierFullName;
+    @JsonProperty("supplier_full_name") private String supplierFullName;
     /** 读取供应商全称（supplier_full_name）；null表示未提供。 */
-    public JsonNode getSupplierFullName() { return supplierFullName == null ? null : supplierFullName.deepCopy(); }
+    public String getSupplierFullName() { return supplierFullName; }
     /** 设置供应商全称（supplier_full_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierFullName(JsonNode value) { supplierFullName = value == null ? null : value.deepCopy(); }
+    public void setSupplierFullName(String value) { supplierFullName = value; }
 
     /** 供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private JsonNode supplierName;
+    @JsonProperty("supplier_name") private String supplierName;
     /** 读取供应商简称（supplier_name）；null表示未提供。 */
-    public JsonNode getSupplierName() { return supplierName == null ? null : supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
     /** 设置供应商简称（supplier_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierName(JsonNode value) { supplierName = value == null ? null : value.deepCopy(); }
+    public void setSupplierName(String value) { supplierName = value; }
 
     /** 税号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 营业执照；外部字段business_license。 */
-    @JsonProperty("business_license") private JsonNode businessLicense;
+    @JsonProperty("business_license") private String businessLicense;
     /** 读取营业执照（business_license）；null表示未提供。 */
-    public JsonNode getBusinessLicense() { return businessLicense == null ? null : businessLicense.deepCopy(); }
+    public String getBusinessLicense() { return businessLicense; }
     /** 设置营业执照（business_license）；不做未获证实的类型转换或默认值填充。 */
-    public void setBusinessLicense(JsonNode value) { businessLicense = value == null ? null : value.deepCopy(); }
+    public void setBusinessLicense(String value) { businessLicense = value; }
 
     /** 负责人；外部字段leader_no。 */
-    @JsonProperty("leader_no") private JsonNode leaderNo;
+    @JsonProperty("leader_no") private String leaderNo;
     /** 读取负责人（leader_no）；null表示未提供。 */
-    public JsonNode getLeaderNo() { return leaderNo == null ? null : leaderNo.deepCopy(); }
+    public String getLeaderNo() { return leaderNo; }
     /** 设置负责人（leader_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setLeaderNo(JsonNode value) { leaderNo = value == null ? null : value.deepCopy(); }
+    public void setLeaderNo(String value) { leaderNo = value; }
 
     /** 注册资金；外部字段register_capital。 */
     @JsonProperty("register_capital") private BigDecimal registerCapital;
@@ -64,11 +63,11 @@ public final class SupplierCreateRequest {
     public void setRegisterCapital(BigDecimal value) { registerCapital = value; }
 
     /** 注册资金币种编号；外部字段register_capital_currency_no。 */
-    @JsonProperty("register_capital_currency_no") private JsonNode registerCapitalCurrencyNo;
+    @JsonProperty("register_capital_currency_no") private String registerCapitalCurrencyNo;
     /** 读取注册资金币种编号（register_capital_currency_no）；null表示未提供。 */
-    public JsonNode getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo == null ? null : registerCapitalCurrencyNo.deepCopy(); }
+    public String getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo; }
     /** 设置注册资金币种编号（register_capital_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setRegisterCapitalCurrencyNo(JsonNode value) { registerCapitalCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setRegisterCapitalCurrencyNo(String value) { registerCapitalCurrencyNo = value; }
 
     /** 年营业额；外部字段annual_revenue。 */
     @JsonProperty("annual_revenue") private BigDecimal annualRevenue;
@@ -78,11 +77,11 @@ public final class SupplierCreateRequest {
     public void setAnnualRevenue(BigDecimal value) { annualRevenue = value; }
 
     /** 年营业额币种编号；外部字段annual_revenue_currency_no。 */
-    @JsonProperty("annual_revenue_currency_no") private JsonNode annualRevenueCurrencyNo;
+    @JsonProperty("annual_revenue_currency_no") private String annualRevenueCurrencyNo;
     /** 读取年营业额币种编号（annual_revenue_currency_no）；null表示未提供。 */
-    public JsonNode getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo == null ? null : annualRevenueCurrencyNo.deepCopy(); }
+    public String getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo; }
     /** 设置年营业额币种编号（annual_revenue_currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAnnualRevenueCurrencyNo(JsonNode value) { annualRevenueCurrencyNo = value == null ? null : value.deepCopy(); }
+    public void setAnnualRevenueCurrencyNo(String value) { annualRevenueCurrencyNo = value; }
 
     /** 员工人数；外部字段number_of_employees。 */
     @JsonProperty("number_of_employees") private BigInteger numberOfEmployees;
@@ -106,46 +105,46 @@ public final class SupplierCreateRequest {
     public void setCloseDownDate(String value) { closeDownDate = value; }
 
     /** 注册地址；外部字段register_address。 */
-    @JsonProperty("register_address") private JsonNode registerAddress;
+    @JsonProperty("register_address") private String registerAddress;
     /** 读取注册地址（register_address）；null表示未提供。 */
-    public JsonNode getRegisterAddress() { return registerAddress == null ? null : registerAddress.deepCopy(); }
+    public String getRegisterAddress() { return registerAddress; }
     /** 设置注册地址（register_address）；不做未获证实的类型转换或默认值填充。 */
-    public void setRegisterAddress(JsonNode value) { registerAddress = value == null ? null : value.deepCopy(); }
+    public void setRegisterAddress(String value) { registerAddress = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 承运商；外部字段is_carrier。 */
-    @JsonProperty("is_carrier") private JsonNode isCarrier;
+    @JsonProperty("is_carrier") private String isCarrier;
     /** 读取承运商（is_carrier）；null表示未提供。 */
-    public JsonNode getIsCarrier() { return isCarrier == null ? null : isCarrier.deepCopy(); }
+    public String getIsCarrier() { return isCarrier; }
     /** 设置承运商（is_carrier）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsCarrier(JsonNode value) { isCarrier = value == null ? null : value.deepCopy(); }
+    public void setIsCarrier(String value) { isCarrier = value; }
 
     /** 内部供应商；外部字段internal_supplier。 */
-    @JsonProperty("internal_supplier") private JsonNode internalSupplier;
+    @JsonProperty("internal_supplier") private String internalSupplier;
     /** 读取内部供应商（internal_supplier）；null表示未提供。 */
-    public JsonNode getInternalSupplier() { return internalSupplier == null ? null : internalSupplier.deepCopy(); }
+    public String getInternalSupplier() { return internalSupplier; }
     /** 设置内部供应商（internal_supplier）；不做未获证实的类型转换或默认值填充。 */
-    public void setInternalSupplier(JsonNode value) { internalSupplier = value == null ? null : value.deepCopy(); }
+    public void setInternalSupplier(String value) { internalSupplier = value; }
 
     /** 內部公司编号；外部字段internal_company_no。 */
-    @JsonProperty("internal_company_no") private JsonNode internalCompanyNo;
+    @JsonProperty("internal_company_no") private String internalCompanyNo;
     /** 读取內部公司编号（internal_company_no）；null表示未提供。 */
-    public JsonNode getInternalCompanyNo() { return internalCompanyNo == null ? null : internalCompanyNo.deepCopy(); }
+    public String getInternalCompanyNo() { return internalCompanyNo; }
     /** 设置內部公司编号（internal_company_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInternalCompanyNo(JsonNode value) { internalCompanyNo = value == null ? null : value.deepCopy(); }
+    public void setInternalCompanyNo(String value) { internalCompanyNo = value; }
 
     /** 快捷码；外部字段shortcut。 */
-    @JsonProperty("shortcut") private JsonNode shortcut;
+    @JsonProperty("shortcut") private String shortcut;
     /** 读取快捷码（shortcut）；null表示未提供。 */
-    public JsonNode getShortcut() { return shortcut == null ? null : shortcut.deepCopy(); }
+    public String getShortcut() { return shortcut; }
     /** 设置快捷码（shortcut）；不做未获证实的类型转换或默认值填充。 */
-    public void setShortcut(JsonNode value) { shortcut = value == null ? null : value.deepCopy(); }
+    public void setShortcut(String value) { shortcut = value; }
 
     /** 供应商属性信息；外部字段supplier_detail。 */
     @JsonProperty("supplier_detail") private List<SupplierCreateRequestSupplierProperty> supplierDetail;

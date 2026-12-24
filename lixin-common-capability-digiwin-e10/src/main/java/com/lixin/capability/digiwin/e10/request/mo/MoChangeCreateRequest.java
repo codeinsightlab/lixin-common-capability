@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,11 +13,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoChangeCreateRequest {
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private String docDate;
@@ -28,67 +27,67 @@ public final class MoChangeCreateRequest {
     public void setDocDate(String value) { docDate = value; }
 
     /** 变更原因；外部字段change_reason。 */
-    @JsonProperty("change_reason") private JsonNode changeReason;
+    @JsonProperty("change_reason") private String changeReason;
     /** 读取变更原因（change_reason）；null表示未提供。 */
-    public JsonNode getChangeReason() { return changeReason == null ? null : changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
     /** 设置变更原因（change_reason）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeReason(JsonNode value) { changeReason = value == null ? null : value.deepCopy(); }
+    public void setChangeReason(String value) { changeReason = value; }
 
     /** 紧急；外部字段is_emergency。 */
-    @JsonProperty("is_emergency") private JsonNode isEmergency;
+    @JsonProperty("is_emergency") private String isEmergency;
     /** 读取紧急（is_emergency）；null表示未提供。 */
-    public JsonNode getIsEmergency() { return isEmergency == null ? null : isEmergency.deepCopy(); }
+    public String getIsEmergency() { return isEmergency; }
     /** 设置紧急（is_emergency）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsEmergency(JsonNode value) { isEmergency = value == null ? null : value.deepCopy(); }
+    public void setIsEmergency(String value) { isEmergency = value; }
 
     /** 状态码；外部字段status。 */
-    @JsonProperty("status") private JsonNode status;
+    @JsonProperty("status") private String status;
     /** 读取状态码（status）；null表示未提供。 */
-    public JsonNode getStatus() { return status == null ? null : status.deepCopy(); }
+    public String getStatus() { return status; }
     /** 设置状态码（status）；不做未获证实的类型转换或默认值填充。 */
-    public void setStatus(JsonNode value) { status = value == null ? null : value.deepCopy(); }
+    public void setStatus(String value) { status = value; }
 
     /** 生管人员编号；外部字段production_control_no。 */
-    @JsonProperty("production_control_no") private JsonNode productionControlNo;
+    @JsonProperty("production_control_no") private String productionControlNo;
     /** 读取生管人员编号（production_control_no）；null表示未提供。 */
-    public JsonNode getProductionControlNo() { return productionControlNo == null ? null : productionControlNo.deepCopy(); }
+    public String getProductionControlNo() { return productionControlNo; }
     /** 设置生管人员编号（production_control_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductionControlNo(JsonNode value) { productionControlNo = value == null ? null : value.deepCopy(); }
+    public void setProductionControlNo(String value) { productionControlNo = value; }
 
     /** 生管部门编号；外部字段production_control_department_no。 */
-    @JsonProperty("production_control_department_no") private JsonNode productionControlDepartmentNo;
+    @JsonProperty("production_control_department_no") private String productionControlDepartmentNo;
     /** 读取生管部门编号（production_control_department_no）；null表示未提供。 */
-    public JsonNode getProductionControlDepartmentNo() { return productionControlDepartmentNo == null ? null : productionControlDepartmentNo.deepCopy(); }
+    public String getProductionControlDepartmentNo() { return productionControlDepartmentNo; }
     /** 设置生管部门编号（production_control_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductionControlDepartmentNo(JsonNode value) { productionControlDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setProductionControlDepartmentNo(String value) { productionControlDepartmentNo = value; }
 
     /** 入库申请；外部字段stock_in_application。 */
-    @JsonProperty("stock_in_application") private JsonNode stockInApplication;
+    @JsonProperty("stock_in_application") private String stockInApplication;
     /** 读取入库申请（stock_in_application）；null表示未提供。 */
-    public JsonNode getStockInApplication() { return stockInApplication == null ? null : stockInApplication.deepCopy(); }
+    public String getStockInApplication() { return stockInApplication; }
     /** 设置入库申请（stock_in_application）；不做未获证实的类型转换或默认值填充。 */
-    public void setStockInApplication(JsonNode value) { stockInApplication = value == null ? null : value.deepCopy(); }
+    public void setStockInApplication(String value) { stockInApplication = value; }
 
     /** 工艺管理；外部字段op_control。 */
-    @JsonProperty("op_control") private JsonNode opControl;
+    @JsonProperty("op_control") private String opControl;
     /** 读取工艺管理（op_control）；null表示未提供。 */
-    public JsonNode getOpControl() { return opControl == null ? null : opControl.deepCopy(); }
+    public String getOpControl() { return opControl; }
     /** 设置工艺管理（op_control）；不做未获证实的类型转换或默认值填充。 */
-    public void setOpControl(JsonNode value) { opControl = value == null ? null : value.deepCopy(); }
+    public void setOpControl(String value) { opControl = value; }
 
     /** 工艺路线编号；外部字段process_no。 */
-    @JsonProperty("process_no") private JsonNode processNo;
+    @JsonProperty("process_no") private String processNo;
     /** 读取工艺路线编号（process_no）；null表示未提供。 */
-    public JsonNode getProcessNo() { return processNo == null ? null : processNo.deepCopy(); }
+    public String getProcessNo() { return processNo; }
     /** 设置工艺路线编号（process_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProcessNo(JsonNode value) { processNo = value == null ? null : value.deepCopy(); }
+    public void setProcessNo(String value) { processNo = value; }
 
     /** 依工序领料；外部字段picking_by_op_seq。 */
-    @JsonProperty("picking_by_op_seq") private JsonNode pickingByOpSeq;
+    @JsonProperty("picking_by_op_seq") private String pickingByOpSeq;
     /** 读取依工序领料（picking_by_op_seq）；null表示未提供。 */
-    public JsonNode getPickingByOpSeq() { return pickingByOpSeq == null ? null : pickingByOpSeq.deepCopy(); }
+    public String getPickingByOpSeq() { return pickingByOpSeq; }
     /** 设置依工序领料（picking_by_op_seq）；不做未获证实的类型转换或默认值填充。 */
-    public void setPickingByOpSeq(JsonNode value) { pickingByOpSeq = value == null ? null : value.deepCopy(); }
+    public void setPickingByOpSeq(String value) { pickingByOpSeq = value; }
 
     /** 预计开工日；外部字段plan_start_date。 */
     @JsonProperty("plan_start_date") private String planStartDate;
@@ -126,46 +125,46 @@ public final class MoChangeCreateRequest {
     public void setPlanQty(BigDecimal value) { planQty = value; }
 
     /** 性质；外部字段wo_property。 */
-    @JsonProperty("wo_property") private JsonNode woProperty;
+    @JsonProperty("wo_property") private String woProperty;
     /** 读取性质（wo_property）；null表示未提供。 */
-    public JsonNode getWoProperty() { return woProperty == null ? null : woProperty.deepCopy(); }
+    public String getWoProperty() { return woProperty; }
     /** 设置性质（wo_property）；不做未获证实的类型转换或默认值填充。 */
-    public void setWoProperty(JsonNode value) { woProperty = value == null ? null : value.deepCopy(); }
+    public void setWoProperty(String value) { woProperty = value; }
 
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private JsonNode workstationNo;
+    @JsonProperty("workstation_no") private String workstationNo;
     /** 读取工作中心编号（workstation_no）；null表示未提供。 */
-    public JsonNode getWorkstationNo() { return workstationNo == null ? null : workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
     /** 设置工作中心编号（workstation_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkstationNo(JsonNode value) { workstationNo = value == null ? null : value.deepCopy(); }
+    public void setWorkstationNo(String value) { workstationNo = value; }
 
     /** 生产部门编码；外部字段production_department_no。 */
-    @JsonProperty("production_department_no") private JsonNode productionDepartmentNo;
+    @JsonProperty("production_department_no") private String productionDepartmentNo;
     /** 读取生产部门编码（production_department_no）；null表示未提供。 */
-    public JsonNode getProductionDepartmentNo() { return productionDepartmentNo == null ? null : productionDepartmentNo.deepCopy(); }
+    public String getProductionDepartmentNo() { return productionDepartmentNo; }
     /** 设置生产部门编码（production_department_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductionDepartmentNo(JsonNode value) { productionDepartmentNo = value == null ? null : value.deepCopy(); }
+    public void setProductionDepartmentNo(String value) { productionDepartmentNo = value; }
 
     /** 生产批号；外部字段plot_no。 */
-    @JsonProperty("plot_no") private JsonNode plotNo;
+    @JsonProperty("plot_no") private String plotNo;
     /** 读取生产批号（plot_no）；null表示未提供。 */
-    public JsonNode getPlotNo() { return plotNo == null ? null : plotNo.deepCopy(); }
+    public String getPlotNo() { return plotNo; }
     /** 设置生产批号（plot_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPlotNo(JsonNode value) { plotNo = value == null ? null : value.deepCopy(); }
+    public void setPlotNo(String value) { plotNo = value; }
 
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private JsonNode projectNo;
+    @JsonProperty("project_no") private String projectNo;
     /** 读取项目编号（project_no）；null表示未提供。 */
-    public JsonNode getProjectNo() { return projectNo == null ? null : projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
     /** 设置项目编号（project_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProjectNo(JsonNode value) { projectNo = value == null ? null : value.deepCopy(); }
+    public void setProjectNo(String value) { projectNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 工单变更单单身；外部字段wo_change_detail。 */
     @JsonProperty("wo_change_detail") private List<MoChangeCreateDetail> woChangeDetail;

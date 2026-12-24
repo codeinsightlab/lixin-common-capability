@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,18 +11,18 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TaxCreateRequest {
     /** 税区编号；外部字段tax_area_no。 */
-    @JsonProperty("tax_area_no") private JsonNode taxAreaNo;
+    @JsonProperty("tax_area_no") private String taxAreaNo;
     /** 读取税区编号（tax_area_no）；null表示未提供。 */
-    public JsonNode getTaxAreaNo() { return taxAreaNo == null ? null : taxAreaNo.deepCopy(); }
+    public String getTaxAreaNo() { return taxAreaNo; }
     /** 设置税区编号（tax_area_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxAreaNo(JsonNode value) { taxAreaNo = value == null ? null : value.deepCopy(); }
+    public void setTaxAreaNo(String value) { taxAreaNo = value; }
 
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private JsonNode taxName;
+    @JsonProperty("tax_name") private String taxName;
     /** 读取税种名称（tax_name）；null表示未提供。 */
-    public JsonNode getTaxName() { return taxName == null ? null : taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
     /** 设置税种名称（tax_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxName(JsonNode value) { taxName = value == null ? null : value.deepCopy(); }
+    public void setTaxName(String value) { taxName = value; }
 
     /** 课税类别；外部字段tax_type。 */
     @JsonProperty("tax_type") private BigInteger taxType;
@@ -40,11 +39,11 @@ public final class TaxCreateRequest {
     public void setTaxRate(BigDecimal value) { taxRate = value; }
 
     /** VAT标识；外部字段vat_flag。 */
-    @JsonProperty("vat_flag") private JsonNode vatFlag;
+    @JsonProperty("vat_flag") private String vatFlag;
     /** 读取VAT标识（vat_flag）；null表示未提供。 */
-    public JsonNode getVatFlag() { return vatFlag == null ? null : vatFlag.deepCopy(); }
+    public String getVatFlag() { return vatFlag; }
     /** 设置VAT标识（vat_flag）；不做未获证实的类型转换或默认值填充。 */
-    public void setVatFlag(JsonNode value) { vatFlag = value == null ? null : value.deepCopy(); }
+    public void setVatFlag(String value) { vatFlag = value; }
 
     /** 计税方式；外部字段tax_calculation_method。 */
     @JsonProperty("tax_calculation_method") private BigInteger taxCalculationMethod;
@@ -54,10 +53,10 @@ public final class TaxCreateRequest {
     public void setTaxCalculationMethod(BigInteger value) { taxCalculationMethod = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

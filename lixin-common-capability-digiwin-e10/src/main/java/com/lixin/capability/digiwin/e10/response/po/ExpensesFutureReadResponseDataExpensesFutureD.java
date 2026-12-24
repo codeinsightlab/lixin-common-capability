@@ -17,13 +17,13 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     /** 费用类型；外部字段expense_type。 */
     @JsonProperty("expense_type") private final BigInteger expenseType;
     /** 费用编号；外部字段expense_no。 */
-    @JsonProperty("expense_no") private final JsonNode expenseNo;
+    @JsonProperty("expense_no") private final String expenseNo;
     /** 费用名称；外部字段expense_name。 */
-    @JsonProperty("expense_name") private final JsonNode expenseName;
+    @JsonProperty("expense_name") private final String expenseName;
     /** 币种编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private final JsonNode exchangeRate;
+    @JsonProperty("exchange_rate") private final String exchangeRate;
     /** 费用原币金额；外部字段expense_trans_curr_amount。 */
     @JsonProperty("expense_trans_curr_amount") private final BigDecimal expenseTransCurrAmount;
     /** 费用本币金额；外部字段expense_local_curr_amount。 */
@@ -31,25 +31,25 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     /** 费用分摊方式；外部字段expense_apportion_method。 */
     @JsonProperty("expense_apportion_method") private final BigInteger expenseApportionMethod;
     /** 费用供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 费用供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 采购订单行序号；外部字段purchase_seq。 */
     @JsonProperty("purchase_seq") private final BigInteger purchaseSeq;
     /** 到货单序号；外部字段po_arrival_seq。 */
     @JsonProperty("po_arrival_seq") private final BigInteger poArrivalSeq;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -63,17 +63,17 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -85,35 +85,35 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
         super(node);
         seq = exchangeInteger("seq");
         expenseType = exchangeInteger("expense_type");
-        expenseNo = value("expense_no");
-        expenseName = value("expense_name");
-        currencyNo = value("currency_no");
-        exchangeRate = value("exchange_rate");
+        expenseNo = text("expense_no");
+        expenseName = text("expense_name");
+        currencyNo = text("currency_no");
+        exchangeRate = text("exchange_rate");
         expenseTransCurrAmount = exchangeDecimal("expense_trans_curr_amount");
         expenseLocalCurrAmount = exchangeDecimal("expense_local_curr_amount");
         expenseApportionMethod = exchangeInteger("expense_apportion_method");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
         purchaseSeq = exchangeInteger("purchase_seq");
         poArrivalSeq = exchangeInteger("po_arrival_seq");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        remark = value("remark");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         expenseApportionRecord = records("expense_apportion_record", ExpensesFutureReadResponseDataExpensesFutureDExpensesFutureSd::from);
@@ -130,16 +130,16 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     public BigInteger getExpenseType() { return expenseType; }
 
     /** 读取费用编号（expense_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseNo() { return expenseNo.deepCopy(); }
+    public String getExpenseNo() { return expenseNo; }
 
     /** 读取费用名称（expense_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseName() { return expenseName.deepCopy(); }
+    public String getExpenseName() { return expenseName; }
 
     /** 读取币种编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeRate() { return exchangeRate.deepCopy(); }
+    public String getExchangeRate() { return exchangeRate; }
 
     /** 读取费用原币金额（expense_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExpenseTransCurrAmount() { return expenseTransCurrAmount; }
@@ -151,10 +151,10 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     public BigInteger getExpenseApportionMethod() { return expenseApportionMethod; }
 
     /** 读取费用供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取费用供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取采购订单行序号（purchase_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPurchaseSeq() { return purchaseSeq; }
@@ -163,22 +163,22 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     public BigInteger getPoArrivalSeq() { return poArrivalSeq; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -199,22 +199,22 @@ public final class ExpensesFutureReadResponseDataExpensesFutureD extends E10Obse
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

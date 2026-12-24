@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemAliasGroupDeleteResponseData extends E10ObservedRecord {
     /** 别名编号；外部字段alias_no。 */
-    @JsonProperty("alias_no") private final JsonNode aliasNo;
+    @JsonProperty("alias_no") private final String aliasNo;
 
     private ItemAliasGroupDeleteResponseData(JsonNode node) {
         super(node);
-        aliasNo = value("alias_no");
+        aliasNo = text("alias_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class ItemAliasGroupDeleteResponseData extends E10ObservedRecord {
     public static ItemAliasGroupDeleteResponseData from(JsonNode node) { return new ItemAliasGroupDeleteResponseData(node); }
 
     /** 读取别名编号（alias_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAliasNo() { return aliasNo.deepCopy(); }
+    public String getAliasNo() { return aliasNo; }
 
 }

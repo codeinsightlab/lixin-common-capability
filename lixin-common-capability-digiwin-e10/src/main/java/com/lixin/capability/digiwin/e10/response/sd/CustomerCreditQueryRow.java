@@ -7,20 +7,20 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_SD_CUSTOMER_CREDIT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_SD_CUSTOMER_CREDIT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerCreditQueryRow extends E10ObservedRecord {
     /** 信控区域编号；外部字段credit_area_no。 */
-    @JsonProperty("credit_area_no") private final JsonNode creditAreaNo;
+    @JsonProperty("credit_area_no") private final String creditAreaNo;
     /** 信控区域名称；外部字段credit_area_name。 */
-    @JsonProperty("credit_area_name") private final JsonNode creditAreaName;
+    @JsonProperty("credit_area_name") private final String creditAreaName;
     /** 客户名称；外部字段customer_name。 */
-    @JsonProperty("customer_name") private final JsonNode customerName;
+    @JsonProperty("customer_name") private final String customerName;
     /** 信控策略；外部字段credit_rule_name。 */
-    @JsonProperty("credit_rule_name") private final JsonNode creditRuleName;
+    @JsonProperty("credit_rule_name") private final String creditRuleName;
     /** 币种；外部字段currency_info。 */
-    @JsonProperty("currency_info") private final JsonNode currencyInfo;
+    @JsonProperty("currency_info") private final String currencyInfo;
     /** 信用额度；外部字段credit_limit。 */
     @JsonProperty("credit_limit") private final BigDecimal creditLimit;
     /** 已用额度；外部字段used_amount。 */
@@ -32,72 +32,72 @@ public final class CustomerCreditQueryRow extends E10ObservedRecord {
     /** 预警线；外部字段alarm_line。 */
     @JsonProperty("alarm_line") private final BigDecimal alarmLine;
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 快捷码；外部字段shortcuts。 */
-    @JsonProperty("shortcuts") private final JsonNode shortcuts;
+    @JsonProperty("shortcuts") private final String shortcuts;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建人编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建人姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段om_company_name。 */
-    @JsonProperty("om_company_name") private final JsonNode omCompanyName;
+    @JsonProperty("om_company_name") private final String omCompanyName;
     /** 引用关键实体；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
 
     private CustomerCreditQueryRow(JsonNode node) {
         super(node);
-        creditAreaNo = value("credit_area_no");
-        creditAreaName = value("credit_area_name");
-        customerName = value("customer_name");
-        creditRuleName = value("credit_rule_name");
-        currencyInfo = value("currency_info");
+        creditAreaNo = text("credit_area_no");
+        creditAreaName = text("credit_area_name");
+        customerName = text("customer_name");
+        creditRuleName = text("credit_rule_name");
+        currencyInfo = text("currency_info");
         creditLimit = decimal("credit_limit");
         usedAmount = decimal("used_amount");
         overflowRate = decimal("overflow_rate");
         overflowAmt = decimal("overflow_amt");
         alarmLine = decimal("alarm_line");
-        customerNo = value("customer_no");
-        shortcuts = value("shortcuts");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        customerNo = text("customer_no");
+        shortcuts = text("shortcuts");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        omCompanyId = value("om_company_id");
-        omCompanyName = value("om_company_name");
-        sourceTypeKey = value("source_type_key");
+        omCompanyId = text("om_company_id");
+        omCompanyName = text("om_company_name");
+        sourceTypeKey = text("source_type_key");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -105,19 +105,19 @@ public final class CustomerCreditQueryRow extends E10ObservedRecord {
     public static CustomerCreditQueryRow from(JsonNode node) { return new CustomerCreditQueryRow(node); }
 
     /** 读取信控区域编号（credit_area_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreditAreaNo() { return creditAreaNo.deepCopy(); }
+    public String getCreditAreaNo() { return creditAreaNo; }
 
     /** 读取信控区域名称（credit_area_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreditAreaName() { return creditAreaName.deepCopy(); }
+    public String getCreditAreaName() { return creditAreaName; }
 
     /** 读取客户名称（customer_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerName() { return customerName.deepCopy(); }
+    public String getCustomerName() { return customerName; }
 
     /** 读取信控策略（credit_rule_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreditRuleName() { return creditRuleName.deepCopy(); }
+    public String getCreditRuleName() { return creditRuleName; }
 
     /** 读取币种（currency_info）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyInfo() { return currencyInfo.deepCopy(); }
+    public String getCurrencyInfo() { return currencyInfo; }
 
     /** 读取信用额度（credit_limit）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getCreditLimit() { return creditLimit; }
@@ -135,57 +135,57 @@ public final class CustomerCreditQueryRow extends E10ObservedRecord {
     public BigDecimal getAlarmLine() { return alarmLine; }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取快捷码（shortcuts）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShortcuts() { return shortcuts.deepCopy(); }
+    public String getShortcuts() { return shortcuts; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建人编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建人姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（om_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyName() { return omCompanyName.deepCopy(); }
+    public String getOmCompanyName() { return omCompanyName; }
 
     /** 读取引用关键实体（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
 }

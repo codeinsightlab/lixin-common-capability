@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.ap;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -68,11 +67,11 @@ public final class EmpClaimDocCreateDetail {
     public void setResponsibilityRegionNo(String value) { responsibilityRegionNo = value; }
 
     /** 费用人员编号；外部字段expense_employee_no。 */
-    @JsonProperty("expense_employee_no") private JsonNode expenseEmployeeNo;
+    @JsonProperty("expense_employee_no") private String expenseEmployeeNo;
     /** 读取费用人员编号（expense_employee_no）；null表示未提供。 */
-    public JsonNode getExpenseEmployeeNo() { return expenseEmployeeNo == null ? null : expenseEmployeeNo.deepCopy(); }
+    public String getExpenseEmployeeNo() { return expenseEmployeeNo; }
     /** 设置费用人员编号（expense_employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setExpenseEmployeeNo(JsonNode value) { expenseEmployeeNo = value == null ? null : value.deepCopy(); }
+    public void setExpenseEmployeeNo(String value) { expenseEmployeeNo = value; }
 
     /** 费用部门编码；外部字段expense_department_no。 */
     @JsonProperty("expense_department_no") private String expenseDepartmentNo;
@@ -82,11 +81,11 @@ public final class EmpClaimDocCreateDetail {
     public void setExpenseDepartmentNo(String value) { expenseDepartmentNo = value; }
 
     /** 费用工厂编号；外部字段expense_plant_no。 */
-    @JsonProperty("expense_plant_no") private JsonNode expensePlantNo;
+    @JsonProperty("expense_plant_no") private String expensePlantNo;
     /** 读取费用工厂编号（expense_plant_no）；null表示未提供。 */
-    public JsonNode getExpensePlantNo() { return expensePlantNo == null ? null : expensePlantNo.deepCopy(); }
+    public String getExpensePlantNo() { return expensePlantNo; }
     /** 设置费用工厂编号（expense_plant_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setExpensePlantNo(JsonNode value) { expensePlantNo = value == null ? null : value.deepCopy(); }
+    public void setExpensePlantNo(String value) { expensePlantNo = value; }
 
     /** 项目编号；外部字段project_no。 */
     @JsonProperty("project_no") private String projectNo;
@@ -96,11 +95,11 @@ public final class EmpClaimDocCreateDetail {
     public void setProjectNo(String value) { projectNo = value; }
 
     /** 税务发票号码；外部字段tax_invoice_no。 */
-    @JsonProperty("tax_invoice_no") private JsonNode taxInvoiceNo;
+    @JsonProperty("tax_invoice_no") private String taxInvoiceNo;
     /** 读取税务发票号码（tax_invoice_no）；null表示未提供。 */
-    public JsonNode getTaxInvoiceNo() { return taxInvoiceNo == null ? null : taxInvoiceNo.deepCopy(); }
+    public String getTaxInvoiceNo() { return taxInvoiceNo; }
     /** 设置税务发票号码（tax_invoice_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxInvoiceNo(JsonNode value) { taxInvoiceNo = value == null ? null : value.deepCopy(); }
+    public void setTaxInvoiceNo(String value) { taxInvoiceNo = value; }
 
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private String remark;

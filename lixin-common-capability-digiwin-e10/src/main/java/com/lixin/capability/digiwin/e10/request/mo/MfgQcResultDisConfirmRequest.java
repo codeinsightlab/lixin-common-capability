@@ -2,30 +2,29 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** OAPI_MO_MFG_QC_RESULT DisConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_MO_MFG_QC_RESULT DisConfirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MfgQcResultDisConfirmRequest {
-    /** 入库单号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO。 */
-    @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO") private JsonNode sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo;
-    /** 读取入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；null表示未提供。 */
-    public JsonNode getSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo() { return sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo == null ? null : sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo.deepCopy(); }
-    /** 设置入库单号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_Parent_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo(JsonNode value) { sourceIdMoReceiptRequistionMoReceiptRequistionDParentDocNo = value == null ? null : value.deepCopy(); }
+    /** 入库单号；外部字段stock_in_no。 */
+    @JsonProperty("stock_in_no") private String stockInNo;
+    /** 读取入库单号（stock_in_no）；null表示未提供。 */
+    public String getStockInNo() { return stockInNo; }
+    /** 设置入库单号（stock_in_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setStockInNo(String value) { stockInNo = value; }
 
-    /** 序号；外部字段SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber。 */
-    @JsonProperty("SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber") private BigInteger sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber;
-    /** 读取序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；null表示未提供。 */
-    public BigInteger getSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber() { return sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber; }
-    /** 设置序号（SOURCE_ID_MO_RECEIPT_REQUISTION_MO_RECEIPT_REQUISTION_D_SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber(BigInteger value) { sourceIdMoReceiptRequistionMoReceiptRequistionDSequenceNumber = value; }
+    /** 序号；外部字段seq。 */
+    @JsonProperty("seq") private BigInteger seq;
+    /** 读取序号（seq）；null表示未提供。 */
+    public BigInteger getSeq() { return seq; }
+    /** 设置序号（seq）；不做未获证实的类型转换或默认值填充。 */
+    public void setSeq(BigInteger value) { seq = value; }
 
     /** 工单质检业务单身；外部字段wo_quality_inspection_detail。 */
     @JsonProperty("wo_quality_inspection_detail") private List<MfgQcResultDisConfirmDetail> woQualityInspectionDetail;

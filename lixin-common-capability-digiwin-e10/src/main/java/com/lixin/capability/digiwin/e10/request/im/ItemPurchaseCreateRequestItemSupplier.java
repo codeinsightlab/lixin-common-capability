@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -19,11 +18,11 @@ public final class ItemPurchaseCreateRequestItemSupplier {
     public void setLastInquiryDate(String value) { lastInquiryDate = value; }
 
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private JsonNode isMain;
+    @JsonProperty("is_main") private String isMain;
     /** 读取主要（is_main）；null表示未提供。 */
-    public JsonNode getIsMain() { return isMain == null ? null : isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
     /** 设置主要（is_main）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsMain(JsonNode value) { isMain = value == null ? null : value.deepCopy(); }
+    public void setIsMain(String value) { isMain = value; }
 
     /** 单笔最大采购量；外部字段single_max_purchase_qty。 */
     @JsonProperty("single_max_purchase_qty") private BigDecimal singleMaxPurchaseQty;
@@ -47,10 +46,10 @@ public final class ItemPurchaseCreateRequestItemSupplier {
     public void setPurchaseProportion(BigDecimal value) { purchaseProportion = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

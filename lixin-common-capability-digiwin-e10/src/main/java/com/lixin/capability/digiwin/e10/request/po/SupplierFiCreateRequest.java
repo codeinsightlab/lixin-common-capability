@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,11 +13,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierFiCreateRequest {
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 手续费负担方式；外部字段handle_fee_burden_mode。 */
     @JsonProperty("handle_fee_burden_mode") private BigInteger handleFeeBurdenMode;
@@ -28,18 +27,18 @@ public final class SupplierFiCreateRequest {
     public void setHandleFeeBurdenMode(BigInteger value) { handleFeeBurdenMode = value; }
 
     /** 付款业务员编号；外部字段payment_salesman_no。 */
-    @JsonProperty("payment_salesman_no") private JsonNode paymentSalesmanNo;
+    @JsonProperty("payment_salesman_no") private String paymentSalesmanNo;
     /** 读取付款业务员编号（payment_salesman_no）；null表示未提供。 */
-    public JsonNode getPaymentSalesmanNo() { return paymentSalesmanNo == null ? null : paymentSalesmanNo.deepCopy(); }
+    public String getPaymentSalesmanNo() { return paymentSalesmanNo; }
     /** 设置付款业务员编号（payment_salesman_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentSalesmanNo(JsonNode value) { paymentSalesmanNo = value == null ? null : value.deepCopy(); }
+    public void setPaymentSalesmanNo(String value) { paymentSalesmanNo = value; }
 
     /** 票据抬头全称；外部字段bill_title_full_name。 */
-    @JsonProperty("bill_title_full_name") private JsonNode billTitleFullName;
+    @JsonProperty("bill_title_full_name") private String billTitleFullName;
     /** 读取票据抬头全称（bill_title_full_name）；null表示未提供。 */
-    public JsonNode getBillTitleFullName() { return billTitleFullName == null ? null : billTitleFullName.deepCopy(); }
+    public String getBillTitleFullName() { return billTitleFullName; }
     /** 设置票据抬头全称（bill_title_full_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setBillTitleFullName(JsonNode value) { billTitleFullName = value == null ? null : value.deepCopy(); }
+    public void setBillTitleFullName(String value) { billTitleFullName = value; }
 
     /** 票据寄领方式；外部字段bill_mailing_picking_method。 */
     @JsonProperty("bill_mailing_picking_method") private BigInteger billMailingPickingMethod;
@@ -49,53 +48,53 @@ public final class SupplierFiCreateRequest {
     public void setBillMailingPickingMethod(BigInteger value) { billMailingPickingMethod = value; }
 
     /** 外埠交换所；外部字段out_of_town_clearing_house。 */
-    @JsonProperty("out_of_town_clearing_house") private JsonNode outOfTownClearingHouse;
+    @JsonProperty("out_of_town_clearing_house") private String outOfTownClearingHouse;
     /** 读取外埠交换所（out_of_town_clearing_house）；null表示未提供。 */
-    public JsonNode getOutOfTownClearingHouse() { return outOfTownClearingHouse == null ? null : outOfTownClearingHouse.deepCopy(); }
+    public String getOutOfTownClearingHouse() { return outOfTownClearingHouse; }
     /** 设置外埠交换所（out_of_town_clearing_house）；不做未获证实的类型转换或默认值填充。 */
-    public void setOutOfTownClearingHouse(JsonNode value) { outOfTownClearingHouse = value == null ? null : value.deepCopy(); }
+    public void setOutOfTownClearingHouse(String value) { outOfTownClearingHouse = value; }
 
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private String paymentConditionNo;
     /** 读取付款条件编号（payment_condition_no）；null表示未提供。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo == null ? null : paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
     /** 设置付款条件编号（payment_condition_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentConditionNo(JsonNode value) { paymentConditionNo = value == null ? null : value.deepCopy(); }
+    public void setPaymentConditionNo(String value) { paymentConditionNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 结算方式编号；外部字段settlement_method_no。 */
-    @JsonProperty("settlement_method_no") private JsonNode settlementMethodNo;
+    @JsonProperty("settlement_method_no") private String settlementMethodNo;
     /** 读取结算方式编号（settlement_method_no）；null表示未提供。 */
-    public JsonNode getSettlementMethodNo() { return settlementMethodNo == null ? null : settlementMethodNo.deepCopy(); }
+    public String getSettlementMethodNo() { return settlementMethodNo; }
     /** 设置结算方式编号（settlement_method_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementMethodNo(JsonNode value) { settlementMethodNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementMethodNo(String value) { settlementMethodNo = value; }
 
     /** 会计分类编号；外部字段accounting_classification_no。 */
-    @JsonProperty("accounting_classification_no") private JsonNode accountingClassificationNo;
+    @JsonProperty("accounting_classification_no") private String accountingClassificationNo;
     /** 读取会计分类编号（accounting_classification_no）；null表示未提供。 */
-    public JsonNode getAccountingClassificationNo() { return accountingClassificationNo == null ? null : accountingClassificationNo.deepCopy(); }
+    public String getAccountingClassificationNo() { return accountingClassificationNo; }
     /** 设置会计分类编号（accounting_classification_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAccountingClassificationNo(JsonNode value) { accountingClassificationNo = value == null ? null : value.deepCopy(); }
+    public void setAccountingClassificationNo(String value) { accountingClassificationNo = value; }
 
     /** 发票类型编号；外部字段invoice_type_no。 */
-    @JsonProperty("invoice_type_no") private JsonNode invoiceTypeNo;
+    @JsonProperty("invoice_type_no") private String invoiceTypeNo;
     /** 读取发票类型编号（invoice_type_no）；null表示未提供。 */
-    public JsonNode getInvoiceTypeNo() { return invoiceTypeNo == null ? null : invoiceTypeNo.deepCopy(); }
+    public String getInvoiceTypeNo() { return invoiceTypeNo; }
     /** 设置发票类型编号（invoice_type_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInvoiceTypeNo(JsonNode value) { invoiceTypeNo = value == null ? null : value.deepCopy(); }
+    public void setInvoiceTypeNo(String value) { invoiceTypeNo = value; }
 
     /** 付款条件类别；外部字段payment_condition_type。 */
-    @JsonProperty("payment_condition_type") private JsonNode paymentConditionType;
+    @JsonProperty("payment_condition_type") private String paymentConditionType;
     /** 读取付款条件类别（payment_condition_type）；null表示未提供。 */
-    public JsonNode getPaymentConditionType() { return paymentConditionType == null ? null : paymentConditionType.deepCopy(); }
+    public String getPaymentConditionType() { return paymentConditionType; }
     /** 设置付款条件类别（payment_condition_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setPaymentConditionType(JsonNode value) { paymentConditionType = value == null ? null : value.deepCopy(); }
+    public void setPaymentConditionType(String value) { paymentConditionType = value; }
 
     /** 供应商银行信息；外部字段supplier_bank_info。 */
     @JsonProperty("supplier_bank_info") private List<SupplierFiCreateRequestSupplierBank> supplierBankInfo;

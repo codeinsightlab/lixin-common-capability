@@ -14,81 +14,81 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 单据类型；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 申请说明；外部字段application_illustrate。 */
-    @JsonProperty("application_illustrate") private final JsonNode applicationIllustrate;
+    @JsonProperty("application_illustrate") private final String applicationIllustrate;
     /** 申请类型；外部字段application_type。 */
-    @JsonProperty("application_type") private final JsonNode applicationType;
+    @JsonProperty("application_type") private final String applicationType;
     /** 变更日期；外部字段change_date。 */
     @JsonProperty("change_date") private final String changeDate;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 公司编号；外部字段company_no。 */
-    @JsonProperty("company_no") private final JsonNode companyNo;
+    @JsonProperty("company_no") private final String companyNo;
     /** 公司简称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 存货成本分类编号；外部字段inv_cost_classification_no。 */
-    @JsonProperty("inv_cost_classification_no") private final JsonNode invCostClassificationNo;
+    @JsonProperty("inv_cost_classification_no") private final String invCostClassificationNo;
     /** 存货成本分类名称；外部字段inv_cost_classification_name。 */
-    @JsonProperty("inv_cost_classification_name") private final JsonNode invCostClassificationName;
+    @JsonProperty("inv_cost_classification_name") private final String invCostClassificationName;
     /** 存货会计分类编号；外部字段inv_accounting_classification_no。 */
-    @JsonProperty("inv_accounting_classification_no") private final JsonNode invAccountingClassificationNo;
+    @JsonProperty("inv_accounting_classification_no") private final String invAccountingClassificationNo;
     /** 存货会计分类名称；外部字段inv_accounting_classification_name。 */
-    @JsonProperty("inv_accounting_classification_name") private final JsonNode invAccountingClassificationName;
+    @JsonProperty("inv_accounting_classification_name") private final String invAccountingClassificationName;
     /** 在制约量估算分类编号；外部字段in_process_approximate_qty_estimate_classification_no。 */
-    @JsonProperty("in_process_approximate_qty_estimate_classification_no") private final JsonNode inProcessApproximateQtyEstimateClassificationNo;
+    @JsonProperty("in_process_approximate_qty_estimate_classification_no") private final String inProcessApproximateQtyEstimateClassificationNo;
     /** 在制约量估算分类名称；外部字段in_process_approximate_qty_estimate_classification_name。 */
-    @JsonProperty("in_process_approximate_qty_estimate_classification_name") private final JsonNode inProcessApproximateQtyEstimateClassificationName;
+    @JsonProperty("in_process_approximate_qty_estimate_classification_name") private final String inProcessApproximateQtyEstimateClassificationName;
     /** 品号销售保修分类编号；外部字段item_sales_warranty_classification_no。 */
-    @JsonProperty("item_sales_warranty_classification_no") private final JsonNode itemSalesWarrantyClassificationNo;
+    @JsonProperty("item_sales_warranty_classification_no") private final String itemSalesWarrantyClassificationNo;
     /** 品号销售保修分类名称；外部字段item_sales_warranty_classification_name。 */
-    @JsonProperty("item_sales_warranty_classification_name") private final JsonNode itemSalesWarrantyClassificationName;
+    @JsonProperty("item_sales_warranty_classification_name") private final String itemSalesWarrantyClassificationName;
     /** 预算控制分类编号；外部字段budget_control_classification_no。 */
-    @JsonProperty("budget_control_classification_no") private final JsonNode budgetControlClassificationNo;
+    @JsonProperty("budget_control_classification_no") private final String budgetControlClassificationNo;
     /** 预算控制分类名称；外部字段budget_control_classification_name。 */
-    @JsonProperty("budget_control_classification_name") private final JsonNode budgetControlClassificationName;
+    @JsonProperty("budget_control_classification_name") private final String budgetControlClassificationName;
     /** 税目编号；外部字段tax_classification_no。 */
-    @JsonProperty("tax_classification_no") private final JsonNode taxClassificationNo;
+    @JsonProperty("tax_classification_no") private final String taxClassificationNo;
     /** 税目名称；外部字段tax_classification_name。 */
-    @JsonProperty("tax_classification_name") private final JsonNode taxClassificationName;
+    @JsonProperty("tax_classification_name") private final String taxClassificationName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 按特征码区分成本标识；外部字段cost_basis_feature_no_distinguish。 */
-    @JsonProperty("cost_basis_feature_no_distinguish") private final JsonNode costBasisFeatureNoDistinguish;
+    @JsonProperty("cost_basis_feature_no_distinguish") private final String costBasisFeatureNoDistinguish;
     /** 品号状态；外部字段item_status。 */
-    @JsonProperty("item_status") private final JsonNode itemStatus;
+    @JsonProperty("item_status") private final String itemStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -104,17 +104,17 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -125,44 +125,44 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
     private ApplyItemFinancialReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
-        applicationIllustrate = value("application_illustrate");
-        applicationType = value("application_type");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
+        applicationIllustrate = text("application_illustrate");
+        applicationType = text("application_type");
         changeDate = text("change_date");
         docDate = text("doc_date");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        sourceTypeKey = value("source_type_key");
-        companyNo = value("company_no");
-        companyName = value("company_name");
-        invCostClassificationNo = value("inv_cost_classification_no");
-        invCostClassificationName = value("inv_cost_classification_name");
-        invAccountingClassificationNo = value("inv_accounting_classification_no");
-        invAccountingClassificationName = value("inv_accounting_classification_name");
-        inProcessApproximateQtyEstimateClassificationNo = value("in_process_approximate_qty_estimate_classification_no");
-        inProcessApproximateQtyEstimateClassificationName = value("in_process_approximate_qty_estimate_classification_name");
-        itemSalesWarrantyClassificationNo = value("item_sales_warranty_classification_no");
-        itemSalesWarrantyClassificationName = value("item_sales_warranty_classification_name");
-        budgetControlClassificationNo = value("budget_control_classification_no");
-        budgetControlClassificationName = value("budget_control_classification_name");
-        taxClassificationNo = value("tax_classification_no");
-        taxClassificationName = value("tax_classification_name");
-        remark = value("remark");
-        costBasisFeatureNoDistinguish = value("cost_basis_feature_no_distinguish");
-        itemStatus = value("item_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        sourceTypeKey = text("source_type_key");
+        companyNo = text("company_no");
+        companyName = text("company_name");
+        invCostClassificationNo = text("inv_cost_classification_no");
+        invCostClassificationName = text("inv_cost_classification_name");
+        invAccountingClassificationNo = text("inv_accounting_classification_no");
+        invAccountingClassificationName = text("inv_accounting_classification_name");
+        inProcessApproximateQtyEstimateClassificationNo = text("in_process_approximate_qty_estimate_classification_no");
+        inProcessApproximateQtyEstimateClassificationName = text("in_process_approximate_qty_estimate_classification_name");
+        itemSalesWarrantyClassificationNo = text("item_sales_warranty_classification_no");
+        itemSalesWarrantyClassificationName = text("item_sales_warranty_classification_name");
+        budgetControlClassificationNo = text("budget_control_classification_no");
+        budgetControlClassificationName = text("budget_control_classification_name");
+        taxClassificationNo = text("tax_classification_no");
+        taxClassificationName = text("tax_classification_name");
+        remark = text("remark");
+        costBasisFeatureNoDistinguish = text("cost_basis_feature_no_distinguish");
+        itemStatus = text("item_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        approveStatus = value("approve_status");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        approveStatus = text("approve_status");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -170,12 +170,12 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         applicationItemFinancialAttributeValueInfo = records("application_item_financial_attribute_value_info", ApplyItemFinancialReadResponseDataApplyFiFeatureValue::from);
@@ -189,16 +189,16 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
     public String getDocNo() { return docNo; }
 
     /** 读取单据类型（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取申请说明（application_illustrate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationIllustrate() { return applicationIllustrate.deepCopy(); }
+    public String getApplicationIllustrate() { return applicationIllustrate; }
 
     /** 读取申请类型（application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationType() { return applicationType.deepCopy(); }
+    public String getApplicationType() { return applicationType; }
 
     /** 读取变更日期（change_date）；缺失/null和未知字段可由getSource区分。 */
     public String getChangeDate() { return changeDate; }
@@ -207,100 +207,100 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
     public String getDocDate() { return docDate; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取公司编号（company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyNo() { return companyNo.deepCopy(); }
+    public String getCompanyNo() { return companyNo; }
 
     /** 读取公司简称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取存货成本分类编号（inv_cost_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvCostClassificationNo() { return invCostClassificationNo.deepCopy(); }
+    public String getInvCostClassificationNo() { return invCostClassificationNo; }
 
     /** 读取存货成本分类名称（inv_cost_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvCostClassificationName() { return invCostClassificationName.deepCopy(); }
+    public String getInvCostClassificationName() { return invCostClassificationName; }
 
     /** 读取存货会计分类编号（inv_accounting_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvAccountingClassificationNo() { return invAccountingClassificationNo.deepCopy(); }
+    public String getInvAccountingClassificationNo() { return invAccountingClassificationNo; }
 
     /** 读取存货会计分类名称（inv_accounting_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvAccountingClassificationName() { return invAccountingClassificationName.deepCopy(); }
+    public String getInvAccountingClassificationName() { return invAccountingClassificationName; }
 
     /** 读取在制约量估算分类编号（in_process_approximate_qty_estimate_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInProcessApproximateQtyEstimateClassificationNo() { return inProcessApproximateQtyEstimateClassificationNo.deepCopy(); }
+    public String getInProcessApproximateQtyEstimateClassificationNo() { return inProcessApproximateQtyEstimateClassificationNo; }
 
     /** 读取在制约量估算分类名称（in_process_approximate_qty_estimate_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInProcessApproximateQtyEstimateClassificationName() { return inProcessApproximateQtyEstimateClassificationName.deepCopy(); }
+    public String getInProcessApproximateQtyEstimateClassificationName() { return inProcessApproximateQtyEstimateClassificationName; }
 
     /** 读取品号销售保修分类编号（item_sales_warranty_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSalesWarrantyClassificationNo() { return itemSalesWarrantyClassificationNo.deepCopy(); }
+    public String getItemSalesWarrantyClassificationNo() { return itemSalesWarrantyClassificationNo; }
 
     /** 读取品号销售保修分类名称（item_sales_warranty_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSalesWarrantyClassificationName() { return itemSalesWarrantyClassificationName.deepCopy(); }
+    public String getItemSalesWarrantyClassificationName() { return itemSalesWarrantyClassificationName; }
 
     /** 读取预算控制分类编号（budget_control_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetControlClassificationNo() { return budgetControlClassificationNo.deepCopy(); }
+    public String getBudgetControlClassificationNo() { return budgetControlClassificationNo; }
 
     /** 读取预算控制分类名称（budget_control_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBudgetControlClassificationName() { return budgetControlClassificationName.deepCopy(); }
+    public String getBudgetControlClassificationName() { return budgetControlClassificationName; }
 
     /** 读取税目编号（tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxClassificationNo() { return taxClassificationNo.deepCopy(); }
+    public String getTaxClassificationNo() { return taxClassificationNo; }
 
     /** 读取税目名称（tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxClassificationName() { return taxClassificationName.deepCopy(); }
+    public String getTaxClassificationName() { return taxClassificationName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取按特征码区分成本标识（cost_basis_feature_no_distinguish）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostBasisFeatureNoDistinguish() { return costBasisFeatureNoDistinguish.deepCopy(); }
+    public String getCostBasisFeatureNoDistinguish() { return costBasisFeatureNoDistinguish; }
 
     /** 读取品号状态（item_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemStatus() { return itemStatus.deepCopy(); }
+    public String getItemStatus() { return itemStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -324,22 +324,22 @@ public final class ApplyItemFinancialReadResponseData extends E10ObservedRecord 
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

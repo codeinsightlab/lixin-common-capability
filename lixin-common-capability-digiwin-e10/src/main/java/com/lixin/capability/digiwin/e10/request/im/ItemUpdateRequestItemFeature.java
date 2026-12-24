@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM Update_0001 request path=ITEM_FEATURE；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,31 +9,31 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemUpdateRequestItemFeature {
     /** 单据状态属性；外部字段doc_status_attribute。 */
-    @JsonProperty("doc_status_attribute") private JsonNode docStatusAttribute;
+    @JsonProperty("doc_status_attribute") private String docStatusAttribute;
     /** 读取单据状态属性（doc_status_attribute）；null表示未提供。 */
-    public JsonNode getDocStatusAttribute() { return docStatusAttribute == null ? null : docStatusAttribute.deepCopy(); }
+    public String getDocStatusAttribute() { return docStatusAttribute; }
     /** 设置单据状态属性（doc_status_attribute）；不做未获证实的类型转换或默认值填充。 */
-    public void setDocStatusAttribute(JsonNode value) { docStatusAttribute = value == null ? null : value.deepCopy(); }
+    public void setDocStatusAttribute(String value) { docStatusAttribute = value; }
 
     /** 规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private JsonNode featureNoSpec;
+    @JsonProperty("feature_no_spec") private String featureNoSpec;
     /** 读取规格（feature_no_spec）；null表示未提供。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec == null ? null : featureNoSpec.deepCopy(); }
+    public String getFeatureNoSpec() { return featureNoSpec; }
     /** 设置规格（feature_no_spec）；不做未获证实的类型转换或默认值填充。 */
-    public void setFeatureNoSpec(JsonNode value) { featureNoSpec = value == null ? null : value.deepCopy(); }
+    public void setFeatureNoSpec(String value) { featureNoSpec = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
 }

@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_ADMIN_UNIT Delete_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_ADMIN_UNIT Delete_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AdminUnitDeleteRequest {
-    /** 行政单元编号；外部字段ADMIN_UNIT_CODE。 */
-    @JsonProperty("ADMIN_UNIT_CODE") private JsonNode adminUnitCode;
-    /** 读取行政单元编号（ADMIN_UNIT_CODE）；null表示未提供。 */
-    public JsonNode getAdminUnitCode() { return adminUnitCode == null ? null : adminUnitCode.deepCopy(); }
-    /** 设置行政单元编号（ADMIN_UNIT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdminUnitCode(JsonNode value) { adminUnitCode = value == null ? null : value.deepCopy(); }
+    /** 行政单元编号；外部字段administration_unit_no。 */
+    @JsonProperty("administration_unit_no") private String administrationUnitNo;
+    /** 读取行政单元编号（administration_unit_no）；null表示未提供。 */
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
+    /** 设置行政单元编号（administration_unit_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setAdministrationUnitNo(String value) { administrationUnitNo = value; }
 
-    /** 生效日；外部字段START_DATE。 */
-    @JsonProperty("START_DATE") private String startDate;
-    /** 读取生效日（START_DATE）；null表示未提供。 */
-    public String getStartDate() { return startDate; }
-    /** 设置生效日（START_DATE）；不做未获证实的类型转换或默认值填充。 */
-    public void setStartDate(String value) { startDate = value; }
+    /** 生效日；外部字段effective_date。 */
+    @JsonProperty("effective_date") private String effectiveDate;
+    /** 读取生效日（effective_date）；null表示未提供。 */
+    public String getEffectiveDate() { return effectiveDate; }
+    /** 设置生效日（effective_date）；不做未获证实的类型转换或默认值填充。 */
+    public void setEffectiveDate(String value) { effectiveDate = value; }
 
 }

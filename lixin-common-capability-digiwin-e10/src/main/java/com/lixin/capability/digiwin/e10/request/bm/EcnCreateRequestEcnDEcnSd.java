@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -71,11 +70,11 @@ public final class EcnCreateRequestEcnDEcnSd {
     public void setFixLossQty(BigDecimal value) { fixLossQty = value; }
 
     /** 变动损耗；外部字段change_loss_qty。 */
-    @JsonProperty("change_loss_qty") private JsonNode changeLossQty;
+    @JsonProperty("change_loss_qty") private String changeLossQty;
     /** 读取变动损耗（change_loss_qty）；null表示未提供。 */
-    public JsonNode getChangeLossQty() { return changeLossQty == null ? null : changeLossQty.deepCopy(); }
+    public String getChangeLossQty() { return changeLossQty; }
     /** 设置变动损耗（change_loss_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeLossQty(JsonNode value) { changeLossQty = value == null ? null : value.deepCopy(); }
+    public void setChangeLossQty(String value) { changeLossQty = value; }
 
     /** 超领率；外部字段over_picking_rate。 */
     @JsonProperty("over_picking_rate") private BigDecimal overPickingRate;
@@ -127,11 +126,11 @@ public final class EcnCreateRequestEcnDEcnSd {
     public void setFeedingMode(String value) { feedingMode = value; }
 
     /** 成本计算；外部字段cost_calc。 */
-    @JsonProperty("cost_calc") private JsonNode costCalc;
+    @JsonProperty("cost_calc") private String costCalc;
     /** 读取成本计算（cost_calc）；null表示未提供。 */
-    public JsonNode getCostCalc() { return costCalc == null ? null : costCalc.deepCopy(); }
+    public String getCostCalc() { return costCalc; }
     /** 设置成本计算（cost_calc）；不做未获证实的类型转换或默认值填充。 */
-    public void setCostCalc(JsonNode value) { costCalc = value == null ? null : value.deepCopy(); }
+    public void setCostCalc(String value) { costCalc = value; }
 
     /** 变更原因；外部字段change_reason。 */
     @JsonProperty("change_reason") private String changeReason;

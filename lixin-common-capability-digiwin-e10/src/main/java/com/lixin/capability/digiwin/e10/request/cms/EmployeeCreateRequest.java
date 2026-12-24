@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,25 +13,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmployeeCreateRequest {
     /** 代理人编号；外部字段agent_no。 */
-    @JsonProperty("agent_no") private JsonNode agentNo;
+    @JsonProperty("agent_no") private String agentNo;
     /** 读取代理人编号（agent_no）；null表示未提供。 */
-    public JsonNode getAgentNo() { return agentNo == null ? null : agentNo.deepCopy(); }
+    public String getAgentNo() { return agentNo; }
     /** 设置代理人编号（agent_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAgentNo(JsonNode value) { agentNo = value == null ? null : value.deepCopy(); }
+    public void setAgentNo(String value) { agentNo = value; }
 
     /** 员工姓名；外部字段employee_name。 */
-    @JsonProperty("employee_name") private JsonNode employeeName;
+    @JsonProperty("employee_name") private String employeeName;
     /** 读取员工姓名（employee_name）；null表示未提供。 */
-    public JsonNode getEmployeeName() { return employeeName == null ? null : employeeName.deepCopy(); }
+    public String getEmployeeName() { return employeeName; }
     /** 设置员工姓名（employee_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmployeeName(JsonNode value) { employeeName = value == null ? null : value.deepCopy(); }
+    public void setEmployeeName(String value) { employeeName = value; }
 
     /** 邮箱；外部字段email。 */
-    @JsonProperty("email") private JsonNode email;
+    @JsonProperty("email") private String email;
     /** 读取邮箱（email）；null表示未提供。 */
-    public JsonNode getEmail() { return email == null ? null : email.deepCopy(); }
+    public String getEmail() { return email; }
     /** 设置邮箱（email）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmail(JsonNode value) { email = value == null ? null : value.deepCopy(); }
+    public void setEmail(String value) { email = value; }
 
     /** 证件类型；外部字段certificate_type。 */
     @JsonProperty("certificate_type") private BigInteger certificateType;
@@ -42,32 +41,32 @@ public final class EmployeeCreateRequest {
     public void setCertificateType(BigInteger value) { certificateType = value; }
 
     /** 邮件显示名称；外部字段email_display_name。 */
-    @JsonProperty("email_display_name") private JsonNode emailDisplayName;
+    @JsonProperty("email_display_name") private String emailDisplayName;
     /** 读取邮件显示名称（email_display_name）；null表示未提供。 */
-    public JsonNode getEmailDisplayName() { return emailDisplayName == null ? null : emailDisplayName.deepCopy(); }
+    public String getEmailDisplayName() { return emailDisplayName; }
     /** 设置邮件显示名称（email_display_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmailDisplayName(JsonNode value) { emailDisplayName = value == null ? null : value.deepCopy(); }
+    public void setEmailDisplayName(String value) { emailDisplayName = value; }
 
     /** 证件编号；外部字段certificate_no。 */
-    @JsonProperty("certificate_no") private JsonNode certificateNo;
+    @JsonProperty("certificate_no") private String certificateNo;
     /** 读取证件编号（certificate_no）；null表示未提供。 */
-    public JsonNode getCertificateNo() { return certificateNo == null ? null : certificateNo.deepCopy(); }
+    public String getCertificateNo() { return certificateNo; }
     /** 设置证件编号（certificate_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCertificateNo(JsonNode value) { certificateNo = value == null ? null : value.deepCopy(); }
+    public void setCertificateNo(String value) { certificateNo = value; }
 
     /** 手机号；外部字段mobile_no。 */
-    @JsonProperty("mobile_no") private JsonNode mobileNo;
+    @JsonProperty("mobile_no") private String mobileNo;
     /** 读取手机号（mobile_no）；null表示未提供。 */
-    public JsonNode getMobileNo() { return mobileNo == null ? null : mobileNo.deepCopy(); }
+    public String getMobileNo() { return mobileNo; }
     /** 设置手机号（mobile_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setMobileNo(JsonNode value) { mobileNo = value == null ? null : value.deepCopy(); }
+    public void setMobileNo(String value) { mobileNo = value; }
 
     /** 金融机构编号；外部字段fin_institution_no。 */
-    @JsonProperty("fin_institution_no") private JsonNode finInstitutionNo;
+    @JsonProperty("fin_institution_no") private String finInstitutionNo;
     /** 读取金融机构编号（fin_institution_no）；null表示未提供。 */
-    public JsonNode getFinInstitutionNo() { return finInstitutionNo == null ? null : finInstitutionNo.deepCopy(); }
+    public String getFinInstitutionNo() { return finInstitutionNo; }
     /** 设置金融机构编号（fin_institution_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setFinInstitutionNo(JsonNode value) { finInstitutionNo = value == null ? null : value.deepCopy(); }
+    public void setFinInstitutionNo(String value) { finInstitutionNo = value; }
 
     /** 入职日期；外部字段start_work_date。 */
     @JsonProperty("start_work_date") private String startWorkDate;
@@ -84,18 +83,18 @@ public final class EmployeeCreateRequest {
     public void setResignationDate(String value) { resignationDate = value; }
 
     /** 金融账号；外部字段fin_account_no。 */
-    @JsonProperty("fin_account_no") private JsonNode finAccountNo;
+    @JsonProperty("fin_account_no") private String finAccountNo;
     /** 读取金融账号（fin_account_no）；null表示未提供。 */
-    public JsonNode getFinAccountNo() { return finAccountNo == null ? null : finAccountNo.deepCopy(); }
+    public String getFinAccountNo() { return finAccountNo; }
     /** 设置金融账号（fin_account_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setFinAccountNo(JsonNode value) { finAccountNo = value == null ? null : value.deepCopy(); }
+    public void setFinAccountNo(String value) { finAccountNo = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 员工行政单元明细；外部字段employee_detail。 */
     @JsonProperty("employee_detail") private List<EmployeeCreateDetail> employeeDetail;

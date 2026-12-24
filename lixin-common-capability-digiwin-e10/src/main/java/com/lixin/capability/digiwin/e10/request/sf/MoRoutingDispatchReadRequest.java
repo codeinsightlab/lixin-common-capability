@@ -2,47 +2,46 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
-/** OAPI_SF_MO_ROUTING_DISPATCH Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SF_MO_ROUTING_DISPATCH Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingDispatchReadRequest {
-    /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
-    @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-    /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgPlantPlantCode() { return ownerOrgPlantPlantCode == null ? null : ownerOrgPlantPlantCode.deepCopy(); }
-    /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = value == null ? null : value.deepCopy(); }
+    /** 工厂编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取工厂编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置工厂编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 工作中心编号；外部字段WORK_CENTER_ID_WORK_CENTER_CODE。 */
-    @JsonProperty("WORK_CENTER_ID_WORK_CENTER_CODE") private JsonNode workCenterIdWorkCenterCode;
-    /** 读取工作中心编号（WORK_CENTER_ID_WORK_CENTER_CODE）；null表示未提供。 */
-    public JsonNode getWorkCenterIdWorkCenterCode() { return workCenterIdWorkCenterCode == null ? null : workCenterIdWorkCenterCode.deepCopy(); }
-    /** 设置工作中心编号（WORK_CENTER_ID_WORK_CENTER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkCenterIdWorkCenterCode(JsonNode value) { workCenterIdWorkCenterCode = value == null ? null : value.deepCopy(); }
+    /** 工作中心编号；外部字段workstation_no。 */
+    @JsonProperty("workstation_no") private String workstationNo;
+    /** 读取工作中心编号（workstation_no）；null表示未提供。 */
+    public String getWorkstationNo() { return workstationNo; }
+    /** 设置工作中心编号（workstation_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setWorkstationNo(String value) { workstationNo = value; }
 
-    /** 派工日期；外部字段DISPATCH_DATE。 */
-    @JsonProperty("DISPATCH_DATE") private String dispatchDate;
-    /** 读取派工日期（DISPATCH_DATE）；null表示未提供。 */
+    /** 派工日期；外部字段dispatch_date。 */
+    @JsonProperty("dispatch_date") private String dispatchDate;
+    /** 读取派工日期（dispatch_date）；null表示未提供。 */
     public String getDispatchDate() { return dispatchDate; }
-    /** 设置派工日期（DISPATCH_DATE）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置派工日期（dispatch_date）；不做未获证实的类型转换或默认值填充。 */
     public void setDispatchDate(String value) { dispatchDate = value; }
 
-    /** 单号；外部字段DOC_NO。 */
-    @JsonProperty("DOC_NO") private String docNo;
-    /** 读取单号（DOC_NO）；null表示未提供。 */
+    /** 单号；外部字段doc_no。 */
+    @JsonProperty("doc_no") private String docNo;
+    /** 读取单号（doc_no）；null表示未提供。 */
     public String getDocNo() { return docNo; }
-    /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置单号（doc_no）；不做未获证实的类型转换或默认值填充。 */
     public void setDocNo(String value) { docNo = value; }
 
-    /** 序号；外部字段DISPATCH_SEQ。 */
-    @JsonProperty("DISPATCH_SEQ") private BigInteger dispatchSeq;
-    /** 读取序号（DISPATCH_SEQ）；null表示未提供。 */
+    /** 序号；外部字段dispatch_seq。 */
+    @JsonProperty("dispatch_seq") private BigInteger dispatchSeq;
+    /** 读取序号（dispatch_seq）；null表示未提供。 */
     public BigInteger getDispatchSeq() { return dispatchSeq; }
-    /** 设置序号（DISPATCH_SEQ）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置序号（dispatch_seq）；不做未获证实的类型转换或默认值填充。 */
     public void setDispatchSeq(BigInteger value) { dispatchSeq = value; }
 
 }

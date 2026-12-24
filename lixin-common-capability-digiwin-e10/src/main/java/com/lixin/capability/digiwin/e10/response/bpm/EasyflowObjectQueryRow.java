@@ -7,34 +7,34 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_BPM_EASYFLOW_OBJECT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_BPM_EASYFLOW_OBJECT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EasyflowObjectQueryRow extends E10ObservedRecord {
     /** 单据类型字段编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单号字段编号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 是否个案；外部字段is_individual_case。 */
     @JsonProperty("is_individual_case") private final Boolean isIndividualCase;
     /** 作业名称；外部字段program_name。 */
-    @JsonProperty("program_name") private final JsonNode programName;
+    @JsonProperty("program_name") private final String programName;
     /** 作业编号；外部字段program_id。 */
-    @JsonProperty("program_id") private final JsonNode programId;
+    @JsonProperty("program_id") private final String programId;
     /** 作业组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 作业类型；外部字段program_type。 */
-    @JsonProperty("program_type") private final JsonNode programType;
+    @JsonProperty("program_type") private final String programType;
 
     private EasyflowObjectQueryRow(JsonNode node) {
         super(node);
-        docTypeNo = value("doc_type_no");
-        docNo = value("doc_no");
+        docTypeNo = text("doc_type_no");
+        docNo = text("doc_no");
         isIndividualCase = bool("is_individual_case");
-        programName = value("program_name");
-        programId = value("program_id");
-        sourceTypeKey = value("source_type_key");
-        programType = value("program_type");
+        programName = text("program_name");
+        programId = text("program_id");
+        sourceTypeKey = text("source_type_key");
+        programType = text("program_type");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -42,24 +42,24 @@ public final class EasyflowObjectQueryRow extends E10ObservedRecord {
     public static EasyflowObjectQueryRow from(JsonNode node) { return new EasyflowObjectQueryRow(node); }
 
     /** 读取单据类型字段编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单号字段编号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取是否个案（is_individual_case）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsIndividualCase() { return isIndividualCase; }
 
     /** 读取作业名称（program_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProgramName() { return programName.deepCopy(); }
+    public String getProgramName() { return programName; }
 
     /** 读取作业编号（program_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProgramId() { return programId.deepCopy(); }
+    public String getProgramId() { return programId; }
 
     /** 读取作业组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取作业类型（program_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProgramType() { return programType.deepCopy(); }
+    public String getProgramType() { return programType; }
 
 }

@@ -11,442 +11,442 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ForecastReadResponseDataForecastDV extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
+    @JsonProperty("feature_no_spec") private final String featureNoSpec;
     /** 图号；外部字段graph_no。 */
-    @JsonProperty("graph_no") private final JsonNode graphNo;
+    @JsonProperty("graph_no") private final String graphNo;
     /** 独立需求；外部字段is_independent_demand。 */
-    @JsonProperty("is_independent_demand") private final JsonNode isIndependentDemand;
+    @JsonProperty("is_independent_demand") private final String isIndependentDemand;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 列1；外部字段columns01。 */
-    @JsonProperty("columns01") private final JsonNode columns01;
+    @JsonProperty("columns01") private final String columns01;
     /** 列2；外部字段columns02。 */
-    @JsonProperty("columns02") private final JsonNode columns02;
+    @JsonProperty("columns02") private final String columns02;
     /** 列3；外部字段columns03。 */
-    @JsonProperty("columns03") private final JsonNode columns03;
+    @JsonProperty("columns03") private final String columns03;
     /** 列4；外部字段columns04。 */
-    @JsonProperty("columns04") private final JsonNode columns04;
+    @JsonProperty("columns04") private final String columns04;
     /** 列5；外部字段columns05。 */
-    @JsonProperty("columns05") private final JsonNode columns05;
+    @JsonProperty("columns05") private final String columns05;
     /** 列6；外部字段columns06。 */
-    @JsonProperty("columns06") private final JsonNode columns06;
+    @JsonProperty("columns06") private final String columns06;
     /** 列7；外部字段columns07。 */
-    @JsonProperty("columns07") private final JsonNode columns07;
+    @JsonProperty("columns07") private final String columns07;
     /** 列8；外部字段columns08。 */
-    @JsonProperty("columns08") private final JsonNode columns08;
+    @JsonProperty("columns08") private final String columns08;
     /** 列9；外部字段columns09。 */
-    @JsonProperty("columns09") private final JsonNode columns09;
+    @JsonProperty("columns09") private final String columns09;
     /** 列10；外部字段columns10。 */
-    @JsonProperty("columns10") private final JsonNode columns10;
+    @JsonProperty("columns10") private final String columns10;
     /** 列11；外部字段columns11。 */
-    @JsonProperty("columns11") private final JsonNode columns11;
+    @JsonProperty("columns11") private final String columns11;
     /** 列12；外部字段columns12。 */
-    @JsonProperty("columns12") private final JsonNode columns12;
+    @JsonProperty("columns12") private final String columns12;
     /** 列13；外部字段columns13。 */
-    @JsonProperty("columns13") private final JsonNode columns13;
+    @JsonProperty("columns13") private final String columns13;
     /** 列14；外部字段columns14。 */
-    @JsonProperty("columns14") private final JsonNode columns14;
+    @JsonProperty("columns14") private final String columns14;
     /** 列15；外部字段columns15。 */
-    @JsonProperty("columns15") private final JsonNode columns15;
+    @JsonProperty("columns15") private final String columns15;
     /** 列16；外部字段columns16。 */
-    @JsonProperty("columns16") private final JsonNode columns16;
+    @JsonProperty("columns16") private final String columns16;
     /** 列17；外部字段columns17。 */
-    @JsonProperty("columns17") private final JsonNode columns17;
+    @JsonProperty("columns17") private final String columns17;
     /** 列18；外部字段columns18。 */
-    @JsonProperty("columns18") private final JsonNode columns18;
+    @JsonProperty("columns18") private final String columns18;
     /** 列19；外部字段columns19。 */
-    @JsonProperty("columns19") private final JsonNode columns19;
+    @JsonProperty("columns19") private final String columns19;
     /** 列20；外部字段columns20。 */
-    @JsonProperty("columns20") private final JsonNode columns20;
+    @JsonProperty("columns20") private final String columns20;
     /** 列21；外部字段columns21。 */
-    @JsonProperty("columns21") private final JsonNode columns21;
+    @JsonProperty("columns21") private final String columns21;
     /** 列22；外部字段columns22。 */
-    @JsonProperty("columns22") private final JsonNode columns22;
+    @JsonProperty("columns22") private final String columns22;
     /** 列23；外部字段columns23。 */
-    @JsonProperty("columns23") private final JsonNode columns23;
+    @JsonProperty("columns23") private final String columns23;
     /** 列24；外部字段columns24。 */
-    @JsonProperty("columns24") private final JsonNode columns24;
+    @JsonProperty("columns24") private final String columns24;
     /** 列25；外部字段columns25。 */
-    @JsonProperty("columns25") private final JsonNode columns25;
+    @JsonProperty("columns25") private final String columns25;
     /** 列26；外部字段columns26。 */
-    @JsonProperty("columns26") private final JsonNode columns26;
+    @JsonProperty("columns26") private final String columns26;
     /** 列27；外部字段columns27。 */
-    @JsonProperty("columns27") private final JsonNode columns27;
+    @JsonProperty("columns27") private final String columns27;
     /** 列28；外部字段columns28。 */
-    @JsonProperty("columns28") private final JsonNode columns28;
+    @JsonProperty("columns28") private final String columns28;
     /** 列29；外部字段columns29。 */
-    @JsonProperty("columns29") private final JsonNode columns29;
+    @JsonProperty("columns29") private final String columns29;
     /** 列30；外部字段columns30。 */
-    @JsonProperty("columns30") private final JsonNode columns30;
+    @JsonProperty("columns30") private final String columns30;
     /** 列31；外部字段columns31。 */
-    @JsonProperty("columns31") private final JsonNode columns31;
+    @JsonProperty("columns31") private final String columns31;
     /** 列32；外部字段columns32。 */
-    @JsonProperty("columns32") private final JsonNode columns32;
+    @JsonProperty("columns32") private final String columns32;
     /** 列33；外部字段columns33。 */
-    @JsonProperty("columns33") private final JsonNode columns33;
+    @JsonProperty("columns33") private final String columns33;
     /** 列34；外部字段columns34。 */
-    @JsonProperty("columns34") private final JsonNode columns34;
+    @JsonProperty("columns34") private final String columns34;
     /** 列35；外部字段columns35。 */
-    @JsonProperty("columns35") private final JsonNode columns35;
+    @JsonProperty("columns35") private final String columns35;
     /** 列36；外部字段columns36。 */
-    @JsonProperty("columns36") private final JsonNode columns36;
+    @JsonProperty("columns36") private final String columns36;
     /** 列37；外部字段columns37。 */
-    @JsonProperty("columns37") private final JsonNode columns37;
+    @JsonProperty("columns37") private final String columns37;
     /** 列38；外部字段columns38。 */
-    @JsonProperty("columns38") private final JsonNode columns38;
+    @JsonProperty("columns38") private final String columns38;
     /** 列39；外部字段columns39。 */
-    @JsonProperty("columns39") private final JsonNode columns39;
+    @JsonProperty("columns39") private final String columns39;
     /** 列40；外部字段columns40。 */
-    @JsonProperty("columns40") private final JsonNode columns40;
+    @JsonProperty("columns40") private final String columns40;
     /** 列41；外部字段columns41。 */
-    @JsonProperty("columns41") private final JsonNode columns41;
+    @JsonProperty("columns41") private final String columns41;
     /** 列42；外部字段columns42。 */
-    @JsonProperty("columns42") private final JsonNode columns42;
+    @JsonProperty("columns42") private final String columns42;
     /** 列43；外部字段columns43。 */
-    @JsonProperty("columns43") private final JsonNode columns43;
+    @JsonProperty("columns43") private final String columns43;
     /** 列44；外部字段columns44。 */
-    @JsonProperty("columns44") private final JsonNode columns44;
+    @JsonProperty("columns44") private final String columns44;
     /** 列45；外部字段columns45。 */
-    @JsonProperty("columns45") private final JsonNode columns45;
+    @JsonProperty("columns45") private final String columns45;
     /** 列46；外部字段columns46。 */
-    @JsonProperty("columns46") private final JsonNode columns46;
+    @JsonProperty("columns46") private final String columns46;
     /** 列47；外部字段columns47。 */
-    @JsonProperty("columns47") private final JsonNode columns47;
+    @JsonProperty("columns47") private final String columns47;
     /** 列48；外部字段columns48。 */
-    @JsonProperty("columns48") private final JsonNode columns48;
+    @JsonProperty("columns48") private final String columns48;
     /** 列49；外部字段columns49。 */
-    @JsonProperty("columns49") private final JsonNode columns49;
+    @JsonProperty("columns49") private final String columns49;
     /** 列50；外部字段columns50。 */
-    @JsonProperty("columns50") private final JsonNode columns50;
+    @JsonProperty("columns50") private final String columns50;
     /** 列51；外部字段columns51。 */
-    @JsonProperty("columns51") private final JsonNode columns51;
+    @JsonProperty("columns51") private final String columns51;
     /** 列52；外部字段columns52。 */
-    @JsonProperty("columns52") private final JsonNode columns52;
+    @JsonProperty("columns52") private final String columns52;
     /** 列53；外部字段columns53。 */
-    @JsonProperty("columns53") private final JsonNode columns53;
+    @JsonProperty("columns53") private final String columns53;
     /** 列54；外部字段columns54。 */
-    @JsonProperty("columns54") private final JsonNode columns54;
+    @JsonProperty("columns54") private final String columns54;
     /** 列55；外部字段columns55。 */
-    @JsonProperty("columns55") private final JsonNode columns55;
+    @JsonProperty("columns55") private final String columns55;
     /** 列56；外部字段columns56。 */
-    @JsonProperty("columns56") private final JsonNode columns56;
+    @JsonProperty("columns56") private final String columns56;
     /** 列57；外部字段columns57。 */
-    @JsonProperty("columns57") private final JsonNode columns57;
+    @JsonProperty("columns57") private final String columns57;
     /** 列58；外部字段columns58。 */
-    @JsonProperty("columns58") private final JsonNode columns58;
+    @JsonProperty("columns58") private final String columns58;
     /** 列59；外部字段columns59。 */
-    @JsonProperty("columns59") private final JsonNode columns59;
+    @JsonProperty("columns59") private final String columns59;
     /** 列60；外部字段columns60。 */
-    @JsonProperty("columns60") private final JsonNode columns60;
+    @JsonProperty("columns60") private final String columns60;
     /** 列61；外部字段columns61。 */
-    @JsonProperty("columns61") private final JsonNode columns61;
+    @JsonProperty("columns61") private final String columns61;
     /** 列62；外部字段columns62。 */
-    @JsonProperty("columns62") private final JsonNode columns62;
+    @JsonProperty("columns62") private final String columns62;
     /** 列63；外部字段columns63。 */
-    @JsonProperty("columns63") private final JsonNode columns63;
+    @JsonProperty("columns63") private final String columns63;
     /** 列64；外部字段columns64。 */
-    @JsonProperty("columns64") private final JsonNode columns64;
+    @JsonProperty("columns64") private final String columns64;
     /** 列65；外部字段columns65。 */
-    @JsonProperty("columns65") private final JsonNode columns65;
+    @JsonProperty("columns65") private final String columns65;
     /** 列66；外部字段columns66。 */
-    @JsonProperty("columns66") private final JsonNode columns66;
+    @JsonProperty("columns66") private final String columns66;
     /** 列67；外部字段columns67。 */
-    @JsonProperty("columns67") private final JsonNode columns67;
+    @JsonProperty("columns67") private final String columns67;
     /** 列68；外部字段columns68。 */
-    @JsonProperty("columns68") private final JsonNode columns68;
+    @JsonProperty("columns68") private final String columns68;
     /** 列69；外部字段columns69。 */
-    @JsonProperty("columns69") private final JsonNode columns69;
+    @JsonProperty("columns69") private final String columns69;
     /** 列70；外部字段columns70。 */
-    @JsonProperty("columns70") private final JsonNode columns70;
+    @JsonProperty("columns70") private final String columns70;
     /** 列71；外部字段columns71。 */
-    @JsonProperty("columns71") private final JsonNode columns71;
+    @JsonProperty("columns71") private final String columns71;
     /** 列72；外部字段columns72。 */
-    @JsonProperty("columns72") private final JsonNode columns72;
+    @JsonProperty("columns72") private final String columns72;
     /** 列73；外部字段columns73。 */
-    @JsonProperty("columns73") private final JsonNode columns73;
+    @JsonProperty("columns73") private final String columns73;
     /** 列74；外部字段columns74。 */
-    @JsonProperty("columns74") private final JsonNode columns74;
+    @JsonProperty("columns74") private final String columns74;
     /** 列75；外部字段columns75。 */
-    @JsonProperty("columns75") private final JsonNode columns75;
+    @JsonProperty("columns75") private final String columns75;
     /** 列76；外部字段columns76。 */
-    @JsonProperty("columns76") private final JsonNode columns76;
+    @JsonProperty("columns76") private final String columns76;
     /** 列77；外部字段columns77。 */
-    @JsonProperty("columns77") private final JsonNode columns77;
+    @JsonProperty("columns77") private final String columns77;
     /** 列78；外部字段columns78。 */
-    @JsonProperty("columns78") private final JsonNode columns78;
+    @JsonProperty("columns78") private final String columns78;
     /** 列79；外部字段columns79。 */
-    @JsonProperty("columns79") private final JsonNode columns79;
+    @JsonProperty("columns79") private final String columns79;
     /** 列80；外部字段columns80。 */
-    @JsonProperty("columns80") private final JsonNode columns80;
+    @JsonProperty("columns80") private final String columns80;
     /** 列81；外部字段columns81。 */
-    @JsonProperty("columns81") private final JsonNode columns81;
+    @JsonProperty("columns81") private final String columns81;
     /** 列82；外部字段columns82。 */
-    @JsonProperty("columns82") private final JsonNode columns82;
+    @JsonProperty("columns82") private final String columns82;
     /** 列83；外部字段columns83。 */
-    @JsonProperty("columns83") private final JsonNode columns83;
+    @JsonProperty("columns83") private final String columns83;
     /** 列84；外部字段columns84。 */
-    @JsonProperty("columns84") private final JsonNode columns84;
+    @JsonProperty("columns84") private final String columns84;
     /** 列85；外部字段columns85。 */
-    @JsonProperty("columns85") private final JsonNode columns85;
+    @JsonProperty("columns85") private final String columns85;
     /** 列86；外部字段columns86。 */
-    @JsonProperty("columns86") private final JsonNode columns86;
+    @JsonProperty("columns86") private final String columns86;
     /** 列87；外部字段columns87。 */
-    @JsonProperty("columns87") private final JsonNode columns87;
+    @JsonProperty("columns87") private final String columns87;
     /** 列88；外部字段columns88。 */
-    @JsonProperty("columns88") private final JsonNode columns88;
+    @JsonProperty("columns88") private final String columns88;
     /** 列89；外部字段columns89。 */
-    @JsonProperty("columns89") private final JsonNode columns89;
+    @JsonProperty("columns89") private final String columns89;
     /** 列90；外部字段columns90。 */
-    @JsonProperty("columns90") private final JsonNode columns90;
+    @JsonProperty("columns90") private final String columns90;
     /** 列91；外部字段columns91。 */
-    @JsonProperty("columns91") private final JsonNode columns91;
+    @JsonProperty("columns91") private final String columns91;
     /** 列92；外部字段columns92。 */
-    @JsonProperty("columns92") private final JsonNode columns92;
+    @JsonProperty("columns92") private final String columns92;
     /** 列93；外部字段columns93。 */
-    @JsonProperty("columns93") private final JsonNode columns93;
+    @JsonProperty("columns93") private final String columns93;
     /** 列94；外部字段columns94。 */
-    @JsonProperty("columns94") private final JsonNode columns94;
+    @JsonProperty("columns94") private final String columns94;
     /** 列95；外部字段columns95。 */
-    @JsonProperty("columns95") private final JsonNode columns95;
+    @JsonProperty("columns95") private final String columns95;
     /** 列96；外部字段columns96。 */
-    @JsonProperty("columns96") private final JsonNode columns96;
+    @JsonProperty("columns96") private final String columns96;
     /** 列97；外部字段columns97。 */
-    @JsonProperty("columns97") private final JsonNode columns97;
+    @JsonProperty("columns97") private final String columns97;
     /** 列98；外部字段columns98。 */
-    @JsonProperty("columns98") private final JsonNode columns98;
+    @JsonProperty("columns98") private final String columns98;
     /** 列99；外部字段columns99。 */
-    @JsonProperty("columns99") private final JsonNode columns99;
+    @JsonProperty("columns99") private final String columns99;
     /** 列100；外部字段columns100。 */
-    @JsonProperty("columns100") private final JsonNode columns100;
+    @JsonProperty("columns100") private final String columns100;
     /** 列101；外部字段columns101。 */
-    @JsonProperty("columns101") private final JsonNode columns101;
+    @JsonProperty("columns101") private final String columns101;
     /** 列102；外部字段columns102。 */
-    @JsonProperty("columns102") private final JsonNode columns102;
+    @JsonProperty("columns102") private final String columns102;
     /** 列103；外部字段columns103。 */
-    @JsonProperty("columns103") private final JsonNode columns103;
+    @JsonProperty("columns103") private final String columns103;
     /** 列104；外部字段columns104。 */
-    @JsonProperty("columns104") private final JsonNode columns104;
+    @JsonProperty("columns104") private final String columns104;
     /** 列105；外部字段columns105。 */
-    @JsonProperty("columns105") private final JsonNode columns105;
+    @JsonProperty("columns105") private final String columns105;
     /** 列106；外部字段columns106。 */
-    @JsonProperty("columns106") private final JsonNode columns106;
+    @JsonProperty("columns106") private final String columns106;
     /** 列107；外部字段columns107。 */
-    @JsonProperty("columns107") private final JsonNode columns107;
+    @JsonProperty("columns107") private final String columns107;
     /** 列108；外部字段columns108。 */
-    @JsonProperty("columns108") private final JsonNode columns108;
+    @JsonProperty("columns108") private final String columns108;
     /** 列109；外部字段columns109。 */
-    @JsonProperty("columns109") private final JsonNode columns109;
+    @JsonProperty("columns109") private final String columns109;
     /** 列110；外部字段columns110。 */
-    @JsonProperty("columns110") private final JsonNode columns110;
+    @JsonProperty("columns110") private final String columns110;
     /** 列111；外部字段columns111。 */
-    @JsonProperty("columns111") private final JsonNode columns111;
+    @JsonProperty("columns111") private final String columns111;
     /** 列112；外部字段columns112。 */
-    @JsonProperty("columns112") private final JsonNode columns112;
+    @JsonProperty("columns112") private final String columns112;
     /** 列113；外部字段columns113。 */
-    @JsonProperty("columns113") private final JsonNode columns113;
+    @JsonProperty("columns113") private final String columns113;
     /** 列114；外部字段columns114。 */
-    @JsonProperty("columns114") private final JsonNode columns114;
+    @JsonProperty("columns114") private final String columns114;
     /** 列115；外部字段columns115。 */
-    @JsonProperty("columns115") private final JsonNode columns115;
+    @JsonProperty("columns115") private final String columns115;
     /** 列116；外部字段columns116。 */
-    @JsonProperty("columns116") private final JsonNode columns116;
+    @JsonProperty("columns116") private final String columns116;
     /** 列117；外部字段columns117。 */
-    @JsonProperty("columns117") private final JsonNode columns117;
+    @JsonProperty("columns117") private final String columns117;
     /** 列118；外部字段columns118。 */
-    @JsonProperty("columns118") private final JsonNode columns118;
+    @JsonProperty("columns118") private final String columns118;
     /** 列119；外部字段columns119。 */
-    @JsonProperty("columns119") private final JsonNode columns119;
+    @JsonProperty("columns119") private final String columns119;
     /** 列120；外部字段columns120。 */
-    @JsonProperty("columns120") private final JsonNode columns120;
+    @JsonProperty("columns120") private final String columns120;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 预测子单身信息；外部字段forecast_value_details。 */
     @JsonProperty("forecast_value_details") private final List<ForecastReadResponseDataForecastDVForecastSd> forecastValueDetails;
 
     private ForecastReadResponseDataForecastDV(JsonNode node) {
         super(node);
-        seq = value("seq");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        featureNoSpec = value("feature_no_spec");
-        graphNo = value("graph_no");
-        isIndependentDemand = value("is_independent_demand");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        columns01 = value("columns01");
-        columns02 = value("columns02");
-        columns03 = value("columns03");
-        columns04 = value("columns04");
-        columns05 = value("columns05");
-        columns06 = value("columns06");
-        columns07 = value("columns07");
-        columns08 = value("columns08");
-        columns09 = value("columns09");
-        columns10 = value("columns10");
-        columns11 = value("columns11");
-        columns12 = value("columns12");
-        columns13 = value("columns13");
-        columns14 = value("columns14");
-        columns15 = value("columns15");
-        columns16 = value("columns16");
-        columns17 = value("columns17");
-        columns18 = value("columns18");
-        columns19 = value("columns19");
-        columns20 = value("columns20");
-        columns21 = value("columns21");
-        columns22 = value("columns22");
-        columns23 = value("columns23");
-        columns24 = value("columns24");
-        columns25 = value("columns25");
-        columns26 = value("columns26");
-        columns27 = value("columns27");
-        columns28 = value("columns28");
-        columns29 = value("columns29");
-        columns30 = value("columns30");
-        columns31 = value("columns31");
-        columns32 = value("columns32");
-        columns33 = value("columns33");
-        columns34 = value("columns34");
-        columns35 = value("columns35");
-        columns36 = value("columns36");
-        columns37 = value("columns37");
-        columns38 = value("columns38");
-        columns39 = value("columns39");
-        columns40 = value("columns40");
-        columns41 = value("columns41");
-        columns42 = value("columns42");
-        columns43 = value("columns43");
-        columns44 = value("columns44");
-        columns45 = value("columns45");
-        columns46 = value("columns46");
-        columns47 = value("columns47");
-        columns48 = value("columns48");
-        columns49 = value("columns49");
-        columns50 = value("columns50");
-        columns51 = value("columns51");
-        columns52 = value("columns52");
-        columns53 = value("columns53");
-        columns54 = value("columns54");
-        columns55 = value("columns55");
-        columns56 = value("columns56");
-        columns57 = value("columns57");
-        columns58 = value("columns58");
-        columns59 = value("columns59");
-        columns60 = value("columns60");
-        columns61 = value("columns61");
-        columns62 = value("columns62");
-        columns63 = value("columns63");
-        columns64 = value("columns64");
-        columns65 = value("columns65");
-        columns66 = value("columns66");
-        columns67 = value("columns67");
-        columns68 = value("columns68");
-        columns69 = value("columns69");
-        columns70 = value("columns70");
-        columns71 = value("columns71");
-        columns72 = value("columns72");
-        columns73 = value("columns73");
-        columns74 = value("columns74");
-        columns75 = value("columns75");
-        columns76 = value("columns76");
-        columns77 = value("columns77");
-        columns78 = value("columns78");
-        columns79 = value("columns79");
-        columns80 = value("columns80");
-        columns81 = value("columns81");
-        columns82 = value("columns82");
-        columns83 = value("columns83");
-        columns84 = value("columns84");
-        columns85 = value("columns85");
-        columns86 = value("columns86");
-        columns87 = value("columns87");
-        columns88 = value("columns88");
-        columns89 = value("columns89");
-        columns90 = value("columns90");
-        columns91 = value("columns91");
-        columns92 = value("columns92");
-        columns93 = value("columns93");
-        columns94 = value("columns94");
-        columns95 = value("columns95");
-        columns96 = value("columns96");
-        columns97 = value("columns97");
-        columns98 = value("columns98");
-        columns99 = value("columns99");
-        columns100 = value("columns100");
-        columns101 = value("columns101");
-        columns102 = value("columns102");
-        columns103 = value("columns103");
-        columns104 = value("columns104");
-        columns105 = value("columns105");
-        columns106 = value("columns106");
-        columns107 = value("columns107");
-        columns108 = value("columns108");
-        columns109 = value("columns109");
-        columns110 = value("columns110");
-        columns111 = value("columns111");
-        columns112 = value("columns112");
-        columns113 = value("columns113");
-        columns114 = value("columns114");
-        columns115 = value("columns115");
-        columns116 = value("columns116");
-        columns117 = value("columns117");
-        columns118 = value("columns118");
-        columns119 = value("columns119");
-        columns120 = value("columns120");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        seq = text("seq");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        featureNoSpec = text("feature_no_spec");
+        graphNo = text("graph_no");
+        isIndependentDemand = text("is_independent_demand");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
+        columns01 = text("columns01");
+        columns02 = text("columns02");
+        columns03 = text("columns03");
+        columns04 = text("columns04");
+        columns05 = text("columns05");
+        columns06 = text("columns06");
+        columns07 = text("columns07");
+        columns08 = text("columns08");
+        columns09 = text("columns09");
+        columns10 = text("columns10");
+        columns11 = text("columns11");
+        columns12 = text("columns12");
+        columns13 = text("columns13");
+        columns14 = text("columns14");
+        columns15 = text("columns15");
+        columns16 = text("columns16");
+        columns17 = text("columns17");
+        columns18 = text("columns18");
+        columns19 = text("columns19");
+        columns20 = text("columns20");
+        columns21 = text("columns21");
+        columns22 = text("columns22");
+        columns23 = text("columns23");
+        columns24 = text("columns24");
+        columns25 = text("columns25");
+        columns26 = text("columns26");
+        columns27 = text("columns27");
+        columns28 = text("columns28");
+        columns29 = text("columns29");
+        columns30 = text("columns30");
+        columns31 = text("columns31");
+        columns32 = text("columns32");
+        columns33 = text("columns33");
+        columns34 = text("columns34");
+        columns35 = text("columns35");
+        columns36 = text("columns36");
+        columns37 = text("columns37");
+        columns38 = text("columns38");
+        columns39 = text("columns39");
+        columns40 = text("columns40");
+        columns41 = text("columns41");
+        columns42 = text("columns42");
+        columns43 = text("columns43");
+        columns44 = text("columns44");
+        columns45 = text("columns45");
+        columns46 = text("columns46");
+        columns47 = text("columns47");
+        columns48 = text("columns48");
+        columns49 = text("columns49");
+        columns50 = text("columns50");
+        columns51 = text("columns51");
+        columns52 = text("columns52");
+        columns53 = text("columns53");
+        columns54 = text("columns54");
+        columns55 = text("columns55");
+        columns56 = text("columns56");
+        columns57 = text("columns57");
+        columns58 = text("columns58");
+        columns59 = text("columns59");
+        columns60 = text("columns60");
+        columns61 = text("columns61");
+        columns62 = text("columns62");
+        columns63 = text("columns63");
+        columns64 = text("columns64");
+        columns65 = text("columns65");
+        columns66 = text("columns66");
+        columns67 = text("columns67");
+        columns68 = text("columns68");
+        columns69 = text("columns69");
+        columns70 = text("columns70");
+        columns71 = text("columns71");
+        columns72 = text("columns72");
+        columns73 = text("columns73");
+        columns74 = text("columns74");
+        columns75 = text("columns75");
+        columns76 = text("columns76");
+        columns77 = text("columns77");
+        columns78 = text("columns78");
+        columns79 = text("columns79");
+        columns80 = text("columns80");
+        columns81 = text("columns81");
+        columns82 = text("columns82");
+        columns83 = text("columns83");
+        columns84 = text("columns84");
+        columns85 = text("columns85");
+        columns86 = text("columns86");
+        columns87 = text("columns87");
+        columns88 = text("columns88");
+        columns89 = text("columns89");
+        columns90 = text("columns90");
+        columns91 = text("columns91");
+        columns92 = text("columns92");
+        columns93 = text("columns93");
+        columns94 = text("columns94");
+        columns95 = text("columns95");
+        columns96 = text("columns96");
+        columns97 = text("columns97");
+        columns98 = text("columns98");
+        columns99 = text("columns99");
+        columns100 = text("columns100");
+        columns101 = text("columns101");
+        columns102 = text("columns102");
+        columns103 = text("columns103");
+        columns104 = text("columns104");
+        columns105 = text("columns105");
+        columns106 = text("columns106");
+        columns107 = text("columns107");
+        columns108 = text("columns108");
+        columns109 = text("columns109");
+        columns110 = text("columns110");
+        columns111 = text("columns111");
+        columns112 = text("columns112");
+        columns113 = text("columns113");
+        columns114 = text("columns114");
+        columns115 = text("columns115");
+        columns116 = text("columns116");
+        columns117 = text("columns117");
+        columns118 = text("columns118");
+        columns119 = text("columns119");
+        columns120 = text("columns120");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         forecastValueDetails = records("forecast_value_details", ForecastReadResponseDataForecastDVForecastSd::from);
     }
 
@@ -455,436 +455,436 @@ public final class ForecastReadResponseDataForecastDV extends E10ObservedRecord 
     public static ForecastReadResponseDataForecastDV from(JsonNode node) { return new ForecastReadResponseDataForecastDV(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
+    public String getFeatureNoSpec() { return featureNoSpec; }
 
     /** 读取图号（graph_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGraphNo() { return graphNo.deepCopy(); }
+    public String getGraphNo() { return graphNo; }
 
     /** 读取独立需求（is_independent_demand）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsIndependentDemand() { return isIndependentDemand.deepCopy(); }
+    public String getIsIndependentDemand() { return isIndependentDemand; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取列1（columns01）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns01() { return columns01.deepCopy(); }
+    public String getColumns01() { return columns01; }
 
     /** 读取列2（columns02）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns02() { return columns02.deepCopy(); }
+    public String getColumns02() { return columns02; }
 
     /** 读取列3（columns03）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns03() { return columns03.deepCopy(); }
+    public String getColumns03() { return columns03; }
 
     /** 读取列4（columns04）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns04() { return columns04.deepCopy(); }
+    public String getColumns04() { return columns04; }
 
     /** 读取列5（columns05）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns05() { return columns05.deepCopy(); }
+    public String getColumns05() { return columns05; }
 
     /** 读取列6（columns06）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns06() { return columns06.deepCopy(); }
+    public String getColumns06() { return columns06; }
 
     /** 读取列7（columns07）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns07() { return columns07.deepCopy(); }
+    public String getColumns07() { return columns07; }
 
     /** 读取列8（columns08）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns08() { return columns08.deepCopy(); }
+    public String getColumns08() { return columns08; }
 
     /** 读取列9（columns09）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns09() { return columns09.deepCopy(); }
+    public String getColumns09() { return columns09; }
 
     /** 读取列10（columns10）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns10() { return columns10.deepCopy(); }
+    public String getColumns10() { return columns10; }
 
     /** 读取列11（columns11）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns11() { return columns11.deepCopy(); }
+    public String getColumns11() { return columns11; }
 
     /** 读取列12（columns12）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns12() { return columns12.deepCopy(); }
+    public String getColumns12() { return columns12; }
 
     /** 读取列13（columns13）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns13() { return columns13.deepCopy(); }
+    public String getColumns13() { return columns13; }
 
     /** 读取列14（columns14）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns14() { return columns14.deepCopy(); }
+    public String getColumns14() { return columns14; }
 
     /** 读取列15（columns15）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns15() { return columns15.deepCopy(); }
+    public String getColumns15() { return columns15; }
 
     /** 读取列16（columns16）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns16() { return columns16.deepCopy(); }
+    public String getColumns16() { return columns16; }
 
     /** 读取列17（columns17）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns17() { return columns17.deepCopy(); }
+    public String getColumns17() { return columns17; }
 
     /** 读取列18（columns18）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns18() { return columns18.deepCopy(); }
+    public String getColumns18() { return columns18; }
 
     /** 读取列19（columns19）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns19() { return columns19.deepCopy(); }
+    public String getColumns19() { return columns19; }
 
     /** 读取列20（columns20）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns20() { return columns20.deepCopy(); }
+    public String getColumns20() { return columns20; }
 
     /** 读取列21（columns21）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns21() { return columns21.deepCopy(); }
+    public String getColumns21() { return columns21; }
 
     /** 读取列22（columns22）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns22() { return columns22.deepCopy(); }
+    public String getColumns22() { return columns22; }
 
     /** 读取列23（columns23）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns23() { return columns23.deepCopy(); }
+    public String getColumns23() { return columns23; }
 
     /** 读取列24（columns24）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns24() { return columns24.deepCopy(); }
+    public String getColumns24() { return columns24; }
 
     /** 读取列25（columns25）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns25() { return columns25.deepCopy(); }
+    public String getColumns25() { return columns25; }
 
     /** 读取列26（columns26）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns26() { return columns26.deepCopy(); }
+    public String getColumns26() { return columns26; }
 
     /** 读取列27（columns27）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns27() { return columns27.deepCopy(); }
+    public String getColumns27() { return columns27; }
 
     /** 读取列28（columns28）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns28() { return columns28.deepCopy(); }
+    public String getColumns28() { return columns28; }
 
     /** 读取列29（columns29）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns29() { return columns29.deepCopy(); }
+    public String getColumns29() { return columns29; }
 
     /** 读取列30（columns30）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns30() { return columns30.deepCopy(); }
+    public String getColumns30() { return columns30; }
 
     /** 读取列31（columns31）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns31() { return columns31.deepCopy(); }
+    public String getColumns31() { return columns31; }
 
     /** 读取列32（columns32）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns32() { return columns32.deepCopy(); }
+    public String getColumns32() { return columns32; }
 
     /** 读取列33（columns33）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns33() { return columns33.deepCopy(); }
+    public String getColumns33() { return columns33; }
 
     /** 读取列34（columns34）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns34() { return columns34.deepCopy(); }
+    public String getColumns34() { return columns34; }
 
     /** 读取列35（columns35）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns35() { return columns35.deepCopy(); }
+    public String getColumns35() { return columns35; }
 
     /** 读取列36（columns36）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns36() { return columns36.deepCopy(); }
+    public String getColumns36() { return columns36; }
 
     /** 读取列37（columns37）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns37() { return columns37.deepCopy(); }
+    public String getColumns37() { return columns37; }
 
     /** 读取列38（columns38）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns38() { return columns38.deepCopy(); }
+    public String getColumns38() { return columns38; }
 
     /** 读取列39（columns39）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns39() { return columns39.deepCopy(); }
+    public String getColumns39() { return columns39; }
 
     /** 读取列40（columns40）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns40() { return columns40.deepCopy(); }
+    public String getColumns40() { return columns40; }
 
     /** 读取列41（columns41）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns41() { return columns41.deepCopy(); }
+    public String getColumns41() { return columns41; }
 
     /** 读取列42（columns42）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns42() { return columns42.deepCopy(); }
+    public String getColumns42() { return columns42; }
 
     /** 读取列43（columns43）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns43() { return columns43.deepCopy(); }
+    public String getColumns43() { return columns43; }
 
     /** 读取列44（columns44）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns44() { return columns44.deepCopy(); }
+    public String getColumns44() { return columns44; }
 
     /** 读取列45（columns45）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns45() { return columns45.deepCopy(); }
+    public String getColumns45() { return columns45; }
 
     /** 读取列46（columns46）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns46() { return columns46.deepCopy(); }
+    public String getColumns46() { return columns46; }
 
     /** 读取列47（columns47）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns47() { return columns47.deepCopy(); }
+    public String getColumns47() { return columns47; }
 
     /** 读取列48（columns48）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns48() { return columns48.deepCopy(); }
+    public String getColumns48() { return columns48; }
 
     /** 读取列49（columns49）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns49() { return columns49.deepCopy(); }
+    public String getColumns49() { return columns49; }
 
     /** 读取列50（columns50）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns50() { return columns50.deepCopy(); }
+    public String getColumns50() { return columns50; }
 
     /** 读取列51（columns51）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns51() { return columns51.deepCopy(); }
+    public String getColumns51() { return columns51; }
 
     /** 读取列52（columns52）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns52() { return columns52.deepCopy(); }
+    public String getColumns52() { return columns52; }
 
     /** 读取列53（columns53）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns53() { return columns53.deepCopy(); }
+    public String getColumns53() { return columns53; }
 
     /** 读取列54（columns54）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns54() { return columns54.deepCopy(); }
+    public String getColumns54() { return columns54; }
 
     /** 读取列55（columns55）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns55() { return columns55.deepCopy(); }
+    public String getColumns55() { return columns55; }
 
     /** 读取列56（columns56）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns56() { return columns56.deepCopy(); }
+    public String getColumns56() { return columns56; }
 
     /** 读取列57（columns57）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns57() { return columns57.deepCopy(); }
+    public String getColumns57() { return columns57; }
 
     /** 读取列58（columns58）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns58() { return columns58.deepCopy(); }
+    public String getColumns58() { return columns58; }
 
     /** 读取列59（columns59）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns59() { return columns59.deepCopy(); }
+    public String getColumns59() { return columns59; }
 
     /** 读取列60（columns60）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns60() { return columns60.deepCopy(); }
+    public String getColumns60() { return columns60; }
 
     /** 读取列61（columns61）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns61() { return columns61.deepCopy(); }
+    public String getColumns61() { return columns61; }
 
     /** 读取列62（columns62）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns62() { return columns62.deepCopy(); }
+    public String getColumns62() { return columns62; }
 
     /** 读取列63（columns63）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns63() { return columns63.deepCopy(); }
+    public String getColumns63() { return columns63; }
 
     /** 读取列64（columns64）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns64() { return columns64.deepCopy(); }
+    public String getColumns64() { return columns64; }
 
     /** 读取列65（columns65）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns65() { return columns65.deepCopy(); }
+    public String getColumns65() { return columns65; }
 
     /** 读取列66（columns66）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns66() { return columns66.deepCopy(); }
+    public String getColumns66() { return columns66; }
 
     /** 读取列67（columns67）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns67() { return columns67.deepCopy(); }
+    public String getColumns67() { return columns67; }
 
     /** 读取列68（columns68）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns68() { return columns68.deepCopy(); }
+    public String getColumns68() { return columns68; }
 
     /** 读取列69（columns69）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns69() { return columns69.deepCopy(); }
+    public String getColumns69() { return columns69; }
 
     /** 读取列70（columns70）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns70() { return columns70.deepCopy(); }
+    public String getColumns70() { return columns70; }
 
     /** 读取列71（columns71）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns71() { return columns71.deepCopy(); }
+    public String getColumns71() { return columns71; }
 
     /** 读取列72（columns72）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns72() { return columns72.deepCopy(); }
+    public String getColumns72() { return columns72; }
 
     /** 读取列73（columns73）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns73() { return columns73.deepCopy(); }
+    public String getColumns73() { return columns73; }
 
     /** 读取列74（columns74）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns74() { return columns74.deepCopy(); }
+    public String getColumns74() { return columns74; }
 
     /** 读取列75（columns75）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns75() { return columns75.deepCopy(); }
+    public String getColumns75() { return columns75; }
 
     /** 读取列76（columns76）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns76() { return columns76.deepCopy(); }
+    public String getColumns76() { return columns76; }
 
     /** 读取列77（columns77）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns77() { return columns77.deepCopy(); }
+    public String getColumns77() { return columns77; }
 
     /** 读取列78（columns78）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns78() { return columns78.deepCopy(); }
+    public String getColumns78() { return columns78; }
 
     /** 读取列79（columns79）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns79() { return columns79.deepCopy(); }
+    public String getColumns79() { return columns79; }
 
     /** 读取列80（columns80）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns80() { return columns80.deepCopy(); }
+    public String getColumns80() { return columns80; }
 
     /** 读取列81（columns81）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns81() { return columns81.deepCopy(); }
+    public String getColumns81() { return columns81; }
 
     /** 读取列82（columns82）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns82() { return columns82.deepCopy(); }
+    public String getColumns82() { return columns82; }
 
     /** 读取列83（columns83）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns83() { return columns83.deepCopy(); }
+    public String getColumns83() { return columns83; }
 
     /** 读取列84（columns84）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns84() { return columns84.deepCopy(); }
+    public String getColumns84() { return columns84; }
 
     /** 读取列85（columns85）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns85() { return columns85.deepCopy(); }
+    public String getColumns85() { return columns85; }
 
     /** 读取列86（columns86）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns86() { return columns86.deepCopy(); }
+    public String getColumns86() { return columns86; }
 
     /** 读取列87（columns87）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns87() { return columns87.deepCopy(); }
+    public String getColumns87() { return columns87; }
 
     /** 读取列88（columns88）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns88() { return columns88.deepCopy(); }
+    public String getColumns88() { return columns88; }
 
     /** 读取列89（columns89）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns89() { return columns89.deepCopy(); }
+    public String getColumns89() { return columns89; }
 
     /** 读取列90（columns90）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns90() { return columns90.deepCopy(); }
+    public String getColumns90() { return columns90; }
 
     /** 读取列91（columns91）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns91() { return columns91.deepCopy(); }
+    public String getColumns91() { return columns91; }
 
     /** 读取列92（columns92）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns92() { return columns92.deepCopy(); }
+    public String getColumns92() { return columns92; }
 
     /** 读取列93（columns93）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns93() { return columns93.deepCopy(); }
+    public String getColumns93() { return columns93; }
 
     /** 读取列94（columns94）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns94() { return columns94.deepCopy(); }
+    public String getColumns94() { return columns94; }
 
     /** 读取列95（columns95）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns95() { return columns95.deepCopy(); }
+    public String getColumns95() { return columns95; }
 
     /** 读取列96（columns96）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns96() { return columns96.deepCopy(); }
+    public String getColumns96() { return columns96; }
 
     /** 读取列97（columns97）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns97() { return columns97.deepCopy(); }
+    public String getColumns97() { return columns97; }
 
     /** 读取列98（columns98）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns98() { return columns98.deepCopy(); }
+    public String getColumns98() { return columns98; }
 
     /** 读取列99（columns99）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns99() { return columns99.deepCopy(); }
+    public String getColumns99() { return columns99; }
 
     /** 读取列100（columns100）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns100() { return columns100.deepCopy(); }
+    public String getColumns100() { return columns100; }
 
     /** 读取列101（columns101）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns101() { return columns101.deepCopy(); }
+    public String getColumns101() { return columns101; }
 
     /** 读取列102（columns102）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns102() { return columns102.deepCopy(); }
+    public String getColumns102() { return columns102; }
 
     /** 读取列103（columns103）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns103() { return columns103.deepCopy(); }
+    public String getColumns103() { return columns103; }
 
     /** 读取列104（columns104）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns104() { return columns104.deepCopy(); }
+    public String getColumns104() { return columns104; }
 
     /** 读取列105（columns105）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns105() { return columns105.deepCopy(); }
+    public String getColumns105() { return columns105; }
 
     /** 读取列106（columns106）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns106() { return columns106.deepCopy(); }
+    public String getColumns106() { return columns106; }
 
     /** 读取列107（columns107）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns107() { return columns107.deepCopy(); }
+    public String getColumns107() { return columns107; }
 
     /** 读取列108（columns108）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns108() { return columns108.deepCopy(); }
+    public String getColumns108() { return columns108; }
 
     /** 读取列109（columns109）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns109() { return columns109.deepCopy(); }
+    public String getColumns109() { return columns109; }
 
     /** 读取列110（columns110）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns110() { return columns110.deepCopy(); }
+    public String getColumns110() { return columns110; }
 
     /** 读取列111（columns111）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns111() { return columns111.deepCopy(); }
+    public String getColumns111() { return columns111; }
 
     /** 读取列112（columns112）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns112() { return columns112.deepCopy(); }
+    public String getColumns112() { return columns112; }
 
     /** 读取列113（columns113）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns113() { return columns113.deepCopy(); }
+    public String getColumns113() { return columns113; }
 
     /** 读取列114（columns114）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns114() { return columns114.deepCopy(); }
+    public String getColumns114() { return columns114; }
 
     /** 读取列115（columns115）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns115() { return columns115.deepCopy(); }
+    public String getColumns115() { return columns115; }
 
     /** 读取列116（columns116）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns116() { return columns116.deepCopy(); }
+    public String getColumns116() { return columns116; }
 
     /** 读取列117（columns117）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns117() { return columns117.deepCopy(); }
+    public String getColumns117() { return columns117; }
 
     /** 读取列118（columns118）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns118() { return columns118.deepCopy(); }
+    public String getColumns118() { return columns118; }
 
     /** 读取列119（columns119）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns119() { return columns119.deepCopy(); }
+    public String getColumns119() { return columns119; }
 
     /** 读取列120（columns120）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumns120() { return columns120.deepCopy(); }
+    public String getColumns120() { return columns120; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取预测子单身信息（forecast_value_details）；缺失/null和未知字段可由getSource区分。 */
     public List<ForecastReadResponseDataForecastDVForecastSd> getForecastValueDetails() { return forecastValueDetails; }

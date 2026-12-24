@@ -13,93 +13,93 @@ public final class ApplySupplierFiReadResponseDataApplySupplierBank extends E10O
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 申请类型；外部字段application_type。 */
-    @JsonProperty("application_type") private final JsonNode applicationType;
+    @JsonProperty("application_type") private final String applicationType;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 账号；外部字段account_no。 */
-    @JsonProperty("account_no") private final JsonNode accountNo;
+    @JsonProperty("account_no") private final String accountNo;
     /** 户名；外部字段account_name。 */
-    @JsonProperty("account_name") private final JsonNode accountName;
+    @JsonProperty("account_name") private final String accountName;
     /** 主要；外部字段is_main。 */
     @JsonProperty("is_main") private final Boolean isMain;
     /** 汇款通知方式；外部字段remit_notice_mode。 */
     @JsonProperty("remit_notice_mode") private final BigInteger remitNoticeMode;
     /** 通知传真号；外部字段fax_no。 */
-    @JsonProperty("fax_no") private final JsonNode faxNo;
+    @JsonProperty("fax_no") private final String faxNo;
     /** 通知电子邮件；外部字段email。 */
-    @JsonProperty("email") private final JsonNode email;
+    @JsonProperty("email") private final String email;
     /** 通知识别类型；外部字段notice_identify_type。 */
     @JsonProperty("notice_identify_type") private final BigInteger noticeIdentifyType;
     /** 通知识别编号；外部字段notice_identify_no。 */
-    @JsonProperty("notice_identify_no") private final JsonNode noticeIdentifyNo;
+    @JsonProperty("notice_identify_no") private final String noticeIdentifyNo;
     /** 银行状态；外部字段bank_status。 */
-    @JsonProperty("bank_status") private final JsonNode bankStatus;
+    @JsonProperty("bank_status") private final String bankStatus;
     /** 金融机构编号；外部字段fin_institution_no。 */
-    @JsonProperty("fin_institution_no") private final JsonNode finInstitutionNo;
+    @JsonProperty("fin_institution_no") private final String finInstitutionNo;
     /** 金融机构全称；外部字段fin_institution_full_name。 */
-    @JsonProperty("fin_institution_full_name") private final JsonNode finInstitutionFullName;
+    @JsonProperty("fin_institution_full_name") private final String finInstitutionFullName;
     /** 金融机构简称；外部字段fin_institution_name。 */
-    @JsonProperty("fin_institution_name") private final JsonNode finInstitutionName;
+    @JsonProperty("fin_institution_name") private final String finInstitutionName;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private ApplySupplierFiReadResponseDataApplySupplierBank(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        applicationType = value("application_type");
-        remark = value("remark");
-        accountNo = value("account_no");
-        accountName = value("account_name");
+        applicationType = text("application_type");
+        remark = text("remark");
+        accountNo = text("account_no");
+        accountName = text("account_name");
         isMain = exchangeBool("is_main");
         remitNoticeMode = exchangeInteger("remit_notice_mode");
-        faxNo = value("fax_no");
-        email = value("email");
+        faxNo = text("fax_no");
+        email = text("email");
         noticeIdentifyType = exchangeInteger("notice_identify_type");
-        noticeIdentifyNo = value("notice_identify_no");
-        bankStatus = value("bank_status");
-        finInstitutionNo = value("fin_institution_no");
-        finInstitutionFullName = value("fin_institution_full_name");
-        finInstitutionName = value("fin_institution_name");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        noticeIdentifyNo = text("notice_identify_no");
+        bankStatus = text("bank_status");
+        finInstitutionNo = text("fin_institution_no");
+        finInstitutionFullName = text("fin_institution_full_name");
+        finInstitutionName = text("fin_institution_name");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -110,16 +110,16 @@ public final class ApplySupplierFiReadResponseDataApplySupplierBank extends E10O
     public BigInteger getSeq() { return seq; }
 
     /** 读取申请类型（application_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApplicationType() { return applicationType.deepCopy(); }
+    public String getApplicationType() { return applicationType; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取账号（account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountNo() { return accountNo.deepCopy(); }
+    public String getAccountNo() { return accountNo; }
 
     /** 读取户名（account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountName() { return accountName.deepCopy(); }
+    public String getAccountName() { return accountName; }
 
     /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsMain() { return isMain; }
@@ -128,69 +128,69 @@ public final class ApplySupplierFiReadResponseDataApplySupplierBank extends E10O
     public BigInteger getRemitNoticeMode() { return remitNoticeMode; }
 
     /** 读取通知传真号（fax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFaxNo() { return faxNo.deepCopy(); }
+    public String getFaxNo() { return faxNo; }
 
     /** 读取通知电子邮件（email）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEmail() { return email.deepCopy(); }
+    public String getEmail() { return email; }
 
     /** 读取通知识别类型（notice_identify_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getNoticeIdentifyType() { return noticeIdentifyType; }
 
     /** 读取通知识别编号（notice_identify_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoticeIdentifyNo() { return noticeIdentifyNo.deepCopy(); }
+    public String getNoticeIdentifyNo() { return noticeIdentifyNo; }
 
     /** 读取银行状态（bank_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankStatus() { return bankStatus.deepCopy(); }
+    public String getBankStatus() { return bankStatus; }
 
     /** 读取金融机构编号（fin_institution_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinInstitutionNo() { return finInstitutionNo.deepCopy(); }
+    public String getFinInstitutionNo() { return finInstitutionNo; }
 
     /** 读取金融机构全称（fin_institution_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinInstitutionFullName() { return finInstitutionFullName.deepCopy(); }
+    public String getFinInstitutionFullName() { return finInstitutionFullName; }
 
     /** 读取金融机构简称（fin_institution_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFinInstitutionName() { return finInstitutionName.deepCopy(); }
+    public String getFinInstitutionName() { return finInstitutionName; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

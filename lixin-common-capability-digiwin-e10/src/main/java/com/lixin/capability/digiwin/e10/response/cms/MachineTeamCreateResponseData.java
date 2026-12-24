@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MachineTeamCreateResponseData extends E10ObservedRecord {
     /** 机器组编号；外部字段machine_team_no。 */
-    @JsonProperty("machine_team_no") private final JsonNode machineTeamNo;
+    @JsonProperty("machine_team_no") private final String machineTeamNo;
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
 
     private MachineTeamCreateResponseData(JsonNode node) {
         super(node);
-        machineTeamNo = value("machine_team_no");
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
+        machineTeamNo = text("machine_team_no");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class MachineTeamCreateResponseData extends E10ObservedRecord {
     public static MachineTeamCreateResponseData from(JsonNode node) { return new MachineTeamCreateResponseData(node); }
 
     /** 读取机器组编号（machine_team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMachineTeamNo() { return machineTeamNo.deepCopy(); }
+    public String getMachineTeamNo() { return machineTeamNo; }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
 }

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_PRICE_TABLE Create_0001 request path=PRICE_TABLE_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,31 +9,31 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PriceTableCreateDetail {
     /** 失效日期；外部字段expiration_date。 */
-    @JsonProperty("expiration_date") private JsonNode expirationDate;
+    @JsonProperty("expiration_date") private String expirationDate;
     /** 读取失效日期（expiration_date）；null表示未提供。 */
-    public JsonNode getExpirationDate() { return expirationDate == null ? null : expirationDate.deepCopy(); }
+    public String getExpirationDate() { return expirationDate; }
     /** 设置失效日期（expiration_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setExpirationDate(JsonNode value) { expirationDate = value == null ? null : value.deepCopy(); }
+    public void setExpirationDate(String value) { expirationDate = value; }
 
     /** 下限价格；外部字段lower_price。 */
-    @JsonProperty("lower_price") private JsonNode lowerPrice;
+    @JsonProperty("lower_price") private String lowerPrice;
     /** 读取下限价格（lower_price）；null表示未提供。 */
-    public JsonNode getLowerPrice() { return lowerPrice == null ? null : lowerPrice.deepCopy(); }
+    public String getLowerPrice() { return lowerPrice; }
     /** 设置下限价格（lower_price）；不做未获证实的类型转换或默认值填充。 */
-    public void setLowerPrice(JsonNode value) { lowerPrice = value == null ? null : value.deepCopy(); }
+    public void setLowerPrice(String value) { lowerPrice = value; }
 
     /** 红线价格；外部字段red_price。 */
-    @JsonProperty("red_price") private JsonNode redPrice;
+    @JsonProperty("red_price") private String redPrice;
     /** 读取红线价格（red_price）；null表示未提供。 */
-    public JsonNode getRedPrice() { return redPrice == null ? null : redPrice.deepCopy(); }
+    public String getRedPrice() { return redPrice; }
     /** 设置红线价格（red_price）；不做未获证实的类型转换或默认值填充。 */
-    public void setRedPrice(JsonNode value) { redPrice = value == null ? null : value.deepCopy(); }
+    public void setRedPrice(String value) { redPrice = value; }
 
     /** 备注意见；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注意见（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注意见（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

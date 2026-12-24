@@ -7,92 +7,92 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_PARA_COMPANY Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_PARA_COMPANY Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 跨域调拨成本取价方法；外部字段cross_domain_transfer_cost_valuation_method。 */
-    @JsonProperty("cross_domain_transfer_cost_valuation_method") private final JsonNode crossDomainTransferCostValuationMethod;
+    @JsonProperty("cross_domain_transfer_cost_valuation_method") private final String crossDomainTransferCostValuationMethod;
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 标准成本群组名称；外部字段standard_cost_group_name。 */
-    @JsonProperty("standard_cost_group_name") private final JsonNode standardCostGroupName;
+    @JsonProperty("standard_cost_group_name") private final String standardCostGroupName;
     /** 标准成本群组编号；外部字段standard_cost_group_no。 */
-    @JsonProperty("standard_cost_group_no") private final JsonNode standardCostGroupNo;
+    @JsonProperty("standard_cost_group_no") private final String standardCostGroupNo;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 记账本位币编号；外部字段function_currency_no。 */
-    @JsonProperty("function_currency_no") private final JsonNode functionCurrencyNo;
+    @JsonProperty("function_currency_no") private final String functionCurrencyNo;
     /** 所属税区编号；外部字段belong_tax_area_no。 */
-    @JsonProperty("belong_tax_area_no") private final JsonNode belongTaxAreaNo;
+    @JsonProperty("belong_tax_area_no") private final String belongTaxAreaNo;
     /** 所属税区名称；外部字段belong_tax_area_name。 */
-    @JsonProperty("belong_tax_area_name") private final JsonNode belongTaxAreaName;
+    @JsonProperty("belong_tax_area_name") private final String belongTaxAreaName;
     /** 货币汇率表编号；外部字段currency_exchange_rate_no。 */
-    @JsonProperty("currency_exchange_rate_no") private final JsonNode currencyExchangeRateNo;
+    @JsonProperty("currency_exchange_rate_no") private final String currencyExchangeRateNo;
     /** 货币汇率表名称；外部字段currency_exchange_rate_name。 */
-    @JsonProperty("currency_exchange_rate_name") private final JsonNode currencyExchangeRateName;
+    @JsonProperty("currency_exchange_rate_name") private final String currencyExchangeRateName;
     /** 新会计年度自动继承上一年度使用的会计期间表；外部字段new_account_year_automatically_inherits_the_account_period_table_used_in_the_previous_year。 */
     @JsonProperty("new_account_year_automatically_inherits_the_account_period_table_used_in_the_previous_year") private final Boolean newAccountYearAutomaticallyInheritsTheAccountPeriodTableUsedInThePreviousYear;
     /** 同时连续开放会计期间数目(包括现行期间)；外部字段the_number_of_concurrently_open_account_periods_including_the_current_period。 */
     @JsonProperty("the_number_of_concurrently_open_account_periods_including_the_current_period") private final BigInteger theNumberOfConcurrentlyOpenAccountPeriodsIncludingTheCurrentPeriod;
     /** 现金流量表编号；外部字段cash_flow_statement_no。 */
-    @JsonProperty("cash_flow_statement_no") private final JsonNode cashFlowStatementNo;
+    @JsonProperty("cash_flow_statement_no") private final String cashFlowStatementNo;
     /** 现金流量表名称；外部字段cash_flow_statement_name。 */
-    @JsonProperty("cash_flow_statement_name") private final JsonNode cashFlowStatementName;
+    @JsonProperty("cash_flow_statement_name") private final String cashFlowStatementName;
     /** 启用备选现金流量；外部字段enable_alternative_cash_flow。 */
     @JsonProperty("enable_alternative_cash_flow") private final Boolean enableAlternativeCashFlow;
     /** 备选现金流量表编号；外部字段alternative_cash_flow_statement_no。 */
-    @JsonProperty("alternative_cash_flow_statement_no") private final JsonNode alternativeCashFlowStatementNo;
+    @JsonProperty("alternative_cash_flow_statement_no") private final String alternativeCashFlowStatementNo;
     /** 备选现金流量表名称；外部字段alternative_cash_flow_statement_name。 */
-    @JsonProperty("alternative_cash_flow_statement_name") private final JsonNode alternativeCashFlowStatementName;
+    @JsonProperty("alternative_cash_flow_statement_name") private final String alternativeCashFlowStatementName;
     /** 运营账簿—科目表编号；外部字段org_ledger_entry_chart_account_no。 */
-    @JsonProperty("org_ledger_entry_chart_account_no") private final JsonNode orgLedgerEntryChartAccountNo;
+    @JsonProperty("org_ledger_entry_chart_account_no") private final String orgLedgerEntryChartAccountNo;
     /** 运营账簿—科目表名称；外部字段org_ledger_entry_chart_account_name。 */
-    @JsonProperty("org_ledger_entry_chart_account_name") private final JsonNode orgLedgerEntryChartAccountName;
+    @JsonProperty("org_ledger_entry_chart_account_name") private final String orgLedgerEntryChartAccountName;
     /** 运营账簿—启用备选科目；外部字段org_ledger_entry_enable_alternative_account。 */
     @JsonProperty("org_ledger_entry_enable_alternative_account") private final Boolean orgLedgerEntryEnableAlternativeAccount;
     /** 运营账簿—备选科目表编号；外部字段org_ledger_entry_alternative_account_no。 */
-    @JsonProperty("org_ledger_entry_alternative_account_no") private final JsonNode orgLedgerEntryAlternativeAccountNo;
+    @JsonProperty("org_ledger_entry_alternative_account_no") private final String orgLedgerEntryAlternativeAccountNo;
     /** 运营账簿—备选科目表名称；外部字段org_ledger_entry_alternative_account_name。 */
-    @JsonProperty("org_ledger_entry_alternative_account_name") private final JsonNode orgLedgerEntryAlternativeAccountName;
+    @JsonProperty("org_ledger_entry_alternative_account_name") private final String orgLedgerEntryAlternativeAccountName;
     /** 启用管理账簿；外部字段enable_manage_ledger_entry。 */
     @JsonProperty("enable_manage_ledger_entry") private final Boolean enableManageLedgerEntry;
     /** 管理账簿—科目表编号；外部字段manage_ledger_entry_chart_account_no。 */
-    @JsonProperty("manage_ledger_entry_chart_account_no") private final JsonNode manageLedgerEntryChartAccountNo;
+    @JsonProperty("manage_ledger_entry_chart_account_no") private final String manageLedgerEntryChartAccountNo;
     /** 管理账簿—科目表名称；外部字段manage_ledger_entry_chart_account_name。 */
-    @JsonProperty("manage_ledger_entry_chart_account_name") private final JsonNode manageLedgerEntryChartAccountName;
+    @JsonProperty("manage_ledger_entry_chart_account_name") private final String manageLedgerEntryChartAccountName;
     /** 管理账簿—启用备选科目；外部字段manage_ledger_entry_enable_alternative_account。 */
     @JsonProperty("manage_ledger_entry_enable_alternative_account") private final Boolean manageLedgerEntryEnableAlternativeAccount;
     /** 管理账簿—备选科目表编号；外部字段manage_ledger_entry_alternative_account_no。 */
-    @JsonProperty("manage_ledger_entry_alternative_account_no") private final JsonNode manageLedgerEntryAlternativeAccountNo;
+    @JsonProperty("manage_ledger_entry_alternative_account_no") private final String manageLedgerEntryAlternativeAccountNo;
     /** 管理账簿—备选科目表名称；外部字段manage_ledger_entry_alternative_account_name。 */
-    @JsonProperty("manage_ledger_entry_alternative_account_name") private final JsonNode manageLedgerEntryAlternativeAccountName;
+    @JsonProperty("manage_ledger_entry_alternative_account_name") private final String manageLedgerEntryAlternativeAccountName;
     /** 销售业务默认汇率类型；外部字段sale_business_default_exchange_rate_type。 */
     @JsonProperty("sale_business_default_exchange_rate_type") private final BigInteger saleBusinessDefaultExchangeRateType;
     /** 采购业务默认汇率类型；外部字段purchase_business_default_exchange_rate_type。 */
@@ -100,25 +100,25 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 存货评估等级；外部字段inventory_assessment_grade。 */
     @JsonProperty("inventory_assessment_grade") private final BigInteger inventoryAssessmentGrade;
     /** 现行期间_年—运营账簿；外部字段current_period_year_operating_ledger。 */
-    @JsonProperty("current_period_year_operating_ledger") private final JsonNode currentPeriodYearOperatingLedger;
+    @JsonProperty("current_period_year_operating_ledger") private final String currentPeriodYearOperatingLedger;
     /** 现行期间_期号—运营账簿；外部字段current_period_period_no_operating_ledger。 */
-    @JsonProperty("current_period_period_no_operating_ledger") private final JsonNode currentPeriodPeriodNoOperatingLedger;
+    @JsonProperty("current_period_period_no_operating_ledger") private final String currentPeriodPeriodNoOperatingLedger;
     /** 现行期间_年—管理账簿；外部字段current_period_year_management_ledger。 */
-    @JsonProperty("current_period_year_management_ledger") private final JsonNode currentPeriodYearManagementLedger;
+    @JsonProperty("current_period_year_management_ledger") private final String currentPeriodYearManagementLedger;
     /** 现行期间_期号—管理账簿；外部字段current_period_period_no_management_ledger。 */
-    @JsonProperty("current_period_period_no_management_ledger") private final JsonNode currentPeriodPeriodNoManagementLedger;
+    @JsonProperty("current_period_period_no_management_ledger") private final String currentPeriodPeriodNoManagementLedger;
     /** 现行期间_年—应收；外部字段current_period_year_receivable。 */
-    @JsonProperty("current_period_year_receivable") private final JsonNode currentPeriodYearReceivable;
+    @JsonProperty("current_period_year_receivable") private final String currentPeriodYearReceivable;
     /** 现行期间_期号—应收；外部字段current_period_period_no_receivable。 */
-    @JsonProperty("current_period_period_no_receivable") private final JsonNode currentPeriodPeriodNoReceivable;
+    @JsonProperty("current_period_period_no_receivable") private final String currentPeriodPeriodNoReceivable;
     /** 现行期间_年—应付；外部字段current_period_year_payable。 */
-    @JsonProperty("current_period_year_payable") private final JsonNode currentPeriodYearPayable;
+    @JsonProperty("current_period_year_payable") private final String currentPeriodYearPayable;
     /** 现行期间_期号—应付；外部字段current_period_period_no_payable。 */
-    @JsonProperty("current_period_period_no_payable") private final JsonNode currentPeriodPeriodNoPayable;
+    @JsonProperty("current_period_period_no_payable") private final String currentPeriodPeriodNoPayable;
     /** 现行期间_年—存货；外部字段current_period_year_inventory。 */
-    @JsonProperty("current_period_year_inventory") private final JsonNode currentPeriodYearInventory;
+    @JsonProperty("current_period_year_inventory") private final String currentPeriodYearInventory;
     /** 现行期间_期号—存货；外部字段current_period_period_no_inventory。 */
-    @JsonProperty("current_period_period_no_inventory") private final JsonNode currentPeriodPeriodNoInventory;
+    @JsonProperty("current_period_period_no_inventory") private final String currentPeriodPeriodNoInventory;
     /** 开放日期范围起—运营账簿；外部字段open_date_range_start_operating_ledger。 */
     @JsonProperty("open_date_range_start_operating_ledger") private final String openDateRangeStartOperatingLedger;
     /** 开放日期范围止—运营账簿；外部字段open_date_range_end_operating_ledger。 */
@@ -140,25 +140,25 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 开放日期范围止—存货；外部字段open_date_range_end_inventory。 */
     @JsonProperty("open_date_range_end_inventory") private final String openDateRangeEndInventory;
     /** 启用期间_年—运营账簿；外部字段enable_period_year_operating_ledger。 */
-    @JsonProperty("enable_period_year_operating_ledger") private final JsonNode enablePeriodYearOperatingLedger;
+    @JsonProperty("enable_period_year_operating_ledger") private final String enablePeriodYearOperatingLedger;
     /** 启用期间_期号—运营账簿；外部字段enable_period_period_no_operating_ledger。 */
-    @JsonProperty("enable_period_period_no_operating_ledger") private final JsonNode enablePeriodPeriodNoOperatingLedger;
+    @JsonProperty("enable_period_period_no_operating_ledger") private final String enablePeriodPeriodNoOperatingLedger;
     /** 启用期间_年—管理账簿；外部字段enable_period_year_management_ledger。 */
-    @JsonProperty("enable_period_year_management_ledger") private final JsonNode enablePeriodYearManagementLedger;
+    @JsonProperty("enable_period_year_management_ledger") private final String enablePeriodYearManagementLedger;
     /** 启用期间_期号—管理账簿；外部字段enable_period_period_no_management_ledger。 */
-    @JsonProperty("enable_period_period_no_management_ledger") private final JsonNode enablePeriodPeriodNoManagementLedger;
+    @JsonProperty("enable_period_period_no_management_ledger") private final String enablePeriodPeriodNoManagementLedger;
     /** 启用期间_年—应收；外部字段enable_period_year_receivable。 */
-    @JsonProperty("enable_period_year_receivable") private final JsonNode enablePeriodYearReceivable;
+    @JsonProperty("enable_period_year_receivable") private final String enablePeriodYearReceivable;
     /** 启用期间_期号—应收；外部字段enable_period_period_no_receivable。 */
-    @JsonProperty("enable_period_period_no_receivable") private final JsonNode enablePeriodPeriodNoReceivable;
+    @JsonProperty("enable_period_period_no_receivable") private final String enablePeriodPeriodNoReceivable;
     /** 启用期间_年—应付；外部字段enable_period_year_payable。 */
-    @JsonProperty("enable_period_year_payable") private final JsonNode enablePeriodYearPayable;
+    @JsonProperty("enable_period_year_payable") private final String enablePeriodYearPayable;
     /** 启用期间_期号—应付；外部字段enable_period_period_no_payable。 */
-    @JsonProperty("enable_period_period_no_payable") private final JsonNode enablePeriodPeriodNoPayable;
+    @JsonProperty("enable_period_period_no_payable") private final String enablePeriodPeriodNoPayable;
     /** 启用期间_年—存货；外部字段enable_period_year_inventory。 */
-    @JsonProperty("enable_period_year_inventory") private final JsonNode enablePeriodYearInventory;
+    @JsonProperty("enable_period_year_inventory") private final String enablePeriodYearInventory;
     /** 启用期间_期号—存货；外部字段enable_period_period_no_inventory。 */
-    @JsonProperty("enable_period_period_no_inventory") private final JsonNode enablePeriodPeriodNoInventory;
+    @JsonProperty("enable_period_period_no_inventory") private final String enablePeriodPeriodNoInventory;
     /** 存货冻结至-日期；外部字段inventory_freeze_until_date。 */
     @JsonProperty("inventory_freeze_until_date") private final String inventoryFreezeUntilDate;
     /** 应收-按业务单据逐张生成分录；外部字段generate_entry_per_document_receivable。 */
@@ -182,47 +182,47 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 启用报告账簿1；外部字段enable_report_ledger_1。 */
     @JsonProperty("enable_report_ledger_1") private final Boolean enableReportLedger1;
     /** 报告账簿1-记账本位币；外部字段report_ledger_1_base_currency。 */
-    @JsonProperty("report_ledger_1_base_currency") private final JsonNode reportLedger1BaseCurrency;
+    @JsonProperty("report_ledger_1_base_currency") private final String reportLedger1BaseCurrency;
     /** 报告账簿1-货币汇率表；外部字段report_ledger_1_currency_exchange_table。 */
-    @JsonProperty("report_ledger_1_currency_exchange_table") private final JsonNode reportLedger1CurrencyExchangeTable;
+    @JsonProperty("report_ledger_1_currency_exchange_table") private final String reportLedger1CurrencyExchangeTable;
     /** 报告账簿1-会计科目表；外部字段report_ledger_1_chart_of_account。 */
-    @JsonProperty("report_ledger_1_chart_of_account") private final JsonNode reportLedger1ChartOfAccount;
+    @JsonProperty("report_ledger_1_chart_of_account") private final String reportLedger1ChartOfAccount;
     /** 报告账簿1-现金流量表；外部字段report_ledger_1_cash_flow_statement。 */
-    @JsonProperty("report_ledger_1_cash_flow_statement") private final JsonNode reportLedger1CashFlowStatement;
+    @JsonProperty("report_ledger_1_cash_flow_statement") private final String reportLedger1CashFlowStatement;
     /** 启用报告账簿2；外部字段enable_report_ledger_2。 */
     @JsonProperty("enable_report_ledger_2") private final Boolean enableReportLedger2;
     /** 报告账簿2-记账本位币；外部字段report_ledger_2_base_currency。 */
-    @JsonProperty("report_ledger_2_base_currency") private final JsonNode reportLedger2BaseCurrency;
+    @JsonProperty("report_ledger_2_base_currency") private final String reportLedger2BaseCurrency;
     /** 报告账簿2-货币汇率表；外部字段report_ledger_2_currency_exchange_table。 */
-    @JsonProperty("report_ledger_2_currency_exchange_table") private final JsonNode reportLedger2CurrencyExchangeTable;
+    @JsonProperty("report_ledger_2_currency_exchange_table") private final String reportLedger2CurrencyExchangeTable;
     /** 报告账簿2-会计科目表；外部字段report_ledger_2_chart_of_account。 */
-    @JsonProperty("report_ledger_2_chart_of_account") private final JsonNode reportLedger2ChartOfAccount;
+    @JsonProperty("report_ledger_2_chart_of_account") private final String reportLedger2ChartOfAccount;
     /** 报告账簿2-现金流量表；外部字段report_ledger_2_cash_flow_statement。 */
-    @JsonProperty("report_ledger_2_cash_flow_statement") private final JsonNode reportLedger2CashFlowStatement;
+    @JsonProperty("report_ledger_2_cash_flow_statement") private final String reportLedger2CashFlowStatement;
     /** 现行期间_期号—总账报告账簿1；外部字段current_period_period_no_general_ledger_report_ledger_1。 */
-    @JsonProperty("current_period_period_no_general_ledger_report_ledger_1") private final JsonNode currentPeriodPeriodNoGeneralLedgerReportLedger1;
+    @JsonProperty("current_period_period_no_general_ledger_report_ledger_1") private final String currentPeriodPeriodNoGeneralLedgerReportLedger1;
     /** 现行期间_年—总账报告账簿1；外部字段current_period_year_general_ledger_report_ledger_1。 */
-    @JsonProperty("current_period_year_general_ledger_report_ledger_1") private final JsonNode currentPeriodYearGeneralLedgerReportLedger1;
+    @JsonProperty("current_period_year_general_ledger_report_ledger_1") private final String currentPeriodYearGeneralLedgerReportLedger1;
     /** 开放日期范围止—总账报告账簿1；外部字段open_date_range_end_general_ledger_report_ledger_1。 */
     @JsonProperty("open_date_range_end_general_ledger_report_ledger_1") private final String openDateRangeEndGeneralLedgerReportLedger1;
     /** 开放日期范围起—总账报告账簿1；外部字段open_date_range_start_general_ledger_report_ledger_1。 */
     @JsonProperty("open_date_range_start_general_ledger_report_ledger_1") private final String openDateRangeStartGeneralLedgerReportLedger1;
     /** 启用期间_期号—总账报告账簿1；外部字段enable_period_period_no_general_ledger_report_ledger_1。 */
-    @JsonProperty("enable_period_period_no_general_ledger_report_ledger_1") private final JsonNode enablePeriodPeriodNoGeneralLedgerReportLedger1;
+    @JsonProperty("enable_period_period_no_general_ledger_report_ledger_1") private final String enablePeriodPeriodNoGeneralLedgerReportLedger1;
     /** 启用期间_年—总账报告账簿1；外部字段enable_period_year_general_ledger_report_ledger_1。 */
-    @JsonProperty("enable_period_year_general_ledger_report_ledger_1") private final JsonNode enablePeriodYearGeneralLedgerReportLedger1;
+    @JsonProperty("enable_period_year_general_ledger_report_ledger_1") private final String enablePeriodYearGeneralLedgerReportLedger1;
     /** 现行期间_期号—总账报告账簿2；外部字段current_period_period_no_general_ledger_report_ledger_2。 */
-    @JsonProperty("current_period_period_no_general_ledger_report_ledger_2") private final JsonNode currentPeriodPeriodNoGeneralLedgerReportLedger2;
+    @JsonProperty("current_period_period_no_general_ledger_report_ledger_2") private final String currentPeriodPeriodNoGeneralLedgerReportLedger2;
     /** 现行期间_年—总账报告账簿2；外部字段current_period_year_general_ledger_report_ledger_2。 */
-    @JsonProperty("current_period_year_general_ledger_report_ledger_2") private final JsonNode currentPeriodYearGeneralLedgerReportLedger2;
+    @JsonProperty("current_period_year_general_ledger_report_ledger_2") private final String currentPeriodYearGeneralLedgerReportLedger2;
     /** 开放日期范围止—总账报告账簿2；外部字段open_date_range_end_general_ledger_report_ledger_2。 */
     @JsonProperty("open_date_range_end_general_ledger_report_ledger_2") private final String openDateRangeEndGeneralLedgerReportLedger2;
     /** 开放日期范围起—总账报告账簿2；外部字段open_date_range_start_general_ledger_report_ledger_2。 */
     @JsonProperty("open_date_range_start_general_ledger_report_ledger_2") private final String openDateRangeStartGeneralLedgerReportLedger2;
     /** 启用期间_期号—总账报告账簿2；外部字段enable_period_period_no_general_ledger_report_ledger_2。 */
-    @JsonProperty("enable_period_period_no_general_ledger_report_ledger_2") private final JsonNode enablePeriodPeriodNoGeneralLedgerReportLedger2;
+    @JsonProperty("enable_period_period_no_general_ledger_report_ledger_2") private final String enablePeriodPeriodNoGeneralLedgerReportLedger2;
     /** 启用期间_年—总账报告账簿2；外部字段enable_period_year_general_ledger_report_ledger_2。 */
-    @JsonProperty("enable_period_year_general_ledger_report_ledger_2") private final JsonNode enablePeriodYearGeneralLedgerReportLedger2;
+    @JsonProperty("enable_period_year_general_ledger_report_ledger_2") private final String enablePeriodYearGeneralLedgerReportLedger2;
     /** 报告账簿1—启用备选科目；外部字段report_ledger_1_enable_alternate_account。 */
     @JsonProperty("report_ledger_1_enable_alternate_account") private final Boolean reportLedger1EnableAlternateAccount;
     /** 报告账簿2—启用备选科目；外部字段report_ledger_2_enable_alternate_account。 */
@@ -232,37 +232,37 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 报告账簿2—启用备选现金流量；外部字段report_ledger_2_enable_alternative_cash_flow。 */
     @JsonProperty("report_ledger_2_enable_alternative_cash_flow") private final Boolean reportLedger2EnableAlternativeCashFlow;
     /** 报告账簿1—备选科目表编号；外部字段report_ledger_1_alternative_account_no。 */
-    @JsonProperty("report_ledger_1_alternative_account_no") private final JsonNode reportLedger1AlternativeAccountNo;
+    @JsonProperty("report_ledger_1_alternative_account_no") private final String reportLedger1AlternativeAccountNo;
     /** 报告账簿1—备选科目表名称；外部字段report_ledger_1_alternative_account_name。 */
-    @JsonProperty("report_ledger_1_alternative_account_name") private final JsonNode reportLedger1AlternativeAccountName;
+    @JsonProperty("report_ledger_1_alternative_account_name") private final String reportLedger1AlternativeAccountName;
     /** 报告账簿2—备选科目表编号；外部字段report_ledger_2_alternative_account_no。 */
-    @JsonProperty("report_ledger_2_alternative_account_no") private final JsonNode reportLedger2AlternativeAccountNo;
+    @JsonProperty("report_ledger_2_alternative_account_no") private final String reportLedger2AlternativeAccountNo;
     /** 报告账簿2—备选科目表名称；外部字段report_ledger_2_alternative_account_name。 */
-    @JsonProperty("report_ledger_2_alternative_account_name") private final JsonNode reportLedger2AlternativeAccountName;
+    @JsonProperty("report_ledger_2_alternative_account_name") private final String reportLedger2AlternativeAccountName;
     /** 报告账簿1—备选现金流量表编号；外部字段report_ledger_1_alternative_cash_flow_statement_no。 */
-    @JsonProperty("report_ledger_1_alternative_cash_flow_statement_no") private final JsonNode reportLedger1AlternativeCashFlowStatementNo;
+    @JsonProperty("report_ledger_1_alternative_cash_flow_statement_no") private final String reportLedger1AlternativeCashFlowStatementNo;
     /** 报告账簿1—备选现金流量表名称；外部字段report_ledger_1_alternative_cash_flow_statement_name。 */
-    @JsonProperty("report_ledger_1_alternative_cash_flow_statement_name") private final JsonNode reportLedger1AlternativeCashFlowStatementName;
+    @JsonProperty("report_ledger_1_alternative_cash_flow_statement_name") private final String reportLedger1AlternativeCashFlowStatementName;
     /** 报告账簿2—备选现金流量表编号；外部字段report_ledger_2_alternative_cash_flow_statement_no。 */
-    @JsonProperty("report_ledger_2_alternative_cash_flow_statement_no") private final JsonNode reportLedger2AlternativeCashFlowStatementNo;
+    @JsonProperty("report_ledger_2_alternative_cash_flow_statement_no") private final String reportLedger2AlternativeCashFlowStatementNo;
     /** 报告账簿2—备选现金流量表名称；外部字段report_ledger_2_alternative_cash_flow_statement_name。 */
-    @JsonProperty("report_ledger_2_alternative_cash_flow_statement_name") private final JsonNode reportLedger2AlternativeCashFlowStatementName;
+    @JsonProperty("report_ledger_2_alternative_cash_flow_statement_name") private final String reportLedger2AlternativeCashFlowStatementName;
     /** 依品号计算金额；外部字段calculate_amount_by_item_no。 */
     @JsonProperty("calculate_amount_by_item_no") private final Boolean calculateAmountByItemNo;
     /** 预算管理标识；外部字段budget_flag。 */
     @JsonProperty("budget_flag") private final Boolean budgetFlag;
     /** 现行期间_期号—票据；外部字段twnm_current_period_code。 */
-    @JsonProperty("twnm_current_period_code") private final JsonNode twnmCurrentPeriodCode;
+    @JsonProperty("twnm_current_period_code") private final String twnmCurrentPeriodCode;
     /** 现行期间_年—票据；外部字段twnm_current_year。 */
-    @JsonProperty("twnm_current_year") private final JsonNode twnmCurrentYear;
+    @JsonProperty("twnm_current_year") private final String twnmCurrentYear;
     /** 现行期间_期号—资产；外部字段am_current_period_code。 */
-    @JsonProperty("am_current_period_code") private final JsonNode amCurrentPeriodCode;
+    @JsonProperty("am_current_period_code") private final String amCurrentPeriodCode;
     /** 现行期间_年—资产；外部字段am_current_year。 */
-    @JsonProperty("am_current_year") private final JsonNode amCurrentYear;
+    @JsonProperty("am_current_year") private final String amCurrentYear;
     /** 现行期间_年—出纳；外部字段cnnm_current_year。 */
-    @JsonProperty("cnnm_current_year") private final JsonNode cnnmCurrentYear;
+    @JsonProperty("cnnm_current_year") private final String cnnmCurrentYear;
     /** 现行期间_期号—出纳；外部字段cnnm_current_period_code。 */
-    @JsonProperty("cnnm_current_period_code") private final JsonNode cnnmCurrentPeriodCode;
+    @JsonProperty("cnnm_current_period_code") private final String cnnmCurrentPeriodCode;
     /** 开放日期范围止—票据；外部字段twnm_open_cutoff_date。 */
     @JsonProperty("twnm_open_cutoff_date") private final String twnmOpenCutoffDate;
     /** 开放日期范围起—票据；外部字段twnm_open_start_date。 */
@@ -276,21 +276,21 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     /** 开放日期范围起—出纳；外部字段cnnm_open_start_date。 */
     @JsonProperty("cnnm_open_start_date") private final String cnnmOpenStartDate;
     /** 启用期间_期号—票据；外部字段twnm_start_period_code。 */
-    @JsonProperty("twnm_start_period_code") private final JsonNode twnmStartPeriodCode;
+    @JsonProperty("twnm_start_period_code") private final String twnmStartPeriodCode;
     /** 启用期间_年—票据；外部字段twnm_start_year。 */
-    @JsonProperty("twnm_start_year") private final JsonNode twnmStartYear;
+    @JsonProperty("twnm_start_year") private final String twnmStartYear;
     /** 启用期间_期号—资产；外部字段am_start_period_code。 */
-    @JsonProperty("am_start_period_code") private final JsonNode amStartPeriodCode;
+    @JsonProperty("am_start_period_code") private final String amStartPeriodCode;
     /** 启用期间_年—资产；外部字段am_start_year。 */
-    @JsonProperty("am_start_year") private final JsonNode amStartYear;
+    @JsonProperty("am_start_year") private final String amStartYear;
     /** 启用期间_期号—出纳；外部字段cnnm_start_period_code。 */
-    @JsonProperty("cnnm_start_period_code") private final JsonNode cnnmStartPeriodCode;
+    @JsonProperty("cnnm_start_period_code") private final String cnnmStartPeriodCode;
     /** 启用期间_年—出纳；外部字段cnnm_start_year。 */
-    @JsonProperty("cnnm_start_year") private final JsonNode cnnmStartYear;
+    @JsonProperty("cnnm_start_year") private final String cnnmStartYear;
     /** 资产类别表编号；外部字段asset_category_dataset_code。 */
-    @JsonProperty("asset_category_dataset_code") private final JsonNode assetCategoryDatasetCode;
+    @JsonProperty("asset_category_dataset_code") private final String assetCategoryDatasetCode;
     /** 资产类别表名称；外部字段asset_category_dataset_name。 */
-    @JsonProperty("asset_category_dataset_name") private final JsonNode assetCategoryDatasetName;
+    @JsonProperty("asset_category_dataset_name") private final String assetCategoryDatasetName;
     /** 固定资产计量模式；外部字段am_fa_measurement_mode。 */
     @JsonProperty("am_fa_measurement_mode") private final BigInteger amFaMeasurementMode;
     /** 无形资产计量模式；外部字段am_ia_measurement_mode。 */
@@ -308,60 +308,60 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
 
     private ParaCompanyQueryRow(JsonNode node) {
         super(node);
-        crossDomainTransferCostValuationMethod = value("cross_domain_transfer_cost_valuation_method");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        standardCostGroupName = value("standard_cost_group_name");
-        standardCostGroupNo = value("standard_cost_group_no");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        crossDomainTransferCostValuationMethod = text("cross_domain_transfer_cost_valuation_method");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        standardCostGroupName = text("standard_cost_group_name");
+        standardCostGroupNo = text("standard_cost_group_no");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        approveStatus = value("approve_status");
-        functionCurrencyNo = value("function_currency_no");
-        belongTaxAreaNo = value("belong_tax_area_no");
-        belongTaxAreaName = value("belong_tax_area_name");
-        currencyExchangeRateNo = value("currency_exchange_rate_no");
-        currencyExchangeRateName = value("currency_exchange_rate_name");
+        approveStatus = text("approve_status");
+        functionCurrencyNo = text("function_currency_no");
+        belongTaxAreaNo = text("belong_tax_area_no");
+        belongTaxAreaName = text("belong_tax_area_name");
+        currencyExchangeRateNo = text("currency_exchange_rate_no");
+        currencyExchangeRateName = text("currency_exchange_rate_name");
         newAccountYearAutomaticallyInheritsTheAccountPeriodTableUsedInThePreviousYear = bool("new_account_year_automatically_inherits_the_account_period_table_used_in_the_previous_year");
         theNumberOfConcurrentlyOpenAccountPeriodsIncludingTheCurrentPeriod = integer("the_number_of_concurrently_open_account_periods_including_the_current_period");
-        cashFlowStatementNo = value("cash_flow_statement_no");
-        cashFlowStatementName = value("cash_flow_statement_name");
+        cashFlowStatementNo = text("cash_flow_statement_no");
+        cashFlowStatementName = text("cash_flow_statement_name");
         enableAlternativeCashFlow = bool("enable_alternative_cash_flow");
-        alternativeCashFlowStatementNo = value("alternative_cash_flow_statement_no");
-        alternativeCashFlowStatementName = value("alternative_cash_flow_statement_name");
-        orgLedgerEntryChartAccountNo = value("org_ledger_entry_chart_account_no");
-        orgLedgerEntryChartAccountName = value("org_ledger_entry_chart_account_name");
+        alternativeCashFlowStatementNo = text("alternative_cash_flow_statement_no");
+        alternativeCashFlowStatementName = text("alternative_cash_flow_statement_name");
+        orgLedgerEntryChartAccountNo = text("org_ledger_entry_chart_account_no");
+        orgLedgerEntryChartAccountName = text("org_ledger_entry_chart_account_name");
         orgLedgerEntryEnableAlternativeAccount = bool("org_ledger_entry_enable_alternative_account");
-        orgLedgerEntryAlternativeAccountNo = value("org_ledger_entry_alternative_account_no");
-        orgLedgerEntryAlternativeAccountName = value("org_ledger_entry_alternative_account_name");
+        orgLedgerEntryAlternativeAccountNo = text("org_ledger_entry_alternative_account_no");
+        orgLedgerEntryAlternativeAccountName = text("org_ledger_entry_alternative_account_name");
         enableManageLedgerEntry = bool("enable_manage_ledger_entry");
-        manageLedgerEntryChartAccountNo = value("manage_ledger_entry_chart_account_no");
-        manageLedgerEntryChartAccountName = value("manage_ledger_entry_chart_account_name");
+        manageLedgerEntryChartAccountNo = text("manage_ledger_entry_chart_account_no");
+        manageLedgerEntryChartAccountName = text("manage_ledger_entry_chart_account_name");
         manageLedgerEntryEnableAlternativeAccount = bool("manage_ledger_entry_enable_alternative_account");
-        manageLedgerEntryAlternativeAccountNo = value("manage_ledger_entry_alternative_account_no");
-        manageLedgerEntryAlternativeAccountName = value("manage_ledger_entry_alternative_account_name");
+        manageLedgerEntryAlternativeAccountNo = text("manage_ledger_entry_alternative_account_no");
+        manageLedgerEntryAlternativeAccountName = text("manage_ledger_entry_alternative_account_name");
         saleBusinessDefaultExchangeRateType = integer("sale_business_default_exchange_rate_type");
         purchaseBusinessDefaultExchangeRateType = integer("purchase_business_default_exchange_rate_type");
         inventoryAssessmentGrade = integer("inventory_assessment_grade");
-        currentPeriodYearOperatingLedger = value("current_period_year_operating_ledger");
-        currentPeriodPeriodNoOperatingLedger = value("current_period_period_no_operating_ledger");
-        currentPeriodYearManagementLedger = value("current_period_year_management_ledger");
-        currentPeriodPeriodNoManagementLedger = value("current_period_period_no_management_ledger");
-        currentPeriodYearReceivable = value("current_period_year_receivable");
-        currentPeriodPeriodNoReceivable = value("current_period_period_no_receivable");
-        currentPeriodYearPayable = value("current_period_year_payable");
-        currentPeriodPeriodNoPayable = value("current_period_period_no_payable");
-        currentPeriodYearInventory = value("current_period_year_inventory");
-        currentPeriodPeriodNoInventory = value("current_period_period_no_inventory");
+        currentPeriodYearOperatingLedger = text("current_period_year_operating_ledger");
+        currentPeriodPeriodNoOperatingLedger = text("current_period_period_no_operating_ledger");
+        currentPeriodYearManagementLedger = text("current_period_year_management_ledger");
+        currentPeriodPeriodNoManagementLedger = text("current_period_period_no_management_ledger");
+        currentPeriodYearReceivable = text("current_period_year_receivable");
+        currentPeriodPeriodNoReceivable = text("current_period_period_no_receivable");
+        currentPeriodYearPayable = text("current_period_year_payable");
+        currentPeriodPeriodNoPayable = text("current_period_period_no_payable");
+        currentPeriodYearInventory = text("current_period_year_inventory");
+        currentPeriodPeriodNoInventory = text("current_period_period_no_inventory");
         openDateRangeStartOperatingLedger = text("open_date_range_start_operating_ledger");
         openDateRangeEndOperatingLedger = text("open_date_range_end_operating_ledger");
         openDateRangeStartManagementLedger = text("open_date_range_start_management_ledger");
@@ -372,16 +372,16 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         openDateRangeEndPayable = text("open_date_range_end_payable");
         openDateRangeStartInventory = text("open_date_range_start_inventory");
         openDateRangeEndInventory = text("open_date_range_end_inventory");
-        enablePeriodYearOperatingLedger = value("enable_period_year_operating_ledger");
-        enablePeriodPeriodNoOperatingLedger = value("enable_period_period_no_operating_ledger");
-        enablePeriodYearManagementLedger = value("enable_period_year_management_ledger");
-        enablePeriodPeriodNoManagementLedger = value("enable_period_period_no_management_ledger");
-        enablePeriodYearReceivable = value("enable_period_year_receivable");
-        enablePeriodPeriodNoReceivable = value("enable_period_period_no_receivable");
-        enablePeriodYearPayable = value("enable_period_year_payable");
-        enablePeriodPeriodNoPayable = value("enable_period_period_no_payable");
-        enablePeriodYearInventory = value("enable_period_year_inventory");
-        enablePeriodPeriodNoInventory = value("enable_period_period_no_inventory");
+        enablePeriodYearOperatingLedger = text("enable_period_year_operating_ledger");
+        enablePeriodPeriodNoOperatingLedger = text("enable_period_period_no_operating_ledger");
+        enablePeriodYearManagementLedger = text("enable_period_year_management_ledger");
+        enablePeriodPeriodNoManagementLedger = text("enable_period_period_no_management_ledger");
+        enablePeriodYearReceivable = text("enable_period_year_receivable");
+        enablePeriodPeriodNoReceivable = text("enable_period_period_no_receivable");
+        enablePeriodYearPayable = text("enable_period_year_payable");
+        enablePeriodPeriodNoPayable = text("enable_period_period_no_payable");
+        enablePeriodYearInventory = text("enable_period_year_inventory");
+        enablePeriodPeriodNoInventory = text("enable_period_period_no_inventory");
         inventoryFreezeUntilDate = text("inventory_freeze_until_date");
         generateEntryPerDocumentReceivable = bool("generate_entry_per_document_receivable");
         generateEntryPerDocumentPayable = bool("generate_entry_per_document_payable");
@@ -393,61 +393,61 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
         generateEntryPerBillLineAccountDate = bool("generate_entry_per_bill_line_account_date");
         generateEntryPerDocumentAsset = bool("generate_entry_per_document_asset");
         enableReportLedger1 = bool("enable_report_ledger_1");
-        reportLedger1BaseCurrency = value("report_ledger_1_base_currency");
-        reportLedger1CurrencyExchangeTable = value("report_ledger_1_currency_exchange_table");
-        reportLedger1ChartOfAccount = value("report_ledger_1_chart_of_account");
-        reportLedger1CashFlowStatement = value("report_ledger_1_cash_flow_statement");
+        reportLedger1BaseCurrency = text("report_ledger_1_base_currency");
+        reportLedger1CurrencyExchangeTable = text("report_ledger_1_currency_exchange_table");
+        reportLedger1ChartOfAccount = text("report_ledger_1_chart_of_account");
+        reportLedger1CashFlowStatement = text("report_ledger_1_cash_flow_statement");
         enableReportLedger2 = bool("enable_report_ledger_2");
-        reportLedger2BaseCurrency = value("report_ledger_2_base_currency");
-        reportLedger2CurrencyExchangeTable = value("report_ledger_2_currency_exchange_table");
-        reportLedger2ChartOfAccount = value("report_ledger_2_chart_of_account");
-        reportLedger2CashFlowStatement = value("report_ledger_2_cash_flow_statement");
-        currentPeriodPeriodNoGeneralLedgerReportLedger1 = value("current_period_period_no_general_ledger_report_ledger_1");
-        currentPeriodYearGeneralLedgerReportLedger1 = value("current_period_year_general_ledger_report_ledger_1");
+        reportLedger2BaseCurrency = text("report_ledger_2_base_currency");
+        reportLedger2CurrencyExchangeTable = text("report_ledger_2_currency_exchange_table");
+        reportLedger2ChartOfAccount = text("report_ledger_2_chart_of_account");
+        reportLedger2CashFlowStatement = text("report_ledger_2_cash_flow_statement");
+        currentPeriodPeriodNoGeneralLedgerReportLedger1 = text("current_period_period_no_general_ledger_report_ledger_1");
+        currentPeriodYearGeneralLedgerReportLedger1 = text("current_period_year_general_ledger_report_ledger_1");
         openDateRangeEndGeneralLedgerReportLedger1 = text("open_date_range_end_general_ledger_report_ledger_1");
         openDateRangeStartGeneralLedgerReportLedger1 = text("open_date_range_start_general_ledger_report_ledger_1");
-        enablePeriodPeriodNoGeneralLedgerReportLedger1 = value("enable_period_period_no_general_ledger_report_ledger_1");
-        enablePeriodYearGeneralLedgerReportLedger1 = value("enable_period_year_general_ledger_report_ledger_1");
-        currentPeriodPeriodNoGeneralLedgerReportLedger2 = value("current_period_period_no_general_ledger_report_ledger_2");
-        currentPeriodYearGeneralLedgerReportLedger2 = value("current_period_year_general_ledger_report_ledger_2");
+        enablePeriodPeriodNoGeneralLedgerReportLedger1 = text("enable_period_period_no_general_ledger_report_ledger_1");
+        enablePeriodYearGeneralLedgerReportLedger1 = text("enable_period_year_general_ledger_report_ledger_1");
+        currentPeriodPeriodNoGeneralLedgerReportLedger2 = text("current_period_period_no_general_ledger_report_ledger_2");
+        currentPeriodYearGeneralLedgerReportLedger2 = text("current_period_year_general_ledger_report_ledger_2");
         openDateRangeEndGeneralLedgerReportLedger2 = text("open_date_range_end_general_ledger_report_ledger_2");
         openDateRangeStartGeneralLedgerReportLedger2 = text("open_date_range_start_general_ledger_report_ledger_2");
-        enablePeriodPeriodNoGeneralLedgerReportLedger2 = value("enable_period_period_no_general_ledger_report_ledger_2");
-        enablePeriodYearGeneralLedgerReportLedger2 = value("enable_period_year_general_ledger_report_ledger_2");
+        enablePeriodPeriodNoGeneralLedgerReportLedger2 = text("enable_period_period_no_general_ledger_report_ledger_2");
+        enablePeriodYearGeneralLedgerReportLedger2 = text("enable_period_year_general_ledger_report_ledger_2");
         reportLedger1EnableAlternateAccount = bool("report_ledger_1_enable_alternate_account");
         reportLedger2EnableAlternateAccount = bool("report_ledger_2_enable_alternate_account");
         reportLedger1EnableAlternativeCashFlow = bool("report_ledger_1_enable_alternative_cash_flow");
         reportLedger2EnableAlternativeCashFlow = bool("report_ledger_2_enable_alternative_cash_flow");
-        reportLedger1AlternativeAccountNo = value("report_ledger_1_alternative_account_no");
-        reportLedger1AlternativeAccountName = value("report_ledger_1_alternative_account_name");
-        reportLedger2AlternativeAccountNo = value("report_ledger_2_alternative_account_no");
-        reportLedger2AlternativeAccountName = value("report_ledger_2_alternative_account_name");
-        reportLedger1AlternativeCashFlowStatementNo = value("report_ledger_1_alternative_cash_flow_statement_no");
-        reportLedger1AlternativeCashFlowStatementName = value("report_ledger_1_alternative_cash_flow_statement_name");
-        reportLedger2AlternativeCashFlowStatementNo = value("report_ledger_2_alternative_cash_flow_statement_no");
-        reportLedger2AlternativeCashFlowStatementName = value("report_ledger_2_alternative_cash_flow_statement_name");
+        reportLedger1AlternativeAccountNo = text("report_ledger_1_alternative_account_no");
+        reportLedger1AlternativeAccountName = text("report_ledger_1_alternative_account_name");
+        reportLedger2AlternativeAccountNo = text("report_ledger_2_alternative_account_no");
+        reportLedger2AlternativeAccountName = text("report_ledger_2_alternative_account_name");
+        reportLedger1AlternativeCashFlowStatementNo = text("report_ledger_1_alternative_cash_flow_statement_no");
+        reportLedger1AlternativeCashFlowStatementName = text("report_ledger_1_alternative_cash_flow_statement_name");
+        reportLedger2AlternativeCashFlowStatementNo = text("report_ledger_2_alternative_cash_flow_statement_no");
+        reportLedger2AlternativeCashFlowStatementName = text("report_ledger_2_alternative_cash_flow_statement_name");
         calculateAmountByItemNo = bool("calculate_amount_by_item_no");
         budgetFlag = bool("budget_flag");
-        twnmCurrentPeriodCode = value("twnm_current_period_code");
-        twnmCurrentYear = value("twnm_current_year");
-        amCurrentPeriodCode = value("am_current_period_code");
-        amCurrentYear = value("am_current_year");
-        cnnmCurrentYear = value("cnnm_current_year");
-        cnnmCurrentPeriodCode = value("cnnm_current_period_code");
+        twnmCurrentPeriodCode = text("twnm_current_period_code");
+        twnmCurrentYear = text("twnm_current_year");
+        amCurrentPeriodCode = text("am_current_period_code");
+        amCurrentYear = text("am_current_year");
+        cnnmCurrentYear = text("cnnm_current_year");
+        cnnmCurrentPeriodCode = text("cnnm_current_period_code");
         twnmOpenCutoffDate = text("twnm_open_cutoff_date");
         twnmOpenStartDate = text("twnm_open_start_date");
         amOpenCutoffDate = text("am_open_cutoff_date");
         amOpenStartDate = text("am_open_start_date");
         cnnmOpenCutoffDate = text("cnnm_open_cutoff_date");
         cnnmOpenStartDate = text("cnnm_open_start_date");
-        twnmStartPeriodCode = value("twnm_start_period_code");
-        twnmStartYear = value("twnm_start_year");
-        amStartPeriodCode = value("am_start_period_code");
-        amStartYear = value("am_start_year");
-        cnnmStartPeriodCode = value("cnnm_start_period_code");
-        cnnmStartYear = value("cnnm_start_year");
-        assetCategoryDatasetCode = value("asset_category_dataset_code");
-        assetCategoryDatasetName = value("asset_category_dataset_name");
+        twnmStartPeriodCode = text("twnm_start_period_code");
+        twnmStartYear = text("twnm_start_year");
+        amStartPeriodCode = text("am_start_period_code");
+        amStartYear = text("am_start_year");
+        cnnmStartPeriodCode = text("cnnm_start_period_code");
+        cnnmStartYear = text("cnnm_start_year");
+        assetCategoryDatasetCode = text("asset_category_dataset_code");
+        assetCategoryDatasetName = text("asset_category_dataset_name");
         amFaMeasurementMode = integer("am_fa_measurement_mode");
         amIaMeasurementMode = integer("am_ia_measurement_mode");
         amIpMeasurementMode = integer("am_ip_measurement_mode");
@@ -462,73 +462,73 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public static ParaCompanyQueryRow from(JsonNode node) { return new ParaCompanyQueryRow(node); }
 
     /** 读取跨域调拨成本取价方法（cross_domain_transfer_cost_valuation_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCrossDomainTransferCostValuationMethod() { return crossDomainTransferCostValuationMethod.deepCopy(); }
+    public String getCrossDomainTransferCostValuationMethod() { return crossDomainTransferCostValuationMethod; }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取标准成本群组名称（standard_cost_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardCostGroupName() { return standardCostGroupName.deepCopy(); }
+    public String getStandardCostGroupName() { return standardCostGroupName; }
 
     /** 读取标准成本群组编号（standard_cost_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardCostGroupNo() { return standardCostGroupNo.deepCopy(); }
+    public String getStandardCostGroupNo() { return standardCostGroupNo; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取记账本位币编号（function_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFunctionCurrencyNo() { return functionCurrencyNo.deepCopy(); }
+    public String getFunctionCurrencyNo() { return functionCurrencyNo; }
 
     /** 读取所属税区编号（belong_tax_area_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBelongTaxAreaNo() { return belongTaxAreaNo.deepCopy(); }
+    public String getBelongTaxAreaNo() { return belongTaxAreaNo; }
 
     /** 读取所属税区名称（belong_tax_area_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBelongTaxAreaName() { return belongTaxAreaName.deepCopy(); }
+    public String getBelongTaxAreaName() { return belongTaxAreaName; }
 
     /** 读取货币汇率表编号（currency_exchange_rate_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyExchangeRateNo() { return currencyExchangeRateNo.deepCopy(); }
+    public String getCurrencyExchangeRateNo() { return currencyExchangeRateNo; }
 
     /** 读取货币汇率表名称（currency_exchange_rate_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyExchangeRateName() { return currencyExchangeRateName.deepCopy(); }
+    public String getCurrencyExchangeRateName() { return currencyExchangeRateName; }
 
     /** 读取新会计年度自动继承上一年度使用的会计期间表（new_account_year_automatically_inherits_the_account_period_table_used_in_the_previous_year）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getNewAccountYearAutomaticallyInheritsTheAccountPeriodTableUsedInThePreviousYear() { return newAccountYearAutomaticallyInheritsTheAccountPeriodTableUsedInThePreviousYear; }
@@ -537,52 +537,52 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public BigInteger getTheNumberOfConcurrentlyOpenAccountPeriodsIncludingTheCurrentPeriod() { return theNumberOfConcurrentlyOpenAccountPeriodsIncludingTheCurrentPeriod; }
 
     /** 读取现金流量表编号（cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashFlowStatementNo() { return cashFlowStatementNo.deepCopy(); }
+    public String getCashFlowStatementNo() { return cashFlowStatementNo; }
 
     /** 读取现金流量表名称（cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashFlowStatementName() { return cashFlowStatementName.deepCopy(); }
+    public String getCashFlowStatementName() { return cashFlowStatementName; }
 
     /** 读取启用备选现金流量（enable_alternative_cash_flow）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableAlternativeCashFlow() { return enableAlternativeCashFlow; }
 
     /** 读取备选现金流量表编号（alternative_cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlternativeCashFlowStatementNo() { return alternativeCashFlowStatementNo.deepCopy(); }
+    public String getAlternativeCashFlowStatementNo() { return alternativeCashFlowStatementNo; }
 
     /** 读取备选现金流量表名称（alternative_cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAlternativeCashFlowStatementName() { return alternativeCashFlowStatementName.deepCopy(); }
+    public String getAlternativeCashFlowStatementName() { return alternativeCashFlowStatementName; }
 
     /** 读取运营账簿—科目表编号（org_ledger_entry_chart_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrgLedgerEntryChartAccountNo() { return orgLedgerEntryChartAccountNo.deepCopy(); }
+    public String getOrgLedgerEntryChartAccountNo() { return orgLedgerEntryChartAccountNo; }
 
     /** 读取运营账簿—科目表名称（org_ledger_entry_chart_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrgLedgerEntryChartAccountName() { return orgLedgerEntryChartAccountName.deepCopy(); }
+    public String getOrgLedgerEntryChartAccountName() { return orgLedgerEntryChartAccountName; }
 
     /** 读取运营账簿—启用备选科目（org_ledger_entry_enable_alternative_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getOrgLedgerEntryEnableAlternativeAccount() { return orgLedgerEntryEnableAlternativeAccount; }
 
     /** 读取运营账簿—备选科目表编号（org_ledger_entry_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrgLedgerEntryAlternativeAccountNo() { return orgLedgerEntryAlternativeAccountNo.deepCopy(); }
+    public String getOrgLedgerEntryAlternativeAccountNo() { return orgLedgerEntryAlternativeAccountNo; }
 
     /** 读取运营账簿—备选科目表名称（org_ledger_entry_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOrgLedgerEntryAlternativeAccountName() { return orgLedgerEntryAlternativeAccountName.deepCopy(); }
+    public String getOrgLedgerEntryAlternativeAccountName() { return orgLedgerEntryAlternativeAccountName; }
 
     /** 读取启用管理账簿（enable_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableManageLedgerEntry() { return enableManageLedgerEntry; }
 
     /** 读取管理账簿—科目表编号（manage_ledger_entry_chart_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManageLedgerEntryChartAccountNo() { return manageLedgerEntryChartAccountNo.deepCopy(); }
+    public String getManageLedgerEntryChartAccountNo() { return manageLedgerEntryChartAccountNo; }
 
     /** 读取管理账簿—科目表名称（manage_ledger_entry_chart_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManageLedgerEntryChartAccountName() { return manageLedgerEntryChartAccountName.deepCopy(); }
+    public String getManageLedgerEntryChartAccountName() { return manageLedgerEntryChartAccountName; }
 
     /** 读取管理账簿—启用备选科目（manage_ledger_entry_enable_alternative_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getManageLedgerEntryEnableAlternativeAccount() { return manageLedgerEntryEnableAlternativeAccount; }
 
     /** 读取管理账簿—备选科目表编号（manage_ledger_entry_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManageLedgerEntryAlternativeAccountNo() { return manageLedgerEntryAlternativeAccountNo.deepCopy(); }
+    public String getManageLedgerEntryAlternativeAccountNo() { return manageLedgerEntryAlternativeAccountNo; }
 
     /** 读取管理账簿—备选科目表名称（manage_ledger_entry_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManageLedgerEntryAlternativeAccountName() { return manageLedgerEntryAlternativeAccountName.deepCopy(); }
+    public String getManageLedgerEntryAlternativeAccountName() { return manageLedgerEntryAlternativeAccountName; }
 
     /** 读取销售业务默认汇率类型（sale_business_default_exchange_rate_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSaleBusinessDefaultExchangeRateType() { return saleBusinessDefaultExchangeRateType; }
@@ -594,34 +594,34 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public BigInteger getInventoryAssessmentGrade() { return inventoryAssessmentGrade; }
 
     /** 读取现行期间_年—运营账簿（current_period_year_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearOperatingLedger() { return currentPeriodYearOperatingLedger.deepCopy(); }
+    public String getCurrentPeriodYearOperatingLedger() { return currentPeriodYearOperatingLedger; }
 
     /** 读取现行期间_期号—运营账簿（current_period_period_no_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoOperatingLedger() { return currentPeriodPeriodNoOperatingLedger.deepCopy(); }
+    public String getCurrentPeriodPeriodNoOperatingLedger() { return currentPeriodPeriodNoOperatingLedger; }
 
     /** 读取现行期间_年—管理账簿（current_period_year_management_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearManagementLedger() { return currentPeriodYearManagementLedger.deepCopy(); }
+    public String getCurrentPeriodYearManagementLedger() { return currentPeriodYearManagementLedger; }
 
     /** 读取现行期间_期号—管理账簿（current_period_period_no_management_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoManagementLedger() { return currentPeriodPeriodNoManagementLedger.deepCopy(); }
+    public String getCurrentPeriodPeriodNoManagementLedger() { return currentPeriodPeriodNoManagementLedger; }
 
     /** 读取现行期间_年—应收（current_period_year_receivable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearReceivable() { return currentPeriodYearReceivable.deepCopy(); }
+    public String getCurrentPeriodYearReceivable() { return currentPeriodYearReceivable; }
 
     /** 读取现行期间_期号—应收（current_period_period_no_receivable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoReceivable() { return currentPeriodPeriodNoReceivable.deepCopy(); }
+    public String getCurrentPeriodPeriodNoReceivable() { return currentPeriodPeriodNoReceivable; }
 
     /** 读取现行期间_年—应付（current_period_year_payable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearPayable() { return currentPeriodYearPayable.deepCopy(); }
+    public String getCurrentPeriodYearPayable() { return currentPeriodYearPayable; }
 
     /** 读取现行期间_期号—应付（current_period_period_no_payable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoPayable() { return currentPeriodPeriodNoPayable.deepCopy(); }
+    public String getCurrentPeriodPeriodNoPayable() { return currentPeriodPeriodNoPayable; }
 
     /** 读取现行期间_年—存货（current_period_year_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearInventory() { return currentPeriodYearInventory.deepCopy(); }
+    public String getCurrentPeriodYearInventory() { return currentPeriodYearInventory; }
 
     /** 读取现行期间_期号—存货（current_period_period_no_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoInventory() { return currentPeriodPeriodNoInventory.deepCopy(); }
+    public String getCurrentPeriodPeriodNoInventory() { return currentPeriodPeriodNoInventory; }
 
     /** 读取开放日期范围起—运营账簿（open_date_range_start_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
     public String getOpenDateRangeStartOperatingLedger() { return openDateRangeStartOperatingLedger; }
@@ -654,34 +654,34 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public String getOpenDateRangeEndInventory() { return openDateRangeEndInventory; }
 
     /** 读取启用期间_年—运营账簿（enable_period_year_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearOperatingLedger() { return enablePeriodYearOperatingLedger.deepCopy(); }
+    public String getEnablePeriodYearOperatingLedger() { return enablePeriodYearOperatingLedger; }
 
     /** 读取启用期间_期号—运营账簿（enable_period_period_no_operating_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoOperatingLedger() { return enablePeriodPeriodNoOperatingLedger.deepCopy(); }
+    public String getEnablePeriodPeriodNoOperatingLedger() { return enablePeriodPeriodNoOperatingLedger; }
 
     /** 读取启用期间_年—管理账簿（enable_period_year_management_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearManagementLedger() { return enablePeriodYearManagementLedger.deepCopy(); }
+    public String getEnablePeriodYearManagementLedger() { return enablePeriodYearManagementLedger; }
 
     /** 读取启用期间_期号—管理账簿（enable_period_period_no_management_ledger）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoManagementLedger() { return enablePeriodPeriodNoManagementLedger.deepCopy(); }
+    public String getEnablePeriodPeriodNoManagementLedger() { return enablePeriodPeriodNoManagementLedger; }
 
     /** 读取启用期间_年—应收（enable_period_year_receivable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearReceivable() { return enablePeriodYearReceivable.deepCopy(); }
+    public String getEnablePeriodYearReceivable() { return enablePeriodYearReceivable; }
 
     /** 读取启用期间_期号—应收（enable_period_period_no_receivable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoReceivable() { return enablePeriodPeriodNoReceivable.deepCopy(); }
+    public String getEnablePeriodPeriodNoReceivable() { return enablePeriodPeriodNoReceivable; }
 
     /** 读取启用期间_年—应付（enable_period_year_payable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearPayable() { return enablePeriodYearPayable.deepCopy(); }
+    public String getEnablePeriodYearPayable() { return enablePeriodYearPayable; }
 
     /** 读取启用期间_期号—应付（enable_period_period_no_payable）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoPayable() { return enablePeriodPeriodNoPayable.deepCopy(); }
+    public String getEnablePeriodPeriodNoPayable() { return enablePeriodPeriodNoPayable; }
 
     /** 读取启用期间_年—存货（enable_period_year_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearInventory() { return enablePeriodYearInventory.deepCopy(); }
+    public String getEnablePeriodYearInventory() { return enablePeriodYearInventory; }
 
     /** 读取启用期间_期号—存货（enable_period_period_no_inventory）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoInventory() { return enablePeriodPeriodNoInventory.deepCopy(); }
+    public String getEnablePeriodPeriodNoInventory() { return enablePeriodPeriodNoInventory; }
 
     /** 读取存货冻结至-日期（inventory_freeze_until_date）；缺失/null和未知字段可由getSource区分。 */
     public String getInventoryFreezeUntilDate() { return inventoryFreezeUntilDate; }
@@ -717,37 +717,37 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public Boolean getEnableReportLedger1() { return enableReportLedger1; }
 
     /** 读取报告账簿1-记账本位币（report_ledger_1_base_currency）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1BaseCurrency() { return reportLedger1BaseCurrency.deepCopy(); }
+    public String getReportLedger1BaseCurrency() { return reportLedger1BaseCurrency; }
 
     /** 读取报告账簿1-货币汇率表（report_ledger_1_currency_exchange_table）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1CurrencyExchangeTable() { return reportLedger1CurrencyExchangeTable.deepCopy(); }
+    public String getReportLedger1CurrencyExchangeTable() { return reportLedger1CurrencyExchangeTable; }
 
     /** 读取报告账簿1-会计科目表（report_ledger_1_chart_of_account）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1ChartOfAccount() { return reportLedger1ChartOfAccount.deepCopy(); }
+    public String getReportLedger1ChartOfAccount() { return reportLedger1ChartOfAccount; }
 
     /** 读取报告账簿1-现金流量表（report_ledger_1_cash_flow_statement）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1CashFlowStatement() { return reportLedger1CashFlowStatement.deepCopy(); }
+    public String getReportLedger1CashFlowStatement() { return reportLedger1CashFlowStatement; }
 
     /** 读取启用报告账簿2（enable_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEnableReportLedger2() { return enableReportLedger2; }
 
     /** 读取报告账簿2-记账本位币（report_ledger_2_base_currency）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2BaseCurrency() { return reportLedger2BaseCurrency.deepCopy(); }
+    public String getReportLedger2BaseCurrency() { return reportLedger2BaseCurrency; }
 
     /** 读取报告账簿2-货币汇率表（report_ledger_2_currency_exchange_table）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2CurrencyExchangeTable() { return reportLedger2CurrencyExchangeTable.deepCopy(); }
+    public String getReportLedger2CurrencyExchangeTable() { return reportLedger2CurrencyExchangeTable; }
 
     /** 读取报告账簿2-会计科目表（report_ledger_2_chart_of_account）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2ChartOfAccount() { return reportLedger2ChartOfAccount.deepCopy(); }
+    public String getReportLedger2ChartOfAccount() { return reportLedger2ChartOfAccount; }
 
     /** 读取报告账簿2-现金流量表（report_ledger_2_cash_flow_statement）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2CashFlowStatement() { return reportLedger2CashFlowStatement.deepCopy(); }
+    public String getReportLedger2CashFlowStatement() { return reportLedger2CashFlowStatement; }
 
     /** 读取现行期间_期号—总账报告账簿1（current_period_period_no_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoGeneralLedgerReportLedger1() { return currentPeriodPeriodNoGeneralLedgerReportLedger1.deepCopy(); }
+    public String getCurrentPeriodPeriodNoGeneralLedgerReportLedger1() { return currentPeriodPeriodNoGeneralLedgerReportLedger1; }
 
     /** 读取现行期间_年—总账报告账簿1（current_period_year_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearGeneralLedgerReportLedger1() { return currentPeriodYearGeneralLedgerReportLedger1.deepCopy(); }
+    public String getCurrentPeriodYearGeneralLedgerReportLedger1() { return currentPeriodYearGeneralLedgerReportLedger1; }
 
     /** 读取开放日期范围止—总账报告账簿1（open_date_range_end_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
     public String getOpenDateRangeEndGeneralLedgerReportLedger1() { return openDateRangeEndGeneralLedgerReportLedger1; }
@@ -756,16 +756,16 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public String getOpenDateRangeStartGeneralLedgerReportLedger1() { return openDateRangeStartGeneralLedgerReportLedger1; }
 
     /** 读取启用期间_期号—总账报告账簿1（enable_period_period_no_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoGeneralLedgerReportLedger1() { return enablePeriodPeriodNoGeneralLedgerReportLedger1.deepCopy(); }
+    public String getEnablePeriodPeriodNoGeneralLedgerReportLedger1() { return enablePeriodPeriodNoGeneralLedgerReportLedger1; }
 
     /** 读取启用期间_年—总账报告账簿1（enable_period_year_general_ledger_report_ledger_1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearGeneralLedgerReportLedger1() { return enablePeriodYearGeneralLedgerReportLedger1.deepCopy(); }
+    public String getEnablePeriodYearGeneralLedgerReportLedger1() { return enablePeriodYearGeneralLedgerReportLedger1; }
 
     /** 读取现行期间_期号—总账报告账簿2（current_period_period_no_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodPeriodNoGeneralLedgerReportLedger2() { return currentPeriodPeriodNoGeneralLedgerReportLedger2.deepCopy(); }
+    public String getCurrentPeriodPeriodNoGeneralLedgerReportLedger2() { return currentPeriodPeriodNoGeneralLedgerReportLedger2; }
 
     /** 读取现行期间_年—总账报告账簿2（current_period_year_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentPeriodYearGeneralLedgerReportLedger2() { return currentPeriodYearGeneralLedgerReportLedger2.deepCopy(); }
+    public String getCurrentPeriodYearGeneralLedgerReportLedger2() { return currentPeriodYearGeneralLedgerReportLedger2; }
 
     /** 读取开放日期范围止—总账报告账簿2（open_date_range_end_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
     public String getOpenDateRangeEndGeneralLedgerReportLedger2() { return openDateRangeEndGeneralLedgerReportLedger2; }
@@ -774,10 +774,10 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public String getOpenDateRangeStartGeneralLedgerReportLedger2() { return openDateRangeStartGeneralLedgerReportLedger2; }
 
     /** 读取启用期间_期号—总账报告账簿2（enable_period_period_no_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodPeriodNoGeneralLedgerReportLedger2() { return enablePeriodPeriodNoGeneralLedgerReportLedger2.deepCopy(); }
+    public String getEnablePeriodPeriodNoGeneralLedgerReportLedger2() { return enablePeriodPeriodNoGeneralLedgerReportLedger2; }
 
     /** 读取启用期间_年—总账报告账簿2（enable_period_year_general_ledger_report_ledger_2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEnablePeriodYearGeneralLedgerReportLedger2() { return enablePeriodYearGeneralLedgerReportLedger2.deepCopy(); }
+    public String getEnablePeriodYearGeneralLedgerReportLedger2() { return enablePeriodYearGeneralLedgerReportLedger2; }
 
     /** 读取报告账簿1—启用备选科目（report_ledger_1_enable_alternate_account）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReportLedger1EnableAlternateAccount() { return reportLedger1EnableAlternateAccount; }
@@ -792,28 +792,28 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public Boolean getReportLedger2EnableAlternativeCashFlow() { return reportLedger2EnableAlternativeCashFlow; }
 
     /** 读取报告账簿1—备选科目表编号（report_ledger_1_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1AlternativeAccountNo() { return reportLedger1AlternativeAccountNo.deepCopy(); }
+    public String getReportLedger1AlternativeAccountNo() { return reportLedger1AlternativeAccountNo; }
 
     /** 读取报告账簿1—备选科目表名称（report_ledger_1_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1AlternativeAccountName() { return reportLedger1AlternativeAccountName.deepCopy(); }
+    public String getReportLedger1AlternativeAccountName() { return reportLedger1AlternativeAccountName; }
 
     /** 读取报告账簿2—备选科目表编号（report_ledger_2_alternative_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2AlternativeAccountNo() { return reportLedger2AlternativeAccountNo.deepCopy(); }
+    public String getReportLedger2AlternativeAccountNo() { return reportLedger2AlternativeAccountNo; }
 
     /** 读取报告账簿2—备选科目表名称（report_ledger_2_alternative_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2AlternativeAccountName() { return reportLedger2AlternativeAccountName.deepCopy(); }
+    public String getReportLedger2AlternativeAccountName() { return reportLedger2AlternativeAccountName; }
 
     /** 读取报告账簿1—备选现金流量表编号（report_ledger_1_alternative_cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1AlternativeCashFlowStatementNo() { return reportLedger1AlternativeCashFlowStatementNo.deepCopy(); }
+    public String getReportLedger1AlternativeCashFlowStatementNo() { return reportLedger1AlternativeCashFlowStatementNo; }
 
     /** 读取报告账簿1—备选现金流量表名称（report_ledger_1_alternative_cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger1AlternativeCashFlowStatementName() { return reportLedger1AlternativeCashFlowStatementName.deepCopy(); }
+    public String getReportLedger1AlternativeCashFlowStatementName() { return reportLedger1AlternativeCashFlowStatementName; }
 
     /** 读取报告账簿2—备选现金流量表编号（report_ledger_2_alternative_cash_flow_statement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2AlternativeCashFlowStatementNo() { return reportLedger2AlternativeCashFlowStatementNo.deepCopy(); }
+    public String getReportLedger2AlternativeCashFlowStatementNo() { return reportLedger2AlternativeCashFlowStatementNo; }
 
     /** 读取报告账簿2—备选现金流量表名称（report_ledger_2_alternative_cash_flow_statement_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReportLedger2AlternativeCashFlowStatementName() { return reportLedger2AlternativeCashFlowStatementName.deepCopy(); }
+    public String getReportLedger2AlternativeCashFlowStatementName() { return reportLedger2AlternativeCashFlowStatementName; }
 
     /** 读取依品号计算金额（calculate_amount_by_item_no）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getCalculateAmountByItemNo() { return calculateAmountByItemNo; }
@@ -822,22 +822,22 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public Boolean getBudgetFlag() { return budgetFlag; }
 
     /** 读取现行期间_期号—票据（twnm_current_period_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmCurrentPeriodCode() { return twnmCurrentPeriodCode.deepCopy(); }
+    public String getTwnmCurrentPeriodCode() { return twnmCurrentPeriodCode; }
 
     /** 读取现行期间_年—票据（twnm_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmCurrentYear() { return twnmCurrentYear.deepCopy(); }
+    public String getTwnmCurrentYear() { return twnmCurrentYear; }
 
     /** 读取现行期间_期号—资产（am_current_period_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmCurrentPeriodCode() { return amCurrentPeriodCode.deepCopy(); }
+    public String getAmCurrentPeriodCode() { return amCurrentPeriodCode; }
 
     /** 读取现行期间_年—资产（am_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmCurrentYear() { return amCurrentYear.deepCopy(); }
+    public String getAmCurrentYear() { return amCurrentYear; }
 
     /** 读取现行期间_年—出纳（cnnm_current_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmCurrentYear() { return cnnmCurrentYear.deepCopy(); }
+    public String getCnnmCurrentYear() { return cnnmCurrentYear; }
 
     /** 读取现行期间_期号—出纳（cnnm_current_period_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmCurrentPeriodCode() { return cnnmCurrentPeriodCode.deepCopy(); }
+    public String getCnnmCurrentPeriodCode() { return cnnmCurrentPeriodCode; }
 
     /** 读取开放日期范围止—票据（twnm_open_cutoff_date）；缺失/null和未知字段可由getSource区分。 */
     public String getTwnmOpenCutoffDate() { return twnmOpenCutoffDate; }
@@ -858,28 +858,28 @@ public final class ParaCompanyQueryRow extends E10ObservedRecord {
     public String getCnnmOpenStartDate() { return cnnmOpenStartDate; }
 
     /** 读取启用期间_期号—票据（twnm_start_period_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmStartPeriodCode() { return twnmStartPeriodCode.deepCopy(); }
+    public String getTwnmStartPeriodCode() { return twnmStartPeriodCode; }
 
     /** 读取启用期间_年—票据（twnm_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTwnmStartYear() { return twnmStartYear.deepCopy(); }
+    public String getTwnmStartYear() { return twnmStartYear; }
 
     /** 读取启用期间_期号—资产（am_start_period_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmStartPeriodCode() { return amStartPeriodCode.deepCopy(); }
+    public String getAmStartPeriodCode() { return amStartPeriodCode; }
 
     /** 读取启用期间_年—资产（am_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmStartYear() { return amStartYear.deepCopy(); }
+    public String getAmStartYear() { return amStartYear; }
 
     /** 读取启用期间_期号—出纳（cnnm_start_period_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmStartPeriodCode() { return cnnmStartPeriodCode.deepCopy(); }
+    public String getCnnmStartPeriodCode() { return cnnmStartPeriodCode; }
 
     /** 读取启用期间_年—出纳（cnnm_start_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCnnmStartYear() { return cnnmStartYear.deepCopy(); }
+    public String getCnnmStartYear() { return cnnmStartYear; }
 
     /** 读取资产类别表编号（asset_category_dataset_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryDatasetCode() { return assetCategoryDatasetCode.deepCopy(); }
+    public String getAssetCategoryDatasetCode() { return assetCategoryDatasetCode; }
 
     /** 读取资产类别表名称（asset_category_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryDatasetName() { return assetCategoryDatasetName.deepCopy(); }
+    public String getAssetCategoryDatasetName() { return assetCategoryDatasetName; }
 
     /** 读取固定资产计量模式（am_fa_measurement_mode）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAmFaMeasurementMode() { return amFaMeasurementMode; }

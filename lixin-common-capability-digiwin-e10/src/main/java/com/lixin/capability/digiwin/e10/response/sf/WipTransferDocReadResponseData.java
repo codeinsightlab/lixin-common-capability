@@ -14,45 +14,45 @@ public final class WipTransferDocReadResponseData extends E10ObservedRecord {
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单据日期；外部字段doc_date。 */
     @JsonProperty("doc_date") private final String docDate;
     /** 派工序号；外部字段dispatch_seq。 */
-    @JsonProperty("dispatch_seq") private final JsonNode dispatchSeq;
+    @JsonProperty("dispatch_seq") private final String dispatchSeq;
     /** 移出类别；外部字段transfer_out_type。 */
-    @JsonProperty("transfer_out_type") private final JsonNode transferOutType;
+    @JsonProperty("transfer_out_type") private final String transferOutType;
     /** 移出地编号；外部字段transfer_out_target_address_no。 */
-    @JsonProperty("transfer_out_target_address_no") private final JsonNode transferOutTargetAddressNo;
+    @JsonProperty("transfer_out_target_address_no") private final String transferOutTargetAddressNo;
     /** 移出地名称；外部字段transfer_out_target_address_name。 */
-    @JsonProperty("transfer_out_target_address_name") private final JsonNode transferOutTargetAddressName;
+    @JsonProperty("transfer_out_target_address_name") private final String transferOutTargetAddressName;
     /** 移出部门编号；外部字段transfer_out_department_no。 */
-    @JsonProperty("transfer_out_department_no") private final JsonNode transferOutDepartmentNo;
+    @JsonProperty("transfer_out_department_no") private final String transferOutDepartmentNo;
     /** 移出部门名称；外部字段transfer_out_department_name。 */
-    @JsonProperty("transfer_out_department_name") private final JsonNode transferOutDepartmentName;
+    @JsonProperty("transfer_out_department_name") private final String transferOutDepartmentName;
     /** 采购入库单；外部字段purchase_stock_in_no。 */
-    @JsonProperty("purchase_stock_in_no") private final JsonNode purchaseStockInNo;
+    @JsonProperty("purchase_stock_in_no") private final String purchaseStockInNo;
     /** 转移日期；外部字段transfer_date。 */
     @JsonProperty("transfer_date") private final String transferDate;
     /** 转移人员编号；外部字段transfer_personnel_no。 */
-    @JsonProperty("transfer_personnel_no") private final JsonNode transferPersonnelNo;
+    @JsonProperty("transfer_personnel_no") private final String transferPersonnelNo;
     /** 转移人员姓名；外部字段transfer_personnel_name。 */
-    @JsonProperty("transfer_personnel_name") private final JsonNode transferPersonnelName;
+    @JsonProperty("transfer_personnel_name") private final String transferPersonnelName;
     /** 转移部门编号；外部字段transfer_department_no。 */
-    @JsonProperty("transfer_department_no") private final JsonNode transferDepartmentNo;
+    @JsonProperty("transfer_department_no") private final String transferDepartmentNo;
     /** 转移部门名称；外部字段transfer_department_name。 */
-    @JsonProperty("transfer_department_name") private final JsonNode transferDepartmentName;
+    @JsonProperty("transfer_department_name") private final String transferDepartmentName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自动扣料更新码；外部字段auto_fasteners_update。 */
     @JsonProperty("auto_fasteners_update") private final Boolean autoFastenersUpdate;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -66,45 +66,45 @@ public final class WipTransferDocReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 组织类型.RTK；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 修改人.登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 修改人.用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者.登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者.用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改者.登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改者.用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改者.登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改者.用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 转移单单身；外部字段op_transfer_detail。 */
@@ -113,52 +113,52 @@ public final class WipTransferDocReadResponseData extends E10ObservedRecord {
     private WipTransferDocReadResponseData(JsonNode node) {
         super(node);
         docNo = text("doc_no");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         docDate = text("doc_date");
-        dispatchSeq = value("dispatch_seq");
-        transferOutType = value("transfer_out_type");
-        transferOutTargetAddressNo = value("transfer_out_target_address_no");
-        transferOutTargetAddressName = value("transfer_out_target_address_name");
-        transferOutDepartmentNo = value("transfer_out_department_no");
-        transferOutDepartmentName = value("transfer_out_department_name");
-        purchaseStockInNo = value("purchase_stock_in_no");
+        dispatchSeq = text("dispatch_seq");
+        transferOutType = text("transfer_out_type");
+        transferOutTargetAddressNo = text("transfer_out_target_address_no");
+        transferOutTargetAddressName = text("transfer_out_target_address_name");
+        transferOutDepartmentNo = text("transfer_out_department_no");
+        transferOutDepartmentName = text("transfer_out_department_name");
+        purchaseStockInNo = text("purchase_stock_in_no");
         transferDate = text("transfer_date");
-        transferPersonnelNo = value("transfer_personnel_no");
-        transferPersonnelName = value("transfer_personnel_name");
-        transferDepartmentNo = value("transfer_department_no");
-        transferDepartmentName = value("transfer_department_name");
-        remark = value("remark");
+        transferPersonnelNo = text("transfer_personnel_no");
+        transferPersonnelName = text("transfer_personnel_name");
+        transferDepartmentNo = text("transfer_department_no");
+        transferDepartmentName = text("transfer_department_name");
+        remark = text("remark");
         autoFastenersUpdate = exchangeBool("auto_fasteners_update");
-        approveStatus = value("approve_status");
+        approveStatus = text("approve_status");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        sourceTypeKey = value("source_type_key");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        sourceTypeKey = text("source_type_key");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         opTransferDetail = records("op_transfer_detail", WipTransferDocReadResponseDataWipTransferDocD::from);
     }
@@ -171,64 +171,64 @@ public final class WipTransferDocReadResponseData extends E10ObservedRecord {
     public String getDocNo() { return docNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单据日期（doc_date）；缺失/null和未知字段可由getSource区分。 */
     public String getDocDate() { return docDate; }
 
     /** 读取派工序号（dispatch_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDispatchSeq() { return dispatchSeq.deepCopy(); }
+    public String getDispatchSeq() { return dispatchSeq; }
 
     /** 读取移出类别（transfer_out_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutType() { return transferOutType.deepCopy(); }
+    public String getTransferOutType() { return transferOutType; }
 
     /** 读取移出地编号（transfer_out_target_address_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutTargetAddressNo() { return transferOutTargetAddressNo.deepCopy(); }
+    public String getTransferOutTargetAddressNo() { return transferOutTargetAddressNo; }
 
     /** 读取移出地名称（transfer_out_target_address_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutTargetAddressName() { return transferOutTargetAddressName.deepCopy(); }
+    public String getTransferOutTargetAddressName() { return transferOutTargetAddressName; }
 
     /** 读取移出部门编号（transfer_out_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutDepartmentNo() { return transferOutDepartmentNo.deepCopy(); }
+    public String getTransferOutDepartmentNo() { return transferOutDepartmentNo; }
 
     /** 读取移出部门名称（transfer_out_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutDepartmentName() { return transferOutDepartmentName.deepCopy(); }
+    public String getTransferOutDepartmentName() { return transferOutDepartmentName; }
 
     /** 读取采购入库单（purchase_stock_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseStockInNo() { return purchaseStockInNo.deepCopy(); }
+    public String getPurchaseStockInNo() { return purchaseStockInNo; }
 
     /** 读取转移日期（transfer_date）；缺失/null和未知字段可由getSource区分。 */
     public String getTransferDate() { return transferDate; }
 
     /** 读取转移人员编号（transfer_personnel_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPersonnelNo() { return transferPersonnelNo.deepCopy(); }
+    public String getTransferPersonnelNo() { return transferPersonnelNo; }
 
     /** 读取转移人员姓名（transfer_personnel_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferPersonnelName() { return transferPersonnelName.deepCopy(); }
+    public String getTransferPersonnelName() { return transferPersonnelName; }
 
     /** 读取转移部门编号（transfer_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferDepartmentNo() { return transferDepartmentNo.deepCopy(); }
+    public String getTransferDepartmentNo() { return transferDepartmentNo; }
 
     /** 读取转移部门名称（transfer_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferDepartmentName() { return transferDepartmentName.deepCopy(); }
+    public String getTransferDepartmentName() { return transferDepartmentName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自动扣料更新码（auto_fasteners_update）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAutoFastenersUpdate() { return autoFastenersUpdate; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -249,22 +249,22 @@ public final class WipTransferDocReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -273,40 +273,40 @@ public final class WipTransferDocReadResponseData extends E10ObservedRecord {
     public String getUdf042() { return udf042; }
 
     /** 读取组织类型.RTK（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取修改人.登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取修改人.用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者.登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者.用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改者.登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改者.用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改者.登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改者.用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

@@ -7,48 +7,48 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_PAYMENT_TERM Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_PAYMENT_TERM Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PaymentTermQueryRow extends E10ObservedRecord {
     /** 付款条件类型；外部字段payment_condition_type。 */
-    @JsonProperty("payment_condition_type") private final JsonNode paymentConditionType;
+    @JsonProperty("payment_condition_type") private final String paymentConditionType;
     /** 付款条件编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 范围；外部字段range。 */
-    @JsonProperty("range") private final JsonNode range;
+    @JsonProperty("range") private final String range;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者名称；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 起算日类型；外部字段start_calculate_date_type。 */
-    @JsonProperty("start_calculate_date_type") private final JsonNode startCalculateDateType;
+    @JsonProperty("start_calculate_date_type") private final String startCalculateDateType;
     /** 是否加日；外部字段is_add_day。 */
     @JsonProperty("is_add_day") private final Boolean isAddDay;
     /** 是否加月；外部字段is_add_month。 */
@@ -74,7 +74,7 @@ public final class PaymentTermQueryRow extends E10ObservedRecord {
     /** 兑现加月；外部字段cash_added_month。 */
     @JsonProperty("cash_added_month") private final BigInteger cashAddedMonth;
     /** 兑现起算日类型；外部字段cashing_start_calculate_date_type。 */
-    @JsonProperty("cashing_start_calculate_date_type") private final JsonNode cashingStartCalculateDateType;
+    @JsonProperty("cashing_start_calculate_date_type") private final String cashingStartCalculateDateType;
     /** 折扣方式；外部字段discount_method。 */
     @JsonProperty("discount_method") private final BigInteger discountMethod;
     /** 折扣期间1；外部字段discount_day1。 */
@@ -92,25 +92,25 @@ public final class PaymentTermQueryRow extends E10ObservedRecord {
 
     private PaymentTermQueryRow(JsonNode node) {
         super(node);
-        paymentConditionType = value("payment_condition_type");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
-        range = value("range");
-        approveStatus = value("approve_status");
-        remark = value("remark");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        paymentConditionType = text("payment_condition_type");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionName = text("payment_condition_name");
+        range = text("range");
+        approveStatus = text("approve_status");
+        remark = text("remark");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        startCalculateDateType = value("start_calculate_date_type");
+        startCalculateDateType = text("start_calculate_date_type");
         isAddDay = bool("is_add_day");
         isAddMonth = bool("is_add_month");
         isMeetSomeDay = bool("is_meet_some_day");
@@ -123,7 +123,7 @@ public final class PaymentTermQueryRow extends E10ObservedRecord {
         cashingMeetSomeDay = integer("cashing_meet_some_day");
         cashAddedDay = integer("cash_added_day");
         cashAddedMonth = integer("cash_added_month");
-        cashingStartCalculateDateType = value("cashing_start_calculate_date_type");
+        cashingStartCalculateDateType = text("cashing_start_calculate_date_type");
         discountMethod = integer("discount_method");
         discountDay1 = integer("discount_day1");
         discountDay2 = integer("discount_day2");
@@ -138,61 +138,61 @@ public final class PaymentTermQueryRow extends E10ObservedRecord {
     public static PaymentTermQueryRow from(JsonNode node) { return new PaymentTermQueryRow(node); }
 
     /** 读取付款条件类型（payment_condition_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionType() { return paymentConditionType.deepCopy(); }
+    public String getPaymentConditionType() { return paymentConditionType; }
 
     /** 读取付款条件编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取范围（range）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRange() { return range.deepCopy(); }
+    public String getRange() { return range; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者名称（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取起算日类型（start_calculate_date_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStartCalculateDateType() { return startCalculateDateType.deepCopy(); }
+    public String getStartCalculateDateType() { return startCalculateDateType; }
 
     /** 读取是否加日（is_add_day）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsAddDay() { return isAddDay; }
@@ -231,7 +231,7 @@ public final class PaymentTermQueryRow extends E10ObservedRecord {
     public BigInteger getCashAddedMonth() { return cashAddedMonth; }
 
     /** 读取兑现起算日类型（cashing_start_calculate_date_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCashingStartCalculateDateType() { return cashingStartCalculateDateType.deepCopy(); }
+    public String getCashingStartCalculateDateType() { return cashingStartCalculateDateType; }
 
     /** 读取折扣方式（discount_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getDiscountMethod() { return discountMethod; }

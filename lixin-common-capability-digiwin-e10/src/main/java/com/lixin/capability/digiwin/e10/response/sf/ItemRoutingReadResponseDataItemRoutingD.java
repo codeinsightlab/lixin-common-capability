@@ -11,95 +11,95 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingReadResponseDataItemRoutingD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 工序；外部字段subop_no。 */
-    @JsonProperty("subop_no") private final JsonNode subopNo;
+    @JsonProperty("subop_no") private final String subopNo;
     /** 工艺编号；外部字段product_process_no。 */
-    @JsonProperty("product_process_no") private final JsonNode productProcessNo;
+    @JsonProperty("product_process_no") private final String productProcessNo;
     /** 工艺名称；外部字段product_process_name。 */
-    @JsonProperty("product_process_name") private final JsonNode productProcessName;
+    @JsonProperty("product_process_name") private final String productProcessName;
     /** 工艺说明；外部字段op_description。 */
-    @JsonProperty("op_description") private final JsonNode opDescription;
+    @JsonProperty("op_description") private final String opDescription;
     /** 性质；外部字段op_property。 */
-    @JsonProperty("op_property") private final JsonNode opProperty;
+    @JsonProperty("op_property") private final String opProperty;
     /** 重设工作中心约束；外部字段reset_workstation_constrain。 */
-    @JsonProperty("reset_workstation_constrain") private final JsonNode resetWorkstationConstrain;
+    @JsonProperty("reset_workstation_constrain") private final String resetWorkstationConstrain;
     /** 工作中心约束；外部字段workstation_constrain。 */
-    @JsonProperty("workstation_constrain") private final JsonNode workstationConstrain;
+    @JsonProperty("workstation_constrain") private final String workstationConstrain;
     /** 拆并方式；外部字段disassemble_merge。 */
-    @JsonProperty("disassemble_merge") private final JsonNode disassembleMerge;
+    @JsonProperty("disassemble_merge") private final String disassembleMerge;
     /** 质检模式；外部字段quality_inspection_mode。 */
-    @JsonProperty("quality_inspection_mode") private final JsonNode qualityInspectionMode;
+    @JsonProperty("quality_inspection_mode") private final String qualityInspectionMode;
     /** 自动判定；外部字段auto_judge。 */
-    @JsonProperty("auto_judge") private final JsonNode autoJudge;
+    @JsonProperty("auto_judge") private final String autoJudge;
     /** 加工前单位编号；外部字段before_process_unit_no。 */
-    @JsonProperty("before_process_unit_no") private final JsonNode beforeProcessUnitNo;
+    @JsonProperty("before_process_unit_no") private final String beforeProcessUnitNo;
     /** 加工前单位名称；外部字段before_process_unit_name。 */
-    @JsonProperty("before_process_unit_name") private final JsonNode beforeProcessUnitName;
+    @JsonProperty("before_process_unit_name") private final String beforeProcessUnitName;
     /** 加工后单位编号；外部字段after_process_unit_no。 */
-    @JsonProperty("after_process_unit_no") private final JsonNode afterProcessUnitNo;
+    @JsonProperty("after_process_unit_no") private final String afterProcessUnitNo;
     /** 加工后单位名称；外部字段after_process_unit_name。 */
-    @JsonProperty("after_process_unit_name") private final JsonNode afterProcessUnitName;
+    @JsonProperty("after_process_unit_name") private final String afterProcessUnitName;
     /** 转换率；外部字段conversion_rate。 */
-    @JsonProperty("conversion_rate") private final JsonNode conversionRate;
+    @JsonProperty("conversion_rate") private final String conversionRate;
     /** 底数；外部字段base_number。 */
-    @JsonProperty("base_number") private final JsonNode baseNumber;
+    @JsonProperty("base_number") private final String baseNumber;
     /** 超入率；外部字段over_stock_in_rate。 */
-    @JsonProperty("over_stock_in_rate") private final JsonNode overStockInRate;
+    @JsonProperty("over_stock_in_rate") private final String overStockInRate;
     /** 变动人时(秒)；外部字段var_labor_hours。 */
-    @JsonProperty("var_labor_hours") private final JsonNode varLaborHours;
+    @JsonProperty("var_labor_hours") private final String varLaborHours;
     /** 固定人时(秒)；外部字段fix_labor_hours。 */
-    @JsonProperty("fix_labor_hours") private final JsonNode fixLaborHours;
+    @JsonProperty("fix_labor_hours") private final String fixLaborHours;
     /** 变动机时(秒)；外部字段var_machine_hours。 */
-    @JsonProperty("var_machine_hours") private final JsonNode varMachineHours;
+    @JsonProperty("var_machine_hours") private final String varMachineHours;
     /** 固定机时(秒)；外部字段fix_machine_hours。 */
-    @JsonProperty("fix_machine_hours") private final JsonNode fixMachineHours;
+    @JsonProperty("fix_machine_hours") private final String fixMachineHours;
     /** 工时批量；外部字段work_hours_batch_qty。 */
-    @JsonProperty("work_hours_batch_qty") private final JsonNode workHoursBatchQty;
+    @JsonProperty("work_hours_batch_qty") private final String workHoursBatchQty;
     /** 计件单价；外部字段valuation_price。 */
-    @JsonProperty("valuation_price") private final JsonNode valuationPrice;
+    @JsonProperty("valuation_price") private final String valuationPrice;
     /** 变动前置天数；外部字段var_lead_days。 */
-    @JsonProperty("var_lead_days") private final JsonNode varLeadDays;
+    @JsonProperty("var_lead_days") private final String varLeadDays;
     /** 固定前置天数；外部字段fix_lead_days。 */
-    @JsonProperty("fix_lead_days") private final JsonNode fixLeadDays;
+    @JsonProperty("fix_lead_days") private final String fixLeadDays;
     /** 每小时工资；外部字段hourly_wages。 */
-    @JsonProperty("hourly_wages") private final JsonNode hourlyWages;
+    @JsonProperty("hourly_wages") private final String hourlyWages;
     /** 落后天数；外部字段lag_days。 */
-    @JsonProperty("lag_days") private final JsonNode lagDays;
+    @JsonProperty("lag_days") private final String lagDays;
     /** 转移批量；外部字段transfer_batch_qty。 */
-    @JsonProperty("transfer_batch_qty") private final JsonNode transferBatchQty;
+    @JsonProperty("transfer_batch_qty") private final String transferBatchQty;
     /** 起讫标记；外部字段position_flag。 */
-    @JsonProperty("position_flag") private final JsonNode positionFlag;
+    @JsonProperty("position_flag") private final String positionFlag;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 产品工艺路线路径；外部字段product_process_path_detail。 */
     @JsonProperty("product_process_path_detail") private final List<ItemRoutingReadResponseDataItemRoutingDItemRoutingPath> productProcessPathDetail;
     /** 产品工艺路线子工艺；外部字段product_process_sub_op_info。 */
@@ -109,51 +109,51 @@ public final class ItemRoutingReadResponseDataItemRoutingD extends E10ObservedRe
 
     private ItemRoutingReadResponseDataItemRoutingD(JsonNode node) {
         super(node);
-        seq = value("seq");
-        subopNo = value("subop_no");
-        productProcessNo = value("product_process_no");
-        productProcessName = value("product_process_name");
-        opDescription = value("op_description");
-        opProperty = value("op_property");
-        resetWorkstationConstrain = value("reset_workstation_constrain");
-        workstationConstrain = value("workstation_constrain");
-        disassembleMerge = value("disassemble_merge");
-        qualityInspectionMode = value("quality_inspection_mode");
-        autoJudge = value("auto_judge");
-        beforeProcessUnitNo = value("before_process_unit_no");
-        beforeProcessUnitName = value("before_process_unit_name");
-        afterProcessUnitNo = value("after_process_unit_no");
-        afterProcessUnitName = value("after_process_unit_name");
-        conversionRate = value("conversion_rate");
-        baseNumber = value("base_number");
-        overStockInRate = value("over_stock_in_rate");
-        varLaborHours = value("var_labor_hours");
-        fixLaborHours = value("fix_labor_hours");
-        varMachineHours = value("var_machine_hours");
-        fixMachineHours = value("fix_machine_hours");
-        workHoursBatchQty = value("work_hours_batch_qty");
-        valuationPrice = value("valuation_price");
-        varLeadDays = value("var_lead_days");
-        fixLeadDays = value("fix_lead_days");
-        hourlyWages = value("hourly_wages");
-        lagDays = value("lag_days");
-        transferBatchQty = value("transfer_batch_qty");
-        positionFlag = value("position_flag");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        seq = text("seq");
+        subopNo = text("subop_no");
+        productProcessNo = text("product_process_no");
+        productProcessName = text("product_process_name");
+        opDescription = text("op_description");
+        opProperty = text("op_property");
+        resetWorkstationConstrain = text("reset_workstation_constrain");
+        workstationConstrain = text("workstation_constrain");
+        disassembleMerge = text("disassemble_merge");
+        qualityInspectionMode = text("quality_inspection_mode");
+        autoJudge = text("auto_judge");
+        beforeProcessUnitNo = text("before_process_unit_no");
+        beforeProcessUnitName = text("before_process_unit_name");
+        afterProcessUnitNo = text("after_process_unit_no");
+        afterProcessUnitName = text("after_process_unit_name");
+        conversionRate = text("conversion_rate");
+        baseNumber = text("base_number");
+        overStockInRate = text("over_stock_in_rate");
+        varLaborHours = text("var_labor_hours");
+        fixLaborHours = text("fix_labor_hours");
+        varMachineHours = text("var_machine_hours");
+        fixMachineHours = text("fix_machine_hours");
+        workHoursBatchQty = text("work_hours_batch_qty");
+        valuationPrice = text("valuation_price");
+        varLeadDays = text("var_lead_days");
+        fixLeadDays = text("fix_lead_days");
+        hourlyWages = text("hourly_wages");
+        lagDays = text("lag_days");
+        transferBatchQty = text("transfer_batch_qty");
+        positionFlag = text("position_flag");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         productProcessPathDetail = records("product_process_path_detail", ItemRoutingReadResponseDataItemRoutingDItemRoutingPath::from);
         productProcessSubOpInfo = records("product_process_sub_op_info", ItemRoutingReadResponseDataItemRoutingDItemRoutingSubOperation::from);
         productProcessWorkstationDetail = records("product_process_workstation_detail", ItemRoutingReadResponseDataItemRoutingDItemRoutingWorkCenter::from);
@@ -164,139 +164,139 @@ public final class ItemRoutingReadResponseDataItemRoutingD extends E10ObservedRe
     public static ItemRoutingReadResponseDataItemRoutingD from(JsonNode node) { return new ItemRoutingReadResponseDataItemRoutingD(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取工序（subop_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubopNo() { return subopNo.deepCopy(); }
+    public String getSubopNo() { return subopNo; }
 
     /** 读取工艺编号（product_process_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductProcessNo() { return productProcessNo.deepCopy(); }
+    public String getProductProcessNo() { return productProcessNo; }
 
     /** 读取工艺名称（product_process_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductProcessName() { return productProcessName.deepCopy(); }
+    public String getProductProcessName() { return productProcessName; }
 
     /** 读取工艺说明（op_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpDescription() { return opDescription.deepCopy(); }
+    public String getOpDescription() { return opDescription; }
 
     /** 读取性质（op_property）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpProperty() { return opProperty.deepCopy(); }
+    public String getOpProperty() { return opProperty; }
 
     /** 读取重设工作中心约束（reset_workstation_constrain）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResetWorkstationConstrain() { return resetWorkstationConstrain.deepCopy(); }
+    public String getResetWorkstationConstrain() { return resetWorkstationConstrain; }
 
     /** 读取工作中心约束（workstation_constrain）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationConstrain() { return workstationConstrain.deepCopy(); }
+    public String getWorkstationConstrain() { return workstationConstrain; }
 
     /** 读取拆并方式（disassemble_merge）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDisassembleMerge() { return disassembleMerge.deepCopy(); }
+    public String getDisassembleMerge() { return disassembleMerge; }
 
     /** 读取质检模式（quality_inspection_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQualityInspectionMode() { return qualityInspectionMode.deepCopy(); }
+    public String getQualityInspectionMode() { return qualityInspectionMode; }
 
     /** 读取自动判定（auto_judge）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAutoJudge() { return autoJudge.deepCopy(); }
+    public String getAutoJudge() { return autoJudge; }
 
     /** 读取加工前单位编号（before_process_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeforeProcessUnitNo() { return beforeProcessUnitNo.deepCopy(); }
+    public String getBeforeProcessUnitNo() { return beforeProcessUnitNo; }
 
     /** 读取加工前单位名称（before_process_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBeforeProcessUnitName() { return beforeProcessUnitName.deepCopy(); }
+    public String getBeforeProcessUnitName() { return beforeProcessUnitName; }
 
     /** 读取加工后单位编号（after_process_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAfterProcessUnitNo() { return afterProcessUnitNo.deepCopy(); }
+    public String getAfterProcessUnitNo() { return afterProcessUnitNo; }
 
     /** 读取加工后单位名称（after_process_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAfterProcessUnitName() { return afterProcessUnitName.deepCopy(); }
+    public String getAfterProcessUnitName() { return afterProcessUnitName; }
 
     /** 读取转换率（conversion_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getConversionRate() { return conversionRate.deepCopy(); }
+    public String getConversionRate() { return conversionRate; }
 
     /** 读取底数（base_number）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBaseNumber() { return baseNumber.deepCopy(); }
+    public String getBaseNumber() { return baseNumber; }
 
     /** 读取超入率（over_stock_in_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOverStockInRate() { return overStockInRate.deepCopy(); }
+    public String getOverStockInRate() { return overStockInRate; }
 
     /** 读取变动人时(秒)（var_labor_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVarLaborHours() { return varLaborHours.deepCopy(); }
+    public String getVarLaborHours() { return varLaborHours; }
 
     /** 读取固定人时(秒)（fix_labor_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFixLaborHours() { return fixLaborHours.deepCopy(); }
+    public String getFixLaborHours() { return fixLaborHours; }
 
     /** 读取变动机时(秒)（var_machine_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVarMachineHours() { return varMachineHours.deepCopy(); }
+    public String getVarMachineHours() { return varMachineHours; }
 
     /** 读取固定机时(秒)（fix_machine_hours）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFixMachineHours() { return fixMachineHours.deepCopy(); }
+    public String getFixMachineHours() { return fixMachineHours; }
 
     /** 读取工时批量（work_hours_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkHoursBatchQty() { return workHoursBatchQty.deepCopy(); }
+    public String getWorkHoursBatchQty() { return workHoursBatchQty; }
 
     /** 读取计件单价（valuation_price）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationPrice() { return valuationPrice.deepCopy(); }
+    public String getValuationPrice() { return valuationPrice; }
 
     /** 读取变动前置天数（var_lead_days）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVarLeadDays() { return varLeadDays.deepCopy(); }
+    public String getVarLeadDays() { return varLeadDays; }
 
     /** 读取固定前置天数（fix_lead_days）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFixLeadDays() { return fixLeadDays.deepCopy(); }
+    public String getFixLeadDays() { return fixLeadDays; }
 
     /** 读取每小时工资（hourly_wages）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getHourlyWages() { return hourlyWages.deepCopy(); }
+    public String getHourlyWages() { return hourlyWages; }
 
     /** 读取落后天数（lag_days）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLagDays() { return lagDays.deepCopy(); }
+    public String getLagDays() { return lagDays; }
 
     /** 读取转移批量（transfer_batch_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferBatchQty() { return transferBatchQty.deepCopy(); }
+    public String getTransferBatchQty() { return transferBatchQty; }
 
     /** 读取起讫标记（position_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPositionFlag() { return positionFlag.deepCopy(); }
+    public String getPositionFlag() { return positionFlag; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取产品工艺路线路径（product_process_path_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<ItemRoutingReadResponseDataItemRoutingDItemRoutingPath> getProductProcessPathDetail() { return productProcessPathDetail; }

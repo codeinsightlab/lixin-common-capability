@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SD_CUSTOMER_ITEM Update_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,66 +9,66 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerItemUpdateRequest {
     /** 客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private JsonNode customerItemName;
+    @JsonProperty("customer_item_name") private String customerItemName;
     /** 读取客户品名（customer_item_name）；null表示未提供。 */
-    public JsonNode getCustomerItemName() { return customerItemName == null ? null : customerItemName.deepCopy(); }
+    public String getCustomerItemName() { return customerItemName; }
     /** 设置客户品名（customer_item_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemName(JsonNode value) { customerItemName = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemName(String value) { customerItemName = value; }
 
     /** 客户规格；外部字段customer_item_spec。 */
-    @JsonProperty("customer_item_spec") private JsonNode customerItemSpec;
+    @JsonProperty("customer_item_spec") private String customerItemSpec;
     /** 读取客户规格（customer_item_spec）；null表示未提供。 */
-    public JsonNode getCustomerItemSpec() { return customerItemSpec == null ? null : customerItemSpec.deepCopy(); }
+    public String getCustomerItemSpec() { return customerItemSpec; }
     /** 设置客户规格（customer_item_spec）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemSpec(JsonNode value) { customerItemSpec = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemSpec(String value) { customerItemSpec = value; }
 
     /** 客户商品描述；外部字段customer_item_description。 */
-    @JsonProperty("customer_item_description") private JsonNode customerItemDescription;
+    @JsonProperty("customer_item_description") private String customerItemDescription;
     /** 读取客户商品描述（customer_item_description）；null表示未提供。 */
-    public JsonNode getCustomerItemDescription() { return customerItemDescription == null ? null : customerItemDescription.deepCopy(); }
+    public String getCustomerItemDescription() { return customerItemDescription; }
     /** 设置客户商品描述（customer_item_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemDescription(JsonNode value) { customerItemDescription = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemDescription(String value) { customerItemDescription = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private JsonNode omRegionId;
+    @JsonProperty("om_region_id") private String omRegionId;
     /** 读取营运域编号（om_region_id）；null表示未提供。 */
-    public JsonNode getOmRegionId() { return omRegionId == null ? null : omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
     /** 设置营运域编号（om_region_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmRegionId(JsonNode value) { omRegionId = value == null ? null : value.deepCopy(); }
+    public void setOmRegionId(String value) { omRegionId = value; }
 
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private String customerItemNo;
     /** 读取客户品号（customer_item_no）；null表示未提供。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo == null ? null : customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
     /** 设置客户品号（customer_item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerItemNo(JsonNode value) { customerItemNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerItemNo(String value) { customerItemNo = value; }
 
 }

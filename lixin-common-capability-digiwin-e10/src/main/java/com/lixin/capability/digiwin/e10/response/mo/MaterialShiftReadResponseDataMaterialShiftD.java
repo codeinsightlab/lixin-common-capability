@@ -12,65 +12,65 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MaterialShiftReadResponseDataMaterialShiftD extends E10ObservedRecord {
     /** 挪出工单；外部字段move_out_wo_no。 */
-    @JsonProperty("move_out_wo_no") private final JsonNode moveOutWoNo;
+    @JsonProperty("move_out_wo_no") private final String moveOutWoNo;
     /** 材料品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 材料品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 挪出项目编号；外部字段move_out_project_no。 */
-    @JsonProperty("move_out_project_no") private final JsonNode moveOutProjectNo;
+    @JsonProperty("move_out_project_no") private final String moveOutProjectNo;
     /** 挪出项目名称；外部字段move_out_project_name。 */
-    @JsonProperty("move_out_project_name") private final JsonNode moveOutProjectName;
+    @JsonProperty("move_out_project_name") private final String moveOutProjectName;
     /** 挪出工序；外部字段move_out_sub_op_no。 */
-    @JsonProperty("move_out_sub_op_no") private final JsonNode moveOutSubOpNo;
+    @JsonProperty("move_out_sub_op_no") private final String moveOutSubOpNo;
     /** 挪料数量；外部字段move_material_qty。 */
     @JsonProperty("move_material_qty") private final BigDecimal moveMaterialQty;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 第二数量；外部字段second_qty。 */
     @JsonProperty("second_qty") private final BigDecimal secondQty;
     /** 库存单位数量；外部字段inventory_qty。 */
     @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
     /** 仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 仓库名称；外部字段warehouse_name。 */
-    @JsonProperty("warehouse_name") private final JsonNode warehouseName;
+    @JsonProperty("warehouse_name") private final String warehouseName;
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位名称；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private final String effectiveDate;
     /** 有效截止日期；外部字段effective_deadline。 */
     @JsonProperty("effective_deadline") private final String effectiveDeadline;
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
+    @JsonProperty("lot_no") private final String lotNo;
     /** 批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
+    @JsonProperty("lot_description") private final String lotDescription;
     /** 挪出工艺编号；外部字段move_out_op_no。 */
-    @JsonProperty("move_out_op_no") private final JsonNode moveOutOpNo;
+    @JsonProperty("move_out_op_no") private final String moveOutOpNo;
     /** 挪出工艺名称；外部字段move_out_op_name。 */
-    @JsonProperty("move_out_op_name") private final JsonNode moveOutOpName;
+    @JsonProperty("move_out_op_name") private final String moveOutOpName;
     /** 挪入工单；外部字段move_in_wo_no。 */
-    @JsonProperty("move_in_wo_no") private final JsonNode moveInWoNo;
+    @JsonProperty("move_in_wo_no") private final String moveInWoNo;
     /** 挪入项目编号；外部字段move_in_project_no。 */
-    @JsonProperty("move_in_project_no") private final JsonNode moveInProjectNo;
+    @JsonProperty("move_in_project_no") private final String moveInProjectNo;
     /** 挪入项目名称；外部字段move_in_project_name。 */
-    @JsonProperty("move_in_project_name") private final JsonNode moveInProjectName;
+    @JsonProperty("move_in_project_name") private final String moveInProjectName;
     /** 挪入工艺编号；外部字段move_in_op_no。 */
-    @JsonProperty("move_in_op_no") private final JsonNode moveInOpNo;
+    @JsonProperty("move_in_op_no") private final String moveInOpNo;
     /** 挪入工艺名称；外部字段move_in_op_name。 */
-    @JsonProperty("move_in_op_name") private final JsonNode moveInOpName;
+    @JsonProperty("move_in_op_name") private final String moveInOpName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 自定义字段0；外部字段udf001。 */
@@ -86,56 +86,56 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 挪入工序；外部字段move_in_sub_op_no。 */
-    @JsonProperty("move_in_sub_op_no") private final JsonNode moveInSubOpNo;
+    @JsonProperty("move_in_sub_op_no") private final String moveInSubOpNo;
 
     private MaterialShiftReadResponseDataMaterialShiftD(JsonNode node) {
         super(node);
-        moveOutWoNo = value("move_out_wo_no");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        moveOutProjectNo = value("move_out_project_no");
-        moveOutProjectName = value("move_out_project_name");
-        moveOutSubOpNo = value("move_out_sub_op_no");
+        moveOutWoNo = text("move_out_wo_no");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        moveOutProjectNo = text("move_out_project_no");
+        moveOutProjectName = text("move_out_project_name");
+        moveOutSubOpNo = text("move_out_sub_op_no");
         moveMaterialQty = exchangeDecimal("move_material_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
         secondQty = exchangeDecimal("second_qty");
         inventoryQty = exchangeDecimal("inventory_qty");
-        warehouseNo = value("warehouse_no");
-        warehouseName = value("warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
+        warehouseNo = text("warehouse_no");
+        warehouseName = text("warehouse_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
         effectiveDate = text("effective_date");
         effectiveDeadline = text("effective_deadline");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
-        moveOutOpNo = value("move_out_op_no");
-        moveOutOpName = value("move_out_op_name");
-        moveInWoNo = value("move_in_wo_no");
-        moveInProjectNo = value("move_in_project_no");
-        moveInProjectName = value("move_in_project_name");
-        moveInOpNo = value("move_in_op_no");
-        moveInOpName = value("move_in_op_name");
-        remark = value("remark");
+        lotNo = text("lot_no");
+        lotDescription = text("lot_description");
+        moveOutOpNo = text("move_out_op_no");
+        moveOutOpName = text("move_out_op_name");
+        moveInWoNo = text("move_in_wo_no");
+        moveInProjectNo = text("move_in_project_no");
+        moveInProjectName = text("move_in_project_name");
+        moveInOpNo = text("move_in_op_no");
+        moveInOpName = text("move_in_op_name");
+        remark = text("remark");
         seq = exchangeInteger("seq");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -143,15 +143,15 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        moveInSubOpNo = value("move_in_sub_op_no");
+        moveInSubOpNo = text("move_in_sub_op_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -159,40 +159,40 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
     public static MaterialShiftReadResponseDataMaterialShiftD from(JsonNode node) { return new MaterialShiftReadResponseDataMaterialShiftD(node); }
 
     /** 读取挪出工单（move_out_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutWoNo() { return moveOutWoNo.deepCopy(); }
+    public String getMoveOutWoNo() { return moveOutWoNo; }
 
     /** 读取材料品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取材料品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取挪出项目编号（move_out_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutProjectNo() { return moveOutProjectNo.deepCopy(); }
+    public String getMoveOutProjectNo() { return moveOutProjectNo; }
 
     /** 读取挪出项目名称（move_out_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutProjectName() { return moveOutProjectName.deepCopy(); }
+    public String getMoveOutProjectName() { return moveOutProjectName; }
 
     /** 读取挪出工序（move_out_sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutSubOpNo() { return moveOutSubOpNo.deepCopy(); }
+    public String getMoveOutSubOpNo() { return moveOutSubOpNo; }
 
     /** 读取挪料数量（move_material_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getMoveMaterialQty() { return moveMaterialQty; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSecondQty() { return secondQty; }
@@ -201,16 +201,16 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
     public BigDecimal getInventoryQty() { return inventoryQty; }
 
     /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取仓库名称（warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseName() { return warehouseName.deepCopy(); }
+    public String getWarehouseName() { return warehouseName; }
 
     /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public String getEffectiveDate() { return effectiveDate; }
@@ -219,34 +219,34 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
     public String getEffectiveDeadline() { return effectiveDeadline; }
 
     /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
 
     /** 读取批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
+    public String getLotDescription() { return lotDescription; }
 
     /** 读取挪出工艺编号（move_out_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpNo() { return moveOutOpNo.deepCopy(); }
+    public String getMoveOutOpNo() { return moveOutOpNo; }
 
     /** 读取挪出工艺名称（move_out_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveOutOpName() { return moveOutOpName.deepCopy(); }
+    public String getMoveOutOpName() { return moveOutOpName; }
 
     /** 读取挪入工单（move_in_wo_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInWoNo() { return moveInWoNo.deepCopy(); }
+    public String getMoveInWoNo() { return moveInWoNo; }
 
     /** 读取挪入项目编号（move_in_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInProjectNo() { return moveInProjectNo.deepCopy(); }
+    public String getMoveInProjectNo() { return moveInProjectNo; }
 
     /** 读取挪入项目名称（move_in_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInProjectName() { return moveInProjectName.deepCopy(); }
+    public String getMoveInProjectName() { return moveInProjectName; }
 
     /** 读取挪入工艺编号（move_in_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpNo() { return moveInOpNo.deepCopy(); }
+    public String getMoveInOpNo() { return moveInOpNo; }
 
     /** 读取挪入工艺名称（move_in_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInOpName() { return moveInOpName.deepCopy(); }
+    public String getMoveInOpName() { return moveInOpName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSeq() { return seq; }
@@ -270,22 +270,22 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -294,6 +294,6 @@ public final class MaterialShiftReadResponseDataMaterialShiftD extends E10Observ
     public String getUdf042() { return udf042; }
 
     /** 读取挪入工序（move_in_sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMoveInSubOpNo() { return moveInSubOpNo.deepCopy(); }
+    public String getMoveInSubOpNo() { return moveInSubOpNo; }
 
 }

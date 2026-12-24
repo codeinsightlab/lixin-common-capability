@@ -10,53 +10,53 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomReadResponseDataBomProduct extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 主产品特征码编号；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 主产品特征码规格；外部字段main_feature_no_spec。 */
-    @JsonProperty("main_feature_no_spec") private final JsonNode mainFeatureNoSpec;
+    @JsonProperty("main_feature_no_spec") private final String mainFeatureNoSpec;
     /** 产出类型；外部字段output_type。 */
-    @JsonProperty("output_type") private final JsonNode outputType;
+    @JsonProperty("output_type") private final String outputType;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 品号规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码编号；外部字段item_feature_no1。 */
-    @JsonProperty("item_feature_no1") private final JsonNode itemFeatureNo1;
+    @JsonProperty("item_feature_no1") private final String itemFeatureNo1;
     /** 特征码规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
+    @JsonProperty("feature_no_spec") private final String featureNoSpec;
     /** 图号；外部字段drawing_no。 */
-    @JsonProperty("drawing_no") private final JsonNode drawingNo;
+    @JsonProperty("drawing_no") private final String drawingNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 产出比率；外部字段output_rate。 */
-    @JsonProperty("output_rate") private final JsonNode outputRate;
+    @JsonProperty("output_rate") private final String outputRate;
     /** 产出量；外部字段output_qty。 */
-    @JsonProperty("output_qty") private final JsonNode outputQty;
+    @JsonProperty("output_qty") private final String outputQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private BomReadResponseDataBomProduct(JsonNode node) {
         super(node);
-        seq = value("seq");
-        itemFeatureNo = value("item_feature_no");
-        mainFeatureNoSpec = value("main_feature_no_spec");
-        outputType = value("output_type");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo1 = value("item_feature_no1");
-        featureNoSpec = value("feature_no_spec");
-        drawingNo = value("drawing_no");
-        unitName = value("unit_name");
-        unitNo = value("unit_no");
-        outputRate = value("output_rate");
-        outputQty = value("output_qty");
-        remark = value("remark");
+        seq = text("seq");
+        itemFeatureNo = text("item_feature_no");
+        mainFeatureNoSpec = text("main_feature_no_spec");
+        outputType = text("output_type");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo1 = text("item_feature_no1");
+        featureNoSpec = text("feature_no_spec");
+        drawingNo = text("drawing_no");
+        unitName = text("unit_name");
+        unitNo = text("unit_no");
+        outputRate = text("output_rate");
+        outputQty = text("output_qty");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -64,48 +64,48 @@ public final class BomReadResponseDataBomProduct extends E10ObservedRecord {
     public static BomReadResponseDataBomProduct from(JsonNode node) { return new BomReadResponseDataBomProduct(node); }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取主产品特征码编号（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取主产品特征码规格（main_feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMainFeatureNoSpec() { return mainFeatureNoSpec.deepCopy(); }
+    public String getMainFeatureNoSpec() { return mainFeatureNoSpec; }
 
     /** 读取产出类型（output_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputType() { return outputType.deepCopy(); }
+    public String getOutputType() { return outputType; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取品号规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码编号（item_feature_no1）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo1() { return itemFeatureNo1.deepCopy(); }
+    public String getItemFeatureNo1() { return itemFeatureNo1; }
 
     /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
+    public String getFeatureNoSpec() { return featureNoSpec; }
 
     /** 读取图号（drawing_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDrawingNo() { return drawingNo.deepCopy(); }
+    public String getDrawingNo() { return drawingNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取产出比率（output_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputRate() { return outputRate.deepCopy(); }
+    public String getOutputRate() { return outputRate; }
 
     /** 读取产出量（output_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutputQty() { return outputQty.deepCopy(); }
+    public String getOutputQty() { return outputQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

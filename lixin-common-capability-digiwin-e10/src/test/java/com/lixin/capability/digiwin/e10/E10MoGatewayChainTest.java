@@ -40,7 +40,7 @@ class E10MoGatewayChainTest {
         String create = "{\"dataExchangeProjectID\":\"Create_0001\",\"datas\":[{\"item_no\":\"0007\","
                 + "\"stock_in_application\":\"True\",\"plan_qty\":12.125,\"wo_product_info\":[{"
                 + "\"output_type\":\"1\",\"plan_qty\":12.125}]}]}";
-        String read = "{\"dataExchangeProjectID\":\"Read_0001\",\"data_keys\":[{\"DOC_NO\":\"00042\"}]}";
+        String read = "{\"dataExchangeProjectID\":\"Read_0001\",\"data_keys\":[{\"doc_no\":\"00042\"}]}";
         try (Fixture f = new Fixture(
                 ok("e10.oapi.wo.data.create", create, "{\"result\":{\"success\":[{\"doc_no\":\"00042\"}]}}"),
                 ok("e10.oapi.wo.details.data.read.get", read, "{\"result\":{\"success\":[{\"item_no\":\"0007\","
@@ -88,7 +88,7 @@ class E10MoGatewayChainTest {
                 ok("e10.oapi.wo.receipt.data.approve", keysBody("Confirm"), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
             MoReceiptCreateRequest data = new MoReceiptCreateRequest();
-            data.setDocTypeNo(tree("null"));
+            data.setDocTypeNo(null);
             data.setDocDate("中文");
             JsonNode keys = returnedKeys(gateway.moReceipt().create(data));
             assertEquals("0", gateway.moReceipt().read(JSON.treeToValue(keys, MoReceiptReadRequest.class)).getExecution().getCode());
@@ -97,13 +97,13 @@ class E10MoGatewayChainTest {
         }
     }
 
-    @Test void issueReceiptCreateConfirmRetainsUtf8AndExplicitNull() throws Exception {
+    @Test void issueReceiptCreateConfirmRetainsUtf8AndOmitsJavaNull() throws Exception {
         try (Fixture f = new Fixture(
                 ok("e10.oapi.picking.return.data.create", nullableBody(), created()),
                 ok("e10.oapi.picking.return.data.approve", keysBody("Confirm"), allSuccess()))) {
             OapiMoGateway gateway = new OapiMoGateway(f.client);
             IssueReceiptCreateRequest data = new IssueReceiptCreateRequest();
-            data.setDocTypeNo(tree("null"));
+            data.setDocTypeNo(null);
             data.setDocDate("中文");
             JsonNode keys = returnedKeys(gateway.issueReceipt().create(data));
             assertEquals("0", gateway.issueReceipt().confirm(JSON.treeToValue(keys, IssueReceiptConfirmRequest.class)).getExecution().getCode());
@@ -132,7 +132,7 @@ class E10MoGatewayChainTest {
             String parameter = "{\"result\":{\"success\":[{\"fixture_key\":\"ok\"}],"
                     + "\"error\":[{\"fixture_key\":\"failed\"}]},\"extra\":null}";
             String batch = "{\"datas\":[{\"plan_qty\":123456789.123456789123,\"doc_date\":\"2026-01-01\","
-                    + "\"wo_detail\":[{\"item_no\":\"\"}]},{\"workstation_source_type_key\":null}],\"dataExchangeProjectID\":\"Create_0001\"}";
+                    + "\"wo_detail\":[{\"item_no\":\"\"}]},{\"workstation_source_type_key\":\"0002\"}],\"dataExchangeProjectID\":\"Create_0001\"}";
             MoCreateRequest first = new MoCreateRequest();
             first.setPlanQty(new java.math.BigDecimal("123456789.123456789123"));
             first.setDocDate("2026-01-01");
@@ -141,7 +141,7 @@ class E10MoGatewayChainTest {
             first.setWoDetail(Arrays.asList(detail));
             MoCreateRequest second = new MoCreateRequest();
             second.setDocDate(null);
-            second.setWorkstationSourceTypeKey(tree("null"));
+            second.setWorkstationSourceTypeKey("0002");
             Plan plan = new Plan("e10.oapi.wo.data.create", batch, 200, envelope(code, parameter));
             try (Fixture f = new Fixture(plan)) {
                 E10Exception e = assertThrows(E10Exception.class,
@@ -164,7 +164,7 @@ class E10MoGatewayChainTest {
     @Test void confirmHttpFailureKeepsStatusAndDoesNotRetry() throws Exception {
         try (Fixture f = new Fixture(new Plan("e10.oapi.wo.data.approve", keysBody("Confirm"), 503, "not-json"))) {
             E10Exception e = assertThrows(E10Exception.class,
-                    () -> new OapiMoGateway(f.client).mo().confirm(JSON.treeToValue(tree("{\"DOC_NO\":\"opaque-key\"}"), MoConfirmRequest.class)));
+                    () -> new OapiMoGateway(f.client).mo().confirm(JSON.treeToValue(tree("{\"doc_no\":\"opaque-key\"}"), MoConfirmRequest.class)));
             assertEquals(E10Exception.Reason.HTTP_STATUS, e.getReason());
             assertEquals(Integer.valueOf(503), e.getHttpStatus());
             assertEquals("not-json", e.getRawResponse());
@@ -215,7 +215,7 @@ class E10MoGatewayChainTest {
     }
 
     private static String nullableBody() {
-        return "{\"datas\":[{\"doc_type_no\":null,\"doc_date\":\"中文\"}],\"dataExchangeProjectID\":\"Create_0001\"}";
+        return "{\"datas\":[{\"doc_date\":\"中文\"}],\"dataExchangeProjectID\":\"Create_0001\"}";
     }
 
     private static JsonNode returnedKeys(E10BusinessResponse response) {
@@ -223,7 +223,7 @@ class E10MoGatewayChainTest {
     }
 
     private static String keysBody(String op) {
-        return "{\"data_keys\":[{\"DOC_NO\":\"opaque-key\"}],\"dataExchangeProjectID\":\"" + op + "_0001\"}";
+        return "{\"data_keys\":[{\"doc_no\":\"opaque-key\"}],\"dataExchangeProjectID\":\"" + op + "_0001\"}";
     }
 
     private static E10QueryRequest queryRequest() {
@@ -235,7 +235,7 @@ class E10MoGatewayChainTest {
     }
 
     private static String created() {
-        return "{\"fixture_keys\":[{\"DOC_NO\":\"opaque-key\"}],\"result\":{\"success\":[{}],\"error\":[]}}";
+        return "{\"fixture_keys\":[{\"doc_no\":\"opaque-key\"}],\"result\":{\"success\":[{}],\"error\":[]}}";
     }
 
     private static String allSuccess() { return "{\"result\":{\"success\":[{}],\"error\":[]}}"; }

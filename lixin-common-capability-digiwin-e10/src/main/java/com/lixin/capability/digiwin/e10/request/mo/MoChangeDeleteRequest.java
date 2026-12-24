@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_MO_MO_CHANGE Delete_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_MO_MO_CHANGE Delete_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoChangeDeleteRequest {
-    /** 工单单号；外部字段MO_ID_DOC_NO。 */
-    @JsonProperty("MO_ID_DOC_NO") private JsonNode moIdDocNo;
-    /** 读取工单单号（MO_ID_DOC_NO）；null表示未提供。 */
-    public JsonNode getMoIdDocNo() { return moIdDocNo == null ? null : moIdDocNo.deepCopy(); }
-    /** 设置工单单号（MO_ID_DOC_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setMoIdDocNo(JsonNode value) { moIdDocNo = value == null ? null : value.deepCopy(); }
+    /** 工单单号；外部字段doc_no。 */
+    @JsonProperty("doc_no") private String docNo;
+    /** 读取工单单号（doc_no）；null表示未提供。 */
+    public String getDocNo() { return docNo; }
+    /** 设置工单单号（doc_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setDocNo(String value) { docNo = value; }
 
-    /** 变更版本；外部字段CHANGE_VERSION。 */
-    @JsonProperty("CHANGE_VERSION") private JsonNode changeVersion;
-    /** 读取变更版本（CHANGE_VERSION）；null表示未提供。 */
-    public JsonNode getChangeVersion() { return changeVersion == null ? null : changeVersion.deepCopy(); }
-    /** 设置变更版本（CHANGE_VERSION）；不做未获证实的类型转换或默认值填充。 */
-    public void setChangeVersion(JsonNode value) { changeVersion = value == null ? null : value.deepCopy(); }
+    /** 变更版本；外部字段change_version。 */
+    @JsonProperty("change_version") private String changeVersion;
+    /** 读取变更版本（change_version）；null表示未提供。 */
+    public String getChangeVersion() { return changeVersion; }
+    /** 设置变更版本（change_version）；不做未获证实的类型转换或默认值填充。 */
+    public void setChangeVersion(String value) { changeVersion = value; }
 
 }

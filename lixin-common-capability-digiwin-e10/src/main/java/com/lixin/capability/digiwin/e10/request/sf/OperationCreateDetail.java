@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SF_OPERATION Create_0001 request path=OPERATION_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,45 +9,45 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class OperationCreateDetail {
     /** 类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private String sourceTypeKey;
     /** 读取类型（source_type_key）；null表示未提供。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey == null ? null : sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
     /** 设置类型（source_type_key）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceTypeKey(JsonNode value) { sourceTypeKey = value == null ? null : value.deepCopy(); }
+    public void setSourceTypeKey(String value) { sourceTypeKey = value; }
 
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private JsonNode workstationNo;
+    @JsonProperty("workstation_no") private String workstationNo;
     /** 读取工作中心编号（workstation_no）；null表示未提供。 */
-    public JsonNode getWorkstationNo() { return workstationNo == null ? null : workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
     /** 设置工作中心编号（workstation_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkstationNo(JsonNode value) { workstationNo = value == null ? null : value.deepCopy(); }
+    public void setWorkstationNo(String value) { workstationNo = value; }
 
     /** 协同关系编号；外部字段teamwork_no。 */
-    @JsonProperty("teamwork_no") private JsonNode teamworkNo;
+    @JsonProperty("teamwork_no") private String teamworkNo;
     /** 读取协同关系编号（teamwork_no）；null表示未提供。 */
-    public JsonNode getTeamworkNo() { return teamworkNo == null ? null : teamworkNo.deepCopy(); }
+    public String getTeamworkNo() { return teamworkNo; }
     /** 设置协同关系编号（teamwork_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTeamworkNo(JsonNode value) { teamworkNo = value == null ? null : value.deepCopy(); }
+    public void setTeamworkNo(String value) { teamworkNo = value; }
 
     /** 生产部门编号；外部字段administration_unit_no。 */
-    @JsonProperty("administration_unit_no") private JsonNode administrationUnitNo;
+    @JsonProperty("administration_unit_no") private String administrationUnitNo;
     /** 读取生产部门编号（administration_unit_no）；null表示未提供。 */
-    public JsonNode getAdministrationUnitNo() { return administrationUnitNo == null ? null : administrationUnitNo.deepCopy(); }
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
     /** 设置生产部门编号（administration_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAdministrationUnitNo(JsonNode value) { administrationUnitNo = value == null ? null : value.deepCopy(); }
+    public void setAdministrationUnitNo(String value) { administrationUnitNo = value; }
 
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private JsonNode isMain;
+    @JsonProperty("is_main") private String isMain;
     /** 读取主要（is_main）；null表示未提供。 */
-    public JsonNode getIsMain() { return isMain == null ? null : isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
     /** 设置主要（is_main）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsMain(JsonNode value) { isMain = value == null ? null : value.deepCopy(); }
+    public void setIsMain(String value) { isMain = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

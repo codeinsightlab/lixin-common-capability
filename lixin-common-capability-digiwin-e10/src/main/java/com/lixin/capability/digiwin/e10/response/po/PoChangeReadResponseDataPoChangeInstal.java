@@ -14,7 +14,7 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private final JsonNode changeType;
+    @JsonProperty("change_type") private final String changeType;
     /** 原币分期金额；外部字段instalment_trans_curr_amount。 */
     @JsonProperty("instalment_trans_curr_amount") private final BigDecimal instalmentTransCurrAmount;
     /** 原序号.序号；外部字段doc_no_seq。 */
@@ -22,19 +22,19 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     /** 执行日；外部字段execute_date。 */
     @JsonProperty("execute_date") private final String executeDate;
     /** 分期名称；外部字段instalment_stage_name。 */
-    @JsonProperty("instalment_stage_name") private final JsonNode instalmentStageName;
+    @JsonProperty("instalment_stage_name") private final String instalmentStageName;
     /** 分期比率；外部字段instalment_rate。 */
     @JsonProperty("instalment_rate") private final BigDecimal instalmentRate;
     /** 分期类型；外部字段instalment_type。 */
-    @JsonProperty("instalment_type") private final JsonNode instalmentType;
+    @JsonProperty("instalment_type") private final String instalmentType;
     /** 基准日；外部字段base_date。 */
     @JsonProperty("base_date") private final String baseDate;
     /** 基准日来源；外部字段base_date_source。 */
     @JsonProperty("base_date_source") private final BigInteger baseDateSource;
     /** 付款条件.编号；外部字段payment_condition_no。 */
-    @JsonProperty("payment_condition_no") private final JsonNode paymentConditionNo;
+    @JsonProperty("payment_condition_no") private final String paymentConditionNo;
     /** 付款条件.名称；外部字段payment_condition_name。 */
-    @JsonProperty("payment_condition_name") private final JsonNode paymentConditionName;
+    @JsonProperty("payment_condition_name") private final String paymentConditionName;
     /** 兑现日；外部字段cashing_date。 */
     @JsonProperty("cashing_date") private final String cashingDate;
     /** 付款日；外部字段payment_date。 */
@@ -54,19 +54,19 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     /** 现金折扣率3；外部字段cash_discount_rate3。 */
     @JsonProperty("cash_discount_rate3") private final BigDecimal cashDiscountRate3;
     /** 税种.税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种.税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 含税；外部字段tax_included。 */
     @JsonProperty("tax_included") private final Boolean taxIncluded;
     /** 订金税率；外部字段deposit_rate。 */
-    @JsonProperty("deposit_rate") private final JsonNode depositRate;
+    @JsonProperty("deposit_rate") private final String depositRate;
     /** 订金原币未税金额；外部字段deposit_trans_curr_not_tax_amount。 */
     @JsonProperty("deposit_trans_curr_not_tax_amount") private final BigDecimal depositTransCurrNotTaxAmount;
     /** 订金原币税额；外部字段deposit_trans_curr_tax。 */
     @JsonProperty("deposit_trans_curr_tax") private final BigDecimal depositTransCurrTax;
     /** 备注意见；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -80,17 +80,17 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -99,17 +99,17 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     private PoChangeReadResponseDataPoChangeInstal(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        changeType = value("change_type");
+        changeType = text("change_type");
         instalmentTransCurrAmount = exchangeDecimal("instalment_trans_curr_amount");
         docNoSeq = exchangeInteger("doc_no_seq");
         executeDate = text("execute_date");
-        instalmentStageName = value("instalment_stage_name");
+        instalmentStageName = text("instalment_stage_name");
         instalmentRate = exchangeDecimal("instalment_rate");
-        instalmentType = value("instalment_type");
+        instalmentType = text("instalment_type");
         baseDate = text("base_date");
         baseDateSource = exchangeInteger("base_date_source");
-        paymentConditionNo = value("payment_condition_no");
-        paymentConditionName = value("payment_condition_name");
+        paymentConditionNo = text("payment_condition_no");
+        paymentConditionName = text("payment_condition_name");
         cashingDate = text("cashing_date");
         paymentDate = text("payment_date");
         cashDiscountDueDate1 = text("cash_discount_due_date1");
@@ -119,25 +119,25 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
         cashDiscountRate1 = exchangeDecimal("cash_discount_rate1");
         cashDiscountRate2 = exchangeDecimal("cash_discount_rate2");
         cashDiscountRate3 = exchangeDecimal("cash_discount_rate3");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
         taxIncluded = exchangeBool("tax_included");
-        depositRate = value("deposit_rate");
+        depositRate = text("deposit_rate");
         depositTransCurrNotTaxAmount = exchangeDecimal("deposit_trans_curr_not_tax_amount");
         depositTransCurrTax = exchangeDecimal("deposit_trans_curr_tax");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -150,7 +150,7 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     public BigInteger getSeq() { return seq; }
 
     /** 读取变更类型（change_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeType() { return changeType.deepCopy(); }
+    public String getChangeType() { return changeType; }
 
     /** 读取原币分期金额（instalment_trans_curr_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInstalmentTransCurrAmount() { return instalmentTransCurrAmount; }
@@ -162,13 +162,13 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     public String getExecuteDate() { return executeDate; }
 
     /** 读取分期名称（instalment_stage_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentStageName() { return instalmentStageName.deepCopy(); }
+    public String getInstalmentStageName() { return instalmentStageName; }
 
     /** 读取分期比率（instalment_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInstalmentRate() { return instalmentRate; }
 
     /** 读取分期类型（instalment_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInstalmentType() { return instalmentType.deepCopy(); }
+    public String getInstalmentType() { return instalmentType; }
 
     /** 读取基准日（base_date）；缺失/null和未知字段可由getSource区分。 */
     public String getBaseDate() { return baseDate; }
@@ -177,10 +177,10 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     public BigInteger getBaseDateSource() { return baseDateSource; }
 
     /** 读取付款条件.编号（payment_condition_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionNo() { return paymentConditionNo.deepCopy(); }
+    public String getPaymentConditionNo() { return paymentConditionNo; }
 
     /** 读取付款条件.名称（payment_condition_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentConditionName() { return paymentConditionName.deepCopy(); }
+    public String getPaymentConditionName() { return paymentConditionName; }
 
     /** 读取兑现日（cashing_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCashingDate() { return cashingDate; }
@@ -210,16 +210,16 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     public BigDecimal getCashDiscountRate3() { return cashDiscountRate3; }
 
     /** 读取税种.税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种.税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取含税（tax_included）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getTaxIncluded() { return taxIncluded; }
 
     /** 读取订金税率（deposit_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDepositRate() { return depositRate.deepCopy(); }
+    public String getDepositRate() { return depositRate; }
 
     /** 读取订金原币未税金额（deposit_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getDepositTransCurrNotTaxAmount() { return depositTransCurrNotTaxAmount; }
@@ -228,7 +228,7 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     public BigDecimal getDepositTransCurrTax() { return depositTransCurrTax; }
 
     /** 读取备注意见（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -249,22 +249,22 @@ public final class PoChangeReadResponseDataPoChangeInstal extends E10ObservedRec
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

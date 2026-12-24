@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,18 +12,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemSupplierPriceCreateRequest {
     /** 分量计价；外部字段is_qty_valuation。 */
-    @JsonProperty("is_qty_valuation") private JsonNode isQtyValuation;
+    @JsonProperty("is_qty_valuation") private String isQtyValuation;
     /** 读取分量计价（is_qty_valuation）；null表示未提供。 */
-    public JsonNode getIsQtyValuation() { return isQtyValuation == null ? null : isQtyValuation.deepCopy(); }
+    public String getIsQtyValuation() { return isQtyValuation; }
     /** 设置分量计价（is_qty_valuation）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsQtyValuation(JsonNode value) { isQtyValuation = value == null ? null : value.deepCopy(); }
+    public void setIsQtyValuation(String value) { isQtyValuation = value; }
 
     /** 含税；外部字段tax_included。 */
-    @JsonProperty("tax_included") private JsonNode taxIncluded;
+    @JsonProperty("tax_included") private String taxIncluded;
     /** 读取含税（tax_included）；null表示未提供。 */
-    public JsonNode getTaxIncluded() { return taxIncluded == null ? null : taxIncluded.deepCopy(); }
+    public String getTaxIncluded() { return taxIncluded; }
     /** 设置含税（tax_included）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxIncluded(JsonNode value) { taxIncluded = value == null ? null : value.deepCopy(); }
+    public void setTaxIncluded(String value) { taxIncluded = value; }
 
     /** 失效日期；外部字段expiration_date。 */
     @JsonProperty("expiration_date") private String expirationDate;
@@ -41,11 +40,11 @@ public final class ItemSupplierPriceCreateRequest {
     public void setApprovePriceDate(String value) { approvePriceDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 供应商料件价格单身；外部字段item_supplier_price_detail。 */
     @JsonProperty("item_supplier_price_detail") private List<ItemSupplierPriceCreateDetail> itemSupplierPriceDetail;

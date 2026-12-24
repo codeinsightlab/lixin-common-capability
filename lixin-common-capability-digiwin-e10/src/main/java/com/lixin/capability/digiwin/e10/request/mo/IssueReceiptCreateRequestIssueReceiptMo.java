@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_MO_ISSUE_RECEIPT Create_0001 request path=ISSUE_RECEIPT_MO；只收录已定义字段，字段白名单不是必填规则。 */
@@ -11,11 +10,11 @@ import java.math.BigDecimal;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class IssueReceiptCreateRequestIssueReceiptMo {
     /** 领料方式；外部字段picking_return_mode。 */
-    @JsonProperty("picking_return_mode") private JsonNode pickingReturnMode;
+    @JsonProperty("picking_return_mode") private String pickingReturnMode;
     /** 读取领料方式（picking_return_mode）；null表示未提供。 */
-    public JsonNode getPickingReturnMode() { return pickingReturnMode == null ? null : pickingReturnMode.deepCopy(); }
+    public String getPickingReturnMode() { return pickingReturnMode; }
     /** 设置领料方式（picking_return_mode）；不做未获证实的类型转换或默认值填充。 */
-    public void setPickingReturnMode(JsonNode value) { pickingReturnMode = value == null ? null : value.deepCopy(); }
+    public void setPickingReturnMode(String value) { pickingReturnMode = value; }
 
     /** 领退料套数；外部字段picking_return_set_qty。 */
     @JsonProperty("picking_return_set_qty") private BigDecimal pickingReturnSetQty;
@@ -25,10 +24,10 @@ public final class IssueReceiptCreateRequestIssueReceiptMo {
     public void setPickingReturnSetQty(BigDecimal value) { pickingReturnSetQty = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

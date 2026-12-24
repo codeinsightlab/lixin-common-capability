@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ProjectUpdateResponseData extends E10ObservedRecord {
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
 
     private ProjectUpdateResponseData(JsonNode node) {
         super(node);
-        projectNo = value("project_no");
+        projectNo = text("project_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class ProjectUpdateResponseData extends E10ObservedRecord {
     public static ProjectUpdateResponseData from(JsonNode node) { return new ProjectUpdateResponseData(node); }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
 }

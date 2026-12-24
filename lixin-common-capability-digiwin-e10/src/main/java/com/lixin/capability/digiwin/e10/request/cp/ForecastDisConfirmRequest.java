@@ -2,32 +2,31 @@
 package com.lixin.capability.digiwin.e10.request.cp;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CP_FORECAST DisConfirm_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CP_FORECAST DisConfirm_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ForecastDisConfirmRequest {
-    /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
-    @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-    /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgPlantPlantCode() { return ownerOrgPlantPlantCode == null ? null : ownerOrgPlantPlantCode.deepCopy(); }
-    /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = value == null ? null : value.deepCopy(); }
+    /** 工厂编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取工厂编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置工厂编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 时距编号；外部字段TIME_BUCKET_ID_TIME_BUCKET_CODE。 */
-    @JsonProperty("TIME_BUCKET_ID_TIME_BUCKET_CODE") private JsonNode timeBucketIdTimeBucketCode;
-    /** 读取时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；null表示未提供。 */
-    public JsonNode getTimeBucketIdTimeBucketCode() { return timeBucketIdTimeBucketCode == null ? null : timeBucketIdTimeBucketCode.deepCopy(); }
-    /** 设置时距编号（TIME_BUCKET_ID_TIME_BUCKET_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setTimeBucketIdTimeBucketCode(JsonNode value) { timeBucketIdTimeBucketCode = value == null ? null : value.deepCopy(); }
+    /** 时距编号；外部字段time_distance_no。 */
+    @JsonProperty("time_distance_no") private String timeDistanceNo;
+    /** 读取时距编号（time_distance_no）；null表示未提供。 */
+    public String getTimeDistanceNo() { return timeDistanceNo; }
+    /** 设置时距编号（time_distance_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setTimeDistanceNo(String value) { timeDistanceNo = value; }
 
-    /** 预测日期；外部字段FORECAST_DATE。 */
-    @JsonProperty("FORECAST_DATE") private String forecastDate;
-    /** 读取预测日期（FORECAST_DATE）；null表示未提供。 */
+    /** 预测日期；外部字段forecast_date。 */
+    @JsonProperty("forecast_date") private String forecastDate;
+    /** 读取预测日期（forecast_date）；null表示未提供。 */
     public String getForecastDate() { return forecastDate; }
-    /** 设置预测日期（FORECAST_DATE）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置预测日期（forecast_date）；不做未获证实的类型转换或默认值填充。 */
     public void setForecastDate(String value) { forecastDate = value; }
 
 }

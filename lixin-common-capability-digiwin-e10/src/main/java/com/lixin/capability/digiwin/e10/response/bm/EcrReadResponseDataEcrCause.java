@@ -14,19 +14,19 @@ public final class EcrReadResponseDataEcrCause extends E10ObservedRecord {
     /** 序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** 分析类别.编号；外部字段analysis_category_no。 */
-    @JsonProperty("analysis_category_no") private final JsonNode analysisCategoryNo;
+    @JsonProperty("analysis_category_no") private final String analysisCategoryNo;
     /** 分析类别.说明；外部字段analysis_category_name。 */
-    @JsonProperty("analysis_category_name") private final JsonNode analysisCategoryName;
+    @JsonProperty("analysis_category_name") private final String analysisCategoryName;
     /** 建立日期；外部字段create_datetime。 */
     @JsonProperty("create_datetime") private final String createDatetime;
     /** 分析人员.员工编号；外部字段analysis_personnel_no。 */
-    @JsonProperty("analysis_personnel_no") private final JsonNode analysisPersonnelNo;
+    @JsonProperty("analysis_personnel_no") private final String analysisPersonnelNo;
     /** 分析人员.员工姓名；外部字段analysis_personnel_name。 */
-    @JsonProperty("analysis_personnel_name") private final JsonNode analysisPersonnelName;
+    @JsonProperty("analysis_personnel_name") private final String analysisPersonnelName;
     /** 分析原因；外部字段reason_analysis。 */
-    @JsonProperty("reason_analysis") private final JsonNode reasonAnalysis;
+    @JsonProperty("reason_analysis") private final String reasonAnalysis;
     /** 分析结果；外部字段analysis_result。 */
-    @JsonProperty("analysis_result") private final JsonNode analysisResult;
+    @JsonProperty("analysis_result") private final String analysisResult;
     /** 判定；外部字段judge_status。 */
     @JsonProperty("judge_status") private final Boolean judgeStatus;
     /** 自定义字段0；外部字段udf001。 */
@@ -42,34 +42,34 @@ public final class EcrReadResponseDataEcrCause extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private EcrReadResponseDataEcrCause(JsonNode node) {
         super(node);
         docNoSeq = exchangeInteger("doc_no_seq");
-        analysisCategoryNo = value("analysis_category_no");
-        analysisCategoryName = value("analysis_category_name");
+        analysisCategoryNo = text("analysis_category_no");
+        analysisCategoryName = text("analysis_category_name");
         createDatetime = text("create_datetime");
-        analysisPersonnelNo = value("analysis_personnel_no");
-        analysisPersonnelName = value("analysis_personnel_name");
-        reasonAnalysis = value("reason_analysis");
-        analysisResult = value("analysis_result");
+        analysisPersonnelNo = text("analysis_personnel_no");
+        analysisPersonnelName = text("analysis_personnel_name");
+        reasonAnalysis = text("reason_analysis");
+        analysisResult = text("analysis_result");
         judgeStatus = exchangeBool("judge_status");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -77,15 +77,15 @@ public final class EcrReadResponseDataEcrCause extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        remark = value("remark");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -96,25 +96,25 @@ public final class EcrReadResponseDataEcrCause extends E10ObservedRecord {
     public BigInteger getDocNoSeq() { return docNoSeq; }
 
     /** 读取分析类别.编号（analysis_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisCategoryNo() { return analysisCategoryNo.deepCopy(); }
+    public String getAnalysisCategoryNo() { return analysisCategoryNo; }
 
     /** 读取分析类别.说明（analysis_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisCategoryName() { return analysisCategoryName.deepCopy(); }
+    public String getAnalysisCategoryName() { return analysisCategoryName; }
 
     /** 读取建立日期（create_datetime）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDatetime() { return createDatetime; }
 
     /** 读取分析人员.员工编号（analysis_personnel_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisPersonnelNo() { return analysisPersonnelNo.deepCopy(); }
+    public String getAnalysisPersonnelNo() { return analysisPersonnelNo; }
 
     /** 读取分析人员.员工姓名（analysis_personnel_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisPersonnelName() { return analysisPersonnelName.deepCopy(); }
+    public String getAnalysisPersonnelName() { return analysisPersonnelName; }
 
     /** 读取分析原因（reason_analysis）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReasonAnalysis() { return reasonAnalysis.deepCopy(); }
+    public String getReasonAnalysis() { return reasonAnalysis; }
 
     /** 读取分析结果（analysis_result）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnalysisResult() { return analysisResult.deepCopy(); }
+    public String getAnalysisResult() { return analysisResult; }
 
     /** 读取判定（judge_status）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getJudgeStatus() { return judgeStatus; }
@@ -138,22 +138,22 @@ public final class EcrReadResponseDataEcrCause extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -162,6 +162,6 @@ public final class EcrReadResponseDataEcrCause extends E10ObservedRecord {
     public String getUdf042() { return udf042; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

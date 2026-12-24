@@ -27,7 +27,7 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
     /** 固定损耗量；外部字段fix_loss_qty。 */
     @JsonProperty("fix_loss_qty") private final BigDecimal fixLossQty;
     /** 变动损耗；外部字段change_loss_qty。 */
-    @JsonProperty("change_loss_qty") private final JsonNode changeLossQty;
+    @JsonProperty("change_loss_qty") private final String changeLossQty;
     /** 超领率；外部字段over_picking_rate。 */
     @JsonProperty("over_picking_rate") private final BigDecimal overPickingRate;
     /** 缺领率；外部字段lack_picking_rate。 */
@@ -49,79 +49,79 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
     /** 元件品号；外部字段component_item_no。 */
     @JsonProperty("component_item_no") private final String componentItemNo;
     /** 元件品号.通用品号信息.品名；外部字段component_name。 */
-    @JsonProperty("component_name") private final JsonNode componentName;
+    @JsonProperty("component_name") private final String componentName;
     /** 元件品号.通用品号信息.规格；外部字段component_spec。 */
-    @JsonProperty("component_spec") private final JsonNode componentSpec;
+    @JsonProperty("component_spec") private final String componentSpec;
     /** 元件特征码；外部字段component_feature_no。 */
     @JsonProperty("component_feature_no") private final String componentFeatureNo;
     /** 元件特征码.规格；外部字段component_feature_spec。 */
-    @JsonProperty("component_feature_spec") private final JsonNode componentFeatureSpec;
+    @JsonProperty("component_feature_spec") private final String componentFeatureSpec;
     /** 工艺编号；外部字段op_no。 */
     @JsonProperty("op_no") private final String opNo;
     /** 工艺.工艺名称；外部字段op_name。 */
-    @JsonProperty("op_name") private final JsonNode opName;
+    @JsonProperty("op_name") private final String opName;
     /** 原BOM序号.序号；外部字段original_bom_seq。 */
     @JsonProperty("original_bom_seq") private final BigInteger originalBomSeq;
     /** 原元件品号.通用品号信息.品号；外部字段original_component_item_no。 */
-    @JsonProperty("original_component_item_no") private final JsonNode originalComponentItemNo;
+    @JsonProperty("original_component_item_no") private final String originalComponentItemNo;
     /** 原元件品号.通用品号信息.品名；外部字段original_component_item_name。 */
-    @JsonProperty("original_component_item_name") private final JsonNode originalComponentItemName;
+    @JsonProperty("original_component_item_name") private final String originalComponentItemName;
     /** 原元件品号.通用品号信息.规格；外部字段original_component_item_spec。 */
-    @JsonProperty("original_component_item_spec") private final JsonNode originalComponentItemSpec;
+    @JsonProperty("original_component_item_spec") private final String originalComponentItemSpec;
     /** 原元件品号特征码.特征码；外部字段original_component_feature_no。 */
-    @JsonProperty("original_component_feature_no") private final JsonNode originalComponentFeatureNo;
+    @JsonProperty("original_component_feature_no") private final String originalComponentFeatureNo;
     /** 原底数；外部字段original_base_number。 */
     @JsonProperty("original_base_number") private final BigInteger originalBaseNumber;
     /** 原组成用量；外部字段original_component_qty。 */
-    @JsonProperty("original_component_qty") private final JsonNode originalComponentQty;
+    @JsonProperty("original_component_qty") private final String originalComponentQty;
     /** 原固定损耗量；外部字段original_fix_loss_qty。 */
-    @JsonProperty("original_fix_loss_qty") private final JsonNode originalFixLossQty;
+    @JsonProperty("original_fix_loss_qty") private final String originalFixLossQty;
     /** 原变动损耗；外部字段original_change_loss_qty。 */
-    @JsonProperty("original_change_loss_qty") private final JsonNode originalChangeLossQty;
+    @JsonProperty("original_change_loss_qty") private final String originalChangeLossQty;
     /** 原超领率；外部字段original_over_picking_rate。 */
-    @JsonProperty("original_over_picking_rate") private final JsonNode originalOverPickingRate;
+    @JsonProperty("original_over_picking_rate") private final String originalOverPickingRate;
     /** 原缺领率；外部字段original_lack_picking_rate。 */
-    @JsonProperty("original_lack_picking_rate") private final JsonNode originalLackPickingRate;
+    @JsonProperty("original_lack_picking_rate") private final String originalLackPickingRate;
     /** 原供料方式；外部字段original_feeding_mode。 */
     @JsonProperty("original_feeding_mode") private final String originalFeedingMode;
     /** 原工艺.工艺编号；外部字段original_op_no。 */
-    @JsonProperty("original_op_no") private final JsonNode originalOpNo;
+    @JsonProperty("original_op_no") private final String originalOpNo;
     /** 原工艺.工艺名称；外部字段original_op_name。 */
-    @JsonProperty("original_op_name") private final JsonNode originalOpName;
+    @JsonProperty("original_op_name") private final String originalOpName;
     /** 原生效日期；外部字段original_effective_date。 */
-    @JsonProperty("original_effective_date") private final JsonNode originalEffectiveDate;
+    @JsonProperty("original_effective_date") private final String originalEffectiveDate;
     /** 原失效日期；外部字段original_expiration_date。 */
-    @JsonProperty("original_expiration_date") private final JsonNode originalExpirationDate;
+    @JsonProperty("original_expiration_date") private final String originalExpirationDate;
     /** 原备注；外部字段original_remark。 */
     @JsonProperty("original_remark") private final String originalRemark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 分量损耗；外部字段distribute_qty_loss。 */
     @JsonProperty("distribute_qty_loss") private final Boolean distributeQtyLoss;
     /** 成本计算；外部字段cost_calc。 */
@@ -137,7 +137,7 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
     /** 原类别；外部字段original_category。 */
     @JsonProperty("original_category") private final String originalCategory;
     /** 原元件品号特征码.规格；外部字段original_component_feature_spec。 */
-    @JsonProperty("original_component_feature_spec") private final JsonNode originalComponentFeatureSpec;
+    @JsonProperty("original_component_feature_spec") private final String originalComponentFeatureSpec;
     /** 工程变更信息子子单身；外部字段ecn_sub_sub_detail。 */
     @JsonProperty("ecn_sub_sub_detail") private final List<EcnReadResponseDataEcnDEcnSdEcnSsd> ecnSubSubDetail;
 
@@ -150,7 +150,7 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
         componentQty = exchangeDecimal("component_qty");
         baseNumber = exchangeInteger("base_number");
         fixLossQty = exchangeDecimal("fix_loss_qty");
-        changeLossQty = value("change_loss_qty");
+        changeLossQty = text("change_loss_qty");
         overPickingRate = exchangeDecimal("over_picking_rate");
         lackPickingRate = exchangeDecimal("lack_picking_rate");
         effectiveDate = text("effective_date");
@@ -161,43 +161,43 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
         plugPosition = text("plug_position");
         remark = text("remark");
         componentItemNo = text("component_item_no");
-        componentName = value("component_name");
-        componentSpec = value("component_spec");
+        componentName = text("component_name");
+        componentSpec = text("component_spec");
         componentFeatureNo = text("component_feature_no");
-        componentFeatureSpec = value("component_feature_spec");
+        componentFeatureSpec = text("component_feature_spec");
         opNo = text("op_no");
-        opName = value("op_name");
+        opName = text("op_name");
         originalBomSeq = exchangeInteger("original_bom_seq");
-        originalComponentItemNo = value("original_component_item_no");
-        originalComponentItemName = value("original_component_item_name");
-        originalComponentItemSpec = value("original_component_item_spec");
-        originalComponentFeatureNo = value("original_component_feature_no");
+        originalComponentItemNo = text("original_component_item_no");
+        originalComponentItemName = text("original_component_item_name");
+        originalComponentItemSpec = text("original_component_item_spec");
+        originalComponentFeatureNo = text("original_component_feature_no");
         originalBaseNumber = exchangeInteger("original_base_number");
-        originalComponentQty = value("original_component_qty");
-        originalFixLossQty = value("original_fix_loss_qty");
-        originalChangeLossQty = value("original_change_loss_qty");
-        originalOverPickingRate = value("original_over_picking_rate");
-        originalLackPickingRate = value("original_lack_picking_rate");
+        originalComponentQty = text("original_component_qty");
+        originalFixLossQty = text("original_fix_loss_qty");
+        originalChangeLossQty = text("original_change_loss_qty");
+        originalOverPickingRate = text("original_over_picking_rate");
+        originalLackPickingRate = text("original_lack_picking_rate");
         originalFeedingMode = text("original_feeding_mode");
-        originalOpNo = value("original_op_no");
-        originalOpName = value("original_op_name");
-        originalEffectiveDate = value("original_effective_date");
-        originalExpirationDate = value("original_expiration_date");
+        originalOpNo = text("original_op_no");
+        originalOpName = text("original_op_name");
+        originalEffectiveDate = text("original_effective_date");
+        originalExpirationDate = text("original_expiration_date");
         originalRemark = text("original_remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         distributeQtyLoss = exchangeBool("distribute_qty_loss");
         costCalc = exchangeBool("cost_calc");
         originalDistributeQtyLoss = exchangeBool("original_distribute_qty_loss");
@@ -205,7 +205,7 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
         originalPlugPosition = text("original_plug_position");
         originalFeedingTimeDistance = exchangeInteger("original_feeding_time_distance");
         originalCategory = text("original_category");
-        originalComponentFeatureSpec = value("original_component_feature_spec");
+        originalComponentFeatureSpec = text("original_component_feature_spec");
         ecnSubSubDetail = records("ecn_sub_sub_detail", EcnReadResponseDataEcnDEcnSdEcnSsd::from);
     }
 
@@ -235,7 +235,7 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
     public BigDecimal getFixLossQty() { return fixLossQty; }
 
     /** 读取变动损耗（change_loss_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeLossQty() { return changeLossQty.deepCopy(); }
+    public String getChangeLossQty() { return changeLossQty; }
 
     /** 读取超领率（over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getOverPickingRate() { return overPickingRate; }
@@ -268,115 +268,115 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
     public String getComponentItemNo() { return componentItemNo; }
 
     /** 读取元件品号.通用品号信息.品名（component_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentName() { return componentName.deepCopy(); }
+    public String getComponentName() { return componentName; }
 
     /** 读取元件品号.通用品号信息.规格（component_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentSpec() { return componentSpec.deepCopy(); }
+    public String getComponentSpec() { return componentSpec; }
 
     /** 读取元件特征码（component_feature_no）；缺失/null和未知字段可由getSource区分。 */
     public String getComponentFeatureNo() { return componentFeatureNo; }
 
     /** 读取元件特征码.规格（component_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentFeatureSpec() { return componentFeatureSpec.deepCopy(); }
+    public String getComponentFeatureSpec() { return componentFeatureSpec; }
 
     /** 读取工艺编号（op_no）；缺失/null和未知字段可由getSource区分。 */
     public String getOpNo() { return opNo; }
 
     /** 读取工艺.工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpName() { return opName.deepCopy(); }
+    public String getOpName() { return opName; }
 
     /** 读取原BOM序号.序号（original_bom_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getOriginalBomSeq() { return originalBomSeq; }
 
     /** 读取原元件品号.通用品号信息.品号（original_component_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalComponentItemNo() { return originalComponentItemNo.deepCopy(); }
+    public String getOriginalComponentItemNo() { return originalComponentItemNo; }
 
     /** 读取原元件品号.通用品号信息.品名（original_component_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalComponentItemName() { return originalComponentItemName.deepCopy(); }
+    public String getOriginalComponentItemName() { return originalComponentItemName; }
 
     /** 读取原元件品号.通用品号信息.规格（original_component_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalComponentItemSpec() { return originalComponentItemSpec.deepCopy(); }
+    public String getOriginalComponentItemSpec() { return originalComponentItemSpec; }
 
     /** 读取原元件品号特征码.特征码（original_component_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalComponentFeatureNo() { return originalComponentFeatureNo.deepCopy(); }
+    public String getOriginalComponentFeatureNo() { return originalComponentFeatureNo; }
 
     /** 读取原底数（original_base_number）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getOriginalBaseNumber() { return originalBaseNumber; }
 
     /** 读取原组成用量（original_component_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalComponentQty() { return originalComponentQty.deepCopy(); }
+    public String getOriginalComponentQty() { return originalComponentQty; }
 
     /** 读取原固定损耗量（original_fix_loss_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalFixLossQty() { return originalFixLossQty.deepCopy(); }
+    public String getOriginalFixLossQty() { return originalFixLossQty; }
 
     /** 读取原变动损耗（original_change_loss_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalChangeLossQty() { return originalChangeLossQty.deepCopy(); }
+    public String getOriginalChangeLossQty() { return originalChangeLossQty; }
 
     /** 读取原超领率（original_over_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalOverPickingRate() { return originalOverPickingRate.deepCopy(); }
+    public String getOriginalOverPickingRate() { return originalOverPickingRate; }
 
     /** 读取原缺领率（original_lack_picking_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalLackPickingRate() { return originalLackPickingRate.deepCopy(); }
+    public String getOriginalLackPickingRate() { return originalLackPickingRate; }
 
     /** 读取原供料方式（original_feeding_mode）；缺失/null和未知字段可由getSource区分。 */
     public String getOriginalFeedingMode() { return originalFeedingMode; }
 
     /** 读取原工艺.工艺编号（original_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalOpNo() { return originalOpNo.deepCopy(); }
+    public String getOriginalOpNo() { return originalOpNo; }
 
     /** 读取原工艺.工艺名称（original_op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalOpName() { return originalOpName.deepCopy(); }
+    public String getOriginalOpName() { return originalOpName; }
 
     /** 读取原生效日期（original_effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalEffectiveDate() { return originalEffectiveDate.deepCopy(); }
+    public String getOriginalEffectiveDate() { return originalEffectiveDate; }
 
     /** 读取原失效日期（original_expiration_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalExpirationDate() { return originalExpirationDate.deepCopy(); }
+    public String getOriginalExpirationDate() { return originalExpirationDate; }
 
     /** 读取原备注（original_remark）；缺失/null和未知字段可由getSource区分。 */
     public String getOriginalRemark() { return originalRemark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取分量损耗（distribute_qty_loss）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getDistributeQtyLoss() { return distributeQtyLoss; }
@@ -400,7 +400,7 @@ public final class EcnReadResponseDataEcnDEcnSd extends E10ObservedRecord {
     public String getOriginalCategory() { return originalCategory; }
 
     /** 读取原元件品号特征码.规格（original_component_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalComponentFeatureSpec() { return originalComponentFeatureSpec.deepCopy(); }
+    public String getOriginalComponentFeatureSpec() { return originalComponentFeatureSpec; }
 
     /** 读取工程变更信息子子单身（ecn_sub_sub_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<EcnReadResponseDataEcnDEcnSdEcnSsd> getEcnSubSubDetail() { return ecnSubSubDetail; }

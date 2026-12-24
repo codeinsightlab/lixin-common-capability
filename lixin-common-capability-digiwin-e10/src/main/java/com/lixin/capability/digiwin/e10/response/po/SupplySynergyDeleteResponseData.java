@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplySynergyDeleteResponseData extends E10ObservedRecord {
     /** 协同关系编号；外部字段synergy_relation_no。 */
-    @JsonProperty("synergy_relation_no") private final JsonNode synergyRelationNo;
+    @JsonProperty("synergy_relation_no") private final String synergyRelationNo;
 
     private SupplySynergyDeleteResponseData(JsonNode node) {
         super(node);
-        synergyRelationNo = value("synergy_relation_no");
+        synergyRelationNo = text("synergy_relation_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class SupplySynergyDeleteResponseData extends E10ObservedRecord {
     public static SupplySynergyDeleteResponseData from(JsonNode node) { return new SupplySynergyDeleteResponseData(node); }
 
     /** 读取协同关系编号（synergy_relation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSynergyRelationNo() { return synergyRelationNo.deepCopy(); }
+    public String getSynergyRelationNo() { return synergyRelationNo; }
 
 }

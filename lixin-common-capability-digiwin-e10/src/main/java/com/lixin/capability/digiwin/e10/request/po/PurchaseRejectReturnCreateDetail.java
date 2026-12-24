@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -19,11 +18,11 @@ public final class PurchaseRejectReturnCreateDetail {
     public void setSourceDocSeq(BigInteger value) { sourceDocSeq = value; }
 
     /** 到货单明细单号；外部字段po_arrival_no。 */
-    @JsonProperty("po_arrival_no") private JsonNode poArrivalNo;
+    @JsonProperty("po_arrival_no") private String poArrivalNo;
     /** 读取到货单明细单号（po_arrival_no）；null表示未提供。 */
-    public JsonNode getPoArrivalNo() { return poArrivalNo == null ? null : poArrivalNo.deepCopy(); }
+    public String getPoArrivalNo() { return poArrivalNo; }
     /** 设置到货单明细单号（po_arrival_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setPoArrivalNo(JsonNode value) { poArrivalNo = value == null ? null : value.deepCopy(); }
+    public void setPoArrivalNo(String value) { poArrivalNo = value; }
 
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private BigDecimal businessQty;
@@ -33,10 +32,10 @@ public final class PurchaseRejectReturnCreateDetail {
     public void setBusinessQty(BigDecimal value) { businessQty = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

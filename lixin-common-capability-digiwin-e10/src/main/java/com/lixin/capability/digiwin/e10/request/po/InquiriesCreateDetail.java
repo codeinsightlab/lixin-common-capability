@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -15,18 +14,18 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class InquiriesCreateDetail {
     /** 特征码.特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取特征码.特征码（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置特征码.特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 品号.品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取品号.品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置品号.品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 询价数量；外部字段inquiry_qty。 */
     @JsonProperty("inquiry_qty") private BigInteger inquiryQty;
@@ -36,11 +35,11 @@ public final class InquiriesCreateDetail {
     public void setInquiryQty(BigInteger value) { inquiryQty = value; }
 
     /** 询价单位.单位编号；外部字段inquiry_unit_no。 */
-    @JsonProperty("inquiry_unit_no") private JsonNode inquiryUnitNo;
+    @JsonProperty("inquiry_unit_no") private String inquiryUnitNo;
     /** 读取询价单位.单位编号（inquiry_unit_no）；null表示未提供。 */
-    public JsonNode getInquiryUnitNo() { return inquiryUnitNo == null ? null : inquiryUnitNo.deepCopy(); }
+    public String getInquiryUnitNo() { return inquiryUnitNo; }
     /** 设置询价单位.单位编号（inquiry_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setInquiryUnitNo(JsonNode value) { inquiryUnitNo = value == null ? null : value.deepCopy(); }
+    public void setInquiryUnitNo(String value) { inquiryUnitNo = value; }
 
     /** 单价；外部字段inquiry_price。 */
     @JsonProperty("inquiry_price") private BigDecimal inquiryPrice;
@@ -50,18 +49,18 @@ public final class InquiriesCreateDetail {
     public void setInquiryPrice(BigDecimal value) { inquiryPrice = value; }
 
     /** 税种.税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private JsonNode taxNo;
+    @JsonProperty("tax_no") private String taxNo;
     /** 读取税种.税种编号（tax_no）；null表示未提供。 */
-    public JsonNode getTaxNo() { return taxNo == null ? null : taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
     /** 设置税种.税种编号（tax_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setTaxNo(JsonNode value) { taxNo = value == null ? null : value.deepCopy(); }
+    public void setTaxNo(String value) { taxNo = value; }
 
     /** 工艺.工艺编号；外部字段op_no。 */
-    @JsonProperty("op_no") private JsonNode opNo;
+    @JsonProperty("op_no") private String opNo;
     /** 读取工艺.工艺编号（op_no）；null表示未提供。 */
-    public JsonNode getOpNo() { return opNo == null ? null : opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
     /** 设置工艺.工艺编号（op_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setOpNo(JsonNode value) { opNo = value == null ? null : value.deepCopy(); }
+    public void setOpNo(String value) { opNo = value; }
 
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private String effectiveDate;
@@ -85,11 +84,11 @@ public final class InquiriesCreateDetail {
     public void setRequisitionsSeq(BigInteger value) { requisitionsSeq = value; }
 
     /** 请购单单号；外部字段requisitions_no。 */
-    @JsonProperty("requisitions_no") private JsonNode requisitionsNo;
+    @JsonProperty("requisitions_no") private String requisitionsNo;
     /** 读取请购单单号（requisitions_no）；null表示未提供。 */
-    public JsonNode getRequisitionsNo() { return requisitionsNo == null ? null : requisitionsNo.deepCopy(); }
+    public String getRequisitionsNo() { return requisitionsNo; }
     /** 设置请购单单号（requisitions_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setRequisitionsNo(JsonNode value) { requisitionsNo = value == null ? null : value.deepCopy(); }
+    public void setRequisitionsNo(String value) { requisitionsNo = value; }
 
     /** 核定单价；外部字段approve_price。 */
     @JsonProperty("approve_price") private BigDecimal approvePrice;
@@ -99,32 +98,32 @@ public final class InquiriesCreateDetail {
     public void setApprovePrice(BigDecimal value) { approvePrice = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 核定；外部字段is_approve。 */
-    @JsonProperty("is_approve") private JsonNode isApprove;
+    @JsonProperty("is_approve") private String isApprove;
     /** 读取核定（is_approve）；null表示未提供。 */
-    public JsonNode getIsApprove() { return isApprove == null ? null : isApprove.deepCopy(); }
+    public String getIsApprove() { return isApprove; }
     /** 设置核定（is_approve）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsApprove(JsonNode value) { isApprove = value == null ? null : value.deepCopy(); }
+    public void setIsApprove(String value) { isApprove = value; }
 
     /** 议价状态；外部字段negotiate_status。 */
-    @JsonProperty("negotiate_status") private JsonNode negotiateStatus;
+    @JsonProperty("negotiate_status") private String negotiateStatus;
     /** 读取议价状态（negotiate_status）；null表示未提供。 */
-    public JsonNode getNegotiateStatus() { return negotiateStatus == null ? null : negotiateStatus.deepCopy(); }
+    public String getNegotiateStatus() { return negotiateStatus; }
     /** 设置议价状态（negotiate_status）；不做未获证实的类型转换或默认值填充。 */
-    public void setNegotiateStatus(JsonNode value) { negotiateStatus = value == null ? null : value.deepCopy(); }
+    public void setNegotiateStatus(String value) { negotiateStatus = value; }
 
     /** 分量计价；外部字段is_qty_valuation。 */
-    @JsonProperty("is_qty_valuation") private JsonNode isQtyValuation;
+    @JsonProperty("is_qty_valuation") private String isQtyValuation;
     /** 读取分量计价（is_qty_valuation）；null表示未提供。 */
-    public JsonNode getIsQtyValuation() { return isQtyValuation == null ? null : isQtyValuation.deepCopy(); }
+    public String getIsQtyValuation() { return isQtyValuation; }
     /** 设置分量计价（is_qty_valuation）；不做未获证实的类型转换或默认值填充。 */
-    public void setIsQtyValuation(JsonNode value) { isQtyValuation = value == null ? null : value.deepCopy(); }
+    public void setIsQtyValuation(String value) { isQtyValuation = value; }
 
     /** 询价单分量计价；外部字段inquiry_batch_qty_valuation_info。 */
     @JsonProperty("inquiry_batch_qty_valuation_info") private List<InquiriesCreateRequestInquiriesDInquiriesSd> inquiryBatchQtyValuationInfo;

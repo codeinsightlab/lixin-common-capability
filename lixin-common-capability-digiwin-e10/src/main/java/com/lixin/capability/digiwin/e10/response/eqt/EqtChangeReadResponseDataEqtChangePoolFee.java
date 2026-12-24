@@ -10,119 +10,119 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EqtChangeReadResponseDataEqtChangePoolFee extends E10ObservedRecord {
     /** 变更项目编号；外部字段change_project_no。 */
-    @JsonProperty("change_project_no") private final JsonNode changeProjectNo;
+    @JsonProperty("change_project_no") private final String changeProjectNo;
     /** 变更项目名称；外部字段change_project_name。 */
-    @JsonProperty("change_project_name") private final JsonNode changeProjectName;
+    @JsonProperty("change_project_name") private final String changeProjectName;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 预计金额；外部字段plan_amount。 */
-    @JsonProperty("plan_amount") private final JsonNode planAmount;
+    @JsonProperty("plan_amount") private final String planAmount;
     /** 实际金额；外部字段real_amount。 */
-    @JsonProperty("real_amount") private final JsonNode realAmount;
+    @JsonProperty("real_amount") private final String realAmount;
     /** 预计未税金额；外部字段plan_not_tax_amount。 */
-    @JsonProperty("plan_not_tax_amount") private final JsonNode planNotTaxAmount;
+    @JsonProperty("plan_not_tax_amount") private final String planNotTaxAmount;
     /** 实际未税金额；外部字段real_not_tax_amount。 */
-    @JsonProperty("real_not_tax_amount") private final JsonNode realNotTaxAmount;
+    @JsonProperty("real_not_tax_amount") private final String realNotTaxAmount;
     /** 预计税额；外部字段plan_tax。 */
-    @JsonProperty("plan_tax") private final JsonNode planTax;
+    @JsonProperty("plan_tax") private final String planTax;
     /** 实际税额；外部字段real_tax。 */
-    @JsonProperty("real_tax") private final JsonNode realTax;
+    @JsonProperty("real_tax") private final String realTax;
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private final JsonNode exchangeRate;
+    @JsonProperty("exchange_rate") private final String exchangeRate;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 税率；外部字段tax_rate。 */
-    @JsonProperty("tax_rate") private final JsonNode taxRate;
+    @JsonProperty("tax_rate") private final String taxRate;
     /** 发票种类编号；外部字段invoice_type_no。 */
-    @JsonProperty("invoice_type_no") private final JsonNode invoiceTypeNo;
+    @JsonProperty("invoice_type_no") private final String invoiceTypeNo;
     /** 发票种类名称；外部字段invoice_type_name。 */
-    @JsonProperty("invoice_type_name") private final JsonNode invoiceTypeName;
+    @JsonProperty("invoice_type_name") private final String invoiceTypeName;
     /** 可抵扣VAT标识；外部字段deductible_vat_flag。 */
-    @JsonProperty("deductible_vat_flag") private final JsonNode deductibleVatFlag;
+    @JsonProperty("deductible_vat_flag") private final String deductibleVatFlag;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private EqtChangeReadResponseDataEqtChangePoolFee(JsonNode node) {
         super(node);
-        changeProjectNo = value("change_project_no");
-        changeProjectName = value("change_project_name");
-        itemNo = value("item_no");
-        seq = value("seq");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        planAmount = value("plan_amount");
-        realAmount = value("real_amount");
-        planNotTaxAmount = value("plan_not_tax_amount");
-        realNotTaxAmount = value("real_not_tax_amount");
-        planTax = value("plan_tax");
-        realTax = value("real_tax");
-        currencyNo = value("currency_no");
-        exchangeRate = value("exchange_rate");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
-        taxRate = value("tax_rate");
-        invoiceTypeNo = value("invoice_type_no");
-        invoiceTypeName = value("invoice_type_name");
-        deductibleVatFlag = value("deductible_vat_flag");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        changeProjectNo = text("change_project_no");
+        changeProjectName = text("change_project_name");
+        itemNo = text("item_no");
+        seq = text("seq");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        planAmount = text("plan_amount");
+        realAmount = text("real_amount");
+        planNotTaxAmount = text("plan_not_tax_amount");
+        realNotTaxAmount = text("real_not_tax_amount");
+        planTax = text("plan_tax");
+        realTax = text("real_tax");
+        currencyNo = text("currency_no");
+        exchangeRate = text("exchange_rate");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
+        taxRate = text("tax_rate");
+        invoiceTypeNo = text("invoice_type_no");
+        invoiceTypeName = text("invoice_type_name");
+        deductibleVatFlag = text("deductible_vat_flag");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -130,114 +130,114 @@ public final class EqtChangeReadResponseDataEqtChangePoolFee extends E10Observed
     public static EqtChangeReadResponseDataEqtChangePoolFee from(JsonNode node) { return new EqtChangeReadResponseDataEqtChangePoolFee(node); }
 
     /** 读取变更项目编号（change_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeProjectNo() { return changeProjectNo.deepCopy(); }
+    public String getChangeProjectNo() { return changeProjectNo; }
 
     /** 读取变更项目名称（change_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeProjectName() { return changeProjectName.deepCopy(); }
+    public String getChangeProjectName() { return changeProjectName; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取预计金额（plan_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanAmount() { return planAmount.deepCopy(); }
+    public String getPlanAmount() { return planAmount; }
 
     /** 读取实际金额（real_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRealAmount() { return realAmount.deepCopy(); }
+    public String getRealAmount() { return realAmount; }
 
     /** 读取预计未税金额（plan_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanNotTaxAmount() { return planNotTaxAmount.deepCopy(); }
+    public String getPlanNotTaxAmount() { return planNotTaxAmount; }
 
     /** 读取实际未税金额（real_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRealNotTaxAmount() { return realNotTaxAmount.deepCopy(); }
+    public String getRealNotTaxAmount() { return realNotTaxAmount; }
 
     /** 读取预计税额（plan_tax）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanTax() { return planTax.deepCopy(); }
+    public String getPlanTax() { return planTax; }
 
     /** 读取实际税额（real_tax）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRealTax() { return realTax.deepCopy(); }
+    public String getRealTax() { return realTax; }
 
     /** 读取货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeRate() { return exchangeRate.deepCopy(); }
+    public String getExchangeRate() { return exchangeRate; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxRate() { return taxRate.deepCopy(); }
+    public String getTaxRate() { return taxRate; }
 
     /** 读取发票种类编号（invoice_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceTypeNo() { return invoiceTypeNo.deepCopy(); }
+    public String getInvoiceTypeNo() { return invoiceTypeNo; }
 
     /** 读取发票种类名称（invoice_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvoiceTypeName() { return invoiceTypeName.deepCopy(); }
+    public String getInvoiceTypeName() { return invoiceTypeName; }
 
     /** 读取可抵扣VAT标识（deductible_vat_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeductibleVatFlag() { return deductibleVatFlag.deepCopy(); }
+    public String getDeductibleVatFlag() { return deductibleVatFlag; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

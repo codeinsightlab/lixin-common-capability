@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cnnm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -26,11 +25,11 @@ public final class CpDocCreateDetail {
     public void setSettlementMethodNo(String value) { settlementMethodNo = value; }
 
     /** 银行账号；外部字段bank_account_no。 */
-    @JsonProperty("bank_account_no") private JsonNode bankAccountNo;
+    @JsonProperty("bank_account_no") private String bankAccountNo;
     /** 读取银行账号（bank_account_no）；null表示未提供。 */
-    public JsonNode getBankAccountNo() { return bankAccountNo == null ? null : bankAccountNo.deepCopy(); }
+    public String getBankAccountNo() { return bankAccountNo; }
     /** 设置银行账号（bank_account_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBankAccountNo(JsonNode value) { bankAccountNo = value == null ? null : value.deepCopy(); }
+    public void setBankAccountNo(String value) { bankAccountNo = value; }
 
     /** 费用项目编号；外部字段expense_project_no。 */
     @JsonProperty("expense_project_no") private String expenseProjectNo;
@@ -40,18 +39,18 @@ public final class CpDocCreateDetail {
     public void setExpenseProjectNo(String value) { expenseProjectNo = value; }
 
     /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private JsonNode settlementNo;
+    @JsonProperty("settlement_no") private String settlementNo;
     /** 读取结算号（settlement_no）；null表示未提供。 */
-    public JsonNode getSettlementNo() { return settlementNo == null ? null : settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
     /** 设置结算号（settlement_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementNo(JsonNode value) { settlementNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementNo(String value) { settlementNo = value; }
 
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private BigDecimal exchangeRate;

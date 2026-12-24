@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_IM_ITEM_GROUP_PLANT Available_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_IM_ITEM_GROUP_PLANT Available_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemGroupPlantAvailableRequest {
-    /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
-    @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-    /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgPlantPlantCode() { return ownerOrgPlantPlantCode == null ? null : ownerOrgPlantPlantCode.deepCopy(); }
-    /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = value == null ? null : value.deepCopy(); }
+    /** 工厂编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取工厂编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置工厂编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 品号群组编号；外部字段FEATURE_GROUP_ID_FEATURE_GROUP_CODE。 */
-    @JsonProperty("FEATURE_GROUP_ID_FEATURE_GROUP_CODE") private JsonNode featureGroupIdFeatureGroupCode;
-    /** 读取品号群组编号（FEATURE_GROUP_ID_FEATURE_GROUP_CODE）；null表示未提供。 */
-    public JsonNode getFeatureGroupIdFeatureGroupCode() { return featureGroupIdFeatureGroupCode == null ? null : featureGroupIdFeatureGroupCode.deepCopy(); }
-    /** 设置品号群组编号（FEATURE_GROUP_ID_FEATURE_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setFeatureGroupIdFeatureGroupCode(JsonNode value) { featureGroupIdFeatureGroupCode = value == null ? null : value.deepCopy(); }
+    /** 品号群组编号；外部字段item_group_no。 */
+    @JsonProperty("item_group_no") private String itemGroupNo;
+    /** 读取品号群组编号（item_group_no）；null表示未提供。 */
+    public String getItemGroupNo() { return itemGroupNo; }
+    /** 设置品号群组编号（item_group_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setItemGroupNo(String value) { itemGroupNo = value; }
 
 }

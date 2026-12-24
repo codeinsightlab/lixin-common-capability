@@ -15,19 +15,19 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
+    @JsonProperty("item_type") private final String itemType;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 库存单位数量；外部字段inventory_qty。 */
-    @JsonProperty("inventory_qty") private final JsonNode inventoryQty;
+    @JsonProperty("inventory_qty") private final String inventoryQty;
     /** 第二数量；外部字段second_qty。 */
-    @JsonProperty("second_qty") private final JsonNode secondQty;
+    @JsonProperty("second_qty") private final String secondQty;
     /** 预交货日；外部字段plan_delivery_date。 */
     @JsonProperty("plan_delivery_date") private final String planDeliveryDate;
     /** 单价；外部字段price。 */
@@ -41,49 +41,49 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     /** 折扣额；外部字段discount_amount。 */
     @JsonProperty("discount_amount") private final BigDecimal discountAmount;
     /** 标准单价；外部字段standard_price。 */
-    @JsonProperty("standard_price") private final JsonNode standardPrice;
+    @JsonProperty("standard_price") private final String standardPrice;
     /** 标准折扣率；外部字段standard_discount_rate。 */
-    @JsonProperty("standard_discount_rate") private final JsonNode standardDiscountRate;
+    @JsonProperty("standard_discount_rate") private final String standardDiscountRate;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 原币未税金额；外部字段trans_curr_not_tax_amount。 */
-    @JsonProperty("trans_curr_not_tax_amount") private final JsonNode transCurrNotTaxAmount;
+    @JsonProperty("trans_curr_not_tax_amount") private final String transCurrNotTaxAmount;
     /** 原币税额；外部字段trans_curr_tax。 */
     @JsonProperty("trans_curr_tax") private final BigDecimal transCurrTax;
     /** 本币未税金额；外部字段local_curr_not_tax_amount。 */
-    @JsonProperty("local_curr_not_tax_amount") private final JsonNode localCurrNotTaxAmount;
+    @JsonProperty("local_curr_not_tax_amount") private final String localCurrNotTaxAmount;
     /** 本币税额；外部字段local_curr_tax。 */
     @JsonProperty("local_curr_tax") private final BigDecimal localCurrTax;
     /** 大包装数量；外部字段big_packing_qty。 */
-    @JsonProperty("big_packing_qty") private final JsonNode bigPackingQty;
+    @JsonProperty("big_packing_qty") private final String bigPackingQty;
     /** 中包装数量；外部字段medium_packing_qty。 */
-    @JsonProperty("medium_packing_qty") private final JsonNode mediumPackingQty;
+    @JsonProperty("medium_packing_qty") private final String mediumPackingQty;
     /** 小包装数量；外部字段small_packing_qty。 */
-    @JsonProperty("small_packing_qty") private final JsonNode smallPackingQty;
+    @JsonProperty("small_packing_qty") private final String smallPackingQty;
     /** 最小包装数量；外部字段min_packing_qty。 */
-    @JsonProperty("min_packing_qty") private final JsonNode minPackingQty;
+    @JsonProperty("min_packing_qty") private final String minPackingQty;
     /** 包装数量描述；外部字段packing_qty_description。 */
-    @JsonProperty("packing_qty_description") private final JsonNode packingQtyDescription;
+    @JsonProperty("packing_qty_description") private final String packingQtyDescription;
     /** 件数；外部字段number_of_pieces。 */
-    @JsonProperty("number_of_pieces") private final JsonNode numberOfPieces;
+    @JsonProperty("number_of_pieces") private final String numberOfPieces;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 变更类型；外部字段change_type。 */
-    @JsonProperty("change_type") private final JsonNode changeType;
+    @JsonProperty("change_type") private final String changeType;
     /** 变更原因；外部字段change_reason。 */
-    @JsonProperty("change_reason") private final JsonNode changeReason;
+    @JsonProperty("change_reason") private final String changeReason;
     /** 零组件配送；外部字段component_distribute。 */
     @JsonProperty("component_distribute") private final Boolean componentDistribute;
     /** 毛重；外部字段gross_weight。 */
-    @JsonProperty("gross_weight") private final JsonNode grossWeight;
+    @JsonProperty("gross_weight") private final String grossWeight;
     /** 材积；外部字段volume。 */
-    @JsonProperty("volume") private final JsonNode volume;
+    @JsonProperty("volume") private final String volume;
     /** 生产信息；外部字段production_info。 */
-    @JsonProperty("production_info") private final JsonNode productionInfo;
+    @JsonProperty("production_info") private final String productionInfo;
     /** 销售信息；外部字段sales_info。 */
-    @JsonProperty("sales_info") private final JsonNode salesInfo;
+    @JsonProperty("sales_info") private final String salesInfo;
     /** 群组品号；外部字段group_item_no。 */
-    @JsonProperty("group_item_no") private final JsonNode groupItemNo;
+    @JsonProperty("group_item_no") private final String groupItemNo;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -97,105 +97,105 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 单位编号；外部字段business_unit。 */
-    @JsonProperty("business_unit") private final JsonNode businessUnit;
+    @JsonProperty("business_unit") private final String businessUnit;
     /** 单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
+    @JsonProperty("business_unit_name") private final String businessUnitName;
     /** 计价单位编号；外部字段price_unit_no。 */
-    @JsonProperty("price_unit_no") private final JsonNode priceUnitNo;
+    @JsonProperty("price_unit_no") private final String priceUnitNo;
     /** 计价单位名称；外部字段price_unit_name。 */
-    @JsonProperty("price_unit_name") private final JsonNode priceUnitName;
+    @JsonProperty("price_unit_name") private final String priceUnitName;
     /** 税种编号；外部字段tax_type。 */
-    @JsonProperty("tax_type") private final JsonNode taxType;
+    @JsonProperty("tax_type") private final String taxType;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 客户品号；外部字段customer_item_no。 */
-    @JsonProperty("customer_item_no") private final JsonNode customerItemNo;
+    @JsonProperty("customer_item_no") private final String customerItemNo;
     /** 客户品名；外部字段customer_item_name。 */
-    @JsonProperty("customer_item_name") private final JsonNode customerItemName;
+    @JsonProperty("customer_item_name") private final String customerItemName;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 来源单据；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源序号；外部字段source_doc_seq。 */
     @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
     /** 来源次序号；外部字段source_doc_sub_seq。 */
     @JsonProperty("source_doc_sub_seq") private final BigInteger sourceDocSubSeq;
     /** 原品号；外部字段ori_item_no。 */
-    @JsonProperty("ori_item_no") private final JsonNode oriItemNo;
+    @JsonProperty("ori_item_no") private final String oriItemNo;
     /** 原特征码；外部字段ori_item_feature_no。 */
-    @JsonProperty("ori_item_feature_no") private final JsonNode oriItemFeatureNo;
+    @JsonProperty("ori_item_feature_no") private final String oriItemFeatureNo;
     /** 原特征码规格；外部字段ori_item_feature_spec。 */
-    @JsonProperty("ori_item_feature_spec") private final JsonNode oriItemFeatureSpec;
+    @JsonProperty("ori_item_feature_spec") private final String oriItemFeatureSpec;
     /** 原品名；外部字段ori_item_name。 */
-    @JsonProperty("ori_item_name") private final JsonNode oriItemName;
+    @JsonProperty("ori_item_name") private final String oriItemName;
     /** 原规格；外部字段ori_item_spec。 */
-    @JsonProperty("ori_item_spec") private final JsonNode oriItemSpec;
+    @JsonProperty("ori_item_spec") private final String oriItemSpec;
     /** 原业务数量；外部字段ori_business_qty。 */
-    @JsonProperty("ori_business_qty") private final JsonNode oriBusinessQty;
+    @JsonProperty("ori_business_qty") private final String oriBusinessQty;
     /** 原业务单位编号；外部字段ori_business_unit_no。 */
-    @JsonProperty("ori_business_unit_no") private final JsonNode oriBusinessUnitNo;
+    @JsonProperty("ori_business_unit_no") private final String oriBusinessUnitNo;
     /** 原业务单位名称；外部字段ori_business_unit_name。 */
-    @JsonProperty("ori_business_unit_name") private final JsonNode oriBusinessUnitName;
+    @JsonProperty("ori_business_unit_name") private final String oriBusinessUnitName;
     /** 原计价数量；外部字段ori_price_qty。 */
-    @JsonProperty("ori_price_qty") private final JsonNode oriPriceQty;
+    @JsonProperty("ori_price_qty") private final String oriPriceQty;
     /** 原计价单位编号；外部字段ori_price_unit_no。 */
-    @JsonProperty("ori_price_unit_no") private final JsonNode oriPriceUnitNo;
+    @JsonProperty("ori_price_unit_no") private final String oriPriceUnitNo;
     /** 原计价单位名称；外部字段ori_price_unit_name。 */
-    @JsonProperty("ori_price_unit_name") private final JsonNode oriPriceUnitName;
+    @JsonProperty("ori_price_unit_name") private final String oriPriceUnitName;
     /** 原库存单位数量；外部字段ori_inventory_qty。 */
-    @JsonProperty("ori_inventory_qty") private final JsonNode oriInventoryQty;
+    @JsonProperty("ori_inventory_qty") private final String oriInventoryQty;
     /** 原预交货日；外部字段ori_plan_delivery_date。 */
-    @JsonProperty("ori_plan_delivery_date") private final JsonNode oriPlanDeliveryDate;
+    @JsonProperty("ori_plan_delivery_date") private final String oriPlanDeliveryDate;
     /** 原单价；外部字段ori_price。 */
-    @JsonProperty("ori_price") private final JsonNode oriPrice;
+    @JsonProperty("ori_price") private final String oriPrice;
     /** 原折扣率；外部字段ori_discount_rate。 */
-    @JsonProperty("ori_discount_rate") private final JsonNode oriDiscountRate;
+    @JsonProperty("ori_discount_rate") private final String oriDiscountRate;
     /** 原折扣后单价；外部字段ori_discounted_price。 */
-    @JsonProperty("ori_discounted_price") private final JsonNode oriDiscountedPrice;
+    @JsonProperty("ori_discounted_price") private final String oriDiscountedPrice;
     /** 原金额；外部字段ori_amount。 */
-    @JsonProperty("ori_amount") private final JsonNode oriAmount;
+    @JsonProperty("ori_amount") private final String oriAmount;
     /** 原折扣额；外部字段ori_discount_amount。 */
-    @JsonProperty("ori_discount_amount") private final JsonNode oriDiscountAmount;
+    @JsonProperty("ori_discount_amount") private final String oriDiscountAmount;
     /** 原税种编号；外部字段ori_tax_no。 */
-    @JsonProperty("ori_tax_no") private final JsonNode oriTaxNo;
+    @JsonProperty("ori_tax_no") private final String oriTaxNo;
     /** 原税种名称；外部字段ori_tax_name。 */
-    @JsonProperty("ori_tax_name") private final JsonNode oriTaxName;
+    @JsonProperty("ori_tax_name") private final String oriTaxName;
     /** 原税率；外部字段ori_tax_rate。 */
-    @JsonProperty("ori_tax_rate") private final JsonNode oriTaxRate;
+    @JsonProperty("ori_tax_rate") private final String oriTaxRate;
     /** 原原币未税金额；外部字段ori_trans_curr_not_tax_amount。 */
-    @JsonProperty("ori_trans_curr_not_tax_amount") private final JsonNode oriTransCurrNotTaxAmount;
+    @JsonProperty("ori_trans_curr_not_tax_amount") private final String oriTransCurrNotTaxAmount;
     /** 原原币税额；外部字段ori_trans_curr_tax。 */
-    @JsonProperty("ori_trans_curr_tax") private final JsonNode oriTransCurrTax;
+    @JsonProperty("ori_trans_curr_tax") private final String oriTransCurrTax;
     /** 原本币未税金额；外部字段ori_local_curr_not_tax_amount。 */
-    @JsonProperty("ori_local_curr_not_tax_amount") private final JsonNode oriLocalCurrNotTaxAmount;
+    @JsonProperty("ori_local_curr_not_tax_amount") private final String oriLocalCurrNotTaxAmount;
     /** 原本币税额；外部字段ori_local_curr_tax。 */
-    @JsonProperty("ori_local_curr_tax") private final JsonNode oriLocalCurrTax;
+    @JsonProperty("ori_local_curr_tax") private final String oriLocalCurrTax;
     /** 原订单序号；外部字段so_seq。 */
     @JsonProperty("so_seq") private final BigInteger soSeq;
     /** 销售订单变更子单身；外部字段so_change_sub_detail。 */
@@ -204,97 +204,97 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     private SoChangeDocReadResponseDataSoChangeDocD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        itemType = value("item_type");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
+        itemType = text("item_type");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
         businessQty = exchangeDecimal("business_qty");
         valuationQty = exchangeDecimal("valuation_qty");
-        inventoryQty = value("inventory_qty");
-        secondQty = value("second_qty");
+        inventoryQty = text("inventory_qty");
+        secondQty = text("second_qty");
         planDeliveryDate = text("plan_delivery_date");
         price = exchangeDecimal("price");
         discountRate = exchangeDecimal("discount_rate");
         discountPrice = exchangeDecimal("discount_price");
         amount = exchangeDecimal("amount");
         discountAmount = exchangeDecimal("discount_amount");
-        standardPrice = value("standard_price");
-        standardDiscountRate = value("standard_discount_rate");
+        standardPrice = text("standard_price");
+        standardDiscountRate = text("standard_discount_rate");
         taxRate = exchangeDecimal("tax_rate");
-        transCurrNotTaxAmount = value("trans_curr_not_tax_amount");
+        transCurrNotTaxAmount = text("trans_curr_not_tax_amount");
         transCurrTax = exchangeDecimal("trans_curr_tax");
-        localCurrNotTaxAmount = value("local_curr_not_tax_amount");
+        localCurrNotTaxAmount = text("local_curr_not_tax_amount");
         localCurrTax = exchangeDecimal("local_curr_tax");
-        bigPackingQty = value("big_packing_qty");
-        mediumPackingQty = value("medium_packing_qty");
-        smallPackingQty = value("small_packing_qty");
-        minPackingQty = value("min_packing_qty");
-        packingQtyDescription = value("packing_qty_description");
-        numberOfPieces = value("number_of_pieces");
-        remark = value("remark");
-        changeType = value("change_type");
-        changeReason = value("change_reason");
+        bigPackingQty = text("big_packing_qty");
+        mediumPackingQty = text("medium_packing_qty");
+        smallPackingQty = text("small_packing_qty");
+        minPackingQty = text("min_packing_qty");
+        packingQtyDescription = text("packing_qty_description");
+        numberOfPieces = text("number_of_pieces");
+        remark = text("remark");
+        changeType = text("change_type");
+        changeReason = text("change_reason");
         componentDistribute = exchangeBool("component_distribute");
-        grossWeight = value("gross_weight");
-        volume = value("volume");
-        productionInfo = value("production_info");
-        salesInfo = value("sales_info");
-        groupItemNo = value("group_item_no");
+        grossWeight = text("gross_weight");
+        volume = text("volume");
+        productionInfo = text("production_info");
+        salesInfo = text("sales_info");
+        groupItemNo = text("group_item_no");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        itemNo = value("item_no");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        businessUnit = value("business_unit");
-        businessUnitName = value("business_unit_name");
-        priceUnitNo = value("price_unit_no");
-        priceUnitName = value("price_unit_name");
-        taxType = value("tax_type");
-        taxName = value("tax_name");
-        customerItemNo = value("customer_item_no");
-        customerItemName = value("customer_item_name");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        sourceTypeKey = value("source_type_key");
-        sourceDocNo = value("source_doc_no");
+        itemNo = text("item_no");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        businessUnit = text("business_unit");
+        businessUnitName = text("business_unit_name");
+        priceUnitNo = text("price_unit_no");
+        priceUnitName = text("price_unit_name");
+        taxType = text("tax_type");
+        taxName = text("tax_name");
+        customerItemNo = text("customer_item_no");
+        customerItemName = text("customer_item_name");
+        projectNo = text("project_no");
+        projectName = text("project_name");
+        sourceTypeKey = text("source_type_key");
+        sourceDocNo = text("source_doc_no");
         sourceDocSeq = exchangeInteger("source_doc_seq");
         sourceDocSubSeq = exchangeInteger("source_doc_sub_seq");
-        oriItemNo = value("ori_item_no");
-        oriItemFeatureNo = value("ori_item_feature_no");
-        oriItemFeatureSpec = value("ori_item_feature_spec");
-        oriItemName = value("ori_item_name");
-        oriItemSpec = value("ori_item_spec");
-        oriBusinessQty = value("ori_business_qty");
-        oriBusinessUnitNo = value("ori_business_unit_no");
-        oriBusinessUnitName = value("ori_business_unit_name");
-        oriPriceQty = value("ori_price_qty");
-        oriPriceUnitNo = value("ori_price_unit_no");
-        oriPriceUnitName = value("ori_price_unit_name");
-        oriInventoryQty = value("ori_inventory_qty");
-        oriPlanDeliveryDate = value("ori_plan_delivery_date");
-        oriPrice = value("ori_price");
-        oriDiscountRate = value("ori_discount_rate");
-        oriDiscountedPrice = value("ori_discounted_price");
-        oriAmount = value("ori_amount");
-        oriDiscountAmount = value("ori_discount_amount");
-        oriTaxNo = value("ori_tax_no");
-        oriTaxName = value("ori_tax_name");
-        oriTaxRate = value("ori_tax_rate");
-        oriTransCurrNotTaxAmount = value("ori_trans_curr_not_tax_amount");
-        oriTransCurrTax = value("ori_trans_curr_tax");
-        oriLocalCurrNotTaxAmount = value("ori_local_curr_not_tax_amount");
-        oriLocalCurrTax = value("ori_local_curr_tax");
+        oriItemNo = text("ori_item_no");
+        oriItemFeatureNo = text("ori_item_feature_no");
+        oriItemFeatureSpec = text("ori_item_feature_spec");
+        oriItemName = text("ori_item_name");
+        oriItemSpec = text("ori_item_spec");
+        oriBusinessQty = text("ori_business_qty");
+        oriBusinessUnitNo = text("ori_business_unit_no");
+        oriBusinessUnitName = text("ori_business_unit_name");
+        oriPriceQty = text("ori_price_qty");
+        oriPriceUnitNo = text("ori_price_unit_no");
+        oriPriceUnitName = text("ori_price_unit_name");
+        oriInventoryQty = text("ori_inventory_qty");
+        oriPlanDeliveryDate = text("ori_plan_delivery_date");
+        oriPrice = text("ori_price");
+        oriDiscountRate = text("ori_discount_rate");
+        oriDiscountedPrice = text("ori_discounted_price");
+        oriAmount = text("ori_amount");
+        oriDiscountAmount = text("ori_discount_amount");
+        oriTaxNo = text("ori_tax_no");
+        oriTaxName = text("ori_tax_name");
+        oriTaxRate = text("ori_tax_rate");
+        oriTransCurrNotTaxAmount = text("ori_trans_curr_not_tax_amount");
+        oriTransCurrTax = text("ori_trans_curr_tax");
+        oriLocalCurrNotTaxAmount = text("ori_local_curr_not_tax_amount");
+        oriLocalCurrTax = text("ori_local_curr_tax");
         soSeq = exchangeInteger("so_seq");
         soChangeSubDetail = records("so_change_sub_detail", SoChangeDocReadResponseDataSoChangeDocDSoChangeDocSd::from);
     }
@@ -307,13 +307,13 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     public BigInteger getSeq() { return seq; }
 
     /** 读取商品类型（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
+    public String getItemType() { return itemType; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBusinessQty() { return businessQty; }
@@ -322,10 +322,10 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     public BigDecimal getValuationQty() { return valuationQty; }
 
     /** 读取库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryQty() { return inventoryQty.deepCopy(); }
+    public String getInventoryQty() { return inventoryQty; }
 
     /** 读取第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondQty() { return secondQty.deepCopy(); }
+    public String getSecondQty() { return secondQty; }
 
     /** 读取预交货日（plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
     public String getPlanDeliveryDate() { return planDeliveryDate; }
@@ -346,70 +346,70 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     public BigDecimal getDiscountAmount() { return discountAmount; }
 
     /** 读取标准单价（standard_price）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardPrice() { return standardPrice.deepCopy(); }
+    public String getStandardPrice() { return standardPrice; }
 
     /** 读取标准折扣率（standard_discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStandardDiscountRate() { return standardDiscountRate.deepCopy(); }
+    public String getStandardDiscountRate() { return standardDiscountRate; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
 
     /** 读取原币未税金额（trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransCurrNotTaxAmount() { return transCurrNotTaxAmount.deepCopy(); }
+    public String getTransCurrNotTaxAmount() { return transCurrNotTaxAmount; }
 
     /** 读取原币税额（trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTransCurrTax() { return transCurrTax; }
 
     /** 读取本币未税金额（local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLocalCurrNotTaxAmount() { return localCurrNotTaxAmount.deepCopy(); }
+    public String getLocalCurrNotTaxAmount() { return localCurrNotTaxAmount; }
 
     /** 读取本币税额（local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getLocalCurrTax() { return localCurrTax; }
 
     /** 读取大包装数量（big_packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBigPackingQty() { return bigPackingQty.deepCopy(); }
+    public String getBigPackingQty() { return bigPackingQty; }
 
     /** 读取中包装数量（medium_packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMediumPackingQty() { return mediumPackingQty.deepCopy(); }
+    public String getMediumPackingQty() { return mediumPackingQty; }
 
     /** 读取小包装数量（small_packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSmallPackingQty() { return smallPackingQty.deepCopy(); }
+    public String getSmallPackingQty() { return smallPackingQty; }
 
     /** 读取最小包装数量（min_packing_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMinPackingQty() { return minPackingQty.deepCopy(); }
+    public String getMinPackingQty() { return minPackingQty; }
 
     /** 读取包装数量描述（packing_qty_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPackingQtyDescription() { return packingQtyDescription.deepCopy(); }
+    public String getPackingQtyDescription() { return packingQtyDescription; }
 
     /** 读取件数（number_of_pieces）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNumberOfPieces() { return numberOfPieces.deepCopy(); }
+    public String getNumberOfPieces() { return numberOfPieces; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取变更类型（change_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeType() { return changeType.deepCopy(); }
+    public String getChangeType() { return changeType; }
 
     /** 读取变更原因（change_reason）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeReason() { return changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
 
     /** 读取零组件配送（component_distribute）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getComponentDistribute() { return componentDistribute; }
 
     /** 读取毛重（gross_weight）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGrossWeight() { return grossWeight.deepCopy(); }
+    public String getGrossWeight() { return grossWeight; }
 
     /** 读取材积（volume）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVolume() { return volume.deepCopy(); }
+    public String getVolume() { return volume; }
 
     /** 读取生产信息（production_info）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProductionInfo() { return productionInfo.deepCopy(); }
+    public String getProductionInfo() { return productionInfo; }
 
     /** 读取销售信息（sales_info）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesInfo() { return salesInfo.deepCopy(); }
+    public String getSalesInfo() { return salesInfo; }
 
     /** 读取群组品号（group_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGroupItemNo() { return groupItemNo.deepCopy(); }
+    public String getGroupItemNo() { return groupItemNo; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -430,22 +430,22 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -454,49 +454,49 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     public String getUdf042() { return udf042; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取单位编号（business_unit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnit() { return businessUnit.deepCopy(); }
+    public String getBusinessUnit() { return businessUnit; }
 
     /** 读取单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
+    public String getBusinessUnitName() { return businessUnitName; }
 
     /** 读取计价单位编号（price_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPriceUnitNo() { return priceUnitNo.deepCopy(); }
+    public String getPriceUnitNo() { return priceUnitNo; }
 
     /** 读取计价单位名称（price_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPriceUnitName() { return priceUnitName.deepCopy(); }
+    public String getPriceUnitName() { return priceUnitName; }
 
     /** 读取税种编号（tax_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxType() { return taxType.deepCopy(); }
+    public String getTaxType() { return taxType; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取客户品号（customer_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemNo() { return customerItemNo.deepCopy(); }
+    public String getCustomerItemNo() { return customerItemNo; }
 
     /** 读取客户品名（customer_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerItemName() { return customerItemName.deepCopy(); }
+    public String getCustomerItemName() { return customerItemName; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取来源单据（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceDocSeq() { return sourceDocSeq; }
@@ -505,79 +505,79 @@ public final class SoChangeDocReadResponseDataSoChangeDocD extends E10ObservedRe
     public BigInteger getSourceDocSubSeq() { return sourceDocSubSeq; }
 
     /** 读取原品号（ori_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriItemNo() { return oriItemNo.deepCopy(); }
+    public String getOriItemNo() { return oriItemNo; }
 
     /** 读取原特征码（ori_item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriItemFeatureNo() { return oriItemFeatureNo.deepCopy(); }
+    public String getOriItemFeatureNo() { return oriItemFeatureNo; }
 
     /** 读取原特征码规格（ori_item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriItemFeatureSpec() { return oriItemFeatureSpec.deepCopy(); }
+    public String getOriItemFeatureSpec() { return oriItemFeatureSpec; }
 
     /** 读取原品名（ori_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriItemName() { return oriItemName.deepCopy(); }
+    public String getOriItemName() { return oriItemName; }
 
     /** 读取原规格（ori_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriItemSpec() { return oriItemSpec.deepCopy(); }
+    public String getOriItemSpec() { return oriItemSpec; }
 
     /** 读取原业务数量（ori_business_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriBusinessQty() { return oriBusinessQty.deepCopy(); }
+    public String getOriBusinessQty() { return oriBusinessQty; }
 
     /** 读取原业务单位编号（ori_business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriBusinessUnitNo() { return oriBusinessUnitNo.deepCopy(); }
+    public String getOriBusinessUnitNo() { return oriBusinessUnitNo; }
 
     /** 读取原业务单位名称（ori_business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriBusinessUnitName() { return oriBusinessUnitName.deepCopy(); }
+    public String getOriBusinessUnitName() { return oriBusinessUnitName; }
 
     /** 读取原计价数量（ori_price_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriPriceQty() { return oriPriceQty.deepCopy(); }
+    public String getOriPriceQty() { return oriPriceQty; }
 
     /** 读取原计价单位编号（ori_price_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriPriceUnitNo() { return oriPriceUnitNo.deepCopy(); }
+    public String getOriPriceUnitNo() { return oriPriceUnitNo; }
 
     /** 读取原计价单位名称（ori_price_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriPriceUnitName() { return oriPriceUnitName.deepCopy(); }
+    public String getOriPriceUnitName() { return oriPriceUnitName; }
 
     /** 读取原库存单位数量（ori_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriInventoryQty() { return oriInventoryQty.deepCopy(); }
+    public String getOriInventoryQty() { return oriInventoryQty; }
 
     /** 读取原预交货日（ori_plan_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriPlanDeliveryDate() { return oriPlanDeliveryDate.deepCopy(); }
+    public String getOriPlanDeliveryDate() { return oriPlanDeliveryDate; }
 
     /** 读取原单价（ori_price）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriPrice() { return oriPrice.deepCopy(); }
+    public String getOriPrice() { return oriPrice; }
 
     /** 读取原折扣率（ori_discount_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriDiscountRate() { return oriDiscountRate.deepCopy(); }
+    public String getOriDiscountRate() { return oriDiscountRate; }
 
     /** 读取原折扣后单价（ori_discounted_price）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriDiscountedPrice() { return oriDiscountedPrice.deepCopy(); }
+    public String getOriDiscountedPrice() { return oriDiscountedPrice; }
 
     /** 读取原金额（ori_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriAmount() { return oriAmount.deepCopy(); }
+    public String getOriAmount() { return oriAmount; }
 
     /** 读取原折扣额（ori_discount_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriDiscountAmount() { return oriDiscountAmount.deepCopy(); }
+    public String getOriDiscountAmount() { return oriDiscountAmount; }
 
     /** 读取原税种编号（ori_tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriTaxNo() { return oriTaxNo.deepCopy(); }
+    public String getOriTaxNo() { return oriTaxNo; }
 
     /** 读取原税种名称（ori_tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriTaxName() { return oriTaxName.deepCopy(); }
+    public String getOriTaxName() { return oriTaxName; }
 
     /** 读取原税率（ori_tax_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriTaxRate() { return oriTaxRate.deepCopy(); }
+    public String getOriTaxRate() { return oriTaxRate; }
 
     /** 读取原原币未税金额（ori_trans_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriTransCurrNotTaxAmount() { return oriTransCurrNotTaxAmount.deepCopy(); }
+    public String getOriTransCurrNotTaxAmount() { return oriTransCurrNotTaxAmount; }
 
     /** 读取原原币税额（ori_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriTransCurrTax() { return oriTransCurrTax.deepCopy(); }
+    public String getOriTransCurrTax() { return oriTransCurrTax; }
 
     /** 读取原本币未税金额（ori_local_curr_not_tax_amount）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriLocalCurrNotTaxAmount() { return oriLocalCurrNotTaxAmount.deepCopy(); }
+    public String getOriLocalCurrNotTaxAmount() { return oriLocalCurrNotTaxAmount; }
 
     /** 读取原本币税额（ori_local_curr_tax）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriLocalCurrTax() { return oriLocalCurrTax.deepCopy(); }
+    public String getOriLocalCurrTax() { return oriLocalCurrTax; }
 
     /** 读取原订单序号（so_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSoSeq() { return soSeq; }

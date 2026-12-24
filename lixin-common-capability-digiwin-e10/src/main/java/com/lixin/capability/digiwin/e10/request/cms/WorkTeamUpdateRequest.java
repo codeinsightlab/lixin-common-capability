@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,32 +12,32 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WorkTeamUpdateRequest {
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 工作班组名称；外部字段work_team_name。 */
-    @JsonProperty("work_team_name") private JsonNode workTeamName;
+    @JsonProperty("work_team_name") private String workTeamName;
     /** 读取工作班组名称（work_team_name）；null表示未提供。 */
-    public JsonNode getWorkTeamName() { return workTeamName == null ? null : workTeamName.deepCopy(); }
+    public String getWorkTeamName() { return workTeamName; }
     /** 设置工作班组名称（work_team_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkTeamName(JsonNode value) { workTeamName = value == null ? null : value.deepCopy(); }
+    public void setWorkTeamName(String value) { workTeamName = value; }
 
     /** 工作班组编号；外部字段work_team_no。 */
-    @JsonProperty("work_team_no") private JsonNode workTeamNo;
+    @JsonProperty("work_team_no") private String workTeamNo;
     /** 读取工作班组编号（work_team_no）；null表示未提供。 */
-    public JsonNode getWorkTeamNo() { return workTeamNo == null ? null : workTeamNo.deepCopy(); }
+    public String getWorkTeamNo() { return workTeamNo; }
     /** 设置工作班组编号（work_team_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkTeamNo(JsonNode value) { workTeamNo = value == null ? null : value.deepCopy(); }
+    public void setWorkTeamNo(String value) { workTeamNo = value; }
 
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
     /** 班组成员信息；外部字段work_team_detail。 */
     @JsonProperty("work_team_detail") private List<WorkTeamUpdateDetail> workTeamDetail;

@@ -10,80 +10,80 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EmployeeReadResponseDataEmployeeD extends E10ObservedRecord {
     /** 行政单元编号；外部字段administration_unit_no。 */
-    @JsonProperty("administration_unit_no") private final JsonNode administrationUnitNo;
+    @JsonProperty("administration_unit_no") private final String administrationUnitNo;
     /** 行政单元名称；外部字段administration_unit_name。 */
-    @JsonProperty("administration_unit_name") private final JsonNode administrationUnitName;
+    @JsonProperty("administration_unit_name") private final String administrationUnitName;
     /** 直属主管编号；外部字段direct_supervisor_no。 */
-    @JsonProperty("direct_supervisor_no") private final JsonNode directSupervisorNo;
+    @JsonProperty("direct_supervisor_no") private final String directSupervisorNo;
     /** 直属主管姓名；外部字段direct_supervisor_name。 */
-    @JsonProperty("direct_supervisor_name") private final JsonNode directSupervisorName;
+    @JsonProperty("direct_supervisor_name") private final String directSupervisorName;
     /** 是否主要行政单元；外部字段is_main_administration_unit。 */
-    @JsonProperty("is_main_administration_unit") private final JsonNode isMainAdministrationUnit;
+    @JsonProperty("is_main_administration_unit") private final String isMainAdministrationUnit;
     /** 职等编号；外部字段function_level_no。 */
-    @JsonProperty("function_level_no") private final JsonNode functionLevelNo;
+    @JsonProperty("function_level_no") private final String functionLevelNo;
     /** 职等名称；外部字段function_level_name。 */
-    @JsonProperty("function_level_name") private final JsonNode functionLevelName;
+    @JsonProperty("function_level_name") private final String functionLevelName;
     /** 生效日期；外部字段effective_date。 */
-    @JsonProperty("effective_date") private final JsonNode effectiveDate;
+    @JsonProperty("effective_date") private final String effectiveDate;
     /** 失效日期；外部字段expiration_date。 */
-    @JsonProperty("expiration_date") private final JsonNode expirationDate;
+    @JsonProperty("expiration_date") private final String expirationDate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private EmployeeReadResponseDataEmployeeD(JsonNode node) {
         super(node);
-        administrationUnitNo = value("administration_unit_no");
-        administrationUnitName = value("administration_unit_name");
-        directSupervisorNo = value("direct_supervisor_no");
-        directSupervisorName = value("direct_supervisor_name");
-        isMainAdministrationUnit = value("is_main_administration_unit");
-        functionLevelNo = value("function_level_no");
-        functionLevelName = value("function_level_name");
-        effectiveDate = value("effective_date");
-        expirationDate = value("expiration_date");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        administrationUnitNo = text("administration_unit_no");
+        administrationUnitName = text("administration_unit_name");
+        directSupervisorNo = text("direct_supervisor_no");
+        directSupervisorName = text("direct_supervisor_name");
+        isMainAdministrationUnit = text("is_main_administration_unit");
+        functionLevelNo = text("function_level_no");
+        functionLevelName = text("function_level_name");
+        effectiveDate = text("effective_date");
+        expirationDate = text("expiration_date");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -91,75 +91,75 @@ public final class EmployeeReadResponseDataEmployeeD extends E10ObservedRecord {
     public static EmployeeReadResponseDataEmployeeD from(JsonNode node) { return new EmployeeReadResponseDataEmployeeD(node); }
 
     /** 读取行政单元编号（administration_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitNo() { return administrationUnitNo.deepCopy(); }
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
 
     /** 读取行政单元名称（administration_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitName() { return administrationUnitName.deepCopy(); }
+    public String getAdministrationUnitName() { return administrationUnitName; }
 
     /** 读取直属主管编号（direct_supervisor_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDirectSupervisorNo() { return directSupervisorNo.deepCopy(); }
+    public String getDirectSupervisorNo() { return directSupervisorNo; }
 
     /** 读取直属主管姓名（direct_supervisor_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDirectSupervisorName() { return directSupervisorName.deepCopy(); }
+    public String getDirectSupervisorName() { return directSupervisorName; }
 
     /** 读取是否主要行政单元（is_main_administration_unit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsMainAdministrationUnit() { return isMainAdministrationUnit.deepCopy(); }
+    public String getIsMainAdministrationUnit() { return isMainAdministrationUnit; }
 
     /** 读取职等编号（function_level_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFunctionLevelNo() { return functionLevelNo.deepCopy(); }
+    public String getFunctionLevelNo() { return functionLevelNo; }
 
     /** 读取职等名称（function_level_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFunctionLevelName() { return functionLevelName.deepCopy(); }
+    public String getFunctionLevelName() { return functionLevelName; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEffectiveDate() { return effectiveDate.deepCopy(); }
+    public String getEffectiveDate() { return effectiveDate; }
 
     /** 读取失效日期（expiration_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpirationDate() { return expirationDate.deepCopy(); }
+    public String getExpirationDate() { return expirationDate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

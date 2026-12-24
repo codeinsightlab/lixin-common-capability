@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.po;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_PO_SUPPLIER ReqApproval_0001 request path=根；定位器内部键名；复合键外部绑定待联调；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_SUPPLIER ReqApproval_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；DEFERRED / CONTRACT_UNVERIFIED：类型化请求不完整，另有Request.Properties的JSON绑定未闭合，见生成清单；标记不阻止既有调用；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierReqApprovalRequest {
-    /** 供应商编号；外部字段SUPPLIER_CODE。 */
-    @JsonProperty("SUPPLIER_CODE") private JsonNode supplierCode;
-    /** 读取供应商编号（SUPPLIER_CODE）；null表示未提供。 */
-    public JsonNode getSupplierCode() { return supplierCode == null ? null : supplierCode.deepCopy(); }
-    /** 设置供应商编号（SUPPLIER_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setSupplierCode(JsonNode value) { supplierCode = value == null ? null : value.deepCopy(); }
+    /** 供应商编号；外部字段supplier_no。 */
+    @JsonProperty("supplier_no") private String supplierNo;
+    /** 读取供应商编号（supplier_no）；null表示未提供。 */
+    public String getSupplierNo() { return supplierNo; }
+    /** 设置供应商编号（supplier_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setSupplierNo(String value) { supplierNo = value; }
 
 }

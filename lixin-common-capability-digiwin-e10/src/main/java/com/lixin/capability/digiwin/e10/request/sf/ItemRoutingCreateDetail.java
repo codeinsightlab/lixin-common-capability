@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_SF_ITEM_ROUTING Create_0001 request path=ITEM_ROUTING_D；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -10,157 +9,157 @@ import com.fasterxml.jackson.databind.JsonNode;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingCreateDetail {
     /** 工序；外部字段subop_no。 */
-    @JsonProperty("subop_no") private JsonNode subopNo;
+    @JsonProperty("subop_no") private String subopNo;
     /** 读取工序（subop_no）；null表示未提供。 */
-    public JsonNode getSubopNo() { return subopNo == null ? null : subopNo.deepCopy(); }
+    public String getSubopNo() { return subopNo; }
     /** 设置工序（subop_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSubopNo(JsonNode value) { subopNo = value == null ? null : value.deepCopy(); }
+    public void setSubopNo(String value) { subopNo = value; }
 
     /** 工艺编号；外部字段product_process_no。 */
-    @JsonProperty("product_process_no") private JsonNode productProcessNo;
+    @JsonProperty("product_process_no") private String productProcessNo;
     /** 读取工艺编号（product_process_no）；null表示未提供。 */
-    public JsonNode getProductProcessNo() { return productProcessNo == null ? null : productProcessNo.deepCopy(); }
+    public String getProductProcessNo() { return productProcessNo; }
     /** 设置工艺编号（product_process_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductProcessNo(JsonNode value) { productProcessNo = value == null ? null : value.deepCopy(); }
+    public void setProductProcessNo(String value) { productProcessNo = value; }
 
     /** 工艺说明；外部字段op_description。 */
-    @JsonProperty("op_description") private JsonNode opDescription;
+    @JsonProperty("op_description") private String opDescription;
     /** 读取工艺说明（op_description）；null表示未提供。 */
-    public JsonNode getOpDescription() { return opDescription == null ? null : opDescription.deepCopy(); }
+    public String getOpDescription() { return opDescription; }
     /** 设置工艺说明（op_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setOpDescription(JsonNode value) { opDescription = value == null ? null : value.deepCopy(); }
+    public void setOpDescription(String value) { opDescription = value; }
 
     /** 加工前单位编号；外部字段before_process_unit_no。 */
-    @JsonProperty("before_process_unit_no") private JsonNode beforeProcessUnitNo;
+    @JsonProperty("before_process_unit_no") private String beforeProcessUnitNo;
     /** 读取加工前单位编号（before_process_unit_no）；null表示未提供。 */
-    public JsonNode getBeforeProcessUnitNo() { return beforeProcessUnitNo == null ? null : beforeProcessUnitNo.deepCopy(); }
+    public String getBeforeProcessUnitNo() { return beforeProcessUnitNo; }
     /** 设置加工前单位编号（before_process_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBeforeProcessUnitNo(JsonNode value) { beforeProcessUnitNo = value == null ? null : value.deepCopy(); }
+    public void setBeforeProcessUnitNo(String value) { beforeProcessUnitNo = value; }
 
     /** 加工后单位编号；外部字段after_process_unit_no。 */
-    @JsonProperty("after_process_unit_no") private JsonNode afterProcessUnitNo;
+    @JsonProperty("after_process_unit_no") private String afterProcessUnitNo;
     /** 读取加工后单位编号（after_process_unit_no）；null表示未提供。 */
-    public JsonNode getAfterProcessUnitNo() { return afterProcessUnitNo == null ? null : afterProcessUnitNo.deepCopy(); }
+    public String getAfterProcessUnitNo() { return afterProcessUnitNo; }
     /** 设置加工后单位编号（after_process_unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setAfterProcessUnitNo(JsonNode value) { afterProcessUnitNo = value == null ? null : value.deepCopy(); }
+    public void setAfterProcessUnitNo(String value) { afterProcessUnitNo = value; }
 
     /** 转换率；外部字段conversion_rate。 */
-    @JsonProperty("conversion_rate") private JsonNode conversionRate;
+    @JsonProperty("conversion_rate") private String conversionRate;
     /** 读取转换率（conversion_rate）；null表示未提供。 */
-    public JsonNode getConversionRate() { return conversionRate == null ? null : conversionRate.deepCopy(); }
+    public String getConversionRate() { return conversionRate; }
     /** 设置转换率（conversion_rate）；不做未获证实的类型转换或默认值填充。 */
-    public void setConversionRate(JsonNode value) { conversionRate = value == null ? null : value.deepCopy(); }
+    public void setConversionRate(String value) { conversionRate = value; }
 
     /** 底数；外部字段base_number。 */
-    @JsonProperty("base_number") private JsonNode baseNumber;
+    @JsonProperty("base_number") private String baseNumber;
     /** 读取底数（base_number）；null表示未提供。 */
-    public JsonNode getBaseNumber() { return baseNumber == null ? null : baseNumber.deepCopy(); }
+    public String getBaseNumber() { return baseNumber; }
     /** 设置底数（base_number）；不做未获证实的类型转换或默认值填充。 */
-    public void setBaseNumber(JsonNode value) { baseNumber = value == null ? null : value.deepCopy(); }
+    public void setBaseNumber(String value) { baseNumber = value; }
 
     /** 超入率；外部字段over_stock_in_rate。 */
-    @JsonProperty("over_stock_in_rate") private JsonNode overStockInRate;
+    @JsonProperty("over_stock_in_rate") private String overStockInRate;
     /** 读取超入率（over_stock_in_rate）；null表示未提供。 */
-    public JsonNode getOverStockInRate() { return overStockInRate == null ? null : overStockInRate.deepCopy(); }
+    public String getOverStockInRate() { return overStockInRate; }
     /** 设置超入率（over_stock_in_rate）；不做未获证实的类型转换或默认值填充。 */
-    public void setOverStockInRate(JsonNode value) { overStockInRate = value == null ? null : value.deepCopy(); }
+    public void setOverStockInRate(String value) { overStockInRate = value; }
 
     /** 固定人时(秒)；外部字段fix_labor_hours。 */
-    @JsonProperty("fix_labor_hours") private JsonNode fixLaborHours;
+    @JsonProperty("fix_labor_hours") private String fixLaborHours;
     /** 读取固定人时(秒)（fix_labor_hours）；null表示未提供。 */
-    public JsonNode getFixLaborHours() { return fixLaborHours == null ? null : fixLaborHours.deepCopy(); }
+    public String getFixLaborHours() { return fixLaborHours; }
     /** 设置固定人时(秒)（fix_labor_hours）；不做未获证实的类型转换或默认值填充。 */
-    public void setFixLaborHours(JsonNode value) { fixLaborHours = value == null ? null : value.deepCopy(); }
+    public void setFixLaborHours(String value) { fixLaborHours = value; }
 
     /** 变动人时(秒)；外部字段var_labor_hours。 */
-    @JsonProperty("var_labor_hours") private JsonNode varLaborHours;
+    @JsonProperty("var_labor_hours") private String varLaborHours;
     /** 读取变动人时(秒)（var_labor_hours）；null表示未提供。 */
-    public JsonNode getVarLaborHours() { return varLaborHours == null ? null : varLaborHours.deepCopy(); }
+    public String getVarLaborHours() { return varLaborHours; }
     /** 设置变动人时(秒)（var_labor_hours）；不做未获证实的类型转换或默认值填充。 */
-    public void setVarLaborHours(JsonNode value) { varLaborHours = value == null ? null : value.deepCopy(); }
+    public void setVarLaborHours(String value) { varLaborHours = value; }
 
     /** 固定机时(秒)；外部字段fix_machine_hours。 */
-    @JsonProperty("fix_machine_hours") private JsonNode fixMachineHours;
+    @JsonProperty("fix_machine_hours") private String fixMachineHours;
     /** 读取固定机时(秒)（fix_machine_hours）；null表示未提供。 */
-    public JsonNode getFixMachineHours() { return fixMachineHours == null ? null : fixMachineHours.deepCopy(); }
+    public String getFixMachineHours() { return fixMachineHours; }
     /** 设置固定机时(秒)（fix_machine_hours）；不做未获证实的类型转换或默认值填充。 */
-    public void setFixMachineHours(JsonNode value) { fixMachineHours = value == null ? null : value.deepCopy(); }
+    public void setFixMachineHours(String value) { fixMachineHours = value; }
 
     /** 变动机时(秒)；外部字段var_machine_hours。 */
-    @JsonProperty("var_machine_hours") private JsonNode varMachineHours;
+    @JsonProperty("var_machine_hours") private String varMachineHours;
     /** 读取变动机时(秒)（var_machine_hours）；null表示未提供。 */
-    public JsonNode getVarMachineHours() { return varMachineHours == null ? null : varMachineHours.deepCopy(); }
+    public String getVarMachineHours() { return varMachineHours; }
     /** 设置变动机时(秒)（var_machine_hours）；不做未获证实的类型转换或默认值填充。 */
-    public void setVarMachineHours(JsonNode value) { varMachineHours = value == null ? null : value.deepCopy(); }
+    public void setVarMachineHours(String value) { varMachineHours = value; }
 
     /** 工时批量；外部字段work_hours_batch_qty。 */
-    @JsonProperty("work_hours_batch_qty") private JsonNode workHoursBatchQty;
+    @JsonProperty("work_hours_batch_qty") private String workHoursBatchQty;
     /** 读取工时批量（work_hours_batch_qty）；null表示未提供。 */
-    public JsonNode getWorkHoursBatchQty() { return workHoursBatchQty == null ? null : workHoursBatchQty.deepCopy(); }
+    public String getWorkHoursBatchQty() { return workHoursBatchQty; }
     /** 设置工时批量（work_hours_batch_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setWorkHoursBatchQty(JsonNode value) { workHoursBatchQty = value == null ? null : value.deepCopy(); }
+    public void setWorkHoursBatchQty(String value) { workHoursBatchQty = value; }
 
     /** 计件单价；外部字段valuation_price。 */
-    @JsonProperty("valuation_price") private JsonNode valuationPrice;
+    @JsonProperty("valuation_price") private String valuationPrice;
     /** 读取计件单价（valuation_price）；null表示未提供。 */
-    public JsonNode getValuationPrice() { return valuationPrice == null ? null : valuationPrice.deepCopy(); }
+    public String getValuationPrice() { return valuationPrice; }
     /** 设置计件单价（valuation_price）；不做未获证实的类型转换或默认值填充。 */
-    public void setValuationPrice(JsonNode value) { valuationPrice = value == null ? null : value.deepCopy(); }
+    public void setValuationPrice(String value) { valuationPrice = value; }
 
     /** 质检模式；外部字段quality_inspection_mode。 */
-    @JsonProperty("quality_inspection_mode") private JsonNode qualityInspectionMode;
+    @JsonProperty("quality_inspection_mode") private String qualityInspectionMode;
     /** 读取质检模式（quality_inspection_mode）；null表示未提供。 */
-    public JsonNode getQualityInspectionMode() { return qualityInspectionMode == null ? null : qualityInspectionMode.deepCopy(); }
+    public String getQualityInspectionMode() { return qualityInspectionMode; }
     /** 设置质检模式（quality_inspection_mode）；不做未获证实的类型转换或默认值填充。 */
-    public void setQualityInspectionMode(JsonNode value) { qualityInspectionMode = value == null ? null : value.deepCopy(); }
+    public void setQualityInspectionMode(String value) { qualityInspectionMode = value; }
 
     /** 自动判定；外部字段auto_judge。 */
-    @JsonProperty("auto_judge") private JsonNode autoJudge;
+    @JsonProperty("auto_judge") private String autoJudge;
     /** 读取自动判定（auto_judge）；null表示未提供。 */
-    public JsonNode getAutoJudge() { return autoJudge == null ? null : autoJudge.deepCopy(); }
+    public String getAutoJudge() { return autoJudge; }
     /** 设置自动判定（auto_judge）；不做未获证实的类型转换或默认值填充。 */
-    public void setAutoJudge(JsonNode value) { autoJudge = value == null ? null : value.deepCopy(); }
+    public void setAutoJudge(String value) { autoJudge = value; }
 
     /** 每小时工资；外部字段hourly_wages。 */
-    @JsonProperty("hourly_wages") private JsonNode hourlyWages;
+    @JsonProperty("hourly_wages") private String hourlyWages;
     /** 读取每小时工资（hourly_wages）；null表示未提供。 */
-    public JsonNode getHourlyWages() { return hourlyWages == null ? null : hourlyWages.deepCopy(); }
+    public String getHourlyWages() { return hourlyWages; }
     /** 设置每小时工资（hourly_wages）；不做未获证实的类型转换或默认值填充。 */
-    public void setHourlyWages(JsonNode value) { hourlyWages = value == null ? null : value.deepCopy(); }
+    public void setHourlyWages(String value) { hourlyWages = value; }
 
     /** 固定前置天数；外部字段fix_lead_days。 */
-    @JsonProperty("fix_lead_days") private JsonNode fixLeadDays;
+    @JsonProperty("fix_lead_days") private String fixLeadDays;
     /** 读取固定前置天数（fix_lead_days）；null表示未提供。 */
-    public JsonNode getFixLeadDays() { return fixLeadDays == null ? null : fixLeadDays.deepCopy(); }
+    public String getFixLeadDays() { return fixLeadDays; }
     /** 设置固定前置天数（fix_lead_days）；不做未获证实的类型转换或默认值填充。 */
-    public void setFixLeadDays(JsonNode value) { fixLeadDays = value == null ? null : value.deepCopy(); }
+    public void setFixLeadDays(String value) { fixLeadDays = value; }
 
     /** 变动前置天数；外部字段var_lead_days。 */
-    @JsonProperty("var_lead_days") private JsonNode varLeadDays;
+    @JsonProperty("var_lead_days") private String varLeadDays;
     /** 读取变动前置天数（var_lead_days）；null表示未提供。 */
-    public JsonNode getVarLeadDays() { return varLeadDays == null ? null : varLeadDays.deepCopy(); }
+    public String getVarLeadDays() { return varLeadDays; }
     /** 设置变动前置天数（var_lead_days）；不做未获证实的类型转换或默认值填充。 */
-    public void setVarLeadDays(JsonNode value) { varLeadDays = value == null ? null : value.deepCopy(); }
+    public void setVarLeadDays(String value) { varLeadDays = value; }
 
     /** 落后天数；外部字段lag_days。 */
-    @JsonProperty("lag_days") private JsonNode lagDays;
+    @JsonProperty("lag_days") private String lagDays;
     /** 读取落后天数（lag_days）；null表示未提供。 */
-    public JsonNode getLagDays() { return lagDays == null ? null : lagDays.deepCopy(); }
+    public String getLagDays() { return lagDays; }
     /** 设置落后天数（lag_days）；不做未获证实的类型转换或默认值填充。 */
-    public void setLagDays(JsonNode value) { lagDays = value == null ? null : value.deepCopy(); }
+    public void setLagDays(String value) { lagDays = value; }
 
     /** 转移批量；外部字段transfer_batch_qty。 */
-    @JsonProperty("transfer_batch_qty") private JsonNode transferBatchQty;
+    @JsonProperty("transfer_batch_qty") private String transferBatchQty;
     /** 读取转移批量（transfer_batch_qty）；null表示未提供。 */
-    public JsonNode getTransferBatchQty() { return transferBatchQty == null ? null : transferBatchQty.deepCopy(); }
+    public String getTransferBatchQty() { return transferBatchQty; }
     /** 设置转移批量（transfer_batch_qty）；不做未获证实的类型转换或默认值填充。 */
-    public void setTransferBatchQty(JsonNode value) { transferBatchQty = value == null ? null : value.deepCopy(); }
+    public void setTransferBatchQty(String value) { transferBatchQty = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

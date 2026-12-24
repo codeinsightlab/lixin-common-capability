@@ -13,12 +13,12 @@ public final class MfgQcResultDeleteResponseData extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 入库单号；外部字段stock_in_no。 */
-    @JsonProperty("stock_in_no") private final JsonNode stockInNo;
+    @JsonProperty("stock_in_no") private final String stockInNo;
 
     private MfgQcResultDeleteResponseData(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        stockInNo = value("stock_in_no");
+        stockInNo = text("stock_in_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -29,6 +29,6 @@ public final class MfgQcResultDeleteResponseData extends E10ObservedRecord {
     public BigInteger getSeq() { return seq; }
 
     /** 读取入库单号（stock_in_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInNo() { return stockInNo.deepCopy(); }
+    public String getStockInNo() { return stockInNo; }
 
 }

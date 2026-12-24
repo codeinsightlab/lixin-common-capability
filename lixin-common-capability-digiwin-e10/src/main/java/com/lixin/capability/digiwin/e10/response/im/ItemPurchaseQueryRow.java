@@ -7,28 +7,28 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_IM_ITEM_PURCHASE Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_IM_ITEM_PURCHASE Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 采购域名称；外部字段supply_center_name。 */
-    @JsonProperty("supply_center_name") private final JsonNode supplyCenterName;
+    @JsonProperty("supply_center_name") private final String supplyCenterName;
     /** 批量；外部字段batch_qty。 */
     @JsonProperty("batch_qty") private final BigDecimal batchQty;
     /** 采购单位名称；外部字段purchase_unit_name。 */
-    @JsonProperty("purchase_unit_name") private final JsonNode purchaseUnitName;
+    @JsonProperty("purchase_unit_name") private final String purchaseUnitName;
     /** 采购计价单位名称；外部字段purchase_valuation_unit_name。 */
-    @JsonProperty("purchase_valuation_unit_name") private final JsonNode purchaseValuationUnitName;
+    @JsonProperty("purchase_valuation_unit_name") private final String purchaseValuationUnitName;
     /** 供应策略；外部字段supplier_strategy。 */
-    @JsonProperty("supplier_strategy") private final JsonNode supplierStrategy;
+    @JsonProperty("supplier_strategy") private final String supplierStrategy;
     /** 采购变动前置天数；外部字段purchase_var_lead_days。 */
     @JsonProperty("purchase_var_lead_days") private final BigDecimal purchaseVarLeadDays;
     /** 采购固定前置天数；外部字段purchase_fix_lead_days。 */
@@ -36,7 +36,7 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     /** 允许短收；外部字段allow_short_receipt。 */
     @JsonProperty("allow_short_receipt") private final Boolean allowShortReceipt;
     /** 询价策略；外部字段inquiry_strategy。 */
-    @JsonProperty("inquiry_strategy") private final JsonNode inquiryStrategy;
+    @JsonProperty("inquiry_strategy") private final String inquiryStrategy;
     /** 进价控制；外部字段purchase_price_control。 */
     @JsonProperty("purchase_price_control") private final Boolean purchasePriceControl;
     /** 超收管理；外部字段over_receipt_control。 */
@@ -52,43 +52,43 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     /** 单价上限率；外部字段price_upper_limit_rate。 */
     @JsonProperty("price_upper_limit_rate") private final BigDecimal priceUpperLimitRate;
     /** 税分类编号；外部字段tax_classification_no。 */
-    @JsonProperty("tax_classification_no") private final JsonNode taxClassificationNo;
+    @JsonProperty("tax_classification_no") private final String taxClassificationNo;
     /** 税分类名称；外部字段tax_classification_name。 */
-    @JsonProperty("tax_classification_name") private final JsonNode taxClassificationName;
+    @JsonProperty("tax_classification_name") private final String taxClassificationName;
     /** 采购员姓名；外部字段purchaser_name。 */
-    @JsonProperty("purchaser_name") private final JsonNode purchaserName;
+    @JsonProperty("purchaser_name") private final String purchaserName;
     /** 允许早收；外部字段allow_advance_receipt。 */
     @JsonProperty("allow_advance_receipt") private final Boolean allowAdvanceReceipt;
     /** 采购单位编号；外部字段purchase_unit_no。 */
-    @JsonProperty("purchase_unit_no") private final JsonNode purchaseUnitNo;
+    @JsonProperty("purchase_unit_no") private final String purchaseUnitNo;
     /** 采购计价单位编号；外部字段purchase_valuation_unit_no。 */
-    @JsonProperty("purchase_valuation_unit_no") private final JsonNode purchaseValuationUnitNo;
+    @JsonProperty("purchase_valuation_unit_no") private final String purchaseValuationUnitNo;
     /** 采购员；外部字段purchaser_no。 */
-    @JsonProperty("purchaser_no") private final JsonNode purchaserNo;
+    @JsonProperty("purchaser_no") private final String purchaserNo;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 请转采考虑补货机制；外部字段requisitions_transfer_po_use_replenish_mechanism。 */
@@ -100,23 +100,23 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     /** 超收率；外部字段over_receipt_rate。 */
     @JsonProperty("over_receipt_rate") private final BigDecimal overReceiptRate;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private ItemPurchaseQueryRow(JsonNode node) {
         super(node);
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        omRegionId = value("om_region_id");
-        supplyCenterName = value("supply_center_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        omRegionId = text("om_region_id");
+        supplyCenterName = text("supply_center_name");
         batchQty = decimal("batch_qty");
-        purchaseUnitName = value("purchase_unit_name");
-        purchaseValuationUnitName = value("purchase_valuation_unit_name");
-        supplierStrategy = value("supplier_strategy");
+        purchaseUnitName = text("purchase_unit_name");
+        purchaseValuationUnitName = text("purchase_valuation_unit_name");
+        supplierStrategy = text("supplier_strategy");
         purchaseVarLeadDays = decimal("purchase_var_lead_days");
         purchaseFixLeadDays = decimal("purchase_fix_lead_days");
         allowShortReceipt = bool("allow_short_receipt");
-        inquiryStrategy = value("inquiry_strategy");
+        inquiryStrategy = text("inquiry_strategy");
         purchasePriceControl = bool("purchase_price_control");
         overReceiptControl = bool("over_receipt_control");
         valuationUnitBusinessUnitMustSame = bool("valuation_unit_business_unit_must_same");
@@ -124,31 +124,31 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
         inquiryPeriodDays = decimal("inquiry_period_days");
         numberOfInquirers = decimal("number_of_inquirers");
         priceUpperLimitRate = decimal("price_upper_limit_rate");
-        taxClassificationNo = value("tax_classification_no");
-        taxClassificationName = value("tax_classification_name");
-        purchaserName = value("purchaser_name");
+        taxClassificationNo = text("tax_classification_no");
+        taxClassificationName = text("tax_classification_name");
+        purchaserName = text("purchaser_name");
         allowAdvanceReceipt = bool("allow_advance_receipt");
-        purchaseUnitNo = value("purchase_unit_no");
-        purchaseValuationUnitNo = value("purchase_valuation_unit_no");
-        purchaserNo = value("purchaser_no");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        purchaseUnitNo = text("purchase_unit_no");
+        purchaseValuationUnitNo = text("purchase_valuation_unit_no");
+        purchaserNo = text("purchaser_no");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         requisitionsTransferPoUseReplenishMechanism = bool("requisitions_transfer_po_use_replenish_mechanism");
         purchaseMultipleQty = decimal("purchase_multiple_qty");
         lowestAddQty = decimal("lowest_add_qty");
         overReceiptRate = decimal("over_receipt_rate");
-        remark = value("remark");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -156,31 +156,31 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public static ItemPurchaseQueryRow from(JsonNode node) { return new ItemPurchaseQueryRow(node); }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取采购域名称（supply_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplyCenterName() { return supplyCenterName.deepCopy(); }
+    public String getSupplyCenterName() { return supplyCenterName; }
 
     /** 读取批量（batch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBatchQty() { return batchQty; }
 
     /** 读取采购单位名称（purchase_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseUnitName() { return purchaseUnitName.deepCopy(); }
+    public String getPurchaseUnitName() { return purchaseUnitName; }
 
     /** 读取采购计价单位名称（purchase_valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseValuationUnitName() { return purchaseValuationUnitName.deepCopy(); }
+    public String getPurchaseValuationUnitName() { return purchaseValuationUnitName; }
 
     /** 读取供应策略（supplier_strategy）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierStrategy() { return supplierStrategy.deepCopy(); }
+    public String getSupplierStrategy() { return supplierStrategy; }
 
     /** 读取采购变动前置天数（purchase_var_lead_days）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPurchaseVarLeadDays() { return purchaseVarLeadDays; }
@@ -192,7 +192,7 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public Boolean getAllowShortReceipt() { return allowShortReceipt; }
 
     /** 读取询价策略（inquiry_strategy）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInquiryStrategy() { return inquiryStrategy.deepCopy(); }
+    public String getInquiryStrategy() { return inquiryStrategy; }
 
     /** 读取进价控制（purchase_price_control）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getPurchasePriceControl() { return purchasePriceControl; }
@@ -216,61 +216,61 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public BigDecimal getPriceUpperLimitRate() { return priceUpperLimitRate; }
 
     /** 读取税分类编号（tax_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxClassificationNo() { return taxClassificationNo.deepCopy(); }
+    public String getTaxClassificationNo() { return taxClassificationNo; }
 
     /** 读取税分类名称（tax_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxClassificationName() { return taxClassificationName.deepCopy(); }
+    public String getTaxClassificationName() { return taxClassificationName; }
 
     /** 读取采购员姓名（purchaser_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaserName() { return purchaserName.deepCopy(); }
+    public String getPurchaserName() { return purchaserName; }
 
     /** 读取允许早收（allow_advance_receipt）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAllowAdvanceReceipt() { return allowAdvanceReceipt; }
 
     /** 读取采购单位编号（purchase_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseUnitNo() { return purchaseUnitNo.deepCopy(); }
+    public String getPurchaseUnitNo() { return purchaseUnitNo; }
 
     /** 读取采购计价单位编号（purchase_valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseValuationUnitNo() { return purchaseValuationUnitNo.deepCopy(); }
+    public String getPurchaseValuationUnitNo() { return purchaseValuationUnitNo; }
 
     /** 读取采购员（purchaser_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaserNo() { return purchaserNo.deepCopy(); }
+    public String getPurchaserNo() { return purchaserNo; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -288,6 +288,6 @@ public final class ItemPurchaseQueryRow extends E10ObservedRecord {
     public BigDecimal getOverReceiptRate() { return overReceiptRate; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

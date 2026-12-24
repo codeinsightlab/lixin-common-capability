@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SF_SF_DATA_PATTERN Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SF_SF_DATA_PATTERN Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SfDataPatternReadRequest {
-    /** 模板编号；外部字段DATA_PATTERN_CODE。 */
-    @JsonProperty("DATA_PATTERN_CODE") private JsonNode dataPatternCode;
-    /** 读取模板编号（DATA_PATTERN_CODE）；null表示未提供。 */
-    public JsonNode getDataPatternCode() { return dataPatternCode == null ? null : dataPatternCode.deepCopy(); }
-    /** 设置模板编号（DATA_PATTERN_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setDataPatternCode(JsonNode value) { dataPatternCode = value == null ? null : value.deepCopy(); }
+    /** 模板编号；外部字段template_no。 */
+    @JsonProperty("template_no") private String templateNo;
+    /** 读取模板编号（template_no）；null表示未提供。 */
+    public String getTemplateNo() { return templateNo; }
+    /** 设置模板编号（template_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setTemplateNo(String value) { templateNo = value; }
 
 }

@@ -15,19 +15,19 @@ public final class InspDocReadResponseDataInspDocD extends E10ObservedRecord {
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 设备编号；外部字段equipment_no。 */
-    @JsonProperty("equipment_no") private final JsonNode equipmentNo;
+    @JsonProperty("equipment_no") private final String equipmentNo;
     /** 设备名称；外部字段equipment_name。 */
-    @JsonProperty("equipment_name") private final JsonNode equipmentName;
+    @JsonProperty("equipment_name") private final String equipmentName;
     /** 设备型号编号；外部字段equipment_model_no。 */
-    @JsonProperty("equipment_model_no") private final JsonNode equipmentModelNo;
+    @JsonProperty("equipment_model_no") private final String equipmentModelNo;
     /** 设备型号名称；外部字段equipment_model_name。 */
-    @JsonProperty("equipment_model_name") private final JsonNode equipmentModelName;
+    @JsonProperty("equipment_model_name") private final String equipmentModelName;
     /** 设备类别编号；外部字段equipment_category_no。 */
-    @JsonProperty("equipment_category_no") private final JsonNode equipmentCategoryNo;
+    @JsonProperty("equipment_category_no") private final String equipmentCategoryNo;
     /** 设备类别名称；外部字段equipment_category_name。 */
-    @JsonProperty("equipment_category_name") private final JsonNode equipmentCategoryName;
+    @JsonProperty("equipment_category_name") private final String equipmentCategoryName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -41,17 +41,17 @@ public final class InspDocReadResponseDataInspDocD extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -62,25 +62,25 @@ public final class InspDocReadResponseDataInspDocD extends E10ObservedRecord {
     private InspDocReadResponseDataInspDocD(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        equipmentNo = value("equipment_no");
-        equipmentName = value("equipment_name");
-        equipmentModelNo = value("equipment_model_no");
-        equipmentModelName = value("equipment_model_name");
-        equipmentCategoryNo = value("equipment_category_no");
-        equipmentCategoryName = value("equipment_category_name");
-        remark = value("remark");
+        equipmentNo = text("equipment_no");
+        equipmentName = text("equipment_name");
+        equipmentModelNo = text("equipment_model_no");
+        equipmentModelName = text("equipment_model_name");
+        equipmentCategoryNo = text("equipment_category_no");
+        equipmentCategoryName = text("equipment_category_name");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         patrolQcSubDetail = records("patrol_qc_sub_detail", InspDocReadResponseDataInspDocDInspDocSd::from);
@@ -94,25 +94,25 @@ public final class InspDocReadResponseDataInspDocD extends E10ObservedRecord {
     public BigInteger getSeq() { return seq; }
 
     /** 读取设备编号（equipment_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentNo() { return equipmentNo.deepCopy(); }
+    public String getEquipmentNo() { return equipmentNo; }
 
     /** 读取设备名称（equipment_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentName() { return equipmentName.deepCopy(); }
+    public String getEquipmentName() { return equipmentName; }
 
     /** 读取设备型号编号（equipment_model_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentModelNo() { return equipmentModelNo.deepCopy(); }
+    public String getEquipmentModelNo() { return equipmentModelNo; }
 
     /** 读取设备型号名称（equipment_model_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentModelName() { return equipmentModelName.deepCopy(); }
+    public String getEquipmentModelName() { return equipmentModelName; }
 
     /** 读取设备类别编号（equipment_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentCategoryNo() { return equipmentCategoryNo.deepCopy(); }
+    public String getEquipmentCategoryNo() { return equipmentCategoryNo; }
 
     /** 读取设备类别名称（equipment_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentCategoryName() { return equipmentCategoryName.deepCopy(); }
+    public String getEquipmentCategoryName() { return equipmentCategoryName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -133,22 +133,22 @@ public final class InspDocReadResponseDataInspDocD extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

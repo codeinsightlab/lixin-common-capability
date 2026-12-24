@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /** OAPI_IM_ITEM_LOT Create_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -31,17 +30,17 @@ public final class ItemLotCreateRequest {
     public void setEffectiveDeadline(String value) { effectiveDeadline = value; }
 
     /** 批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private JsonNode lotDescription;
+    @JsonProperty("lot_description") private String lotDescription;
     /** 读取批号说明（lot_description）；null表示未提供。 */
-    public JsonNode getLotDescription() { return lotDescription == null ? null : lotDescription.deepCopy(); }
+    public String getLotDescription() { return lotDescription; }
     /** 设置批号说明（lot_description）；不做未获证实的类型转换或默认值填充。 */
-    public void setLotDescription(JsonNode value) { lotDescription = value == null ? null : value.deepCopy(); }
+    public void setLotDescription(String value) { lotDescription = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
 }

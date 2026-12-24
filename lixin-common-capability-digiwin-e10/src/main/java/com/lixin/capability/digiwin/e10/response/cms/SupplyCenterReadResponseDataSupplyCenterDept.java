@@ -10,29 +10,29 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplyCenterReadResponseDataSupplyCenterDept extends E10ObservedRecord {
     /** 业务员.员工编号；外部字段buyer_employee_no。 */
-    @JsonProperty("buyer_employee_no") private final JsonNode buyerEmployeeNo;
+    @JsonProperty("buyer_employee_no") private final String buyerEmployeeNo;
     /** 业务员.员工姓名；外部字段buyer_employee_name。 */
-    @JsonProperty("buyer_employee_name") private final JsonNode buyerEmployeeName;
+    @JsonProperty("buyer_employee_name") private final String buyerEmployeeName;
     /** 部门.行政单元编码；外部字段dept_admin_unit_no。 */
-    @JsonProperty("dept_admin_unit_no") private final JsonNode deptAdminUnitNo;
+    @JsonProperty("dept_admin_unit_no") private final String deptAdminUnitNo;
     /** 部门.行政单元名称；外部字段dept_admin_unit_name。 */
-    @JsonProperty("dept_admin_unit_name") private final JsonNode deptAdminUnitName;
+    @JsonProperty("dept_admin_unit_name") private final String deptAdminUnitName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 主要；外部字段is_main。 */
-    @JsonProperty("is_main") private final JsonNode isMain;
+    @JsonProperty("is_main") private final String isMain;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
 
     private SupplyCenterReadResponseDataSupplyCenterDept(JsonNode node) {
         super(node);
-        buyerEmployeeNo = value("buyer_employee_no");
-        buyerEmployeeName = value("buyer_employee_name");
-        deptAdminUnitNo = value("dept_admin_unit_no");
-        deptAdminUnitName = value("dept_admin_unit_name");
-        remark = value("remark");
-        isMain = value("is_main");
-        approveStatus = value("approve_status");
+        buyerEmployeeNo = text("buyer_employee_no");
+        buyerEmployeeName = text("buyer_employee_name");
+        deptAdminUnitNo = text("dept_admin_unit_no");
+        deptAdminUnitName = text("dept_admin_unit_name");
+        remark = text("remark");
+        isMain = text("is_main");
+        approveStatus = text("approve_status");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -40,24 +40,24 @@ public final class SupplyCenterReadResponseDataSupplyCenterDept extends E10Obser
     public static SupplyCenterReadResponseDataSupplyCenterDept from(JsonNode node) { return new SupplyCenterReadResponseDataSupplyCenterDept(node); }
 
     /** 读取业务员.员工编号（buyer_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBuyerEmployeeNo() { return buyerEmployeeNo.deepCopy(); }
+    public String getBuyerEmployeeNo() { return buyerEmployeeNo; }
 
     /** 读取业务员.员工姓名（buyer_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBuyerEmployeeName() { return buyerEmployeeName.deepCopy(); }
+    public String getBuyerEmployeeName() { return buyerEmployeeName; }
 
     /** 读取部门.行政单元编码（dept_admin_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeptAdminUnitNo() { return deptAdminUnitNo.deepCopy(); }
+    public String getDeptAdminUnitNo() { return deptAdminUnitNo; }
 
     /** 读取部门.行政单元名称（dept_admin_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeptAdminUnitName() { return deptAdminUnitName.deepCopy(); }
+    public String getDeptAdminUnitName() { return deptAdminUnitName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取主要（is_main）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsMain() { return isMain.deepCopy(); }
+    public String getIsMain() { return isMain; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
 }

@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.mo;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,25 +11,25 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SfDataCollectCreateDetail {
     /** 工单单号；外部字段wo_no。 */
-    @JsonProperty("wo_no") private JsonNode woNo;
+    @JsonProperty("wo_no") private String woNo;
     /** 读取工单单号（wo_no）；null表示未提供。 */
-    public JsonNode getWoNo() { return woNo == null ? null : woNo.deepCopy(); }
+    public String getWoNo() { return woNo; }
     /** 设置工单单号（wo_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWoNo(JsonNode value) { woNo = value == null ? null : value.deepCopy(); }
+    public void setWoNo(String value) { woNo = value; }
 
     /** 工序编号；外部字段subop_no。 */
-    @JsonProperty("subop_no") private JsonNode subopNo;
+    @JsonProperty("subop_no") private String subopNo;
     /** 读取工序编号（subop_no）；null表示未提供。 */
-    public JsonNode getSubopNo() { return subopNo == null ? null : subopNo.deepCopy(); }
+    public String getSubopNo() { return subopNo; }
     /** 设置工序编号（subop_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSubopNo(JsonNode value) { subopNo = value == null ? null : value.deepCopy(); }
+    public void setSubopNo(String value) { subopNo = value; }
 
     /** 子工序编号；外部字段sub_op_seq。 */
-    @JsonProperty("sub_op_seq") private JsonNode subOpSeq;
+    @JsonProperty("sub_op_seq") private String subOpSeq;
     /** 读取子工序编号（sub_op_seq）；null表示未提供。 */
-    public JsonNode getSubOpSeq() { return subOpSeq == null ? null : subOpSeq.deepCopy(); }
+    public String getSubOpSeq() { return subOpSeq; }
     /** 设置子工序编号（sub_op_seq）；不做未获证实的类型转换或默认值填充。 */
-    public void setSubOpSeq(JsonNode value) { subOpSeq = value == null ? null : value.deepCopy(); }
+    public void setSubOpSeq(String value) { subOpSeq = value; }
 
     /** 生产日期；外部字段production_date。 */
     @JsonProperty("production_date") private String productionDate;
@@ -40,32 +39,32 @@ public final class SfDataCollectCreateDetail {
     public void setProductionDate(String value) { productionDate = value; }
 
     /** 人员编号；外部字段employee_no。 */
-    @JsonProperty("employee_no") private JsonNode employeeNo;
+    @JsonProperty("employee_no") private String employeeNo;
     /** 读取人员编号（employee_no）；null表示未提供。 */
-    public JsonNode getEmployeeNo() { return employeeNo == null ? null : employeeNo.deepCopy(); }
+    public String getEmployeeNo() { return employeeNo; }
     /** 设置人员编号（employee_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setEmployeeNo(JsonNode value) { employeeNo = value == null ? null : value.deepCopy(); }
+    public void setEmployeeNo(String value) { employeeNo = value; }
 
     /** 班别编号；外部字段shift_no。 */
-    @JsonProperty("shift_no") private JsonNode shiftNo;
+    @JsonProperty("shift_no") private String shiftNo;
     /** 读取班别编号（shift_no）；null表示未提供。 */
-    public JsonNode getShiftNo() { return shiftNo == null ? null : shiftNo.deepCopy(); }
+    public String getShiftNo() { return shiftNo; }
     /** 设置班别编号（shift_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setShiftNo(JsonNode value) { shiftNo = value == null ? null : value.deepCopy(); }
+    public void setShiftNo(String value) { shiftNo = value; }
 
     /** 机器类型；外部字段machine_type。 */
-    @JsonProperty("machine_type") private JsonNode machineType;
+    @JsonProperty("machine_type") private String machineType;
     /** 读取机器类型（machine_type）；null表示未提供。 */
-    public JsonNode getMachineType() { return machineType == null ? null : machineType.deepCopy(); }
+    public String getMachineType() { return machineType; }
     /** 设置机器类型（machine_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setMachineType(JsonNode value) { machineType = value == null ? null : value.deepCopy(); }
+    public void setMachineType(String value) { machineType = value; }
 
     /** 机器编号；外部字段machine_no。 */
-    @JsonProperty("machine_no") private JsonNode machineNo;
+    @JsonProperty("machine_no") private String machineNo;
     /** 读取机器编号（machine_no）；null表示未提供。 */
-    public JsonNode getMachineNo() { return machineNo == null ? null : machineNo.deepCopy(); }
+    public String getMachineNo() { return machineNo; }
     /** 设置机器编号（machine_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setMachineNo(JsonNode value) { machineNo = value == null ? null : value.deepCopy(); }
+    public void setMachineNo(String value) { machineNo = value; }
 
     /** 使用人时；外部字段labor_hours。 */
     @JsonProperty("labor_hours") private BigInteger laborHours;
@@ -89,18 +88,18 @@ public final class SfDataCollectCreateDetail {
     public void setQty(BigDecimal value) { qty = value; }
 
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private JsonNode unitNo;
+    @JsonProperty("unit_no") private String unitNo;
     /** 读取单位编号（unit_no）；null表示未提供。 */
-    public JsonNode getUnitNo() { return unitNo == null ? null : unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
     /** 设置单位编号（unit_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setUnitNo(JsonNode value) { unitNo = value == null ? null : value.deepCopy(); }
+    public void setUnitNo(String value) { unitNo = value; }
 
     /** 计件类型；外部字段piece_type。 */
-    @JsonProperty("piece_type") private JsonNode pieceType;
+    @JsonProperty("piece_type") private String pieceType;
     /** 读取计件类型（piece_type）；null表示未提供。 */
-    public JsonNode getPieceType() { return pieceType == null ? null : pieceType.deepCopy(); }
+    public String getPieceType() { return pieceType; }
     /** 设置计件类型（piece_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setPieceType(JsonNode value) { pieceType = value == null ? null : value.deepCopy(); }
+    public void setPieceType(String value) { pieceType = value; }
 
     /** 每小时工资；外部字段hourly_wages。 */
     @JsonProperty("hourly_wages") private BigDecimal hourlyWages;
@@ -117,17 +116,17 @@ public final class SfDataCollectCreateDetail {
     public void setPiecePrice(BigDecimal value) { piecePrice = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 数量类型；外部字段qty_type。 */
-    @JsonProperty("qty_type") private JsonNode qtyType;
+    @JsonProperty("qty_type") private String qtyType;
     /** 读取数量类型（qty_type）；null表示未提供。 */
-    public JsonNode getQtyType() { return qtyType == null ? null : qtyType.deepCopy(); }
+    public String getQtyType() { return qtyType; }
     /** 设置数量类型（qty_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setQtyType(JsonNode value) { qtyType = value == null ? null : value.deepCopy(); }
+    public void setQtyType(String value) { qtyType = value; }
 
 }

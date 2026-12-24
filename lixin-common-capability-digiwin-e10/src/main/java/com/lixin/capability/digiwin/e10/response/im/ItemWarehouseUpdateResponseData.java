@@ -11,11 +11,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemWarehouseUpdateResponseData extends E10ObservedRecord {
     /** 仓库编号；外部字段warehouse_no。 */
-    @JsonProperty("warehouse_no") private final JsonNode warehouseNo;
+    @JsonProperty("warehouse_no") private final String warehouseNo;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 标准存货量；外部字段standard_inventory_qty。 */
     @JsonProperty("standard_inventory_qty") private final BigDecimal standardInventoryQty;
     /** 标准周转次数；外部字段standard_turnover_rate。 */
@@ -29,20 +29,20 @@ public final class ItemWarehouseUpdateResponseData extends E10ObservedRecord {
     /** 经济批量；外部字段economy_batch_qty。 */
     @JsonProperty("economy_batch_qty") private final BigDecimal economyBatchQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private ItemWarehouseUpdateResponseData(JsonNode node) {
         super(node);
-        warehouseNo = value("warehouse_no");
-        itemNo = value("item_no");
-        itemFeatureNo = value("item_feature_no");
+        warehouseNo = text("warehouse_no");
+        itemNo = text("item_no");
+        itemFeatureNo = text("item_feature_no");
         standardInventoryQty = exchangeDecimal("standard_inventory_qty");
         standardTurnoverRate = exchangeDecimal("standard_turnover_rate");
         safetyInventoryQty = exchangeDecimal("safety_inventory_qty");
         highestInventoryQty = exchangeDecimal("highest_inventory_qty");
         replenishPoint = exchangeDecimal("replenish_point");
         economyBatchQty = exchangeDecimal("economy_batch_qty");
-        remark = value("remark");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -50,13 +50,13 @@ public final class ItemWarehouseUpdateResponseData extends E10ObservedRecord {
     public static ItemWarehouseUpdateResponseData from(JsonNode node) { return new ItemWarehouseUpdateResponseData(node); }
 
     /** 读取仓库编号（warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWarehouseNo() { return warehouseNo.deepCopy(); }
+    public String getWarehouseNo() { return warehouseNo; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取标准存货量（standard_inventory_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getStandardInventoryQty() { return standardInventoryQty; }
@@ -77,6 +77,6 @@ public final class ItemWarehouseUpdateResponseData extends E10ObservedRecord {
     public BigDecimal getEconomyBatchQty() { return economyBatchQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

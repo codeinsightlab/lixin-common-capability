@@ -7,44 +7,44 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_DOC Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_DOC Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class DocQueryRow extends E10ObservedRecord {
     /** 营运域编号；外部字段om_region_id。 */
-    @JsonProperty("om_region_id") private final JsonNode omRegionId;
+    @JsonProperty("om_region_id") private final String omRegionId;
     /** 销售域/采购域名称；外部字段sales_center_name。 */
-    @JsonProperty("sales_center_name") private final JsonNode salesCenterName;
+    @JsonProperty("sales_center_name") private final String salesCenterName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单据类型全称；外部字段doc_type_full_name。 */
-    @JsonProperty("doc_type_full_name") private final JsonNode docTypeFullName;
+    @JsonProperty("doc_type_full_name") private final String docTypeFullName;
     /** 单据性质；外部字段doc_category。 */
-    @JsonProperty("doc_category") private final JsonNode docCategory;
+    @JsonProperty("doc_category") private final String docCategory;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 拣货核对；外部字段picking_check。 */
-    @JsonProperty("picking_check") private final JsonNode pickingCheck;
+    @JsonProperty("picking_check") private final String pickingCheck;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 库存影响；外部字段inventory_effect。 */
     @JsonProperty("inventory_effect") private final BigInteger inventoryEffect;
     /** 交易类别；外部字段transaction_type。 */
-    @JsonProperty("transaction_type") private final JsonNode transactionType;
+    @JsonProperty("transaction_type") private final String transactionType;
     /** 补入质检结果方式；外部字段result_input_quality_inspection_mode。 */
-    @JsonProperty("result_input_quality_inspection_mode") private final JsonNode resultInputQualityInspectionMode;
+    @JsonProperty("result_input_quality_inspection_mode") private final String resultInputQualityInspectionMode;
     /** 组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 项目编号默认合同编号；外部字段project_no_default_contract_no。 */
     @JsonProperty("project_no_default_contract_no") private final Boolean projectNoDefaultContractNo;
     /** 项目编号默认订单单号；外部字段project_no_default_order_no。 */
@@ -78,25 +78,25 @@ public final class DocQueryRow extends E10ObservedRecord {
     /** 试产工单；外部字段trial_production_wo。 */
     @JsonProperty("trial_production_wo") private final Boolean trialProductionWo;
     /** 类别；外部字段process_type。 */
-    @JsonProperty("process_type") private final JsonNode processType;
+    @JsonProperty("process_type") private final String processType;
     /** 批工单共用源工单单据类型；外部字段lot_wo_common_source_wo_type。 */
     @JsonProperty("lot_wo_common_source_wo_type") private final Boolean lotWoCommonSourceWoType;
     /** 批工单单据类型编号；外部字段lot_wo_type_no。 */
-    @JsonProperty("lot_wo_type_no") private final JsonNode lotWoTypeNo;
+    @JsonProperty("lot_wo_type_no") private final String lotWoTypeNo;
     /** 批工单单据类型名称；外部字段lot_wo_type_name。 */
-    @JsonProperty("lot_wo_type_name") private final JsonNode lotWoTypeName;
+    @JsonProperty("lot_wo_type_name") private final String lotWoTypeName;
     /** 自动投产；外部字段auto_feeding_production。 */
     @JsonProperty("auto_feeding_production") private final Boolean autoFeedingProduction;
     /** 抛转WIP/MES；外部字段throw_wip。 */
     @JsonProperty("throw_wip") private final Boolean throwWip;
     /** 控制超领；外部字段control_over_picking。 */
-    @JsonProperty("control_over_picking") private final JsonNode controlOverPicking;
+    @JsonProperty("control_over_picking") private final String controlOverPicking;
     /** 控制缺领；外部字段control_lack_picking。 */
-    @JsonProperty("control_lack_picking") private final JsonNode controlLackPicking;
+    @JsonProperty("control_lack_picking") private final String controlLackPicking;
     /** 控制超入；外部字段control_over_stock_in。 */
-    @JsonProperty("control_over_stock_in") private final JsonNode controlOverStockIn;
+    @JsonProperty("control_over_stock_in") private final String controlOverStockIn;
     /** 依工序领料时工序必填控制；外部字段op_required_control_when_basis_op_picking。 */
-    @JsonProperty("op_required_control_when_basis_op_picking") private final JsonNode opRequiredControlWhenBasisOpPicking;
+    @JsonProperty("op_required_control_when_basis_op_picking") private final String opRequiredControlWhenBasisOpPicking;
     /** 依工单入库；外部字段basis_wo_stock_in。 */
     @JsonProperty("basis_wo_stock_in") private final Boolean basisWoStockIn;
     /** 依工单领料；外部字段basis_wo_picking。 */
@@ -116,13 +116,13 @@ public final class DocQueryRow extends E10ObservedRecord {
     /** 自动生成调拨申请单；外部字段auto_generate_transfer_application。 */
     @JsonProperty("auto_generate_transfer_application") private final Boolean autoGenerateTransferApplication;
     /** 跨公司协同关系编号；外部字段cross_company_teamwork_no。 */
-    @JsonProperty("cross_company_teamwork_no") private final JsonNode crossCompanyTeamworkNo;
+    @JsonProperty("cross_company_teamwork_no") private final String crossCompanyTeamworkNo;
     /** 跨公司协同关系名称；外部字段cross_company_teamwork_name。 */
-    @JsonProperty("cross_company_teamwork_name") private final JsonNode crossCompanyTeamworkName;
+    @JsonProperty("cross_company_teamwork_name") private final String crossCompanyTeamworkName;
     /** 跨工厂协同关系编号；外部字段cross_factory_teamwork_no。 */
-    @JsonProperty("cross_factory_teamwork_no") private final JsonNode crossFactoryTeamworkNo;
+    @JsonProperty("cross_factory_teamwork_no") private final String crossFactoryTeamworkNo;
     /** 跨工厂协同关系名称；外部字段cross_factory_teamwork_name。 */
-    @JsonProperty("cross_factory_teamwork_name") private final JsonNode crossFactoryTeamworkName;
+    @JsonProperty("cross_factory_teamwork_name") private final String crossFactoryTeamworkName;
     /** 更新核价；外部字段update_approve_price。 */
     @JsonProperty("update_approve_price") private final Boolean updateApprovePrice;
     /** 核对询价单；外部字段check_inquiry。 */
@@ -136,43 +136,43 @@ public final class DocQueryRow extends E10ObservedRecord {
     /** 进价控制；外部字段purchase_price_control。 */
     @JsonProperty("purchase_price_control") private final Boolean purchasePriceControl;
     /** 成本码；外部字段cost_code。 */
-    @JsonProperty("cost_code") private final JsonNode costCode;
+    @JsonProperty("cost_code") private final String costCode;
     /** 审核后方可打印；外部字段only_after_confirm_can_print。 */
     @JsonProperty("only_after_confirm_can_print") private final Boolean onlyAfterConfirmCanPrint;
     /** 自动打印；外部字段auto_print。 */
     @JsonProperty("auto_print") private final Boolean autoPrint;
     /** 编码方式；外部字段coding_mode。 */
-    @JsonProperty("coding_mode") private final JsonNode codingMode;
+    @JsonProperty("coding_mode") private final String codingMode;
     /** 年位数；外部字段year_format。 */
-    @JsonProperty("year_format") private final JsonNode yearFormat;
+    @JsonProperty("year_format") private final String yearFormat;
     /** 流水号位数；外部字段serial_no_places。 */
     @JsonProperty("serial_no_places") private final BigInteger serialNoPlaces;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 凭证名称；外部字段certificate_name。 */
-    @JsonProperty("certificate_name") private final JsonNode certificateName;
+    @JsonProperty("certificate_name") private final String certificateName;
     /** 允许分录行金额为负数；外部字段entry_neg_flag。 */
     @JsonProperty("entry_neg_flag") private final Boolean entryNegFlag;
     /** 期末处理事务；外部字段ending_trans。 */
@@ -262,29 +262,29 @@ public final class DocQueryRow extends E10ObservedRecord {
     /** 委外时产生采购订单；外部字段auto_po。 */
     @JsonProperty("auto_po") private final Boolean autoPo;
     /** 采购单据类型编号；外部字段purchase_doc_no。 */
-    @JsonProperty("purchase_doc_no") private final JsonNode purchaseDocNo;
+    @JsonProperty("purchase_doc_no") private final String purchaseDocNo;
     /** 采购单据类型名称；外部字段purchase_doc_name。 */
-    @JsonProperty("purchase_doc_name") private final JsonNode purchaseDocName;
+    @JsonProperty("purchase_doc_name") private final String purchaseDocName;
 
     private DocQueryRow(JsonNode node) {
         super(node);
-        omRegionId = value("om_region_id");
-        salesCenterName = value("sales_center_name");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
-        docTypeFullName = value("doc_type_full_name");
-        docCategory = value("doc_category");
-        approveStatus = value("approve_status");
-        pickingCheck = value("picking_check");
-        remark = value("remark");
+        omRegionId = text("om_region_id");
+        salesCenterName = text("sales_center_name");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
+        docTypeFullName = text("doc_type_full_name");
+        docCategory = text("doc_category");
+        approveStatus = text("approve_status");
+        pickingCheck = text("picking_check");
+        remark = text("remark");
         inventoryEffect = integer("inventory_effect");
-        transactionType = value("transaction_type");
-        resultInputQualityInspectionMode = value("result_input_quality_inspection_mode");
-        sourceTypeKey = value("source_type_key");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
+        transactionType = text("transaction_type");
+        resultInputQualityInspectionMode = text("result_input_quality_inspection_mode");
+        sourceTypeKey = text("source_type_key");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
         projectNoDefaultContractNo = bool("project_no_default_contract_no");
         projectNoDefaultOrderNo = bool("project_no_default_order_no");
         checkContract = bool("check_contract");
@@ -301,16 +301,16 @@ public final class DocQueryRow extends E10ObservedRecord {
         autoSettlement = bool("auto_settlement");
         stockInApplication = bool("stock_in_application");
         trialProductionWo = bool("trial_production_wo");
-        processType = value("process_type");
+        processType = text("process_type");
         lotWoCommonSourceWoType = bool("lot_wo_common_source_wo_type");
-        lotWoTypeNo = value("lot_wo_type_no");
-        lotWoTypeName = value("lot_wo_type_name");
+        lotWoTypeNo = text("lot_wo_type_no");
+        lotWoTypeName = text("lot_wo_type_name");
         autoFeedingProduction = bool("auto_feeding_production");
         throwWip = bool("throw_wip");
-        controlOverPicking = value("control_over_picking");
-        controlLackPicking = value("control_lack_picking");
-        controlOverStockIn = value("control_over_stock_in");
-        opRequiredControlWhenBasisOpPicking = value("op_required_control_when_basis_op_picking");
+        controlOverPicking = text("control_over_picking");
+        controlLackPicking = text("control_lack_picking");
+        controlOverStockIn = text("control_over_stock_in");
+        opRequiredControlWhenBasisOpPicking = text("op_required_control_when_basis_op_picking");
         basisWoStockIn = bool("basis_wo_stock_in");
         basisWoPicking = bool("basis_wo_picking");
         overApplicationQtyStockOut = bool("over_application_qty_stock_out");
@@ -320,35 +320,35 @@ public final class DocQueryRow extends E10ObservedRecord {
         crossPlantEntrustProduction = bool("cross_plant_entrust_production");
         autoGenerateInternalOrder = bool("auto_generate_internal_order");
         autoGenerateTransferApplication = bool("auto_generate_transfer_application");
-        crossCompanyTeamworkNo = value("cross_company_teamwork_no");
-        crossCompanyTeamworkName = value("cross_company_teamwork_name");
-        crossFactoryTeamworkNo = value("cross_factory_teamwork_no");
-        crossFactoryTeamworkName = value("cross_factory_teamwork_name");
+        crossCompanyTeamworkNo = text("cross_company_teamwork_no");
+        crossCompanyTeamworkName = text("cross_company_teamwork_name");
+        crossFactoryTeamworkNo = text("cross_factory_teamwork_no");
+        crossFactoryTeamworkName = text("cross_factory_teamwork_name");
         updateApprovePrice = bool("update_approve_price");
         checkInquiry = bool("check_inquiry");
         checkPurchaseOrder = bool("check_purchase_order");
         arrivalReturn = bool("arrival_return");
         onlyAfterOrderCloseCanSettlement = bool("only_after_order_close_can_settlement");
         purchasePriceControl = bool("purchase_price_control");
-        costCode = value("cost_code");
+        costCode = text("cost_code");
         onlyAfterConfirmCanPrint = bool("only_after_confirm_can_print");
         autoPrint = bool("auto_print");
-        codingMode = value("coding_mode");
-        yearFormat = value("year_format");
+        codingMode = text("coding_mode");
+        yearFormat = text("year_format");
         serialNoPlaces = integer("serial_no_places");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        certificateName = value("certificate_name");
+        certificateName = text("certificate_name");
         entryNegFlag = bool("entry_neg_flag");
         endingTrans = integer("ending_trans");
         reverseMode = integer("reverse_mode");
@@ -393,8 +393,8 @@ public final class DocQueryRow extends E10ObservedRecord {
         allowOffsetOther = bool("allow_offset_other");
         summaryPrint = bool("summary_print");
         autoPo = bool("auto_po");
-        purchaseDocNo = value("purchase_doc_no");
-        purchaseDocName = value("purchase_doc_name");
+        purchaseDocNo = text("purchase_doc_no");
+        purchaseDocName = text("purchase_doc_name");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -402,55 +402,55 @@ public final class DocQueryRow extends E10ObservedRecord {
     public static DocQueryRow from(JsonNode node) { return new DocQueryRow(node); }
 
     /** 读取营运域编号（om_region_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmRegionId() { return omRegionId.deepCopy(); }
+    public String getOmRegionId() { return omRegionId; }
 
     /** 读取销售域/采购域名称（sales_center_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSalesCenterName() { return salesCenterName.deepCopy(); }
+    public String getSalesCenterName() { return salesCenterName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单据类型全称（doc_type_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeFullName() { return docTypeFullName.deepCopy(); }
+    public String getDocTypeFullName() { return docTypeFullName; }
 
     /** 读取单据性质（doc_category）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocCategory() { return docCategory.deepCopy(); }
+    public String getDocCategory() { return docCategory; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取拣货核对（picking_check）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPickingCheck() { return pickingCheck.deepCopy(); }
+    public String getPickingCheck() { return pickingCheck; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取库存影响（inventory_effect）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getInventoryEffect() { return inventoryEffect; }
 
     /** 读取交易类别（transaction_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransactionType() { return transactionType.deepCopy(); }
+    public String getTransactionType() { return transactionType; }
 
     /** 读取补入质检结果方式（result_input_quality_inspection_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResultInputQualityInspectionMode() { return resultInputQualityInspectionMode.deepCopy(); }
+    public String getResultInputQualityInspectionMode() { return resultInputQualityInspectionMode; }
 
     /** 读取组织类型（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取项目编号默认合同编号（project_no_default_contract_no）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getProjectNoDefaultContractNo() { return projectNoDefaultContractNo; }
@@ -501,16 +501,16 @@ public final class DocQueryRow extends E10ObservedRecord {
     public Boolean getTrialProductionWo() { return trialProductionWo; }
 
     /** 读取类别（process_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProcessType() { return processType.deepCopy(); }
+    public String getProcessType() { return processType; }
 
     /** 读取批工单共用源工单单据类型（lot_wo_common_source_wo_type）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getLotWoCommonSourceWoType() { return lotWoCommonSourceWoType; }
 
     /** 读取批工单单据类型编号（lot_wo_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotWoTypeNo() { return lotWoTypeNo.deepCopy(); }
+    public String getLotWoTypeNo() { return lotWoTypeNo; }
 
     /** 读取批工单单据类型名称（lot_wo_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotWoTypeName() { return lotWoTypeName.deepCopy(); }
+    public String getLotWoTypeName() { return lotWoTypeName; }
 
     /** 读取自动投产（auto_feeding_production）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getAutoFeedingProduction() { return autoFeedingProduction; }
@@ -519,16 +519,16 @@ public final class DocQueryRow extends E10ObservedRecord {
     public Boolean getThrowWip() { return throwWip; }
 
     /** 读取控制超领（control_over_picking）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getControlOverPicking() { return controlOverPicking.deepCopy(); }
+    public String getControlOverPicking() { return controlOverPicking; }
 
     /** 读取控制缺领（control_lack_picking）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getControlLackPicking() { return controlLackPicking.deepCopy(); }
+    public String getControlLackPicking() { return controlLackPicking; }
 
     /** 读取控制超入（control_over_stock_in）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getControlOverStockIn() { return controlOverStockIn.deepCopy(); }
+    public String getControlOverStockIn() { return controlOverStockIn; }
 
     /** 读取依工序领料时工序必填控制（op_required_control_when_basis_op_picking）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpRequiredControlWhenBasisOpPicking() { return opRequiredControlWhenBasisOpPicking.deepCopy(); }
+    public String getOpRequiredControlWhenBasisOpPicking() { return opRequiredControlWhenBasisOpPicking; }
 
     /** 读取依工单入库（basis_wo_stock_in）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getBasisWoStockIn() { return basisWoStockIn; }
@@ -558,16 +558,16 @@ public final class DocQueryRow extends E10ObservedRecord {
     public Boolean getAutoGenerateTransferApplication() { return autoGenerateTransferApplication; }
 
     /** 读取跨公司协同关系编号（cross_company_teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCrossCompanyTeamworkNo() { return crossCompanyTeamworkNo.deepCopy(); }
+    public String getCrossCompanyTeamworkNo() { return crossCompanyTeamworkNo; }
 
     /** 读取跨公司协同关系名称（cross_company_teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCrossCompanyTeamworkName() { return crossCompanyTeamworkName.deepCopy(); }
+    public String getCrossCompanyTeamworkName() { return crossCompanyTeamworkName; }
 
     /** 读取跨工厂协同关系编号（cross_factory_teamwork_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCrossFactoryTeamworkNo() { return crossFactoryTeamworkNo.deepCopy(); }
+    public String getCrossFactoryTeamworkNo() { return crossFactoryTeamworkNo; }
 
     /** 读取跨工厂协同关系名称（cross_factory_teamwork_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCrossFactoryTeamworkName() { return crossFactoryTeamworkName.deepCopy(); }
+    public String getCrossFactoryTeamworkName() { return crossFactoryTeamworkName; }
 
     /** 读取更新核价（update_approve_price）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getUpdateApprovePrice() { return updateApprovePrice; }
@@ -588,7 +588,7 @@ public final class DocQueryRow extends E10ObservedRecord {
     public Boolean getPurchasePriceControl() { return purchasePriceControl; }
 
     /** 读取成本码（cost_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostCode() { return costCode.deepCopy(); }
+    public String getCostCode() { return costCode; }
 
     /** 读取审核后方可打印（only_after_confirm_can_print）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getOnlyAfterConfirmCanPrint() { return onlyAfterConfirmCanPrint; }
@@ -597,52 +597,52 @@ public final class DocQueryRow extends E10ObservedRecord {
     public Boolean getAutoPrint() { return autoPrint; }
 
     /** 读取编码方式（coding_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCodingMode() { return codingMode.deepCopy(); }
+    public String getCodingMode() { return codingMode; }
 
     /** 读取年位数（year_format）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getYearFormat() { return yearFormat.deepCopy(); }
+    public String getYearFormat() { return yearFormat; }
 
     /** 读取流水号位数（serial_no_places）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSerialNoPlaces() { return serialNoPlaces; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取凭证名称（certificate_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCertificateName() { return certificateName.deepCopy(); }
+    public String getCertificateName() { return certificateName; }
 
     /** 读取允许分录行金额为负数（entry_neg_flag）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getEntryNegFlag() { return entryNegFlag; }
@@ -777,9 +777,9 @@ public final class DocQueryRow extends E10ObservedRecord {
     public Boolean getAutoPo() { return autoPo; }
 
     /** 读取采购单据类型编号（purchase_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseDocNo() { return purchaseDocNo.deepCopy(); }
+    public String getPurchaseDocNo() { return purchaseDocNo; }
 
     /** 读取采购单据类型名称（purchase_doc_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseDocName() { return purchaseDocName.deepCopy(); }
+    public String getPurchaseDocName() { return purchaseDocName; }
 
 }

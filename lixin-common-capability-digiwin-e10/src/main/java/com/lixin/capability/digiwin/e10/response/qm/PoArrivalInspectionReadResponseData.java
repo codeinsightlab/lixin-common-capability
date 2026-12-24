@@ -13,15 +13,15 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord {
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 单号；外部字段doc_no。 */
     @JsonProperty("doc_no") private final String docNo;
     /** 检验次数；外部字段qc_times。 */
@@ -31,61 +31,61 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     /** 检验日期；外部字段inspection_date。 */
     @JsonProperty("inspection_date") private final String inspectionDate;
     /** 到货单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
+    @JsonProperty("lot_no") private final String lotNo;
     /** 送检部门名称；外部字段send_inspection_department_name。 */
-    @JsonProperty("send_inspection_department_name") private final JsonNode sendInspectionDepartmentName;
+    @JsonProperty("send_inspection_department_name") private final String sendInspectionDepartmentName;
     /** 送检人员姓名；外部字段send_inspector_name。 */
-    @JsonProperty("send_inspector_name") private final JsonNode sendInspectorName;
+    @JsonProperty("send_inspector_name") private final String sendInspectorName;
     /** 检验部门名称；外部字段inspection_department_name。 */
-    @JsonProperty("inspection_department_name") private final JsonNode inspectionDepartmentName;
+    @JsonProperty("inspection_department_name") private final String inspectionDepartmentName;
     /** 检验人员姓名；外部字段inspection_person_name。 */
-    @JsonProperty("inspection_person_name") private final JsonNode inspectionPersonName;
+    @JsonProperty("inspection_person_name") private final String inspectionPersonName;
     /** 需复检；外部字段reinspection。 */
     @JsonProperty("reinspection") private final Boolean reinspection;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 不合格数量；外部字段uneligible_qty。 */
     @JsonProperty("uneligible_qty") private final BigDecimal uneligibleQty;
     /** 业务判定状态；外部字段judge_status。 */
-    @JsonProperty("judge_status") private final JsonNode judgeStatus;
+    @JsonProperty("judge_status") private final String judgeStatus;
     /** 合格数量；外部字段eligible_qty。 */
     @JsonProperty("eligible_qty") private final BigDecimal eligibleQty;
     /** 破坏数量；外部字段damage_qty。 */
@@ -93,43 +93,43 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     /** 送检数量；外部字段send_inspection_qty。 */
     @JsonProperty("send_inspection_qty") private final BigDecimal sendInspectionQty;
     /** 小数位数；外部字段decimal_place。 */
-    @JsonProperty("decimal_place") private final JsonNode decimalPlace;
+    @JsonProperty("decimal_place") private final String decimalPlace;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 检验人员编号；外部字段inspection_personnel_no。 */
-    @JsonProperty("inspection_personnel_no") private final JsonNode inspectionPersonnelNo;
+    @JsonProperty("inspection_personnel_no") private final String inspectionPersonnelNo;
     /** 检验部门编码；外部字段inspection_department_no。 */
-    @JsonProperty("inspection_department_no") private final JsonNode inspectionDepartmentNo;
+    @JsonProperty("inspection_department_no") private final String inspectionDepartmentNo;
     /** 检验期限；外部字段inspection_deadline。 */
-    @JsonProperty("inspection_deadline") private final JsonNode inspectionDeadline;
+    @JsonProperty("inspection_deadline") private final String inspectionDeadline;
     /** 工艺编号；外部字段op_no。 */
-    @JsonProperty("op_no") private final JsonNode opNo;
+    @JsonProperty("op_no") private final String opNo;
     /** 工艺名称；外部字段op_name。 */
-    @JsonProperty("op_name") private final JsonNode opName;
+    @JsonProperty("op_name") private final String opName;
     /** 品管单位编号；外部字段send_inspection_unit_no。 */
-    @JsonProperty("send_inspection_unit_no") private final JsonNode sendInspectionUnitNo;
+    @JsonProperty("send_inspection_unit_no") private final String sendInspectionUnitNo;
     /** 品管单位名称；外部字段send_inspection_unit_name。 */
-    @JsonProperty("send_inspection_unit_name") private final JsonNode sendInspectionUnitName;
+    @JsonProperty("send_inspection_unit_name") private final String sendInspectionUnitName;
     /** 宽严程度；外部字段strict_level。 */
-    @JsonProperty("strict_level") private final JsonNode strictLevel;
+    @JsonProperty("strict_level") private final String strictLevel;
     /** 最大抽样次数；外部字段max_sampling_times。 */
-    @JsonProperty("max_sampling_times") private final JsonNode maxSamplingTimes;
+    @JsonProperty("max_sampling_times") private final String maxSamplingTimes;
     /** 送检部门编码；外部字段send_inspection_department_no。 */
-    @JsonProperty("send_inspection_department_no") private final JsonNode sendInspectionDepartmentNo;
+    @JsonProperty("send_inspection_department_no") private final String sendInspectionDepartmentNo;
     /** 送检人员编号；外部字段send_inspector_no。 */
-    @JsonProperty("send_inspector_no") private final JsonNode sendInspectorNo;
+    @JsonProperty("send_inspector_no") private final String sendInspectorNo;
     /** 判定结果；外部字段judge_result。 */
-    @JsonProperty("judge_result") private final JsonNode judgeResult;
+    @JsonProperty("judge_result") private final String judgeResult;
     /** 判定说明；外部字段judge_description。 */
-    @JsonProperty("judge_description") private final JsonNode judgeDescription;
+    @JsonProperty("judge_description") private final String judgeDescription;
     /** 扣已到货量；外部字段deduct_arrived_qty。 */
-    @JsonProperty("deduct_arrived_qty") private final JsonNode deductArrivedQty;
+    @JsonProperty("deduct_arrived_qty") private final String deductArrivedQty;
     /** 抽样方式编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 抽样方式名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -143,19 +143,19 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 采购到货检验单计数单身；外部字段count_base。 */
@@ -163,78 +163,78 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
 
     private PoArrivalInspectionReadResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        sourceTypeKey = text("source_type_key");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         docNo = text("doc_no");
         qcTimes = exchangeInteger("qc_times");
         docDate = text("doc_date");
         inspectionDate = text("inspection_date");
-        sourceDocNo = value("source_doc_no");
-        supplierName = value("supplier_name");
-        itemNo = value("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        lotNo = value("lot_no");
-        sendInspectionDepartmentName = value("send_inspection_department_name");
-        sendInspectorName = value("send_inspector_name");
-        inspectionDepartmentName = value("inspection_department_name");
-        inspectionPersonName = value("inspection_person_name");
+        sourceDocNo = text("source_doc_no");
+        supplierName = text("supplier_name");
+        itemNo = text("item_no");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        lotNo = text("lot_no");
+        sendInspectionDepartmentName = text("send_inspection_department_name");
+        sendInspectorName = text("send_inspector_name");
+        inspectionDepartmentName = text("inspection_department_name");
+        inspectionPersonName = text("inspection_person_name");
         reinspection = exchangeBool("reinspection");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         uneligibleQty = exchangeDecimal("uneligible_qty");
-        judgeStatus = value("judge_status");
+        judgeStatus = text("judge_status");
         eligibleQty = exchangeDecimal("eligible_qty");
         damageQty = exchangeDecimal("damage_qty");
         sendInspectionQty = exchangeDecimal("send_inspection_qty");
-        decimalPlace = value("decimal_place");
-        supplierNo = value("supplier_no");
-        inspectionPersonnelNo = value("inspection_personnel_no");
-        inspectionDepartmentNo = value("inspection_department_no");
-        inspectionDeadline = value("inspection_deadline");
-        opNo = value("op_no");
-        opName = value("op_name");
-        sendInspectionUnitNo = value("send_inspection_unit_no");
-        sendInspectionUnitName = value("send_inspection_unit_name");
-        strictLevel = value("strict_level");
-        maxSamplingTimes = value("max_sampling_times");
-        sendInspectionDepartmentNo = value("send_inspection_department_no");
-        sendInspectorNo = value("send_inspector_no");
-        judgeResult = value("judge_result");
-        judgeDescription = value("judge_description");
-        deductArrivedQty = value("deduct_arrived_qty");
-        projectNo = value("project_no");
-        projectName = value("project_name");
-        remark = value("remark");
+        decimalPlace = text("decimal_place");
+        supplierNo = text("supplier_no");
+        inspectionPersonnelNo = text("inspection_personnel_no");
+        inspectionDepartmentNo = text("inspection_department_no");
+        inspectionDeadline = text("inspection_deadline");
+        opNo = text("op_no");
+        opName = text("op_name");
+        sendInspectionUnitNo = text("send_inspection_unit_no");
+        sendInspectionUnitName = text("send_inspection_unit_name");
+        strictLevel = text("strict_level");
+        maxSamplingTimes = text("max_sampling_times");
+        sendInspectionDepartmentNo = text("send_inspection_department_no");
+        sendInspectorNo = text("send_inspector_no");
+        judgeResult = text("judge_result");
+        judgeDescription = text("judge_description");
+        deductArrivedQty = text("deduct_arrived_qty");
+        projectNo = text("project_no");
+        projectName = text("project_name");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
         udf042 = text("udf042");
-        udf026 = value("udf026");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         countBase = records("count_base", PoArrivalInspectionReadResponseDataPoArrivalInspectionD::from);
     }
@@ -244,19 +244,19 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     public static PoArrivalInspectionReadResponseData from(JsonNode node) { return new PoArrivalInspectionReadResponseData(node); }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
     public String getDocNo() { return docNo; }
@@ -271,79 +271,79 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     public String getInspectionDate() { return inspectionDate; }
 
     /** 读取到货单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
 
     /** 读取送检部门名称（send_inspection_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSendInspectionDepartmentName() { return sendInspectionDepartmentName.deepCopy(); }
+    public String getSendInspectionDepartmentName() { return sendInspectionDepartmentName; }
 
     /** 读取送检人员姓名（send_inspector_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSendInspectorName() { return sendInspectorName.deepCopy(); }
+    public String getSendInspectorName() { return sendInspectorName; }
 
     /** 读取检验部门名称（inspection_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDepartmentName() { return inspectionDepartmentName.deepCopy(); }
+    public String getInspectionDepartmentName() { return inspectionDepartmentName; }
 
     /** 读取检验人员姓名（inspection_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionPersonName() { return inspectionPersonName.deepCopy(); }
+    public String getInspectionPersonName() { return inspectionPersonName; }
 
     /** 读取需复检（reinspection）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getReinspection() { return reinspection; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -352,7 +352,7 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     public BigDecimal getUneligibleQty() { return uneligibleQty; }
 
     /** 读取业务判定状态（judge_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJudgeStatus() { return judgeStatus.deepCopy(); }
+    public String getJudgeStatus() { return judgeStatus; }
 
     /** 读取合格数量（eligible_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getEligibleQty() { return eligibleQty; }
@@ -364,61 +364,61 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     public BigDecimal getSendInspectionQty() { return sendInspectionQty; }
 
     /** 读取小数位数（decimal_place）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDecimalPlace() { return decimalPlace.deepCopy(); }
+    public String getDecimalPlace() { return decimalPlace; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取检验人员编号（inspection_personnel_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionPersonnelNo() { return inspectionPersonnelNo.deepCopy(); }
+    public String getInspectionPersonnelNo() { return inspectionPersonnelNo; }
 
     /** 读取检验部门编码（inspection_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDepartmentNo() { return inspectionDepartmentNo.deepCopy(); }
+    public String getInspectionDepartmentNo() { return inspectionDepartmentNo; }
 
     /** 读取检验期限（inspection_deadline）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInspectionDeadline() { return inspectionDeadline.deepCopy(); }
+    public String getInspectionDeadline() { return inspectionDeadline; }
 
     /** 读取工艺编号（op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpNo() { return opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
 
     /** 读取工艺名称（op_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpName() { return opName.deepCopy(); }
+    public String getOpName() { return opName; }
 
     /** 读取品管单位编号（send_inspection_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSendInspectionUnitNo() { return sendInspectionUnitNo.deepCopy(); }
+    public String getSendInspectionUnitNo() { return sendInspectionUnitNo; }
 
     /** 读取品管单位名称（send_inspection_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSendInspectionUnitName() { return sendInspectionUnitName.deepCopy(); }
+    public String getSendInspectionUnitName() { return sendInspectionUnitName; }
 
     /** 读取宽严程度（strict_level）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStrictLevel() { return strictLevel.deepCopy(); }
+    public String getStrictLevel() { return strictLevel; }
 
     /** 读取最大抽样次数（max_sampling_times）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMaxSamplingTimes() { return maxSamplingTimes.deepCopy(); }
+    public String getMaxSamplingTimes() { return maxSamplingTimes; }
 
     /** 读取送检部门编码（send_inspection_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSendInspectionDepartmentNo() { return sendInspectionDepartmentNo.deepCopy(); }
+    public String getSendInspectionDepartmentNo() { return sendInspectionDepartmentNo; }
 
     /** 读取送检人员编号（send_inspector_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSendInspectorNo() { return sendInspectorNo.deepCopy(); }
+    public String getSendInspectorNo() { return sendInspectorNo; }
 
     /** 读取判定结果（judge_result）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJudgeResult() { return judgeResult.deepCopy(); }
+    public String getJudgeResult() { return judgeResult; }
 
     /** 读取判定说明（judge_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getJudgeDescription() { return judgeDescription.deepCopy(); }
+    public String getJudgeDescription() { return judgeDescription; }
 
     /** 读取扣已到货量（deduct_arrived_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDeductArrivedQty() { return deductArrivedQty.deepCopy(); }
+    public String getDeductArrivedQty() { return deductArrivedQty; }
 
     /** 读取抽样方式编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取抽样方式名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -439,25 +439,25 @@ public final class PoArrivalInspectionReadResponseData extends E10ObservedRecord
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf042() { return udf042; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

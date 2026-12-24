@@ -16,21 +16,21 @@ public final class CpDocReadResponseDataCpDocD extends E10ObservedRecord {
     /** 行类型；外部字段type。 */
     @JsonProperty("type") private final BigInteger type;
     /** 银行账号.户名；外部字段bank_account_name。 */
-    @JsonProperty("bank_account_name") private final JsonNode bankAccountName;
+    @JsonProperty("bank_account_name") private final String bankAccountName;
     /** 银行账号；外部字段bank_account_no。 */
-    @JsonProperty("bank_account_no") private final JsonNode bankAccountNo;
+    @JsonProperty("bank_account_no") private final String bankAccountNo;
     /** 费用项目编号；外部字段expense_project_no。 */
     @JsonProperty("expense_project_no") private final String expenseProjectNo;
     /** 费用项目.费用名称；外部字段expense_project_name。 */
-    @JsonProperty("expense_project_name") private final JsonNode expenseProjectName;
+    @JsonProperty("expense_project_name") private final String expenseProjectName;
     /** 结算方式编号；外部字段settlement_method_no。 */
     @JsonProperty("settlement_method_no") private final String settlementMethodNo;
     /** 结算方式.结算方式名称；外部字段settlement_method_name。 */
-    @JsonProperty("settlement_method_name") private final JsonNode settlementMethodName;
+    @JsonProperty("settlement_method_name") private final String settlementMethodName;
     /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private final JsonNode settlementNo;
+    @JsonProperty("settlement_no") private final String settlementNo;
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private final JsonNode settlementDate;
+    @JsonProperty("settlement_date") private final String settlementDate;
     /** 汇率；外部字段exchange_rate。 */
     @JsonProperty("exchange_rate") private final BigDecimal exchangeRate;
     /** 费用原币金额；外部字段expense_trans_curr_amount。 */
@@ -44,14 +44,14 @@ public final class CpDocReadResponseDataCpDocD extends E10ObservedRecord {
         super(node);
         seq = exchangeInteger("seq");
         type = exchangeInteger("type");
-        bankAccountName = value("bank_account_name");
-        bankAccountNo = value("bank_account_no");
+        bankAccountName = text("bank_account_name");
+        bankAccountNo = text("bank_account_no");
         expenseProjectNo = text("expense_project_no");
-        expenseProjectName = value("expense_project_name");
+        expenseProjectName = text("expense_project_name");
         settlementMethodNo = text("settlement_method_no");
-        settlementMethodName = value("settlement_method_name");
-        settlementNo = value("settlement_no");
-        settlementDate = value("settlement_date");
+        settlementMethodName = text("settlement_method_name");
+        settlementNo = text("settlement_no");
+        settlementDate = text("settlement_date");
         exchangeRate = exchangeDecimal("exchange_rate");
         expenseTransCurrAmount = exchangeDecimal("expense_trans_curr_amount");
         expenseLocalCurrAmount = exchangeDecimal("expense_local_curr_amount");
@@ -69,28 +69,28 @@ public final class CpDocReadResponseDataCpDocD extends E10ObservedRecord {
     public BigInteger getType() { return type; }
 
     /** 读取银行账号.户名（bank_account_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankAccountName() { return bankAccountName.deepCopy(); }
+    public String getBankAccountName() { return bankAccountName; }
 
     /** 读取银行账号（bank_account_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBankAccountNo() { return bankAccountNo.deepCopy(); }
+    public String getBankAccountNo() { return bankAccountNo; }
 
     /** 读取费用项目编号（expense_project_no）；缺失/null和未知字段可由getSource区分。 */
     public String getExpenseProjectNo() { return expenseProjectNo; }
 
     /** 读取费用项目.费用名称（expense_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExpenseProjectName() { return expenseProjectName.deepCopy(); }
+    public String getExpenseProjectName() { return expenseProjectName; }
 
     /** 读取结算方式编号（settlement_method_no）；缺失/null和未知字段可由getSource区分。 */
     public String getSettlementMethodNo() { return settlementMethodNo; }
 
     /** 读取结算方式.结算方式名称（settlement_method_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementMethodName() { return settlementMethodName.deepCopy(); }
+    public String getSettlementMethodName() { return settlementMethodName; }
 
     /** 读取结算号（settlement_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementNo() { return settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
 
     /** 读取结算日期（settlement_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSettlementDate() { return settlementDate.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getExchangeRate() { return exchangeRate; }

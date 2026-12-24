@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PriceTableCreateResponseData extends E10ObservedRecord {
     /** 价格表编号；外部字段price_table_no。 */
-    @JsonProperty("price_table_no") private final JsonNode priceTableNo;
+    @JsonProperty("price_table_no") private final String priceTableNo;
 
     private PriceTableCreateResponseData(JsonNode node) {
         super(node);
-        priceTableNo = value("price_table_no");
+        priceTableNo = text("price_table_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class PriceTableCreateResponseData extends E10ObservedRecord {
     public static PriceTableCreateResponseData from(JsonNode node) { return new PriceTableCreateResponseData(node); }
 
     /** 读取价格表编号（price_table_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPriceTableNo() { return priceTableNo.deepCopy(); }
+    public String getPriceTableNo() { return priceTableNo; }
 
 }

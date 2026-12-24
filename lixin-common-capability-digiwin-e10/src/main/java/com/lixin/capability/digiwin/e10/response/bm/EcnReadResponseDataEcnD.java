@@ -15,7 +15,7 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     /** 变更序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** 版次；外部字段version。 */
-    @JsonProperty("version") private final JsonNode version;
+    @JsonProperty("version") private final String version;
     /** 标准批量；外部字段standard_batch_qty。 */
     @JsonProperty("standard_batch_qty") private final BigDecimal standardBatchQty;
     /** 保密主件；外部字段is_secret_master。 */
@@ -23,7 +23,7 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     /** 保密等级；外部字段secret_level。 */
     @JsonProperty("secret_level") private final String secretLevel;
     /** 原版次；外部字段original_version。 */
-    @JsonProperty("original_version") private final JsonNode originalVersion;
+    @JsonProperty("original_version") private final String originalVersion;
     /** 原标准批量；外部字段original_standard_batch_qty。 */
     @JsonProperty("original_standard_batch_qty") private final BigDecimal originalStandardBatchQty;
     /** 备注；外部字段remark。 */
@@ -33,59 +33,59 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     /** 主件品号；外部字段master_no。 */
     @JsonProperty("master_no") private final String masterNo;
     /** 主件品号.主件品号.品名；外部字段master_name。 */
-    @JsonProperty("master_name") private final JsonNode masterName;
+    @JsonProperty("master_name") private final String masterName;
     /** 主件品号.主件品号.规格；外部字段master_spec。 */
-    @JsonProperty("master_spec") private final JsonNode masterSpec;
+    @JsonProperty("master_spec") private final String masterSpec;
     /** 主件品号.主件品号.库存单位.单位编号；外部字段master_unit_no。 */
-    @JsonProperty("master_unit_no") private final JsonNode masterUnitNo;
+    @JsonProperty("master_unit_no") private final String masterUnitNo;
     /** 主件品号.主件品号.库存单位.单位名称；外部字段master_unit_name。 */
-    @JsonProperty("master_unit_name") private final JsonNode masterUnitName;
+    @JsonProperty("master_unit_name") private final String masterUnitName;
     /** 主件特征码.特征码；外部字段master_feature_no。 */
-    @JsonProperty("master_feature_no") private final JsonNode masterFeatureNo;
+    @JsonProperty("master_feature_no") private final String masterFeatureNo;
     /** 主件特征码.规格；外部字段master_feature_spec。 */
-    @JsonProperty("master_feature_spec") private final JsonNode masterFeatureSpec;
+    @JsonProperty("master_feature_spec") private final String masterFeatureSpec;
     /** 工厂.工厂/储运编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 工厂.工厂/储运名称；外部字段plant_name。 */
-    @JsonProperty("plant_name") private final JsonNode plantName;
+    @JsonProperty("plant_name") private final String plantName;
     /** 变更原因.说明；外部字段change_reason。 */
-    @JsonProperty("change_reason") private final JsonNode changeReason;
+    @JsonProperty("change_reason") private final String changeReason;
     /** 原主件.主件品号.品号；外部字段original_master_no。 */
-    @JsonProperty("original_master_no") private final JsonNode originalMasterNo;
+    @JsonProperty("original_master_no") private final String originalMasterNo;
     /** 原主件.主件品号.品名；外部字段original_master_name。 */
-    @JsonProperty("original_master_name") private final JsonNode originalMasterName;
+    @JsonProperty("original_master_name") private final String originalMasterName;
     /** 原主件.主件品号.规格；外部字段original_master_spec。 */
-    @JsonProperty("original_master_spec") private final JsonNode originalMasterSpec;
+    @JsonProperty("original_master_spec") private final String originalMasterSpec;
     /** 原备注；外部字段original_remark。 */
     @JsonProperty("original_remark") private final String originalRemark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
     /** 工程变更产出品信息；外部字段ecn_product_detail。 */
     @JsonProperty("ecn_product_detail") private final List<EcnReadResponseDataEcnDEcnProduct> ecnProductDetail;
     /** 工程变更信息子单身；外部字段ecn_sub_detail。 */
@@ -94,42 +94,42 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     private EcnReadResponseDataEcnD(JsonNode node) {
         super(node);
         docNoSeq = exchangeInteger("doc_no_seq");
-        version = value("version");
+        version = text("version");
         standardBatchQty = exchangeDecimal("standard_batch_qty");
         isSecretMaster = exchangeBool("is_secret_master");
         secretLevel = text("secret_level");
-        originalVersion = value("original_version");
+        originalVersion = text("original_version");
         originalStandardBatchQty = exchangeDecimal("original_standard_batch_qty");
         remark = text("remark");
         changeType = text("change_type");
         masterNo = text("master_no");
-        masterName = value("master_name");
-        masterSpec = value("master_spec");
-        masterUnitNo = value("master_unit_no");
-        masterUnitName = value("master_unit_name");
-        masterFeatureNo = value("master_feature_no");
-        masterFeatureSpec = value("master_feature_spec");
-        omSiteId = value("om_site_id");
-        plantName = value("plant_name");
-        changeReason = value("change_reason");
-        originalMasterNo = value("original_master_no");
-        originalMasterName = value("original_master_name");
-        originalMasterSpec = value("original_master_spec");
+        masterName = text("master_name");
+        masterSpec = text("master_spec");
+        masterUnitNo = text("master_unit_no");
+        masterUnitName = text("master_unit_name");
+        masterFeatureNo = text("master_feature_no");
+        masterFeatureSpec = text("master_feature_spec");
+        omSiteId = text("om_site_id");
+        plantName = text("plant_name");
+        changeReason = text("change_reason");
+        originalMasterNo = text("original_master_no");
+        originalMasterName = text("original_master_name");
+        originalMasterSpec = text("original_master_spec");
         originalRemark = text("original_remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
         ecnProductDetail = records("ecn_product_detail", EcnReadResponseDataEcnDEcnProduct::from);
         ecnSubDetail = records("ecn_sub_detail", EcnReadResponseDataEcnDEcnSd::from);
     }
@@ -142,7 +142,7 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     public BigInteger getDocNoSeq() { return docNoSeq; }
 
     /** 读取版次（version）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVersion() { return version.deepCopy(); }
+    public String getVersion() { return version; }
 
     /** 读取标准批量（standard_batch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getStandardBatchQty() { return standardBatchQty; }
@@ -154,7 +154,7 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     public String getSecretLevel() { return secretLevel; }
 
     /** 读取原版次（original_version）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalVersion() { return originalVersion.deepCopy(); }
+    public String getOriginalVersion() { return originalVersion; }
 
     /** 读取原标准批量（original_standard_batch_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getOriginalStandardBatchQty() { return originalStandardBatchQty; }
@@ -169,85 +169,85 @@ public final class EcnReadResponseDataEcnD extends E10ObservedRecord {
     public String getMasterNo() { return masterNo; }
 
     /** 读取主件品号.主件品号.品名（master_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterName() { return masterName.deepCopy(); }
+    public String getMasterName() { return masterName; }
 
     /** 读取主件品号.主件品号.规格（master_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterSpec() { return masterSpec.deepCopy(); }
+    public String getMasterSpec() { return masterSpec; }
 
     /** 读取主件品号.主件品号.库存单位.单位编号（master_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterUnitNo() { return masterUnitNo.deepCopy(); }
+    public String getMasterUnitNo() { return masterUnitNo; }
 
     /** 读取主件品号.主件品号.库存单位.单位名称（master_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterUnitName() { return masterUnitName.deepCopy(); }
+    public String getMasterUnitName() { return masterUnitName; }
 
     /** 读取主件特征码.特征码（master_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterFeatureNo() { return masterFeatureNo.deepCopy(); }
+    public String getMasterFeatureNo() { return masterFeatureNo; }
 
     /** 读取主件特征码.规格（master_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMasterFeatureSpec() { return masterFeatureSpec.deepCopy(); }
+    public String getMasterFeatureSpec() { return masterFeatureSpec; }
 
     /** 读取工厂.工厂/储运编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取工厂.工厂/储运名称（plant_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlantName() { return plantName.deepCopy(); }
+    public String getPlantName() { return plantName; }
 
     /** 读取变更原因.说明（change_reason）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeReason() { return changeReason.deepCopy(); }
+    public String getChangeReason() { return changeReason; }
 
     /** 读取原主件.主件品号.品号（original_master_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalMasterNo() { return originalMasterNo.deepCopy(); }
+    public String getOriginalMasterNo() { return originalMasterNo; }
 
     /** 读取原主件.主件品号.品名（original_master_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalMasterName() { return originalMasterName.deepCopy(); }
+    public String getOriginalMasterName() { return originalMasterName; }
 
     /** 读取原主件.主件品号.规格（original_master_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOriginalMasterSpec() { return originalMasterSpec.deepCopy(); }
+    public String getOriginalMasterSpec() { return originalMasterSpec; }
 
     /** 读取原备注（original_remark）；缺失/null和未知字段可由getSource区分。 */
     public String getOriginalRemark() { return originalRemark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
     /** 读取工程变更产出品信息（ecn_product_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<EcnReadResponseDataEcnDEcnProduct> getEcnProductDetail() { return ecnProductDetail; }

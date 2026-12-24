@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sd;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_SD_CUSTOMER_CREDIT Update_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
@@ -18,31 +17,31 @@ public final class CustomerCreditUpdateRequest {
     public void setCreditLimit(BigDecimal value) { creditLimit = value; }
 
     /** 组织类型；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private String sourceTypeKey;
     /** 读取组织类型（source_type_key）；null表示未提供。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey == null ? null : sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
     /** 设置组织类型（source_type_key）；不做未获证实的类型转换或默认值填充。 */
-    public void setSourceTypeKey(JsonNode value) { sourceTypeKey = value == null ? null : value.deepCopy(); }
+    public void setSourceTypeKey(String value) { sourceTypeKey = value; }
 
     /** 公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private String omCompanyId;
     /** 读取公司编号（om_company_id）；null表示未提供。 */
-    public JsonNode getOmCompanyId() { return omCompanyId == null ? null : omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
     /** 设置公司编号（om_company_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmCompanyId(JsonNode value) { omCompanyId = value == null ? null : value.deepCopy(); }
+    public void setOmCompanyId(String value) { omCompanyId = value; }
 
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private JsonNode customerNo;
+    @JsonProperty("customer_no") private String customerNo;
     /** 读取客户编号（customer_no）；null表示未提供。 */
-    public JsonNode getCustomerNo() { return customerNo == null ? null : customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
     /** 设置客户编号（customer_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCustomerNo(JsonNode value) { customerNo = value == null ? null : value.deepCopy(); }
+    public void setCustomerNo(String value) { customerNo = value; }
 
     /** 信控区域编号；外部字段credit_area_no。 */
-    @JsonProperty("credit_area_no") private JsonNode creditAreaNo;
+    @JsonProperty("credit_area_no") private String creditAreaNo;
     /** 读取信控区域编号（credit_area_no）；null表示未提供。 */
-    public JsonNode getCreditAreaNo() { return creditAreaNo == null ? null : creditAreaNo.deepCopy(); }
+    public String getCreditAreaNo() { return creditAreaNo; }
     /** 设置信控区域编号（credit_area_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCreditAreaNo(JsonNode value) { creditAreaNo = value == null ? null : value.deepCopy(); }
+    public void setCreditAreaNo(String value) { creditAreaNo = value; }
 
 }

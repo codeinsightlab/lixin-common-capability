@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class CustomerDeleteResponseData extends E10ObservedRecord {
     /** 客户编号；外部字段customer_no。 */
-    @JsonProperty("customer_no") private final JsonNode customerNo;
+    @JsonProperty("customer_no") private final String customerNo;
     /** 客户群组.交易对象群组编号；外部字段customer_group_no。 */
-    @JsonProperty("customer_group_no") private final JsonNode customerGroupNo;
+    @JsonProperty("customer_group_no") private final String customerGroupNo;
 
     private CustomerDeleteResponseData(JsonNode node) {
         super(node);
-        customerNo = value("customer_no");
-        customerGroupNo = value("customer_group_no");
+        customerNo = text("customer_no");
+        customerGroupNo = text("customer_group_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class CustomerDeleteResponseData extends E10ObservedRecord {
     public static CustomerDeleteResponseData from(JsonNode node) { return new CustomerDeleteResponseData(node); }
 
     /** 读取客户编号（customer_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerNo() { return customerNo.deepCopy(); }
+    public String getCustomerNo() { return customerNo; }
 
     /** 读取客户群组.交易对象群组编号（customer_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCustomerGroupNo() { return customerGroupNo.deepCopy(); }
+    public String getCustomerGroupNo() { return customerGroupNo; }
 
 }

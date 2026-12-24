@@ -14,29 +14,29 @@ public final class KitDistributionReadResponseDataKitDistributionD extends E10Ob
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 零组件品名；外部字段component_item_name。 */
-    @JsonProperty("component_item_name") private final JsonNode componentItemName;
+    @JsonProperty("component_item_name") private final String componentItemName;
     /** 零组件特征码；外部字段component_item_feature。 */
-    @JsonProperty("component_item_feature") private final JsonNode componentItemFeature;
+    @JsonProperty("component_item_feature") private final String componentItemFeature;
     /** 零组件品号；外部字段component_item_no。 */
-    @JsonProperty("component_item_no") private final JsonNode componentItemNo;
+    @JsonProperty("component_item_no") private final String componentItemNo;
     /** 零组件规格；外部字段componet_spec。 */
-    @JsonProperty("componet_spec") private final JsonNode componetSpec;
+    @JsonProperty("componet_spec") private final String componetSpec;
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 配送清单序号；外部字段distribute_list_no。 */
     @JsonProperty("distribute_list_no") private final BigInteger distributeListNo;
     /** 转出库位编号；外部字段transfer_out_storage_spaces_no。 */
-    @JsonProperty("transfer_out_storage_spaces_no") private final JsonNode transferOutStorageSpacesNo;
+    @JsonProperty("transfer_out_storage_spaces_no") private final String transferOutStorageSpacesNo;
     /** 转出库位说明；外部字段transfer_out_storage_spaces_name。 */
-    @JsonProperty("transfer_out_storage_spaces_name") private final JsonNode transferOutStorageSpacesName;
+    @JsonProperty("transfer_out_storage_spaces_name") private final String transferOutStorageSpacesName;
     /** 转出仓库编号；外部字段transfer_out_warehouse_no。 */
-    @JsonProperty("transfer_out_warehouse_no") private final JsonNode transferOutWarehouseNo;
+    @JsonProperty("transfer_out_warehouse_no") private final String transferOutWarehouseNo;
     /** 转出仓库名称；外部字段transfer_out_warehouse_name。 */
-    @JsonProperty("transfer_out_warehouse_name") private final JsonNode transferOutWarehouseName;
+    @JsonProperty("transfer_out_warehouse_name") private final String transferOutWarehouseName;
     /** 库存单位数量；外部字段inventory_unit_qty。 */
     @JsonProperty("inventory_unit_qty") private final BigDecimal inventoryUnitQty;
     /** 件数；外部字段number_of_pieces。 */
@@ -46,70 +46,70 @@ public final class KitDistributionReadResponseDataKitDistributionD extends E10Ob
     /** 第二数量；外部字段second_qty。 */
     @JsonProperty("second_qty") private final BigDecimal secondQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
-    @JsonProperty("udf042") private final JsonNode udf042;
+    @JsonProperty("udf042") private final String udf042;
 
     private KitDistributionReadResponseDataKitDistributionD(JsonNode node) {
         super(node);
         businessQty = exchangeDecimal("business_qty");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        componentItemName = value("component_item_name");
-        componentItemFeature = value("component_item_feature");
-        componentItemNo = value("component_item_no");
-        componetSpec = value("componet_spec");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
+        componentItemName = text("component_item_name");
+        componentItemFeature = text("component_item_feature");
+        componentItemNo = text("component_item_no");
+        componetSpec = text("componet_spec");
         seq = exchangeInteger("seq");
         distributeListNo = exchangeInteger("distribute_list_no");
-        transferOutStorageSpacesNo = value("transfer_out_storage_spaces_no");
-        transferOutStorageSpacesName = value("transfer_out_storage_spaces_name");
-        transferOutWarehouseNo = value("transfer_out_warehouse_no");
-        transferOutWarehouseName = value("transfer_out_warehouse_name");
+        transferOutStorageSpacesNo = text("transfer_out_storage_spaces_no");
+        transferOutStorageSpacesName = text("transfer_out_storage_spaces_name");
+        transferOutWarehouseNo = text("transfer_out_warehouse_no");
+        transferOutWarehouseName = text("transfer_out_warehouse_name");
         inventoryUnitQty = exchangeDecimal("inventory_unit_qty");
         numberOfPieces = exchangeInteger("number_of_pieces");
         planShipDate = text("plan_ship_date");
         secondQty = exchangeDecimal("second_qty");
-        remark = value("remark");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
-        udf042 = value("udf042");
+        remark = text("remark");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
+        udf042 = text("udf042");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -120,22 +120,22 @@ public final class KitDistributionReadResponseDataKitDistributionD extends E10Ob
     public BigDecimal getBusinessQty() { return businessQty; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取零组件品名（component_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentItemName() { return componentItemName.deepCopy(); }
+    public String getComponentItemName() { return componentItemName; }
 
     /** 读取零组件特征码（component_item_feature）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentItemFeature() { return componentItemFeature.deepCopy(); }
+    public String getComponentItemFeature() { return componentItemFeature; }
 
     /** 读取零组件品号（component_item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponentItemNo() { return componentItemNo.deepCopy(); }
+    public String getComponentItemNo() { return componentItemNo; }
 
     /** 读取零组件规格（componet_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getComponetSpec() { return componetSpec.deepCopy(); }
+    public String getComponetSpec() { return componetSpec; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSeq() { return seq; }
@@ -144,16 +144,16 @@ public final class KitDistributionReadResponseDataKitDistributionD extends E10Ob
     public BigInteger getDistributeListNo() { return distributeListNo; }
 
     /** 读取转出库位编号（transfer_out_storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutStorageSpacesNo() { return transferOutStorageSpacesNo.deepCopy(); }
+    public String getTransferOutStorageSpacesNo() { return transferOutStorageSpacesNo; }
 
     /** 读取转出库位说明（transfer_out_storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutStorageSpacesName() { return transferOutStorageSpacesName.deepCopy(); }
+    public String getTransferOutStorageSpacesName() { return transferOutStorageSpacesName; }
 
     /** 读取转出仓库编号（transfer_out_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutWarehouseNo() { return transferOutWarehouseNo.deepCopy(); }
+    public String getTransferOutWarehouseNo() { return transferOutWarehouseNo; }
 
     /** 读取转出仓库名称（transfer_out_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransferOutWarehouseName() { return transferOutWarehouseName.deepCopy(); }
+    public String getTransferOutWarehouseName() { return transferOutWarehouseName; }
 
     /** 读取库存单位数量（inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInventoryUnitQty() { return inventoryUnitQty; }
@@ -168,48 +168,48 @@ public final class KitDistributionReadResponseDataKitDistributionD extends E10Ob
     public BigDecimal getSecondQty() { return secondQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取自定义字段13（udf042）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf042() { return udf042.deepCopy(); }
+    public String getUdf042() { return udf042; }
 
 }

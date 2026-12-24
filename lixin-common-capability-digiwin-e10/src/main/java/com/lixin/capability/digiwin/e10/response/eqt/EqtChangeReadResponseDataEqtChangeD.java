@@ -11,49 +11,49 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class EqtChangeReadResponseDataEqtChangeD extends E10ObservedRecord {
     /** 设备编号；外部字段equipment_no。 */
-    @JsonProperty("equipment_no") private final JsonNode equipmentNo;
+    @JsonProperty("equipment_no") private final String equipmentNo;
     /** 设备名称；外部字段equipment_name。 */
-    @JsonProperty("equipment_name") private final JsonNode equipmentName;
+    @JsonProperty("equipment_name") private final String equipmentName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 审查日期；外部字段review_date。 */
-    @JsonProperty("review_date") private final JsonNode reviewDate;
+    @JsonProperty("review_date") private final String reviewDate;
     /** 审查员工编号；外部字段review_employee_no。 */
-    @JsonProperty("review_employee_no") private final JsonNode reviewEmployeeNo;
+    @JsonProperty("review_employee_no") private final String reviewEmployeeNo;
     /** 审查员工姓名；外部字段review_employee_name。 */
-    @JsonProperty("review_employee_name") private final JsonNode reviewEmployeeName;
+    @JsonProperty("review_employee_name") private final String reviewEmployeeName;
     /** 审查意见；外部字段review_opinions。 */
-    @JsonProperty("review_opinions") private final JsonNode reviewOpinions;
+    @JsonProperty("review_opinions") private final String reviewOpinions;
     /** 审查通过；外部字段review_pass。 */
-    @JsonProperty("review_pass") private final JsonNode reviewPass;
+    @JsonProperty("review_pass") private final String reviewPass;
     /** 序号；外部字段seq。 */
-    @JsonProperty("seq") private final JsonNode seq;
+    @JsonProperty("seq") private final String seq;
     /** 自定义字段0；外部字段udf001。 */
-    @JsonProperty("udf001") private final JsonNode udf001;
+    @JsonProperty("udf001") private final String udf001;
     /** 自定义字段1；外部字段udf002。 */
-    @JsonProperty("udf002") private final JsonNode udf002;
+    @JsonProperty("udf002") private final String udf002;
     /** 自定义字段2；外部字段udf003。 */
-    @JsonProperty("udf003") private final JsonNode udf003;
+    @JsonProperty("udf003") private final String udf003;
     /** 自定义字段3；外部字段udf011。 */
-    @JsonProperty("udf011") private final JsonNode udf011;
+    @JsonProperty("udf011") private final String udf011;
     /** 自定义字段4；外部字段udf012。 */
-    @JsonProperty("udf012") private final JsonNode udf012;
+    @JsonProperty("udf012") private final String udf012;
     /** 自定义字段5；外部字段udf013。 */
-    @JsonProperty("udf013") private final JsonNode udf013;
+    @JsonProperty("udf013") private final String udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
-    @JsonProperty("udf041") private final JsonNode udf041;
+    @JsonProperty("udf041") private final String udf041;
     /** 变更项目明细；外部字段change_project_detail。 */
     @JsonProperty("change_project_detail") private final List<EqtChangeReadResponseDataEqtChangeDEqtChangeJob> changeProjectDetail;
     /** 设备变更零部件明细；外部字段equipment_change_part_detail。 */
@@ -63,28 +63,28 @@ public final class EqtChangeReadResponseDataEqtChangeD extends E10ObservedRecord
 
     private EqtChangeReadResponseDataEqtChangeD(JsonNode node) {
         super(node);
-        equipmentNo = value("equipment_no");
-        equipmentName = value("equipment_name");
-        remark = value("remark");
-        reviewDate = value("review_date");
-        reviewEmployeeNo = value("review_employee_no");
-        reviewEmployeeName = value("review_employee_name");
-        reviewOpinions = value("review_opinions");
-        reviewPass = value("review_pass");
-        seq = value("seq");
-        udf001 = value("udf001");
-        udf002 = value("udf002");
-        udf003 = value("udf003");
-        udf011 = value("udf011");
-        udf012 = value("udf012");
-        udf013 = value("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
-        udf041 = value("udf041");
+        equipmentNo = text("equipment_no");
+        equipmentName = text("equipment_name");
+        remark = text("remark");
+        reviewDate = text("review_date");
+        reviewEmployeeNo = text("review_employee_no");
+        reviewEmployeeName = text("review_employee_name");
+        reviewOpinions = text("review_opinions");
+        reviewPass = text("review_pass");
+        seq = text("seq");
+        udf001 = text("udf001");
+        udf002 = text("udf002");
+        udf003 = text("udf003");
+        udf011 = text("udf011");
+        udf012 = text("udf012");
+        udf013 = text("udf013");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
+        udf041 = text("udf041");
         changeProjectDetail = records("change_project_detail", EqtChangeReadResponseDataEqtChangeDEqtChangeJob::from);
         equipmentChangePartDetail = records("equipment_change_part_detail", EqtChangeReadResponseDataEqtChangeDEqtChangeParts::from);
         equipmentChangeSubEquipmentDetail = records("equipment_change_sub_equipment_detail", EqtChangeReadResponseDataEqtChangeDEqtChangeSubEqt::from);
@@ -95,70 +95,70 @@ public final class EqtChangeReadResponseDataEqtChangeD extends E10ObservedRecord
     public static EqtChangeReadResponseDataEqtChangeD from(JsonNode node) { return new EqtChangeReadResponseDataEqtChangeD(node); }
 
     /** 读取设备编号（equipment_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentNo() { return equipmentNo.deepCopy(); }
+    public String getEquipmentNo() { return equipmentNo; }
 
     /** 读取设备名称（equipment_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEquipmentName() { return equipmentName.deepCopy(); }
+    public String getEquipmentName() { return equipmentName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取审查日期（review_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewDate() { return reviewDate.deepCopy(); }
+    public String getReviewDate() { return reviewDate; }
 
     /** 读取审查员工编号（review_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewEmployeeNo() { return reviewEmployeeNo.deepCopy(); }
+    public String getReviewEmployeeNo() { return reviewEmployeeNo; }
 
     /** 读取审查员工姓名（review_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewEmployeeName() { return reviewEmployeeName.deepCopy(); }
+    public String getReviewEmployeeName() { return reviewEmployeeName; }
 
     /** 读取审查意见（review_opinions）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewOpinions() { return reviewOpinions.deepCopy(); }
+    public String getReviewOpinions() { return reviewOpinions; }
 
     /** 读取审查通过（review_pass）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReviewPass() { return reviewPass.deepCopy(); }
+    public String getReviewPass() { return reviewPass; }
 
     /** 读取序号（seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSeq() { return seq.deepCopy(); }
+    public String getSeq() { return seq; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf001() { return udf001.deepCopy(); }
+    public String getUdf001() { return udf001; }
 
     /** 读取自定义字段1（udf002）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf002() { return udf002.deepCopy(); }
+    public String getUdf002() { return udf002; }
 
     /** 读取自定义字段2（udf003）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf003() { return udf003.deepCopy(); }
+    public String getUdf003() { return udf003; }
 
     /** 读取自定义字段3（udf011）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf011() { return udf011.deepCopy(); }
+    public String getUdf011() { return udf011; }
 
     /** 读取自定义字段4（udf012）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf012() { return udf012.deepCopy(); }
+    public String getUdf012() { return udf012; }
 
     /** 读取自定义字段5（udf013）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf013() { return udf013.deepCopy(); }
+    public String getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf041() { return udf041.deepCopy(); }
+    public String getUdf041() { return udf041; }
 
     /** 读取变更项目明细（change_project_detail）；缺失/null和未知字段可由getSource区分。 */
     public List<EqtChangeReadResponseDataEqtChangeDEqtChangeJob> getChangeProjectDetail() { return changeProjectDetail; }

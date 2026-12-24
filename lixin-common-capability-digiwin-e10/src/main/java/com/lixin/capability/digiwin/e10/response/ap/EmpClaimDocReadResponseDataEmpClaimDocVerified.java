@@ -14,15 +14,15 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 借款单据；外部字段borrowing_doc_no。 */
-    @JsonProperty("borrowing_doc_no") private final JsonNode borrowingDocNo;
+    @JsonProperty("borrowing_doc_no") private final String borrowingDocNo;
     /** 付款单据；外部字段payment_doc_no。 */
-    @JsonProperty("payment_doc_no") private final JsonNode paymentDocNo;
+    @JsonProperty("payment_doc_no") private final String paymentDocNo;
     /** 员工账款对象.交易单据行序号；外部字段payment_seq。 */
     @JsonProperty("payment_seq") private final BigInteger paymentSeq;
     /** 货币.货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private final JsonNode currencyNo;
+    @JsonProperty("currency_no") private final String currencyNo;
     /** 货币.货币名称；外部字段currency_name。 */
-    @JsonProperty("currency_name") private final JsonNode currencyName;
+    @JsonProperty("currency_name") private final String currencyName;
     /** 历史汇率；外部字段history_exchange_rate。 */
     @JsonProperty("history_exchange_rate") private final BigDecimal historyExchangeRate;
     /** 余额(原币)；外部字段trans_curr_balance。 */
@@ -44,13 +44,13 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     /** 汇兑损失；外部字段exchange_loss_amount。 */
     @JsonProperty("exchange_loss_amount") private final BigDecimal exchangeLossAmount;
     /** 员工账款对象.其他收付项目.其他收付项目编号；外部字段other_payment_project_no。 */
-    @JsonProperty("other_payment_project_no") private final JsonNode otherPaymentProjectNo;
+    @JsonProperty("other_payment_project_no") private final String otherPaymentProjectNo;
     /** 员工账款对象.其他收付项目.其他收付项目名称；外部字段other_payment_project_name。 */
-    @JsonProperty("other_payment_project_name") private final JsonNode otherPaymentProjectName;
+    @JsonProperty("other_payment_project_name") private final String otherPaymentProjectName;
     /** 员工账款对象.项目.项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 员工账款对象.项目.项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
@@ -66,17 +66,17 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -85,11 +85,11 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     private EmpClaimDocReadResponseDataEmpClaimDocVerified(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        borrowingDocNo = value("borrowing_doc_no");
-        paymentDocNo = value("payment_doc_no");
+        borrowingDocNo = text("borrowing_doc_no");
+        paymentDocNo = text("payment_doc_no");
         paymentSeq = exchangeInteger("payment_seq");
-        currencyNo = value("currency_no");
-        currencyName = value("currency_name");
+        currencyNo = text("currency_no");
+        currencyName = text("currency_name");
         historyExchangeRate = exchangeDecimal("history_exchange_rate");
         transCurrBalance = exchangeDecimal("trans_curr_balance");
         localCurrBalance = exchangeDecimal("local_curr_balance");
@@ -100,10 +100,10 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
         transCurrVerificationAmount = exchangeDecimal("trans_curr_verification_amount");
         localCurrVerificationAmount = exchangeDecimal("local_curr_verification_amount");
         exchangeLossAmount = exchangeDecimal("exchange_loss_amount");
-        otherPaymentProjectNo = value("other_payment_project_no");
-        otherPaymentProjectName = value("other_payment_project_name");
-        projectNo = value("project_no");
-        projectName = value("project_name");
+        otherPaymentProjectNo = text("other_payment_project_no");
+        otherPaymentProjectName = text("other_payment_project_name");
+        projectNo = text("project_no");
+        projectName = text("project_name");
         remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -111,12 +111,12 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -129,19 +129,19 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     public BigInteger getSeq() { return seq; }
 
     /** 读取借款单据（borrowing_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBorrowingDocNo() { return borrowingDocNo.deepCopy(); }
+    public String getBorrowingDocNo() { return borrowingDocNo; }
 
     /** 读取付款单据（payment_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPaymentDocNo() { return paymentDocNo.deepCopy(); }
+    public String getPaymentDocNo() { return paymentDocNo; }
 
     /** 读取员工账款对象.交易单据行序号（payment_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getPaymentSeq() { return paymentSeq; }
 
     /** 读取货币.货币编号（currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyNo() { return currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
 
     /** 读取货币.货币名称（currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrencyName() { return currencyName.deepCopy(); }
+    public String getCurrencyName() { return currencyName; }
 
     /** 读取历史汇率（history_exchange_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getHistoryExchangeRate() { return historyExchangeRate; }
@@ -174,16 +174,16 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     public BigDecimal getExchangeLossAmount() { return exchangeLossAmount; }
 
     /** 读取员工账款对象.其他收付项目.其他收付项目编号（other_payment_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOtherPaymentProjectNo() { return otherPaymentProjectNo.deepCopy(); }
+    public String getOtherPaymentProjectNo() { return otherPaymentProjectNo; }
 
     /** 读取员工账款对象.其他收付项目.其他收付项目名称（other_payment_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOtherPaymentProjectName() { return otherPaymentProjectName.deepCopy(); }
+    public String getOtherPaymentProjectName() { return otherPaymentProjectName; }
 
     /** 读取员工账款对象.项目.项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取员工账款对象.项目.项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
     public String getRemark() { return remark; }
@@ -207,22 +207,22 @@ public final class EmpClaimDocReadResponseDataEmpClaimDocVerified extends E10Obs
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

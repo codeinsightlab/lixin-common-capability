@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class OperationAvailableResponseData extends E10ObservedRecord {
     /** 工艺编号；外部字段op_no。 */
-    @JsonProperty("op_no") private final JsonNode opNo;
+    @JsonProperty("op_no") private final String opNo;
 
     private OperationAvailableResponseData(JsonNode node) {
         super(node);
-        opNo = value("op_no");
+        opNo = text("op_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class OperationAvailableResponseData extends E10ObservedRecord {
     public static OperationAvailableResponseData from(JsonNode node) { return new OperationAvailableResponseData(node); }
 
     /** 读取工艺编号（op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOpNo() { return opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
 
 }

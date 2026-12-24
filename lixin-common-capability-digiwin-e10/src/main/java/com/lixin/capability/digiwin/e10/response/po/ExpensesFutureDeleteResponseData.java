@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ExpensesFutureDeleteResponseData extends E10ObservedRecord {
     /** 采购订单单号；外部字段purchase_no。 */
-    @JsonProperty("purchase_no") private final JsonNode purchaseNo;
+    @JsonProperty("purchase_no") private final String purchaseNo;
     /** 到货单单号；外部字段po_arrival_no。 */
-    @JsonProperty("po_arrival_no") private final JsonNode poArrivalNo;
+    @JsonProperty("po_arrival_no") private final String poArrivalNo;
 
     private ExpensesFutureDeleteResponseData(JsonNode node) {
         super(node);
-        purchaseNo = value("purchase_no");
-        poArrivalNo = value("po_arrival_no");
+        purchaseNo = text("purchase_no");
+        poArrivalNo = text("po_arrival_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class ExpensesFutureDeleteResponseData extends E10ObservedRecord {
     public static ExpensesFutureDeleteResponseData from(JsonNode node) { return new ExpensesFutureDeleteResponseData(node); }
 
     /** 读取采购订单单号（purchase_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseNo() { return purchaseNo.deepCopy(); }
+    public String getPurchaseNo() { return purchaseNo; }
 
     /** 读取到货单单号（po_arrival_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPoArrivalNo() { return poArrivalNo.deepCopy(); }
+    public String getPoArrivalNo() { return poArrivalNo; }
 
 }

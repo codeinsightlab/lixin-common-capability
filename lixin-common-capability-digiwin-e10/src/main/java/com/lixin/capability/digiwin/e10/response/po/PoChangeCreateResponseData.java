@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PoChangeCreateResponseData extends E10ObservedRecord {
     /** 采购订单单号；外部字段doc_no。 */
-    @JsonProperty("doc_no") private final JsonNode docNo;
+    @JsonProperty("doc_no") private final String docNo;
     /** 变更版本；外部字段change_version。 */
-    @JsonProperty("change_version") private final JsonNode changeVersion;
+    @JsonProperty("change_version") private final String changeVersion;
 
     private PoChangeCreateResponseData(JsonNode node) {
         super(node);
-        docNo = value("doc_no");
-        changeVersion = value("change_version");
+        docNo = text("doc_no");
+        changeVersion = text("change_version");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class PoChangeCreateResponseData extends E10ObservedRecord {
     public static PoChangeCreateResponseData from(JsonNode node) { return new PoChangeCreateResponseData(node); }
 
     /** 读取采购订单单号（doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocNo() { return docNo.deepCopy(); }
+    public String getDocNo() { return docNo; }
 
     /** 读取变更版本（change_version）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getChangeVersion() { return changeVersion.deepCopy(); }
+    public String getChangeVersion() { return changeVersion; }
 
 }

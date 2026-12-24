@@ -12,21 +12,21 @@ public final class SfDataCollectCreateResponseData extends E10ObservedRecord {
     /** 收集日期；外部字段collection_date。 */
     @JsonProperty("collection_date") private final String collectionDate;
     /** 工作中心编号；外部字段workstation_no。 */
-    @JsonProperty("workstation_no") private final JsonNode workstationNo;
+    @JsonProperty("workstation_no") private final String workstationNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
     /** 模板编号；外部字段template_no。 */
-    @JsonProperty("template_no") private final JsonNode templateNo;
+    @JsonProperty("template_no") private final String templateNo;
     /** 收集次数；外部字段collect_times。 */
-    @JsonProperty("collect_times") private final JsonNode collectTimes;
+    @JsonProperty("collect_times") private final String collectTimes;
 
     private SfDataCollectCreateResponseData(JsonNode node) {
         super(node);
         collectionDate = text("collection_date");
-        workstationNo = value("workstation_no");
-        omSiteId = value("om_site_id");
-        templateNo = value("template_no");
-        collectTimes = value("collect_times");
+        workstationNo = text("workstation_no");
+        omSiteId = text("om_site_id");
+        templateNo = text("template_no");
+        collectTimes = text("collect_times");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -37,15 +37,15 @@ public final class SfDataCollectCreateResponseData extends E10ObservedRecord {
     public String getCollectionDate() { return collectionDate; }
 
     /** 读取工作中心编号（workstation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkstationNo() { return workstationNo.deepCopy(); }
+    public String getWorkstationNo() { return workstationNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
     /** 读取模板编号（template_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTemplateNo() { return templateNo.deepCopy(); }
+    public String getTemplateNo() { return templateNo; }
 
     /** 读取收集次数（collect_times）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCollectTimes() { return collectTimes.deepCopy(); }
+    public String getCollectTimes() { return collectTimes; }
 
 }

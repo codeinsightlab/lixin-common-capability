@@ -10,11 +10,11 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class FeatureGroupAvailableResponseData extends E10ObservedRecord {
     /** 群组编号；外部字段feature_group_no。 */
-    @JsonProperty("feature_group_no") private final JsonNode featureGroupNo;
+    @JsonProperty("feature_group_no") private final String featureGroupNo;
 
     private FeatureGroupAvailableResponseData(JsonNode node) {
         super(node);
-        featureGroupNo = value("feature_group_no");
+        featureGroupNo = text("feature_group_no");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -22,6 +22,6 @@ public final class FeatureGroupAvailableResponseData extends E10ObservedRecord {
     public static FeatureGroupAvailableResponseData from(JsonNode node) { return new FeatureGroupAvailableResponseData(node); }
 
     /** 读取群组编号（feature_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureGroupNo() { return featureGroupNo.deepCopy(); }
+    public String getFeatureGroupNo() { return featureGroupNo; }
 
 }

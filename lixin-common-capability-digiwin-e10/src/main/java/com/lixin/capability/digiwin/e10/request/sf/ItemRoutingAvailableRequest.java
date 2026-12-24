@@ -2,39 +2,38 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_SF_ITEM_ROUTING Available_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_SF_ITEM_ROUTING Available_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingAvailableRequest {
-    /** 品号；外部字段ITEM_ID_ITEM_CODE。 */
-    @JsonProperty("ITEM_ID_ITEM_CODE") private JsonNode itemIdItemCode;
-    /** 读取品号（ITEM_ID_ITEM_CODE）；null表示未提供。 */
-    public JsonNode getItemIdItemCode() { return itemIdItemCode == null ? null : itemIdItemCode.deepCopy(); }
-    /** 设置品号（ITEM_ID_ITEM_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemIdItemCode(JsonNode value) { itemIdItemCode = value == null ? null : value.deepCopy(); }
+    /** 品号；外部字段item_no。 */
+    @JsonProperty("item_no") private String itemNo;
+    /** 读取品号（item_no）；null表示未提供。 */
+    public String getItemNo() { return itemNo; }
+    /** 设置品号（item_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setItemNo(String value) { itemNo = value; }
 
-    /** 工厂编号；外部字段Owner_Org_PLANT_PLANT_CODE。 */
-    @JsonProperty("Owner_Org_PLANT_PLANT_CODE") private JsonNode ownerOrgPlantPlantCode;
-    /** 读取工厂编号（Owner_Org_PLANT_PLANT_CODE）；null表示未提供。 */
-    public JsonNode getOwnerOrgPlantPlantCode() { return ownerOrgPlantPlantCode == null ? null : ownerOrgPlantPlantCode.deepCopy(); }
-    /** 设置工厂编号（Owner_Org_PLANT_PLANT_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setOwnerOrgPlantPlantCode(JsonNode value) { ownerOrgPlantPlantCode = value == null ? null : value.deepCopy(); }
+    /** 工厂编号；外部字段om_site_id。 */
+    @JsonProperty("om_site_id") private String omSiteId;
+    /** 读取工厂编号（om_site_id）；null表示未提供。 */
+    public String getOmSiteId() { return omSiteId; }
+    /** 设置工厂编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
+    public void setOmSiteId(String value) { omSiteId = value; }
 
-    /** 特征码；外部字段ITEM_FEATURE_ID_ITEM_FEATURE_CODE。 */
-    @JsonProperty("ITEM_FEATURE_ID_ITEM_FEATURE_CODE") private JsonNode itemFeatureIdItemFeatureCode;
-    /** 读取特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；null表示未提供。 */
-    public JsonNode getItemFeatureIdItemFeatureCode() { return itemFeatureIdItemFeatureCode == null ? null : itemFeatureIdItemFeatureCode.deepCopy(); }
-    /** 设置特征码（ITEM_FEATURE_ID_ITEM_FEATURE_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureIdItemFeatureCode(JsonNode value) { itemFeatureIdItemFeatureCode = value == null ? null : value.deepCopy(); }
+    /** 特征码；外部字段item_feature_no。 */
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
+    /** 读取特征码（item_feature_no）；null表示未提供。 */
+    public String getItemFeatureNo() { return itemFeatureNo; }
+    /** 设置特征码（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
-    /** 工艺路线编号；外部字段ROUTING_CODE。 */
-    @JsonProperty("ROUTING_CODE") private JsonNode routingCode;
-    /** 读取工艺路线编号（ROUTING_CODE）；null表示未提供。 */
-    public JsonNode getRoutingCode() { return routingCode == null ? null : routingCode.deepCopy(); }
-    /** 设置工艺路线编号（ROUTING_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setRoutingCode(JsonNode value) { routingCode = value == null ? null : value.deepCopy(); }
+    /** 工艺路线编号；外部字段product_process_no。 */
+    @JsonProperty("product_process_no") private String productProcessNo;
+    /** 读取工艺路线编号（product_process_no）；null表示未提供。 */
+    public String getProductProcessNo() { return productProcessNo; }
+    /** 设置工艺路线编号（product_process_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setProductProcessNo(String value) { productProcessNo = value; }
 
 }

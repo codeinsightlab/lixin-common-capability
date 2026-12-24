@@ -14,43 +14,43 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 序号；外部字段doc_no_seq。 */
     @JsonProperty("doc_no_seq") private final BigInteger docNoSeq;
     /** 商品类型；外部字段item_type。 */
-    @JsonProperty("item_type") private final JsonNode itemType;
+    @JsonProperty("item_type") private final String itemType;
     /** 工程码；外部字段engineering_code。 */
-    @JsonProperty("engineering_code") private final JsonNode engineeringCode;
+    @JsonProperty("engineering_code") private final String engineeringCode;
     /** 品号；外部字段item_no。 */
-    @JsonProperty("item_no") private final JsonNode itemNo;
+    @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_description。 */
-    @JsonProperty("item_description") private final JsonNode itemDescription;
+    @JsonProperty("item_description") private final String itemDescription;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码规格；外部字段feature_no_spec。 */
-    @JsonProperty("feature_no_spec") private final JsonNode featureNoSpec;
+    @JsonProperty("feature_no_spec") private final String featureNoSpec;
     /** 业务数量；外部字段business_qty。 */
     @JsonProperty("business_qty") private final BigDecimal businessQty;
     /** 业务单位编号；外部字段business_unit_no。 */
-    @JsonProperty("business_unit_no") private final JsonNode businessUnitNo;
+    @JsonProperty("business_unit_no") private final String businessUnitNo;
     /** 业务单位名称；外部字段business_unit_name。 */
-    @JsonProperty("business_unit_name") private final JsonNode businessUnitName;
+    @JsonProperty("business_unit_name") private final String businessUnitName;
     /** 计价数量；外部字段valuation_qty。 */
     @JsonProperty("valuation_qty") private final BigDecimal valuationQty;
     /** 计价单位编号；外部字段valuation_unit_no。 */
-    @JsonProperty("valuation_unit_no") private final JsonNode valuationUnitNo;
+    @JsonProperty("valuation_unit_no") private final String valuationUnitNo;
     /** 计价单位名称；外部字段valuation_unit_name。 */
-    @JsonProperty("valuation_unit_name") private final JsonNode valuationUnitName;
+    @JsonProperty("valuation_unit_name") private final String valuationUnitName;
     /** 库存单位数量；外部字段inventory_qty。 */
     @JsonProperty("inventory_qty") private final BigDecimal inventoryQty;
     /** 库存单位编号；外部字段inv_unit_no。 */
-    @JsonProperty("inv_unit_no") private final JsonNode invUnitNo;
+    @JsonProperty("inv_unit_no") private final String invUnitNo;
     /** 库存单位名称；外部字段inventory_unit_name。 */
-    @JsonProperty("inventory_unit_name") private final JsonNode inventoryUnitName;
+    @JsonProperty("inventory_unit_name") private final String inventoryUnitName;
     /** 第二数量；外部字段second_qty。 */
     @JsonProperty("second_qty") private final BigDecimal secondQty;
     /** 第二单位编号；外部字段second_unit_no。 */
-    @JsonProperty("second_unit_no") private final JsonNode secondUnitNo;
+    @JsonProperty("second_unit_no") private final String secondUnitNo;
     /** 第二单位名称；外部字段second_unit_name。 */
-    @JsonProperty("second_unit_name") private final JsonNode secondUnitName;
+    @JsonProperty("second_unit_name") private final String secondUnitName;
     /** 单价；外部字段price。 */
     @JsonProperty("price") private final BigDecimal price;
     /** 折扣率；外部字段discount_rate。 */
@@ -60,9 +60,9 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 折扣额；外部字段discount_amount。 */
     @JsonProperty("discount_amount") private final BigDecimal discountAmount;
     /** 税种编号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 税种名称；外部字段tax_name。 */
-    @JsonProperty("tax_name") private final JsonNode taxName;
+    @JsonProperty("tax_name") private final String taxName;
     /** 税率；外部字段tax_rate。 */
     @JsonProperty("tax_rate") private final BigDecimal taxRate;
     /** 金额；外部字段amount。 */
@@ -80,11 +80,11 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 不合格业务数量；外部字段unqualified_business_qty。 */
     @JsonProperty("unqualified_business_qty") private final BigDecimal unqualifiedBusinessQty;
     /** 检验状态；外部字段qc_status。 */
-    @JsonProperty("qc_status") private final JsonNode qcStatus;
+    @JsonProperty("qc_status") private final String qcStatus;
     /** 允收库存单位数量；外部字段accepted_inventory_unit_qty。 */
     @JsonProperty("accepted_inventory_unit_qty") private final BigDecimal acceptedInventoryUnitQty;
     /** 特采库存单位数量；外部字段accept_deviation_inventory_unit_qty。 */
-    @JsonProperty("accept_deviation_inventory_unit_qty") private final JsonNode acceptDeviationInventoryUnitQty;
+    @JsonProperty("accept_deviation_inventory_unit_qty") private final String acceptDeviationInventoryUnitQty;
     /** 允收业务数量；外部字段accepted_business_qty。 */
     @JsonProperty("accepted_business_qty") private final BigDecimal acceptedBusinessQty;
     /** 拒收业务数量；外部字段reject_business_qty。 */
@@ -98,17 +98,17 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 超期码；外部字段overdue_code。 */
     @JsonProperty("overdue_code") private final Boolean overdueCode;
     /** 入库仓库编号；外部字段stock_in_warehouse_no。 */
-    @JsonProperty("stock_in_warehouse_no") private final JsonNode stockInWarehouseNo;
+    @JsonProperty("stock_in_warehouse_no") private final String stockInWarehouseNo;
     /** 入库仓库名称；外部字段stock_in_warehouse_name。 */
-    @JsonProperty("stock_in_warehouse_name") private final JsonNode stockInWarehouseName;
+    @JsonProperty("stock_in_warehouse_name") private final String stockInWarehouseName;
     /** 库位编号；外部字段storage_spaces_no。 */
-    @JsonProperty("storage_spaces_no") private final JsonNode storageSpacesNo;
+    @JsonProperty("storage_spaces_no") private final String storageSpacesNo;
     /** 库位名称；外部字段storage_spaces_name。 */
-    @JsonProperty("storage_spaces_name") private final JsonNode storageSpacesName;
+    @JsonProperty("storage_spaces_name") private final String storageSpacesName;
     /** 批号；外部字段lot_no。 */
-    @JsonProperty("lot_no") private final JsonNode lotNo;
+    @JsonProperty("lot_no") private final String lotNo;
     /** 批号说明；外部字段lot_description。 */
-    @JsonProperty("lot_description") private final JsonNode lotDescription;
+    @JsonProperty("lot_description") private final String lotDescription;
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private final String effectiveDate;
     /** 有效截止日期；外部字段effective_deadline。 */
@@ -120,7 +120,7 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 已入库业务数量；外部字段stock_in_business_qty。 */
     @JsonProperty("stock_in_business_qty") private final BigDecimal stockInBusinessQty;
     /** 入库结束码；外部字段stock_in_close_code。 */
-    @JsonProperty("stock_in_close_code") private final JsonNode stockInCloseCode;
+    @JsonProperty("stock_in_close_code") private final String stockInCloseCode;
     /** 已检验业务数量；外部字段inspection_business_qty。 */
     @JsonProperty("inspection_business_qty") private final BigDecimal inspectionBusinessQty;
     /** 已报废业务数量；外部字段scrapped_business_qty。 */
@@ -128,51 +128,51 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 已判定业务数量；外部字段judge_business_qty。 */
     @JsonProperty("judge_business_qty") private final BigDecimal judgeBusinessQty;
     /** 认可文号；外部字段certificate_no。 */
-    @JsonProperty("certificate_no") private final JsonNode certificateNo;
+    @JsonProperty("certificate_no") private final String certificateNo;
     /** 品牌信息；外部字段brand_info。 */
-    @JsonProperty("brand_info") private final JsonNode brandInfo;
+    @JsonProperty("brand_info") private final String brandInfo;
     /** 暂不付款；外部字段freeze_payment。 */
     @JsonProperty("freeze_payment") private final Boolean freezePayment;
     /** 采购类型；外部字段purchase_type。 */
-    @JsonProperty("purchase_type") private final JsonNode purchaseType;
+    @JsonProperty("purchase_type") private final String purchaseType;
     /** 工艺编号；外部字段operation_no。 */
-    @JsonProperty("operation_no") private final JsonNode operationNo;
+    @JsonProperty("operation_no") private final String operationNo;
     /** 工艺名称；外部字段operation_name。 */
-    @JsonProperty("operation_name") private final JsonNode operationName;
+    @JsonProperty("operation_name") private final String operationName;
     /** 件数；外部字段qty。 */
     @JsonProperty("qty") private final BigInteger qty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 已结算计价数量；外部字段settlement_valuation_qty。 */
     @JsonProperty("settlement_valuation_qty") private final BigDecimal settlementValuationQty;
     /** 已结算原币未税金额；外部字段settlement_trans_curr_not_tax_amount。 */
     @JsonProperty("settlement_trans_curr_not_tax_amount") private final BigDecimal settlementTransCurrNotTaxAmount;
     /** 项目编号；外部字段project_no。 */
-    @JsonProperty("project_no") private final JsonNode projectNo;
+    @JsonProperty("project_no") private final String projectNo;
     /** 项目名称；外部字段project_name。 */
-    @JsonProperty("project_name") private final JsonNode projectName;
+    @JsonProperty("project_name") private final String projectName;
     /** 已结算原币税额；外部字段settlement_trans_curr_tax。 */
     @JsonProperty("settlement_trans_curr_tax") private final BigDecimal settlementTransCurrTax;
     /** 单身工序；外部字段sub_op_no。 */
-    @JsonProperty("sub_op_no") private final JsonNode subOpNo;
+    @JsonProperty("sub_op_no") private final String subOpNo;
     /** 检验破坏业务数量；外部字段inspection_damaged_business_qty。 */
     @JsonProperty("inspection_damaged_business_qty") private final BigDecimal inspectionDamagedBusinessQty;
     /** 源单来源类型；外部字段source_doc_type。 */
-    @JsonProperty("source_doc_type") private final JsonNode sourceDocType;
+    @JsonProperty("source_doc_type") private final String sourceDocType;
     /** 源单来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 源单序号；外部字段source_doc_seq。 */
     @JsonProperty("source_doc_seq") private final BigInteger sourceDocSeq;
     /** 源单次序号；外部字段source_doc_sub_seq。 */
     @JsonProperty("source_doc_sub_seq") private final BigInteger sourceDocSubSeq;
     /** 参考单据来源类型；外部字段reference_source_type_key。 */
-    @JsonProperty("reference_source_type_key") private final JsonNode referenceSourceTypeKey;
+    @JsonProperty("reference_source_type_key") private final String referenceSourceTypeKey;
     /** 参考单据来源单号；外部字段reference_source_no。 */
-    @JsonProperty("reference_source_no") private final JsonNode referenceSourceNo;
+    @JsonProperty("reference_source_no") private final String referenceSourceNo;
     /** 源订单号.RTK；外部字段source_order_type。 */
-    @JsonProperty("source_order_type") private final JsonNode sourceOrderType;
+    @JsonProperty("source_order_type") private final String sourceOrderType;
     /** 源订单单号；外部字段source_order_no。 */
-    @JsonProperty("source_order_no") private final JsonNode sourceOrderNo;
+    @JsonProperty("source_order_no") private final String sourceOrderNo;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -186,17 +186,17 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -205,31 +205,31 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     private PurchaseArrivalReadResponseDataPurchaseArrivalD(JsonNode node) {
         super(node);
         docNoSeq = exchangeInteger("doc_no_seq");
-        itemType = value("item_type");
-        engineeringCode = value("engineering_code");
-        itemNo = value("item_no");
-        itemDescription = value("item_description");
-        itemSpec = value("item_spec");
-        itemFeatureNo = value("item_feature_no");
-        featureNoSpec = value("feature_no_spec");
+        itemType = text("item_type");
+        engineeringCode = text("engineering_code");
+        itemNo = text("item_no");
+        itemDescription = text("item_description");
+        itemSpec = text("item_spec");
+        itemFeatureNo = text("item_feature_no");
+        featureNoSpec = text("feature_no_spec");
         businessQty = exchangeDecimal("business_qty");
-        businessUnitNo = value("business_unit_no");
-        businessUnitName = value("business_unit_name");
+        businessUnitNo = text("business_unit_no");
+        businessUnitName = text("business_unit_name");
         valuationQty = exchangeDecimal("valuation_qty");
-        valuationUnitNo = value("valuation_unit_no");
-        valuationUnitName = value("valuation_unit_name");
+        valuationUnitNo = text("valuation_unit_no");
+        valuationUnitName = text("valuation_unit_name");
         inventoryQty = exchangeDecimal("inventory_qty");
-        invUnitNo = value("inv_unit_no");
-        inventoryUnitName = value("inventory_unit_name");
+        invUnitNo = text("inv_unit_no");
+        inventoryUnitName = text("inventory_unit_name");
         secondQty = exchangeDecimal("second_qty");
-        secondUnitNo = value("second_unit_no");
-        secondUnitName = value("second_unit_name");
+        secondUnitNo = text("second_unit_no");
+        secondUnitName = text("second_unit_name");
         price = exchangeDecimal("price");
         discountRate = exchangeDecimal("discount_rate");
         afterDiscountPrice = exchangeDecimal("after_discount_price");
         discountAmount = exchangeDecimal("discount_amount");
-        taxNo = value("tax_no");
-        taxName = value("tax_name");
+        taxNo = text("tax_no");
+        taxName = text("tax_name");
         taxRate = exchangeDecimal("tax_rate");
         amount = exchangeDecimal("amount");
         transCurrNotTaxAmount = exchangeDecimal("trans_curr_not_tax_amount");
@@ -238,65 +238,65 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
         localCurrTax = exchangeDecimal("local_curr_tax");
         qualifiedBusinessQty = exchangeDecimal("qualified_business_qty");
         unqualifiedBusinessQty = exchangeDecimal("unqualified_business_qty");
-        qcStatus = value("qc_status");
+        qcStatus = text("qc_status");
         acceptedInventoryUnitQty = exchangeDecimal("accepted_inventory_unit_qty");
-        acceptDeviationInventoryUnitQty = value("accept_deviation_inventory_unit_qty");
+        acceptDeviationInventoryUnitQty = text("accept_deviation_inventory_unit_qty");
         acceptedBusinessQty = exchangeDecimal("accepted_business_qty");
         rejectBusinessQty = exchangeDecimal("reject_business_qty");
         scrapBusinessQty = exchangeDecimal("scrap_business_qty");
         acceptDeviationBusinessQty = exchangeDecimal("accept_deviation_business_qty");
         shouldSettlementValuationQty = exchangeDecimal("should_settlement_valuation_qty");
         overdueCode = exchangeBool("overdue_code");
-        stockInWarehouseNo = value("stock_in_warehouse_no");
-        stockInWarehouseName = value("stock_in_warehouse_name");
-        storageSpacesNo = value("storage_spaces_no");
-        storageSpacesName = value("storage_spaces_name");
-        lotNo = value("lot_no");
-        lotDescription = value("lot_description");
+        stockInWarehouseNo = text("stock_in_warehouse_no");
+        stockInWarehouseName = text("stock_in_warehouse_name");
+        storageSpacesNo = text("storage_spaces_no");
+        storageSpacesName = text("storage_spaces_name");
+        lotNo = text("lot_no");
+        lotDescription = text("lot_description");
         effectiveDate = text("effective_date");
         effectiveDeadline = text("effective_deadline");
         minusArrivalQty = exchangeBool("minus_arrival_qty");
         returnBusinessQty = exchangeDecimal("return_business_qty");
         stockInBusinessQty = exchangeDecimal("stock_in_business_qty");
-        stockInCloseCode = value("stock_in_close_code");
+        stockInCloseCode = text("stock_in_close_code");
         inspectionBusinessQty = exchangeDecimal("inspection_business_qty");
         scrappedBusinessQty = exchangeDecimal("scrapped_business_qty");
         judgeBusinessQty = exchangeDecimal("judge_business_qty");
-        certificateNo = value("certificate_no");
-        brandInfo = value("brand_info");
+        certificateNo = text("certificate_no");
+        brandInfo = text("brand_info");
         freezePayment = exchangeBool("freeze_payment");
-        purchaseType = value("purchase_type");
-        operationNo = value("operation_no");
-        operationName = value("operation_name");
+        purchaseType = text("purchase_type");
+        operationNo = text("operation_no");
+        operationName = text("operation_name");
         qty = exchangeInteger("qty");
-        remark = value("remark");
+        remark = text("remark");
         settlementValuationQty = exchangeDecimal("settlement_valuation_qty");
         settlementTransCurrNotTaxAmount = exchangeDecimal("settlement_trans_curr_not_tax_amount");
-        projectNo = value("project_no");
-        projectName = value("project_name");
+        projectNo = text("project_no");
+        projectName = text("project_name");
         settlementTransCurrTax = exchangeDecimal("settlement_trans_curr_tax");
-        subOpNo = value("sub_op_no");
+        subOpNo = text("sub_op_no");
         inspectionDamagedBusinessQty = exchangeDecimal("inspection_damaged_business_qty");
-        sourceDocType = value("source_doc_type");
-        sourceDocNo = value("source_doc_no");
+        sourceDocType = text("source_doc_type");
+        sourceDocNo = text("source_doc_no");
         sourceDocSeq = exchangeInteger("source_doc_seq");
         sourceDocSubSeq = exchangeInteger("source_doc_sub_seq");
-        referenceSourceTypeKey = value("reference_source_type_key");
-        referenceSourceNo = value("reference_source_no");
-        sourceOrderType = value("source_order_type");
-        sourceOrderNo = value("source_order_no");
+        referenceSourceTypeKey = text("reference_source_type_key");
+        referenceSourceNo = text("reference_source_no");
+        sourceOrderType = text("source_order_type");
+        sourceOrderNo = text("source_order_no");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -309,61 +309,61 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigInteger getDocNoSeq() { return docNoSeq; }
 
     /** 读取商品类型（item_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemType() { return itemType.deepCopy(); }
+    public String getItemType() { return itemType; }
 
     /** 读取工程码（engineering_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getEngineeringCode() { return engineeringCode.deepCopy(); }
+    public String getEngineeringCode() { return engineeringCode; }
 
     /** 读取品号（item_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNo() { return itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemDescription() { return itemDescription.deepCopy(); }
+    public String getItemDescription() { return itemDescription; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码规格（feature_no_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNoSpec() { return featureNoSpec.deepCopy(); }
+    public String getFeatureNoSpec() { return featureNoSpec; }
 
     /** 读取业务数量（business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getBusinessQty() { return businessQty; }
 
     /** 读取业务单位编号（business_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitNo() { return businessUnitNo.deepCopy(); }
+    public String getBusinessUnitNo() { return businessUnitNo; }
 
     /** 读取业务单位名称（business_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessUnitName() { return businessUnitName.deepCopy(); }
+    public String getBusinessUnitName() { return businessUnitName; }
 
     /** 读取计价数量（valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getValuationQty() { return valuationQty; }
 
     /** 读取计价单位编号（valuation_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitNo() { return valuationUnitNo.deepCopy(); }
+    public String getValuationUnitNo() { return valuationUnitNo; }
 
     /** 读取计价单位名称（valuation_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValuationUnitName() { return valuationUnitName.deepCopy(); }
+    public String getValuationUnitName() { return valuationUnitName; }
 
     /** 读取库存单位数量（inventory_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInventoryQty() { return inventoryQty; }
 
     /** 读取库存单位编号（inv_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvUnitNo() { return invUnitNo.deepCopy(); }
+    public String getInvUnitNo() { return invUnitNo; }
 
     /** 读取库存单位名称（inventory_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInventoryUnitName() { return inventoryUnitName.deepCopy(); }
+    public String getInventoryUnitName() { return inventoryUnitName; }
 
     /** 读取第二数量（second_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSecondQty() { return secondQty; }
 
     /** 读取第二单位编号（second_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitNo() { return secondUnitNo.deepCopy(); }
+    public String getSecondUnitNo() { return secondUnitNo; }
 
     /** 读取第二单位名称（second_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSecondUnitName() { return secondUnitName.deepCopy(); }
+    public String getSecondUnitName() { return secondUnitName; }
 
     /** 读取单价（price）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getPrice() { return price; }
@@ -378,10 +378,10 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigDecimal getDiscountAmount() { return discountAmount; }
 
     /** 读取税种编号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取税种名称（tax_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxName() { return taxName.deepCopy(); }
+    public String getTaxName() { return taxName; }
 
     /** 读取税率（tax_rate）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getTaxRate() { return taxRate; }
@@ -408,13 +408,13 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigDecimal getUnqualifiedBusinessQty() { return unqualifiedBusinessQty; }
 
     /** 读取检验状态（qc_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQcStatus() { return qcStatus.deepCopy(); }
+    public String getQcStatus() { return qcStatus; }
 
     /** 读取允收库存单位数量（accepted_inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAcceptedInventoryUnitQty() { return acceptedInventoryUnitQty; }
 
     /** 读取特采库存单位数量（accept_deviation_inventory_unit_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAcceptDeviationInventoryUnitQty() { return acceptDeviationInventoryUnitQty.deepCopy(); }
+    public String getAcceptDeviationInventoryUnitQty() { return acceptDeviationInventoryUnitQty; }
 
     /** 读取允收业务数量（accepted_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAcceptedBusinessQty() { return acceptedBusinessQty; }
@@ -435,22 +435,22 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public Boolean getOverdueCode() { return overdueCode; }
 
     /** 读取入库仓库编号（stock_in_warehouse_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInWarehouseNo() { return stockInWarehouseNo.deepCopy(); }
+    public String getStockInWarehouseNo() { return stockInWarehouseNo; }
 
     /** 读取入库仓库名称（stock_in_warehouse_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInWarehouseName() { return stockInWarehouseName.deepCopy(); }
+    public String getStockInWarehouseName() { return stockInWarehouseName; }
 
     /** 读取库位编号（storage_spaces_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesNo() { return storageSpacesNo.deepCopy(); }
+    public String getStorageSpacesNo() { return storageSpacesNo; }
 
     /** 读取库位名称（storage_spaces_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageSpacesName() { return storageSpacesName.deepCopy(); }
+    public String getStorageSpacesName() { return storageSpacesName; }
 
     /** 读取批号（lot_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotNo() { return lotNo.deepCopy(); }
+    public String getLotNo() { return lotNo; }
 
     /** 读取批号说明（lot_description）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLotDescription() { return lotDescription.deepCopy(); }
+    public String getLotDescription() { return lotDescription; }
 
     /** 读取生效日期（effective_date）；缺失/null和未知字段可由getSource区分。 */
     public String getEffectiveDate() { return effectiveDate; }
@@ -468,7 +468,7 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigDecimal getStockInBusinessQty() { return stockInBusinessQty; }
 
     /** 读取入库结束码（stock_in_close_code）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStockInCloseCode() { return stockInCloseCode.deepCopy(); }
+    public String getStockInCloseCode() { return stockInCloseCode; }
 
     /** 读取已检验业务数量（inspection_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInspectionBusinessQty() { return inspectionBusinessQty; }
@@ -480,28 +480,28 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigDecimal getJudgeBusinessQty() { return judgeBusinessQty; }
 
     /** 读取认可文号（certificate_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCertificateNo() { return certificateNo.deepCopy(); }
+    public String getCertificateNo() { return certificateNo; }
 
     /** 读取品牌信息（brand_info）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBrandInfo() { return brandInfo.deepCopy(); }
+    public String getBrandInfo() { return brandInfo; }
 
     /** 读取暂不付款（freeze_payment）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getFreezePayment() { return freezePayment; }
 
     /** 读取采购类型（purchase_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPurchaseType() { return purchaseType.deepCopy(); }
+    public String getPurchaseType() { return purchaseType; }
 
     /** 读取工艺编号（operation_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationNo() { return operationNo.deepCopy(); }
+    public String getOperationNo() { return operationNo; }
 
     /** 读取工艺名称（operation_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOperationName() { return operationName.deepCopy(); }
+    public String getOperationName() { return operationName; }
 
     /** 读取件数（qty）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getQty() { return qty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取已结算计价数量（settlement_valuation_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSettlementValuationQty() { return settlementValuationQty; }
@@ -510,25 +510,25 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigDecimal getSettlementTransCurrNotTaxAmount() { return settlementTransCurrNotTaxAmount; }
 
     /** 读取项目编号（project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectNo() { return projectNo.deepCopy(); }
+    public String getProjectNo() { return projectNo; }
 
     /** 读取项目名称（project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getProjectName() { return projectName.deepCopy(); }
+    public String getProjectName() { return projectName; }
 
     /** 读取已结算原币税额（settlement_trans_curr_tax）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getSettlementTransCurrTax() { return settlementTransCurrTax; }
 
     /** 读取单身工序（sub_op_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSubOpNo() { return subOpNo.deepCopy(); }
+    public String getSubOpNo() { return subOpNo; }
 
     /** 读取检验破坏业务数量（inspection_damaged_business_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getInspectionDamagedBusinessQty() { return inspectionDamagedBusinessQty; }
 
     /** 读取源单来源类型（source_doc_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocType() { return sourceDocType.deepCopy(); }
+    public String getSourceDocType() { return sourceDocType; }
 
     /** 读取源单来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取源单序号（source_doc_seq）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceDocSeq() { return sourceDocSeq; }
@@ -537,16 +537,16 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigInteger getSourceDocSubSeq() { return sourceDocSubSeq; }
 
     /** 读取参考单据来源类型（reference_source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceSourceTypeKey() { return referenceSourceTypeKey.deepCopy(); }
+    public String getReferenceSourceTypeKey() { return referenceSourceTypeKey; }
 
     /** 读取参考单据来源单号（reference_source_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getReferenceSourceNo() { return referenceSourceNo.deepCopy(); }
+    public String getReferenceSourceNo() { return referenceSourceNo; }
 
     /** 读取源订单号.RTK（source_order_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceOrderType() { return sourceOrderType.deepCopy(); }
+    public String getSourceOrderType() { return sourceOrderType; }
 
     /** 读取源订单单号（source_order_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceOrderNo() { return sourceOrderNo.deepCopy(); }
+    public String getSourceOrderNo() { return sourceOrderNo; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -567,22 +567,22 @@ public final class PurchaseArrivalReadResponseDataPurchaseArrivalD extends E10Ob
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

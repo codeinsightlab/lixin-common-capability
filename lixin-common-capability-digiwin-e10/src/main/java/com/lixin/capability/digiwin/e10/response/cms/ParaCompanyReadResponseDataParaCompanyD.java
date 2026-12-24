@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ParaCompanyReadResponseDataParaCompanyD extends E10ObservedRecord {
     /** 会计年度；外部字段account_year。 */
-    @JsonProperty("account_year") private final JsonNode accountYear;
+    @JsonProperty("account_year") private final String accountYear;
     /** 会计期间表编号；外部字段accperiod_dataset_no。 */
-    @JsonProperty("accperiod_dataset_no") private final JsonNode accperiodDatasetNo;
+    @JsonProperty("accperiod_dataset_no") private final String accperiodDatasetNo;
     /** 会计期间表名称；外部字段accperiod_dataset_name。 */
-    @JsonProperty("accperiod_dataset_name") private final JsonNode accperiodDatasetName;
+    @JsonProperty("accperiod_dataset_name") private final String accperiodDatasetName;
 
     private ParaCompanyReadResponseDataParaCompanyD(JsonNode node) {
         super(node);
-        accountYear = value("account_year");
-        accperiodDatasetNo = value("accperiod_dataset_no");
-        accperiodDatasetName = value("accperiod_dataset_name");
+        accountYear = text("account_year");
+        accperiodDatasetNo = text("accperiod_dataset_no");
+        accperiodDatasetName = text("accperiod_dataset_name");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class ParaCompanyReadResponseDataParaCompanyD extends E10ObservedRe
     public static ParaCompanyReadResponseDataParaCompanyD from(JsonNode node) { return new ParaCompanyReadResponseDataParaCompanyD(node); }
 
     /** 读取会计年度（account_year）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountYear() { return accountYear.deepCopy(); }
+    public String getAccountYear() { return accountYear; }
 
     /** 读取会计期间表编号（accperiod_dataset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccperiodDatasetNo() { return accperiodDatasetNo.deepCopy(); }
+    public String getAccperiodDatasetNo() { return accperiodDatasetNo; }
 
     /** 读取会计期间表名称（accperiod_dataset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccperiodDatasetName() { return accperiodDatasetName.deepCopy(); }
+    public String getAccperiodDatasetName() { return accperiodDatasetName; }
 
 }

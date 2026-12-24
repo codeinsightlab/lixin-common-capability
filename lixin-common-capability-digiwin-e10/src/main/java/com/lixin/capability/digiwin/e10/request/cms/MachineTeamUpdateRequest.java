@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 
 /** OAPI_CMS_MACHINE_TEAM Update_0001 request path=根；只收录已定义字段，字段白名单不是必填规则。 */
@@ -11,11 +10,11 @@ import java.math.BigDecimal;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MachineTeamUpdateRequest {
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 机器组产能；外部字段machine_team_capacity。 */
     @JsonProperty("machine_team_capacity") private BigDecimal machineTeamCapacity;
@@ -25,11 +24,11 @@ public final class MachineTeamUpdateRequest {
     public void setMachineTeamCapacity(BigDecimal value) { machineTeamCapacity = value; }
 
     /** 机器组名称；外部字段machine_team_name。 */
-    @JsonProperty("machine_team_name") private JsonNode machineTeamName;
+    @JsonProperty("machine_team_name") private String machineTeamName;
     /** 读取机器组名称（machine_team_name）；null表示未提供。 */
-    public JsonNode getMachineTeamName() { return machineTeamName == null ? null : machineTeamName.deepCopy(); }
+    public String getMachineTeamName() { return machineTeamName; }
     /** 设置机器组名称（machine_team_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setMachineTeamName(JsonNode value) { machineTeamName = value == null ? null : value.deepCopy(); }
+    public void setMachineTeamName(String value) { machineTeamName = value; }
 
     /** 机器组负荷率；外部字段machine_team_load_rate。 */
     @JsonProperty("machine_team_load_rate") private BigDecimal machineTeamLoadRate;
@@ -39,17 +38,17 @@ public final class MachineTeamUpdateRequest {
     public void setMachineTeamLoadRate(BigDecimal value) { machineTeamLoadRate = value; }
 
     /** 机器组编号；外部字段machine_team_no。 */
-    @JsonProperty("machine_team_no") private JsonNode machineTeamNo;
+    @JsonProperty("machine_team_no") private String machineTeamNo;
     /** 读取机器组编号（machine_team_no）；null表示未提供。 */
-    public JsonNode getMachineTeamNo() { return machineTeamNo == null ? null : machineTeamNo.deepCopy(); }
+    public String getMachineTeamNo() { return machineTeamNo; }
     /** 设置机器组编号（machine_team_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setMachineTeamNo(JsonNode value) { machineTeamNo = value == null ? null : value.deepCopy(); }
+    public void setMachineTeamNo(String value) { machineTeamNo = value; }
 
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private JsonNode omSiteId;
+    @JsonProperty("om_site_id") private String omSiteId;
     /** 读取营运据点编号（om_site_id）；null表示未提供。 */
-    public JsonNode getOmSiteId() { return omSiteId == null ? null : omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
     /** 设置营运据点编号（om_site_id）；不做未获证实的类型转换或默认值填充。 */
-    public void setOmSiteId(JsonNode value) { omSiteId = value == null ? null : value.deepCopy(); }
+    public void setOmSiteId(String value) { omSiteId = value; }
 
 }

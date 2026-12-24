@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,25 +12,25 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class ItemRoutingCreateRequest {
     /** 工艺路线名称；外部字段product_process_name。 */
-    @JsonProperty("product_process_name") private JsonNode productProcessName;
+    @JsonProperty("product_process_name") private String productProcessName;
     /** 读取工艺路线名称（product_process_name）；null表示未提供。 */
-    public JsonNode getProductProcessName() { return productProcessName == null ? null : productProcessName.deepCopy(); }
+    public String getProductProcessName() { return productProcessName; }
     /** 设置工艺路线名称（product_process_name）；不做未获证实的类型转换或默认值填充。 */
-    public void setProductProcessName(JsonNode value) { productProcessName = value == null ? null : value.deepCopy(); }
+    public void setProductProcessName(String value) { productProcessName = value; }
 
     /** 控制工序超入；外部字段control_op_over_stock_in。 */
-    @JsonProperty("control_op_over_stock_in") private JsonNode controlOpOverStockIn;
+    @JsonProperty("control_op_over_stock_in") private String controlOpOverStockIn;
     /** 读取控制工序超入（control_op_over_stock_in）；null表示未提供。 */
-    public JsonNode getControlOpOverStockIn() { return controlOpOverStockIn == null ? null : controlOpOverStockIn.deepCopy(); }
+    public String getControlOpOverStockIn() { return controlOpOverStockIn; }
     /** 设置控制工序超入（control_op_over_stock_in）；不做未获证实的类型转换或默认值填充。 */
-    public void setControlOpOverStockIn(JsonNode value) { controlOpOverStockIn = value == null ? null : value.deepCopy(); }
+    public void setControlOpOverStockIn(String value) { controlOpOverStockIn = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 产品工艺路线单身信息；外部字段product_process_detail。 */
     @JsonProperty("product_process_detail") private List<ItemRoutingCreateDetail> productProcessDetail;

@@ -13,249 +13,249 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AssetReadResponseData extends E10ObservedRecord {
     /** 来源类型关键；外部字段source_type_key。 */
-    @JsonProperty("source_type_key") private final JsonNode sourceTypeKey;
+    @JsonProperty("source_type_key") private final String sourceTypeKey;
     /** 营运公司编号；外部字段om_company_id。 */
-    @JsonProperty("om_company_id") private final JsonNode omCompanyId;
+    @JsonProperty("om_company_id") private final String omCompanyId;
     /** 公司名称；外部字段company_name。 */
-    @JsonProperty("company_name") private final JsonNode companyName;
+    @JsonProperty("company_name") private final String companyName;
     /** 资产编号；外部字段asset_no。 */
-    @JsonProperty("asset_no") private final JsonNode assetNo;
+    @JsonProperty("asset_no") private final String assetNo;
     /** 初始化标识；外部字段initialize_flag。 */
-    @JsonProperty("initialize_flag") private final JsonNode initializeFlag;
+    @JsonProperty("initialize_flag") private final String initializeFlag;
     /** 记账日期；外部字段bookkeeping_date。 */
     @JsonProperty("bookkeeping_date") private final String bookkeepingDate;
     /** 资产类别编号；外部字段asset_category_no。 */
-    @JsonProperty("asset_category_no") private final JsonNode assetCategoryNo;
+    @JsonProperty("asset_category_no") private final String assetCategoryNo;
     /** 资产类别名称；外部字段asset_category_name。 */
-    @JsonProperty("asset_category_name") private final JsonNode assetCategoryName;
+    @JsonProperty("asset_category_name") private final String assetCategoryName;
     /** 资产性质；外部字段asset_nature。 */
     @JsonProperty("asset_nature") private final BigInteger assetNature;
     /** 计量模式；外部字段countway。 */
     @JsonProperty("countway") private final BigInteger countway;
     /** 资产名称；外部字段asset_name。 */
-    @JsonProperty("asset_name") private final JsonNode assetName;
+    @JsonProperty("asset_name") private final String assetName;
     /** 资产规格；外部字段asset_spec。 */
-    @JsonProperty("asset_spec") private final JsonNode assetSpec;
+    @JsonProperty("asset_spec") private final String assetSpec;
     /** 单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
     /** 数量；外部字段quantity。 */
-    @JsonProperty("quantity") private final JsonNode quantity;
+    @JsonProperty("quantity") private final String quantity;
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 供应商名称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 制造商；外部字段manufacturer。 */
-    @JsonProperty("manufacturer") private final JsonNode manufacturer;
+    @JsonProperty("manufacturer") private final String manufacturer;
     /** 资产形态；外部字段asset_pattern。 */
-    @JsonProperty("asset_pattern") private final JsonNode assetPattern;
+    @JsonProperty("asset_pattern") private final String assetPattern;
     /** 主资产编号；外部字段main_asset_no。 */
-    @JsonProperty("main_asset_no") private final JsonNode mainAssetNo;
+    @JsonProperty("main_asset_no") private final String mainAssetNo;
     /** 主资产名称；外部字段main_asset_name。 */
-    @JsonProperty("main_asset_name") private final JsonNode mainAssetName;
+    @JsonProperty("main_asset_name") private final String mainAssetName;
     /** 责任组织类型；外部字段responsibility_org_type。 */
-    @JsonProperty("responsibility_org_type") private final JsonNode responsibilityOrgType;
+    @JsonProperty("responsibility_org_type") private final String responsibilityOrgType;
     /** 责任公司编号；外部字段responsibility_company_no。 */
-    @JsonProperty("responsibility_company_no") private final JsonNode responsibilityCompanyNo;
+    @JsonProperty("responsibility_company_no") private final String responsibilityCompanyNo;
     /** 责任公司名称；外部字段responsibility_company_name。 */
-    @JsonProperty("responsibility_company_name") private final JsonNode responsibilityCompanyName;
+    @JsonProperty("responsibility_company_name") private final String responsibilityCompanyName;
     /** 责任人员编号；外部字段responsibility_employee_no。 */
-    @JsonProperty("responsibility_employee_no") private final JsonNode responsibilityEmployeeNo;
+    @JsonProperty("responsibility_employee_no") private final String responsibilityEmployeeNo;
     /** 责任人员姓名；外部字段responsibility_employee_name。 */
-    @JsonProperty("responsibility_employee_name") private final JsonNode responsibilityEmployeeName;
+    @JsonProperty("responsibility_employee_name") private final String responsibilityEmployeeName;
     /** 责任部门编号；外部字段responsibility_department_no。 */
-    @JsonProperty("responsibility_department_no") private final JsonNode responsibilityDepartmentNo;
+    @JsonProperty("responsibility_department_no") private final String responsibilityDepartmentNo;
     /** 责任部门名称；外部字段responsibility_department_name。 */
-    @JsonProperty("responsibility_department_name") private final JsonNode responsibilityDepartmentName;
+    @JsonProperty("responsibility_department_name") private final String responsibilityDepartmentName;
     /** 费用归属分类编号；外部字段cost_attribution_classification_no。 */
-    @JsonProperty("cost_attribution_classification_no") private final JsonNode costAttributionClassificationNo;
+    @JsonProperty("cost_attribution_classification_no") private final String costAttributionClassificationNo;
     /** 费用归属分类名称；外部字段cost_attribution_classification_name。 */
-    @JsonProperty("cost_attribution_classification_name") private final JsonNode costAttributionClassificationName;
+    @JsonProperty("cost_attribution_classification_name") private final String costAttributionClassificationName;
     /** 存放地点；外部字段storage_location。 */
-    @JsonProperty("storage_location") private final JsonNode storageLocation;
+    @JsonProperty("storage_location") private final String storageLocation;
     /** 单据类型编号；外部字段doc_type_no。 */
-    @JsonProperty("doc_type_no") private final JsonNode docTypeNo;
+    @JsonProperty("doc_type_no") private final String docTypeNo;
     /** 单据类型名称；外部字段doc_type_name。 */
-    @JsonProperty("doc_type_name") private final JsonNode docTypeName;
+    @JsonProperty("doc_type_name") private final String docTypeName;
     /** 取得日期；外部字段get_date。 */
     @JsonProperty("get_date") private final String getDate;
     /** 货币编号；外部字段ccurrency_no。 */
-    @JsonProperty("ccurrency_no") private final JsonNode ccurrencyNo;
+    @JsonProperty("ccurrency_no") private final String ccurrencyNo;
     /** 汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private final JsonNode exchangeRate;
+    @JsonProperty("exchange_rate") private final String exchangeRate;
     /** 资产状态；外部字段asset_status。 */
     @JsonProperty("asset_status") private final BigInteger assetStatus;
     /** 处置/转换日期；外部字段handle_conversion_date。 */
     @JsonProperty("handle_conversion_date") private final String handleConversionDate;
     /** 抵押序号；外部字段mortgage_seq。 */
-    @JsonProperty("mortgage_seq") private final JsonNode mortgageSeq;
+    @JsonProperty("mortgage_seq") private final String mortgageSeq;
     /** 已抵押标识；外部字段mortgage_flag。 */
-    @JsonProperty("mortgage_flag") private final JsonNode mortgageFlag;
+    @JsonProperty("mortgage_flag") private final String mortgageFlag;
     /** 统计分类编号；外部字段statistics_classification_no。 */
-    @JsonProperty("statistics_classification_no") private final JsonNode statisticsClassificationNo;
+    @JsonProperty("statistics_classification_no") private final String statisticsClassificationNo;
     /** 统计分类名称；外部字段statistics_classification_name。 */
-    @JsonProperty("statistics_classification_name") private final JsonNode statisticsClassificationName;
+    @JsonProperty("statistics_classification_name") private final String statisticsClassificationName;
     /** 统计分类2；外部字段statistics_classification2。 */
-    @JsonProperty("statistics_classification2") private final JsonNode statisticsClassification2;
+    @JsonProperty("statistics_classification2") private final String statisticsClassification2;
     /** 取得成本；外部字段get_cost。 */
-    @JsonProperty("get_cost") private final JsonNode getCost;
+    @JsonProperty("get_cost") private final String getCost;
     /** 原币取得成本；外部字段trans_curr_get_cost。 */
-    @JsonProperty("trans_curr_get_cost") private final JsonNode transCurrGetCost;
+    @JsonProperty("trans_curr_get_cost") private final String transCurrGetCost;
     /** 改良成本；外部字段improve_cost。 */
-    @JsonProperty("improve_cost") private final JsonNode improveCost;
+    @JsonProperty("improve_cost") private final String improveCost;
     /** 重估差价；外部字段revaluation_spread。 */
-    @JsonProperty("revaluation_spread") private final JsonNode revaluationSpread;
+    @JsonProperty("revaluation_spread") private final String revaluationSpread;
     /** 公允价值变动；外部字段fair_value_change。 */
-    @JsonProperty("fair_value_change") private final JsonNode fairValueChange;
+    @JsonProperty("fair_value_change") private final String fairValueChange;
     /** 现行原值；外部字段current_original_value。 */
-    @JsonProperty("current_original_value") private final JsonNode currentOriginalValue;
+    @JsonProperty("current_original_value") private final String currentOriginalValue;
     /** 累计摊提；外部字段accumulative_amortization。 */
-    @JsonProperty("accumulative_amortization") private final JsonNode accumulativeAmortization;
+    @JsonProperty("accumulative_amortization") private final String accumulativeAmortization;
     /** 资产净值；外部字段net_asset。 */
-    @JsonProperty("net_asset") private final JsonNode netAsset;
+    @JsonProperty("net_asset") private final String netAsset;
     /** 减值准备；外部字段impairment_prepare。 */
-    @JsonProperty("impairment_prepare") private final JsonNode impairmentPrepare;
+    @JsonProperty("impairment_prepare") private final String impairmentPrepare;
     /** 账面价值；外部字段book_value。 */
-    @JsonProperty("book_value") private final JsonNode bookValue;
+    @JsonProperty("book_value") private final String bookValue;
     /** 净残值；外部字段net_residual_value。 */
-    @JsonProperty("net_residual_value") private final JsonNode netResidualValue;
+    @JsonProperty("net_residual_value") private final String netResidualValue;
     /** 基准净残值率；外部字段base_net_residual_value_rate。 */
-    @JsonProperty("base_net_residual_value_rate") private final JsonNode baseNetResidualValueRate;
+    @JsonProperty("base_net_residual_value_rate") private final String baseNetResidualValueRate;
     /** 重估价盈余；外部字段revaluation_surplus。 */
-    @JsonProperty("revaluation_surplus") private final JsonNode revaluationSurplus;
+    @JsonProperty("revaluation_surplus") private final String revaluationSurplus;
     /** 公允价值变动收益_转换；外部字段fair_value_change_profit_conversion。 */
-    @JsonProperty("fair_value_change_profit_conversion") private final JsonNode fairValueChangeProfitConversion;
+    @JsonProperty("fair_value_change_profit_conversion") private final String fairValueChangeProfitConversion;
     /** 累计公允价值变动收益；外部字段acculuative_fair_value_change_profit。 */
-    @JsonProperty("acculuative_fair_value_change_profit") private final JsonNode acculuativeFairValueChangeProfit;
+    @JsonProperty("acculuative_fair_value_change_profit") private final String acculuativeFairValueChangeProfit;
     /** 税务_取得成本原币；外部字段tax_trans_curr_get_cost。 */
-    @JsonProperty("tax_trans_curr_get_cost") private final JsonNode taxTransCurrGetCost;
+    @JsonProperty("tax_trans_curr_get_cost") private final String taxTransCurrGetCost;
     /** 税务_取得成本；外部字段tax_get_cost。 */
-    @JsonProperty("tax_get_cost") private final JsonNode taxGetCost;
+    @JsonProperty("tax_get_cost") private final String taxGetCost;
     /** 税务_改良成本；外部字段tax_improve_cost。 */
-    @JsonProperty("tax_improve_cost") private final JsonNode taxImproveCost;
+    @JsonProperty("tax_improve_cost") private final String taxImproveCost;
     /** 税务_重估差价；外部字段tax_revaluation_spread。 */
-    @JsonProperty("tax_revaluation_spread") private final JsonNode taxRevaluationSpread;
+    @JsonProperty("tax_revaluation_spread") private final String taxRevaluationSpread;
     /** 税务_现行原值；外部字段tax_current_original_value。 */
-    @JsonProperty("tax_current_original_value") private final JsonNode taxCurrentOriginalValue;
+    @JsonProperty("tax_current_original_value") private final String taxCurrentOriginalValue;
     /** 税务_累计摊提；外部字段tax_accumulative_amortization。 */
-    @JsonProperty("tax_accumulative_amortization") private final JsonNode taxAccumulativeAmortization;
+    @JsonProperty("tax_accumulative_amortization") private final String taxAccumulativeAmortization;
     /** 税务_资产净值；外部字段tax_net_asset。 */
-    @JsonProperty("tax_net_asset") private final JsonNode taxNetAsset;
+    @JsonProperty("tax_net_asset") private final String taxNetAsset;
     /** 税务_减值准备；外部字段tax_impairment_prepare。 */
-    @JsonProperty("tax_impairment_prepare") private final JsonNode taxImpairmentPrepare;
+    @JsonProperty("tax_impairment_prepare") private final String taxImpairmentPrepare;
     /** 税务_账面价值；外部字段tax_book_value。 */
-    @JsonProperty("tax_book_value") private final JsonNode taxBookValue;
+    @JsonProperty("tax_book_value") private final String taxBookValue;
     /** 税务_净残值；外部字段tax_net_residual_value。 */
-    @JsonProperty("tax_net_residual_value") private final JsonNode taxNetResidualValue;
+    @JsonProperty("tax_net_residual_value") private final String taxNetResidualValue;
     /** 税务_基准净残值率；外部字段tax_basic_net_residual_value_rate。 */
-    @JsonProperty("tax_basic_net_residual_value_rate") private final JsonNode taxBasicNetResidualValueRate;
+    @JsonProperty("tax_basic_net_residual_value_rate") private final String taxBasicNetResidualValueRate;
     /** 会计_摊提方法；外部字段accounting_amortization_method。 */
     @JsonProperty("accounting_amortization_method") private final BigInteger accountingAmortizationMethod;
     /** 会计_开始摊提日期；外部字段accounting_start_amortization_date。 */
     @JsonProperty("accounting_start_amortization_date") private final String accountingStartAmortizationDate;
     /** 会计_预计摊提期数；外部字段accounting_plan_amortization_period_qty。 */
-    @JsonProperty("accounting_plan_amortization_period_qty") private final JsonNode accountingPlanAmortizationPeriodQty;
+    @JsonProperty("accounting_plan_amortization_period_qty") private final String accountingPlanAmortizationPeriodQty;
     /** 会计_已摊提期数；外部字段accounting_amortization_period_qty。 */
-    @JsonProperty("accounting_amortization_period_qty") private final JsonNode accountingAmortizationPeriodQty;
+    @JsonProperty("accounting_amortization_period_qty") private final String accountingAmortizationPeriodQty;
     /** 会计_待摊提期数；外部字段accounting_not_amortization_period_qty。 */
-    @JsonProperty("accounting_not_amortization_period_qty") private final JsonNode accountingNotAmortizationPeriodQty;
+    @JsonProperty("accounting_not_amortization_period_qty") private final String accountingNotAmortizationPeriodQty;
     /** 会计_预计总工作量；外部字段accounting_plan_total_workload_qty。 */
-    @JsonProperty("accounting_plan_total_workload_qty") private final JsonNode accountingPlanTotalWorkloadQty;
+    @JsonProperty("accounting_plan_total_workload_qty") private final String accountingPlanTotalWorkloadQty;
     /** 会计_已使用的工作量；外部字段accounting_used_workload_qty。 */
-    @JsonProperty("accounting_used_workload_qty") private final JsonNode accountingUsedWorkloadQty;
+    @JsonProperty("accounting_used_workload_qty") private final String accountingUsedWorkloadQty;
     /** 会计_摊提分配项目编号；外部字段accounting_amortization_distribute_project_no。 */
-    @JsonProperty("accounting_amortization_distribute_project_no") private final JsonNode accountingAmortizationDistributeProjectNo;
+    @JsonProperty("accounting_amortization_distribute_project_no") private final String accountingAmortizationDistributeProjectNo;
     /** 会计_摊提分配项目名称；外部字段accounting_amortization_distribute_project_name。 */
-    @JsonProperty("accounting_amortization_distribute_project_name") private final JsonNode accountingAmortizationDistributeProjectName;
+    @JsonProperty("accounting_amortization_distribute_project_name") private final String accountingAmortizationDistributeProjectName;
     /** 会计_延续摊提；外部字段accounting_continue_amortization。 */
-    @JsonProperty("accounting_continue_amortization") private final JsonNode accountingContinueAmortization;
+    @JsonProperty("accounting_continue_amortization") private final String accountingContinueAmortization;
     /** 会计_延续摊提_预计摊提期数；外部字段accounting_continue_amortization_plan_amortization_period_qty。 */
-    @JsonProperty("accounting_continue_amortization_plan_amortization_period_qty") private final JsonNode accountingContinueAmortizationPlanAmortizationPeriodQty;
+    @JsonProperty("accounting_continue_amortization_plan_amortization_period_qty") private final String accountingContinueAmortizationPlanAmortizationPeriodQty;
     /** 会计_延续摊提_已摊提期数；外部字段accounting_continue_amortization_amortization_period_qty。 */
-    @JsonProperty("accounting_continue_amortization_amortization_period_qty") private final JsonNode accountingContinueAmortizationAmortizationPeriodQty;
+    @JsonProperty("accounting_continue_amortization_amortization_period_qty") private final String accountingContinueAmortizationAmortizationPeriodQty;
     /** 会计_延续摊提_待摊提期数；外部字段accounting_continue_amortization_not_amortization_period_qty。 */
-    @JsonProperty("accounting_continue_amortization_not_amortization_period_qty") private final JsonNode accountingContinueAmortizationNotAmortizationPeriodQty;
+    @JsonProperty("accounting_continue_amortization_not_amortization_period_qty") private final String accountingContinueAmortizationNotAmortizationPeriodQty;
     /** 会计_延续摊提_净残值；外部字段accounting_continue_amortization_net_residual_value。 */
-    @JsonProperty("accounting_continue_amortization_net_residual_value") private final JsonNode accountingContinueAmortizationNetResidualValue;
+    @JsonProperty("accounting_continue_amortization_net_residual_value") private final String accountingContinueAmortizationNetResidualValue;
     /** 会计_摊提状态；外部字段accounting_amortization_status。 */
     @JsonProperty("accounting_amortization_status") private final BigInteger accountingAmortizationStatus;
     /** 会计_最近摊提日期；外部字段accounting_latest_amortization_date。 */
-    @JsonProperty("accounting_latest_amortization_date") private final JsonNode accountingLatestAmortizationDate;
+    @JsonProperty("accounting_latest_amortization_date") private final String accountingLatestAmortizationDate;
     /** 会计_资产宏观摊提控制标识；外部字段accounting_asset_macro_amortization_control_flag。 */
-    @JsonProperty("accounting_asset_macro_amortization_control_flag") private final JsonNode accountingAssetMacroAmortizationControlFlag;
+    @JsonProperty("accounting_asset_macro_amortization_control_flag") private final String accountingAssetMacroAmortizationControlFlag;
     /** 会计_资产到期标识；外部字段accounting_asset_due_date_flag。 */
-    @JsonProperty("accounting_asset_due_date_flag") private final JsonNode accountingAssetDueDateFlag;
+    @JsonProperty("accounting_asset_due_date_flag") private final String accountingAssetDueDateFlag;
     /** 摊提分配标识；外部字段amortization_distribute_flag。 */
-    @JsonProperty("amortization_distribute_flag") private final JsonNode amortizationDistributeFlag;
+    @JsonProperty("amortization_distribute_flag") private final String amortizationDistributeFlag;
     /** 税务_摊提方法；外部字段tax_amortization_method。 */
-    @JsonProperty("tax_amortization_method") private final JsonNode taxAmortizationMethod;
+    @JsonProperty("tax_amortization_method") private final String taxAmortizationMethod;
     /** 税务_开始摊提日期；外部字段tax_start_amortization_date。 */
-    @JsonProperty("tax_start_amortization_date") private final JsonNode taxStartAmortizationDate;
+    @JsonProperty("tax_start_amortization_date") private final String taxStartAmortizationDate;
     /** 税务_预计摊提期数；外部字段tax_plan_amortization_period_qty。 */
-    @JsonProperty("tax_plan_amortization_period_qty") private final JsonNode taxPlanAmortizationPeriodQty;
+    @JsonProperty("tax_plan_amortization_period_qty") private final String taxPlanAmortizationPeriodQty;
     /** 税务_已摊提期数；外部字段tax_amortization_period_qty。 */
-    @JsonProperty("tax_amortization_period_qty") private final JsonNode taxAmortizationPeriodQty;
+    @JsonProperty("tax_amortization_period_qty") private final String taxAmortizationPeriodQty;
     /** 税务_待摊提期数；外部字段tax_not_amortization_period_qty。 */
-    @JsonProperty("tax_not_amortization_period_qty") private final JsonNode taxNotAmortizationPeriodQty;
+    @JsonProperty("tax_not_amortization_period_qty") private final String taxNotAmortizationPeriodQty;
     /** 税务_延续摊提标识；外部字段tax_continue_amortization。 */
-    @JsonProperty("tax_continue_amortization") private final JsonNode taxContinueAmortization;
+    @JsonProperty("tax_continue_amortization") private final String taxContinueAmortization;
     /** 税务_延续摊提_预计摊提期数；外部字段tax_continue_amortization_plan_amortization_period_qty。 */
-    @JsonProperty("tax_continue_amortization_plan_amortization_period_qty") private final JsonNode taxContinueAmortizationPlanAmortizationPeriodQty;
+    @JsonProperty("tax_continue_amortization_plan_amortization_period_qty") private final String taxContinueAmortizationPlanAmortizationPeriodQty;
     /** 税务_延续摊提_已摊提期数；外部字段tax_continue_amortization_amortization_period_qty。 */
-    @JsonProperty("tax_continue_amortization_amortization_period_qty") private final JsonNode taxContinueAmortizationAmortizationPeriodQty;
+    @JsonProperty("tax_continue_amortization_amortization_period_qty") private final String taxContinueAmortizationAmortizationPeriodQty;
     /** 税务_延续摊提_待摊提期数；外部字段tax_continue_amortization_not_amortization_period_qty。 */
-    @JsonProperty("tax_continue_amortization_not_amortization_period_qty") private final JsonNode taxContinueAmortizationNotAmortizationPeriodQty;
+    @JsonProperty("tax_continue_amortization_not_amortization_period_qty") private final String taxContinueAmortizationNotAmortizationPeriodQty;
     /** 税务_延续摊提_净残值；外部字段tax_continue_amortization_net_residual_value。 */
-    @JsonProperty("tax_continue_amortization_net_residual_value") private final JsonNode taxContinueAmortizationNetResidualValue;
+    @JsonProperty("tax_continue_amortization_net_residual_value") private final String taxContinueAmortizationNetResidualValue;
     /** 税务_摊提状态；外部字段tax_amortization_status。 */
-    @JsonProperty("tax_amortization_status") private final JsonNode taxAmortizationStatus;
+    @JsonProperty("tax_amortization_status") private final String taxAmortizationStatus;
     /** 税务_最近摊提日期；外部字段tax_latest_amortization_date。 */
-    @JsonProperty("tax_latest_amortization_date") private final JsonNode taxLatestAmortizationDate;
+    @JsonProperty("tax_latest_amortization_date") private final String taxLatestAmortizationDate;
     /** 税务_资产宏观摊提控制标识；外部字段tax_asset_macro_amortization_control_flag。 */
-    @JsonProperty("tax_asset_macro_amortization_control_flag") private final JsonNode taxAssetMacroAmortizationControlFlag;
+    @JsonProperty("tax_asset_macro_amortization_control_flag") private final String taxAssetMacroAmortizationControlFlag;
     /** 税务_资产到期标识；外部字段tax_asset_due_date_flag。 */
-    @JsonProperty("tax_asset_due_date_flag") private final JsonNode taxAssetDueDateFlag;
+    @JsonProperty("tax_asset_due_date_flag") private final String taxAssetDueDateFlag;
     /** 投资抵减状态；外部字段investment_allowances_status。 */
-    @JsonProperty("investment_allowances_status") private final JsonNode investmentAllowancesStatus;
+    @JsonProperty("investment_allowances_status") private final String investmentAllowancesStatus;
     /** 投资抵减率；外部字段investment_allowances_rate。 */
-    @JsonProperty("investment_allowances_rate") private final JsonNode investmentAllowancesRate;
+    @JsonProperty("investment_allowances_rate") private final String investmentAllowancesRate;
     /** 主管机关核准日期；外部字段administration_approve_date。 */
-    @JsonProperty("administration_approve_date") private final JsonNode administrationApproveDate;
+    @JsonProperty("administration_approve_date") private final String administrationApproveDate;
     /** 主管机关核准文号；外部字段administration_approval_number。 */
-    @JsonProperty("administration_approval_number") private final JsonNode administrationApprovalNumber;
+    @JsonProperty("administration_approval_number") private final String administrationApprovalNumber;
     /** 国税局核准日期；外部字段national_tax_administration_approve_date。 */
-    @JsonProperty("national_tax_administration_approve_date") private final JsonNode nationalTaxAdministrationApproveDate;
+    @JsonProperty("national_tax_administration_approve_date") private final String nationalTaxAdministrationApproveDate;
     /** 国税局核准文号；外部字段national_tax_administration_approval_number。 */
-    @JsonProperty("national_tax_administration_approval_number") private final JsonNode nationalTaxAdministrationApprovalNumber;
+    @JsonProperty("national_tax_administration_approval_number") private final String nationalTaxAdministrationApprovalNumber;
     /** 投资抵减备注；外部字段investment_allowances_remark。 */
-    @JsonProperty("investment_allowances_remark") private final JsonNode investmentAllowancesRemark;
+    @JsonProperty("investment_allowances_remark") private final String investmentAllowancesRemark;
     /** 已外送；外部字段outside_delivery。 */
-    @JsonProperty("outside_delivery") private final JsonNode outsideDelivery;
+    @JsonProperty("outside_delivery") private final String outsideDelivery;
     /** 外送日期；外部字段outside_delivery_date。 */
-    @JsonProperty("outside_delivery_date") private final JsonNode outsideDeliveryDate;
+    @JsonProperty("outside_delivery_date") private final String outsideDeliveryDate;
     /** 预计收回日期；外部字段plan_recover_date。 */
-    @JsonProperty("plan_recover_date") private final JsonNode planRecoverDate;
+    @JsonProperty("plan_recover_date") private final String planRecoverDate;
     /** 实际收回日期；外部字段actual_recover_date。 */
-    @JsonProperty("actual_recover_date") private final JsonNode actualRecoverDate;
+    @JsonProperty("actual_recover_date") private final String actualRecoverDate;
     /** 外送地点；外部字段outsite_delivery_location。 */
-    @JsonProperty("outsite_delivery_location") private final JsonNode outsiteDeliveryLocation;
+    @JsonProperty("outsite_delivery_location") private final String outsiteDeliveryLocation;
     /** 外送责任人员编号；外部字段outside_delivery_responsibility_employee_no。 */
-    @JsonProperty("outside_delivery_responsibility_employee_no") private final JsonNode outsideDeliveryResponsibilityEmployeeNo;
+    @JsonProperty("outside_delivery_responsibility_employee_no") private final String outsideDeliveryResponsibilityEmployeeNo;
     /** 责任人员名称；外部字段outside_delivery_responsibility_employee_name。 */
-    @JsonProperty("outside_delivery_responsibility_employee_name") private final JsonNode outsideDeliveryResponsibilityEmployeeName;
+    @JsonProperty("outside_delivery_responsibility_employee_name") private final String outsideDeliveryResponsibilityEmployeeName;
     /** 外送责任部门编号；外部字段outside_delivery_responsible_department_no。 */
-    @JsonProperty("outside_delivery_responsible_department_no") private final JsonNode outsideDeliveryResponsibleDepartmentNo;
+    @JsonProperty("outside_delivery_responsible_department_no") private final String outsideDeliveryResponsibleDepartmentNo;
     /** 外送责任部门名称；外部字段outside_delivery_responsible_department_name。 */
-    @JsonProperty("outside_delivery_responsible_department_name") private final JsonNode outsideDeliveryResponsibleDepartmentName;
+    @JsonProperty("outside_delivery_responsible_department_name") private final String outsideDeliveryResponsibleDepartmentName;
     /** 不需收回；外部字段no_need_recover。 */
-    @JsonProperty("no_need_recover") private final JsonNode noNeedRecover;
+    @JsonProperty("no_need_recover") private final String noNeedRecover;
     /** 不需收回备注；外部字段no_need_recover_remark。 */
-    @JsonProperty("no_need_recover_remark") private final JsonNode noNeedRecoverRemark;
+    @JsonProperty("no_need_recover_remark") private final String noNeedRecoverRemark;
     /** 最近转移日期；外部字段latest_transfer_date。 */
-    @JsonProperty("latest_transfer_date") private final JsonNode latestTransferDate;
+    @JsonProperty("latest_transfer_date") private final String latestTransferDate;
     /** 来源单号；外部字段source_doc_no。 */
-    @JsonProperty("source_doc_no") private final JsonNode sourceDocNo;
+    @JsonProperty("source_doc_no") private final String sourceDocNo;
     /** 来源类型；外部字段source_type。 */
     @JsonProperty("source_type") private final BigInteger sourceType;
     /** 来源序号；外部字段source_seq。 */
@@ -263,35 +263,35 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     /** 源单日期；外部字段source_date。 */
     @JsonProperty("source_date") private final String sourceDate;
     /** 已生成管理账簿分录；外部字段is_generate_manage_ledger_entry。 */
-    @JsonProperty("is_generate_manage_ledger_entry") private final JsonNode isGenerateManageLedgerEntry;
+    @JsonProperty("is_generate_manage_ledger_entry") private final String isGenerateManageLedgerEntry;
     /** 已生成运营账簿分录；外部字段is_generate_org_ledger_entry。 */
-    @JsonProperty("is_generate_org_ledger_entry") private final JsonNode isGenerateOrgLedgerEntry;
+    @JsonProperty("is_generate_org_ledger_entry") private final String isGenerateOrgLedgerEntry;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 自定义字段0；外部字段udf001。 */
@@ -307,17 +307,17 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -329,146 +329,146 @@ public final class AssetReadResponseData extends E10ObservedRecord {
 
     private AssetReadResponseData(JsonNode node) {
         super(node);
-        sourceTypeKey = value("source_type_key");
-        omCompanyId = value("om_company_id");
-        companyName = value("company_name");
-        assetNo = value("asset_no");
-        initializeFlag = value("initialize_flag");
+        sourceTypeKey = text("source_type_key");
+        omCompanyId = text("om_company_id");
+        companyName = text("company_name");
+        assetNo = text("asset_no");
+        initializeFlag = text("initialize_flag");
         bookkeepingDate = text("bookkeeping_date");
-        assetCategoryNo = value("asset_category_no");
-        assetCategoryName = value("asset_category_name");
+        assetCategoryNo = text("asset_category_no");
+        assetCategoryName = text("asset_category_name");
         assetNature = exchangeInteger("asset_nature");
         countway = exchangeInteger("countway");
-        assetName = value("asset_name");
-        assetSpec = value("asset_spec");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
-        quantity = value("quantity");
-        supplierNo = value("supplier_no");
-        supplierName = value("supplier_name");
-        manufacturer = value("manufacturer");
-        assetPattern = value("asset_pattern");
-        mainAssetNo = value("main_asset_no");
-        mainAssetName = value("main_asset_name");
-        responsibilityOrgType = value("responsibility_org_type");
-        responsibilityCompanyNo = value("responsibility_company_no");
-        responsibilityCompanyName = value("responsibility_company_name");
-        responsibilityEmployeeNo = value("responsibility_employee_no");
-        responsibilityEmployeeName = value("responsibility_employee_name");
-        responsibilityDepartmentNo = value("responsibility_department_no");
-        responsibilityDepartmentName = value("responsibility_department_name");
-        costAttributionClassificationNo = value("cost_attribution_classification_no");
-        costAttributionClassificationName = value("cost_attribution_classification_name");
-        storageLocation = value("storage_location");
-        docTypeNo = value("doc_type_no");
-        docTypeName = value("doc_type_name");
+        assetName = text("asset_name");
+        assetSpec = text("asset_spec");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
+        quantity = text("quantity");
+        supplierNo = text("supplier_no");
+        supplierName = text("supplier_name");
+        manufacturer = text("manufacturer");
+        assetPattern = text("asset_pattern");
+        mainAssetNo = text("main_asset_no");
+        mainAssetName = text("main_asset_name");
+        responsibilityOrgType = text("responsibility_org_type");
+        responsibilityCompanyNo = text("responsibility_company_no");
+        responsibilityCompanyName = text("responsibility_company_name");
+        responsibilityEmployeeNo = text("responsibility_employee_no");
+        responsibilityEmployeeName = text("responsibility_employee_name");
+        responsibilityDepartmentNo = text("responsibility_department_no");
+        responsibilityDepartmentName = text("responsibility_department_name");
+        costAttributionClassificationNo = text("cost_attribution_classification_no");
+        costAttributionClassificationName = text("cost_attribution_classification_name");
+        storageLocation = text("storage_location");
+        docTypeNo = text("doc_type_no");
+        docTypeName = text("doc_type_name");
         getDate = text("get_date");
-        ccurrencyNo = value("ccurrency_no");
-        exchangeRate = value("exchange_rate");
+        ccurrencyNo = text("ccurrency_no");
+        exchangeRate = text("exchange_rate");
         assetStatus = exchangeInteger("asset_status");
         handleConversionDate = text("handle_conversion_date");
-        mortgageSeq = value("mortgage_seq");
-        mortgageFlag = value("mortgage_flag");
-        statisticsClassificationNo = value("statistics_classification_no");
-        statisticsClassificationName = value("statistics_classification_name");
-        statisticsClassification2 = value("statistics_classification2");
-        getCost = value("get_cost");
-        transCurrGetCost = value("trans_curr_get_cost");
-        improveCost = value("improve_cost");
-        revaluationSpread = value("revaluation_spread");
-        fairValueChange = value("fair_value_change");
-        currentOriginalValue = value("current_original_value");
-        accumulativeAmortization = value("accumulative_amortization");
-        netAsset = value("net_asset");
-        impairmentPrepare = value("impairment_prepare");
-        bookValue = value("book_value");
-        netResidualValue = value("net_residual_value");
-        baseNetResidualValueRate = value("base_net_residual_value_rate");
-        revaluationSurplus = value("revaluation_surplus");
-        fairValueChangeProfitConversion = value("fair_value_change_profit_conversion");
-        acculuativeFairValueChangeProfit = value("acculuative_fair_value_change_profit");
-        taxTransCurrGetCost = value("tax_trans_curr_get_cost");
-        taxGetCost = value("tax_get_cost");
-        taxImproveCost = value("tax_improve_cost");
-        taxRevaluationSpread = value("tax_revaluation_spread");
-        taxCurrentOriginalValue = value("tax_current_original_value");
-        taxAccumulativeAmortization = value("tax_accumulative_amortization");
-        taxNetAsset = value("tax_net_asset");
-        taxImpairmentPrepare = value("tax_impairment_prepare");
-        taxBookValue = value("tax_book_value");
-        taxNetResidualValue = value("tax_net_residual_value");
-        taxBasicNetResidualValueRate = value("tax_basic_net_residual_value_rate");
+        mortgageSeq = text("mortgage_seq");
+        mortgageFlag = text("mortgage_flag");
+        statisticsClassificationNo = text("statistics_classification_no");
+        statisticsClassificationName = text("statistics_classification_name");
+        statisticsClassification2 = text("statistics_classification2");
+        getCost = text("get_cost");
+        transCurrGetCost = text("trans_curr_get_cost");
+        improveCost = text("improve_cost");
+        revaluationSpread = text("revaluation_spread");
+        fairValueChange = text("fair_value_change");
+        currentOriginalValue = text("current_original_value");
+        accumulativeAmortization = text("accumulative_amortization");
+        netAsset = text("net_asset");
+        impairmentPrepare = text("impairment_prepare");
+        bookValue = text("book_value");
+        netResidualValue = text("net_residual_value");
+        baseNetResidualValueRate = text("base_net_residual_value_rate");
+        revaluationSurplus = text("revaluation_surplus");
+        fairValueChangeProfitConversion = text("fair_value_change_profit_conversion");
+        acculuativeFairValueChangeProfit = text("acculuative_fair_value_change_profit");
+        taxTransCurrGetCost = text("tax_trans_curr_get_cost");
+        taxGetCost = text("tax_get_cost");
+        taxImproveCost = text("tax_improve_cost");
+        taxRevaluationSpread = text("tax_revaluation_spread");
+        taxCurrentOriginalValue = text("tax_current_original_value");
+        taxAccumulativeAmortization = text("tax_accumulative_amortization");
+        taxNetAsset = text("tax_net_asset");
+        taxImpairmentPrepare = text("tax_impairment_prepare");
+        taxBookValue = text("tax_book_value");
+        taxNetResidualValue = text("tax_net_residual_value");
+        taxBasicNetResidualValueRate = text("tax_basic_net_residual_value_rate");
         accountingAmortizationMethod = exchangeInteger("accounting_amortization_method");
         accountingStartAmortizationDate = text("accounting_start_amortization_date");
-        accountingPlanAmortizationPeriodQty = value("accounting_plan_amortization_period_qty");
-        accountingAmortizationPeriodQty = value("accounting_amortization_period_qty");
-        accountingNotAmortizationPeriodQty = value("accounting_not_amortization_period_qty");
-        accountingPlanTotalWorkloadQty = value("accounting_plan_total_workload_qty");
-        accountingUsedWorkloadQty = value("accounting_used_workload_qty");
-        accountingAmortizationDistributeProjectNo = value("accounting_amortization_distribute_project_no");
-        accountingAmortizationDistributeProjectName = value("accounting_amortization_distribute_project_name");
-        accountingContinueAmortization = value("accounting_continue_amortization");
-        accountingContinueAmortizationPlanAmortizationPeriodQty = value("accounting_continue_amortization_plan_amortization_period_qty");
-        accountingContinueAmortizationAmortizationPeriodQty = value("accounting_continue_amortization_amortization_period_qty");
-        accountingContinueAmortizationNotAmortizationPeriodQty = value("accounting_continue_amortization_not_amortization_period_qty");
-        accountingContinueAmortizationNetResidualValue = value("accounting_continue_amortization_net_residual_value");
+        accountingPlanAmortizationPeriodQty = text("accounting_plan_amortization_period_qty");
+        accountingAmortizationPeriodQty = text("accounting_amortization_period_qty");
+        accountingNotAmortizationPeriodQty = text("accounting_not_amortization_period_qty");
+        accountingPlanTotalWorkloadQty = text("accounting_plan_total_workload_qty");
+        accountingUsedWorkloadQty = text("accounting_used_workload_qty");
+        accountingAmortizationDistributeProjectNo = text("accounting_amortization_distribute_project_no");
+        accountingAmortizationDistributeProjectName = text("accounting_amortization_distribute_project_name");
+        accountingContinueAmortization = text("accounting_continue_amortization");
+        accountingContinueAmortizationPlanAmortizationPeriodQty = text("accounting_continue_amortization_plan_amortization_period_qty");
+        accountingContinueAmortizationAmortizationPeriodQty = text("accounting_continue_amortization_amortization_period_qty");
+        accountingContinueAmortizationNotAmortizationPeriodQty = text("accounting_continue_amortization_not_amortization_period_qty");
+        accountingContinueAmortizationNetResidualValue = text("accounting_continue_amortization_net_residual_value");
         accountingAmortizationStatus = exchangeInteger("accounting_amortization_status");
-        accountingLatestAmortizationDate = value("accounting_latest_amortization_date");
-        accountingAssetMacroAmortizationControlFlag = value("accounting_asset_macro_amortization_control_flag");
-        accountingAssetDueDateFlag = value("accounting_asset_due_date_flag");
-        amortizationDistributeFlag = value("amortization_distribute_flag");
-        taxAmortizationMethod = value("tax_amortization_method");
-        taxStartAmortizationDate = value("tax_start_amortization_date");
-        taxPlanAmortizationPeriodQty = value("tax_plan_amortization_period_qty");
-        taxAmortizationPeriodQty = value("tax_amortization_period_qty");
-        taxNotAmortizationPeriodQty = value("tax_not_amortization_period_qty");
-        taxContinueAmortization = value("tax_continue_amortization");
-        taxContinueAmortizationPlanAmortizationPeriodQty = value("tax_continue_amortization_plan_amortization_period_qty");
-        taxContinueAmortizationAmortizationPeriodQty = value("tax_continue_amortization_amortization_period_qty");
-        taxContinueAmortizationNotAmortizationPeriodQty = value("tax_continue_amortization_not_amortization_period_qty");
-        taxContinueAmortizationNetResidualValue = value("tax_continue_amortization_net_residual_value");
-        taxAmortizationStatus = value("tax_amortization_status");
-        taxLatestAmortizationDate = value("tax_latest_amortization_date");
-        taxAssetMacroAmortizationControlFlag = value("tax_asset_macro_amortization_control_flag");
-        taxAssetDueDateFlag = value("tax_asset_due_date_flag");
-        investmentAllowancesStatus = value("investment_allowances_status");
-        investmentAllowancesRate = value("investment_allowances_rate");
-        administrationApproveDate = value("administration_approve_date");
-        administrationApprovalNumber = value("administration_approval_number");
-        nationalTaxAdministrationApproveDate = value("national_tax_administration_approve_date");
-        nationalTaxAdministrationApprovalNumber = value("national_tax_administration_approval_number");
-        investmentAllowancesRemark = value("investment_allowances_remark");
-        outsideDelivery = value("outside_delivery");
-        outsideDeliveryDate = value("outside_delivery_date");
-        planRecoverDate = value("plan_recover_date");
-        actualRecoverDate = value("actual_recover_date");
-        outsiteDeliveryLocation = value("outsite_delivery_location");
-        outsideDeliveryResponsibilityEmployeeNo = value("outside_delivery_responsibility_employee_no");
-        outsideDeliveryResponsibilityEmployeeName = value("outside_delivery_responsibility_employee_name");
-        outsideDeliveryResponsibleDepartmentNo = value("outside_delivery_responsible_department_no");
-        outsideDeliveryResponsibleDepartmentName = value("outside_delivery_responsible_department_name");
-        noNeedRecover = value("no_need_recover");
-        noNeedRecoverRemark = value("no_need_recover_remark");
-        latestTransferDate = value("latest_transfer_date");
-        sourceDocNo = value("source_doc_no");
+        accountingLatestAmortizationDate = text("accounting_latest_amortization_date");
+        accountingAssetMacroAmortizationControlFlag = text("accounting_asset_macro_amortization_control_flag");
+        accountingAssetDueDateFlag = text("accounting_asset_due_date_flag");
+        amortizationDistributeFlag = text("amortization_distribute_flag");
+        taxAmortizationMethod = text("tax_amortization_method");
+        taxStartAmortizationDate = text("tax_start_amortization_date");
+        taxPlanAmortizationPeriodQty = text("tax_plan_amortization_period_qty");
+        taxAmortizationPeriodQty = text("tax_amortization_period_qty");
+        taxNotAmortizationPeriodQty = text("tax_not_amortization_period_qty");
+        taxContinueAmortization = text("tax_continue_amortization");
+        taxContinueAmortizationPlanAmortizationPeriodQty = text("tax_continue_amortization_plan_amortization_period_qty");
+        taxContinueAmortizationAmortizationPeriodQty = text("tax_continue_amortization_amortization_period_qty");
+        taxContinueAmortizationNotAmortizationPeriodQty = text("tax_continue_amortization_not_amortization_period_qty");
+        taxContinueAmortizationNetResidualValue = text("tax_continue_amortization_net_residual_value");
+        taxAmortizationStatus = text("tax_amortization_status");
+        taxLatestAmortizationDate = text("tax_latest_amortization_date");
+        taxAssetMacroAmortizationControlFlag = text("tax_asset_macro_amortization_control_flag");
+        taxAssetDueDateFlag = text("tax_asset_due_date_flag");
+        investmentAllowancesStatus = text("investment_allowances_status");
+        investmentAllowancesRate = text("investment_allowances_rate");
+        administrationApproveDate = text("administration_approve_date");
+        administrationApprovalNumber = text("administration_approval_number");
+        nationalTaxAdministrationApproveDate = text("national_tax_administration_approve_date");
+        nationalTaxAdministrationApprovalNumber = text("national_tax_administration_approval_number");
+        investmentAllowancesRemark = text("investment_allowances_remark");
+        outsideDelivery = text("outside_delivery");
+        outsideDeliveryDate = text("outside_delivery_date");
+        planRecoverDate = text("plan_recover_date");
+        actualRecoverDate = text("actual_recover_date");
+        outsiteDeliveryLocation = text("outsite_delivery_location");
+        outsideDeliveryResponsibilityEmployeeNo = text("outside_delivery_responsibility_employee_no");
+        outsideDeliveryResponsibilityEmployeeName = text("outside_delivery_responsibility_employee_name");
+        outsideDeliveryResponsibleDepartmentNo = text("outside_delivery_responsible_department_no");
+        outsideDeliveryResponsibleDepartmentName = text("outside_delivery_responsible_department_name");
+        noNeedRecover = text("no_need_recover");
+        noNeedRecoverRemark = text("no_need_recover_remark");
+        latestTransferDate = text("latest_transfer_date");
+        sourceDocNo = text("source_doc_no");
         sourceType = exchangeInteger("source_type");
         sourceSeq = exchangeInteger("source_seq");
         sourceDate = text("source_date");
-        isGenerateManageLedgerEntry = value("is_generate_manage_ledger_entry");
-        isGenerateOrgLedgerEntry = value("is_generate_org_ledger_entry");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        isGenerateManageLedgerEntry = text("is_generate_manage_ledger_entry");
+        isGenerateOrgLedgerEntry = text("is_generate_org_ledger_entry");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
@@ -476,12 +476,12 @@ public final class AssetReadResponseData extends E10ObservedRecord {
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
         assetAttachment = records("asset_attachment", AssetReadResponseDataAssetAssy::from);
@@ -493,28 +493,28 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     public static AssetReadResponseData from(JsonNode node) { return new AssetReadResponseData(node); }
 
     /** 读取来源类型关键（source_type_key）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceTypeKey() { return sourceTypeKey.deepCopy(); }
+    public String getSourceTypeKey() { return sourceTypeKey; }
 
     /** 读取营运公司编号（om_company_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmCompanyId() { return omCompanyId.deepCopy(); }
+    public String getOmCompanyId() { return omCompanyId; }
 
     /** 读取公司名称（company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCompanyName() { return companyName.deepCopy(); }
+    public String getCompanyName() { return companyName; }
 
     /** 读取资产编号（asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetNo() { return assetNo.deepCopy(); }
+    public String getAssetNo() { return assetNo; }
 
     /** 读取初始化标识（initialize_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInitializeFlag() { return initializeFlag.deepCopy(); }
+    public String getInitializeFlag() { return initializeFlag; }
 
     /** 读取记账日期（bookkeeping_date）；缺失/null和未知字段可由getSource区分。 */
     public String getBookkeepingDate() { return bookkeepingDate; }
 
     /** 读取资产类别编号（asset_category_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryNo() { return assetCategoryNo.deepCopy(); }
+    public String getAssetCategoryNo() { return assetCategoryNo; }
 
     /** 读取资产类别名称（asset_category_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetCategoryName() { return assetCategoryName.deepCopy(); }
+    public String getAssetCategoryName() { return assetCategoryName; }
 
     /** 读取资产性质（asset_nature）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAssetNature() { return assetNature; }
@@ -523,82 +523,82 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     public BigInteger getCountway() { return countway; }
 
     /** 读取资产名称（asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetName() { return assetName.deepCopy(); }
+    public String getAssetName() { return assetName; }
 
     /** 读取资产规格（asset_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetSpec() { return assetSpec.deepCopy(); }
+    public String getAssetSpec() { return assetSpec; }
 
     /** 读取单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
     /** 读取数量（quantity）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getQuantity() { return quantity.deepCopy(); }
+    public String getQuantity() { return quantity; }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取供应商名称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取制造商（manufacturer）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getManufacturer() { return manufacturer.deepCopy(); }
+    public String getManufacturer() { return manufacturer; }
 
     /** 读取资产形态（asset_pattern）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAssetPattern() { return assetPattern.deepCopy(); }
+    public String getAssetPattern() { return assetPattern; }
 
     /** 读取主资产编号（main_asset_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMainAssetNo() { return mainAssetNo.deepCopy(); }
+    public String getMainAssetNo() { return mainAssetNo; }
 
     /** 读取主资产名称（main_asset_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMainAssetName() { return mainAssetName.deepCopy(); }
+    public String getMainAssetName() { return mainAssetName; }
 
     /** 读取责任组织类型（responsibility_org_type）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityOrgType() { return responsibilityOrgType.deepCopy(); }
+    public String getResponsibilityOrgType() { return responsibilityOrgType; }
 
     /** 读取责任公司编号（responsibility_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityCompanyNo() { return responsibilityCompanyNo.deepCopy(); }
+    public String getResponsibilityCompanyNo() { return responsibilityCompanyNo; }
 
     /** 读取责任公司名称（responsibility_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityCompanyName() { return responsibilityCompanyName.deepCopy(); }
+    public String getResponsibilityCompanyName() { return responsibilityCompanyName; }
 
     /** 读取责任人员编号（responsibility_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeNo() { return responsibilityEmployeeNo.deepCopy(); }
+    public String getResponsibilityEmployeeNo() { return responsibilityEmployeeNo; }
 
     /** 读取责任人员姓名（responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityEmployeeName() { return responsibilityEmployeeName.deepCopy(); }
+    public String getResponsibilityEmployeeName() { return responsibilityEmployeeName; }
 
     /** 读取责任部门编号（responsibility_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentNo() { return responsibilityDepartmentNo.deepCopy(); }
+    public String getResponsibilityDepartmentNo() { return responsibilityDepartmentNo; }
 
     /** 读取责任部门名称（responsibility_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getResponsibilityDepartmentName() { return responsibilityDepartmentName.deepCopy(); }
+    public String getResponsibilityDepartmentName() { return responsibilityDepartmentName; }
 
     /** 读取费用归属分类编号（cost_attribution_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostAttributionClassificationNo() { return costAttributionClassificationNo.deepCopy(); }
+    public String getCostAttributionClassificationNo() { return costAttributionClassificationNo; }
 
     /** 读取费用归属分类名称（cost_attribution_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCostAttributionClassificationName() { return costAttributionClassificationName.deepCopy(); }
+    public String getCostAttributionClassificationName() { return costAttributionClassificationName; }
 
     /** 读取存放地点（storage_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStorageLocation() { return storageLocation.deepCopy(); }
+    public String getStorageLocation() { return storageLocation; }
 
     /** 读取单据类型编号（doc_type_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeNo() { return docTypeNo.deepCopy(); }
+    public String getDocTypeNo() { return docTypeNo; }
 
     /** 读取单据类型名称（doc_type_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDocTypeName() { return docTypeName.deepCopy(); }
+    public String getDocTypeName() { return docTypeName; }
 
     /** 读取取得日期（get_date）；缺失/null和未知字段可由getSource区分。 */
     public String getGetDate() { return getDate; }
 
     /** 读取货币编号（ccurrency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCcurrencyNo() { return ccurrencyNo.deepCopy(); }
+    public String getCcurrencyNo() { return ccurrencyNo; }
 
     /** 读取汇率（exchange_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getExchangeRate() { return exchangeRate.deepCopy(); }
+    public String getExchangeRate() { return exchangeRate; }
 
     /** 读取资产状态（asset_status）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAssetStatus() { return assetStatus; }
@@ -607,97 +607,97 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     public String getHandleConversionDate() { return handleConversionDate; }
 
     /** 读取抵押序号（mortgage_seq）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMortgageSeq() { return mortgageSeq.deepCopy(); }
+    public String getMortgageSeq() { return mortgageSeq; }
 
     /** 读取已抵押标识（mortgage_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getMortgageFlag() { return mortgageFlag.deepCopy(); }
+    public String getMortgageFlag() { return mortgageFlag; }
 
     /** 读取统计分类编号（statistics_classification_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStatisticsClassificationNo() { return statisticsClassificationNo.deepCopy(); }
+    public String getStatisticsClassificationNo() { return statisticsClassificationNo; }
 
     /** 读取统计分类名称（statistics_classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStatisticsClassificationName() { return statisticsClassificationName.deepCopy(); }
+    public String getStatisticsClassificationName() { return statisticsClassificationName; }
 
     /** 读取统计分类2（statistics_classification2）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getStatisticsClassification2() { return statisticsClassification2.deepCopy(); }
+    public String getStatisticsClassification2() { return statisticsClassification2; }
 
     /** 读取取得成本（get_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getGetCost() { return getCost.deepCopy(); }
+    public String getGetCost() { return getCost; }
 
     /** 读取原币取得成本（trans_curr_get_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTransCurrGetCost() { return transCurrGetCost.deepCopy(); }
+    public String getTransCurrGetCost() { return transCurrGetCost; }
 
     /** 读取改良成本（improve_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getImproveCost() { return improveCost.deepCopy(); }
+    public String getImproveCost() { return improveCost; }
 
     /** 读取重估差价（revaluation_spread）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRevaluationSpread() { return revaluationSpread.deepCopy(); }
+    public String getRevaluationSpread() { return revaluationSpread; }
 
     /** 读取公允价值变动（fair_value_change）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFairValueChange() { return fairValueChange.deepCopy(); }
+    public String getFairValueChange() { return fairValueChange; }
 
     /** 读取现行原值（current_original_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCurrentOriginalValue() { return currentOriginalValue.deepCopy(); }
+    public String getCurrentOriginalValue() { return currentOriginalValue; }
 
     /** 读取累计摊提（accumulative_amortization）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccumulativeAmortization() { return accumulativeAmortization.deepCopy(); }
+    public String getAccumulativeAmortization() { return accumulativeAmortization; }
 
     /** 读取资产净值（net_asset）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNetAsset() { return netAsset.deepCopy(); }
+    public String getNetAsset() { return netAsset; }
 
     /** 读取减值准备（impairment_prepare）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getImpairmentPrepare() { return impairmentPrepare.deepCopy(); }
+    public String getImpairmentPrepare() { return impairmentPrepare; }
 
     /** 读取账面价值（book_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBookValue() { return bookValue.deepCopy(); }
+    public String getBookValue() { return bookValue; }
 
     /** 读取净残值（net_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNetResidualValue() { return netResidualValue.deepCopy(); }
+    public String getNetResidualValue() { return netResidualValue; }
 
     /** 读取基准净残值率（base_net_residual_value_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBaseNetResidualValueRate() { return baseNetResidualValueRate.deepCopy(); }
+    public String getBaseNetResidualValueRate() { return baseNetResidualValueRate; }
 
     /** 读取重估价盈余（revaluation_surplus）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRevaluationSurplus() { return revaluationSurplus.deepCopy(); }
+    public String getRevaluationSurplus() { return revaluationSurplus; }
 
     /** 读取公允价值变动收益_转换（fair_value_change_profit_conversion）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFairValueChangeProfitConversion() { return fairValueChangeProfitConversion.deepCopy(); }
+    public String getFairValueChangeProfitConversion() { return fairValueChangeProfitConversion; }
 
     /** 读取累计公允价值变动收益（acculuative_fair_value_change_profit）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAcculuativeFairValueChangeProfit() { return acculuativeFairValueChangeProfit.deepCopy(); }
+    public String getAcculuativeFairValueChangeProfit() { return acculuativeFairValueChangeProfit; }
 
     /** 读取税务_取得成本原币（tax_trans_curr_get_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxTransCurrGetCost() { return taxTransCurrGetCost.deepCopy(); }
+    public String getTaxTransCurrGetCost() { return taxTransCurrGetCost; }
 
     /** 读取税务_取得成本（tax_get_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxGetCost() { return taxGetCost.deepCopy(); }
+    public String getTaxGetCost() { return taxGetCost; }
 
     /** 读取税务_改良成本（tax_improve_cost）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxImproveCost() { return taxImproveCost.deepCopy(); }
+    public String getTaxImproveCost() { return taxImproveCost; }
 
     /** 读取税务_重估差价（tax_revaluation_spread）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxRevaluationSpread() { return taxRevaluationSpread.deepCopy(); }
+    public String getTaxRevaluationSpread() { return taxRevaluationSpread; }
 
     /** 读取税务_现行原值（tax_current_original_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxCurrentOriginalValue() { return taxCurrentOriginalValue.deepCopy(); }
+    public String getTaxCurrentOriginalValue() { return taxCurrentOriginalValue; }
 
     /** 读取税务_累计摊提（tax_accumulative_amortization）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAccumulativeAmortization() { return taxAccumulativeAmortization.deepCopy(); }
+    public String getTaxAccumulativeAmortization() { return taxAccumulativeAmortization; }
 
     /** 读取税务_资产净值（tax_net_asset）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNetAsset() { return taxNetAsset.deepCopy(); }
+    public String getTaxNetAsset() { return taxNetAsset; }
 
     /** 读取税务_减值准备（tax_impairment_prepare）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxImpairmentPrepare() { return taxImpairmentPrepare.deepCopy(); }
+    public String getTaxImpairmentPrepare() { return taxImpairmentPrepare; }
 
     /** 读取税务_账面价值（tax_book_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxBookValue() { return taxBookValue.deepCopy(); }
+    public String getTaxBookValue() { return taxBookValue; }
 
     /** 读取税务_净残值（tax_net_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNetResidualValue() { return taxNetResidualValue.deepCopy(); }
+    public String getTaxNetResidualValue() { return taxNetResidualValue; }
 
     /** 读取税务_基准净残值率（tax_basic_net_residual_value_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxBasicNetResidualValueRate() { return taxBasicNetResidualValueRate.deepCopy(); }
+    public String getTaxBasicNetResidualValueRate() { return taxBasicNetResidualValueRate; }
 
     /** 读取会计_摊提方法（accounting_amortization_method）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAccountingAmortizationMethod() { return accountingAmortizationMethod; }
@@ -706,157 +706,157 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     public String getAccountingStartAmortizationDate() { return accountingStartAmortizationDate; }
 
     /** 读取会计_预计摊提期数（accounting_plan_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingPlanAmortizationPeriodQty() { return accountingPlanAmortizationPeriodQty.deepCopy(); }
+    public String getAccountingPlanAmortizationPeriodQty() { return accountingPlanAmortizationPeriodQty; }
 
     /** 读取会计_已摊提期数（accounting_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingAmortizationPeriodQty() { return accountingAmortizationPeriodQty.deepCopy(); }
+    public String getAccountingAmortizationPeriodQty() { return accountingAmortizationPeriodQty; }
 
     /** 读取会计_待摊提期数（accounting_not_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingNotAmortizationPeriodQty() { return accountingNotAmortizationPeriodQty.deepCopy(); }
+    public String getAccountingNotAmortizationPeriodQty() { return accountingNotAmortizationPeriodQty; }
 
     /** 读取会计_预计总工作量（accounting_plan_total_workload_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingPlanTotalWorkloadQty() { return accountingPlanTotalWorkloadQty.deepCopy(); }
+    public String getAccountingPlanTotalWorkloadQty() { return accountingPlanTotalWorkloadQty; }
 
     /** 读取会计_已使用的工作量（accounting_used_workload_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingUsedWorkloadQty() { return accountingUsedWorkloadQty.deepCopy(); }
+    public String getAccountingUsedWorkloadQty() { return accountingUsedWorkloadQty; }
 
     /** 读取会计_摊提分配项目编号（accounting_amortization_distribute_project_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingAmortizationDistributeProjectNo() { return accountingAmortizationDistributeProjectNo.deepCopy(); }
+    public String getAccountingAmortizationDistributeProjectNo() { return accountingAmortizationDistributeProjectNo; }
 
     /** 读取会计_摊提分配项目名称（accounting_amortization_distribute_project_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingAmortizationDistributeProjectName() { return accountingAmortizationDistributeProjectName.deepCopy(); }
+    public String getAccountingAmortizationDistributeProjectName() { return accountingAmortizationDistributeProjectName; }
 
     /** 读取会计_延续摊提（accounting_continue_amortization）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingContinueAmortization() { return accountingContinueAmortization.deepCopy(); }
+    public String getAccountingContinueAmortization() { return accountingContinueAmortization; }
 
     /** 读取会计_延续摊提_预计摊提期数（accounting_continue_amortization_plan_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingContinueAmortizationPlanAmortizationPeriodQty() { return accountingContinueAmortizationPlanAmortizationPeriodQty.deepCopy(); }
+    public String getAccountingContinueAmortizationPlanAmortizationPeriodQty() { return accountingContinueAmortizationPlanAmortizationPeriodQty; }
 
     /** 读取会计_延续摊提_已摊提期数（accounting_continue_amortization_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingContinueAmortizationAmortizationPeriodQty() { return accountingContinueAmortizationAmortizationPeriodQty.deepCopy(); }
+    public String getAccountingContinueAmortizationAmortizationPeriodQty() { return accountingContinueAmortizationAmortizationPeriodQty; }
 
     /** 读取会计_延续摊提_待摊提期数（accounting_continue_amortization_not_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingContinueAmortizationNotAmortizationPeriodQty() { return accountingContinueAmortizationNotAmortizationPeriodQty.deepCopy(); }
+    public String getAccountingContinueAmortizationNotAmortizationPeriodQty() { return accountingContinueAmortizationNotAmortizationPeriodQty; }
 
     /** 读取会计_延续摊提_净残值（accounting_continue_amortization_net_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingContinueAmortizationNetResidualValue() { return accountingContinueAmortizationNetResidualValue.deepCopy(); }
+    public String getAccountingContinueAmortizationNetResidualValue() { return accountingContinueAmortizationNetResidualValue; }
 
     /** 读取会计_摊提状态（accounting_amortization_status）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getAccountingAmortizationStatus() { return accountingAmortizationStatus; }
 
     /** 读取会计_最近摊提日期（accounting_latest_amortization_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingLatestAmortizationDate() { return accountingLatestAmortizationDate.deepCopy(); }
+    public String getAccountingLatestAmortizationDate() { return accountingLatestAmortizationDate; }
 
     /** 读取会计_资产宏观摊提控制标识（accounting_asset_macro_amortization_control_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingAssetMacroAmortizationControlFlag() { return accountingAssetMacroAmortizationControlFlag.deepCopy(); }
+    public String getAccountingAssetMacroAmortizationControlFlag() { return accountingAssetMacroAmortizationControlFlag; }
 
     /** 读取会计_资产到期标识（accounting_asset_due_date_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAccountingAssetDueDateFlag() { return accountingAssetDueDateFlag.deepCopy(); }
+    public String getAccountingAssetDueDateFlag() { return accountingAssetDueDateFlag; }
 
     /** 读取摊提分配标识（amortization_distribute_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAmortizationDistributeFlag() { return amortizationDistributeFlag.deepCopy(); }
+    public String getAmortizationDistributeFlag() { return amortizationDistributeFlag; }
 
     /** 读取税务_摊提方法（tax_amortization_method）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAmortizationMethod() { return taxAmortizationMethod.deepCopy(); }
+    public String getTaxAmortizationMethod() { return taxAmortizationMethod; }
 
     /** 读取税务_开始摊提日期（tax_start_amortization_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxStartAmortizationDate() { return taxStartAmortizationDate.deepCopy(); }
+    public String getTaxStartAmortizationDate() { return taxStartAmortizationDate; }
 
     /** 读取税务_预计摊提期数（tax_plan_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxPlanAmortizationPeriodQty() { return taxPlanAmortizationPeriodQty.deepCopy(); }
+    public String getTaxPlanAmortizationPeriodQty() { return taxPlanAmortizationPeriodQty; }
 
     /** 读取税务_已摊提期数（tax_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAmortizationPeriodQty() { return taxAmortizationPeriodQty.deepCopy(); }
+    public String getTaxAmortizationPeriodQty() { return taxAmortizationPeriodQty; }
 
     /** 读取税务_待摊提期数（tax_not_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNotAmortizationPeriodQty() { return taxNotAmortizationPeriodQty.deepCopy(); }
+    public String getTaxNotAmortizationPeriodQty() { return taxNotAmortizationPeriodQty; }
 
     /** 读取税务_延续摊提标识（tax_continue_amortization）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxContinueAmortization() { return taxContinueAmortization.deepCopy(); }
+    public String getTaxContinueAmortization() { return taxContinueAmortization; }
 
     /** 读取税务_延续摊提_预计摊提期数（tax_continue_amortization_plan_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxContinueAmortizationPlanAmortizationPeriodQty() { return taxContinueAmortizationPlanAmortizationPeriodQty.deepCopy(); }
+    public String getTaxContinueAmortizationPlanAmortizationPeriodQty() { return taxContinueAmortizationPlanAmortizationPeriodQty; }
 
     /** 读取税务_延续摊提_已摊提期数（tax_continue_amortization_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxContinueAmortizationAmortizationPeriodQty() { return taxContinueAmortizationAmortizationPeriodQty.deepCopy(); }
+    public String getTaxContinueAmortizationAmortizationPeriodQty() { return taxContinueAmortizationAmortizationPeriodQty; }
 
     /** 读取税务_延续摊提_待摊提期数（tax_continue_amortization_not_amortization_period_qty）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxContinueAmortizationNotAmortizationPeriodQty() { return taxContinueAmortizationNotAmortizationPeriodQty.deepCopy(); }
+    public String getTaxContinueAmortizationNotAmortizationPeriodQty() { return taxContinueAmortizationNotAmortizationPeriodQty; }
 
     /** 读取税务_延续摊提_净残值（tax_continue_amortization_net_residual_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxContinueAmortizationNetResidualValue() { return taxContinueAmortizationNetResidualValue.deepCopy(); }
+    public String getTaxContinueAmortizationNetResidualValue() { return taxContinueAmortizationNetResidualValue; }
 
     /** 读取税务_摊提状态（tax_amortization_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAmortizationStatus() { return taxAmortizationStatus.deepCopy(); }
+    public String getTaxAmortizationStatus() { return taxAmortizationStatus; }
 
     /** 读取税务_最近摊提日期（tax_latest_amortization_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxLatestAmortizationDate() { return taxLatestAmortizationDate.deepCopy(); }
+    public String getTaxLatestAmortizationDate() { return taxLatestAmortizationDate; }
 
     /** 读取税务_资产宏观摊提控制标识（tax_asset_macro_amortization_control_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAssetMacroAmortizationControlFlag() { return taxAssetMacroAmortizationControlFlag.deepCopy(); }
+    public String getTaxAssetMacroAmortizationControlFlag() { return taxAssetMacroAmortizationControlFlag; }
 
     /** 读取税务_资产到期标识（tax_asset_due_date_flag）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxAssetDueDateFlag() { return taxAssetDueDateFlag.deepCopy(); }
+    public String getTaxAssetDueDateFlag() { return taxAssetDueDateFlag; }
 
     /** 读取投资抵减状态（investment_allowances_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvestmentAllowancesStatus() { return investmentAllowancesStatus.deepCopy(); }
+    public String getInvestmentAllowancesStatus() { return investmentAllowancesStatus; }
 
     /** 读取投资抵减率（investment_allowances_rate）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvestmentAllowancesRate() { return investmentAllowancesRate.deepCopy(); }
+    public String getInvestmentAllowancesRate() { return investmentAllowancesRate; }
 
     /** 读取主管机关核准日期（administration_approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationApproveDate() { return administrationApproveDate.deepCopy(); }
+    public String getAdministrationApproveDate() { return administrationApproveDate; }
 
     /** 读取主管机关核准文号（administration_approval_number）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationApprovalNumber() { return administrationApprovalNumber.deepCopy(); }
+    public String getAdministrationApprovalNumber() { return administrationApprovalNumber; }
 
     /** 读取国税局核准日期（national_tax_administration_approve_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNationalTaxAdministrationApproveDate() { return nationalTaxAdministrationApproveDate.deepCopy(); }
+    public String getNationalTaxAdministrationApproveDate() { return nationalTaxAdministrationApproveDate; }
 
     /** 读取国税局核准文号（national_tax_administration_approval_number）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNationalTaxAdministrationApprovalNumber() { return nationalTaxAdministrationApprovalNumber.deepCopy(); }
+    public String getNationalTaxAdministrationApprovalNumber() { return nationalTaxAdministrationApprovalNumber; }
 
     /** 读取投资抵减备注（investment_allowances_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInvestmentAllowancesRemark() { return investmentAllowancesRemark.deepCopy(); }
+    public String getInvestmentAllowancesRemark() { return investmentAllowancesRemark; }
 
     /** 读取已外送（outside_delivery）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsideDelivery() { return outsideDelivery.deepCopy(); }
+    public String getOutsideDelivery() { return outsideDelivery; }
 
     /** 读取外送日期（outside_delivery_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsideDeliveryDate() { return outsideDeliveryDate.deepCopy(); }
+    public String getOutsideDeliveryDate() { return outsideDeliveryDate; }
 
     /** 读取预计收回日期（plan_recover_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getPlanRecoverDate() { return planRecoverDate.deepCopy(); }
+    public String getPlanRecoverDate() { return planRecoverDate; }
 
     /** 读取实际收回日期（actual_recover_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getActualRecoverDate() { return actualRecoverDate.deepCopy(); }
+    public String getActualRecoverDate() { return actualRecoverDate; }
 
     /** 读取外送地点（outsite_delivery_location）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsiteDeliveryLocation() { return outsiteDeliveryLocation.deepCopy(); }
+    public String getOutsiteDeliveryLocation() { return outsiteDeliveryLocation; }
 
     /** 读取外送责任人员编号（outside_delivery_responsibility_employee_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsideDeliveryResponsibilityEmployeeNo() { return outsideDeliveryResponsibilityEmployeeNo.deepCopy(); }
+    public String getOutsideDeliveryResponsibilityEmployeeNo() { return outsideDeliveryResponsibilityEmployeeNo; }
 
     /** 读取责任人员名称（outside_delivery_responsibility_employee_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsideDeliveryResponsibilityEmployeeName() { return outsideDeliveryResponsibilityEmployeeName.deepCopy(); }
+    public String getOutsideDeliveryResponsibilityEmployeeName() { return outsideDeliveryResponsibilityEmployeeName; }
 
     /** 读取外送责任部门编号（outside_delivery_responsible_department_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsideDeliveryResponsibleDepartmentNo() { return outsideDeliveryResponsibleDepartmentNo.deepCopy(); }
+    public String getOutsideDeliveryResponsibleDepartmentNo() { return outsideDeliveryResponsibleDepartmentNo; }
 
     /** 读取外送责任部门名称（outside_delivery_responsible_department_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOutsideDeliveryResponsibleDepartmentName() { return outsideDeliveryResponsibleDepartmentName.deepCopy(); }
+    public String getOutsideDeliveryResponsibleDepartmentName() { return outsideDeliveryResponsibleDepartmentName; }
 
     /** 读取不需收回（no_need_recover）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoNeedRecover() { return noNeedRecover.deepCopy(); }
+    public String getNoNeedRecover() { return noNeedRecover; }
 
     /** 读取不需收回备注（no_need_recover_remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getNoNeedRecoverRemark() { return noNeedRecoverRemark.deepCopy(); }
+    public String getNoNeedRecoverRemark() { return noNeedRecoverRemark; }
 
     /** 读取最近转移日期（latest_transfer_date）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLatestTransferDate() { return latestTransferDate.deepCopy(); }
+    public String getLatestTransferDate() { return latestTransferDate; }
 
     /** 读取来源单号（source_doc_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceDocNo() { return sourceDocNo.deepCopy(); }
+    public String getSourceDocNo() { return sourceDocNo; }
 
     /** 读取来源类型（source_type）；缺失/null和未知字段可由getSource区分。 */
     public BigInteger getSourceType() { return sourceType; }
@@ -868,49 +868,49 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     public String getSourceDate() { return sourceDate; }
 
     /** 读取已生成管理账簿分录（is_generate_manage_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry.deepCopy(); }
+    public String getIsGenerateManageLedgerEntry() { return isGenerateManageLedgerEntry; }
 
     /** 读取已生成运营账簿分录（is_generate_org_ledger_entry）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry.deepCopy(); }
+    public String getIsGenerateOrgLedgerEntry() { return isGenerateOrgLedgerEntry; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
@@ -934,22 +934,22 @@ public final class AssetReadResponseData extends E10ObservedRecord {
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }

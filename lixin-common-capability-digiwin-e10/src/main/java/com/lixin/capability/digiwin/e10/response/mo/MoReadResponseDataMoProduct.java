@@ -16,9 +16,9 @@ public final class MoReadResponseDataMoProduct extends E10ObservedRecord {
     /** 品号；外部字段item_no。 */
     @JsonProperty("item_no") private final String itemNo;
     /** 品名；外部字段item_name。 */
-    @JsonProperty("item_name") private final JsonNode itemName;
+    @JsonProperty("item_name") private final String itemName;
     /** 规格；外部字段item_spec。 */
-    @JsonProperty("item_spec") private final JsonNode itemSpec;
+    @JsonProperty("item_spec") private final String itemSpec;
     /** 产出类型；外部字段output_type。 */
     @JsonProperty("output_type") private final String outputType;
     /** 预计产量；外部字段plan_qty。 */
@@ -44,20 +44,20 @@ public final class MoReadResponseDataMoProduct extends E10ObservedRecord {
     /** 破坏第二数量；外部字段damage_second_qty。 */
     @JsonProperty("damage_second_qty") private final BigDecimal damageSecondQty;
     /** 特征码.特征码；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private final JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private final String itemFeatureNo;
     /** 特征码.规格；外部字段item_feature_spec。 */
-    @JsonProperty("item_feature_spec") private final JsonNode itemFeatureSpec;
+    @JsonProperty("item_feature_spec") private final String itemFeatureSpec;
     /** 库存单位.单位编号；外部字段unit_no。 */
-    @JsonProperty("unit_no") private final JsonNode unitNo;
+    @JsonProperty("unit_no") private final String unitNo;
     /** 库存单位.单位名称；外部字段unit_name。 */
-    @JsonProperty("unit_name") private final JsonNode unitName;
+    @JsonProperty("unit_name") private final String unitName;
 
     private MoReadResponseDataMoProduct(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
         itemNo = text("item_no");
-        itemName = value("item_name");
-        itemSpec = value("item_spec");
+        itemName = text("item_name");
+        itemSpec = text("item_spec");
         outputType = text("output_type");
         planQty = exchangeDecimal("plan_qty");
         stockInApplicationQty = exchangeDecimal("stock_in_application_qty");
@@ -70,10 +70,10 @@ public final class MoReadResponseDataMoProduct extends E10ObservedRecord {
         stockInSecondQty = exchangeDecimal("stock_in_second_qty");
         scrapSecondQty = exchangeDecimal("scrap_second_qty");
         damageSecondQty = exchangeDecimal("damage_second_qty");
-        itemFeatureNo = value("item_feature_no");
-        itemFeatureSpec = value("item_feature_spec");
-        unitNo = value("unit_no");
-        unitName = value("unit_name");
+        itemFeatureNo = text("item_feature_no");
+        itemFeatureSpec = text("item_feature_spec");
+        unitNo = text("unit_no");
+        unitName = text("unit_name");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -87,10 +87,10 @@ public final class MoReadResponseDataMoProduct extends E10ObservedRecord {
     public String getItemNo() { return itemNo; }
 
     /** 读取品名（item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemName() { return itemName.deepCopy(); }
+    public String getItemName() { return itemName; }
 
     /** 读取规格（item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpec() { return itemSpec.deepCopy(); }
+    public String getItemSpec() { return itemSpec; }
 
     /** 读取产出类型（output_type）；缺失/null和未知字段可由getSource区分。 */
     public String getOutputType() { return outputType; }
@@ -129,15 +129,15 @@ public final class MoReadResponseDataMoProduct extends E10ObservedRecord {
     public BigDecimal getDamageSecondQty() { return damageSecondQty; }
 
     /** 读取特征码.特征码（item_feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
 
     /** 读取特征码.规格（item_feature_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemFeatureSpec() { return itemFeatureSpec.deepCopy(); }
+    public String getItemFeatureSpec() { return itemFeatureSpec; }
 
     /** 读取库存单位.单位编号（unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitNo() { return unitNo.deepCopy(); }
+    public String getUnitNo() { return unitNo; }
 
     /** 读取库存单位.单位名称（unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUnitName() { return unitName.deepCopy(); }
+    public String getUnitName() { return unitName; }
 
 }

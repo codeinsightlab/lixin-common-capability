@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.im;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_IM_FEATURE_GROUP Available_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_IM_FEATURE_GROUP Available_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class FeatureGroupAvailableRequest {
-    /** 群组编号；外部字段FEATURE_GROUP_CODE。 */
-    @JsonProperty("FEATURE_GROUP_CODE") private JsonNode featureGroupCode;
-    /** 读取群组编号（FEATURE_GROUP_CODE）；null表示未提供。 */
-    public JsonNode getFeatureGroupCode() { return featureGroupCode == null ? null : featureGroupCode.deepCopy(); }
-    /** 设置群组编号（FEATURE_GROUP_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setFeatureGroupCode(JsonNode value) { featureGroupCode = value == null ? null : value.deepCopy(); }
+    /** 群组编号；外部字段feature_group_no。 */
+    @JsonProperty("feature_group_no") private String featureGroupNo;
+    /** 读取群组编号（feature_group_no）；null表示未提供。 */
+    public String getFeatureGroupNo() { return featureGroupNo; }
+    /** 设置群组编号（feature_group_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setFeatureGroupNo(String value) { featureGroupNo = value; }
 
 }

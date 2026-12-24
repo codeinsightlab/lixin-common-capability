@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.bm;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -12,18 +11,18 @@ import java.math.BigInteger;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BomCreateDetail {
     /** 元件品号；外部字段item_no。 */
-    @JsonProperty("item_no") private JsonNode itemNo;
+    @JsonProperty("item_no") private String itemNo;
     /** 读取元件品号（item_no）；null表示未提供。 */
-    public JsonNode getItemNo() { return itemNo == null ? null : itemNo.deepCopy(); }
+    public String getItemNo() { return itemNo; }
     /** 设置元件品号（item_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemNo(JsonNode value) { itemNo = value == null ? null : value.deepCopy(); }
+    public void setItemNo(String value) { itemNo = value; }
 
     /** 元件特征码编号；外部字段item_feature_no。 */
-    @JsonProperty("item_feature_no") private JsonNode itemFeatureNo;
+    @JsonProperty("item_feature_no") private String itemFeatureNo;
     /** 读取元件特征码编号（item_feature_no）；null表示未提供。 */
-    public JsonNode getItemFeatureNo() { return itemFeatureNo == null ? null : itemFeatureNo.deepCopy(); }
+    public String getItemFeatureNo() { return itemFeatureNo; }
     /** 设置元件特征码编号（item_feature_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setItemFeatureNo(JsonNode value) { itemFeatureNo = value == null ? null : value.deepCopy(); }
+    public void setItemFeatureNo(String value) { itemFeatureNo = value; }
 
     /** 组成用量；外部字段component_qty。 */
     @JsonProperty("component_qty") private BigDecimal componentQty;
@@ -68,11 +67,11 @@ public final class BomCreateDetail {
     public void setLackPickingRate(BigDecimal value) { lackPickingRate = value; }
 
     /** 工艺；外部字段op_no。 */
-    @JsonProperty("op_no") private JsonNode opNo;
+    @JsonProperty("op_no") private String opNo;
     /** 读取工艺（op_no）；null表示未提供。 */
-    public JsonNode getOpNo() { return opNo == null ? null : opNo.deepCopy(); }
+    public String getOpNo() { return opNo; }
     /** 设置工艺（op_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setOpNo(JsonNode value) { opNo = value == null ? null : value.deepCopy(); }
+    public void setOpNo(String value) { opNo = value; }
 
     /** 生效日期；外部字段effective_date。 */
     @JsonProperty("effective_date") private String effectiveDate;
@@ -89,18 +88,18 @@ public final class BomCreateDetail {
     public void setExpirationDate(String value) { expirationDate = value; }
 
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private JsonNode remark;
+    @JsonProperty("remark") private String remark;
     /** 读取备注（remark）；null表示未提供。 */
-    public JsonNode getRemark() { return remark == null ? null : remark.deepCopy(); }
+    public String getRemark() { return remark; }
     /** 设置备注（remark）；不做未获证实的类型转换或默认值填充。 */
-    public void setRemark(JsonNode value) { remark = value == null ? null : value.deepCopy(); }
+    public void setRemark(String value) { remark = value; }
 
     /** 成本计算；外部字段cost_calc。 */
-    @JsonProperty("cost_calc") private JsonNode costCalc;
+    @JsonProperty("cost_calc") private String costCalc;
     /** 读取成本计算（cost_calc）；null表示未提供。 */
-    public JsonNode getCostCalc() { return costCalc == null ? null : costCalc.deepCopy(); }
+    public String getCostCalc() { return costCalc; }
     /** 设置成本计算（cost_calc）；不做未获证实的类型转换或默认值填充。 */
-    public void setCostCalc(JsonNode value) { costCalc = value == null ? null : value.deepCopy(); }
+    public void setCostCalc(String value) { costCalc = value; }
 
     /** 插件位置；外部字段plug_position。 */
     @JsonProperty("plug_position") private String plugPosition;
@@ -110,11 +109,11 @@ public final class BomCreateDetail {
     public void setPlugPosition(String value) { plugPosition = value; }
 
     /** 材料类型；外部字段material_type。 */
-    @JsonProperty("material_type") private JsonNode materialType;
+    @JsonProperty("material_type") private String materialType;
     /** 读取材料类型（material_type）；null表示未提供。 */
-    public JsonNode getMaterialType() { return materialType == null ? null : materialType.deepCopy(); }
+    public String getMaterialType() { return materialType; }
     /** 设置材料类型（material_type）；不做未获证实的类型转换或默认值填充。 */
-    public void setMaterialType(JsonNode value) { materialType = value == null ? null : value.deepCopy(); }
+    public void setMaterialType(String value) { materialType = value; }
 
     /** 投料间距；外部字段feeding_time_distance。 */
     @JsonProperty("feeding_time_distance") private BigInteger feedingTimeDistance;

@@ -2,25 +2,24 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_TRANS_EXCHANGE Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_TRANS_EXCHANGE Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class TransExchangeReadRequest {
-    /** 货币汇率表编号；外部字段EXCHANGE_DATASET_ID_EXCHANGE_DATASET_CODE。 */
-    @JsonProperty("EXCHANGE_DATASET_ID_EXCHANGE_DATASET_CODE") private JsonNode exchangeDatasetIdExchangeDatasetCode;
-    /** 读取货币汇率表编号（EXCHANGE_DATASET_ID_EXCHANGE_DATASET_CODE）；null表示未提供。 */
-    public JsonNode getExchangeDatasetIdExchangeDatasetCode() { return exchangeDatasetIdExchangeDatasetCode == null ? null : exchangeDatasetIdExchangeDatasetCode.deepCopy(); }
-    /** 设置货币汇率表编号（EXCHANGE_DATASET_ID_EXCHANGE_DATASET_CODE）；不做未获证实的类型转换或默认值填充。 */
-    public void setExchangeDatasetIdExchangeDatasetCode(JsonNode value) { exchangeDatasetIdExchangeDatasetCode = value == null ? null : value.deepCopy(); }
+    /** 货币汇率表编号；外部字段currency_exchange_rate_no。 */
+    @JsonProperty("currency_exchange_rate_no") private String currencyExchangeRateNo;
+    /** 读取货币汇率表编号（currency_exchange_rate_no）；null表示未提供。 */
+    public String getCurrencyExchangeRateNo() { return currencyExchangeRateNo; }
+    /** 设置货币汇率表编号（currency_exchange_rate_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setCurrencyExchangeRateNo(String value) { currencyExchangeRateNo = value; }
 
-    /** 生效日期；外部字段EFFECTIVE_DATE。 */
-    @JsonProperty("EFFECTIVE_DATE") private String effectiveDate;
-    /** 读取生效日期（EFFECTIVE_DATE）；null表示未提供。 */
+    /** 生效日期；外部字段effective_date。 */
+    @JsonProperty("effective_date") private String effectiveDate;
+    /** 读取生效日期（effective_date）；null表示未提供。 */
     public String getEffectiveDate() { return effectiveDate; }
-    /** 设置生效日期（EFFECTIVE_DATE）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置生效日期（effective_date）；不做未获证实的类型转换或默认值填充。 */
     public void setEffectiveDate(String value) { effectiveDate = value; }
 
 }

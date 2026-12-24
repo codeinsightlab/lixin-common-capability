@@ -10,14 +10,14 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WorkTeamDeleteResponseData extends E10ObservedRecord {
     /** 工作班组编号；外部字段work_team_no。 */
-    @JsonProperty("work_team_no") private final JsonNode workTeamNo;
+    @JsonProperty("work_team_no") private final String workTeamNo;
     /** 营运据点编号；外部字段om_site_id。 */
-    @JsonProperty("om_site_id") private final JsonNode omSiteId;
+    @JsonProperty("om_site_id") private final String omSiteId;
 
     private WorkTeamDeleteResponseData(JsonNode node) {
         super(node);
-        workTeamNo = value("work_team_no");
-        omSiteId = value("om_site_id");
+        workTeamNo = text("work_team_no");
+        omSiteId = text("om_site_id");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -25,9 +25,9 @@ public final class WorkTeamDeleteResponseData extends E10ObservedRecord {
     public static WorkTeamDeleteResponseData from(JsonNode node) { return new WorkTeamDeleteResponseData(node); }
 
     /** 读取工作班组编号（work_team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkTeamNo() { return workTeamNo.deepCopy(); }
+    public String getWorkTeamNo() { return workTeamNo; }
 
     /** 读取营运据点编号（om_site_id）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getOmSiteId() { return omSiteId.deepCopy(); }
+    public String getOmSiteId() { return omSiteId; }
 
 }

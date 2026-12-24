@@ -2,18 +2,17 @@
 package com.lixin.capability.digiwin.e10.request.cms;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 
-/** OAPI_CMS_BANK_ACCOUNT Read_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_CMS_BANK_ACCOUNT Read_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class BankAccountReadRequest {
-    /** 账号；外部字段BANK_ACCOUNT_NO。 */
-    @JsonProperty("BANK_ACCOUNT_NO") private JsonNode bankAccountNo;
-    /** 读取账号（BANK_ACCOUNT_NO）；null表示未提供。 */
-    public JsonNode getBankAccountNo() { return bankAccountNo == null ? null : bankAccountNo.deepCopy(); }
-    /** 设置账号（BANK_ACCOUNT_NO）；不做未获证实的类型转换或默认值填充。 */
-    public void setBankAccountNo(JsonNode value) { bankAccountNo = value == null ? null : value.deepCopy(); }
+    /** 账号；外部字段account_no。 */
+    @JsonProperty("account_no") private String accountNo;
+    /** 读取账号（account_no）；null表示未提供。 */
+    public String getAccountNo() { return accountNo; }
+    /** 设置账号（account_no）；不做未获证实的类型转换或默认值填充。 */
+    public void setAccountNo(String value) { accountNo = value; }
 
 }

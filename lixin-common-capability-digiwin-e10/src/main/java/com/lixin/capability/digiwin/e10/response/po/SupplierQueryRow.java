@@ -7,127 +7,127 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_PO_SUPPLIER Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_PO_SUPPLIER Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class SupplierQueryRow extends E10ObservedRecord {
     /** 供应商编号；外部字段supplier_no。 */
-    @JsonProperty("supplier_no") private final JsonNode supplierNo;
+    @JsonProperty("supplier_no") private final String supplierNo;
     /** 交易对象群组编号；外部字段supplier_group_no。 */
-    @JsonProperty("supplier_group_no") private final JsonNode supplierGroupNo;
+    @JsonProperty("supplier_group_no") private final String supplierGroupNo;
     /** 交易对象群组名称；外部字段supplier_group_name。 */
-    @JsonProperty("supplier_group_name") private final JsonNode supplierGroupName;
+    @JsonProperty("supplier_group_name") private final String supplierGroupName;
     /** 供应商全称；外部字段supplier_full_name。 */
-    @JsonProperty("supplier_full_name") private final JsonNode supplierFullName;
+    @JsonProperty("supplier_full_name") private final String supplierFullName;
     /** 供应商简称；外部字段supplier_name。 */
-    @JsonProperty("supplier_name") private final JsonNode supplierName;
+    @JsonProperty("supplier_name") private final String supplierName;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 营业执照；外部字段business_license。 */
-    @JsonProperty("business_license") private final JsonNode businessLicense;
+    @JsonProperty("business_license") private final String businessLicense;
     /** 承运商；外部字段is_carrier。 */
     @JsonProperty("is_carrier") private final Boolean isCarrier;
     /** 单据来源；外部字段source_info。 */
-    @JsonProperty("source_info") private final JsonNode sourceInfo;
+    @JsonProperty("source_info") private final String sourceInfo;
     /** 内部供应商；外部字段internal_supplier。 */
     @JsonProperty("internal_supplier") private final Boolean internalSupplier;
     /** 负责人；外部字段leader_no。 */
-    @JsonProperty("leader_no") private final JsonNode leaderNo;
+    @JsonProperty("leader_no") private final String leaderNo;
     /** 注册地址；外部字段register_address。 */
-    @JsonProperty("register_address") private final JsonNode registerAddress;
+    @JsonProperty("register_address") private final String registerAddress;
     /** 注册资金；外部字段register_capital。 */
     @JsonProperty("register_capital") private final BigDecimal registerCapital;
     /** 注册资金货币编号；外部字段register_capital_currency_no。 */
-    @JsonProperty("register_capital_currency_no") private final JsonNode registerCapitalCurrencyNo;
+    @JsonProperty("register_capital_currency_no") private final String registerCapitalCurrencyNo;
     /** 注册资金货币名称；外部字段register_capital_currency_name。 */
-    @JsonProperty("register_capital_currency_name") private final JsonNode registerCapitalCurrencyName;
+    @JsonProperty("register_capital_currency_name") private final String registerCapitalCurrencyName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 成立日期；外部字段open_date。 */
     @JsonProperty("open_date") private final String openDate;
     /** 快捷码；外部字段shortcut。 */
-    @JsonProperty("shortcut") private final JsonNode shortcut;
+    @JsonProperty("shortcut") private final String shortcut;
     /** 停业日期；外部字段close_down_date。 */
     @JsonProperty("close_down_date") private final String closeDownDate;
     /** 员工人数；外部字段number_of_employees。 */
     @JsonProperty("number_of_employees") private final BigInteger numberOfEmployees;
     /** 税号；外部字段tax_no。 */
-    @JsonProperty("tax_no") private final JsonNode taxNo;
+    @JsonProperty("tax_no") private final String taxNo;
     /** 年营业额；外部字段annual_revenue。 */
     @JsonProperty("annual_revenue") private final BigDecimal annualRevenue;
     /** 年营业额货币编号；外部字段annual_revenue_currency_no。 */
-    @JsonProperty("annual_revenue_currency_no") private final JsonNode annualRevenueCurrencyNo;
+    @JsonProperty("annual_revenue_currency_no") private final String annualRevenueCurrencyNo;
     /** 年营业额货币名称；外部字段annual_revenue_currency_name。 */
-    @JsonProperty("annual_revenue_currency_name") private final JsonNode annualRevenueCurrencyName;
+    @JsonProperty("annual_revenue_currency_name") private final String annualRevenueCurrencyName;
     /** 登录名；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 用户名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 修改日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 登录名；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 用户名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 登录名；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 用户名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 登录名；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 用户名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
     /** 內部公司编号；外部字段internal_company_no。 */
-    @JsonProperty("internal_company_no") private final JsonNode internalCompanyNo;
+    @JsonProperty("internal_company_no") private final String internalCompanyNo;
     /** 內部公司名称；外部字段internal_company_name。 */
-    @JsonProperty("internal_company_name") private final JsonNode internalCompanyName;
+    @JsonProperty("internal_company_name") private final String internalCompanyName;
 
     private SupplierQueryRow(JsonNode node) {
         super(node);
-        supplierNo = value("supplier_no");
-        supplierGroupNo = value("supplier_group_no");
-        supplierGroupName = value("supplier_group_name");
-        supplierFullName = value("supplier_full_name");
-        supplierName = value("supplier_name");
-        approveStatus = value("approve_status");
-        businessLicense = value("business_license");
+        supplierNo = text("supplier_no");
+        supplierGroupNo = text("supplier_group_no");
+        supplierGroupName = text("supplier_group_name");
+        supplierFullName = text("supplier_full_name");
+        supplierName = text("supplier_name");
+        approveStatus = text("approve_status");
+        businessLicense = text("business_license");
         isCarrier = bool("is_carrier");
-        sourceInfo = value("source_info");
+        sourceInfo = text("source_info");
         internalSupplier = bool("internal_supplier");
-        leaderNo = value("leader_no");
-        registerAddress = value("register_address");
+        leaderNo = text("leader_no");
+        registerAddress = text("register_address");
         registerCapital = decimal("register_capital");
-        registerCapitalCurrencyNo = value("register_capital_currency_no");
-        registerCapitalCurrencyName = value("register_capital_currency_name");
-        remark = value("remark");
+        registerCapitalCurrencyNo = text("register_capital_currency_no");
+        registerCapitalCurrencyName = text("register_capital_currency_name");
+        remark = text("remark");
         openDate = text("open_date");
-        shortcut = value("shortcut");
+        shortcut = text("shortcut");
         closeDownDate = text("close_down_date");
         numberOfEmployees = integer("number_of_employees");
-        taxNo = value("tax_no");
+        taxNo = text("tax_no");
         annualRevenue = decimal("annual_revenue");
-        annualRevenueCurrencyNo = value("annual_revenue_currency_no");
-        annualRevenueCurrencyName = value("annual_revenue_currency_name");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        annualRevenueCurrencyNo = text("annual_revenue_currency_no");
+        annualRevenueCurrencyName = text("annual_revenue_currency_name");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
-        internalCompanyNo = value("internal_company_no");
-        internalCompanyName = value("internal_company_name");
+        internalCompanyNo = text("internal_company_no");
+        internalCompanyName = text("internal_company_name");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -135,58 +135,58 @@ public final class SupplierQueryRow extends E10ObservedRecord {
     public static SupplierQueryRow from(JsonNode node) { return new SupplierQueryRow(node); }
 
     /** 读取供应商编号（supplier_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierNo() { return supplierNo.deepCopy(); }
+    public String getSupplierNo() { return supplierNo; }
 
     /** 读取交易对象群组编号（supplier_group_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierGroupNo() { return supplierGroupNo.deepCopy(); }
+    public String getSupplierGroupNo() { return supplierGroupNo; }
 
     /** 读取交易对象群组名称（supplier_group_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierGroupName() { return supplierGroupName.deepCopy(); }
+    public String getSupplierGroupName() { return supplierGroupName; }
 
     /** 读取供应商全称（supplier_full_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierFullName() { return supplierFullName.deepCopy(); }
+    public String getSupplierFullName() { return supplierFullName; }
 
     /** 读取供应商简称（supplier_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSupplierName() { return supplierName.deepCopy(); }
+    public String getSupplierName() { return supplierName; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取营业执照（business_license）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBusinessLicense() { return businessLicense.deepCopy(); }
+    public String getBusinessLicense() { return businessLicense; }
 
     /** 读取承运商（is_carrier）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsCarrier() { return isCarrier; }
 
     /** 读取单据来源（source_info）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSourceInfo() { return sourceInfo.deepCopy(); }
+    public String getSourceInfo() { return sourceInfo; }
 
     /** 读取内部供应商（internal_supplier）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getInternalSupplier() { return internalSupplier; }
 
     /** 读取负责人（leader_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLeaderNo() { return leaderNo.deepCopy(); }
+    public String getLeaderNo() { return leaderNo; }
 
     /** 读取注册地址（register_address）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRegisterAddress() { return registerAddress.deepCopy(); }
+    public String getRegisterAddress() { return registerAddress; }
 
     /** 读取注册资金（register_capital）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getRegisterCapital() { return registerCapital; }
 
     /** 读取注册资金货币编号（register_capital_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo.deepCopy(); }
+    public String getRegisterCapitalCurrencyNo() { return registerCapitalCurrencyNo; }
 
     /** 读取注册资金货币名称（register_capital_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRegisterCapitalCurrencyName() { return registerCapitalCurrencyName.deepCopy(); }
+    public String getRegisterCapitalCurrencyName() { return registerCapitalCurrencyName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取成立日期（open_date）；缺失/null和未知字段可由getSource区分。 */
     public String getOpenDate() { return openDate; }
 
     /** 读取快捷码（shortcut）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getShortcut() { return shortcut.deepCopy(); }
+    public String getShortcut() { return shortcut; }
 
     /** 读取停业日期（close_down_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCloseDownDate() { return closeDownDate; }
@@ -195,57 +195,57 @@ public final class SupplierQueryRow extends E10ObservedRecord {
     public BigInteger getNumberOfEmployees() { return numberOfEmployees; }
 
     /** 读取税号（tax_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getTaxNo() { return taxNo.deepCopy(); }
+    public String getTaxNo() { return taxNo; }
 
     /** 读取年营业额（annual_revenue）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getAnnualRevenue() { return annualRevenue; }
 
     /** 读取年营业额货币编号（annual_revenue_currency_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo.deepCopy(); }
+    public String getAnnualRevenueCurrencyNo() { return annualRevenueCurrencyNo; }
 
     /** 读取年营业额货币名称（annual_revenue_currency_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAnnualRevenueCurrencyName() { return annualRevenueCurrencyName.deepCopy(); }
+    public String getAnnualRevenueCurrencyName() { return annualRevenueCurrencyName; }
 
     /** 读取登录名（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取用户名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取修改日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取登录名（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取用户名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取登录名（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取用户名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取登录名（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取用户名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }
 
     /** 读取內部公司编号（internal_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalCompanyNo() { return internalCompanyNo.deepCopy(); }
+    public String getInternalCompanyNo() { return internalCompanyNo; }
 
     /** 读取內部公司名称（internal_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInternalCompanyName() { return internalCompanyName.deepCopy(); }
+    public String getInternalCompanyName() { return internalCompanyName; }
 
 }

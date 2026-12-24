@@ -11,39 +11,39 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class FeatureGroupReadResponseDataFeatureGroupD extends E10ObservedRecord {
     /** 属性编号；外部字段feature_no。 */
-    @JsonProperty("feature_no") private final JsonNode featureNo;
+    @JsonProperty("feature_no") private final String featureNo;
     /** 属性名称；外部字段feature_name。 */
-    @JsonProperty("feature_name") private final JsonNode featureName;
+    @JsonProperty("feature_name") private final String featureName;
     /** 属性默认值；外部字段feature_value。 */
-    @JsonProperty("feature_value") private final JsonNode featureValue;
+    @JsonProperty("feature_value") private final String featureValue;
     /** 属性默认值描述；外部字段feature_value_desc。 */
-    @JsonProperty("feature_value_desc") private final JsonNode featureValueDesc;
+    @JsonProperty("feature_value_desc") private final String featureValueDesc;
     /** 纳入编码；外部字段in_coding。 */
-    @JsonProperty("in_coding") private final JsonNode inCoding;
+    @JsonProperty("in_coding") private final String inCoding;
     /** 段号；外部字段section_no。 */
-    @JsonProperty("section_no") private final JsonNode sectionNo;
+    @JsonProperty("section_no") private final String sectionNo;
     /** 相似性检查；外部字段similarity_check。 */
-    @JsonProperty("similarity_check") private final JsonNode similarityCheck;
+    @JsonProperty("similarity_check") private final String similarityCheck;
     /** 默认品名；外部字段default_item_name。 */
-    @JsonProperty("default_item_name") private final JsonNode defaultItemName;
+    @JsonProperty("default_item_name") private final String defaultItemName;
     /** 默认规格；外部字段default_item_spec。 */
-    @JsonProperty("default_item_spec") private final JsonNode defaultItemSpec;
+    @JsonProperty("default_item_spec") private final String defaultItemSpec;
     /** 品号分隔符；外部字段item_separator。 */
-    @JsonProperty("item_separator") private final JsonNode itemSeparator;
+    @JsonProperty("item_separator") private final String itemSeparator;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 统一设置；外部字段uniform_set。 */
-    @JsonProperty("uniform_set") private final JsonNode uniformSet;
+    @JsonProperty("uniform_set") private final String uniformSet;
     /** 取值方式；外部字段value_mode。 */
-    @JsonProperty("value_mode") private final JsonNode valueMode;
+    @JsonProperty("value_mode") private final String valueMode;
     /** 默认描述；外部字段default_item_desc。 */
-    @JsonProperty("default_item_desc") private final JsonNode defaultItemDesc;
+    @JsonProperty("default_item_desc") private final String defaultItemDesc;
     /** 分类名称；外部字段classification_name。 */
-    @JsonProperty("classification_name") private final JsonNode classificationName;
+    @JsonProperty("classification_name") private final String classificationName;
     /** 品名分隔符；外部字段item_name_separator。 */
-    @JsonProperty("item_name_separator") private final JsonNode itemNameSeparator;
+    @JsonProperty("item_name_separator") private final String itemNameSeparator;
     /** 规格分隔符；外部字段item_spec_separator。 */
-    @JsonProperty("item_spec_separator") private final JsonNode itemSpecSeparator;
+    @JsonProperty("item_spec_separator") private final String itemSpecSeparator;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -57,58 +57,58 @@ public final class FeatureGroupReadResponseDataFeatureGroupD extends E10Observed
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
     @JsonProperty("udf042") private final String udf042;
     /** 单据状态属性；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
 
     private FeatureGroupReadResponseDataFeatureGroupD(JsonNode node) {
         super(node);
-        featureNo = value("feature_no");
-        featureName = value("feature_name");
-        featureValue = value("feature_value");
-        featureValueDesc = value("feature_value_desc");
-        inCoding = value("in_coding");
-        sectionNo = value("section_no");
-        similarityCheck = value("similarity_check");
-        defaultItemName = value("default_item_name");
-        defaultItemSpec = value("default_item_spec");
-        itemSeparator = value("item_separator");
-        remark = value("remark");
-        uniformSet = value("uniform_set");
-        valueMode = value("value_mode");
-        defaultItemDesc = value("default_item_desc");
-        classificationName = value("classification_name");
-        itemNameSeparator = value("item_name_separator");
-        itemSpecSeparator = value("item_spec_separator");
+        featureNo = text("feature_no");
+        featureName = text("feature_name");
+        featureValue = text("feature_value");
+        featureValueDesc = text("feature_value_desc");
+        inCoding = text("in_coding");
+        sectionNo = text("section_no");
+        similarityCheck = text("similarity_check");
+        defaultItemName = text("default_item_name");
+        defaultItemSpec = text("default_item_spec");
+        itemSeparator = text("item_separator");
+        remark = text("remark");
+        uniformSet = text("uniform_set");
+        valueMode = text("value_mode");
+        defaultItemDesc = text("default_item_desc");
+        classificationName = text("classification_name");
+        itemNameSeparator = text("item_name_separator");
+        itemSpecSeparator = text("item_spec_separator");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
-        approveStatus = value("approve_status");
+        approveStatus = text("approve_status");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -116,55 +116,55 @@ public final class FeatureGroupReadResponseDataFeatureGroupD extends E10Observed
     public static FeatureGroupReadResponseDataFeatureGroupD from(JsonNode node) { return new FeatureGroupReadResponseDataFeatureGroupD(node); }
 
     /** 读取属性编号（feature_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureNo() { return featureNo.deepCopy(); }
+    public String getFeatureNo() { return featureNo; }
 
     /** 读取属性名称（feature_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureName() { return featureName.deepCopy(); }
+    public String getFeatureName() { return featureName; }
 
     /** 读取属性默认值（feature_value）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureValue() { return featureValue.deepCopy(); }
+    public String getFeatureValue() { return featureValue; }
 
     /** 读取属性默认值描述（feature_value_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getFeatureValueDesc() { return featureValueDesc.deepCopy(); }
+    public String getFeatureValueDesc() { return featureValueDesc; }
 
     /** 读取纳入编码（in_coding）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getInCoding() { return inCoding.deepCopy(); }
+    public String getInCoding() { return inCoding; }
 
     /** 读取段号（section_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSectionNo() { return sectionNo.deepCopy(); }
+    public String getSectionNo() { return sectionNo; }
 
     /** 读取相似性检查（similarity_check）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSimilarityCheck() { return similarityCheck.deepCopy(); }
+    public String getSimilarityCheck() { return similarityCheck; }
 
     /** 读取默认品名（default_item_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultItemName() { return defaultItemName.deepCopy(); }
+    public String getDefaultItemName() { return defaultItemName; }
 
     /** 读取默认规格（default_item_spec）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultItemSpec() { return defaultItemSpec.deepCopy(); }
+    public String getDefaultItemSpec() { return defaultItemSpec; }
 
     /** 读取品号分隔符（item_separator）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSeparator() { return itemSeparator.deepCopy(); }
+    public String getItemSeparator() { return itemSeparator; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取统一设置（uniform_set）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUniformSet() { return uniformSet.deepCopy(); }
+    public String getUniformSet() { return uniformSet; }
 
     /** 读取取值方式（value_mode）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getValueMode() { return valueMode.deepCopy(); }
+    public String getValueMode() { return valueMode; }
 
     /** 读取默认描述（default_item_desc）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getDefaultItemDesc() { return defaultItemDesc.deepCopy(); }
+    public String getDefaultItemDesc() { return defaultItemDesc; }
 
     /** 读取分类名称（classification_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getClassificationName() { return classificationName.deepCopy(); }
+    public String getClassificationName() { return classificationName; }
 
     /** 读取品名分隔符（item_name_separator）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemNameSeparator() { return itemNameSeparator.deepCopy(); }
+    public String getItemNameSeparator() { return itemNameSeparator; }
 
     /** 读取规格分隔符（item_spec_separator）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getItemSpecSeparator() { return itemSpecSeparator.deepCopy(); }
+    public String getItemSpecSeparator() { return itemSpecSeparator; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -185,22 +185,22 @@ public final class FeatureGroupReadResponseDataFeatureGroupD extends E10Observed
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
@@ -209,6 +209,6 @@ public final class FeatureGroupReadResponseDataFeatureGroupD extends E10Observed
     public String getUdf042() { return udf042; }
 
     /** 读取单据状态属性（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
 }

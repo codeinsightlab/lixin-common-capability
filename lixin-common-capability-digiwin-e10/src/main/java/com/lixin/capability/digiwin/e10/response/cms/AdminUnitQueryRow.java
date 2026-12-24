@@ -7,18 +7,18 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/** OAPI_CMS_ADMIN_UNIT Query，隐藏列若返回可从getSource读取；未确认的wire类型保留JsonNode；原始对象/未知字段始终保留，不推定必填。 */
+/** OAPI_CMS_ADMIN_UNIT Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String；原始对象/未知字段始终保留，不推定必填。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class AdminUnitQueryRow extends E10ObservedRecord {
     /** 行政单元编号；外部字段administration_unit_no。 */
-    @JsonProperty("administration_unit_no") private final JsonNode administrationUnitNo;
+    @JsonProperty("administration_unit_no") private final String administrationUnitNo;
     /** 行政单元名称；外部字段administration_unit_name。 */
-    @JsonProperty("administration_unit_name") private final JsonNode administrationUnitName;
+    @JsonProperty("administration_unit_name") private final String administrationUnitName;
     /** 上级行政单元名称；外部字段superior_administration_unit_name。 */
-    @JsonProperty("superior_administration_unit_name") private final JsonNode superiorAdministrationUnitName;
+    @JsonProperty("superior_administration_unit_name") private final String superiorAdministrationUnitName;
     /** 所属公司名称；外部字段belong_company_name。 */
-    @JsonProperty("belong_company_name") private final JsonNode belongCompanyName;
+    @JsonProperty("belong_company_name") private final String belongCompanyName;
     /** 虚拟组织；外部字段is_virtual_organization。 */
     @JsonProperty("is_virtual_organization") private final Boolean isVirtualOrganization;
     /** 生效日期；外部字段effective_date。 */
@@ -26,83 +26,83 @@ public final class AdminUnitQueryRow extends E10ObservedRecord {
     /** 失效日期；外部字段expiration_date。 */
     @JsonProperty("expiration_date") private final String expirationDate;
     /** 行政单元主管名称；外部字段administration_unit_supervisor_name。 */
-    @JsonProperty("administration_unit_supervisor_name") private final JsonNode administrationUnitSupervisorName;
+    @JsonProperty("administration_unit_supervisor_name") private final String administrationUnitSupervisorName;
     /** 行政单元收发人名称；外部字段administration_unit_transceiver_person_name。 */
-    @JsonProperty("administration_unit_transceiver_person_name") private final JsonNode administrationUnitTransceiverPersonName;
+    @JsonProperty("administration_unit_transceiver_person_name") private final String administrationUnitTransceiverPersonName;
     /** 行政单元阶层编号；外部字段administration_unit_level_no。 */
-    @JsonProperty("administration_unit_level_no") private final JsonNode administrationUnitLevelNo;
+    @JsonProperty("administration_unit_level_no") private final String administrationUnitLevelNo;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 状态；外部字段approve_status。 */
-    @JsonProperty("approve_status") private final JsonNode approveStatus;
+    @JsonProperty("approve_status") private final String approveStatus;
     /** 核决层级编号；外部字段verify_level_no。 */
-    @JsonProperty("verify_level_no") private final JsonNode verifyLevelNo;
+    @JsonProperty("verify_level_no") private final String verifyLevelNo;
     /** 核决层级名称；外部字段verify_level_name。 */
-    @JsonProperty("verify_level_name") private final JsonNode verifyLevelName;
+    @JsonProperty("verify_level_name") private final String verifyLevelName;
     /** 行政单元主管编号；外部字段administration_unit_supervisor_no。 */
-    @JsonProperty("administration_unit_supervisor_no") private final JsonNode administrationUnitSupervisorNo;
+    @JsonProperty("administration_unit_supervisor_no") private final String administrationUnitSupervisorNo;
     /** 上级行政单元编号；外部字段superior_administration_unit_no。 */
-    @JsonProperty("superior_administration_unit_no") private final JsonNode superiorAdministrationUnitNo;
+    @JsonProperty("superior_administration_unit_no") private final String superiorAdministrationUnitNo;
     /** 所属公司编号；外部字段belong_company_no。 */
-    @JsonProperty("belong_company_no") private final JsonNode belongCompanyNo;
+    @JsonProperty("belong_company_no") private final String belongCompanyNo;
     /** 行政单元收发人编号；外部字段administration_unit_transceiver_person_no。 */
-    @JsonProperty("administration_unit_transceiver_person_no") private final JsonNode administrationUnitTransceiverPersonNo;
+    @JsonProperty("administration_unit_transceiver_person_no") private final String administrationUnitTransceiverPersonNo;
     /** 审核人编号；外部字段approver_no。 */
-    @JsonProperty("approver_no") private final JsonNode approverNo;
+    @JsonProperty("approver_no") private final String approverNo;
     /** 审核人姓名；外部字段approver_name。 */
-    @JsonProperty("approver_name") private final JsonNode approverName;
+    @JsonProperty("approver_name") private final String approverName;
     /** 审核日期；外部字段approve_date。 */
     @JsonProperty("approve_date") private final String approveDate;
     /** 创建者编号；外部字段create_user_no。 */
-    @JsonProperty("create_user_no") private final JsonNode createUserNo;
+    @JsonProperty("create_user_no") private final String createUserNo;
     /** 创建者姓名；外部字段create_user_name。 */
-    @JsonProperty("create_user_name") private final JsonNode createUserName;
+    @JsonProperty("create_user_name") private final String createUserName;
     /** 创建日期；外部字段create_date。 */
     @JsonProperty("create_date") private final String createDate;
     /** 最后修改人编号；外部字段last_modify_user_no。 */
-    @JsonProperty("last_modify_user_no") private final JsonNode lastModifyUserNo;
+    @JsonProperty("last_modify_user_no") private final String lastModifyUserNo;
     /** 最后修改人姓名；外部字段last_modify_user_name。 */
-    @JsonProperty("last_modify_user_name") private final JsonNode lastModifyUserName;
+    @JsonProperty("last_modify_user_name") private final String lastModifyUserName;
     /** 最后修改日期；外部字段last_modify_date。 */
     @JsonProperty("last_modify_date") private final String lastModifyDate;
     /** 修改人编号；外部字段modify_user_no。 */
-    @JsonProperty("modify_user_no") private final JsonNode modifyUserNo;
+    @JsonProperty("modify_user_no") private final String modifyUserNo;
     /** 修改人姓名；外部字段modify_user_name。 */
-    @JsonProperty("modify_user_name") private final JsonNode modifyUserName;
+    @JsonProperty("modify_user_name") private final String modifyUserName;
     /** 修改日期；外部字段modify_date。 */
     @JsonProperty("modify_date") private final String modifyDate;
 
     private AdminUnitQueryRow(JsonNode node) {
         super(node);
-        administrationUnitNo = value("administration_unit_no");
-        administrationUnitName = value("administration_unit_name");
-        superiorAdministrationUnitName = value("superior_administration_unit_name");
-        belongCompanyName = value("belong_company_name");
+        administrationUnitNo = text("administration_unit_no");
+        administrationUnitName = text("administration_unit_name");
+        superiorAdministrationUnitName = text("superior_administration_unit_name");
+        belongCompanyName = text("belong_company_name");
         isVirtualOrganization = bool("is_virtual_organization");
         effectiveDate = text("effective_date");
         expirationDate = text("expiration_date");
-        administrationUnitSupervisorName = value("administration_unit_supervisor_name");
-        administrationUnitTransceiverPersonName = value("administration_unit_transceiver_person_name");
-        administrationUnitLevelNo = value("administration_unit_level_no");
-        remark = value("remark");
-        approveStatus = value("approve_status");
-        verifyLevelNo = value("verify_level_no");
-        verifyLevelName = value("verify_level_name");
-        administrationUnitSupervisorNo = value("administration_unit_supervisor_no");
-        superiorAdministrationUnitNo = value("superior_administration_unit_no");
-        belongCompanyNo = value("belong_company_no");
-        administrationUnitTransceiverPersonNo = value("administration_unit_transceiver_person_no");
-        approverNo = value("approver_no");
-        approverName = value("approver_name");
+        administrationUnitSupervisorName = text("administration_unit_supervisor_name");
+        administrationUnitTransceiverPersonName = text("administration_unit_transceiver_person_name");
+        administrationUnitLevelNo = text("administration_unit_level_no");
+        remark = text("remark");
+        approveStatus = text("approve_status");
+        verifyLevelNo = text("verify_level_no");
+        verifyLevelName = text("verify_level_name");
+        administrationUnitSupervisorNo = text("administration_unit_supervisor_no");
+        superiorAdministrationUnitNo = text("superior_administration_unit_no");
+        belongCompanyNo = text("belong_company_no");
+        administrationUnitTransceiverPersonNo = text("administration_unit_transceiver_person_no");
+        approverNo = text("approver_no");
+        approverName = text("approver_name");
         approveDate = text("approve_date");
-        createUserNo = value("create_user_no");
-        createUserName = value("create_user_name");
+        createUserNo = text("create_user_no");
+        createUserName = text("create_user_name");
         createDate = text("create_date");
-        lastModifyUserNo = value("last_modify_user_no");
-        lastModifyUserName = value("last_modify_user_name");
+        lastModifyUserNo = text("last_modify_user_no");
+        lastModifyUserName = text("last_modify_user_name");
         lastModifyDate = text("last_modify_date");
-        modifyUserNo = value("modify_user_no");
-        modifyUserName = value("modify_user_name");
+        modifyUserNo = text("modify_user_no");
+        modifyUserName = text("modify_user_name");
         modifyDate = text("modify_date");
     }
 
@@ -111,16 +111,16 @@ public final class AdminUnitQueryRow extends E10ObservedRecord {
     public static AdminUnitQueryRow from(JsonNode node) { return new AdminUnitQueryRow(node); }
 
     /** 读取行政单元编号（administration_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitNo() { return administrationUnitNo.deepCopy(); }
+    public String getAdministrationUnitNo() { return administrationUnitNo; }
 
     /** 读取行政单元名称（administration_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitName() { return administrationUnitName.deepCopy(); }
+    public String getAdministrationUnitName() { return administrationUnitName; }
 
     /** 读取上级行政单元名称（superior_administration_unit_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSuperiorAdministrationUnitName() { return superiorAdministrationUnitName.deepCopy(); }
+    public String getSuperiorAdministrationUnitName() { return superiorAdministrationUnitName; }
 
     /** 读取所属公司名称（belong_company_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBelongCompanyName() { return belongCompanyName.deepCopy(); }
+    public String getBelongCompanyName() { return belongCompanyName; }
 
     /** 读取虚拟组织（is_virtual_organization）；缺失/null和未知字段可由getSource区分。 */
     public Boolean getIsVirtualOrganization() { return isVirtualOrganization; }
@@ -132,70 +132,70 @@ public final class AdminUnitQueryRow extends E10ObservedRecord {
     public String getExpirationDate() { return expirationDate; }
 
     /** 读取行政单元主管名称（administration_unit_supervisor_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitSupervisorName() { return administrationUnitSupervisorName.deepCopy(); }
+    public String getAdministrationUnitSupervisorName() { return administrationUnitSupervisorName; }
 
     /** 读取行政单元收发人名称（administration_unit_transceiver_person_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitTransceiverPersonName() { return administrationUnitTransceiverPersonName.deepCopy(); }
+    public String getAdministrationUnitTransceiverPersonName() { return administrationUnitTransceiverPersonName; }
 
     /** 读取行政单元阶层编号（administration_unit_level_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitLevelNo() { return administrationUnitLevelNo.deepCopy(); }
+    public String getAdministrationUnitLevelNo() { return administrationUnitLevelNo; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取状态（approve_status）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproveStatus() { return approveStatus.deepCopy(); }
+    public String getApproveStatus() { return approveStatus; }
 
     /** 读取核决层级编号（verify_level_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVerifyLevelNo() { return verifyLevelNo.deepCopy(); }
+    public String getVerifyLevelNo() { return verifyLevelNo; }
 
     /** 读取核决层级名称（verify_level_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getVerifyLevelName() { return verifyLevelName.deepCopy(); }
+    public String getVerifyLevelName() { return verifyLevelName; }
 
     /** 读取行政单元主管编号（administration_unit_supervisor_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitSupervisorNo() { return administrationUnitSupervisorNo.deepCopy(); }
+    public String getAdministrationUnitSupervisorNo() { return administrationUnitSupervisorNo; }
 
     /** 读取上级行政单元编号（superior_administration_unit_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getSuperiorAdministrationUnitNo() { return superiorAdministrationUnitNo.deepCopy(); }
+    public String getSuperiorAdministrationUnitNo() { return superiorAdministrationUnitNo; }
 
     /** 读取所属公司编号（belong_company_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getBelongCompanyNo() { return belongCompanyNo.deepCopy(); }
+    public String getBelongCompanyNo() { return belongCompanyNo; }
 
     /** 读取行政单元收发人编号（administration_unit_transceiver_person_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getAdministrationUnitTransceiverPersonNo() { return administrationUnitTransceiverPersonNo.deepCopy(); }
+    public String getAdministrationUnitTransceiverPersonNo() { return administrationUnitTransceiverPersonNo; }
 
     /** 读取审核人编号（approver_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverNo() { return approverNo.deepCopy(); }
+    public String getApproverNo() { return approverNo; }
 
     /** 读取审核人姓名（approver_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getApproverName() { return approverName.deepCopy(); }
+    public String getApproverName() { return approverName; }
 
     /** 读取审核日期（approve_date）；缺失/null和未知字段可由getSource区分。 */
     public String getApproveDate() { return approveDate; }
 
     /** 读取创建者编号（create_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserNo() { return createUserNo.deepCopy(); }
+    public String getCreateUserNo() { return createUserNo; }
 
     /** 读取创建者姓名（create_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getCreateUserName() { return createUserName.deepCopy(); }
+    public String getCreateUserName() { return createUserName; }
 
     /** 读取创建日期（create_date）；缺失/null和未知字段可由getSource区分。 */
     public String getCreateDate() { return createDate; }
 
     /** 读取最后修改人编号（last_modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserNo() { return lastModifyUserNo.deepCopy(); }
+    public String getLastModifyUserNo() { return lastModifyUserNo; }
 
     /** 读取最后修改人姓名（last_modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getLastModifyUserName() { return lastModifyUserName.deepCopy(); }
+    public String getLastModifyUserName() { return lastModifyUserName; }
 
     /** 读取最后修改日期（last_modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getLastModifyDate() { return lastModifyDate; }
 
     /** 读取修改人编号（modify_user_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserNo() { return modifyUserNo.deepCopy(); }
+    public String getModifyUserNo() { return modifyUserNo; }
 
     /** 读取修改人姓名（modify_user_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getModifyUserName() { return modifyUserName.deepCopy(); }
+    public String getModifyUserName() { return modifyUserName; }
 
     /** 读取修改日期（modify_date）；缺失/null和未知字段可由getSource区分。 */
     public String getModifyDate() { return modifyDate; }

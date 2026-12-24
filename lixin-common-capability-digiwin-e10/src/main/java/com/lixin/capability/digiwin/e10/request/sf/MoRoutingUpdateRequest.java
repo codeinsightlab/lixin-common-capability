@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.sf;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,11 +12,11 @@ import java.util.List;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRoutingUpdateRequest {
     /** 工单单号；外部字段wo_no。 */
-    @JsonProperty("wo_no") private JsonNode woNo;
+    @JsonProperty("wo_no") private String woNo;
     /** 读取工单单号（wo_no）；null表示未提供。 */
-    public JsonNode getWoNo() { return woNo == null ? null : woNo.deepCopy(); }
+    public String getWoNo() { return woNo; }
     /** 设置工单单号（wo_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setWoNo(JsonNode value) { woNo = value == null ? null : value.deepCopy(); }
+    public void setWoNo(String value) { woNo = value; }
 
     /** 工单工艺单身；外部字段wo_op_detail。 */
     @JsonProperty("wo_op_detail") private List<MoRoutingUpdateDetail> woOpDetail;

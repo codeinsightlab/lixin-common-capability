@@ -10,17 +10,17 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class WorkCenterReadResponseDataWorkCenterDTeam extends E10ObservedRecord {
     /** 工作组编号；外部字段work_team_no。 */
-    @JsonProperty("work_team_no") private final JsonNode workTeamNo;
+    @JsonProperty("work_team_no") private final String workTeamNo;
     /** 工作组名称；外部字段work_team_name。 */
-    @JsonProperty("work_team_name") private final JsonNode workTeamName;
+    @JsonProperty("work_team_name") private final String workTeamName;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
 
     private WorkCenterReadResponseDataWorkCenterDTeam(JsonNode node) {
         super(node);
-        workTeamNo = value("work_team_no");
-        workTeamName = value("work_team_name");
-        remark = value("remark");
+        workTeamNo = text("work_team_no");
+        workTeamName = text("work_team_name");
+        remark = text("remark");
     }
 
     /** 从单个原始对象构造只读视图；不触发HTTP。 */
@@ -28,12 +28,12 @@ public final class WorkCenterReadResponseDataWorkCenterDTeam extends E10Observed
     public static WorkCenterReadResponseDataWorkCenterDTeam from(JsonNode node) { return new WorkCenterReadResponseDataWorkCenterDTeam(node); }
 
     /** 读取工作组编号（work_team_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkTeamNo() { return workTeamNo.deepCopy(); }
+    public String getWorkTeamNo() { return workTeamNo; }
 
     /** 读取工作组名称（work_team_name）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getWorkTeamName() { return workTeamName.deepCopy(); }
+    public String getWorkTeamName() { return workTeamName; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
 }

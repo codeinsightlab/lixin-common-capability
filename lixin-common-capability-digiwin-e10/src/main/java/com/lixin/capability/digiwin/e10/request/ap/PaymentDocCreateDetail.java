@@ -2,7 +2,6 @@
 package com.lixin.capability.digiwin.e10.request.ap;
 
 import com.fasterxml.jackson.annotation.*;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigInteger;
 
 /** OAPI_AP_PAYMENT_DOC Create_0001 request path=PAYMENT_DOC_D；只收录已定义字段，字段白名单不是必填规则。 */
@@ -39,11 +38,11 @@ public final class PaymentDocCreateDetail {
     public void setSettlementMethodNo(String value) { settlementMethodNo = value; }
 
     /** 银行账号；外部字段bank_account_no。 */
-    @JsonProperty("bank_account_no") private JsonNode bankAccountNo;
+    @JsonProperty("bank_account_no") private String bankAccountNo;
     /** 读取银行账号（bank_account_no）；null表示未提供。 */
-    public JsonNode getBankAccountNo() { return bankAccountNo == null ? null : bankAccountNo.deepCopy(); }
+    public String getBankAccountNo() { return bankAccountNo; }
     /** 设置银行账号（bank_account_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setBankAccountNo(JsonNode value) { bankAccountNo = value == null ? null : value.deepCopy(); }
+    public void setBankAccountNo(String value) { bankAccountNo = value; }
 
     /** 费用编号；外部字段expense_no。 */
     @JsonProperty("expense_no") private String expenseNo;
@@ -53,53 +52,53 @@ public final class PaymentDocCreateDetail {
     public void setExpenseNo(String value) { expenseNo = value; }
 
     /** 结算号；外部字段settlement_no。 */
-    @JsonProperty("settlement_no") private JsonNode settlementNo;
+    @JsonProperty("settlement_no") private String settlementNo;
     /** 读取结算号（settlement_no）；null表示未提供。 */
-    public JsonNode getSettlementNo() { return settlementNo == null ? null : settlementNo.deepCopy(); }
+    public String getSettlementNo() { return settlementNo; }
     /** 设置结算号（settlement_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementNo(JsonNode value) { settlementNo = value == null ? null : value.deepCopy(); }
+    public void setSettlementNo(String value) { settlementNo = value; }
 
     /** 结算日期；外部字段settlement_date。 */
-    @JsonProperty("settlement_date") private JsonNode settlementDate;
+    @JsonProperty("settlement_date") private String settlementDate;
     /** 读取结算日期（settlement_date）；null表示未提供。 */
-    public JsonNode getSettlementDate() { return settlementDate == null ? null : settlementDate.deepCopy(); }
+    public String getSettlementDate() { return settlementDate; }
     /** 设置结算日期（settlement_date）；不做未获证实的类型转换或默认值填充。 */
-    public void setSettlementDate(JsonNode value) { settlementDate = value == null ? null : value.deepCopy(); }
+    public void setSettlementDate(String value) { settlementDate = value; }
 
     /** 到期日；外部字段duedate。 */
-    @JsonProperty("duedate") private JsonNode duedate;
+    @JsonProperty("duedate") private String duedate;
     /** 读取到期日（duedate）；null表示未提供。 */
-    public JsonNode getDuedate() { return duedate == null ? null : duedate.deepCopy(); }
+    public String getDuedate() { return duedate; }
     /** 设置到期日（duedate）；不做未获证实的类型转换或默认值填充。 */
-    public void setDuedate(JsonNode value) { duedate = value == null ? null : value.deepCopy(); }
+    public void setDuedate(String value) { duedate = value; }
 
     /** 货币编号；外部字段currency_no。 */
-    @JsonProperty("currency_no") private JsonNode currencyNo;
+    @JsonProperty("currency_no") private String currencyNo;
     /** 读取货币编号（currency_no）；null表示未提供。 */
-    public JsonNode getCurrencyNo() { return currencyNo == null ? null : currencyNo.deepCopy(); }
+    public String getCurrencyNo() { return currencyNo; }
     /** 设置货币编号（currency_no）；不做未获证实的类型转换或默认值填充。 */
-    public void setCurrencyNo(JsonNode value) { currencyNo = value == null ? null : value.deepCopy(); }
+    public void setCurrencyNo(String value) { currencyNo = value; }
 
     /** 汇率；外部字段exchange_rate。 */
-    @JsonProperty("exchange_rate") private JsonNode exchangeRate;
+    @JsonProperty("exchange_rate") private String exchangeRate;
     /** 读取汇率（exchange_rate）；null表示未提供。 */
-    public JsonNode getExchangeRate() { return exchangeRate == null ? null : exchangeRate.deepCopy(); }
+    public String getExchangeRate() { return exchangeRate; }
     /** 设置汇率（exchange_rate）；不做未获证实的类型转换或默认值填充。 */
-    public void setExchangeRate(JsonNode value) { exchangeRate = value == null ? null : value.deepCopy(); }
+    public void setExchangeRate(String value) { exchangeRate = value; }
 
     /** 原币金额；外部字段trans_curr_amount。 */
-    @JsonProperty("trans_curr_amount") private JsonNode transCurrAmount;
+    @JsonProperty("trans_curr_amount") private String transCurrAmount;
     /** 读取原币金额（trans_curr_amount）；null表示未提供。 */
-    public JsonNode getTransCurrAmount() { return transCurrAmount == null ? null : transCurrAmount.deepCopy(); }
+    public String getTransCurrAmount() { return transCurrAmount; }
     /** 设置原币金额（trans_curr_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setTransCurrAmount(JsonNode value) { transCurrAmount = value == null ? null : value.deepCopy(); }
+    public void setTransCurrAmount(String value) { transCurrAmount = value; }
 
     /** 本币金额；外部字段local_curr_amount。 */
-    @JsonProperty("local_curr_amount") private JsonNode localCurrAmount;
+    @JsonProperty("local_curr_amount") private String localCurrAmount;
     /** 读取本币金额（local_curr_amount）；null表示未提供。 */
-    public JsonNode getLocalCurrAmount() { return localCurrAmount == null ? null : localCurrAmount.deepCopy(); }
+    public String getLocalCurrAmount() { return localCurrAmount; }
     /** 设置本币金额（local_curr_amount）；不做未获证实的类型转换或默认值填充。 */
-    public void setLocalCurrAmount(JsonNode value) { localCurrAmount = value == null ? null : value.deepCopy(); }
+    public void setLocalCurrAmount(String value) { localCurrAmount = value; }
 
     /** 备注；外部字段remark。 */
     @JsonProperty("remark") private String remark;

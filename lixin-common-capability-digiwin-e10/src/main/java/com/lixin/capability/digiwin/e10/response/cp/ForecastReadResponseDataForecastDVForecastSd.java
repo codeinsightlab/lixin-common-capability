@@ -14,13 +14,13 @@ public final class ForecastReadResponseDataForecastDVForecastSd extends E10Obser
     /** 序号；外部字段seq。 */
     @JsonProperty("seq") private final BigInteger seq;
     /** 列序号；外部字段columns_no。 */
-    @JsonProperty("columns_no") private final JsonNode columnsNo;
+    @JsonProperty("columns_no") private final String columnsNo;
     /** 预测来源；外部字段forecast_source。 */
-    @JsonProperty("forecast_source") private final JsonNode forecastSource;
+    @JsonProperty("forecast_source") private final String forecastSource;
     /** 预测数量；外部字段forecast_qty。 */
     @JsonProperty("forecast_qty") private final BigDecimal forecastQty;
     /** 备注；外部字段remark。 */
-    @JsonProperty("remark") private final JsonNode remark;
+    @JsonProperty("remark") private final String remark;
     /** 自定义字段0；外部字段udf001。 */
     @JsonProperty("udf001") private final BigDecimal udf001;
     /** 自定义字段1；外部字段udf002。 */
@@ -34,17 +34,17 @@ public final class ForecastReadResponseDataForecastDVForecastSd extends E10Obser
     /** 自定义字段5；外部字段udf013。 */
     @JsonProperty("udf013") private final BigDecimal udf013;
     /** 自定义字段6；外部字段udf021。 */
-    @JsonProperty("udf021") private final JsonNode udf021;
+    @JsonProperty("udf021") private final String udf021;
     /** 自定义字段7；外部字段udf022。 */
-    @JsonProperty("udf022") private final JsonNode udf022;
+    @JsonProperty("udf022") private final String udf022;
     /** 自定义字段8；外部字段udf023。 */
-    @JsonProperty("udf023") private final JsonNode udf023;
+    @JsonProperty("udf023") private final String udf023;
     /** 自定义字段9；外部字段udf024。 */
-    @JsonProperty("udf024") private final JsonNode udf024;
+    @JsonProperty("udf024") private final String udf024;
     /** 自定义字段10；外部字段udf025。 */
-    @JsonProperty("udf025") private final JsonNode udf025;
+    @JsonProperty("udf025") private final String udf025;
     /** 自定义字段11；外部字段udf026。 */
-    @JsonProperty("udf026") private final JsonNode udf026;
+    @JsonProperty("udf026") private final String udf026;
     /** 自定义字段12；外部字段udf041。 */
     @JsonProperty("udf041") private final String udf041;
     /** 自定义字段13；外部字段udf042。 */
@@ -53,22 +53,22 @@ public final class ForecastReadResponseDataForecastDVForecastSd extends E10Obser
     private ForecastReadResponseDataForecastDVForecastSd(JsonNode node) {
         super(node);
         seq = exchangeInteger("seq");
-        columnsNo = value("columns_no");
-        forecastSource = value("forecast_source");
+        columnsNo = text("columns_no");
+        forecastSource = text("forecast_source");
         forecastQty = exchangeDecimal("forecast_qty");
-        remark = value("remark");
+        remark = text("remark");
         udf001 = exchangeDecimal("udf001");
         udf002 = exchangeDecimal("udf002");
         udf003 = exchangeDecimal("udf003");
         udf011 = exchangeDecimal("udf011");
         udf012 = exchangeDecimal("udf012");
         udf013 = exchangeDecimal("udf013");
-        udf021 = value("udf021");
-        udf022 = value("udf022");
-        udf023 = value("udf023");
-        udf024 = value("udf024");
-        udf025 = value("udf025");
-        udf026 = value("udf026");
+        udf021 = text("udf021");
+        udf022 = text("udf022");
+        udf023 = text("udf023");
+        udf024 = text("udf024");
+        udf025 = text("udf025");
+        udf026 = text("udf026");
         udf041 = text("udf041");
         udf042 = text("udf042");
     }
@@ -81,16 +81,16 @@ public final class ForecastReadResponseDataForecastDVForecastSd extends E10Obser
     public BigInteger getSeq() { return seq; }
 
     /** 读取列序号（columns_no）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getColumnsNo() { return columnsNo.deepCopy(); }
+    public String getColumnsNo() { return columnsNo; }
 
     /** 读取预测来源（forecast_source）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getForecastSource() { return forecastSource.deepCopy(); }
+    public String getForecastSource() { return forecastSource; }
 
     /** 读取预测数量（forecast_qty）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getForecastQty() { return forecastQty; }
 
     /** 读取备注（remark）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getRemark() { return remark.deepCopy(); }
+    public String getRemark() { return remark; }
 
     /** 读取自定义字段0（udf001）；缺失/null和未知字段可由getSource区分。 */
     public BigDecimal getUdf001() { return udf001; }
@@ -111,22 +111,22 @@ public final class ForecastReadResponseDataForecastDVForecastSd extends E10Obser
     public BigDecimal getUdf013() { return udf013; }
 
     /** 读取自定义字段6（udf021）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf021() { return udf021.deepCopy(); }
+    public String getUdf021() { return udf021; }
 
     /** 读取自定义字段7（udf022）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf022() { return udf022.deepCopy(); }
+    public String getUdf022() { return udf022; }
 
     /** 读取自定义字段8（udf023）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf023() { return udf023.deepCopy(); }
+    public String getUdf023() { return udf023; }
 
     /** 读取自定义字段9（udf024）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf024() { return udf024.deepCopy(); }
+    public String getUdf024() { return udf024; }
 
     /** 读取自定义字段10（udf025）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf025() { return udf025.deepCopy(); }
+    public String getUdf025() { return udf025; }
 
     /** 读取自定义字段11（udf026）；缺失/null和未知字段可由getSource区分。 */
-    public JsonNode getUdf026() { return udf026.deepCopy(); }
+    public String getUdf026() { return udf026; }
 
     /** 读取自定义字段12（udf041）；缺失/null和未知字段可由getSource区分。 */
     public String getUdf041() { return udf041; }
