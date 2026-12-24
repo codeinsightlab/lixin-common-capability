@@ -148,7 +148,7 @@ class E10AllGatewayContractTest {
                                 for (Element candidate : all(project, "DataExchangeProjectItem")) if (path.equals(text(candidate, "Path"))) item = candidate;
                                 assertNotNull(item); Element config = child(child(item, tag), tag); assertNotNull(config);
                                 Element info = infos.get(path); assertNotNull(info); Map<String, String> mapping = mappings(info);
-                                boolean request = direction.equals("request"), internal = request && operation.path("keyMode").asBoolean();
+                                boolean request = direction.equals("request"), keyMode = request && operation.path("keyMode").asBoolean();
                                 String props = text(config, "Properties"), keyProps = "";
                                 if (request) {
                                     Element locators = child(info, "DataLocators"), locator = null;
@@ -156,12 +156,14 @@ class E10AllGatewayContractTest {
                                         if (candidate instanceof Element && text((Element) candidate, "Id").equals(text(config, "DataLocator"))) locator = (Element) candidate;
                                     keyProps = locator == null ? "" : text(locator, "Properties");
                                 }
-                                if (request && (internal || props.isEmpty())) props = keyProps;
+                                if (request && (keyMode || props.isEmpty())) props = keyProps;
                                 Set<String> expected = new HashSet<>();
                                 if (!props.isEmpty()) for (String property : props.split(",")) {
-                                    String alias = internal ? property : mapping.get(property); if (alias != null) expected.add(alias);
+                                    String alias = mapping.get(property);
+                                    if (keyMode) assertNotNull(alias, property);
+                                    if (alias != null) assertTrue(expected.add(alias), alias);
                                 }
-                                if (request && !internal && op.equals("Update") && !keyProps.isEmpty())
+                                if (request && !keyMode && op.equals("Update") && !keyProps.isEmpty())
                                     for (String property : keyProps.split(",")) if (mapping.get(property) != null) expected.add(mapping.get(property));
                                 for (JsonNode other : operation.path(direction)) {
                                     String nested = other.path("path").asText(); if (nested.isEmpty()) continue;
@@ -236,8 +238,9 @@ class E10AllGatewayContractTest {
                             }
                             Set<String> bound = new TreeSet<>();
                             for (JsonNode field : node.path("fields")) if (!field.has("childPath")) {
-                                assertEquals(field.path("property").asText(), field.path("alias").asText());
-                                bound.add(field.path("alias").asText());
+                                String property = field.path("property").asText();
+                                assertEquals(aliases.get(property), field.path("alias").asText());
+                                assertTrue(bound.add(property));
                             }
                             assertEquals(keys, bound); // Do not silently promote project fields into locator-key JSON.
                         }

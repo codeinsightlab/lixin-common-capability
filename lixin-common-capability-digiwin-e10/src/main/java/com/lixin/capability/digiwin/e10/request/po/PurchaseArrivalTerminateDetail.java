@@ -4,16 +4,16 @@ package com.lixin.capability.digiwin.e10.request.po;
 import com.fasterxml.jackson.annotation.*;
 import java.math.BigInteger;
 
-/** OAPI_PO_PURCHASE_ARRIVAL Terminate_0001 request path=PURCHASE_ARRIVAL_D；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_PO_PURCHASE_ARRIVAL Terminate_0001 request path=PURCHASE_ARRIVAL_D；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class PurchaseArrivalTerminateDetail {
-    /** 序号；外部字段SequenceNumber。 */
-    @JsonProperty("SequenceNumber") private BigInteger sequenceNumber;
-    /** 读取序号（SequenceNumber）；null表示未提供。 */
-    public BigInteger getSequenceNumber() { return sequenceNumber; }
-    /** 设置序号（SequenceNumber）；不做未获证实的类型转换或默认值填充。 */
-    public void setSequenceNumber(BigInteger value) { sequenceNumber = value; }
+    /** 序号；外部字段doc_no_seq。 */
+    @JsonProperty("doc_no_seq") private BigInteger docNoSeq;
+    /** 读取序号（doc_no_seq）；null表示未提供。 */
+    public BigInteger getDocNoSeq() { return docNoSeq; }
+    /** 设置序号（doc_no_seq）；不做未获证实的类型转换或默认值填充。 */
+    public void setDocNoSeq(BigInteger value) { docNoSeq = value; }
 
 }

@@ -43,11 +43,13 @@ class E10OapiMoReadProbeIT {
                 Object leaf = group.getClass().getMethod(accessor).invoke(group);
                 E10BusinessResponse query = invoke(leaf, "query", queryParameter(), entries);
                 String key = documentKey(query);
-                if (key != null) {
-                    Class<?> input = java.util.Arrays.stream(leaf.getClass().getDeclaredMethods())
-                            .filter(m -> m.getName().equals("read") && m.getParameterTypes()[0] != java.util.List.class)
-                            .findFirst().get().getParameterTypes()[0];
-                    Object read = JSON.treeToValue(JSON.createObjectNode().put("DOC_NO", key), input);
+                Class<?> input = Arrays.stream(leaf.getClass().getDeclaredMethods())
+                        .filter(m -> m.getName().equals("read") && m.getParameterTypes()[0] != List.class)
+                        .findFirst().get().getParameterTypes()[0];
+                List<com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition> keys =
+                        JSON.getDeserializationConfig().introspect(JSON.constructType(input)).findProperties();
+                if (key != null && keys.size() == 1 && "doc_no".equals(keys.get(0).getName())) {
+                    Object read = JSON.treeToValue(JSON.createObjectNode().put("doc_no", key), input);
                     invoke(leaf, "read", read, entries);
                 } else {
                     ObjectNode skipped = entries.addObject();
@@ -138,7 +140,7 @@ class E10OapiMoReadProbeIT {
         item.set("parameterSchema", schema);
     }
 
-    /** Exact key values exist in memory only. DOC_NO is a read candidate based on ktg-mes serialization. */
+    /** Exact key values exist in memory only. Only single doc_no locators are probed. */
     private static String documentKey(E10BusinessResponse result) {
         if (!(result instanceof E10QueryBusinessResponse)) return null;
         JsonNode rows = successParameter(result).path("rows");

@@ -2,7 +2,18 @@
 
 适用于业务项目接入 `lixin-common-capability-digiwin-e10`，或 AI 为调用方编写接入代码。以当前源码及 [README](../README.md#鼎捷-e10) 为准；历史联调授权与阶段报告不构成新一轮 ERP 调用授权。
 
-**下列未确认交换契约仍暂停研究。** 8项已知操作的生命周期为`DEFERRED`、契约状态为`CONTRACT_UNVERIFIED`，共10个额外项目属性尚未确认外部JSON绑定，类型化请求不完整。状态仅为元数据及API文档标记，不改变既有调用能力。不得因发现这些Known Limitations自动研究DCXML、修复绑定或请求ERP；恢复须有用户明确的新阶段指令。详见[阶段性收尾报告](../docs/reviews/digiwin-e10-stage-closeout.md)。
+## KTG-MES 接入前先判断新旧接口
+
+先在 KTG-MES 按 E10 服务名、业务对象和操作查找调用方，遵守其根目录 AGENTS.md。下表只适用于 KTG-MES。
+
+| 场景 | 处理方式 |
+|---|---|
+| 已有且验证过的 E10 接口，包括新页面复用旧接口 | 复用原调用链，未经明确授权不迁移。无需套用下方 SDK 示例 |
+| 新增 E10 接口或已明确授权的迁移 | 在公共仓库用 `scripts/find-e10.py` 定位契约，核对实际依赖版本，按下文接入 |
+| 同一流程涉及新旧操作 | 逐操作选择入口。例如已有 Query、新增 Read 时，只为 Read 接入 SDK |
+| 找不到接口或字段绑定未确认 | 记录缺口，先核对定义。不得复制旧 HTTP 实现、双发或失败后切换实现重试 |
+
+已标记 `DEFERRED` 的 8 项操作另见第 7 节。没有明确的新阶段授权，不恢复绑定研究或真实 ERP 验证。
 
 ## 1. 先选择调用入口
 
@@ -23,15 +34,15 @@
 
 ### 初始化与释放
 
-- 一套应用只调用一次 `E10OapiClient.builder().endpoint(...).host(...).service(...).buildRegistry()`。校验配置并创建一个 Client、一个池，不发 HTTP。纯 Java 用 try-with-resources 包住整个工作期。不要在循环、Controller 或每次同步任务中重新创建。
+- 同一 endpoint 和身份组合只调用一次 `E10OapiClient.builder().endpoint(...).host(...).service(...).buildRegistry()`。校验配置并创建一个 Client、一个池，不发 HTTP。纯 Java 用 try-with-resources 包住整个工作期。不要在循环、Controller 或每次同步任务中重新创建。
 - Spring Boot 2.x 按 [README 的 YAML](../README.md#一套应用创建一个-registry) 和 [E10Configuration](../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/E10Configuration.java) 显式绑定，在应用侧使用 `@Bean(destroyMethod = "close")`。照 [WarehouseService](../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/WarehouseService.java) 构造器注入同一个 Registry。已有配置可直接组装 E10Host、E10Service。SDK 不依赖 Spring，不提供自动配置或动态注册。
 - 通过 `registry.get(具体Gateway.class)` 按需取用。支持 18 分组和 211 业务类，最多 229 个缓存项。未知 Class 和 null 抛 INVALID_REQUEST / NOT_SENT。分组入口与 Class 入口共享实例。不要手动 new Gateway、暴露底层 Client Bean 或逐个关闭 Gateway。
 - 旧的 `builder.build()` 仅用于独立 Client，由创建方关闭。Registry 没有接管外部 Client 的构造器。需要通用请求使用 `registry.execute(...)`，不要另建池。可变请求只在单次调用中使用。
 - [KTG-MES 配置映射和分阶段验收](../docs/reviews/e10-lifecycle.md)。下一轮真实只读与写入分别需要授权，本地回环不构成开放证明。
 
-### 在 KTG-MES / Base MES 中先定位公共契约
+### 在公共仓库定位新增接口
 
-从客户仓库切到本公共仓库根目录。优先使用已有分组索引和下列离线工具，避免先搜索整个 MES 或工具包。工具只读，既不生成文件也不访问 ERP。已知服务名可直接用作检索词。
+以下命令在公共仓库根目录运行，只读本地资料。已知服务名可直接用作检索词。
 
 ```bash
 python3 scripts/find-e10.py --group OAPI_PO
@@ -60,7 +71,6 @@ python3 scripts/find-e10.py OAPI_MO_MO -o Read --fields
 5. 客户端用匹配版本的独立 JAR，按 endpoint 和身份复用 Client。制造质检结果 Read 的复合键绑定待实测。以下方法彼此独立，每个调用一次，创建所需完整单头和明细由调用方核实。明细类型是 TransactionDocCreateDetail，使用 setStockInDetail，对应 stock_in_detail，不能按出库方向自行改名。这三项审核定位按定义发送 doc_no，响应 doc_no 由 getDocNo() 读取。三项审核传 String 单号。返回的 doc_no 也是 String，保留前导零。
 
 ```java
-import com.fasterxml.jackson.databind.JsonNode;
 import com.lixin.capability.digiwin.e10.request.po.*;
 import com.lixin.capability.digiwin.e10.response.po.*;
 import com.lixin.capability.digiwin.e10.request.im.*;
@@ -123,9 +133,9 @@ public final class E10WarehouseCalls {
 }
 ```
 
-## 2. 最小外部调用模板：查询工单
+## 2. 工单 Query 与 Read
 
-以下类可直接编译；初始化参数由调用方提供已确认配置。定义方法不会发送请求，调用 `queryMo` 才发送一次查询。客户端按应用生命周期复用并在退出时关闭，不要每次查询新建连接池。
+以下方法独立使用，每次调用查询或读取方法只发送一次请求。已有单号可直接调用 `readMo`，无需先执行 Query。单号保留前导零，SDK 自动包装 `data_keys[].doc_no`。
 
 ```java
 import com.lixin.capability.digiwin.e10.E10Host;
@@ -136,6 +146,8 @@ import com.lixin.capability.digiwin.e10.gateway.mo.MoGateway;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
 import com.lixin.capability.digiwin.e10.response.mo.MoQueryRow;
+import com.lixin.capability.digiwin.e10.request.mo.MoReadRequest;
+import com.lixin.capability.digiwin.e10.response.mo.MoReadResponseData;
 import java.util.List;
 
 public final class E10UsageExample {
@@ -155,6 +167,15 @@ public final class E10UsageExample {
                 .maxConnections(20)
                 .maxResponseBytes(4 * 1024 * 1024)
                 .buildRegistry();
+    }
+
+    public static List<MoReadResponseData> readMo(E10GatewayRegistry registry, String docNo) {
+        if (docNo == null || docNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("docNo is required");
+        }
+        MoReadRequest request = new MoReadRequest();
+        request.setDocNo(docNo);
+        return registry.get(MoGateway.class).read(request).getRecords();
     }
 
     public static List<MoQueryRow> queryMo(E10GatewayRegistry registry) {
@@ -212,7 +233,7 @@ python3 scripts/import-e10-integration-objects.py --type OAPI_MO_MO --show query
 
 ## 4. 请求字段与类型化构造
 
-字段及getter/setter注释同步显示已有中文含义与外部Alias。交换映射Description缺失时，仅复用同一类型、相同完整内部属性Path且含义唯一的Query列DisplayName；不按英文Alias猜翻译，不跨类型套用。此关联只补说明，不改变请求/响应字段、JSON类型、必填性或协议绑定。
+只使用目标操作和明细路径中声明的字段。相同业务对象的 Query、Read、Create 可能使用不同名称和类型，不能复制整行作为写入请求。
 
 | Java 字段 | 外部别名 | 规则 |
 | --- | --- | --- |
@@ -355,8 +376,8 @@ E10_IT_ENABLED=false E10_MO_IT_ENABLED=false WXPUSHER_REAL_TEST=false \
 # 全量回归：同样关闭上述开关后运行 mvn -o -q test。
 ```
 
-- 本地 Mock/Fixture 只证明路由、序列化、响应映射、状态、并发与资源行为，不证明真实 ERP 的字段接受性或写入效果。历史离线167项/E10、374项/reactor的验收见 [实现报告](../docs/reviews/digiwin-e10-oapi-gateway-implementation.md)，不视作本次重新运行结果。
-- 已有真实品号 Query 成功证据见 [联调记录第13节](../docs/reviews/digiwin-e10-oapi-live-read-verification.md#13-官方成功body到java真实成功问题闭环)。Read 即使 HTTP 200、execution=0，若逐项失败也不能当成读取业务成功。全网关及写操作没有真实验收证明。
+- 本地 Mock/Fixture 只证明路由、序列化、响应映射、状态、并发与资源行为，不证明真实 ERP 的字段接受性或写入效果。
+- [工单 Query 与 Read 只读复验](../docs/reviews/e10-p0-field-audit.md)已验证 dev 工单单号映射。已有真实品号 Query 成功证据见 [联调记录第13节](../docs/reviews/digiwin-e10-oapi-live-read-verification.md#13-官方成功body到java真实成功问题闭环)。Read 即使 HTTP 200、execution=0，若逐项失败也不能当成读取业务成功。全网关及写操作没有真实验收证明。
 - `E10OapiLiveReadIT` 与 `E10OapiMoReadProbeIT` 是显式测试工具，普通 mvn test 不选择；真实调用还需要本轮明确授权、确认目标与完整身份、显式选择 IT 及对应精确 true 开关。不得沿用历史授权、截图或擅自读取旧项目 dev 配置补齐身份，不因 Maven -o 就认为不会联网。没有授权时只做本地验证。
 - IT 身份变量为 `E10_IT_ENDPOINT`、`E10_IT_HOST_VER/PROD/TIMEZONE/IP/ID/LANG/ACCT`、`E10_IT_SERVICE_PROD/IP/ID`（斜杠表示分别展开变量）。HOST_ID 必须存在但可为空，不提供身份默认值；MO 工具另需 `E10_MO_IT_ENABLED=true`。具体预算与允许服务先读对应测试和历史报告，不扩大到写操作或自动循环重试。
 - `E10OapiHeaderParityIT` 目的地仅本地回环；摘要对照通过不等于 ERP 接受请求。`E10_IT_DIAGNOSTICS=true` 仅启用测试中的固定安全摘要，不触发 HTTP、不改变 SDK 日志/API，禁止输出身份、原文、token值或任意远端描述。

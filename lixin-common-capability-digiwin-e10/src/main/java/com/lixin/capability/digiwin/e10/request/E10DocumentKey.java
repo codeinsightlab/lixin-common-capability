@@ -3,12 +3,12 @@ package com.lixin.capability.digiwin.e10.request;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-/** 用户确认的OAPI_MO审核/删除单据键；不将该别名推广到Read或Create。 */
+/** 仅用于交换 Alias 为 doc_no 的单字段定位键。 */
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class E10DocumentKey {
-    /** 外部协议固定DOC_NO，Java使用docNo。 */
-    @JsonProperty("DOC_NO") private final String docNo;
+    /** 外部字段doc_no，Java使用docNo。 */
+    @JsonProperty("doc_no") private final String docNo;
     /** 只构造键值，不执行HTTP或业务写入。 */
     public E10DocumentKey(String docNo) {
         if (docNo == null || docNo.trim().isEmpty()) throw new IllegalArgumentException("document key is required");

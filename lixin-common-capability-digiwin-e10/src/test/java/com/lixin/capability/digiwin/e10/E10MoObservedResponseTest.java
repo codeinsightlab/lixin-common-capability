@@ -69,11 +69,11 @@ class E10MoObservedResponseTest {
         assertEquals(6, models); assertEquals(273, fields);
     }
 
-    @Test void confirmedApproveDeleteDocumentKeyUsesUppercaseExternalAlias() {
+    @Test void documentKeyUsesExchangeAlias() {
         JsonNode key = JSON.valueToTree(new E10DocumentKey("fixture-document"));
         assertEquals(1, key.size());
-        assertEquals("fixture-document", key.path("DOC_NO").asText());
-        assertFalse(key.has("docNo")); assertFalse(key.has("doc_no"));
+        assertEquals("fixture-document", key.path("doc_no").asText());
+        assertFalse(key.has("docNo")); assertFalse(key.has("DOC_NO"));
         E10DataKeysRequest request = new E10DataKeysRequest();
         request.setDataKeys(JSON.createArrayNode().add(key));
         assertEquals(key, JSON.valueToTree(request).path("data_keys").get(0));

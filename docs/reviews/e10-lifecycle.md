@@ -81,9 +81,9 @@ SDK 负责 HTTP、签名、信封、协议校验、DTO、异常与资源。KTG-M
 ### 2. 另行授权的测试写入
 
 1. 明确允许操作的测试单据、组织、仓库、储位、品号、批次、单位、数量、预期库存和恢复责任。保存变更前单据状态及独立库存快照，禁止生产单据。
-2. 分别复核到货单、采购退货单的可审核状态。对每个指定单据只执行一次对应 Confirm。审核请求定位键为 DOC_NO，核对返回 doc_no，再回读单据及库存。Gateway 自动填入 Confirm_0001。
+2. 分别复核到货单、采购退货单的可审核状态。对每个指定单据只执行一次对应 Confirm。审核请求按 Alias 发送 doc_no，核对返回 doc_no，再回读单据及库存。Gateway 自动填入 Confirm_0001。
 3. 先核实目标环境中 1100 的出库方向及字段类型。TransactionDocCreateRequest.setDocTypeNo 传入已确认的字符串 "1100"，明细用 TransactionDocCreateDetail 设置品号、仓库及核实后的 BigDecimal 类型 business_qty 等字段，setStockInDetail 对应 stock_in_detail，registry.get(TransactionDocGateway.class).create(request) 提交。默认项目 Create_0001。创建一次，核对实际返回单号、行级结果、审核状态和创建阶段库存变化。
-4. 仅在新单也获准审核、已回读确认且业务前置检查通过后，使用该单 DOC_NO 单独 Confirm。对照每阶段预期，核实对应仓储维度的库存变化及无重复单据，不预设库存在哪个阶段扣减。
+4. 仅在新单也获准审核、已回读确认且业务前置检查通过后，使用该单 doc_no 单独 Confirm。对照每阶段预期，核实对应仓储维度的库存变化及无重复单据，不预设库存在哪个阶段扣减。
 5. 使用明确批准、预期可控的失败样本核对 ERP 业务错误。通过 E10Exception 的 getServiceName、getReason、getOutcome、getHttpStatus、getCorrelationId 与可用的 getResponse 核对 execution 及 result 明细。部分成功逐项对账。UNKNOWN 立即停止后续写入，先回读状态及库存，禁止自动重试或自动补偿。写入后清理或恢复需另有明确授权。
 
 ## 本轮文件

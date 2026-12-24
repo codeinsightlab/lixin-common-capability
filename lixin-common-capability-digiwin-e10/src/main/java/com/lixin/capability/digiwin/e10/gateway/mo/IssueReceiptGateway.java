@@ -126,7 +126,6 @@ public final class IssueReceiptGateway extends E10Gateway {
     @E10OapiOperation(group = "OAPI_MO", type = "OAPI_MO_ISSUE_RECEIPT", operation = "Create",
             serviceName = "e10.oapi.picking.return.data.create", description = "创建领/退料单")
     public E10OperationBusinessResponse<IssueReceiptCreateResponseData> create(List<IssueReceiptCreateRequest> requests) {
-//        IssueReceiptCreateResponseData.from(this);
         return executeExchange("e10.oapi.picking.return.data.create", "Create_0001", "datas",
                 IssueReceiptCreateRequest.class, requests, IssueReceiptCreateResponseData::from);
     }

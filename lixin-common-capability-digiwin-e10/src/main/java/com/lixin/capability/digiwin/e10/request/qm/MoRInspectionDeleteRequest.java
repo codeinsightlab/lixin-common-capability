@@ -4,23 +4,23 @@ package com.lixin.capability.digiwin.e10.request.qm;
 import com.fasterxml.jackson.annotation.*;
 import java.math.BigInteger;
 
-/** OAPI_QM_MO_R_INSPECTION Delete_0001 request path=根；定位器内部键名；复合键外部绑定待联调；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
+/** OAPI_QM_MO_R_INSPECTION Delete_0001 request path=根；定位键按交换Alias序列化，部署绑定需逐操作核验；未声明字段白名单，不代表允许字段全集为空；只收录已定义字段，字段白名单不是必填规则。 */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 public final class MoRInspectionDeleteRequest {
-    /** 单号；外部字段DOC_NO。 */
-    @JsonProperty("DOC_NO") private String docNo;
-    /** 读取单号（DOC_NO）；null表示未提供。 */
+    /** 单号；外部字段doc_no。 */
+    @JsonProperty("doc_no") private String docNo;
+    /** 读取单号（doc_no）；null表示未提供。 */
     public String getDocNo() { return docNo; }
-    /** 设置单号（DOC_NO）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置单号（doc_no）；不做未获证实的类型转换或默认值填充。 */
     public void setDocNo(String value) { docNo = value; }
 
-    /** 检验次数；外部字段QC_TIMES。 */
-    @JsonProperty("QC_TIMES") private BigInteger qcTimes;
-    /** 读取检验次数（QC_TIMES）；null表示未提供。 */
+    /** 检验次数；外部字段qc_times。 */
+    @JsonProperty("qc_times") private BigInteger qcTimes;
+    /** 读取检验次数（qc_times）；null表示未提供。 */
     public BigInteger getQcTimes() { return qcTimes; }
-    /** 设置检验次数（QC_TIMES）；不做未获证实的类型转换或默认值填充。 */
+    /** 设置检验次数（qc_times）；不做未获证实的类型转换或默认值填充。 */
     public void setQcTimes(BigInteger value) { qcTimes = value; }
 
 }
