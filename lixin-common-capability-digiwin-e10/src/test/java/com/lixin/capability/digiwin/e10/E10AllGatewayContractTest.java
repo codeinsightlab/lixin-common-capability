@@ -19,7 +19,6 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.*;
 import java.util.function.Consumer;
@@ -37,7 +36,6 @@ class E10AllGatewayContractTest {
             catch (Exception e) { throw new ExceptionInInitializerError(e); }
         }
     }
-    private static Path archive() { return E10GatewayCatalogTest.root().resolve("docs/contracts/digiwin-e10/source/IntegrationObjects.zip"); }
     private static Class<?> queryClass(JsonNode group, JsonNode type) throws Exception {
         return Class.forName(PKG + "response." + ("E10Item".equals(type.path("queryClass").asText()) ? "" : suffix(group) + ".") + type.path("queryClass").asText());
     }
@@ -46,9 +44,9 @@ class E10AllGatewayContractTest {
 
     @Test void sourceArchiveMatchesAll1022ServicesAndExactlyThreeExplicitMissingModels() throws Exception {
         Set<String> services = new HashSet<>(), missing = new HashSet<>(); int models = 0;
-        try (ZipFile zip = new ZipFile(archive().toFile())) {
+        try (ZipFile zip = new ZipFile(E10GatewayCatalogTest.sourceArchive().toFile())) {
             StringBuilder digest = new StringBuilder();
-            for (byte b : MessageDigest.getInstance("SHA-256").digest(java.nio.file.Files.readAllBytes(archive()))) digest.append(String.format("%02x", b & 255));
+            for (byte b : MessageDigest.getInstance("SHA-256").digest(java.nio.file.Files.readAllBytes(E10GatewayCatalogTest.sourceArchive()))) digest.append(String.format("%02x", b & 255));
             assertEquals(digest.toString(), Data.MANIFEST.path("sourceSha256").asText());
             for (JsonNode group : Data.MANIFEST.path("groups")) {
                 Document doc = xml(zip, group.path("group").asText(), "StdRestfulInfoContainer.dcxml");
@@ -66,7 +64,7 @@ class E10AllGatewayContractTest {
 
     @Test void everyDefaultQueryColumnMatchesOriginalXmlAndRoundTripsAllDeclaredTypes() throws Exception {
         int models = 0, columns = 0, hiddenCount = 0, generated = 0;
-        try (ZipFile zip = new ZipFile(archive().toFile())) {
+        try (ZipFile zip = new ZipFile(E10GatewayCatalogTest.sourceArchive().toFile())) {
             for (JsonNode group : Data.MANIFEST.path("groups")) {
                 Map<String, Map<String, String>> defaults = defaults(xml(zip, group.path("group").asText(), "StdRestfulInfoContainer.dcxml"));
                 for (JsonNode type : group.path("types")) {
@@ -130,7 +128,7 @@ class E10AllGatewayContractTest {
 
     @Test void all803ExchangeServicesMatchOriginalProjectFieldsLocatorsAndNestedAliases() throws Exception {
         int count = 0, unbound = 0;
-        try (ZipFile zip = new ZipFile(archive().toFile())) {
+        try (ZipFile zip = new ZipFile(E10GatewayCatalogTest.sourceArchive().toFile())) {
             for (JsonNode group : Data.MANIFEST.path("groups")) {
                 Map<String, Map<String, String>> defaults = defaults(xml(zip, group.path("group").asText(), "StdRestfulInfoContainer.dcxml"));
                 for (JsonNode type : group.path("types")) {
@@ -188,7 +186,7 @@ class E10AllGatewayContractTest {
     /** Independently retain project inputs without inventing a data_keys binding absent from the ZIP. */
     @Test void everyKeyOperationPreservesProjectPropertiesAndExplicitlyMarksEightUnclosedBindings() throws Exception {
         Set<String> affected = new TreeSet<>(); int keyOperations = 0, extraProperties = 0;
-        try (ZipFile zip = new ZipFile(archive().toFile())) {
+        try (ZipFile zip = new ZipFile(E10GatewayCatalogTest.sourceArchive().toFile())) {
             for (JsonNode group : Data.MANIFEST.path("groups")) {
                 Document services = xml(zip, group.path("group").asText(), "StdRestfulInfoContainer.dcxml");
                 for (JsonNode type : group.path("types")) {

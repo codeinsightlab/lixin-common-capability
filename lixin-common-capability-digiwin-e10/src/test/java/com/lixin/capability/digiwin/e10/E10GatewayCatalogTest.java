@@ -154,6 +154,14 @@ class E10GatewayCatalogTest {
         }
     }
 
+    /** Only XML comparisons require the separately supplied vendor export. */
+    static Path sourceArchive() {
+        Path zip = root().resolve("docs/contracts/digiwin-e10/source/IntegrationObjects.zip");
+        org.junit.jupiter.api.Assumptions.assumeFalse(Files.notExists(zip),
+                "Local E10 export unavailable. See docs/contracts/digiwin-e10/README.md");
+        return zip;
+    }
+
     static Path root() {
         Path root = Paths.get("").toAbsolutePath();
         while (root != null && !Files.isRegularFile(root.resolve("digiwin_e10_oapi_catalog.json"))) root = root.getParent();

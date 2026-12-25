@@ -35,7 +35,7 @@
 ### 初始化与释放
 
 - 同一 endpoint 和身份组合只调用一次 `E10OapiClient.builder().endpoint(...).host(...).service(...).buildRegistry()`。校验配置并创建一个 Client、一个池，不发 HTTP。纯 Java 用 try-with-resources 包住整个工作期。不要在循环、Controller 或每次同步任务中重新创建。
-- Spring Boot 2.x 按 [README 的 YAML](../README.md#一套应用创建一个-registry) 和 [E10Configuration](../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/E10Configuration.java) 显式绑定，在应用侧使用 `@Bean(destroyMethod = "close")`。照 [WarehouseService](../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/WarehouseService.java) 构造器注入同一个 Registry。已有配置可直接组装 E10Host、E10Service。SDK 不依赖 Spring，不提供自动配置或动态注册。
+- Spring Boot 2.x 按 [Spring 配置与 YAML](../docs/digiwin-e10.md#spring-配置) 和 [E10Configuration](../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/E10Configuration.java) 显式绑定，在应用侧使用 `@Bean(destroyMethod = "close")`。照 [WarehouseService](../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/WarehouseService.java) 构造器注入同一个 Registry。已有配置可直接组装 E10Host、E10Service。SDK 不依赖 Spring，不提供自动配置或动态注册。
 - 通过 `registry.get(具体Gateway.class)` 按需取用。支持 18 分组和 211 业务类，最多 229 个缓存项。未知 Class 和 null 抛 INVALID_REQUEST / NOT_SENT。分组入口与 Class 入口共享实例。不要手动 new Gateway、暴露底层 Client Bean 或逐个关闭 Gateway。
 - 旧的 `builder.build()` 仅用于独立 Client，由创建方关闭。Registry 没有接管外部 Client 的构造器。需要通用请求使用 `registry.execute(...)`，不要另建池。可变请求只在单次调用中使用。
 - [KTG-MES 配置映射和分阶段验收](../docs/reviews/e10-lifecycle.md)。下一轮真实只读与写入分别需要授权，本地回环不构成开放证明。
@@ -66,7 +66,7 @@ python3 scripts/find-e10.py OAPI_MO_MO -o Read --fields
 
 1. 按中文、数据库对象名或服务别名检索，操作用 Query、Read、Create、Confirm。普通出库对应库存交易单候选，须由客户核实单据类型和出库方向。实时库存对应存货余额明细候选，不能从名称推断实时性、可用量或汇总维度。
 2. 唯一命中后加 `--fields`。index.parameters 给出顶层 Alias 和原始默认值，java 给出源码位置、签名和调用路径。Query 的 queryFields 列出 Java 属性，hiddenQueryFields 仅供核对隐藏列，不能据此生成 getter 调用。交换看 exchange.projectId、request、response 及每个 path 的 fields、child、unbound。仅列已有模型。三项审核的默认项目为 Confirm_0001，创建为 Create_0001。类型化交换自动发送默认项目。
-3. 核对 [分组索引](../docs/contracts/digiwin-e10/index.json) 和原始 ZIP 的目标 DCXML。例如 `python3 scripts/import-e10-integration-objects.py --type OAPI_IM_TRANSACTION_DOC --show exchange --operation Create`。未展开的 contractPath 不代表没有契约。对照第 7 节的已知缺口，禁止填造字段。历史样本只补充实际表示。
+3. 原始 ZIP 和完整展开定义仅在授权环境本地保存，不提交到 Git。缺少原包时使用离线索引检索，不宣称已完成原文比对。需要原文时按[本地资料准备](../docs/contracts/digiwin-e10/README.md#本地资料准备)操作。核对 [分组索引](../docs/contracts/digiwin-e10/index.json) 和原始 ZIP 的目标 DCXML。例如 `python3 scripts/import-e10-integration-objects.py --type OAPI_IM_TRANSACTION_DOC --show exchange --operation Create`。未展开的 contractPath 不代表没有契约。对照第 7 节的已知缺口，禁止填造字段。历史样本只补充实际表示。
 4. 分别记录官方定义、Java 入口、本地回环、目标 ERP 实测。前三级不能推断目标租户已开放、身份有权限或审核成功。回环 1022 项仅校验本地行为。无新授权不调用目标 ERP。
 5. 客户端用匹配版本的独立 JAR，按 endpoint 和身份复用 Client。制造质检结果 Read 的复合键绑定待实测。以下方法彼此独立，每个调用一次，创建所需完整单头和明细由调用方核实。明细类型是 TransactionDocCreateDetail，使用 setStockInDetail，对应 stock_in_detail，不能按出库方向自行改名。这三项审核定位按定义发送 doc_no，响应 doc_no 由 getDocNo() 读取。三项审核传 String 单号。返回的 doc_no 也是 String，保留前导零。
 
@@ -359,7 +359,7 @@ public final class E10SkillPartialExample {
 
 ## 8. 验证与维护：按当前任务选择
 
-只写业务接入代码时无需运行生成器。修改 SDK 契约或生成模板时，同步 README、本 Skill 与测试；生成源码不要手工改字段。检查命令在仓库根目录运行，不请求 ERP：
+只写业务接入代码时无需运行生成器。修改 SDK 契约或生成模板时，同步 README、本 Skill 与测试；生成源码不要手工改字段。下列检查需要本地授权原包，导入检查还需展开对应定义。缺少原包时，常规测试跳过 6 项 XML 比对。命令在仓库根目录运行，不请求 ERP：
 
 ```bash
 python3 scripts/generate-e10-gateways.py --check
@@ -389,4 +389,4 @@ mvn -o -q -pl lixin-common-capability-digiwin-e10 dependency:build-classpath -Di
 python3 scripts/check-e10-doc-examples.py --classpath-file /private/tmp/e10-runtime-classpath.txt --self-test
 ```
 
-检查覆盖 README 的 E10 章节及 E10 Skill 的全部 Java 代码块，不使用 target/classes 或测试依赖；负向检查要求已删除的 isHttpSuccess 示例编译失败。JAVA_HOME 必须指向 Java8。本地包、依赖清单和源码契约检查不代表真实 ERP 验收。
+检查覆盖 README 的 E10 示例、[接入指南](../docs/digiwin-e10.md)及本 Skill 的全部 Java 代码块，不使用 target/classes 或测试依赖；负向检查要求已删除的 isHttpSuccess 示例编译失败。JAVA_HOME 必须指向 Java8。本地包、依赖清单和源码契约检查不代表真实 ERP 验收。

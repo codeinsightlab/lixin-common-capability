@@ -10,7 +10,7 @@
 
 **修复前 MoGateway.read 在 dev 无法按已知有效单号读取工单。** [MoReadRequest](../../lixin-common-capability-digiwin-e10/src/main/java/com/lixin/capability/digiwin/e10/request/mo/MoReadRequest.java) 发送 `DOC_NO`。5 次均收到 HTTP 200 且业务失败。后 4 次核实错误为“未找到对应的数据”，首次只统计了错误结构。
 
-[工单 DCXML 归档](../contracts/digiwin-e10/contracts/OAPI_MO_MO.json) 的 Read_0001 根定位器使用 BusinessKeyLocator，内部属性 DOC_NO，交换 Alias 为 doc_no。[生成器 exchange_nodes](../../scripts/e10_contracts.py) 对定位器直接取 property，忽略已解析的 exchangeAlias。
+[本地工单 DCXML 归档](../contracts/digiwin-e10/README.md#本地资料准备) 的 Read_0001 根定位器使用 BusinessKeyLocator，内部属性 DOC_NO，交换 Alias 为 doc_no。[生成器 exchange_nodes](../../scripts/e10_contracts.py) 对定位器直接取 property，忽略已解析的 exchangeAlias。
 
 保持服务 `e10.oapi.wo.details.data.read.get`、项目 Read_0001、单据和数组结构相同，3 组同单对照全部表现一致。大写键走现有 Gateway，失败。小写键通过同一 Registry.execute 调用，成功且返回单号逐一匹配。另有 13 次小写键成功。以下只展示参数结构，值为占位符。
 
@@ -37,7 +37,7 @@
 
 ### 原始资料核对
 
-- [原始 ZIP](../contracts/digiwin-e10/source/IntegrationObjects.zip) SHA-256 为 `7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8`。直接扫描默认语言 XML。23,208 个 PropertyMapping 子节点名仅见 Id、Property、Description、Alias。交换容器内未找到名称含 Type 的元素。本地化文件也未找到 DataType、DbType 或 PropertyMapping 元素。
+- [本地原始 ZIP](../contracts/digiwin-e10/README.md#本地资料准备) SHA-256 为 `7fe9dad5000e86c7a9323760a5bc0b7a27a74aa382a6c78e07c9de913c5573e8`。直接扫描默认语言 XML。23,208 个 PropertyMapping 子节点名仅见 Id、Property、Description、Alias。交换容器内未找到名称含 Type 的元素。本地化文件也未找到 DataType、DbType 或 PropertyMapping 元素。
 - 归档全部查询项目有 9,141 列未写 DataType，58 列为 Auto。这个口径包括隐藏列及非默认项目。生成器已识别 42 个小写 string。剩余 4,531 个可见 JsonNode 中未发现被漏读的显式具体 DataType。
 - [类型解析器](../../scripts/e10_field_types.py) 按实体、子路径和属性匹配。剩余请求和响应中分别有 564、7,656 个字段能匹配同名 Query Alias，却匹配不到相同属性路径。只按别名套类型会跨越不同实体或明细层次。基类引用也不能直接证明字段一定继承自该类。
 - 当前材料能证明服务端 Query 另有运行时类型信息。管理页面具体调用哪个接口尚未核实。建议优先按对象、项目、别名归档 Query 的 fields，再单独核对交换方向的路径与样本。

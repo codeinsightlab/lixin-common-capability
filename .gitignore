@@ -22,3 +22,10 @@ scripts/*
 
 !scripts/find-e10.py
 !scripts/E10MemoryProbe.java
+
+# E10 vendor exports and full DCXML copies are local-only.
+[Ii]ntegration[Oo]bjects.[Zz][Ii][Pp]
+[Ii]ntegration[Oo]bjects/
+*.[Dd][Cc][Xx][Mm][Ll]
+/docs/contracts/digiwin-e10/source/
+/docs/contracts/digiwin-e10/contracts/

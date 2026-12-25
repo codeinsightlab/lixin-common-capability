@@ -1,6 +1,6 @@
 # Netease IM Starter Usage Skill
 
-中文配置与最小调用示例见 [README](../README.md#网易云信-im)；完整接入约束以本文和当前源码为准。
+中文配置与最小调用示例见 [Starter 接入指南](../docs/starters.md#网易云信-im)；完整接入约束以本文和当前源码为准。
 
 Use this skill when an external AI / Codex / GPT needs to integrate the `lixin-common-capability-netease-im-spring-boot-starter`.
 
@@ -38,7 +38,7 @@ The all-starter currently aggregates WeChat, OSS, Netease IM, Weather, and WxPus
 
 ## Auto Configuration
 
-The Netease IM starter supports Spring Boot 3/4 auto configuration through:
+Check the [build baseline](../README.md#环境要求) and verify the target Spring Boot and JDK combination. The starter includes this registration file:
 
 ```text
 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports

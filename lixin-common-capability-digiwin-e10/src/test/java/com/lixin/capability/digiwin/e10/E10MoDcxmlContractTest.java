@@ -21,7 +21,6 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.*;
@@ -34,16 +33,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class E10MoDcxmlContractTest {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final String PKG = "com.lixin.capability.digiwin.e10.";
-    private static Path base() { return E10GatewayCatalogTest.root().resolve("docs/contracts/digiwin-e10"); }
     private static JsonNode manifest() throws Exception {
         return JSON.readTree(E10GatewayCatalogTest.root().resolve("scripts/e10-mo-generated-contracts.json").toFile());
     }
 
     @Test void queryRowsExcludeOnlyHiddenColumnsAndPreserveVisibleDecimalTypes() throws Exception {
         int types = 0, columns = 0, decimals = 0, hidden = 0;
-        try (ZipFile zip = new ZipFile(base().resolve("source/IntegrationObjects.zip").toFile())) {
+        try (ZipFile zip = new ZipFile(E10GatewayCatalogTest.sourceArchive().toFile())) {
             StringBuilder sha = new StringBuilder();
-            for (byte b : MessageDigest.getInstance("SHA-256").digest(java.nio.file.Files.readAllBytes(base().resolve("source/IntegrationObjects.zip"))))
+            for (byte b : MessageDigest.getInstance("SHA-256").digest(java.nio.file.Files.readAllBytes(E10GatewayCatalogTest.sourceArchive())))
                 sha.append(String.format("%02x", b & 255));
             assertEquals(manifest().path("sourceSha256").asText(), sha.toString());
             for (JsonNode type : manifest().path("types")) {
@@ -78,7 +76,7 @@ class E10MoDcxmlContractTest {
 
     @Test void all57ExchangeProjectsAndEveryDeclaredDirectionMatchOriginalXmlWhitelistsAndCollectionAliases() throws Exception {
         int operations = 0, unresolvedPaths = 0;
-        try (ZipFile zip = new ZipFile(base().resolve("source/IntegrationObjects.zip").toFile())) {
+        try (ZipFile zip = new ZipFile(E10GatewayCatalogTest.sourceArchive().toFile())) {
             for (JsonNode type : manifest().path("types")) {
                 Document doc = xml(zip, type.path("type").asText(), "DataExchangeProjectContainer.dcxml");
                 Map<String, Element> infos = new HashMap<>(), projects = new HashMap<>();

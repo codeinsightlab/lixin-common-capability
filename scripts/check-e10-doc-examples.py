@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile every E10 README/Skill Java block against the packaged JAR; never execute examples."""
+"""Compile every E10 README/guide/Skill Java block against the packaged JAR; never execute examples."""
 import argparse
 import os
 from pathlib import Path
@@ -31,14 +31,21 @@ def main():
         if not Path(entry).is_file() or not entry.endswith('.jar'):
             raise SystemExit('Classpath must contain dependency JARs only, never target/classes')
     classpath = os.pathsep.join([str(args.jar.resolve())] + dependencies)
-    readme = (ROOT / 'README.md').read_text(encoding='utf-8').split('## 鼎捷 E10\n', 1)[1].split('\n## ', 1)[0]
-    documents = {'README E10': readme, 'E10 Skill': (ROOT / 'skills/digiwin-e10-client-usage-skill.md').read_text(encoding='utf-8')}
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    section = re.search(r'^### 鼎捷 E10\n(.*?)(?=^#{2,3} |\Z)', readme, re.M | re.S)
+    if not section:
+        raise SystemExit('Missing E10 quick start in README')
+    documents = {
+        'README E10': (section[1], 1),
+        'E10 guide': ((ROOT / 'docs/digiwin-e10.md').read_text(encoding='utf-8'), 5),
+        'E10 Skill': ((ROOT / 'skills/digiwin-e10-client-usage-skill.md').read_text(encoding='utf-8'), 4),
+    }
     total = 0
     with tempfile.TemporaryDirectory(prefix='e10-doc-compile-') as folder:
-        for label, text in documents.items():
+        for label, (text, minimum) in documents.items():
             blocks = re.findall(r'```java\n(.*?)```', text, re.S)
-            if not blocks:
-                raise SystemExit('No Java examples found in ' + label)
+            if len(blocks) < minimum:
+                raise SystemExit(f'{label}: expected at least {minimum} Java examples, found {len(blocks)}')
             for number, code in enumerate(blocks, 1):
                 names = re.findall(r'public final class ([A-Za-z][A-Za-z0-9]*)', code)
                 if len(names) != 1:

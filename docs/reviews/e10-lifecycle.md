@@ -38,7 +38,7 @@ python3 scripts/check-e10-doc-examples.py --classpath-file /private/tmp/e10-runt
 ## KTG-MES 接入
 
 - Maven 坐标为 `com.lixin:lixin-common-capability-digiwin-e10:0.1.0-SNAPSHOT`。从公共包根目录运行上述 package 可生成模块 target 下的 JAR。需要其他工程通过本机 Maven 仓库解析时使用 `mvn -q -pl lixin-common-capability-digiwin-e10 -am install`，同时安装父 POM。本轮未执行 install，未覆盖客户当前使用的本地快照。
-- [README 的纯 Java、YAML 和资源管理示例](../../README.md#鼎捷-e10)使用同一个 Builder。Spring Boot 2.x 应用显式注册 [E10Configuration](../../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/E10Configuration.java)，让 [WarehouseService](../../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/WarehouseService.java) 注入 Registry。两类复制到应用包并放在扫描范围内，或显式导入。SDK 本身没有 Starter。
+- [首页的纯 Java 示例](../../README.md#鼎捷-e10)和[接入指南的 Spring 配置](../digiwin-e10.md#spring-配置)使用同一个 Builder。Spring Boot 2.x 应用显式注册 [E10Configuration](../../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/E10Configuration.java)，让 [WarehouseService](../../lixin-common-capability-digiwin-e10/src/test/java/com/lixin/capability/digiwin/e10/example/WarehouseService.java) 注入 Registry。两类复制到应用包并放在扫描范围内，或显式导入。SDK 本身没有 Starter。
 - 现有 KTG-MES 的 WarehouseE10Gateway 自建并关闭 Client。迁移时应将创建职责移到一个 `@Bean(destroyMethod = "close")`，原业务类改为构造器注入 Registry。不要同时保留原有建池和关闭逻辑。现有属性可直接注入配置方法，无需新增第二套配置。
 
 | 现有输入 | SDK 字段 |

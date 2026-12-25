@@ -1,6 +1,6 @@
-# Skill: WeChat Starter Usage for common-capability v0.1.0
+# Skill: WeChat Starter Usage for common-capability
 
-中文配置与最小调用示例见 [README](../README.md#微信)；完整接入约束以本文和当前源码为准。
+中文配置与最小调用示例见 [Starter 接入指南](../docs/starters.md#微信)；完整接入约束以本文和当前源码为准。
 
 This Skill is for external AI tools such as Codex, GPT, or project agents that need to integrate WeChat capabilities into a business Spring Boot project.
 
@@ -53,7 +53,7 @@ Rules:
 
 ## Auto Configuration
 
-The WeChat starter supports Spring Boot 3/4 auto configuration through:
+Check the [build baseline](../README.md#环境要求) and verify the target Spring Boot and JDK combination. The starter includes this registration file:
 
 ```text
 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
@@ -541,7 +541,7 @@ After integrating this starter into a business project, AI must check:
 - Business state is not delegated to the starter.
 - Exceptions are handled explicitly and are not converted to default success.
 - The configuration prefix is `lixin.capability.wechat`.
-- Spring Boot 3/4 projects rely on the starter's `AutoConfiguration.imports`; do not keep a permanent `@Import` bridge.
+- Verify auto-configuration in the target application. Avoid a permanent `@Import` bridge.
 - No service provider or ecommerce/commerce pay fields were added.
 - No `subMchId`, `spMchId`, or `subAppId` fields were added.
 - No silent fallback was added for critical fields.

@@ -12,6 +12,15 @@
     <name>lixin-common-capability</name>
     <description>Common capability starters for Spring Boot projects.</description>
 
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+            <comments>Applies only to original code the project is entitled to license. Third-party rights are excluded. See THIRD_PARTY.md in the source repository.</comments>
+        </license>
+    </licenses>
+
     <modules>
         <module>lixin-common-capability-core</module>
         <module>lixin-common-capability-digiwin-e10</module>
