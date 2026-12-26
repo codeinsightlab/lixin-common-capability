@@ -201,6 +201,8 @@ public final class E10UsageExample {
 - 原始查询结果可用 `E10QueryResult.mapRows(mapper)` 逐行映射为只读列表。每次传入单行副本，返回 null 或抛 IllegalArgumentException 时按 PROTOCOL 报错，保留响应和从 0 开始的行索引。该方法不发起 HTTP，也不改变执行状态。
 - 默认 Query 行模型只排除 DCXML 明确标记 `Visible=False` 的列。省略 Visible 的列仍生成属性。此规则不影响 Read、Create 等交换模型，也不改变请求或服务器返回的列。
 - **迁移** 旧隐藏列 getter 已移除，调用方需重新编译。以工单为例，`MoQueryRow` 现有 70 个属性。若需要检查隐藏列，先取一次 `JsonNode source = row.getSource();`，再用 `source.get("warehouse_no")` 等原始 Alias 读取。缺失时返回 Java null，显式 null 返回 NullNode。原始行及 JSON 回写保留实际返回的隐藏字段。
+- 2026-12-26 工单、调拨、库存交易单只读样本中，页码 2 即使请求 `getCount(true)`，返回仍缺少 `cnt`。SDK 原样读取，不自动补查或缓存。相同工厂、身份、查询项目、筛选和排序下可沿用首页总数。范围变化或需要刷新时重新查首页。缺失、显式 null 和数值 0 必须区分。未确认 ERP 服务端内部计数规则。
+- IM 的 Read_0001 明细中，调拨的 sn_collect_qty、transfer_business_qty、udf001–003、udf011–013 和库存交易的 sn_collect_qty、transfer_asset_status 接受数字或文本。库存交易 post_gl_indicator 接受布尔或文本。依据同日脱敏响应类型，仅补充原先缺少类型依据的字段。String getter 保持兼容，getSource() 保留 JSON 类型。其他类型不匹配仍报 PROTOCOL。该规则不用于请求或 Query。
 - 工单 QPD_001 在本次 dev 样本里仅首页有 `cnt`。翻页前保存有效总数，后续 `getCnt().isMissingNode()` 不表示零。标量 getter 对缺失和显式 null 均返回 Java null。原始行 `getSource().get(alias)` 对缺失返回 Java null。见[真实只读结果和字段表](../docs/reviews/e10-api-round4.md)。
 - 按页处理并释放对整页结果的引用。Gateway 成功结果保留业务行和额外字段，`getCnt()` 只复制总数节点。按服务响应大小限制页长和并发，响应字节上限不能直接作为堆内存上限。
 - `getRows()` 是只读列表，合法空查询得到空列表。`getCnt()` 返回原始 JsonNode：缺失为 MissingNode，JSON null 为 NullNode，不补 0，不保证所有服务均返回相同数值类型。
@@ -267,7 +269,7 @@ public final class E10SkillInputExample {
 - 先读 `find-e10.py --fields` 中与调用方向和明细路径对应的 kind、typeSource。Query.DataType 为查询列类型，Query.Path 是同对象内部路径关联，Metadata 和 Datatable 来自实体与临时表定义，DOC_NO 是根单号映射，KTG.Create 来自已核对的创建代码。Query.sample 仅表示查询有样本。不要把任何关联推导当作目标 ERP 写入验收。
 - String、BigDecimal、BigInteger 属性直接用 Java 值。日期时间保留 String。工单 Create 的 stock_in_application 和 is_emergency 使用 String。禁止按字段名猜类型或把复合定位器简化为单号。
 - 生成器离线运行。Query、Request、Response 中类型未确定的普通标量默认使用 String，清单标记为 `default.String`。仅确认逻辑布尔类型、尚未核实写入格式的请求字段也按字符串发送，标记含 `unconfirmed-wire`。这是 SDK 本地约定，不能据此推断 ERP 默认类型或布尔值拼写。明确冲突及未建模的动态结构保留 JsonNode。
-- 迁移时将原 JsonNode 标量参数改为 String 并重新编译。保留空串和前导零，Java null 省略。显式 JSON null 请用 registry.execute。String 响应字段收到数字、布尔或复杂对象会触发 PROTOCOL，排查时按操作、路径和 Alias 修正生成规则。
+- 迁移时将原 JsonNode 标量参数改为 String 并重新编译。保留空串和前导零，Java null 省略。显式 JSON null 请用 registry.execute。默认严格读取的 String 响应字段收到数字、布尔或复杂对象会触发 PROTOCOL，排查时按操作、路径和 Alias 修正生成规则。
 - Query 对数字、布尔严格校验。交换响应支持数值和对应的数字字符串，布尔支持 JSON 布尔和大小写不同的 true/false 字符串。整数不截断小数。错误类型触发 PROTOCOL。标量缺失与显式 null 均为 Java null，getSource()/toJson() 保留原值和 JSON 类型。错误项 data 仍为原始 JSON。
 - 字段白名单不是必填清单，default 不是必须发送标记。不补齐未返回列，不猜业务枚举或服务端默认行为。
 - `data_keys` 用定位器的 Property 选字段，按对应对象和路径的 DCXML Alias 原样发送。工单 Read 继续调用 `setDocNo`，JSON 键由 `DOC_NO` 改为 `doc_no`。复合键也按 Alias 命名，工单变更用 `setDocNo`、`setChangeVersion`，工单拆分用 `setWoNo`、`setSplitSeq`。调用方需重新编译，手写参数须核对 Alias。工单 Read 的验证结论不能推广到复合键和写入操作。
@@ -390,3 +392,13 @@ python3 scripts/check-e10-doc-examples.py --classpath-file /private/tmp/e10-runt
 ```
 
 检查覆盖 README 的 E10 示例、[接入指南](../docs/digiwin-e10.md)及本 Skill 的全部 Java 代码块，不使用 target/classes 或测试依赖；负向检查要求已删除的 isHttpSuccess 示例编译失败。JAVA_HOME 必须指向 Java8。本地包、依赖清单和源码契约检查不代表真实 ERP 验收。
+
+
+## 人工维护 DTO
+
+普通 DTO 继续自动生成。仅对需要保留手工实现的 Query 行或交换请求、响应类，在类声明前单独一行添加 `@E10ManualMapping`，导入 `com.lixin.capability.digiwin.e10.E10ManualMapping`。该注解只保留在源码。保护单位为整类，后续新字段也需要人工同步。
+
+1. 首次运行 `python3 -B scripts/generate-e10-gateways.py --check`。未填写摘要时检查会停止，显示生成版本对照及待核对的注解。逐项核对官方定义、Java 接口及历史报文类型后填写 `@E10ManualMapping("核对后的摘要")`。摘要覆盖默认生成源码和字段定义，模板变化也可能触发复核。
+2. 生成和检查都跳过已确认类的 Java 覆盖。摘要变化、缺失或受保护模型从分组中消失时，在写入前停止。按提示人工合并后再更新摘要。需要恢复自动维护时，移除注解并重新生成。不要只删除注解值。分组生成不会更新全量清单，正式同步须在仓库根目录运行全量生成和检查。
+3. `find-e10.py --fields` 的 manualMapping 标记表示实际实现以手工 Java 为准。清单保留推导的字段契约，标准构造赋值中改变的标量读取器记为 ManualMapping。当前调拨和库存交易 Read 单身的数字或布尔读取由这两个类维护。摘要不验证手工逻辑，修改后必须运行 Java 映射回归。
+4. 本地有授权原包时运行 `python3 -B scripts/test_e10_manual_mapping.py`，覆盖保留、解除、契约变化和过期删除保护。测试仅操作临时 Java 目录。

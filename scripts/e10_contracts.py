@@ -77,6 +77,7 @@ class IntegrationContracts:
         self.observed['OAPI_IM_ITEM'] = {a: {'types': [{'String': 'STRING', 'Boolean': 'BOOLEAN', 'BigInteger': 'INTEGER'}[k]]} for a, k, _ in item_fields}
         self.warnings = []
         self.operations = {}
+        self.models = {}  # Generated path -> manifest entry and fields for manual mapping checks.
         self.deferred_services = set()
         spec = importlib.util.spec_from_file_location('e10_reference_import', ROOT / 'scripts/import-e10-integration-objects.py')
         importer = importlib.util.module_from_spec(spec)
@@ -329,6 +330,8 @@ import java.math.BigInteger;
                 outputs[query_path] = HEADER + imports + self.immutable_record(
                     query_cls, visible, type_name + ' Query，隐藏列若返回可从getSource读取；未指定类型的标量默认使用String')
             tm = dict(type=type_name, queryClass=query_cls if has_query else None, queryFields=query_fields, operations=[])
+            if has_query:
+                self.models[query_path] = (tm, query_fields)
             mappings = self.mappings(data)
             projects = {p['id']: p for p in data['summary']['exchangeProjects']}
             for service in [s for s in self.services if s['type'] == type_name and s['operation'] != 'Query']:
@@ -402,6 +405,7 @@ import com.fasterxml.jackson.databind.JsonNode;
                         entry = dict(path=path, className=dto_cls, declared=node['declared'], unbound=node.get('unbound', False), fields=fields)
                         if node['unresolvedRequestProperties']:
                             entry['unresolvedRequestProperties'] = node['unresolvedRequestProperties']
+                        self.models[file] = (entry, fields)
                         om[dr].append(entry)
                 tm['operations'].append(om)
             self.manifest['types'].append(tm)

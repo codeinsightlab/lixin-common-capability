@@ -206753,8 +206753,8 @@
                       "alias": "sn_collect_qty",
                       "name": "snCollectQty",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "序列号已采集量",
                       "property": "SN_COLLECTED_QTY"
                     },
@@ -206915,8 +206915,8 @@
                       "alias": "post_gl_indicator",
                       "name": "postGlIndicator",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "booleanText",
+                      "typeSource": "ManualMapping",
                       "description": "需生成分录",
                       "property": "POST_GL_INDICATOR"
                     },
@@ -206978,8 +206978,8 @@
                       "alias": "transfer_asset_status",
                       "name": "transferAssetStatus",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "转资状态",
                       "property": "TO_ASSET_STATUS"
                     },
@@ -207119,7 +207119,8 @@
                       "property": "TRANSACTION_DOC_SD",
                       "child": "TransactionDocReadResponseDataTransactionDocDTransactionDocSd"
                     }
-                  ]
+                  ],
+                  "manualMapping": true
                 },
                 {
                   "path": "TRANSACTION_DOC_D.TRANSACTION_DOC_SD",
@@ -210303,8 +210304,8 @@
                       "alias": "sn_collect_qty",
                       "name": "snCollectQty",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "序列号已采集数量",
                       "property": "SN_COLLECTED_QTY"
                     },
@@ -210321,8 +210322,8 @@
                       "alias": "udf001",
                       "name": "udf001",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "自定义字段0",
                       "property": "UDF001"
                     },
@@ -210330,8 +210331,8 @@
                       "alias": "udf002",
                       "name": "udf002",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "自定义字段1",
                       "property": "UDF002"
                     },
@@ -210339,8 +210340,8 @@
                       "alias": "udf003",
                       "name": "udf003",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "自定义字段2",
                       "property": "UDF003"
                     },
@@ -210348,8 +210349,8 @@
                       "alias": "udf011",
                       "name": "udf011",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "自定义字段3",
                       "property": "UDF011"
                     },
@@ -210357,8 +210358,8 @@
                       "alias": "udf012",
                       "name": "udf012",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "自定义字段4",
                       "property": "UDF012"
                     },
@@ -210366,8 +210367,8 @@
                       "alias": "udf013",
                       "name": "udf013",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "自定义字段5",
                       "property": "UDF013"
                     },
@@ -210447,8 +210448,8 @@
                       "alias": "transfer_business_qty",
                       "name": "transferBusinessQty",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "已调拨业务数量",
                       "property": "TRANSFERED_BUSINESS_QTY"
                     },
@@ -210470,7 +210471,8 @@
                       "description": "检核状态",
                       "property": "BC_CHECK_STATUS"
                     }
-                  ]
+                  ],
+                  "manualMapping": true
                 }
               ]
             },

@@ -3,6 +3,10 @@ package com.lixin.capability.digiwin.e10;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.lixin.capability.digiwin.e10.request.im.TransactionDocConfirmRequest;
+import com.lixin.capability.digiwin.e10.request.im.TransactionDocReadRequest;
+import com.lixin.capability.digiwin.e10.request.im.TransferDocReadRequest;
+import com.lixin.capability.digiwin.e10.response.im.TransactionDocReadResponseDataTransactionDocD;
+import com.lixin.capability.digiwin.e10.response.im.TransferDocReadResponseDataTransferDocD;
 import com.lixin.capability.digiwin.e10.response.im.TransactionDocConfirmResponseData;
 import com.lixin.capability.digiwin.e10.response.E10OperationBusinessResponse;
 import com.lixin.capability.digiwin.e10.gateway.OapiImGateway;
@@ -185,6 +189,70 @@ class E10GatewaySuccessResultTest {
             assertEquals(new java.math.BigDecimal("1.25"), rows.get(0).getPlanQty());
             assertThrows(UnsupportedOperationException.class, rows::clear);
         });
+    }
+
+    @Test void transferReadPreservesNumericLineFieldsAndLegacyText() throws Exception {
+        String data = "{\"transfer_doc_detail\":[{\"sn_collect_qty\":2.5,\"transfer_business_qty\":3,"
+                + "\"udf001\":1,\"udf002\":2,\"udf003\":3,\"udf011\":11,\"udf012\":12,\"udf013\":13},"
+                + "{\"sn_collect_qty\":\"02.50\",\"udf001\":null}]}";
+        local(200, bytes(readEnvelope(data)), 4096, client -> {
+            TransferDocReadRequest request = new TransferDocReadRequest();
+            request.setDocNo("fixture");
+            java.util.List<TransferDocReadResponseDataTransferDocD> lines = new OapiImGateway(client)
+                    .transferDoc().read(request).getRecords().get(0).getTransferDocDetail();
+            TransferDocReadResponseDataTransferDocD first = lines.get(0);
+            assertEquals("2.5", first.getSnCollectQty());
+            assertEquals("3", first.getTransferBusinessQty());
+            assertTrue(first.getSource().get("sn_collect_qty").isNumber());
+            assertEquals("13", first.getUdf013());
+            assertEquals("02.50", lines.get(1).getSnCollectQty());
+            assertNull(lines.get(1).getUdf001());
+            assertNull(lines.get(1).getUdf002());
+        });
+    }
+
+    @Test void transactionReadPreservesBooleanAndNumericLineFields() throws Exception {
+        String data = "{\"stock_in_detail\":[{\"sn_collect_qty\":0,\"post_gl_indicator\":false,\"transfer_asset_status\":1}]}";
+        local(200, bytes(readEnvelope(data)), 4096, client -> {
+            TransactionDocReadRequest request = new TransactionDocReadRequest();
+            request.setDocNo("fixture");
+            TransactionDocReadResponseDataTransactionDocD line = new OapiImGateway(client)
+                    .transactionDoc().read(request).getRecords().get(0).getStockInDetail().get(0);
+            assertEquals("0", line.getSnCollectQty());
+            assertEquals("false", line.getPostGlIndicator());
+            assertTrue(line.getSource().get("post_gl_indicator").isBoolean());
+            assertEquals("1", line.getTransferAssetStatus());
+        });
+    }
+
+    @Test void readRejectsUnobservedLineTypes() throws Exception {
+        for (String field : new String[]{"\"sn_collect_qty\":true", "\"post_gl_indicator\":1",
+                "\"transfer_asset_status\":{}", "\"sn_collect_qty\":[]"}) {
+            String data = "{\"stock_in_detail\":[{" + field + "}]}";
+            local(200, bytes(readEnvelope(data)), 4096, client -> {
+                TransactionDocReadRequest request = new TransactionDocReadRequest();
+                request.setDocNo("fixture");
+                E10Exception error = assertThrows(E10Exception.class,
+                        () -> new OapiImGateway(client).transactionDoc().read(request));
+                assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+            });
+        }
+    }
+
+    private static String readEnvelope(String data) {
+        return envelope("0", "{\"result\":{\"success\":[" + data + "],\"error\":[]}}");
+    }
+
+    @Test void secondPageRequestsCountAndPreservesMissingOrProvidedTotal() throws Exception {
+        E10QueryRequest request = E10QueryRequest.builder().pageNo(2).pageSize(5).getCount(true).build();
+        assertEquals(2, request.toParameterNode().path("page_no").intValue());
+        assertTrue(request.toParameterNode().path("is_get_count").booleanValue());
+        for (String suffix : new String[]{"", ",\"cnt\":23", ",\"cnt\":0", ",\"cnt\":null"}) {
+            String parameter = "{\"rows\":[{}]" + suffix + "}";
+            com.fasterxml.jackson.databind.JsonNode expected = new ObjectMapper().readTree(parameter).path("cnt");
+            local(200, bytes(envelope("0", parameter)), 4096, client ->
+                    assertEquals(expected, new OapiMoGateway(client).mo().query(request).getCnt()));
+        }
     }
 
     private static E10BusinessResponse query(E10OapiClient client) {

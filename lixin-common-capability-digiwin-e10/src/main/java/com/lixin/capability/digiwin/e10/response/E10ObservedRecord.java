@@ -45,6 +45,18 @@ public abstract class E10ObservedRecord {
         if (!value.isTextual()) throw wrongType();
         return value.textValue();
     }
+    /** 已验证返回数字或文本的交换字段，保留 String 接口和原始 JSON 类型。 */
+    protected final String numberText(String field) {
+        JsonNode node = source.get(field);
+        return node != null && node.isNumber() ? node.asText() : text(field);
+    }
+
+    /** 已验证返回布尔或文本的交换字段，不将数字解释为布尔。 */
+    protected final String booleanText(String field) {
+        JsonNode node = source.get(field);
+        return node != null && node.isBoolean() ? node.asText() : text(field);
+    }
+
     /** 已观察布尔值，不将字符串布尔自动转换。 */
     protected final Boolean bool(String field) {
         JsonNode value = source.get(field);

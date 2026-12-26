@@ -11,6 +11,7 @@ scripts/*
 # Keep E10 offline generators and their non-sensitive source manifests reproducible.
 
 !scripts/generate-e10-gateways.py
+!scripts/test_e10_manual_mapping.py
 !scripts/e10_contracts.py
 !scripts/e10_field_types.py
 !scripts/import-e10-integration-objects.py

@@ -73,6 +73,8 @@ public final class E10MoQueryExample {
 
 Query 通过 `getRows()` 取行，Read 等交换操作通过 `getRecords()` 取记录。默认项目由服务定义决定，字段使用原始 Alias。翻页、批量参数、隐藏列和类型请查 [Skill 的请求与结果说明](../skills/digiwin-e10-client-usage-skill.md#4-请求字段与类型化构造)。
 
+- 2026-12-26 工单、调拨、库存交易单只读样本中，页码 2 即使请求 `getCount(true)`，返回仍缺少 `cnt`。SDK 原样读取，不自动补查或缓存。相同工厂、身份、查询项目、筛选和排序下可沿用首页总数。范围变化或需要刷新时重新查首页。缺失、显式 null 和数值 0 必须区分。未确认 ERP 服务端内部计数规则。
+- IM 的 Read_0001 明细中，调拨的 sn_collect_qty、transfer_business_qty、udf001–003、udf011–013 和库存交易的 sn_collect_qty、transfer_asset_status 接受数字或文本。库存交易 post_gl_indicator 接受布尔或文本。依据同日脱敏响应类型，仅补充原先缺少类型依据的字段。String getter 保持兼容，getSource() 保留 JSON 类型。其他类型不匹配仍报 PROTOCOL。该规则不用于请求或 Query。
 - 工单 QPD_001 在本次 dev 样本里仅首页有 `cnt`。翻页前保存有效总数，后续 `getCnt().isMissingNode()` 不表示零。标量 getter 对缺失和显式 null 均返回 Java null。原始行 `getSource().get(alias)` 对缺失返回 Java null。见[真实只读结果和字段表](reviews/e10-api-round4.md)。
 - 按页处理并释放对整页结果的引用。Gateway 成功结果保留业务行和额外字段，`getCnt()` 只复制总数节点。按服务响应大小限制页长和并发，响应字节上限不能直接作为堆内存上限。
 
@@ -246,3 +248,13 @@ mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10OapiLiveReadIT test
 `-o` 仅禁止 Maven 下载依赖，**不会阻止 IT 访问真实 ERP**。失败后停止定位，不能自动重跑。`E10_IT_DIAGNOSTICS=true` 单独不会触发 HTTP，仅控制受限诊断摘要；`E10OapiHeaderParityIT` 仅访问回环地址做 Header 对照，本地对照不能替代 ERP 验收。
 
 生成器检查、Java 8 示例编译和其他测试的启用条件见 [Skill 第 8 节](../skills/digiwin-e10-client-usage-skill.md#8-验证与维护按当前任务选择)。历史记录不构成新授权。
+
+
+## 人工维护 DTO
+
+普通 DTO 继续自动生成。仅对需要保留手工实现的 Query 行或交换请求、响应类，在类声明前单独一行添加 `@E10ManualMapping`，导入 `com.lixin.capability.digiwin.e10.E10ManualMapping`。该注解只保留在源码。保护单位为整类，后续新字段也需要人工同步。
+
+1. 首次运行 `python3 -B scripts/generate-e10-gateways.py --check`。未填写摘要时检查会停止，显示生成版本对照及待核对的注解。逐项核对官方定义、Java 接口及历史报文类型后填写 `@E10ManualMapping("核对后的摘要")`。摘要覆盖默认生成源码和字段定义，模板变化也可能触发复核。
+2. 生成和检查都跳过已确认类的 Java 覆盖。摘要变化、缺失或受保护模型从分组中消失时，在写入前停止。按提示人工合并后再更新摘要。需要恢复自动维护时，移除注解并重新生成。不要只删除注解值。分组生成不会更新全量清单，正式同步须在仓库根目录运行全量生成和检查。
+3. `find-e10.py --fields` 的 manualMapping 标记表示实际实现以手工 Java 为准。清单保留推导的字段契约，标准构造赋值中改变的标量读取器记为 ManualMapping。当前调拨和库存交易 Read 单身的数字或布尔读取由这两个类维护。摘要不验证手工逻辑，修改后必须运行 Java 映射回归。
+4. 本地有授权原包时运行 `python3 -B scripts/test_e10_manual_mapping.py`，覆盖保留、解除、契约变化和过期删除保护。测试仅操作临时 Java 目录。

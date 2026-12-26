@@ -95,6 +95,8 @@ def main():
         if not dto:
             result["gap"] = "缺少独立模型，记录为 JsonNode"
         elif row["operation"] == "Query":
+            if dto.get("manualMapping"):
+                result["manualMapping"] = True
             visible, hidden = split_query_fields(dto["queryFields"])
             result.update(queryClass=dto["queryClass"], queryFields=visible, hiddenQueryFields=hidden,
                           hiddenAccess="Visible=False 列无 Java 属性，若返回可通过 getSource().get(alias) 读取。")
