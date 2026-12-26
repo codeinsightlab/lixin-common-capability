@@ -1,0 +1,54 @@
+{
+  "sdk": {
+    "version": "0.1.0-SNAPSHOT",
+    "jar": "${E10_M2}/com/lixin/lixin-common-capability-digiwin-e10/0.1.0-SNAPSHOT/lixin-common-capability-digiwin-e10-0.1.0-SNAPSHOT.jar",
+    "sha256": "872f988ed5887e188d6021e11a0da1a260288e0f6dc29d0823633373667a3ce5",
+    "classpath": [
+      "${E10_M2}/com/fasterxml/jackson/core/jackson-annotations/2.15.0/jackson-annotations-2.15.0.jar",
+      "${E10_M2}/com/fasterxml/jackson/core/jackson-core/2.15.0/jackson-core-2.15.0.jar",
+      "${E10_M2}/com/fasterxml/jackson/core/jackson-databind/2.15.0/jackson-databind-2.15.0.jar"
+    ]
+  },
+  "backend": {
+    "root": "server",
+    "basePackage": "demo.erp",
+    "packages": {
+      "Controller": "demo.web.inventory",
+      "DTO": "demo.input",
+      "VO": "demo.output"
+    },
+    "classpath": [
+      "support",
+      "${E10_M2}/org/springframework/spring-core/5.3.18/spring-core-5.3.18.jar",
+      "${E10_M2}/org/springframework/spring-web/5.3.18/spring-web-5.3.18.jar",
+      "${E10_M2}/org/springframework/spring-context/5.3.18/spring-context-5.3.18.jar",
+      "${E10_M2}/org/springframework/spring-beans/5.3.18/spring-beans-5.3.18.jar",
+      "${E10_M2}/org/springframework/security/spring-security-core/5.5.8/spring-security-core-5.5.8.jar"
+    ]
+  },
+  "frontend": {
+    "root": "client/app",
+    "viewsDirectory": "src/screens",
+    "apiDirectory": "src/network",
+    "imports": {
+      "components": "@/ui/document",
+      "request": "@/http/client",
+      "store": "@/session/context",
+      "factory": "@/session/context"
+    }
+  },
+  "templates": "templates",
+  "documents": [
+    {
+      "code": "Transactions",
+      "module": "inventory",
+      "group": "OAPI_IM",
+      "object": "TRANSACTION_DOC",
+      "apiPath": "v1/transactions",
+      "view": "stock/history",
+      "files": {
+        "model": "src/models/transactions.js"
+      }
+    }
+  ]
+}

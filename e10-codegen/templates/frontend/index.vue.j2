@@ -1,0 +1,220 @@
+<template>
+  <div :key="scope">
+{% if 'read' in ops %}
+    <erp-list ref="list" :model="list" :load="load"
+              :load-detail="detail" detail-permission="{{ ops.read.acl|e }}">
+      <template #lineTools="scope"><slot name="lineTools" v-bind="scope" /></template>
+      <template #history="scope"><slot name="history" v-bind="scope" /></template>
+    </erp-list>
+{% else %}
+    <erp-list ref="list" :model="list" :load="load" />
+{% endif %}
+{% if edit %}
+    <erp-edit ref="edit" :model="edit" :save="save" @saved="saved">
+      <template #lineTools="scope"><slot name="editLineTools" v-bind="scope" /></template>
+    </erp-edit>
+{% endif %}
+{% if multi %}
+    <{{ multi.component }} ref="picker" v-bind="picker" multiple @confirm="appendRows" @cancel="append = null" />
+{% endif %}
+  </div>
+</template>
+
+<script>
+import { factoryState } from '{{ imports.factory }}'
+import store from '{{ imports.store }}'
+import ErpList from '{{ imports.components }}/List.vue'
+{% if edit %}
+import ErpEdit from '{{ imports.components }}/Edit.vue'
+{% endif %}
+{% if 'update' in ops %}
+import { checkPermi } from '{{ imports.permission }}'
+{% endif %}
+{% if multi %}
+import {{ multi.component }} from '{{ imports.components }}/{{ multi.component }}.vue'
+{% endif %}
+{% for source in clients.values() %}
+import { {{ source.export }} as {{ source.alias }} } from '{{ source["import"] }}'
+{% endfor %}
+import * as api from '{{ imports.api }}'
+import { listModel{% if edit %}, editModel{% endif %}{% if 'create' in ops %}, newHeader{% endif %}{% if multi %}, picker, makeLine{% endif %} } from '{{ imports.model }}'
+import { configure } from '{{ imports.business }}'
+
+export default {
+  name: '{{ d.code }}',
+  components: { ErpList{% if edit %}, ErpEdit{% endif %}{% if multi %}, {{ multi.component }}{% endif %} },
+  data() {
+    const list = listModel(this)
+{% if edit %}
+    const edit = editModel(this)
+{% endif %}
+{% if selectors %}
+    const selectorLoaders = Object.create(null)
+{% for name, source in selectors.items() %}
+    selectorLoaders[{{ js(name) }}] = {{ source.alias }}
+{% endfor %}
+{% endif %}
+{% if 'update' in ops %}
+    const update = {
+      label: {{ js(ops['update'].label) }}, permission: edit.savePermission,
+      open: draft => this.$refs.edit.open(draft), submit: this.save
+    }
+{% endif %}
+    configure(list, {{ 'edit' if edit else 'undefined' }}, {{ 'update' if 'update' in ops else 'undefined' }}, {{ 'selectorLoaders' if selectors else 'undefined' }})
+    return { list, load: api.pager(){% if edit %}, edit{% endif %}{% if selectors %}, selectorLoaders{% endif %}{% if multi %}, picker: picker(this), append: null{% endif %} }
+  },
+  computed: {
+    scope() {
+      return JSON.stringify([factoryState.factoryId, store.getters.name])
+    }
+  },
+{% if option_groups %}
+  created() { return this.loadOptions() },
+{% endif %}
+  watch: {
+    scope() {
+      this.load = api.pager()
+{% if option_groups %}
+      return this.loadOptions()
+{% endif %}
+    }
+  },
+  methods: {
+{% if 'read' in ops %}
+    detail(row) {
+      return api.read({ {{ d.idName }}: row.{{ d.idName }} })
+    },
+{% endif %}
+{% if buttons %}
+    async perform(key, { row, refresh }) {
+      const actions = {
+{% for op in buttons %}
+        {{ op.value }}: api.{{ op.client }},
+{% endfor %}
+      }
+      const scope = this.scope
+      this.$set(this.list.detail, 'busy', true)
+      try {
+        const result = await actions[key]({ {{ d.idName }}: row.{{ d.idName }} })
+        if (result.status !== 'success') throw new Error(result.message || '单据操作未确认，请核对')
+        if (this._isDestroyed || this.scope !== scope) return
+        this.$message.success(result.message || '操作成功')
+        this.load = api.pager()
+        await this.$nextTick()
+{% if 'delete' in ops %}
+        if (key === 'delete') {
+          this.list.detail.busy = false
+          this.$refs.list.$refs.detail.close()
+          return this.$refs.list.refresh()
+        }
+{% endif %}
+        await refresh()
+      } finally {
+        this.list.detail.busy = false
+      }
+    },
+{% endif %}
+{% if 'update' in ops %}
+    openUpdate({ header, lines }) {
+      const draft = {
+        header: {
+{% for col in fields.editHeader %}
+          {{ col.props.field }}: header.{{ col.props.field }},
+{% endfor %}
+        },
+        lines: lines.map(row => ({
+{% for col in fields.editLine %}
+          {{ col.props.field }}: row.{{ col.props.field }},
+{% endfor %}
+        }))
+      }
+      this.$refs.list.$refs.detail.close()
+      this.$refs.edit.open(draft)
+    },
+    async save(draft) {
+      if (!checkPermi([this.edit.savePermission])) throw new Error('无更新权限')
+      return api.update(draft)
+    },
+    async saved(result, keepAdding) {
+      this.$message.success(result.message || '更新成功')
+      if (keepAdding) this.$refs.edit.cancel()
+      this.load = api.pager()
+      await this.$nextTick()
+      return this.$refs.list.refresh()
+    },
+{% endif %}
+{% if 'create' in ops %}
+    openCreate() {
+      this.$refs.edit.open({ header: newHeader(), lines: [] })
+    },
+    save(draft) {
+      return api.create(draft)
+    },
+    async saved(result, keepAdding) {
+      this.$message.success(result.message || '保存成功')
+      if (keepAdding) this.$refs.edit.reset({ header: newHeader(), lines: [] })
+      this.load = api.pager()
+      await this.$nextTick()
+      return this.$refs.list.search()
+    },
+{% endif %}
+{% if selectors %}
+    async loadSelector(source, query, fields) {
+      const page = await this.selectorLoaders[source](query)
+      if (!page || !Array.isArray(page.rows) || !Number.isSafeInteger(page.total) || page.total < 0) {
+        throw new Error(source + ' 需要返回 rows 和 total')
+      }
+      for (const row of page.rows) {
+        for (const key of fields) {
+          if (!row || !Object.prototype.hasOwnProperty.call(row, key) || row[key] === undefined) {
+            throw new Error(source + ' 返回行缺少 ' + key)
+          }
+        }
+      }
+      return page
+    },
+{% endif %}
+{% if multi %}
+    pickLines(append) {
+      this.append = append
+      this.$refs.picker.open()
+    },
+    appendRows(rows) {
+      if (rows.some(row => row.{{ multi.value }} == null || row.{{ multi.value }} === '')) {
+        return this.$message.error('选择结果缺少字段 {{ multi.value }}')
+      }
+      this.append(rows.map(makeLine))
+      this.append = null
+    },
+{% endif %}
+{% if option_groups %}
+    async loadOptions() {
+      const scope = this.scope
+{% for group in option_groups %}
+{% for path, field in group.targets %}
+      this.{{ path }}.find(f => f.field === {{ js(field) }}).options = []
+{% endfor %}
+{% endfor %}
+      const responses = await Promise.all([
+{% for group in option_groups %}
+        {{ group.client.alias }}({% if group.arg %}{{ js(group.arg) }}{% endif %}),
+{% endfor %}
+      ])
+      if (this._isDestroyed || scope !== this.scope) return
+{% for group in option_groups %}
+{% set n = loop.index0 %}
+{% set value = group.client.valueField %}
+{% set label = group.client.displayField %}
+      const options{{ n }} = responses[{{ n }}].data.map(row => {
+        if (row.{{ value }} == null || row.{{ label }} == null) throw new Error('选项缺少 {{ value }} 或 {{ label }}')
+        return { value: row.{{ value }}, label: row.{{ label }} }
+      })
+{% for path, field in group.targets %}
+      this.{{ path }}.find(f => f.field === {{ js(field) }}).options = options{{ n }}
+{% endfor %}
+{% endfor %}
+    }
+{% endif %}
+  }
+}
+</script>

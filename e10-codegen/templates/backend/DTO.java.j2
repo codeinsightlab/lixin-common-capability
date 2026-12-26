@@ -1,0 +1,41 @@
+package {{ packages.DTO }};
+
+import java.math.*;
+import java.time.*;
+{% if edit %}
+import java.util.ArrayList;
+import java.util.List;
+{% endif %}
+
+public final class {{ name }}DTO {
+    public static final class Query {
+        public int pageNum = 1;
+        public int pageSize = {{ d.pageSize }};
+{% for f in fields.search %}
+        public {{ f.javaType }} {{ f.name }};
+{% endfor %}
+    }
+
+    public static final class Action {
+        public String {{ d.idName }};
+    }
+{% if edit %}
+
+    public static final class {{ edit.dto }} {
+        public Header header;
+        public List<Line> lines = new ArrayList<>();
+    }
+
+    public static final class Header {
+{% for f in fields.editHeader %}
+        public {{ f.javaType }} {{ f.name }};
+{% endfor %}
+    }
+
+    public static final class Line {
+{% for f in fields.editLine %}
+        public {{ f.javaType }} {{ f.name }};
+{% endfor %}
+    }
+{% endif %}
+}

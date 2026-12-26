@@ -423,3 +423,7 @@ WxPusher V1 当前不支持：
 - Java Client运行时不实现DCXML解析器、MES Adapter、数据库、业务状态机或业务幂等；仓库离线资料工具可以解析DCXML作索引，但不得执行公式、导入ERP或触发HTTP。资料导入与Java生成是独立动作，资料归档不表示已修正DTO或完成协议验收。
 - 默认测试仅用回环地址Mock HTTP Server；任何真实ERP调用另需明确授权，禁止把离线合同覆盖冒充写入或真实协议验收。
 - README 与 `skills/digiwin-e10-client-usage-skill.md` 必须同步公共API和错误语义；新增Gateway函数、DTO字段均需注释，未知含义不猜测。通用错误处理和业务边界约束继续适用。
+
+## E10 ERP CodeGen
+
+[e10-codegen](e10-codegen/README.md) 是独立开发期工具。新增标准单据或调整生成规则时先读[公共 Skill](e10-codegen/skills/erp-document-generation/SKILL.md)。保持 SDK 运行时、Maven 编译和打包流程独立，不绑定自动生成。契约、模型、路径和文件保护由程序负责，源码结构由独立模板负责。项目通过外部配置与必要模板适配。公共能力须先实现、验证，再登记生成。仅生成明确的 SDK 标准操作，不能为了业务特例加入专用生成器、任意接口分派或占位实现。复杂业务和项目专属需求由使用方正常编码。更换 SDK 时同步复核离线索引和跨工程验证。

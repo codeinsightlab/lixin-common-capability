@@ -1,0 +1,96 @@
+{% macro picker(p) -%}
+{ {{ js(p.props)[1:-1] }}, load: query => vm.loadSelector({{ js(p.source) }}, query, {{ js(p['keys']) }}) }
+{%- endmacro %}
+{% macro group(columns) -%}
+[
+{% for col in columns %}
+{% if col.picker %}
+      {{ js(col.props)[:-1] }},
+        selector: {{ picker(col.picker) }},
+{% if col.picker.fill %}
+        onChange(value, row, selected) {
+          if (!selected) throw new Error("缺少选择器返回行")
+{% for src, dst in col.picker.fill.items() %}
+          vm.$set(row, {{ js(dst) }}, selected.{{ src }})
+{% endfor %}
+        }
+{% endif %}
+      },
+{% else %}
+      {{ js(col.props) }},
+{% endif %}
+{% endfor %}
+    ]
+{%- endmacro %}
+/** @returns {import('{{ imports.components }}/model').ListModel} */
+export function listModel(vm) {
+  return {
+    title: {{ js(d.title) }},
+    queryPermission: {{ js(ops.query.acl) }},
+    pageSize: {{ d.pageSize }},
+    searchFields: {{ group(fields.search) }},
+    columns: {{ group(fields.list) }},
+{% if 'create' in ops %}
+    toolbarActions: [{
+      key: 'create', label: {{ js(ops.create.label) }}, type: 'primary',
+      permission: {{ js(ops.create.acl) }}, action: () => vm.openCreate()
+    }],
+{% endif %}
+{% if 'read' in ops %}
+    detail: {
+      title: {{ js(d.title + '详情') }},
+      headerFields: {{ group(fields.header) }},
+      detailColumns: {{ group(fields.line) }},
+      actions: [
+{% if 'update' in ops %}
+        {
+          key: 'update', label: {{ js(ops['update'].label) }}, permission: {{ js(ops['update'].acl) }},
+          action: context => vm.openUpdate(context)
+        },
+{% endif %}
+{% for op in buttons %}
+        {
+          key: '{{ op.value }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
+          confirm: {{ js('确认' + op.label + '当前单据？') }},
+          action: context => vm.perform('{{ op.value }}', context)
+        },
+{% endfor %}
+      ]
+    }
+{% endif %}
+  }
+}
+{% if edit %}
+export const newHeader = () => ({{ js(defaults.editHeader) }})
+
+/** @returns {import('{{ imports.components }}/model').EditModel} */
+export function editModel(vm) {
+  return {
+    title: {{ js(edit.label + d.title) }},
+    savePermission: {{ js(edit.acl) }},
+{% if edit.saveLabel %}
+    saveLabel: {{ js(edit.saveLabel) }},
+{% endif %}
+{% if edit.continueLabel or 'update' in ops %}
+    continueLabel: {{ js(edit.continueLabel or '保存并关闭') }},
+{% endif %}
+    headerFields: {{ group(fields.editHeader) }},
+    detailColumns: {{ group(fields.editLine) }},
+    newLine: () => ({{ js(defaults.editLine) }}),
+{% if multi %}
+    onAdd: ({ append }) => vm.pickLines(append)
+{% endif %}
+  }
+}
+{% if multi %}
+export const picker = vm => ({{ picker(multi.selector) }})
+
+export function makeLine(selected) {
+  const row = {{ js(defaults.editLine) }}
+{% for dst, src in multi.fill.items() %}
+  row.{{ dst }} = selected.{{ src }}
+{% endfor %}
+  return row
+}
+{% endif %}
+{% endif %}

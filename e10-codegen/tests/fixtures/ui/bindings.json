@@ -1,0 +1,155 @@
+{
+  "imports": {
+    "components": "@/components/ErpDocumentV2",
+    "factory": "@/utils/factory",
+    "store": "@/store",
+    "permission": "@/utils/permission",
+    "request": "@/utils/request",
+    "api": "@/api/mes/wm/sample-issue",
+    "business": "./business",
+    "model": "./model"
+  },
+  "capabilities": {
+    "employeeSelector": {
+      "import": "@/api/test/selector",
+      "export": "loadEmployees",
+      "url": "/test/employeeSelector",
+      "method": "get",
+      "rowKey": "employeePostId",
+      "valueField": "employeeCode",
+      "displayField": "employeeName",
+      "fields": [
+        "employeeCode",
+        "employeeName",
+        "adminUnitCode",
+        "adminUnitName",
+        "employeePostId"
+      ],
+      "filters": [
+        "keyword",
+        "employeeCode",
+        "adminUnitCode"
+      ],
+      "permission": "test:employeeSelector",
+      "pagination": "rows-total",
+      "pageSizeMax": 100
+    },
+    "warehouseSelector": {
+      "import": "@/api/test/selector",
+      "export": "loadWarehouses",
+      "url": "/test/warehouseSelector",
+      "method": "get",
+      "rowKey": "warehouseId",
+      "valueField": "warehouseCode",
+      "displayField": "warehouseName",
+      "fields": [
+        "warehouseCode",
+        "warehouseName",
+        "warehouseId",
+        "warehouseType"
+      ],
+      "filters": [
+        "keyword",
+        "warehouseCode",
+        "warehouseName",
+        "warehouseType"
+      ],
+      "permission": "test:warehouseSelector",
+      "pagination": "rows-total",
+      "pageSizeMax": 100
+    },
+    "materialSelector": {
+      "import": "@/api/test/selector",
+      "export": "loadMaterials",
+      "url": "/test/materialSelector",
+      "method": "get",
+      "rowKey": "itemId",
+      "valueField": "itemCode",
+      "displayField": "itemName",
+      "fields": [
+        "itemCode",
+        "itemName",
+        "specification",
+        "unitName",
+        "itemId",
+        "unitCode",
+        "itemTypeId",
+        "itemTypeName",
+        "status"
+      ],
+      "filters": [
+        "keyword",
+        "itemCode",
+        "itemName",
+        "itemTypeId"
+      ],
+      "permission": "test:materialSelector",
+      "pagination": "rows-total",
+      "pageSizeMax": 100
+    },
+    "stockSelector": {
+      "import": "@/api/test/selector",
+      "export": "loadStock",
+      "url": "/test/stockSelector",
+      "method": "get",
+      "rowKey": "stockId",
+      "valueField": "itemCode",
+      "displayField": "itemName",
+      "fields": [
+        "itemCode",
+        "itemName",
+        "warehouseName",
+        "lotCode",
+        "binCode",
+        "featureCode",
+        "inventoryQty",
+        "unitCode",
+        "warehouseCode",
+        "specification",
+        "stockId",
+        "boType",
+        "boId"
+      ],
+      "filters": [
+        "keyword",
+        "warehouseCode",
+        "itemCode",
+        "itemName",
+        "lotCode",
+        "binCode",
+        "featureCode"
+      ],
+      "permission": "test:stockSelector",
+      "pagination": "rows-total",
+      "pageSizeMax": 100
+    },
+    "dict": {
+      "import": "@/api/system/dict/data",
+      "export": "getDicts",
+      "url": "/test/dict",
+      "method": "get",
+      "valueField": "dictValue",
+      "displayField": "dictLabel",
+      "fields": [
+        "dictValue",
+        "dictLabel"
+      ],
+      "permission": "test:dict",
+      "pagination": "none"
+    },
+    "unit": {
+      "import": "@/api/mes/md/unitmeasure",
+      "export": "listAllUnitmeasure",
+      "url": "/test/unit",
+      "method": "get",
+      "valueField": "measureCode",
+      "displayField": "measureName",
+      "fields": [
+        "measureCode",
+        "measureName"
+      ],
+      "permission": "test:unit",
+      "pagination": "none"
+    }
+  }
+}

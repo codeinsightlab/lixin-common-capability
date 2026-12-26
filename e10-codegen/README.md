@@ -1,0 +1,142 @@
+# E10 ERP CodeGen
+
+离线开发工具，按真实 E10 SDK 签名、目标项目 JSON 和 Java 定义生成标准单据源码。目标是使用 Spring MVC、Spring Security、Java 8、Vue 2 和 ErpDocumentV2 或等价契约的工程。生成结果在目标项目编译运行。生成阶段无需启动业务应用、登录 ERP 或访问数据库。
+
+- [从空白定义生成一张单据](skills/erp-document-generation/SKILL.md)
+- [独立项目配置](examples/independent/project.json) 与 [Java 单据定义](examples/independent/Transactions.java)
+- [注解](Schema.java) 与[默认模板](templates)
+
+## 安装与第一次使用
+
+分发整个 e10-codegen 目录，包括 helpers、模板、索引与 codegen 可执行文件。使用方无需公共仓库其他源码。准备 Python 3.10+、JDK 8 或支持 --release 8 的本机 JDK、Node.js 18+，并准备目标项目实际使用的 SDK、Jackson 和编译依赖。自行设置 JAVA、JAVAC 时指向匹配的可执行文件。仅使用可信模板、Java 定义及本机依赖。
+
+在工具目录运行以下命令。E10_M2 应为 Maven 的实际 localRepository。独立示例锁定 SDK 0.1.0-SNAPSHOT 和配置内列出的 Jackson、Spring 依赖；需预先装好相同构件。
+
+```sh
+set -eu
+export E10_CODEGEN_HOME="$PWD"
+export E10_M2="${E10_M2:-$HOME/.m2/repository}"
+python3 -m venv "$HOME/.venvs/e10-codegen"
+. "$HOME/.venvs/e10-codegen/bin/activate"
+python3 -m pip install -r "$E10_CODEGEN_HOME/requirements.txt"
+tool="$E10_CODEGEN_HOME/codegen"
+config="$E10_CODEGEN_HOME/examples/independent/project.json"
+out="$(mktemp -d)"
+out="$(cd "$out" && pwd -P)"
+"$tool" inspect -c "$config" --code Transactions > "$out/contract.json"
+for action in validate preview generate check; do
+  "$tool" "$action" -c "$config" --code Transactions -o "$out/generated"
+done
+find "$out/generated" -type f
+```
+
+核对结果后清理本次新建的 `$out`。该示例使用不同的包、接口路径、视图目录、模型目录和项目模板。support 与前端组件是演练夹具，不提供真实账号、授权、网关实例或生产 UI。将示例复制到临时目录后，去掉 `-o` 可演练写入独立前后端工程。示例中的 TransactionDoc 只读。不要在未授权的正式工程执行直接写入。
+
+## 命令
+
+统一命令格式为 `codegen <命令> -c project.json [--code 单据编码] [-o 隔离根]`。不传 --code 时处理所有配置单据。可将命令放进团队显式执行的开发脚本。未提供 Maven Goal，禁止将生成自动绑定至 compile 或 package。运行期不需要 Python、Jinja2、模板或 Schema 注解。
+
+|命令|作用|
+|---|---|
+|inspect|打印选中对象的真实 Gateway、操作、请求、响应、可见字段、类型及 SDK 元数据|
+|init|在 definitions 指定目录创建未启用的候选 Java，拒绝覆盖已有定义。隔离根不改变定义位置|
+|validate|校验配置、契约、字段、模板、导入、目标和维护策略，在临时目录检查候选 Java 编译|
+|preview|显示新增、保留、更新和差异，冲突时失败，不写目标源码|
+|generate|完成整批验证后写目标源码和清单|
+|check|检查重生成差异、输入变化、人工冲突及所需扩展。ONCE 接管后允许源码与初始模板不同|
+
+实际写入和隔离预览分别有各自清单。在同一个目标依次执行 validate、preview、generate、check。隔离成功后要直接落地时，重新对正式目标验证和预览。不要将隔离文件拷贝覆盖目标工程。
+
+## 项目 JSON
+
+配置、定义与模板均由开发者维护，不从业务请求动态获取。工程根、definitions、templates、sdk.jar、sdk.index、sdk.classpath 路径相对于配置文件，可用绝对路径、用户主目录或已定义的环境变量。backend.classpath 相对于后端根。模块、源码、视图、API 和能力文件路径均为相应工程内的相对路径。命令行 -c、-o 相对当前工作目录解析。不要用父级穿越或符号链接作为工程内输出路径。
+
+|配置项|字段和默认值|
+|---|---|
+|sdk|version、jar、sha256、classpath。可指定 index 替换内置 helpers/contracts.zip。classpath 列出 Jackson annotations、core、databind 等实际 JAR|
+|backend|已有 root 和 basePackage。module 默认为空，sourceDirectory 默认 src/main/java。packages 可分别覆盖 Controller、Service、DTO、VO、Business 的完整包名|
+|后端依赖|classpath 指向项目编译目录或依赖。bootArchive 可指定本地 Spring Boot JAR 读取 BOOT-INF/lib。pom 可用来检查直接声明的 SDK 版本，不负责解析继承属性或依赖树|
+|frontend|已有 root。viewsDirectory 默认 src/views，apiDirectory 默认 src/api。aliasRoot 默认 src。imports 配置 components、store、factory、request 和更新时的 permission 模块|
+|templates|可选自定义模板根目录，相同相对路径覆盖默认模板|
+|definitions|定义根目录，默认配置文件所在目录|
+|documents|数组。每项填 code、group、object。module 默认 erp，definition 默认 Code.java，类名、文件名及 code 必须相同|
+|路径与权限|pagePath 和 permission 用于初稿，指定后须与注解一致。apiPath 为后端 URI 前缀，默认取注解 path。路径不加开头斜杠。权限前缀与每个操作独立后缀通过冒号连接|
+|前端文件|view 相对 viewsDirectory，apiFile 相对 apiDirectory 且不带 .js，默认都用 path。files 可按 index、model、api、business 覆盖相对前端根的完整文件名|
+|mode|顶层默认 REGENERATE，单个 document 可覆盖为 ONCE|
+|capabilities|仅在引用目标公共查询时配置，下文列出字段|
+|documents[].writeContracts|只对明确选择的写入操作提供已核验的必填路径数组，不能推断现场参数|
+
+例如独立配置中，Transactions 的 Java 基包为 demo.erp，Controller 独立放在 demo.web.inventory。逻辑页面是 reports/transactions，实际视图在 client/app/src/screens/stock/history，API 前缀是 /v1/transactions。工具不写路由表、菜单、权限数据或 SDK 连接配置。
+
+## 从对象到业务定义
+
+首次只指定 OAPI_IM、TRANSACTION_DOC、业务 code 和项目上下文即可 init。object 支持该分组短名、完整类型或精确服务名。先 inspect 并对照已接入服务。再执行 `"$tool" init -c "$config" --code 新编码`。已存在的定义直接编辑。初稿中字段和操作均为注释，身份、工厂和排序须人工确认。类型来源 default.String 不等同于官方声明必填或前端控件类型。
+
+- Document 填标题、页面、权限、字符串唯一身份、当前支持的 om_site_id 工厂与按身份 asc 或 desc 稳定排序。只在确认单别时填 kind。query 和 read 都要能返回该身份、工厂及配置的固定单别。
+- Op 要求 query 和 read。可选 create 或 update，二者不能同时启用。还支持 confirm、disConfirm、delete。每项要有真实 SDK 方法、独立权限与标签。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
+- Field 的 search、list 查 Query 输出；header、line 查 Read 输出；editHeader、editLine 查相应写入输入。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
+- 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 writeContracts 对应项登记真实身份，例如确认仅需单号时使用 `"confirm": ["doc_no"]`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
+- 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
+
+## 公共查询
+
+按实现、验证、登记、使用的顺序接入。在 capabilities 中按 employeeSelector、warehouseSelector、materialSelector、stockSelector、dict、unit 登记。Picker.source 可显式选择已登记的其他键。字典用 dictType，单位用 optionSource="unit"。固定参数、行键、可选字段与库存身份必须来自实际接口。
+
+|字段|用途|
+|---|---|
+|import、export|真实客户端模块和导出函数|
+|url、method、permission|核实后的路由、方法和权限。只有确实仅需登录时才用 authenticated|
+|clientFile、controllerFile|前后端源码相对路径。请求另经模块转发时用 transportFile 指定实际请求源码|
+|fields、valueField、displayField|真实响应行字段、取值字段和显示字段|
+|rowKey、filters、pageSizeMax、pagination|选择器的唯一行键、支持筛选、分页上限和 rows-total 契约。字典与单位使用各自已验证的选项接口|
+
+例如已登记员工能力时，编辑字段可写 `@Field(area="editHeader", path="employee_no", label="员工", type="employeeSelector", picker=@Picker(fill={"adminUnitCode=departmentNo"}))`。回填左侧是选中行字段，右侧是同一区域已声明的 Java 字段。库存行键不等于物料号。静态校验检查绑定和源码证据，不能证明现场角色、返回数据、工厂范围或查询可用性。
+
+## 模板维护与分发
+
+SDK 反射和字段映射在程序端完成。backend.model 与 frontend.model 生成上下文。模板只负责呈现。默认模板采用 RuoYi 风格的权限、响应和工厂契约。项目覆盖 [backend/profile.j2](examples/independent/templates/backend/profile.j2) 可调整 ajaxResult、exception、factory、security、permission、registry、gatewayMethod。若方法签名、返回包装或交互不同，在项目模板根按原目录覆盖对应 .j2。模板使用 Jinja2 StrictUndefined；缺失必要变量或模板将中止。
+
+|模板位置|可用内容|
+|---|---|
+|backend/Controller、Service、DTO、VO、Business.java.j2|d、packages、name、gateway、sdkImports、hooks、fields、ops、writes、edit、query、read、direction|
+|frontend/index.vue.j2、model.js.j2、api.js.j2、business.js.j2|d、imports、ops、edit、buttons、fields、defaults、multi、clients、selectors、option_groups、js|
+|helpers/draft.java.j2|供工具维护者生成未确认初稿，独立于项目输出模板|
+
+分发更新 SDK 时，在公共仓库先核对官方 IntegrationObjects 归档、各分组索引、e10-generated-contracts.json 与真实 JAR，再由维护者重新打包。例子从公共工具目录执行。
+
+```sh
+python3 -B helpers/pack_contracts.py .. "$SDK_JAR" helpers/contracts.zip
+export E10_CODEGEN_CONFIG="$E10_CODEGEN_HOME/examples/independent/project.json"
+python3 -B -m unittest discover -s tests -v
+```
+
+索引打包校验官方归档和索引中的来源摘要。消费者使用匹配的便携索引，通过 Maven 元数据、版本、JAR SHA-256 和反射核对所选操作及字段。SNAPSHOT 重建后即使版本名相同也可能需要重新分发。更新锁定值前先验证实际项目依赖，不能静默套用其他版本。SDK 运行时不读取此索引。
+
+## 维护策略与验收
+
+REGENERATE 按后端根 .e10-codegen/Code.json 清单检查归属和哈希。自动文件有人工变更、旧自动文件不再生成、跨单据路径重叠或必要扩展签名缺失时整批停止。先人工核对差异，保留必要逻辑，修正定义、模板或人工方法后再预览。Business.java 和前端 business.js 属于首建人工文件，使用声明式 export function configure。修改操作时需人工补全签名，不自动合并自定义源码。
+
+ONCE 首次生成后由人工维护。REGENERATE 改为 ONCE 再 generate 会保留现有源码并记录接管。改回配置不能恢复覆盖。需要重新纳管时先在新隔离目录生成、比对当前源码并明确移交目标文件。没有强制覆盖选项。生产工程清单记录实际根路径，移动目录后须重新核对归属。
+
+双仓写入采用统一预检、各文件同目录暂存、替换前复查和正常异常回滚。并发外部写入、进程中止、断电或磁盘错误可能需要人工核对，不提供跨文件系统事务。避免同时运行多个写入任务。
+
+交付前核对重复生成、Java 8 编译、前端类型与构建、浏览器、权限及工厂隔离。SDK 写入先用本地回环验证。真实 ERP 写入和正式上线须另行授权验收。
+
+## 工具维护者回归
+
+在本目录激活环境后执行下列命令。E10_M2 必须指向已安装示例所列依赖的仓库。独立工程故意分开 server 和 client/app，使用自身 Java 支持类与组件转发入口。其 Vue 运行时由宿主提供 @host/document-v2 组件与权限服务。示例用于生成、编译与路径验证，不是可直接部署的独立应用。
+
+```sh
+export E10_CODEGEN_HOME="$PWD"
+export E10_CODEGEN_CONFIG="$PWD/examples/independent/project.json"
+python3 -B -m unittest discover -s tests -v
+```
+
+KTG 预设集成验收另需两个已构建的业务工程、Node、TypeScript、Playwright 和本机 Chrome。设置 E10_CODEGEN_CONFIG 为后端 scripts/erp-codegen/project.json 绝对路径，UI 为前端根目录，TSC 为 typescript/bin/tsc。回环写入仅发送至测试服务器。浏览器脚本只在临时副本构建。
+
+```sh
+python3 -B tests/integration/loopback.py
+python3 -B tests/integration/ui/adapters.py
+./codegen generate -c "$E10_CODEGEN_CONFIG" -o "$OUT"
+python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" --tsc "$TSC" --screens "$OUT/screens"
+```

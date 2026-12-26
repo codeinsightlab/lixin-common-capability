@@ -1,0 +1,32 @@
+import request from '{{ imports.request }}'
+{% for op in ops.values() %}
+export async function {{ op.client }}(data) {
+  const response = await request({ url: '/{{ d.apiPath }}/{{ op.value }}', method: 'post', data{% if op.value in ['query', 'read'] %}, headers: { repeatSubmit: false }{% endif %} })
+  return response.data
+}
+{% endfor %}
+
+// Per component. Never infer zero from a missing count.
+export function pager() {
+  let version = 0
+  let cached
+  return async ({ filters, pageSize, pageNum }) => {
+    const current = ++version
+    const page = await query({ ...filters, pageNum, pageSize })
+    if (!page.scope) throw new Error('列表缺少工厂及用户范围')
+    const key = JSON.stringify([page.scope, filters, pageSize])
+    let total = page.total
+    if (total == null && pageNum > 1) {
+      if (cached && cached.key === key) {
+        total = cached.total
+      } else {
+        const first = await query({ ...filters, pageNum: 1, pageSize })
+        if (first.scope !== page.scope) throw new Error('查询范围已变化，请重新查询')
+        total = first.total
+      }
+    }
+    if (!Number.isSafeInteger(total) || total < 0) throw new Error('列表总数无效，请重新查询')
+    if (current === version) cached = { key, total }
+    return { rows: page.rows, total }
+  }
+}

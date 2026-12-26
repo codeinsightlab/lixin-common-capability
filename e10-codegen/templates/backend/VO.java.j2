@@ -1,0 +1,48 @@
+package {{ packages.VO }};
+
+import java.math.*;
+import java.time.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class {{ name }}VO {
+    public static final class Page {
+        public List<Row> rows = new ArrayList<>();
+        public Long total;
+        public String scope;
+    }
+
+    public static final class Row {
+{% for f in fields.list %}
+        public {{ f.javaType }} {{ f.name }};
+{% endfor %}
+    }
+
+    public static final class Detail {
+        public Header header;
+        public List<Line> lines = new ArrayList<>();
+    }
+
+    public static final class Header {
+{% for f in fields.header %}
+        public {{ f.javaType }} {{ f.name }};
+{% endfor %}
+    }
+
+    public static final class Line {
+{% for f in fields.line %}
+        public {{ f.javaType }} {{ f.name }};
+{% endfor %}
+    }
+{% if writes %}
+
+    public static final class Result {
+        public final String status = "success";
+        public final String message;
+
+        public Result(String message) {
+            this.message = message;
+        }
+    }
+{% endif %}
+}

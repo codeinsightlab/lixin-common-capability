@@ -1,0 +1,132 @@
+"""Independent offline E10 CLI tests. No target project checkout or running app required."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HOME = Path(os.environ.get('E10_CODEGEN_HOME', Path(__file__).resolve().parents[1]))
+
+
+class ProjectTest(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.cwd = Path(work.name).resolve()
+        self.directory = self.cwd/'outside'
+        shutil.copytree(HOME/'examples/independent', self.directory)
+        self.project = self.directory/'project.json'
+        self.settings = json.loads(self.project.read_text())
+        self.doc = self.directory/'Transactions.java'
+        self.backend = self.directory/'server'
+        self.frontend = self.directory/'client/app'
+        self.service = self.backend/'src/main/java/demo/erp/inventory/generated/transactions/TransactionsService.java'
+        self.controller = self.backend/'src/main/java/demo/web/inventory/TransactionsController.java'
+        self.vo = self.backend/'src/main/java/demo/output/TransactionsVO.java'
+        self.entry = self.frontend/'src/screens/stock/history/index.vue'
+        self.model = self.frontend/'src/models/transactions.js'
+        self.extension = self.entry.with_name('business.js')
+
+    def invoke(self, action, *args, success=True):
+        proc = subprocess.run([sys.executable, '-B', HOME/'codegen', action, '-c', self.project, *args],
+                              cwd=self.cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertEqual(proc.returncode == 0, success, proc.stdout[-2500:])
+        return proc.stdout
+
+    def snapshot(self):
+        return {f:f.read_bytes() for root in [self.backend, self.frontend]
+                for f in root.rglob('*') if f.is_file()}
+
+    def add_field(self):
+        self.doc.write_text(self.doc.read_text().replace(
+            '@Field(area="list", path="doc_date"',
+            '@Field(area="list", path="employee_no", label="经办人员", type="text"),\n'
+            '        @Field(area="list", path="doc_date"'))
+
+    def test_direct_paths_preview_and_determinism(self):
+        before = self.snapshot()
+        self.invoke('validate')
+        self.assertIn('TransactionsController.java', self.invoke('preview'))
+        self.assertEqual(self.snapshot(), before)
+        self.invoke('generate')
+        self.assertIn('package demo.web.inventory;', self.controller.read_text())
+        self.assertIn('@access.allowed', self.controller.read_text())
+        self.assertIn('/v1/transactions', self.controller.read_text())
+        self.assertIn('/v1/transactions/query', (self.frontend/'src/network/reports/transactions.js').read_text())
+        self.assertIn('@/ui/document/List.vue', self.entry.read_text())
+        after = self.snapshot()
+        self.assertEqual(len(after)-len(before), 9)
+        for file in set(after)-set(before):
+            if file.suffix != '.json':
+                for token in ('com.ktg.', 'ktg-mes', '@ss.', '/mes/erp/', '@/utils/', '@/components/ErpDocumentV2'):
+                    self.assertNotIn(token, file.read_text())
+        self.invoke('generate')
+        self.invoke('check')
+        self.assertEqual(after, self.snapshot())
+
+    def test_regenerate_add_remove_field_keep_extension(self):
+        original = self.doc.read_text()
+        self.invoke('generate')
+        edited = self.extension.read_text()+'\n// local business\n'
+        self.extension.write_text(edited)
+        self.add_field()
+        self.invoke('generate')
+        self.assertIn('employeeNo', self.vo.read_text())
+        self.assertIn('getEmployeeNo()', self.service.read_text())
+        self.assertIn('employeeNo', self.model.read_text())
+        self.assertIn('经办人员', self.model.read_text())
+        self.assertEqual(edited,self.extension.read_text())
+        self.doc.write_text(original)
+        self.invoke('generate')
+        for file in [self.vo, self.service, self.model]:
+            self.assertNotIn('employeeNo', file.read_text())
+        self.assertEqual(edited,self.extension.read_text())
+
+    def test_once_and_reference(self):
+        self.settings['mode']='ONCE'
+        self.project.write_text(json.dumps(self.settings))
+        self.invoke('generate')
+        for f in [self.service,self.controller,self.entry]:
+            f.write_text(f.read_text()+'\n// changed\n')
+        expected = self.snapshot()
+        self.add_field()
+        self.assertIn('ONCE',self.invoke('generate'))
+        self.invoke('check')
+        self.invoke('generate','-o','reference')
+        self.assertIn('employeeNo',next((self.cwd/'reference').rglob('TransactionsVO.java')).read_text())
+        self.assertEqual(expected,self.snapshot())
+        self.settings['mode']='REGENERATE'
+        self.project.write_text(json.dumps(self.settings))
+        self.invoke('generate',success=False)
+        self.assertEqual(expected,self.snapshot())
+
+    def test_bilateral_conflict(self):
+        self.invoke('generate')
+        self.add_field()
+        for file in [self.model,self.service]:
+            original=file.read_bytes()
+            file.write_bytes(original+b'\n// human\n')
+            expected = self.snapshot()
+            self.assertIn(file.name,self.invoke('generate',success=False))
+            self.assertEqual(expected,self.snapshot())
+            file.write_bytes(original)
+
+    def test_partial_project_override(self):
+        self.invoke('generate')
+        override=self.directory/'templates/frontend'
+        override.mkdir()
+        template=override/'model.js.j2'
+        template.write_text('{{ unbound }}')
+        before = self.snapshot()
+        self.assertIn('unbound',self.invoke('generate',success=False))
+        self.assertEqual(before,self.snapshot())
+        template.write_text('// reviewed\n'+(HOME/'templates/frontend/model.js.j2').read_text())
+        self.invoke('check',success=False)
+        self.invoke('generate')
+        self.assertTrue(self.model.read_text().startswith('// reviewed'))
+
+if __name__ == '__main__':
+    unittest.main()

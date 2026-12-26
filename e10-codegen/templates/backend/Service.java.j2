@@ -1,0 +1,221 @@
+{% import 'backend/profile.j2' as p %}
+{% set error = p.exception.split('.')[-1] %}
+{% set factory = p.factory.split('.')[-1] %}
+{% set security = p.security.split('.')[-1] %}
+{% set registry = p.registry.split('.')[-1] %}
+{% set gatewayRef = 'registry.' ~ p.gatewayMethod ~ '(' ~ gateway ~ '.class)' %}
+{% macro required(source, f) -%}
+{{ source }}.get{{ f.access }}() == null{% if f.kind == 'String' %} || {{ source }}.get{{ f.access }}().trim().isEmpty(){% endif %}
+{%- endmacro %}
+package {{ packages.Service }};
+
+import {{ packages.DTO }}.{{ name }}DTO;
+import {{ packages.VO }}.{{ name }}VO;
+{% if writes %}
+import {{ packages.Business }}.{{ name }}Business;
+{% endif %}
+import {{ p.exception }};
+import {{ p.factory }};
+import {{ p.security }};
+import {{ p.registry }};
+{% for cls in sdkImports %}
+import {{ cls }};
+{% endfor %}
+import com.lixin.capability.digiwin.e10.response.E10QueryBusinessResponse;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.stereotype.Service;
+
+@Service
+public class {{ name }}Service {
+    private final {{ registry }} registry;
+{% if writes %}
+    private final {{ name }}Business business;
+{% endif %}
+
+    public {{ name }}Service({{ registry }} registry{% if writes %}, {{ name }}Business business{% endif %}) {
+        this.registry = registry;
+{% if writes %}
+        this.business = business;
+{% endif %}
+    }
+
+    private String plant() {
+        {{ factory }}.required();
+        String plant = {{ factory }}.erpPlantCode();
+        if (plant == null || plant.trim().isEmpty()) throw new {{ error }}("工厂范围无效");
+        return plant;
+    }
+
+    private ArrayNode scope(String plant) {
+        ArrayNode filters = JsonNodeFactory.instance.arrayNode();
+        condition(filters, "{{ d.site }}", "=", plant);
+{% if d.kind %}
+        condition(filters, "doc_type_no", "=", "{{ d.kind }}");
+{% endif %}
+        return filters;
+    }
+
+    private void condition(ArrayNode filters, String key, String operator, String value) {
+        filters.addObject().put("field_name", key).put("operator", operator).put("value", value);
+    }
+
+    private boolean visible({{ query.response }} row, String plant) {
+        return plant.equals(row.get{{ query.scope }}()){% if d.kind %} && "{{ d.kind }}".equals(row.get{{ query.category }}()){% endif %};
+    }
+
+    public {{ name }}VO.Page query({{ name }}DTO.Query input) {
+        String plant = plant();
+        if (input.pageNum < 1 || input.pageSize < 1 || input.pageSize > 100)
+            throw new {{ error }}("分页范围无效");
+        ArrayNode filters = scope(plant);
+{% for f in fields.search %}
+{% if f.operator == 'range' %}
+        if (input.{{ f.name }} != null && input.{{ f.name }}.length != 0) {
+            if (input.{{ f.name }}.length != 2) throw new {{ error }}("日期范围无效");
+            condition(filters, "{{ f.path }}", ">=", LocalDate.parse(input.{{ f.name }}[0]).toString());
+            condition(filters, "{{ f.path }}", "<", LocalDate.parse(input.{{ f.name }}[1]).plusDays(1).toString());
+        }
+{% else %}
+        if (input.{{ f.name }} != null && !input.{{ f.name }}.toString().trim().isEmpty())
+{% if f.operator == 'like' %}
+            condition(filters, "{{ f.path }}", "like", "%" + input.{{ f.name }} + "%");
+{% else %}
+            condition(filters, "{{ f.path }}", "=", input.{{ f.name }}.toString());
+{% endif %}
+{% endif %}
+{% endfor %}
+        ArrayNode orders = JsonNodeFactory.instance.arrayNode();
+        orders.addObject().put("field_name", "{{ d.identity }}").put("order_type", "{{ direction }}");
+        {{ query.request }} request = {{ query.request }}.builder().pageNo(input.pageNum).pageSize(input.pageSize)
+                .conditions(filters).orders(orders).getCount(true).build();
+        E10QueryBusinessResponse<{{ query.response }}> response = {{ gatewayRef }}.query(request);
+        {{ name }}VO.Page page = new {{ name }}VO.Page();
+        for ({{ query.response }} row : response.getRows()) {
+            if (!visible(row, plant)) throw new {{ error }}("ERP 返回范围异常");
+            {{ name }}VO.Row result = new {{ name }}VO.Row();
+{% for f in fields.list %}
+            result.{{ f.name }} = row.get{{ f.access }}();
+{% endfor %}
+            page.rows.add(result);
+        }
+        JsonNode count = response.getCnt();
+        if (!count.isMissingNode() && !count.isNull()) {
+            if (!count.asText().matches("[0-9]+")) throw new {{ error }}("ERP 返回总数异常");
+            page.total = Long.valueOf(count.asText());
+        }
+        page.scope = {{ factory }}.required() + ":" + {{ security }}.getUserId();
+        return page;
+    }
+
+    private {{ read.response }} load(String number, String plant) {
+        if (number == null || number.trim().isEmpty()) throw new {{ error }}("请提供单据身份");
+        ArrayNode filters = scope(plant);
+        condition(filters, "{{ d.identity }}", "=", number);
+        {{ query.request }} check = {{ query.request }}.builder().pageNo(1).pageSize(2)
+                .conditions(filters).getCount(false).build();
+        List<{{ query.response }}> rows = {{ gatewayRef }}.query(check).getRows();
+        if (rows.size() != 1 || !visible(rows.get(0), plant) || !number.equals(rows.get(0).get{{ query.identity }}()))
+            throw new {{ error }}("未找到当前工厂的唯一单据");
+        {{ read.request }} request = new {{ read.request }}();
+        request.set{{ read.inputIdentity }}(number);
+        List<{{ read.response }}> records = {{ gatewayRef }}.read(request).getRecords();
+        if (records.size() != 1) throw new {{ error }}("ERP 未返回唯一单据，请核对原单");
+        {{ read.response }} data = records.get(0);
+        if (!number.equals(data.get{{ read.identity }}()) || !plant.equals(data.get{{ read.scope }}()){% if d.kind %} || !"{{ d.kind }}".equals(data.get{{ read.category }}()){% endif %})
+            throw new {{ error }}("ERP 详情身份或范围异常");
+        return data;
+    }
+
+    public {{ name }}VO.Detail read({{ name }}DTO.Action input) {
+        {{ read.response }} data = load(input.{{ d.idName }}, plant());
+        {{ name }}VO.Detail detail = new {{ name }}VO.Detail();
+        detail.header = new {{ name }}VO.Header();
+{% for f in fields.header %}
+        detail.header.{{ f.name }} = data.get{{ f.access }}();
+{% endfor %}
+{% if read.detail %}
+        if (data.get{{ read.detail.access }}() != null) {
+            for ({{ read.detail.type }} row : data.get{{ read.detail.access }}()) {
+                {{ name }}VO.Line result = new {{ name }}VO.Line();
+{% for f in fields.line %}
+                result.{{ f.name }} = row.get{{ f.access }}();
+{% endfor %}
+                detail.lines.add(result);
+            }
+        }
+{% endif %}
+        return detail;
+    }
+{% for op in writes %}
+
+    public {{ name }}VO.Result {{ op.key }}({{ name }}DTO.{{ op.dto }} input) {
+        String plant = plant();
+        {{ op.request }} request = new {{ op.request }}();
+{% if op.key in ('create','update') %}
+        if (input.header == null || input.lines == null) throw new {{ error }}("请提供表头和明细");
+{% for f in fields.editHeader %}
+        request.set{{ f.access }}(input.header.{{ f.name }});
+{% endfor %}
+{% if op.detail %}
+        List<{{ op.detail.type }}> lines = new ArrayList<>();
+        for ({{ name }}DTO.Line source : input.lines) {
+            if (source == null) throw new {{ error }}("明细行不能为空");
+            {{ op.detail.type }} line = new {{ op.detail.type }}();
+{% for f in fields.editLine %}
+            line.set{{ f.access }}(source.{{ f.name }});
+{% endfor %}
+            lines.add(line);
+        }
+        request.set{{ op.detail.access }}(lines);
+{% endif %}
+{% else %}
+        request.set{{ op.identity }}(input.{{ d.idName }});
+{% endif %}
+{% if op.identity %}
+        String expected = request.get{{ op.identity }}();
+        load(expected, plant);
+{% endif %}
+{% if op.scope %}
+        request.set{{ op.scope }}(plant);
+{% endif %}
+{% if op.category %}
+        request.set{{ op.category }}("{{ d.kind }}");
+{% endif %}
+        business.{{ op.hook }}(request);
+{% if op.identity %}
+        if (!expected.equals(request.get{{ op.identity }}())) throw new {{ error }}("不允许更改单据身份");
+{% endif %}
+{% if op.scope %}
+        if (!plant.equals(request.get{{ op.scope }}())) throw new {{ error }}("不允许更改工厂");
+{% endif %}
+{% if op.category %}
+        if (!"{{ d.kind }}".equals(request.get{{ op.category }}())) throw new {{ error }}("不允许更改单别");
+{% endif %}
+{% for f in op.headerChecks %}
+        if ({{ required('request',f) }}) throw new {{ error }}("缺少 {{ f.path }}");
+{% endfor %}
+{% if op.lineChecks %}
+        if (request.get{{ op.detail.access }}() == null || request.get{{ op.detail.access }}().isEmpty())
+            throw new {{ error }}("请提供明细");
+        for ({{ op.detail.type }} line : request.get{{ op.detail.access }}()) {
+{% for f in op.lineChecks %}
+            if ({{ required('line',f) }}) throw new {{ error }}("缺少 {{ f.path }}");
+{% endfor %}
+        }
+{% endif %}
+        List<{{ op.response }}> records = {{ gatewayRef }}.{{ op.key }}(request).getRecords();
+        if (records.size() != 1) throw new {{ error }}("ERP 未返回唯一单据，请核对原单");
+        String number = records.get(0).get{{ op.resultIdentity }}();
+        if (number == null || number.trim().isEmpty()) throw new {{ error }}("ERP 未返回身份，请核对原单");
+{% if op.identity %}
+        if (!expected.equals(number)) throw new {{ error }}("ERP 单据身份不匹配，请核对原单");
+{% endif %}
+        return new {{ name }}VO.Result(number);
+    }
+{% endfor %}
+}

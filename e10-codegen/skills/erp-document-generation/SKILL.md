@@ -1,0 +1,62 @@
+---
+name: erp-document-generation
+description: 通过 E10 SDK 离线契约、项目 JSON 和 Java 单据定义生成或复核兼容工程的标准 ERP 单据源码。适用于 inspect、init、预览、持续生成和一次生成。
+---
+
+# E10 ERP 单据生成
+
+先读[公共工具说明](../../README.md)和目标项目约束。只处理原生 SDK 单据。项目已有接口保持原调用链。业务记录、库存锁定、跨单据编排、未知结果恢复和无确定 SDK 映射的操作由项目正常编码。禁止生成业务专用脚本、未实现的 DB/CUSTOM 占位入口或 OAPI 失败切换来源。
+
+## 生成前核对
+
+1. 设置 `E10_CODEGEN_HOME` 为公共工具目录，激活安装 requirements.txt 的 Python 环境。设置 `E10_M2` 为本机 Maven 仓库目录，确认 `java`、`javac` 可用，推荐 JDK 8。后续检查已有前端扩展还需 Node.js。仅使用可信的配置、模板、定义与已授权工程根目录。
+2. 参考[独立配置](../../examples/independent/project.json)。确认 sdk.version、jar、sha256、classpath 及配套索引与项目一致。不得为通过校验任意替换版本或摘要。核对 backend 和 frontend 根、独立包路径、组件和请求工具、模板覆盖以及维护模式。相对根路径按 JSON 所在目录解析。
+3. 在 documents 指定 group、object、code、module。配置可用短对象名，Java 定义使用 inspect 返回的完整 type。先选定业务对象与每个操作。inspect 复核 Gateway、方法、Request、Response、序列化字段、子集合、类型及未绑定警告。新定义才执行 init，已有定义直接编辑。init 写入配置指定的定义文件，不受隔离输出参数影响。
+
+## 可复现的只读新单据演练
+
+以下在独立示例副本增加 InventoryView，避免触碰已有定义与目标工程。示例确认使用 OAPI_IM 交易单据的 doc_no、om_site_id 和只读查询，演练不具备业务授权。以 POSIX shell 执行，并先设置上述环境变量。
+
+```sh
+set -eu
+tool="$E10_CODEGEN_HOME/codegen"
+work="$(mktemp -d)"
+work="$(cd "$work" && pwd -P)"
+cp -R "$E10_CODEGEN_HOME/examples/independent" "$work/demo"
+cd "$work/demo"
+python3 - <<'PY'
+import json
+from pathlib import Path
+p = Path('project.json')
+cfg = json.loads(p.read_text())
+cfg['documents'] = [dict(code='InventoryView', module='inventory', group='OAPI_IM',
+                         object='TRANSACTION_DOC', apiPath='v1/inventory-view',
+                         pagePath='reports/inventory-view', permission='reports:inventoryView')]
+p.write_text(json.dumps(cfg, indent=2))
+PY
+"$tool" inspect -c project.json --code InventoryView > "$work/inspect.json"
+"$tool" init -c project.json --code InventoryView
+cp InventoryView.java "$work/initial.java"
+```
+
+审阅生成的候选字段和真实契约，再采用示例中已经核实的只读投影。以下替换只针对刚刚初始化的临时演练文件。
+
+```sh
+sed -e 's/Transactions/InventoryView/g' -e 's@reports/transactions@reports/inventory-view@g' \
+    -e 's/reports:transactions/reports:inventoryView/g' Transactions.java > InventoryView.java
+for action in validate preview generate check; do
+  "$tool" "$action" -c project.json --code InventoryView -o "$work/output"
+done
+find "$work/output/InventoryView" -type f
+```
+
+检查 Java 包、权限、工厂读取、单号和明细投影、前端调用路径及生成清单。例子只验证生成与编译，独立工程中的支持类和组件为离线夹具。演练后离开临时目录，核对并清理本次新建的 `$work`，不要删除已有项目目录。
+
+## 实际工程操作
+
+- 调查业务身份、组织和工厂隔离、稳定排序、单别、权限、字段名称与业务含义。按操作独立核实字段。默认 String 只表明 SDK 当前类型，不能推断日期、精度或必填。填写 Document、Op、Field、Picker。确认表头、明细、查询条件、日期范围、展示格式、回填、行键和分页。
+- 支持的候选操作为 query、read、create、update、confirm、disConfirm、delete。定义必须有 query 和 read，及各自独立权限。标准读要求工厂与唯一身份可校验。写入须在定义和 writeContracts 同时明确，核实必填参数及防越权条件。空 before 方法只供可选扩展。不能用空扩展代替业务保障。旧 source=DB、CUSTOM、implementation=BUSINESS 或 hook 交回业务层，保留已有人工实现。
+- 只引用目标项目已验证并登记的能力。按需确认员工、仓库、物料、库存、字典、单位的实际接口、权限、过滤范围、行键和回填。确认目标 UI 的 List、Detail、Edit 契约。工程差异优先使用配置或 templates 覆盖，不写新生成器。
+- 先在同一隔离目录按上面四条命令执行。检查隔离结果后，要写入授权工程时去掉 `-o` 重跑 validate、preview、generate、check。省略 `--code` 会处理全部定义。隔离目录与实际工程有各自清单，正式写入前必须单独预览。不要手工复制覆盖冲突文件。
+- REGENERATE 按清单保护自动文件。修改定义后重跑，人工扩展 Business.java 和前端 business.js 保留。缺少方法时在人工文件补签名或修正 import 后重试。ONCE 首次生成后全部归人工，切换至 ONCE 时保留源码，禁止直接改回覆盖。新参考代码用未使用的隔离目录生成。
+- 验收包括重复生成、Java 8 编译、目标前端类型检查和构建、浏览器交互、真实权限与范围检查。写操作只在隔离模拟或本地回环测试。真实 ERP 验收需要单独授权，报告生成结果、失败项、人工归属及未验证事项。生成成功不代表生产可用。

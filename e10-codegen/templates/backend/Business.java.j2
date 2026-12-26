@@ -1,0 +1,14 @@
+package {{ packages.Business }};
+
+{% for request in hooks %}
+import {{ request }};
+{% endfor %}
+import org.springframework.stereotype.Component;
+
+@Component
+public class {{ name }}Business {
+{% for op in writes %}
+    public void {{ op.hook }}({{ op.request }} request) {
+    }
+{% endfor %}
+}

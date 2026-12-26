@@ -1,0 +1,83 @@
+package erp;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/** Development only. All paths are SDK JSON aliases relative to a single operation record. */
+public final class Schema {
+    private Schema() {}
+
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface Document {
+        String group();
+        String object();
+        String code();
+        String module();
+        String title();
+        String permission();
+        String path();
+        String identity();
+        String site();
+        String order();
+        String kind() default "";
+        int pageSize() default 20;
+        Op[] ops();
+        Field[] fields();
+    }
+
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface Op {
+        String value();
+        String source() default "SDK";
+        /** Only standard SDK operations are generated. Legacy overrides are rejected by validation. */
+        String implementation() default "";
+        /** Legacy attribute kept for explicit migration diagnostics. */
+        String hook() default "";
+        String permission() default "";
+        String label() default "";
+        String saveLabel() default "";
+        String continueLabel() default "";
+    }
+
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface Field {
+        String area();
+        String path();
+        String label();
+        String type();
+        String operator() default "";
+        String[] options() default {};
+        String dictType() default "";
+        String optionSource() default "";
+        String placeholder() default "";
+        String initial() default "";
+        int width() default 0;
+        int minWidth() default 0;
+        String fixed() default "";
+        boolean required() default false;
+        boolean readonly() default false;
+        Picker picker() default @Picker;
+    }
+
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface Picker {
+        String source() default "";
+        String rowKey() default "";
+        String valueField() default "";
+        String displayField() default "";
+        /** Omission uses the component's visible row contract. An explicit empty list is invalid. */
+        String[] fields() default {"@columns"};
+        String[] fill() default {};
+        String[] fixedFilters() default {};
+        String[] hiddenFilters() default {};
+        int pageSize() default 20;
+        boolean allowPageSizeChange() default true;
+        boolean multiple() default false;
+        boolean splitItem() default false;
+        boolean lotFilter() default false;
+        boolean showAvailable() default false;
+        boolean keywordOnly() default false;
+        String[] typeOptions() default {};
+        String[] categoryOptions() default {};
+    }
+}
