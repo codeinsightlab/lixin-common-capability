@@ -1,6 +1,6 @@
 """Build a typed E10 document model. Engineering conventions live in the templates."""
 import re
-from catalog import document_operations, READ, EDIT, SUPPORTED
+from catalog import document_operations, LABELS, READ, EDIT, SUPPORTED
 
 SCALARS = {'String', 'BigDecimal', 'BigInteger', 'Integer', 'Long', 'Boolean', 'Double',
            'LocalDate', 'LocalDateTime', 'OffsetDateTime', 'LocalTime'}
@@ -77,8 +77,10 @@ def write_model(doc, op, info, fields):
         if op == 'create' and kind and not category:
             raise ValueError('create: SDK 缺少固定单别字段 doc_type_no')
         if category and not kind:
-            raise ValueError(f'{op}: 标准写入需明确固定单别 kind')
-        if op == 'create' and category and 'doc_type_no' not in required:
+            if op != 'create' or not any(f['path']=='doc_type_no' and f['required'] and not f['readonly'] for f in header):
+                raise ValueError(f'{op}: 需固定单别或显式声明新增必填单别')
+            category = None
+        if op == 'create' and 'doc_type_no' in inputs and 'doc_type_no' not in required:
             raise ValueError('create: writeContracts 需包含 doc_type_no')
         if op == 'update' and identity not in {f['path'] for f in header}:
             raise ValueError('update: 编辑表头必须声明单据身份')
@@ -89,7 +91,7 @@ def write_model(doc, op, info, fields):
             item = column(inputs, path)
             if item['kind'] != f['kind'] or item['name'] != f['name']:
                 raise ValueError(f'{op}: {path} 请求类型或名称不一致')
-            if path in (site, 'doc_type_no') or (op == 'create' and path == identity):
+            if path == site or (category and path == 'doc_type_no') or (op == 'create' and path == identity):
                 raise ValueError(f'{op}: {path} 不可由用户提供')
             if path in required or f['required']:
                 (line_checks if f['area'].endswith('Line') else header_checks).append(f)
@@ -115,6 +117,7 @@ def model(d, c):
     for area in ('search','list','header','editHeader','updateHeader'):
         if any('.' in f['path'] for f in fields[area]):
             raise ValueError(f'{area}: 集合字段仅支持明细区域')
+    businessScope = specs['query']['implementation']=='BUSINESS_SCOPE' and 'query' in sdk
     identity, site = d['identity'], d['site']
     match = re.fullmatch(re.escape(identity) + ' (asc|desc)', d['order'])
     if not match:
@@ -126,6 +129,12 @@ def model(d, c):
             if spec['mode'] != 'PRINT':
                 raise ValueError('print: 需要打印模板')
             ops[key] = dict(key=key, method='print', service='read', dto='Action', vo='Detail', permission=permission)
+            continue
+        if spec['mode']=='MISSING' and key not in sdk and spec['source']=='SDK':
+            method = 'voidOperation' if key=='void' else key
+            ops[key] = dict(key=key, method=method, service=method, permission=permission,
+                            dto='Query' if key=='query' else 'Action',
+                            vo={'query':'Page','read':'Detail'}.get(key,'Result'), missing=LABELS[key])
             continue
         if spec['source'] != 'SDK' or spec['mode'] != 'STANDARD' or spec['hook']:
             raise ValueError(f'{key}: 仅支持标准 SDK 操作')
@@ -140,7 +149,7 @@ def model(d, c):
                   dto=dto, vo=vo, permission=permission, method=info['method'], service=info['method'])
         if key in READ:
             outputs = info['outputs']
-            op.update(identity=string_accessor(outputs, identity), scope=string_accessor(outputs, site),
+            op.update(identity=string_accessor(outputs, identity), scope=None if businessScope and key=="query" else string_accessor(outputs, site),
                       category=string_accessor(outputs, 'doc_type_no') if d['kind'] else None)
             if key=='read':
                 op.update(inputIdentity=string_accessor(info['inputs'], identity),
@@ -148,12 +157,13 @@ def model(d, c):
         else:
             op.update(write_model(d, key, info, fields))
         ops[key] = op
-    writes = [op for key,op in ops.items() if key not in READ and key != 'print']
+    missing = [op for op in ops.values() if op.get('missing')]
+    writes = [op for key,op in ops.items() if key not in READ and key != 'print' and not op.get('missing')]
     edits = [op for op in writes if op['key'] in EDIT]
-    edit = ops.get('create') or ops.get('update')
+    edit = next(iter(edits), None)
     imports = {c['gateway']}
     for key, op in ops.items():
-        if key == 'print':
+        if key == 'print' or op.get('missing'):
             continue
         imports.update((sdk[key]['request'],sdk[key]['response']))
         if op.get('detail'):
@@ -161,13 +171,14 @@ def model(d, c):
     return dict(d=d, packages=d['packages'], name=d['code'], gateway=simple(c['gateway']),
                 sdkImports=sorted(imports), hooks=sorted(sdk[op['key']]['request'] for op in writes),
                 fields=fields, ops=list(ops.values()), writes=writes, edits=edits, edit=edit, direction=match[1],
-                query=ops['query'], read=ops['read'])
+                missingOps=missing, hasResult=any(op['vo']=='Result' for op in ops.values()),
+                businessScope=businessScope, queryClass=sdk.get('query',{}).get('response'), query=ops['query'], read=ops['read'])
 
 
 def render(d, c, env):
     context = model(d, c)
     targets = ['Controller','Service','DTO','VO']
-    if context['writes']:
+    if context['writes'] or context['businessScope']:
         targets.append('Business')
     return {key: env.get_template('backend/'+key+'.java.j2').render(**context).strip()+'\n'
             for key in targets}

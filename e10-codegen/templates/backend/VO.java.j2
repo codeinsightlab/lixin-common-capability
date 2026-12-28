@@ -34,7 +34,7 @@ public final class {{ name }}VO {
         public {{ f.javaType }} {{ f.name }};
 {% endfor %}
     }
-{% if writes %}
+{% if hasResult %}
 
     public static final class Result {
         public final String status = "success";

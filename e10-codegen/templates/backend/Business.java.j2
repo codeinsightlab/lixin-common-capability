@@ -7,6 +7,15 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class {{ name }}Business {
+{% if businessScope %}
+    public com.fasterxml.jackson.databind.node.ArrayNode scopeFilters() {
+        throw new IllegalStateException("请实现工厂范围过滤");
+    }
+
+    public void checkRows(java.util.List<{{ queryClass }}> rows) {
+        throw new IllegalStateException("请实现本页工厂核验");
+    }
+{% endif %}
 {% for op in writes %}
     public void {{ op.hook }}({{ op.request }} request) {
     }

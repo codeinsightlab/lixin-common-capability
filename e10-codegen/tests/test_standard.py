@@ -85,7 +85,44 @@ class StandardTest(unittest.TestCase):
         self.d['writeContracts']['void']=['doc_no']
         sdk=deepcopy(self.sdk)
         sdk['operations'].pop('voidOperation')
-        with self.assertRaisesRegex(ValueError,'void'): cli.validate(self.d,sdk)
+        cli.validate(self.d,sdk)
+        self.assertEqual('作废',backend.model(self.d,sdk)['missingOps'][0]['missing'])
+        sdk['operations']['voidOperation']=dict(self.sdk['operations']['voidOperation'],blocked='invalid')
+        with self.assertRaisesRegex(ValueError,'未绑定'): cli.validate(self.d,sdk)
+
+    def test_missing_operations_keep_endpoints_without_guessing_sdk_types(self):
+        import frontend
+        env=jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT/'templates'),undefined=jinja2.StrictUndefined)
+        for key,label in catalog.LABELS.items():
+            with self.subTest(operation=key):
+                self.setUp()
+                sdk=deepcopy(self.sdk)
+                method='voidOperation' if key=='void' else key
+                sdk['operations'].pop(method,None)
+                if key not in ('query','read','create'):
+                    self.d['ops'].append(dict(self.d['ops'][1],value=key,permission=key,label=label))
+                cli.validate(self.d,sdk)
+                code=backend.render(self.d,sdk,env)
+                self.assertIn('@PostMapping("/'+key+'")',code['Controller'])
+                self.assertIn("hasPermi('"+self.d['permission']+":"+key+"')",code['Controller'])
+                self.assertIn('throw new ServiceException("OAPI '+label+'缺失（Issue.'+key+'）")',code['Service'])
+                self.assertNotIn('Gateway.class).'+method+'(',code['Service'])
+                self.assertNotIn('business.before'+backend.upper(key)+'(',code['Service'])
+                page=frontend.render(self.d,env)
+                self.assertIn('/'+key+"'",page['api'])
+                if key=='update':
+                    self.assertIn('return api.update({ docNo: row.docNo })',page['index'])
+                    self.assertNotIn('updateEdit',page['index'])
+                if key=='create':
+                    self.assertIn('return api.create({})',page['index'])
+                    self.assertNotIn('newHeader',page['index'])
+                if key in ('query','read'):
+                    self.assertIn('无法核验原单',code['Service'])
+
+    def test_missing_operation_is_not_an_escape_for_typos(self):
+        self.d['ops'].append(dict(self.d['ops'][1],value='udpate',permission='modify'))
+        with self.assertRaisesRegex(ValueError,'不支持的标准操作'):
+            self.check()
 
     def test_dual_edit_uses_distinct_fields(self):
         self.d['ops'].append(dict(self.d['ops'][2],value='update',permission='modify',label='修改'))
@@ -168,6 +205,39 @@ class StandardTest(unittest.TestCase):
     def test_empty_detail(self):
         self.d['fields']=[f for f in self.d['fields'] if f['area']!='header']
         with self.assertRaises(ValueError): self.check()
+
+    def test_business_scope_keeps_detail_guard(self):
+        self.d['ops'][0]['implementation']='BUSINESS_SCOPE'
+        with self.assertRaises(ValueError):
+            self.check()
+        self.d['ops']=self.d['ops'][:2]
+        self.d['fields']=[f for f in self.d['fields'] if not f['area'].startswith('edit')]
+        self.d.update(kind='',writeContracts={})
+        self.check()
+        env=jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT/'templates'),undefined=jinja2.StrictUndefined)
+        code=backend.render(self.d,self.sdk,env)
+        self.assertIn('business.scopeFilters()',code['Service'])
+        self.assertIn('business.checkRows(response.getRows())',code['Service'])
+        self.assertIn('!plant.equals(data.getOmSiteId())',code['Service'])
+        self.assertIn('throw new IllegalStateException',code['Business'])
+        for site in ('om_region_id','doc_no','missing'):
+            self.d['site']=site
+            with self.assertRaises(ValueError):
+                self.check()
+
+    def test_explicit_create_type_does_not_limit_query(self):
+        self.d['kind']=''
+        field=deepcopy(next(f for f in self.d['fields'] if f['area']=='editHeader'))
+        field.update(path='doc_type_no',label='单别',type='input',required=True,readonly=False)
+        self.d['fields'].append(field)
+        self.check()
+        env=jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT/'templates'),undefined=jinja2.StrictUndefined)
+        service=backend.render(self.d,self.sdk,env)['Service']
+        self.assertIn('request.setDocTypeNo(input.header.docTypeNo)',service)
+        self.assertNotIn('condition(filters, "doc_type_no"',service)
+        field['required']=False
+        with self.assertRaises(ValueError):
+            self.check()
 
     def test_scope_and_identity(self):
         for k,v in [('kind',''),('site','om_region_id'),('identity','plant_name'),('order','missing desc'),('title','待确认')]:

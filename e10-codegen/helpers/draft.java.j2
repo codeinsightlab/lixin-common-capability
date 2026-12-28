@@ -15,6 +15,10 @@ import com.lixin.capability.digiwin.e10.annotation.Schema.*;
         // @Op(value={{ name|literal }}, permission={{ name|literal }}, label={{ (op.description or '待确认')|literal }}),
 {% endif %}
 {% endfor %}
+{% for name, label in labels.items() if name not in c.operations %}
+        // OAPI 缺失，启用后由 Service 明确报错
+        // @Op(value="{{ name }}", permission="{{ name }}", label="{{ label }}"),
+{% endfor %}
     },
     fields={
 {% for section in groups %}

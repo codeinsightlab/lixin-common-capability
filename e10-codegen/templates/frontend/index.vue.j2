@@ -28,7 +28,7 @@ import ErpList from '{{ imports.components }}/List.vue'
 {% if edit %}
 import ErpEdit from '{{ imports.components }}/Edit.vue'
 {% endif %}
-{% if 'update' in ops %}
+{% if 'update' in editors %}
 import { checkPermi } from '{{ imports.permission }}'
 {% endif %}
 {% if 'print' in ops %}
@@ -41,7 +41,7 @@ import {{ component }} from '{{ imports.components }}/{{ component }}.vue'
 import { {{ source.export }} as {{ source.alias }} } from '{{ source["import"] }}'
 {% endfor %}
 import * as api from '{{ imports.api }}'
-import { listModel{% if 'create' in ops %}, newHeader{% endif %}{% for e in editors.values() %}, {{ e.ref }}Model{% if e.multi %}, {{ e.picker }}, makeLine{{ e.suffix }}{% endif %}{% endfor %} } from '{{ imports.model }}'
+import { listModel{% if 'create' in editors %}, newHeader{% endif %}{% for e in editors.values() %}, {{ e.ref }}Model{% if e.multi %}, {{ e.picker }}, makeLine{{ e.suffix }}{% endif %}{% endfor %} } from '{{ imports.model }}'
 import { configure } from '{{ imports.business }}'
 
 export default {
@@ -58,14 +58,14 @@ export default {
     selectorLoaders[{{ js(name) }}] = {{ source.alias }}
 {% endfor %}
 {% endif %}
-{% if 'update' in ops %}
+{% if 'update' in editors %}
 {% set u = editors['update'] %}
     const update = {
       label: {{ js(ops['update'].label) }}, permission: {{ u.ref }}.savePermission, model: {{ u.ref }},
       open: draft => this.$refs.{{ u.ref }}.open(draft), submit: this.{{ u.save }}
     }
 {% endif %}
-    configure(list, {{ 'edit' if edit else 'undefined' }}, {{ 'update' if 'update' in ops else 'undefined' }}, {{ 'selectorLoaders' if selectors else 'undefined' }})
+    configure(list, {{ 'edit' if edit else 'undefined' }}, {{ 'update' if 'update' in editors else 'undefined' }}, {{ 'selectorLoaders' if selectors else 'undefined' }})
     return { list, load: api.pager(){% if selectors %}, selectorLoaders{% endif %}{% for e in editors.values() %}, {{ e.ref }}{% if e.multi %}, {{ e.picker }}: {{ e.picker }}(this), append{{ e.suffix }}: null{% endif %}{% endfor %} }
   },
   computed: {
@@ -147,7 +147,9 @@ export default {
       }
     },
 {% endif %}
-{% if 'update' in ops %}
+{% if 'update' in ops and 'update' not in editors %}
+    openUpdate({ row }) { return api.update({ {{ d.idName }}: row.{{ d.idName }} }) },
+{% elif 'update' in editors %}
     openUpdate({ header, lines }) {
       const draft = {
         header: {
@@ -180,7 +182,9 @@ export default {
       return this.$refs.list.refresh()
     },
 {% endif %}
-{% if 'create' in ops %}
+{% if 'create' in ops and 'create' not in editors %}
+    openCreate() { return api.create({}) },
+{% elif 'create' in editors %}
     openCreate() {
       this.$refs.edit.open({ header: newHeader(), lines: [] })
     },

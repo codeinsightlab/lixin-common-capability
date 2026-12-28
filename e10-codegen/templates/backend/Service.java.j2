@@ -11,7 +11,7 @@ package {{ packages.Service }};
 
 import {{ packages.DTO }}.{{ name }}DTO;
 import {{ packages.VO }}.{{ name }}VO;
-{% if writes %}
+{% if writes or businessScope %}
 import {{ packages.Business }}.{{ name }}Business;
 {% endif %}
 import {{ p.exception }};
@@ -33,13 +33,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class {{ name }}Service {
     private final {{ registry }} registry;
-{% if writes %}
+{% if writes or businessScope %}
     private final {{ name }}Business business;
 {% endif %}
 
-    public {{ name }}Service({{ registry }} registry{% if writes %}, {{ name }}Business business{% endif %}) {
+    public {{ name }}Service({{ registry }} registry{% if writes or businessScope %}, {{ name }}Business business{% endif %}) {
         this.registry = registry;
-{% if writes %}
+{% if writes or businessScope %}
         this.business = business;
 {% endif %}
     }
@@ -51,23 +51,36 @@ public class {{ name }}Service {
         return plant;
     }
 
+{% for op in missingOps %}
+    public {{ name }}VO.{{ op.vo }} {{ op.method }}({{ name }}DTO.{{ op.dto }} input) {
+        throw new {{ error }}("OAPI {{ op.missing }}缺失（{{ name }}.{{ op.key }}）");
+    }
+
+{% endfor %}
+{% if not query.get('missing') %}
     private ArrayNode scope(String plant) {
+{% if businessScope %}
+        return business.scopeFilters();
+{% else %}
         ArrayNode filters = JsonNodeFactory.instance.arrayNode();
         condition(filters, "{{ d.site }}", "=", plant);
 {% if d.kind %}
         condition(filters, "doc_type_no", "=", "{{ d.kind }}");
 {% endif %}
         return filters;
+{% endif %}
     }
 
     private void condition(ArrayNode filters, String key, String operator, String value) {
         filters.addObject().put("field_name", key).put("operator", operator).put("value", value);
     }
 
+{% if not businessScope %}
     private boolean visible({{ query.response }} row, String plant) {
         return plant.equals(row.get{{ query.scope }}()){% if d.kind %} && "{{ d.kind }}".equals(row.get{{ query.category }}()){% endif %};
     }
 
+{% endif %}
     public {{ name }}VO.Page query({{ name }}DTO.Query input) {
         String plant = plant();
         if (input.pageNum < 1 || input.pageSize < 1 || input.pageSize > 100)
@@ -101,9 +114,14 @@ public class {{ name }}Service {
         {{ query.request }} request = {{ query.request }}.builder().pageNo(input.pageNum).pageSize(input.pageSize)
                 .conditions(filters).orders(orders).getCount(true).build();
         E10QueryBusinessResponse<{{ query.response }}> response = {{ gatewayRef }}.query(request);
+{% if businessScope %}
+        business.checkRows(response.getRows());
+{% endif %}
         {{ name }}VO.Page page = new {{ name }}VO.Page();
         for ({{ query.response }} row : response.getRows()) {
+{% if not businessScope %}
             if (!visible(row, plant)) throw new {{ error }}("ERP 返回范围异常");
+{% endif %}
             String identity = row.get{{ query.identity }}();
             if (identity == null || identity.codePoints().allMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c) || Character.isISOControl(c)))
                 throw new {{ error }}("ERP 返回单据身份无效");
@@ -126,8 +144,20 @@ public class {{ name }}Service {
         return page;
     }
 
+{% endif %}
+{% if read.get('missing') or query.get('missing') %}
+    private void load(String number, String plant) {
+        throw new {{ error }}("OAPI {{ read.get('missing') or query.missing }}缺失，无法核验原单（{{ name }}）");
+    }
+{% if not read.get('missing') %}
+    public {{ name }}VO.Detail read({{ name }}DTO.Action input) {
+        throw new {{ error }}("OAPI 查询缺失，无法核验原单（{{ name }}）");
+    }
+{% endif %}
+{% else %}
     private {{ read.response }} load(String number, String plant) {
         if (number == null || number.trim().isEmpty()) throw new {{ error }}("请提供单据身份");
+{% if not businessScope %}
         ArrayNode filters = scope(plant);
         condition(filters, "{{ d.identity }}", "=", number);
         {{ query.request }} check = {{ query.request }}.builder().pageNo(1).pageSize(2)
@@ -135,6 +165,7 @@ public class {{ name }}Service {
         List<{{ query.response }}> rows = {{ gatewayRef }}.query(check).getRows();
         if (rows.size() != 1 || !visible(rows.get(0), plant) || !number.equals(rows.get(0).get{{ query.identity }}()))
             throw new {{ error }}("未找到当前工厂的唯一单据");
+{% endif %}
         {{ read.request }} request = new {{ read.request }}();
         request.set{{ read.inputIdentity }}(number);
         List<{{ read.response }}> records = {{ gatewayRef }}.read(request).getRecords();
@@ -165,6 +196,7 @@ public class {{ name }}Service {
 {% endif %}
         return detail;
     }
+{% endif %}
 {% for op in writes %}
 
     public {{ name }}VO.Result {{ op.method }}({{ name }}DTO.{{ op.dto }} input) {

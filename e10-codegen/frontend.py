@@ -187,6 +187,7 @@ def validate(d):
     ops = {o['value'] for o in d['ops']}
     if 'query' not in ops or d['pageSize'] <= 0:
         raise ValueError(f"{d['code']} V2 List 需要 query 和正数 pageSize")
+    missing = {o['value'] for o in d['ops'] if o.get('mode')=='MISSING'}
     dual = {'create', 'update'} <= ops
     for op in d['ops']:
         if op['value'] not in ('create', 'update') and (op['saveLabel'] or op['continueLabel']):
@@ -202,7 +203,7 @@ def validate(d):
             check_field(f, names[f['area']], ops, d.get('capabilities', {}))
         except ValueError as exc:
             raise ValueError(f"{d['code']} {d['object']} {f['area']}/{f['path']} V2 {f['type']}: {exc}") from exc
-    if 'read' in ops and not any(f['type'] == 'documentNo' for f in d['fields']):
+    if 'query' not in missing and 'read' in ops and not any(f['type'] == 'documentNo' for f in d['fields']):
         raise ValueError(f"{d['code']} read 需要 List.documentNo 入口")
     if ops & (WRITE_ICONS.keys() | {'print'}) and 'read' not in ops:
         raise ValueError(f"{d['code']} 详情动作需要 read")
@@ -212,7 +213,7 @@ def validate(d):
     if not dual and (names['updateHeader'] or names['updateLine']):
         raise ValueError('updateHeader、updateLine 用于同时启用新增与修改的定义')
 
-    if 'update' in ops:
+    if 'update' in ops and not missing.intersection({'update','read'}):
         if 'read' not in ops:
             raise ValueError('update 需要读取原单')
         projection = {(f['area'], f['path']): f for f in d['fields']}
@@ -270,22 +271,23 @@ def model(d):
     ops = {op['value']: dict(op, acl=d['permission'] + ':' + op['permission'],
                              client={'delete': 'remove', 'void': 'voidOperation'}.get(op['value'], op['value']))
            for op in d['ops']}
+    missing = {k for k in ('create','update') if k in ops and ops[k].get('mode')=='MISSING'}
     buttons = [dict(ops[key], icon='el-icon-' + icon) for key, icon in WRITE_ICONS.items() if key in ops]
     editors = {}
     option_paths = {'search': 'list.searchFields'}
     for key in ('create', 'update'):
-        if key not in ops:
+        if key not in ops or key in missing:
             continue
         second = bool(editors)
         ref = 'updateEdit' if second else 'edit'
-        prefix = 'update' if second else 'edit'
+        prefix = 'update' if key=='update' and 'create' in ops else 'edit'
         editors[key] = dict(op=ops[key], ref=ref, header=prefix + 'Header', line=prefix + 'Line',
                             save='saveUpdate' if second else 'save', saved='savedUpdate' if second else 'saved',
                             picker='updatePicker' if second else 'picker', suffix='Update' if second else '',
                             multi=None)
         option_paths[prefix + 'Header'] = ref + '.headerFields'
         option_paths[prefix + 'Line'] = ref + '.detailColumns'
-    edit = ops.get('create') or ops.get('update')
+    edit = next((e['op'] for e in editors.values()), None)
     fields = {area: [] for area in AREAS}
     defaults = {area: {} for area in AREAS}
     option_groups, clients, selectors = {}, {}, {}

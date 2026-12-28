@@ -13,6 +13,8 @@ ARTIFACT = 'lixin-common-capability-digiwin-e10'
 BASE = 'com.lixin.capability.digiwin.e10'
 INDEX = HERE / 'helpers/contracts.zip'
 READ = {'query', 'read'}
+LABELS = dict(query='查询', read='详情', create='新增', update='修改', delete='删除',
+              confirm='审核', disConfirm='撤审', void='作废')
 EDIT = {'create', 'update'}
 SUPPORTED = READ | EDIT | {'confirm', 'disConfirm', 'delete', 'void'}
 
@@ -210,5 +212,5 @@ def draft(c, code, module, path=None, permission=None):
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters['literal'] = lambda s: json.dumps(s, ensure_ascii=False)
     return env.get_template('draft.java.j2').render(
-        c=dict(c, operations=ops), identity=identity, code=code, module=module, groups=groups, supported=SUPPORTED,
+        c=dict(c, operations=ops), identity=identity, code=code, module=module, groups=groups, supported=SUPPORTED, labels=LABELS,
         path=path or f'{module}/{slug}', permission=permission or f'{module}:{key}')

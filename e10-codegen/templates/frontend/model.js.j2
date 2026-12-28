@@ -69,7 +69,7 @@ export function listModel(vm) {
 {% endif %}
   }
 }
-{% if 'create' in ops %}
+{% if 'create' in editors %}
 export const newHeader = () => ({{ js(defaults.editHeader) }})
 {% endif %}
 {% for editor in editors.values() %}

@@ -52,6 +52,8 @@ def validate(d, c):
     enabled = {op['value']: op for op in d['ops']}
     require(len(enabled) == len(d['ops']) and {'query','read'} <= enabled.keys(), '需唯一 query/read 操作')
     require(len({o['permission'] for o in d['ops']}) == len(enabled), '操作权限必须独立')
+    missing = {key for key in enabled if key in catalog.SUPPORTED and key not in ops}
+    # Never let a dependent write bypass the original factory/identity checks.
     for key, op in enabled.items():
         require(re.fullmatch(IDENT,op['permission']) and op['label'].strip(), f'{key} 需独立权限及标签')
         if key == 'print':
@@ -63,26 +65,39 @@ def validate(d, c):
             op.update(mode='PRINT', method='', detailField=op['detailField'] or 'lines')
             continue
         require(not op['templateName'] and not op['detailField'], '打印配置仅适用于 print')
-        require(key in catalog.SUPPORTED and key in ops,
-                f"{c['type']} 缺少支持的操作 {key}，请 inspect")
-        require(not ops[key].get('blocked'), f'{key} SDK 未绑定，请核对契约')
-        require(op['source']=='SDK' and op['implementation'] in ('','STANDARD') and not op['hook'],
+        require(key in catalog.SUPPORTED, f'不支持的标准操作 {key}')
+        require(op['source']=='SDK' and (op['implementation'] in ('','STANDARD') or (key=='query' and op['implementation']=='BUSINESS_SCOPE')) and not op['hook'],
                 f'{key} 仅支持 SDK STANDARD，DB/CUSTOM/完整业务实现请使用独立业务代码')
+        if key in missing:
+            op.update(mode='MISSING', method='')
+            print('WARNING', d['code'], key, 'OAPI 缺失，仅生成报错入口')
+            continue
+        require(not ops[key].get('blocked'), f'{key} SDK 未绑定，请核对契约')
         op['mode'] = 'STANDARD'
         op['method'] = '' if key in ('query','read') else 'before' + key[0].upper() + key[1:]
         if op['method']:
             require(key in d['writeContracts'], f'{key} 未配置已核对的必填字段和写入授权')
             print('WARNING 写入操作需独立现场验收',key)
     identity, site = d['identity'], d['site']
+    scoped = enabled['query']['implementation']=='BUSINESS_SCOPE'
+    if scoped:
+        require(not d['kind'] and ('update' not in enabled or 'update' in missing),
+                'Business 范围不支持固定单别或修改')
+        require(site not in (identity, 'om_region_id') and re.fullmatch('[a-z][a-z0-9_]*', site),
+                '请指定详情中的工厂编码字段')
     require(re.fullmatch(r'[a-z][a-z0-9_]*',identity), '缺少明确单据身份')
     require(re.fullmatch(identity+' (asc|desc)', d['order']), '当前仅支持按唯一身份稳定排序 asc/desc')
     require(not d['kind'] or re.fullmatch('[A-Za-z0-9_-]+', d['kind']), '非法单别')
     for key in ('query','read'):
+        if key in missing:
+            continue
         fields = ops[key]['outputs']
         require(identity in fields and fields[identity]['kind']=='String', f'{key} 缺少字符串身份 {identity}')
-        require(site == 'om_site_id' and site in fields, f'{key} 无法保障当前工厂，交由业务实现')
+        if not scoped or key == 'read':
+            require((scoped or site == 'om_site_id') and site in fields and fields[site]['kind']=='String',
+                    f'{key} 无法保障当前工厂，交由业务实现')
         require(not d['kind'] or 'doc_type_no' in fields, f'{key} 无法限定单别')
-    d['idName'] = ops['query']['outputs'][identity]['name']
+    d['idName'] = next((ops[k]['outputs'][identity]['name'] for k in ('query','read') if k in ops), identity)
     areas = {'search':'query','list':'query','header':'read','line':'read',
              'editHeader':'create' if 'create' in enabled else 'update',
              'editLine':'create' if 'create' in enabled else 'update'}
@@ -95,6 +110,8 @@ def validate(d, c):
             for f in d['fields']:
                 if f['area'] in ('updateHeader','updateLine'):
                     f['area'] = 'edit' + f['area'][6:]
+    if missing:
+        d['fields'] = [f for f in d['fields'] if areas.get(f['area']) not in missing]
     seen, roots = set(), {}
     for f in d['fields']:
         a, path = f['area'], f['path']
@@ -118,15 +135,17 @@ def validate(d, c):
             forbidden = {site, 'doc_type_no'} if d['kind'] else {site}
             require(field['name'] not in ('pageSize','pageNum') and path not in forbidden,context+' 禁止覆盖范围')
         if key in catalog.EDIT:
-            require(path not in (site, 'doc_type_no') and (path != identity or (key=='update' and f['readonly'])),context+' 服务端字段禁止用户赋值')
+            input_kind = (key == 'create' and not d['kind'] and a == 'editHeader' and
+                          path == 'doc_type_no' and f['required'] and not f['readonly'])
+            require(path != site and (path != 'doc_type_no' or input_kind) and (path != identity or (key=='update' and f['readonly'])),context+' 服务端字段禁止用户赋值')
         require((a,field['name']) not in seen,context+' 同一区域字段名冲突')
         seen.add((a,field['name']))
         f.update(name=field['name'],kind=field['kind'])
         if 'default.String' in str(field.get('typeSource')):
             print('WARNING default.String 需核查',context)
-    require(('list',d['idName']) in seen, '列表需投影身份字段')
-    require(any(a=='header' for a,n in seen), '详情不能缺少表头字段')
-    for key in enabled.keys() & catalog.EDIT:
+    require('query' in missing or ('list',d['idName']) in seen, '列表需投影身份字段')
+    require('read' in missing or any(a=='header' for a,n in seen), '详情不能缺少表头字段')
+    for key in (enabled.keys() & catalog.EDIT) - missing:
         require(any(areas[a]==key for a,n in seen), f'{key} 编辑区域缺少字段')
     if 'print' in enabled:
         detail = enabled['print']['detailField']

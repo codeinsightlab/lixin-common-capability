@@ -153,3 +153,9 @@ python3 -B tests/integration/ui/adapters.py
 ./codegen generate -c "$E10_CODEGEN_CONFIG" -o "$OUT"
 python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" --tsc "$TSC" --screens "$OUT/screens"
 ```
+
+当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，需在新增表头和 requiredInputs 显式声明必填 doc_type_no 才能输入单别。工厂仍由服务端赋值。Business 必须实现 scopeFilters 和 checkRows，缺省阻断。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
+
+### 标准操作缺失
+
+定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少查询或详情时阻断依赖原单核验的操作。打印复用详情。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。
