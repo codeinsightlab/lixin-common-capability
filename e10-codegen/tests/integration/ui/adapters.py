@@ -6,9 +6,10 @@ sys.path.insert(0,str(base.parents[2]))
 import cli,project,frontend,catalog
 cfg=Path(os.environ['E10_CODEGEN_CONFIG']).resolve()
 conf,sdk,back,ui,env,_=project.load(cfg)
-d=cli.read(cfg.parent/conf.get('definitions','.')/'Issue.java')
-d.update(capabilities=conf['capabilities'],apiPath=d['path'],writeContracts={'create':{}})
-project.layout(d,{},conf['backend'],conf['frontend'])
+issue=next(x for x in conf['documents'] if x['code']=='Issue')
+d=cli.read(cfg.parent/conf.get('definitions','.')/project.definition_path(conf,issue),project.group_package(conf['backend'],issue))
+d.update(capabilities=conf['capabilities'],apiPath=d['path'],writeContracts=issue['writeContracts'])
+project.layout(d,issue,conf['backend'],conf['frontend'])
 cli.validate(d,catalog.load(d['group'],d['object'],sdk))
 def render(doc):
     frontend.validate(doc)

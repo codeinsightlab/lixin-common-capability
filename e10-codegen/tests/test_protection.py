@@ -49,6 +49,20 @@ class ProtectionTest(unittest.TestCase):
         self.plan(mode).finish('generate')
         return self.snapshot()
 
+    def test_portable_manifest_keeps_target_identity(self):
+        self.publish()
+        def generate():
+            batch=protect.Batch()
+            outputs={key:(self.target(key), text) for key,text in self.files.items()}
+            batch.plan(self.manifest, outputs, self.meta, 'REGENERATE', lambda _: None, portable=True)
+            batch.finish('generate')
+        generate()
+        self.assertEqual(json.loads(self.manifest.read_text())['roots'], {'backend':'.','frontend':'../independent/ui'})
+        generate()
+        self.roots['frontend']=str(self.root/'different')
+        with self.assertRaisesRegex(ValueError,'归属'):
+            generate()
+
     def test_deterministic_preview_and_hashes(self):
         self.plan(preview=True).finish('preview')
         self.assertIn('+controller', self.capture.getvalue())

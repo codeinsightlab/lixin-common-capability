@@ -9,14 +9,15 @@
 {% else %}
     <erp-list ref="list" :model="list" :load="load" />
 {% endif %}
-{% if edit %}
-    <erp-edit ref="edit" :model="edit" :save="save" @saved="saved">
-      <template #lineTools="scope"><slot name="editLineTools" v-bind="scope" /></template>
+{% for e in editors.values() %}
+    <erp-edit ref="{{ e.ref }}" :model="{{ e.ref }}" :save="{{ e.save }}" @saved="{{ e.saved }}">
+      <template #lineTools="scope"><slot name="editLineTools" v-bind="scope" mode="{{ e.op.value }}" /></template>
     </erp-edit>
+{% if e.multi %}
+    <{{ e.multi.component }} ref="{{ e.picker }}" v-bind="{{ e.picker }}" multiple
+        @confirm="appendRows{{ e.suffix }}" @cancel="append{{ e.suffix }} = null" />
 {% endif %}
-{% if multi %}
-    <{{ multi.component }} ref="picker" v-bind="picker" multiple @confirm="appendRows" @cancel="append = null" />
-{% endif %}
+{% endfor %}
   </div>
 </template>
 
@@ -30,24 +31,27 @@ import ErpEdit from '{{ imports.components }}/Edit.vue'
 {% if 'update' in ops %}
 import { checkPermi } from '{{ imports.permission }}'
 {% endif %}
-{% if multi %}
-import {{ multi.component }} from '{{ imports.components }}/{{ multi.component }}.vue'
+{% if 'print' in ops %}
+import { printDocument } from '{{ imports.components }}/printDocument'
 {% endif %}
+{% for component in components %}
+import {{ component }} from '{{ imports.components }}/{{ component }}.vue'
+{% endfor %}
 {% for source in clients.values() %}
 import { {{ source.export }} as {{ source.alias }} } from '{{ source["import"] }}'
 {% endfor %}
 import * as api from '{{ imports.api }}'
-import { listModel{% if edit %}, editModel{% endif %}{% if 'create' in ops %}, newHeader{% endif %}{% if multi %}, picker, makeLine{% endif %} } from '{{ imports.model }}'
+import { listModel{% if 'create' in ops %}, newHeader{% endif %}{% for e in editors.values() %}, {{ e.ref }}Model{% if e.multi %}, {{ e.picker }}, makeLine{{ e.suffix }}{% endif %}{% endfor %} } from '{{ imports.model }}'
 import { configure } from '{{ imports.business }}'
 
 export default {
   name: '{{ d.code }}',
-  components: { ErpList{% if edit %}, ErpEdit{% endif %}{% if multi %}, {{ multi.component }}{% endif %} },
+  components: { ErpList{% if edit %}, ErpEdit{% endif %}{% for component in components %}, {{ component }}{% endfor %} },
   data() {
     const list = listModel(this)
-{% if edit %}
-    const edit = editModel(this)
-{% endif %}
+{% for e in editors.values() %}
+    const {{ e.ref }} = {{ e.ref }}Model(this)
+{% endfor %}
 {% if selectors %}
     const selectorLoaders = Object.create(null)
 {% for name, source in selectors.items() %}
@@ -55,13 +59,14 @@ export default {
 {% endfor %}
 {% endif %}
 {% if 'update' in ops %}
+{% set u = editors['update'] %}
     const update = {
-      label: {{ js(ops['update'].label) }}, permission: edit.savePermission,
-      open: draft => this.$refs.edit.open(draft), submit: this.save
+      label: {{ js(ops['update'].label) }}, permission: {{ u.ref }}.savePermission, model: {{ u.ref }},
+      open: draft => this.$refs.{{ u.ref }}.open(draft), submit: this.{{ u.save }}
     }
 {% endif %}
     configure(list, {{ 'edit' if edit else 'undefined' }}, {{ 'update' if 'update' in ops else 'undefined' }}, {{ 'selectorLoaders' if selectors else 'undefined' }})
-    return { list, load: api.pager(){% if edit %}, edit{% endif %}{% if selectors %}, selectorLoaders{% endif %}{% if multi %}, picker: picker(this), append: null{% endif %} }
+    return { list, load: api.pager(){% if selectors %}, selectorLoaders{% endif %}{% for e in editors.values() %}, {{ e.ref }}{% if e.multi %}, {{ e.picker }}: {{ e.picker }}(this), append{{ e.suffix }}: null{% endif %}{% endfor %} }
   },
   computed: {
     scope() {
@@ -74,6 +79,12 @@ export default {
   watch: {
     scope() {
       this.load = api.pager()
+{% for e in editors.values() if e.multi %}
+      this.append{{ e.suffix }} = null
+{% endfor %}
+{% if buttons or 'print' in ops %}
+      this.list.detail.busy = false
+{% endif %}
 {% if option_groups %}
       return this.loadOptions()
 {% endif %}
@@ -85,6 +96,26 @@ export default {
       return api.read({ {{ d.idName }}: row.{{ d.idName }} })
     },
 {% endif %}
+{% if 'print' in ops %}
+    async printRecord({ row, header }) {
+      const scope = this.scope
+      const detail = this.$refs.list.$refs.detail
+      const isCurrent = () => !this._isDestroyed && this.scope === scope && !detail._isDestroyed &&
+        detail.row === row && detail.record && detail.record.header === header
+      if (!isCurrent()) return
+      this.list.detail.busy = true
+      try {
+        const record = await api.print({ {{ d.idName }}: row.{{ d.idName }} })
+        if (!isCurrent()) return
+        await printDocument({
+          templateName: {{ js(ops.print.templateName) }}, detailField: {{ js(ops.print.detailField) }},
+          record, username: store.getters.nickName || store.getters.name, isCurrent
+        })
+      } finally {
+        if (!detail._isDestroyed) this.list.detail.busy = false
+      }
+    },
+{% endif %}
 {% if buttons %}
     async perform(key, { row, refresh }) {
       const actions = {
@@ -93,14 +124,16 @@ export default {
 {% endfor %}
       }
       const scope = this.scope
-      this.$set(this.list.detail, 'busy', true)
+      const detail = this.$refs.list.$refs.detail
+      this.list.detail.busy = true
       try {
         const result = await actions[key]({ {{ d.idName }}: row.{{ d.idName }} })
         if (result.status !== 'success') throw new Error(result.message || '单据操作未确认，请核对')
-        if (this._isDestroyed || this.scope !== scope) return
+        if (this._isDestroyed || this.scope !== scope || detail._isDestroyed) return
         this.$message.success(result.message || '操作成功')
         this.load = api.pager()
         await this.$nextTick()
+        if (this._isDestroyed || this.scope !== scope || detail._isDestroyed) return
 {% if 'delete' in ops %}
         if (key === 'delete') {
           this.list.detail.busy = false
@@ -110,7 +143,7 @@ export default {
 {% endif %}
         await refresh()
       } finally {
-        this.list.detail.busy = false
+        if (!detail._isDestroyed) this.list.detail.busy = false
       }
     },
 {% endif %}
@@ -118,26 +151,30 @@ export default {
     openUpdate({ header, lines }) {
       const draft = {
         header: {
-{% for col in fields.editHeader %}
+{% for col in fields[u.header] %}
           {{ col.props.field }}: header.{{ col.props.field }},
 {% endfor %}
         },
+{% if fields[u.line] %}
         lines: lines.map(row => ({
-{% for col in fields.editLine %}
+{% for col in fields[u.line] %}
           {{ col.props.field }}: row.{{ col.props.field }},
 {% endfor %}
         }))
+{% else %}
+        lines: []
+{% endif %}
       }
       this.$refs.list.$refs.detail.close()
-      this.$refs.edit.open(draft)
+      this.$refs.{{ u.ref }}.open(draft)
     },
-    async save(draft) {
-      if (!checkPermi([this.edit.savePermission])) throw new Error('无更新权限')
+    async {{ u.save }}(draft) {
+      if (!checkPermi([this.{{ u.ref }}.savePermission])) throw new Error('无更新权限')
       return api.update(draft)
     },
-    async saved(result, keepAdding) {
+    async {{ u.saved }}(result, keepAdding) {
       this.$message.success(result.message || '更新成功')
-      if (keepAdding) this.$refs.edit.cancel()
+      if (keepAdding) this.$refs.{{ u.ref }}.cancel()
       this.load = api.pager()
       await this.$nextTick()
       return this.$refs.list.refresh()
@@ -174,19 +211,20 @@ export default {
       return page
     },
 {% endif %}
-{% if multi %}
-    pickLines(append) {
-      this.append = append
-      this.$refs.picker.open()
+{% for e in editors.values() if e.multi %}
+{% set multi = e.multi %}
+    pickLines{{ e.suffix }}(append) {
+      this.append{{ e.suffix }} = append
+      this.$refs.{{ e.picker }}.open()
     },
-    appendRows(rows) {
+    appendRows{{ e.suffix }}(rows) {
       if (rows.some(row => row.{{ multi.value }} == null || row.{{ multi.value }} === '')) {
         return this.$message.error('选择结果缺少字段 {{ multi.value }}')
       }
-      this.append(rows.map(makeLine))
-      this.append = null
+      this.append{{ e.suffix }}(rows.map(makeLine{{ e.suffix }}))
+      this.append{{ e.suffix }} = null
     },
-{% endif %}
+{% endfor %}
 {% if option_groups %}
     async loadOptions() {
       const scope = this.scope

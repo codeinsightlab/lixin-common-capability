@@ -19,8 +19,8 @@ public class {{ name }}Controller {
 
     @PostMapping("/{{ op.key }}")
     @PreAuthorize("{{ p.permission }}('{{ op.permission }}')")
-    public {{ p.ajaxResult.split('.')[-1] }} {{ op.key }}(@RequestBody {{ name }}DTO.{{ op.dto }} input) {
-        return {{ p.ajaxResult.split('.')[-1] }}.success(service.{{ op.key }}(input));
+    public {{ p.ajaxResult.split('.')[-1] }} {{ op.method }}(@RequestBody {{ name }}DTO.{{ op.dto }} input) {
+        return {{ p.ajaxResult.split('.')[-1] }}.success(service.{{ op.service }}(input));
     }
 {% endfor %}
 }

@@ -55,6 +55,7 @@ find "$out/generated" -type f
 |---|---|
 |sdk|version、jar、sha256、classpath。可指定 index 替换内置 helpers/contracts.zip。classpath 列出 Jackson annotations、core、databind 等实际 JAR|
 |backend|已有 root 和 basePackage。module 默认为空，sourceDirectory 默认 src/main/java。packages 可分别覆盖 Controller、Service、DTO、VO、Business 的完整包名|
+|backend.groupByOapi|默认关闭。开启后 definitions 指向根包目录，init 在此维护 Schema.java（已存在且不同则停止），生成清单记录相对于后端的工程路径。Java 定义和源码共用 basePackage.分组.编码，分组与编码转小写。前端文件含 api.js 统一放到 viewsDirectory/分组/编码，不改变 API 或权限。不可混用自定义包名及单据文件路径。|
 |后端依赖|classpath 指向项目编译目录或依赖。bootArchive 可指定本地 Spring Boot JAR 读取 BOOT-INF/lib。pom 可用来检查直接声明的 SDK 版本，不负责解析继承属性或依赖树|
 |frontend|已有 root。viewsDirectory 默认 src/views，apiDirectory 默认 src/api。aliasRoot 默认 src。imports 配置 components、store、factory、request 和更新时的 permission 模块|
 |templates|可选自定义模板根目录，相同相对路径覆盖默认模板|
@@ -73,10 +74,19 @@ find "$out/generated" -type f
 首次只指定 OAPI_IM、TRANSACTION_DOC、业务 code 和项目上下文即可 init。object 支持该分组短名、完整类型或精确服务名。先 inspect 并对照已接入服务。再执行 `"$tool" init -c "$config" --code 新编码`。已存在的定义直接编辑。初稿中字段和操作均为注释，身份、工厂和排序须人工确认。类型来源 default.String 不等同于官方声明必填或前端控件类型。
 
 - Document 填标题、页面、权限、字符串唯一身份、当前支持的 om_site_id 工厂与按身份 asc 或 desc 稳定排序。只在确认单别时填 kind。query 和 read 都要能返回该身份、工厂及配置的固定单别。
-- Op 要求 query 和 read。可选 create 或 update，二者不能同时启用。还支持 confirm、disConfirm、delete。每项要有真实 SDK 方法、独立权限与标签。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
-- Field 的 search、list 查 Query 输出；header、line 查 Read 输出；editHeader、editLine 查相应写入输入。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
+- Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
+- Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
+- 列表逐行核验工厂和单据身份。身份缺失或为空白时整页报错。按 Document.identity 发出 eq 查询时，返回身份必须与查询值完全一致。like 和其他字段的 eq 不触发身份相等校验。
 - 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 writeContracts 对应项登记真实身份，例如确认仅需单号时使用 `"confirm": ["doc_no"]`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
 - 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
+
+### 作废与打印
+
+`@Op(value="void", permission="void", label="作废")` 对应 /void 和 SDK voidOperation。先核实该对象的真实服务及单键 writeContracts。作废和删除分别授权，互不替代。
+
+`@Op(value="print", permission="print", label="打印", templateName="普通出库单", detailField="issueLines")` 使用独立 /print 鉴权后按当前工厂重读详情，无需写契约。前端需提供 ErpDocumentV2/printDocument.js 和同名 hiprint 模板。表头平铺，username 为打印人，明细集合名默认 lines，勿与表头重名。打印回调无法证明已出纸。
+
+业务可在 business.js 的 configure 中按单据状态设置 list.detail.actions 对应操作的 disabled。写入条件仍由后端和 ERP 校验。未配置的操作不会因分配权限自动生成。
 
 ## 公共查询
 
@@ -98,8 +108,8 @@ SDK 反射和字段映射在程序端完成。backend.model 与 frontend.model �
 
 |模板位置|可用内容|
 |---|---|
-|backend/Controller、Service、DTO、VO、Business.java.j2|d、packages、name、gateway、sdkImports、hooks、fields、ops、writes、edit、query、read、direction|
-|frontend/index.vue.j2、model.js.j2、api.js.j2、business.js.j2|d、imports、ops、edit、buttons、fields、defaults、multi、clients、selectors、option_groups、js|
+|backend/Controller、Service、DTO、VO、Business.java.j2|d、packages、name、gateway、sdkImports、hooks、fields、ops、writes、edit、edits、query、read、direction|
+|frontend/index.vue.j2、model.js.j2、api.js.j2、business.js.j2|d、imports、ops、edit、editors、buttons、fields、defaults、multi、clients、selectors、option_groups、js|
 |helpers/draft.java.j2|供工具维护者生成未确认初稿，独立于项目输出模板|
 
 分发更新 SDK 时，在公共仓库先核对官方 IntegrationObjects 归档、各分组索引、e10-generated-contracts.json 与真实 JAR，再由维护者重新打包。例子从公共工具目录执行。
@@ -132,7 +142,7 @@ export E10_CODEGEN_CONFIG="$PWD/examples/independent/project.json"
 python3 -B -m unittest discover -s tests -v
 ```
 
-KTG 预设集成验收另需两个已构建的业务工程、Node、TypeScript、Playwright 和本机 Chrome。设置 E10_CODEGEN_CONFIG 为后端 scripts/erp-codegen/project.json 绝对路径，UI 为前端根目录，TSC 为 typescript/bin/tsc。回环写入仅发送至测试服务器。浏览器脚本只在临时副本构建。
+KTG 预设集成验收另需两个已构建的业务工程、Node、TypeScript、Playwright 和本机 Chrome。设置 E10_CODEGEN_CONFIG 为后端 ktg-mes/src/main/java/com/ktg/mes/erp/generated/project.json 绝对路径，UI 为前端根目录，TSC 为 typescript/bin/tsc。回环写入仅发送至测试服务器。浏览器脚本只在临时副本构建。
 
 ```sh
 python3 -B tests/integration/loopback.py

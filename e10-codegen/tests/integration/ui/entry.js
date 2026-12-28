@@ -2,8 +2,8 @@ import Vue from 'vue'
 import Element from 'element-ui'
 import 'element-ui/lib/theme-chalk/index.css'
 import RightToolbar from '@/components/RightToolbar'
-import WorkOrder from '@/views/mes/pro/sample-workorder'
-import Issue from '@/views/mes/wm/sample-issue'
+import WorkOrder from '@/views/mes/erp/generated/oapi_mo/workorder'
+import Issue from '@/views/mes/erp/generated/oapi_im/issue'
 Vue.use(Element)
 Vue.component('RightToolbar', RightToolbar)
 const name = location.hash.slice(1)

@@ -22,17 +22,39 @@ def exercise(config, root):
     settings, sdk, backend, frontend, _, _ = project.load(config)
     issue = next(d for d in settings['documents'] if d['code'] == 'Issue')
     definitions = project.external(config.parent, settings.get('definitions', '.'))
-    source = (definitions / issue.get('definition', 'Issue.java')).read_text()
-    actions = ('confirm', 'disConfirm', 'delete')
-    extra = ''.join(f',\n        @Op(value="{op}", permission="{op}", label="{op}")' for op in actions)
-    if 'label="新增")' not in source:
-        raise RuntimeError('Expected the Issue sample with create enabled')
-    (root/'Issue.java').write_text(source.replace('label="新增")', 'label="新增")' + extra))
-    shutil.copyfile(HERE/'IssueEdit.java', root/'IssueEdit.java')
+    source = (definitions / project.definition_path(settings, issue)).read_text()
+    grouped = settings['backend'].get('groupByOapi', False)
+    actions = ('confirm', 'disConfirm', 'delete', 'void')
+    if '@Op(value="void"' not in source:
+        extra = ''.join(f',\n        @Op(value="{op}", permission="{op}", label="{op}")' for op in actions)
+        if 'label="新增")' not in source:
+            raise RuntimeError('Expected the Issue sample with create enabled')
+        extra += ',\n        @Op(value="update", permission="update", label="修改"),'
+        extra += '\n        @Op(value="print", permission="print", label="打印", templateName="回环模板")'
+        source = source.replace('label="新增")', 'label="新增")' + extra)
+        source = source.replace('fields={', '''fields={
+        @Field(area="line", path="stock_in_detail.seq", label="序号", type="number"),
+        @Field(area="updateHeader", path="doc_no", label="单号", type="input", readonly=true),
+        @Field(area="updateLine", path="stock_in_detail.seq", label="序号", type="number", readonly=true),
+        @Field(area="updateLine", path="stock_in_detail.business_qty", label="数量", type="number", required=true),''')
     issue.pop('definition', None)
     issue['writeContracts'].update({op:['doc_no'] for op in actions})
     update = dict(code='IssueEdit', module='wm', group='OAPI_IM', object='TRANSACTION_DOC',
                   writeContracts=dict(update=['doc_no','stock_in_detail.seq','stock_in_detail.business_qty']))
+    issue['writeContracts'].update(update['writeContracts'])
+    loop = (HERE/'Loop.java').read_text()
+    if grouped:
+        shutil.copyfile(definitions/'Schema.java',root/'Schema.java')
+    for doc, text in [(issue,source),(update,(HERE/'IssueEdit.java').read_text())]:
+        dest = root / project.definition_path(settings,doc)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if grouped:
+            package = project.group_package(settings['backend'],doc)
+            if doc is update:
+                text = 'package '+package+';\n'+text.replace('import erp.Schema.', 'import '+settings['backend']['basePackage']+'.Schema.')
+            loop = loop.replace('com.ktg.mes.wm.generated.'+doc['code'].lower()+'.*', package+'.*')
+        dest.write_text(text)
+    (root/'Loop.java').write_text(loop)
     settings.update(sdk=sdk, definitions='.', documents=[issue,update])
     settings['backend']['root'] = str(backend)
     settings['frontend']['root'] = str(frontend)
@@ -54,7 +76,7 @@ def exercise(config, root):
     cp = os.pathsep.join([str(classes), sdk['jar'], *sdk['classpath'],
                           *(str(project.external(backend,p)) for p in back.get('classpath',[])), str(jars/'*')])
     subprocess.run([os.getenv('JAVAC','javac'), '-proc:none','-encoding','UTF-8','-d',classes,
-                    '-cp',cp, *sorted(out.rglob('*.java')), HERE/'Loop.java'],check=True)
+                    '-cp',cp, *sorted(out.rglob('*.java')), root/'Loop.java'],check=True)
     subprocess.run([os.getenv('JAVA','java'),'-ea','-cp',cp,'Loop'],check=True,timeout=30)
 
 

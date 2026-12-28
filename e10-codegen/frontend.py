@@ -20,7 +20,9 @@ FIELDS = {'input', 'textarea', 'number', 'date', 'dateRange', 'select'} | set(PI
 CELLS = {'text', 'number', 'amount', 'date', 'status'}
 READ_ONLY = {'text', 'status', 'amount'}
 AREAS = {'search': FIELDS, 'list': CELLS | {'documentNo'}, 'header': CELLS, 'line': CELLS,
-         'editHeader': FIELDS, 'editLine': FIELDS | READ_ONLY}
+         'editHeader': FIELDS, 'editLine': FIELDS | READ_ONLY,
+         'updateHeader': FIELDS, 'updateLine': FIELDS | READ_ONLY}
+WRITE_ICONS = {'delete': 'delete', 'confirm': 'check', 'disConfirm': 'refresh-left', 'void': 'circle-close'}
 
 
 def js(value):
@@ -139,14 +141,14 @@ def check_picker(f, names, cap):
         raise ValueError('Picker.displayField 必须是 fill 回填的目标字段')
     if not all(map(valid_key, [*pairs(p['fixedFilters']), *p['hiddenFilters']])):
         raise ValueError('Picker 过滤项名称无效')
-    if p['multiple'] and (f['area'] != 'editLine' or f['type'] not in {'materialSelector', 'stockSelector'}
+    if p['multiple'] and (f['area'] not in ('editLine', 'updateLine') or f['type'] not in {'materialSelector', 'stockSelector'}
                           or p['displayField'] or f['readonly']):
         raise ValueError('多选仅限独立库存或物料弹窗追加编辑明细，明细展示 valueField')
 
 
 def check_field(f, names, ops, capabilities):
     area, kind = f['area'], f['type']
-    editing = area in ('editHeader', 'editLine')
+    editing = area in ('editHeader', 'editLine', 'updateHeader', 'updateLine')
     if kind not in AREAS.get(area, set()) or not valid_key(f['name']) or not f['label'].strip():
         raise ValueError(f'检查名称、label 和区域 type，可用 {sorted(AREAS.get(area, set()))}')
     if kind in ('date','dateRange') and f['kind'] not in ('String','LocalDate','LocalDateTime','OffsetDateTime'):
@@ -157,7 +159,7 @@ def check_field(f, names, ops, capabilities):
         raise ValueError('documentNo 需启用 read，否则使用 text')
     if (kind == 'dateRange') != (area == 'search' and f['operator'] == 'range'):
         raise ValueError('dateRange 仅用于 range 查询')
-    if any(f[k] for k in ('width', 'minWidth', 'fixed')) and area not in ('line', 'list', 'editLine'):
+    if any(f[k] for k in ('width', 'minWidth', 'fixed')) and area not in ('line', 'list', 'editLine', 'updateLine'):
         raise ValueError('布局属性仅适用于列')
     if min(f['width'], f['minWidth']) < 0 or f['fixed'] not in ('', 'left', 'right'):
         raise ValueError('检查列宽和 fixed')
@@ -165,7 +167,7 @@ def check_field(f, names, ops, capabilities):
         raise ValueError('required、readonly、initial 仅用于编辑')
     if f['required'] and kind in READ_ONLY:
         raise ValueError('编辑只读列不支持 required，改用禁用的 Field')
-    if f['placeholder'] and (area not in ('search','editHeader','editLine') or kind in READ_ONLY or f['picker']['multiple']):
+    if f['placeholder'] and ((area != 'search' and not editing) or kind in READ_ONLY or f['picker']['multiple']):
         raise ValueError('placeholder 仅用于可显示提示的表单字段')
     if f['dictType'] and not re.fullmatch('[a-zA-Z][a-zA-Z0-9_-]*', f['dictType']):
         raise ValueError('dictType 需要已核实的静态字典名')
@@ -185,8 +187,7 @@ def validate(d):
     ops = {o['value'] for o in d['ops']}
     if 'query' not in ops or d['pageSize'] <= 0:
         raise ValueError(f"{d['code']} V2 List 需要 query 和正数 pageSize")
-    if {'create', 'update'} <= ops:
-        raise ValueError(f"{d['code']} 新增与更新使用独立的 SDK 请求，需分别定义")
+    dual = {'create', 'update'} <= ops
     for op in d['ops']:
         if op['value'] not in ('create', 'update') and (op['saveLabel'] or op['continueLabel']):
             raise ValueError('saveLabel 和 continueLabel 仅适用于编辑操作')
@@ -203,23 +204,31 @@ def validate(d):
             raise ValueError(f"{d['code']} {d['object']} {f['area']}/{f['path']} V2 {f['type']}: {exc}") from exc
     if 'read' in ops and not any(f['type'] == 'documentNo' for f in d['fields']):
         raise ValueError(f"{d['code']} read 需要 List.documentNo 入口")
-    if ops & {'confirm', 'disConfirm', 'delete'} and 'read' not in ops:
+    if ops & (WRITE_ICONS.keys() | {'print'}) and 'read' not in ops:
         raise ValueError(f"{d['code']} 详情动作需要 read")
-    if sum(f['picker']['multiple'] for f in d['fields']) > 1:
-        raise ValueError(f"{d['code']} Edit.onAdd 仅支持一个多选入口")
-
+    for area in ('editLine', 'updateLine'):
+        if sum(f['picker']['multiple'] for f in d['fields'] if f['area'] == area) > 1:
+            raise ValueError(f"{d['code']} {area} Edit.onAdd 仅支持一个多选入口")
+    if not dual and (names['updateHeader'] or names['updateLine']):
+        raise ValueError('updateHeader、updateLine 用于同时启用新增与修改的定义')
 
     if 'update' in ops:
         if 'read' not in ops:
             raise ValueError('update 需要读取原单')
         projection = {(f['area'], f['path']): f for f in d['fields']}
+        prefix = 'update' if dual else 'edit'
+        identity = projection.get((prefix + 'Header', d['identity']))
+        if not identity:
+            raise ValueError('update 缺少只读单据身份')
         for f in d['fields']:
-            if f['area'] not in ('editHeader', 'editLine'):
+            if f['area'] not in (prefix + 'Header', prefix + 'Line'):
                 continue
-            area = 'header' if f['area'] == 'editHeader' else 'line'
+            area = 'header' if f['area'] == prefix + 'Header' else 'line'
             source = projection.get((area, f['path']))
             if not source or source['kind'] != f['kind'] or source['name'] != f['name']:
                 raise ValueError(f"update 需要同类型读取字段 {area}.{f['path']}")
+            if area == 'header' and identity['name'] in pairs(f['picker']['fill']).values():
+                raise ValueError('update 单据身份不能由选择器回填')
             if f['path'] == d['identity'] and not f['readonly']:
                 raise ValueError('update 单据身份必须只读')
 
@@ -259,15 +268,28 @@ def field(f):
 
 def model(d):
     ops = {op['value']: dict(op, acl=d['permission'] + ':' + op['permission'],
-                             client='remove' if op['value'] == 'delete' else op['value'])
+                             client={'delete': 'remove', 'void': 'voidOperation'}.get(op['value'], op['value']))
            for op in d['ops']}
-    buttons = [ops[key] for key in ('confirm', 'disConfirm', 'delete') if key in ops]
+    buttons = [dict(ops[key], icon='el-icon-' + icon) for key, icon in WRITE_ICONS.items() if key in ops]
+    editors = {}
+    option_paths = {'search': 'list.searchFields'}
+    for key in ('create', 'update'):
+        if key not in ops:
+            continue
+        second = bool(editors)
+        ref = 'updateEdit' if second else 'edit'
+        prefix = 'update' if second else 'edit'
+        editors[key] = dict(op=ops[key], ref=ref, header=prefix + 'Header', line=prefix + 'Line',
+                            save='saveUpdate' if second else 'save', saved='savedUpdate' if second else 'saved',
+                            picker='updatePicker' if second else 'picker', suffix='Update' if second else '',
+                            multi=None)
+        option_paths[prefix + 'Header'] = ref + '.headerFields'
+        option_paths[prefix + 'Line'] = ref + '.detailColumns'
     edit = ops.get('create') or ops.get('update')
     fields = {area: [] for area in AREAS}
-    defaults = {area: {} for area in ('editHeader', 'editLine')}
-    option_paths = {'search': 'list.searchFields', 'editHeader': 'edit.headerFields', 'editLine': 'edit.detailColumns'}
+    defaults = {area: {} for area in AREAS}
     option_groups, clients, selectors = {}, {}, {}
-    multi = None
+    components = []
     for f in d['fields']:
         fields[f['area']].append(field(f))
         if f['initial']:
@@ -284,12 +306,17 @@ def model(d):
                 multi = dict(component=f['type'][0].upper()+f['type'][1:], selector=selector(f),
                              value=p['valueField'], fill={f['name']: p['valueField'],
                                                          **{dst: src for src, dst in pairs(p['fill']).items()}})
+                editor = next(e for e in editors.values() if f['area'] == e['line'])
+                editor['multi'] = multi
+                if multi['component'] not in components:
+                    components.append(multi['component'])
         else:
             group = option_groups.setdefault((source, f['dictType']),
                                              dict(client=client, arg=f['dictType'], targets=[]))
             group['targets'].append((option_paths[f['area']], f['name']))
     return dict(d=d, imports=d['imports'], ops=ops, edit=edit, buttons=buttons, fields=fields,
-                defaults=defaults, multi=multi, clients=clients, selectors=selectors,
+                editors=editors, components=components, defaults=defaults,
+                multi=next(iter(editors.values()))['multi'] if editors else None, clients=clients, selectors=selectors,
                 option_groups=list(option_groups.values()), js=js)
 
 

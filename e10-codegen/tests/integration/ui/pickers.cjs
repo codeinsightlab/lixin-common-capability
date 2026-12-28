@@ -25,7 +25,9 @@ async function mount(files) {
     if(name === '@/api/mes/erp/selector') return client
     if(name === '@/utils/request') return transport
     if(name === './model' || name === './business') return new vm.SourceTextModule(files[name.slice(2)+'.js'])
-    if(name.endsWith('sample-issue')) return new vm.SourceTextModule('export function pager(){ return async () => {} }')
+    if(name === '@/utils/permission') return new vm.SourceTextModule('export function checkPermi(){return true}')
+    if(name === '@/components/ErpDocumentV2/printDocument') return new vm.SourceTextModule('export function printDocument(){}')
+    if(name === './api' || name.endsWith('sample-issue')) return new vm.SourceTextModule('export function pager(){ return async () => {} }')
     if(name === '@/utils/factory') return new vm.SourceTextModule('export const factoryState = {}')
     if(name === '@/store' || name.endsWith('.vue')) return new vm.SourceTextModule('export default {}')
     throw Error(name)

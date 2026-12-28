@@ -10,6 +10,7 @@ import erp.Schema.*;
         @Op(value="update", permission="update", label="更新")
     },
     fields={
+        @Field(area="search", path="doc_no", label="单号", type="input", operator="eq"),
         @Field(area="list", path="doc_no", label="单号", type="documentNo"),
         @Field(area="header", path="doc_no", label="单号", type="text"),
         @Field(area="line", path="stock_in_detail.seq", label="序号", type="number"),

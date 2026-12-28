@@ -195,3 +195,115 @@ class FrontendTest(unittest.TestCase):
                 js.write_text(invalid)
                 with self.assertRaisesRegex(ValueError,'configure'):
                     frontend.verify_extension(js,Path(tmp))
+
+    def test_document_actions(self):
+        for key in ('print', 'void', 'disConfirm', 'update', 'confirm', 'delete'):
+            self.d['ops'].append(dict(self.d['ops'][0], value=key, permission=key, label=key,
+                                       templateName='单据模板' if key == 'print' else '', detailField=''))
+        self.d['fields'].extend([
+            dict(self.fields['header', 'docNo'], area='updateHeader', type='input', readonly=True),
+            dict(self.fields['editLine', 'businessQty'], area='updateLine')
+        ])
+        self.d['writeContracts'].update(update={}, confirm=['doc_no'], disConfirm=['doc_no'],
+                                        delete=['doc_no'], void=['doc_no'])
+        cli.validate(self.d, self.contract)
+        files = self.render()
+        self.assertIn('ref="updateEdit" :model="updateEdit" :save="saveUpdate" @saved="savedUpdate"', files['index'])
+        self.assertIn('ref="edit" :model="edit" :save="save" @saved="saved"', files['index'])
+        subprocess.run(['node', '--experimental-vm-modules', '-e', """
+const assert = require('node:assert/strict')
+const vm = require('node:vm')
+const files = JSON.parse(require('node:fs').readFileSync(0, 'utf8'))
+const stub = values => new vm.SyntheticModule(Object.keys(values), function() {
+  for (const key in values) this.setExport(key, values[key])
+})
+async function main() {
+  const row = { docNo: 'D1' }
+  const record = { header: { ...row, other: 2 }, lines: [{ businessQty: 0, itemNo: 'A' }] }
+  const calls = [], printed = []
+  let canEdit = true, status = 'success'
+  const modules = {
+    './model': new vm.SourceTextModule(files.model),
+    './business': new vm.SourceTextModule(files.business),
+    '@/utils/permission': stub({ checkPermi: ([acl]) => canEdit && acl === 'mes:wm:sample-issue:update' }),
+    '@/utils/factory': stub({ factoryState: {} }),
+    '@/store': stub({ default: { getters: { name: 'user' } } }),
+    '@/api/mes/wm/sample-issue': new vm.SourceTextModule(files.api),
+    '@/api/test/selector': stub({ loadEmployees: null, loadWarehouses: null, loadStock: null }),
+    '@/components/ErpDocumentV2/printDocument': stub({ printDocument: args => printed.push(args) }),
+    '@/utils/request': stub({ default: request => {
+      assert.equal(request.method, 'post')
+      const key = request.url.split('/').pop()
+      calls.push([key, request.data])
+      if (key === 'print') assert.equal(request.headers.repeatSubmit, false)
+      return { data: key === 'print' ? record : { status } }
+    } })
+  }
+  const page = new vm.SourceTextModule(files.index.split('<script>')[1].split('</script>')[0])
+  await page.link(name => name.endsWith('.vue') ? stub({ default: {} }) : modules[name])
+  await page.evaluate()
+  const component = page.namespace.default
+  let closed = 0, refreshed = 0, created, updated
+  const detail = { row, record, close() { closed++ } }
+  const instance = {
+    ...component.methods, scope: 'A', $nextTick() {}, $message: { success() {} },
+    $refs: {
+      list: { $refs: { detail }, refresh() { refreshed++ }, search() { refreshed++ } },
+      edit: { open(draft) { created = draft }, reset(draft) { created = draft } },
+      updateEdit: { open(draft) { updated = draft } }
+    }
+  }
+  Object.assign(instance, component.data.call(instance))
+  const list = instance.list
+  const actions = [...list.toolbarActions, ...list.detail.actions]
+  assert.deepEqual(actions.map(a => a.key), ['create','update','delete','confirm','disConfirm','void','print'])
+  for (const action of actions) {
+    assert.equal(action.permission, 'mes:wm:sample-issue:' + action.key)
+    assert.ok(action.icon)
+  }
+  assert.equal(instance.edit.savePermission, actions[0].permission)
+  assert.equal(instance.updateEdit.savePermission, actions[1].permission)
+  assert.equal(instance.updateEdit.showContinue, false)
+  assert.equal(instance.edit.showContinue, undefined)
+  const ctx = { row, ...record, refresh() { refreshed++ } }
+  actions[0].action()
+  created.header.employeeNo = 'E1'
+  await instance.save(created)
+  await instance.saved({}, true)
+  assert.deepEqual(created, { header: {}, lines: [] })
+  actions[1].action(ctx)
+  assert.equal(closed, 1)
+  assert.deepEqual(updated, { header: row, lines: [{ businessQty: 0 }] })
+  updated.lines[0].businessQty = 3
+  assert.equal(record.lines[0].businessQty, 0)
+  canEdit = false
+  await assert.rejects(instance.saveUpdate(updated), /权限/)
+  canEdit = true
+  await instance.saveUpdate(updated)
+  assert.deepEqual(calls, [['create', { header: { employeeNo: 'E1' }, lines: [] }], ['update', updated]])
+  for (const action of actions.slice(2, 6)) {
+    assert.ok(action.confirm)
+    await action.action(ctx)
+    assert.deepEqual(calls.at(-1), [action.key, row])
+  }
+  assert.equal(closed, 2)
+  assert.equal(refreshed, 5)
+  status = 'unknown'
+  await assert.rejects(actions[5].action(ctx), /核对/)
+  assert.equal(refreshed, 5)
+  assert.equal(list.detail.busy, false)
+  await actions[6].action(ctx)
+  assert.deepEqual(calls.at(-1), ['print', row])
+  assert.equal(printed[0].templateName, '单据模板')
+  assert.equal(printed[0].detailField, 'lines')
+  assert.equal(printed[0].username, 'user')
+  assert.equal(printed[0].record, record)
+  const pending = actions[6].action(ctx)
+  instance.scope = 'B'
+  await pending
+  assert.equal(printed.length, 1)
+  assert.equal(printed[0].isCurrent(), false)
+  assert.equal(list.detail.busy, false)
+}
+main().catch(error => { console.error(error); process.exitCode = 1 })
+"""], input=json.dumps(files), text=True, check=True)

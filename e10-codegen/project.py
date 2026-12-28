@@ -62,9 +62,28 @@ def load(file):
     return config,sdk,back,ui,env,digest(encode(signatures))
 
 
+def group_package(b, doc):
+    if not b.get('groupByOapi', False):
+        return ''
+    if not re.fullmatch(r'[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*', b['basePackage']):
+        raise ValueError('非法生成根包')
+    if not re.fullmatch(r'OAPI_[A-Z0-9_]+',doc['group']) or not re.fullmatch('[A-Z][a-zA-Z0-9]*',doc['code']):
+        raise ValueError('非法 OAPI 分组或单据编码')
+    if b.get('packages') or any(k in doc for k in ('files','view','apiFile','definition')):
+        raise ValueError('按 OAPI 分组时不能另行覆盖包名或文件路径')
+    return '.'.join([b['basePackage'], doc['group'].lower(), doc['code'].lower()])
+
+
+def definition_path(config, doc):
+    package = group_package(config['backend'], doc)
+    name = doc['code'] + '.java'
+    return '/'.join([doc['group'].lower(),doc['code'].lower(),name]) if package else doc.get('definition',name)
+
+
 def layout(d,doc,b,f):
     name=d['code']
-    base=b['basePackage']+'.'+d['module']+'.generated.'+name.lower()
+    grouped=group_package(b,doc)
+    base=grouped or b['basePackage']+'.'+d['module']+'.generated.'+name.lower()
     if not re.fullmatch(r'[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*',base):
         raise ValueError('Java 包名不合法')
     d['packages']={k:b.get('packages',{}).get(k,base) for k in KINDS}
@@ -75,8 +94,10 @@ def layout(d,doc,b,f):
             raise ValueError('非法目标包名 '+p)
         paths[k]=source / p.replace('.','/') / (name+k+'.java')
     view=Path(f.get('viewsDirectory','src/views'))/doc.get('view',d['path'])
+    if grouped:
+        view=Path(f.get('viewsDirectory','src/views'))/doc['group'].lower()/name.lower()
     paths.update(index=view/'index.vue',business=view/'business.js',model=view/'model.js',
-                 api=Path(f.get('apiDirectory','src/api'))/(doc.get('apiFile',d['path'])+'.js'))
+                 api=view/'api.js' if grouped else Path(f.get('apiDirectory','src/api'))/(doc.get('apiFile',d['path'])+'.js'))
     for kind,value in doc.get('files',{}).items():
         if kind not in ('model','index','api','business') or not value.endswith('.vue' if kind=='index' else '.js'):
             raise ValueError('非法前端文件 '+kind)

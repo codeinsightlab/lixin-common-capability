@@ -70,13 +70,19 @@ class Batch:
                         content.decode().splitlines(True), str(path), str(path))), end='')
         self.changes[path] = (old, content)
 
-    def plan(self, manifest, outputs, meta, mode, verify):
+    def plan(self, manifest, outputs, meta, mode, verify, portable=False):
         if mode not in ('ONCE', 'REGENERATE'):
             raise ValueError('未知维护模式')
         self.claim(manifest)
         prior = current(manifest)
         self.observed[manifest] = prior
         old = json.loads(prior) if prior is not None else {}
+        roots = meta['roots']
+        if portable:
+            base = Path(roots['backend'])
+            meta = dict(meta, roots={side:os.path.relpath(path, base) for side,path in roots.items()})
+            if old.get('roots') == roots:
+                old['roots'] = meta['roots']
         if prior is not None:
             if (old.get('code') != meta['code'] or old.get('roots') != meta['roots']
                     or old.get('mode') not in ('ONCE', 'REGENERATE') or not old.get('files')):
@@ -86,13 +92,13 @@ class Batch:
                     print('WARNING 输入变化', k, manifest)
         previous = old.get('files', {})
         for key, (file, _) in outputs.items():
-            if target_of(meta['roots'], key) != file:
+            if target_of(roots, key) != file:
                 raise ValueError('清单路径与输出不一致 ' + key)
             self.claim(file)
         # Reserve historical destinations too. A second document cannot take them over.
         stale = {}
         for key in sorted(previous.keys() - outputs.keys()):
-            stale[key] = target_of(meta['roots'], key)
+            stale[key] = target_of(roots, key)
             self.claim(stale[key])
         if old and (old['mode'] == 'ONCE' or mode == 'ONCE'):
             if mode != 'ONCE':

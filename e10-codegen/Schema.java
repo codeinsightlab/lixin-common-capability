@@ -37,6 +37,9 @@ public final class Schema {
         String label() default "";
         String saveLabel() default "";
         String continueLabel() default "";
+        /** Print only. The existing HiPrint template name and its table binding. */
+        String templateName() default "";
+        String detailField() default "";
     }
 
     @Retention(RetentionPolicy.RUNTIME)

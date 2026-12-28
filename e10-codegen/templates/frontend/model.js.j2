@@ -32,65 +32,80 @@ export function listModel(vm) {
     columns: {{ group(fields.list) }},
 {% if 'create' in ops %}
     toolbarActions: [{
-      key: 'create', label: {{ js(ops.create.label) }}, type: 'primary',
+      key: 'create', icon: 'el-icon-plus', label: {{ js(ops.create.label) }}, type: 'primary',
       permission: {{ js(ops.create.acl) }}, action: () => vm.openCreate()
     }],
 {% endif %}
 {% if 'read' in ops %}
     detail: {
+{% if buttons or 'print' in ops %}
+      busy: false,
+{% endif %}
       title: {{ js(d.title + '详情') }},
       headerFields: {{ group(fields.header) }},
       detailColumns: {{ group(fields.line) }},
       actions: [
 {% if 'update' in ops %}
         {
-          key: 'update', label: {{ js(ops['update'].label) }}, permission: {{ js(ops['update'].acl) }},
+          key: 'update', icon: 'el-icon-edit', label: {{ js(ops['update'].label) }}, permission: {{ js(ops['update'].acl) }},
           action: context => vm.openUpdate(context)
         },
 {% endif %}
 {% for op in buttons %}
         {
-          key: '{{ op.value }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
+          key: '{{ op.value }}', icon: '{{ op.icon }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
           confirm: {{ js('确认' + op.label + '当前单据？') }},
           action: context => vm.perform('{{ op.value }}', context)
         },
 {% endfor %}
+{% if 'print' in ops %}
+        {
+          key: 'print', icon: 'el-icon-printer', label: {{ js(ops.print.label) }}, permission: {{ js(ops.print.acl) }},
+          action: context => vm.printRecord(context)
+        },
+{% endif %}
       ]
     }
 {% endif %}
   }
 }
-{% if edit %}
+{% if 'create' in ops %}
 export const newHeader = () => ({{ js(defaults.editHeader) }})
+{% endif %}
+{% for editor in editors.values() %}
+{% set edit = editor.op %}
+{% set multi = editor.multi %}
 
 /** @returns {import('{{ imports.components }}/model').EditModel} */
-export function editModel(vm) {
+export function {{ editor.ref }}Model(vm) {
   return {
     title: {{ js(edit.label + d.title) }},
     savePermission: {{ js(edit.acl) }},
 {% if edit.saveLabel %}
     saveLabel: {{ js(edit.saveLabel) }},
 {% endif %}
-{% if edit.continueLabel or 'update' in ops %}
-    continueLabel: {{ js(edit.continueLabel or '保存并关闭') }},
+{% if edit.value == 'update' and not edit.continueLabel %}
+    showContinue: false,
+{% elif edit.continueLabel %}
+    continueLabel: {{ js(edit.continueLabel) }},
 {% endif %}
-    headerFields: {{ group(fields.editHeader) }},
-    detailColumns: {{ group(fields.editLine) }},
-    newLine: () => ({{ js(defaults.editLine) }}),
+    headerFields: {{ group(fields[editor.header]) }},
+    detailColumns: {{ group(fields[editor.line]) }},
+    newLine: () => ({{ js(defaults[editor.line]) }}),
 {% if multi %}
-    onAdd: ({ append }) => vm.pickLines(append)
+    onAdd: ({ append }) => vm.pickLines{{ editor.suffix }}(append)
 {% endif %}
   }
 }
 {% if multi %}
-export const picker = vm => ({{ picker(multi.selector) }})
+export const {{ editor.picker }} = vm => ({{ picker(multi.selector) }})
 
-export function makeLine(selected) {
-  const row = {{ js(defaults.editLine) }}
+export function makeLine{{ editor.suffix }}(selected) {
+  const row = {{ js(defaults[editor.line]) }}
 {% for dst, src in multi.fill.items() %}
   row.{{ dst }} = selected.{{ src }}
 {% endfor %}
   return row
 }
 {% endif %}
-{% endif %}
+{% endfor %}

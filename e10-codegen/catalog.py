@@ -12,6 +12,9 @@ HERE = Path(__file__).resolve().parent
 ARTIFACT = 'lixin-common-capability-digiwin-e10'
 BASE = 'com.lixin.capability.digiwin.e10'
 INDEX = HERE / 'helpers/contracts.zip'
+READ = {'query', 'read'}
+EDIT = {'create', 'update'}
+SUPPORTED = READ | EDIT | {'confirm', 'disConfirm', 'delete', 'void'}
 
 
 def artifact_version(jar):
@@ -166,6 +169,12 @@ def picker_hint(operation, path, field):
     return _PICKER_HINTS.get((field['owner'].split('.')[-1], path, field['description']))
 
 
+def document_operations(c):
+    """Keep inspect keyed by real SDK method; definitions use the public /void route."""
+    return {('void' if name == 'voidOperation' else name): op
+            for name, op in c['operations'].items()}
+
+
 def draft(c, code, module, path=None, permission=None):
     """Render a compilable but deliberately inactive candidate definition."""
     from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -173,7 +182,7 @@ def draft(c, code, module, path=None, permission=None):
         raise ValueError('code 需为 PascalCase，module 需为小写模块名')
     slug = re.sub('(?<!^)(?=[A-Z])', '-', code).lower()
     key = code[0].lower() + code[1:]
-    ops = c['operations']
+    ops = document_operations(c)
     identity = ', '.join(ops.get('read', {}).get('inputs', {})) or '无明确 Read 键'
     groups = []
     for operation in ('query', 'read', 'create', 'update'):
@@ -185,6 +194,8 @@ def draft(c, code, module, path=None, permission=None):
         for alias, field in ops[operation][direction].items():
             area = ('editLine' if '.' in alias else 'editHeader') if edit else (
                 'list' if operation == 'query' else 'line' if '.' in alias else 'header')
+            if operation == 'update':
+                area = 'updateLine' if '.' in alias else 'updateHeader'
             source = field['typeSource']
             rows.append(dict(field, path=alias, area=area, hint=_suggest(field['kind'], edit),
                              uncertain=source.startswith('default.String') or source == 'unknown',
@@ -193,7 +204,6 @@ def draft(c, code, module, path=None, permission=None):
     env = Environment(loader=FileSystemLoader(HERE / 'helpers'), undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters['literal'] = lambda s: json.dumps(s, ensure_ascii=False)
-    supported = ('query', 'read', 'create', 'update', 'confirm', 'disConfirm', 'delete')
     return env.get_template('draft.java.j2').render(
-        c=c, identity=identity, code=code, module=module, groups=groups, supported=supported,
+        c=dict(c, operations=ops), identity=identity, code=code, module=module, groups=groups, supported=SUPPORTED,
         path=path or f'{module}/{slug}', permission=permission or f'{module}:{key}')

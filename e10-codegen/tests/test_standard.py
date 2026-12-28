@@ -30,6 +30,84 @@ class StandardTest(unittest.TestCase):
         cli.validate(self.d,self.sdk)
         return backend.model(self.d,self.sdk)
 
+    def test_grouped_sources(self):
+        doc = dict(code='Issue', group='OAPI_IM')
+        b = dict(groupByOapi=True, basePackage='demo.erp.generated')
+        paths = project.layout(self.d, doc, b, dict(imports={}, viewsDirectory='src/views/erp'))
+        self.assertEqual(str(paths['Controller']), 'src/main/java/demo/erp/generated/oapi_im/issue/IssueController.java')
+        self.assertEqual(str(paths['api']), 'src/views/erp/oapi_im/issue/api.js')
+        self.assertEqual(self.d['imports']['api'], './api')
+        self.assertEqual(project.definition_path(dict(backend=b), doc), 'oapi_im/issue/Issue.java')
+        with self.assertRaises(ValueError):
+            project.group_package(b, dict(doc, group='../escape'))
+
+    def test_print_requires_a_template_and_has_no_write_path(self):
+        self.d['ops']=self.d['ops'][:2]
+        self.d['fields']=[f for f in self.d['fields'] if not f['area'].startswith('edit')]
+        op=dict(self.d['ops'][1],value='print',permission='print',label='打印')
+        self.d['ops'].append(op)
+        with self.assertRaisesRegex(ValueError,'templateName'): self.check()
+        op['templateName']='示例单'
+        self.assertFalse(self.check()['writes'])
+        self.assertEqual(('PRINT','','lines'),(op['mode'],op['method'],op['detailField']))
+        for name in ['constructor','__proto__','prototype','username','toString','docNo','line.rows','a-b']:
+            op['detailField']=name
+            with self.subTest(name=name),self.assertRaisesRegex(ValueError,'detailField'): self.check()
+        op['detailField']='list_1'
+        self.check()
+        op['permission']='read'
+        with self.assertRaisesRegex(ValueError,'权限'): self.check()
+        self.d['ops'].pop()
+        self.d['ops'][0]['detailField']='list_1'
+        with self.assertRaisesRegex(ValueError,'打印配置'): self.check()
+
+    def test_void_requires_independent_contract_and_real_sdk_binding(self):
+        op=dict(self.d['ops'][1],value='void',permission='void',label='作废')
+        self.d['ops'].append(op)
+        with self.assertRaisesRegex(ValueError,'void'): self.check()
+        self.d['writeContracts']['void']=['doc_no']
+        model=self.check()
+        action=model['writes'][-1]
+        self.assertEqual(('voidOperation','beforeVoid','Action'),(action['method'],action['hook'],action['dto']))
+        for invalid in ([],['doc_no','extra'],['unknown']):
+            self.d['writeContracts']['void']=invalid
+            with self.assertRaisesRegex(ValueError,'void'): self.check()
+        self.d['writeContracts']['void']=['doc_no']
+        sdk=deepcopy(self.sdk)
+        sdk['operations'].pop('voidOperation')
+        with self.assertRaisesRegex(ValueError,'void'): cli.validate(self.d,sdk)
+
+    def test_dual_edit_uses_distinct_fields(self):
+        self.d['ops'].append(dict(self.d['ops'][2],value='update',permission='modify',label='修改'))
+        self.d['writeContracts']['update']=['doc_no','stock_in_detail.business_qty']
+        with self.assertRaisesRegex(ValueError,'update'): self.check()
+        identity=dict(next(f for f in self.d['fields'] if f['area']=='header' and f['path']=='doc_no'),
+                      area='updateHeader',type='input',readonly=True)
+        qty=dict(next(f for f in self.d['fields'] if f['area']=='editLine' and f['path']=='stock_in_detail.business_qty'),
+                 area='updateLine')
+        self.d['fields'].extend([identity,qty])
+        create,update=self.check()['edits']
+        self.assertEqual(['docNo'],[f['name'] for f in update['header']])
+        self.assertEqual(['businessQty'],[f['name'] for f in update['lines']])
+        self.assertIn('itemNo',[f['name'] for f in create['lines']])
+        self.assertEqual(['businessQty'],[f['name'] for f in update['lineChecks']])
+        identity['readonly']=False
+        with self.assertRaisesRegex(ValueError,'服务端字段'): self.check()
+        identity['readonly']=True
+        qty['path']='stock_in_detail.item_no'
+        with self.assertRaisesRegex(ValueError,'字段不存在'): self.check()
+
+    def test_update_only_new_or_legacy_areas(self):
+        self.d.update(cli.read(ROOT/'tests/integration/IssueEdit.java'))
+        self.d['writeContracts']={'update':['doc_no','stock_in_detail.seq']}
+        for f in self.d['fields']:
+            f['area']=f['area'].replace('edit','update')
+        self.d['fields'].append(dict(self.d['fields'][-1],area='editLine'))
+        with self.assertRaisesRegex(ValueError,'混用'): self.check()
+        self.d['fields'].pop()
+        self.assertEqual('update',self.check()['edit']['key'])
+        self.assertEqual('update',self.check()['edit']['key'])
+
     def test_standard_only(self):
         self.assertEqual(self.check()['edit']['key'],'create')
         self.assertEqual(self.d['ops'][2]['method'],'beforeCreate')
@@ -115,6 +193,19 @@ class StandardTest(unittest.TestCase):
         self.assertEqual(result,backend.render(self.d,self.sdk,env))
         self.assertNotIn('throw',result['Business'])
         self.assertIn('beforeCreate',result['Business'])
+
+    def test_list_identity_uses_exact_search_only(self):
+        env=jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT/'templates'),undefined=jinja2.StrictUndefined)
+        self.check()
+        fuzzy=backend.render(self.d,self.sdk,env)['Service']
+        self.assertIn('String identity = row.getDocNo()',fuzzy)
+        self.assertNotIn('expectedIdentity',fuzzy)
+        field=next(f for f in self.d['fields'] if f['area']=='search' and f['path']==self.d['identity'])
+        field['operator']='eq'
+        self.check()
+        exact=backend.render(self.d,self.sdk,env)['Service']
+        self.assertIn('String expectedIdentity = input.docNo;',exact)
+        self.assertIn('!expectedIdentity.equals(identity)',exact)
 
     def test_missing_template_and_parameter(self):
         self.check()

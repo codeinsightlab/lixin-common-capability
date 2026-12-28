@@ -19,23 +19,23 @@ public final class {{ name }}DTO {
     public static final class Action {
         public String {{ d.idName }};
     }
-{% if edit %}
+{% for edit in edits %}
 
     public static final class {{ edit.dto }} {
-        public Header header;
-        public List<Line> lines = new ArrayList<>();
+        public {{ edit.dtoPrefix }}Header header;
+        public List<{{ edit.dtoPrefix }}Line> lines = new ArrayList<>();
     }
 
-    public static final class Header {
-{% for f in fields.editHeader %}
+    public static final class {{ edit.dtoPrefix }}Header {
+{% for f in edit.header %}
         public {{ f.javaType }} {{ f.name }};
 {% endfor %}
     }
 
-    public static final class Line {
-{% for f in fields.editLine %}
+    public static final class {{ edit.dtoPrefix }}Line {
+{% for f in edit.lines %}
         public {{ f.javaType }} {{ f.name }};
 {% endfor %}
     }
-{% endif %}
+{% endfor %}
 }

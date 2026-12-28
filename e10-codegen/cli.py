@@ -26,37 +26,58 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def read(path):
+def project_schema(base):
+    return (HOME/'Schema.java').read_text().replace('package erp;', 'package '+base+';', 1)
+
+
+def read(path, package=""):
     javac = os.getenv('JAVAC', 'javac')
     v = subprocess.check_output([javac, '-version'], stderr=subprocess.STDOUT, text=True)
     flags = [] if 'javac 1.8.' in v else ['--release', '8']
     with tempfile.TemporaryDirectory() as dest:
+        schema, helper = HOME/'Schema.java', HOME/'helpers/Definition.java'
+        if package:
+            base = package.rsplit('.', 2)[0]
+            schema = path.parents[2]/'Schema.java'
+            require(schema.read_text() == project_schema(base), '主包 Schema.java 与生成器注解不一致，请核对版本')
+            source = helper.read_text().replace('import erp.Schema;', 'import '+base+'.Schema;')
+            helper = Path(dest)/'Definition.java'
+            helper.write_text(source)
         subprocess.run([javac, *flags, '-Xlint:-options','-proc:none', '-encoding', 'UTF-8', '-d', dest,
-                        HOME/'Schema.java', HOME/'helpers/Definition.java', path], check=True)
+                        schema, helper, path], check=True)
         raw = subprocess.check_output([os.getenv('JAVA','java'), '-Dfile.encoding=UTF-8',
-                                       '-cp', dest, 'Definition', path.stem])
+                                       '-cp', dest, 'Definition', package + '.' + path.stem if package else path.stem])
     d = json.loads(raw)
     require(path.stem == d['code'], '类名、文件名、code 应一致')
     return d
 
 
 def validate(d, c):
-    import frontend
+    import frontend, catalog
     require(re.fullmatch('[A-Z][A-Za-z0-9]*', d['code']) and re.fullmatch('[a-z][a-z0-9]*', d['module']),
             'code 用大驼峰，module 用小写标识符')
     require(re.fullmatch(ROUTE, d['path']), '页面路径无效')
     require(re.fullmatch(r'[a-zA-Z][a-zA-Z0-9_-]*(?::[a-zA-Z0-9_-]+)*', d['permission']), '权限前缀无效')
     require(d['module'] not in RESERVED and d['code'].lower() not in RESERVED,'Java 包名不能使用关键字')
     require(d['title'] != '待确认' and d['title'].strip() and 1 <= d['pageSize'] <= 100, '标题或分页错误')
-    ops = c['operations']
+    ops = catalog.document_operations(c)
     enabled = {op['value']: op for op in d['ops']}
     require(len(enabled) == len(d['ops']) and {'query','read'} <= enabled.keys(), '需唯一 query/read 操作')
     require(len({o['permission'] for o in d['ops']}) == len(enabled), '操作权限必须独立')
     for key, op in enabled.items():
-        require(key in ('query','read','create','update','confirm','disConfirm','delete') and key in ops,
+        require(re.fullmatch(IDENT,op['permission']) and op['label'].strip(), f'{key} 需独立权限及标签')
+        if key == 'print':
+            require(op['source']=='SDK' and not op['implementation'] and not op['hook'],
+                    'print 仅支持使用标准详情打印')
+            require(op['templateName'].strip() and op['templateName']==op['templateName'].strip(),
+                    'print 需指定有效 templateName')
+            require(key not in d['writeContracts'], 'print 不属于写入操作')
+            op.update(mode='PRINT', method='', detailField=op['detailField'] or 'lines')
+            continue
+        require(not op['templateName'] and not op['detailField'], '打印配置仅适用于 print')
+        require(key in catalog.SUPPORTED and key in ops,
                 f"{c['type']} 缺少支持的操作 {key}，请 inspect")
         require(not ops[key].get('blocked'), f'{key} SDK 未绑定，请核对契约')
-        require(re.fullmatch(IDENT,op['permission']) and op['label'].strip(), f'{key} 需独立权限及标签')
         require(op['source']=='SDK' and op['implementation'] in ('','STANDARD') and not op['hook'],
                 f'{key} 仅支持 SDK STANDARD，DB/CUSTOM/完整业务实现请使用独立业务代码')
         op['mode'] = 'STANDARD'
@@ -77,12 +98,21 @@ def validate(d, c):
     areas = {'search':'query','list':'query','header':'read','line':'read',
              'editHeader':'create' if 'create' in enabled else 'update',
              'editLine':'create' if 'create' in enabled else 'update'}
+    if 'create' in enabled:
+        areas.update(updateHeader='update', updateLine='update')
+    elif 'update' in enabled:
+        selected = {f['area'] for f in d['fields']}
+        if selected & {'updateHeader','updateLine'}:
+            require(not selected & {'editHeader','editLine'}, '单独修改不能混用 edit 与 update 区域')
+            for f in d['fields']:
+                if f['area'] in ('updateHeader','updateLine'):
+                    f['area'] = 'edit' + f['area'][6:]
     seen, roots = set(), {}
     for f in d['fields']:
         a, path = f['area'], f['path']
         key = areas.get(a)
         require(key in enabled, f'{a} {path} 缺少对应操作')
-        side = 'inputs' if a.startswith('edit') else 'outputs'
+        side = 'inputs' if key in catalog.EDIT else 'outputs'
         model = ops[key][side]
         context = f"{key} {ops[key]['request' if side=='inputs' else 'response']} {a}.{path}"
         require(path in model, context+' 字段不存在，请按 inspect 路径修正')
@@ -91,7 +121,7 @@ def validate(d, c):
         parts = path.split('.')
         lists = ['.'.join(parts[:i]) for i in range(1,len(parts))
                  if model['.'.join(parts[:i])]['kind'].startswith('List<')]
-        require(len(lists)==int(a in ('line','editLine')),context+' 明细集合层数不匹配')
+        require(len(lists)==int(a in ('line','editLine','updateLine')),context+' 明细集合层数不匹配')
         if lists:
             require(roots.setdefault(a,lists[0])==lists[0],context+' 单个明细区域仅支持一个集合')
         if a=='search':
@@ -99,7 +129,7 @@ def validate(d, c):
                     (f['operator']=='range')==(f['type']=='dateRange'),context+' 检查查询操作符和日期范围')
             forbidden = {site, 'doc_type_no'} if d['kind'] else {site}
             require(field['name'] not in ('pageSize','pageNum') and path not in forbidden,context+' 禁止覆盖范围')
-        if a.startswith('edit'):
+        if key in catalog.EDIT:
             require(path not in (site, 'doc_type_no') and (path != identity or (key=='update' and f['readonly'])),context+' 服务端字段禁止用户赋值')
         require((a,field['name']) not in seen,context+' 同一区域字段名冲突')
         seen.add((a,field['name']))
@@ -108,8 +138,16 @@ def validate(d, c):
             print('WARNING default.String 需核查',context)
     require(('list',d['idName']) in seen, '列表需投影身份字段')
     require(any(a=='header' for a,n in seen), '详情不能缺少表头字段')
-    if enabled.keys() & {'create','update'}:
-        require(any(a.startswith('edit') for a,n in seen), '编辑区域缺少字段')
+    for key in enabled.keys() & catalog.EDIT:
+        require(any(areas[a]==key for a,n in seen), f'{key} 编辑区域缺少字段')
+    if 'print' in enabled:
+        detail = enabled['print']['detailField']
+        require(re.fullmatch('[a-zA-Z_][a-zA-Z0-9_]*',detail)
+                and detail not in ('constructor','__proto__','prototype','username','toString','valueOf',
+                                   'hasOwnProperty','isPrototypeOf','propertyIsEnumerable','toLocaleString',
+                                   '__defineGetter__','__defineSetter__','__lookupGetter__','__lookupSetter__')
+                and ('header',detail) not in seen and ('header','username') not in seen,
+                'print 明细字段 detailField 非法或打印字段与表头冲突')
     frontend.validate(d)
 
 
@@ -123,6 +161,7 @@ def generate(args):
     require(selected,'未找到单据')
     batch=protect.Batch(args.command=='preview')
     result=[]
+    schema_ready=False
     for doc in selected:
         code=doc['code']
         module=doc.get('module','erp')
@@ -131,15 +170,28 @@ def generate(args):
         if args.command=='inspect':
             result.append(contract)
             continue
-        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),doc.get('definition',code+'.java'))
+        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),project.definition_path(config,doc))
         require(definition.name==code+'.java','定义文件名与 code 不一致')
+        package=project.group_package(config['backend'],doc)
         if args.command=='init':
             require(not definition.exists(),'保护已有定义 '+str(definition))
             batch.claim(definition)
             draft=catalog.draft(contract,code,module,path=doc.get('pagePath'),permission=doc.get('permission'))
+            if package:
+                base=config['backend']['basePackage']
+                if not schema_ready:
+                    schema=protect.safe(definition.parents[2],'Schema.java')
+                    expected=project_schema(base)
+                    if schema.exists():
+                        require(schema.read_text()==expected,'主包 Schema.java 与生成器注解不一致，请核对版本')
+                    else:
+                        batch.claim(schema)
+                        batch.stage(schema,None,expected.encode())
+                    schema_ready=True
+                draft='package '+package+';\n\n'+draft.replace('import erp.Schema.*;', 'import '+base+'.Schema.*;')
             batch.stage(definition,None,draft.encode())
             continue
-        d=read(definition)
+        d=read(definition,package)
         require((d['module'],d['group'],d['object'])==(module,doc['group'],contract['type']),'配置与 Java 业务对象不匹配')
         d.update(apiPath=doc.get('apiPath',d['path']),capabilities=config.get('capabilities',{}),
                  writeContracts=doc.get('writeContracts',{}))
@@ -173,7 +225,7 @@ def generate(args):
                 if k.startswith('frontend/') and k in outputs:
                     frontend.verify_extension(outputs[k][0],ui)
             project.compile_java(outputs,retained,sdk,config['backend'],back)
-        batch.plan(manifest,outputs,meta,doc.get('mode',config.get('mode','REGENERATE')),verify)
+        batch.plan(manifest,outputs,meta,doc.get('mode',config.get('mode','REGENERATE')),verify,portable=bool(package))
     if result:
         print(json.dumps(result[0] if len(result)==1 else result,ensure_ascii=False,indent=2))
     batch.finish('generate' if args.command=='init' else args.command)

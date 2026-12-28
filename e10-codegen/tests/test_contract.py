@@ -81,6 +81,9 @@ class CatalogTest(unittest.TestCase):
     def test_draft_picker_suggestions_are_scoped(self):
         c = self.issue
         text = catalog.draft(c, 'Issue', 'wm')
+        self.assertIn('@Op(value="void", permission="void"', text)
+        self.assertIn('@Field(area="updateHeader", path="doc_no"', text)
+        self.assertIn('@Field(area="updateLine", path="stock_in_detail.business_qty"', text)
         self.assertEqual(3, text.count('先核实业务来源与唯一行键'))
         field = c['operations']['create']['inputs']['employee_no']
         self.assertEqual('employeeSelector', catalog.picker_hint('create','employee_no',field))

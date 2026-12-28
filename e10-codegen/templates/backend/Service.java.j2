@@ -73,8 +73,15 @@ public class {{ name }}Service {
         if (input.pageNum < 1 || input.pageSize < 1 || input.pageSize > 100)
             throw new {{ error }}("分页范围无效");
         ArrayNode filters = scope(plant);
+{% set exact = fields.search | selectattr('path', 'equalto', d.identity) | selectattr('operator', 'equalto', 'eq') | list %}
 {% for f in fields.search %}
-{% if f.operator == 'range' %}
+{% if f in exact %}
+        String expectedIdentity = input.{{ f.name }};
+        if (expectedIdentity != null && !expectedIdentity.trim().isEmpty())
+            condition(filters, "{{ f.path }}", "=", expectedIdentity);
+        else
+            expectedIdentity = null;
+{% elif f.operator == 'range' %}
         if (input.{{ f.name }} != null && input.{{ f.name }}.length != 0) {
             if (input.{{ f.name }}.length != 2) throw new {{ error }}("日期范围无效");
             condition(filters, "{{ f.path }}", ">=", LocalDate.parse(input.{{ f.name }}[0]).toString());
@@ -97,6 +104,13 @@ public class {{ name }}Service {
         {{ name }}VO.Page page = new {{ name }}VO.Page();
         for ({{ query.response }} row : response.getRows()) {
             if (!visible(row, plant)) throw new {{ error }}("ERP 返回范围异常");
+            String identity = row.get{{ query.identity }}();
+            if (identity == null || identity.codePoints().allMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c) || Character.isISOControl(c)))
+                throw new {{ error }}("ERP 返回单据身份无效");
+{% if exact %}
+            if (expectedIdentity != null && !expectedIdentity.equals(identity))
+                throw new {{ error }}("ERP 返回单据身份不匹配");
+{% endif %}
             {{ name }}VO.Row result = new {{ name }}VO.Row();
 {% for f in fields.list %}
             result.{{ f.name }} = row.get{{ f.access }}();
@@ -153,20 +167,20 @@ public class {{ name }}Service {
     }
 {% for op in writes %}
 
-    public {{ name }}VO.Result {{ op.key }}({{ name }}DTO.{{ op.dto }} input) {
+    public {{ name }}VO.Result {{ op.method }}({{ name }}DTO.{{ op.dto }} input) {
         String plant = plant();
         {{ op.request }} request = new {{ op.request }}();
 {% if op.key in ('create','update') %}
         if (input.header == null || input.lines == null) throw new {{ error }}("请提供表头和明细");
-{% for f in fields.editHeader %}
+{% for f in op.header %}
         request.set{{ f.access }}(input.header.{{ f.name }});
 {% endfor %}
 {% if op.detail %}
         List<{{ op.detail.type }}> lines = new ArrayList<>();
-        for ({{ name }}DTO.Line source : input.lines) {
+        for ({{ name }}DTO.{{ op.dtoPrefix }}Line source : input.lines) {
             if (source == null) throw new {{ error }}("明细行不能为空");
             {{ op.detail.type }} line = new {{ op.detail.type }}();
-{% for f in fields.editLine %}
+{% for f in op.lines %}
             line.set{{ f.access }}(source.{{ f.name }});
 {% endfor %}
             lines.add(line);
@@ -208,7 +222,7 @@ public class {{ name }}Service {
 {% endfor %}
         }
 {% endif %}
-        List<{{ op.response }}> records = {{ gatewayRef }}.{{ op.key }}(request).getRecords();
+        List<{{ op.response }}> records = {{ gatewayRef }}.{{ op.method }}(request).getRecords();
         if (records.size() != 1) throw new {{ error }}("ERP 未返回唯一单据，请核对原单");
         String number = records.get(0).get{{ op.resultIdentity }}();
         if (number == null || number.trim().isEmpty()) throw new {{ error }}("ERP 未返回身份，请核对原单");
