@@ -171,5 +171,5 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 在 Java 定义设置 `@Document(program="PURCHASE_ARRIVAL.I01", ...)`，新增表头的 doc_type_no 使用
 `type="docTypeSelector", required=true, picker=@Picker(fixedFilters={"approve_status=Y","source_type_key=SUPPLY_CENTER","om_region_id=$header.omRegionId"}, fill="docTypeName=docTypeName")`。
 回填名称须在 header 声明，纯展示名称不随新增提交。工厂范围改用 `om_site_id=$factory`，交易类别按需指定 `transaction_type=3`。
-接口只接收 program、采购域及搜索分页条件。MES 从已部署的 Java 定义读取固定条件，通过 GP_MOULD 获取性质，逐项调用 DocGateway。
+接口按 documentCode 和 fieldPath 定位 @Document 与 @Picker，按声明顺序接收 $header.<字段名> 对应的 headerValues 和搜索分页条件。MES 从已部署的 Java 定义读取固定条件，通过 GP_MOULD 获取性质，逐项调用 DocGateway。
 更换 SDK 后同步更新索引和项目摘要，重新编译业务定义。使用查询和详情 BUSINESS_SCOPE 时，在手工 Business 中实现 scopeFilters 和 checkReadScope。

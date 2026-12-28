@@ -27,7 +27,7 @@ import com.lixin.capability.digiwin.e10.annotation.Schema.*;
 {% if f.child %}
         // {{ f.path }} · 明细集合 {{ f.child }}
 {% else %}
-        // @Field(area={{ f.area|literal }}, path={{ f.path|literal }}, label={{ (f.description or '待确认')|literal }}, type={{ f.hint|literal }}), // {{ f.kind }} · {{ f.typeSource }}{{ ' · 类型待确认' if f.uncertain else '' }}{{ ' · 可选 ' ~ f.picker ~ '，先核实业务来源与唯一行键' if f.picker else '' }}{{ ' · 多层明细需业务扩展' if f.deep else '' }}
+        // @Field(area={{ f.area|literal }}, path={{ f.path|literal }}, label={{ (f.description or '待确认')|literal }}, type={{ f.hint|literal }}), // {{ f.kind }} · {{ f.typeSource }}{{ ' · 类型待确认' if f.uncertain else '' }}{{ ' · 多层明细需业务扩展' if f.deep else '' }}
 {% endif %}
 {% endfor %}
 {% endfor %}

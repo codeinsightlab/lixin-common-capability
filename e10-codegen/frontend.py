@@ -208,12 +208,16 @@ def validate(d):
                 fixed = pairs(f['picker']['fixedFilters'])
                 if 'program' in fixed or 'doc_category' in fixed:
                     raise ValueError('程序编号和单据性质由 @Document.program 决定')
-                if 'om_region_id' in fixed and (fixed['om_region_id'] != '$header.omRegionId' or 'omRegionId' not in targets):
-                    raise ValueError('采购域需要绑定表头 omRegionId')
+                f['headerBindings'] = []
+                for value in fixed.values():
+                    if value.startswith('$header.') and value[8:] in targets - {f['name']}:
+                        f['headerBindings'].append(value[8:])
+                    elif value.startswith('$') and value != '$factory':
+                        raise ValueError(f'无效表头绑定 {value}')
                 if 'om_site_id' in fixed and fixed['om_site_id'] != '$factory':
                     raise ValueError('工厂需要绑定 $factory')
-                f['program'] = d['program']
-                targets = targets | (names['header'] & {'docTypeName'})
+                f['documentCode'] = d['code']
+                targets = targets | names['header']
             elif f['type'] == 'docTypeSelector':
                 raise ValueError('单据类型选择器仅支持新增表头')
             check_field(f, targets, ops, d.get('capabilities', {}))
@@ -259,9 +263,8 @@ def selector(f):
     if p['hiddenFilters']:
         config['hiddenFilters'] = p['hiddenFilters']
     if f['type'] == 'docTypeSelector':
-        config['fixedFilters'] = {'program': f['program']}
-        if 'om_region_id' in pairs(p['fixedFilters']):
-            config['fixedFilters']['omRegionId'] = 'header'
+        config['fixedFilters'] = {'documentCode': f['documentCode'], 'fieldPath': f['path']}
+        config['headerBindings'] = f['headerBindings']
     elif p['fixedFilters']:
         config['fixedFilters'] = pairs(p['fixedFilters'])
     fill = pairs(p['fill'])

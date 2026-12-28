@@ -161,22 +161,6 @@ def _suggest(kind, edit):
     return '待确认'
 
 
-# Only verified Create bindings from the typed inventory transaction request.
-# These are UI suggestions, never data sources, row identities or enabled controls.
-_PICKER_HINTS = {
-    ('TransactionDocCreateRequest', 'employee_no', '人员编号'): 'employeeSelector',
-    ('TransactionDocCreateRequest', 'limit_warehouse_no', '限用仓库编号'): 'warehouseSelector',
-    ('TransactionDocCreateDetail', 'stock_in_detail.item_no', '品号'): 'materialSelector / stockSelector',
-}
-
-
-def picker_hint(operation, path, field):
-    if (operation != 'create' or field['kind'] != 'String' or field['typeSource'] != 'KTG.Create'
-            or not field['owner'].startswith(BASE + '.request.im.')):
-        return None
-    return _PICKER_HINTS.get((field['owner'].split('.')[-1], path, field['description']))
-
-
 def document_operations(c):
     """Keep inspect keyed by real SDK method; definitions use the public /void route."""
     return {('void' if name == 'voidOperation' else name): op
@@ -207,7 +191,7 @@ def draft(c, code, module, path=None, permission=None):
             source = field['typeSource']
             rows.append(dict(field, path=alias, area=area, hint=_suggest(field['kind'], edit),
                              uncertain=source.startswith('default.String') or source == 'unknown',
-                             picker=picker_hint(operation, alias, field), deep=alias.count('.') > 1))
+                             deep=alias.count('.') > 1))
         groups.append(dict(name=operation, direction=direction, fields=rows))
     env = Environment(loader=FileSystemLoader(HERE / 'helpers'), undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)

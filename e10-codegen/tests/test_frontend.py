@@ -76,7 +76,15 @@ class FrontendTest(unittest.TestCase):
             self.render()
         self.d['program'] = 'EXAMPLE.I02'
         model = self.render()['model']
-        self.assertIn('"program": "EXAMPLE.I02"', model)
+        self.assertIn('"documentCode": "' + self.d['code'] + '"', model)
+        self.assertIn('"fieldPath": "' + field['path'] + '"', model)
+        cap['filters'].append('scope_no')
+        other = next(x['name'] for x in self.d['fields'] if x['area'] == 'editHeader' and x != field)
+        field['picker']['fixedFilters'] = ['scope_no=$header.' + other]
+        self.assertIn('"headerBindings": ["' + other + '"]', self.render()['model'])
+        field['picker']['fixedFilters'] = ['scope_no=$header.unknown']
+        with self.assertRaisesRegex(ValueError, '无效表头绑定'):
+            self.render()
         self.assertNotIn('$factory', model)
         field['picker']['fixedFilters'] = ['om_site_id=1']
         with self.assertRaisesRegex(ValueError, '工厂'):

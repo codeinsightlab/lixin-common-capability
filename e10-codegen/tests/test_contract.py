@@ -87,12 +87,7 @@ class CatalogTest(unittest.TestCase):
         self.assertIn('@Op(value="void", permission="void"', text)
         self.assertIn('@Field(area="updateHeader", path="doc_no"', text)
         self.assertIn('@Field(area="updateLine", path="stock_in_detail.business_qty"', text)
-        self.assertEqual(3, text.count('先核实业务来源与唯一行键'))
-        field = c['operations']['create']['inputs']['employee_no']
-        self.assertEqual('employeeSelector', catalog.picker_hint('create','employee_no',field))
-        for change in (dict(description=''),dict(owner='Other'),dict(typeSource='default.String')):
-            self.assertIsNone(catalog.picker_hint('create','employee_no',dict(field,**change)))
-        self.assertIsNone(catalog.picker_hint('update','employee_no',field))
+        self.assertNotIn('Selector', text)
         self.assertNotRegex(text, r'(?m)^\s*@(Field|Op)\(')
 
     def test_stale_contract_bundle(self):
