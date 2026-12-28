@@ -19,6 +19,8 @@ public final class Schema {
         String identity();
         String site();
         String order();
+        /** ERP program number used to resolve document categories. */
+        String program() default "";
         String kind() default "";
         int pageSize() default 20;
         Op[] ops();

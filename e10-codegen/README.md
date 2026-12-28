@@ -165,3 +165,11 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 ### 统一单据弹窗
 
 前端宿主提供 List.vue 的 openDetail 和 Document.vue。每张单据只挂载一个 Document，通过 view、add、edit 切换。生成器按表头和明细分别归并 Java 注解中的同名字段，顺序、标签优先采用 Read，然后是 Create、Update。各操作保留自己的控件、必填项、选择器、权限和提交契约。仅查看可用的字段不进入写请求。business.js 的 configure 扩展接收对应模式的字段投影。
+
+### 单据类型选择器
+
+在 Java 定义设置 `@Document(program="PURCHASE_ARRIVAL.I01", ...)`，新增表头的 doc_type_no 使用
+`type="docTypeSelector", required=true, picker=@Picker(fixedFilters={"approve_status=Y","source_type_key=SUPPLY_CENTER","om_region_id=$header.omRegionId"}, fill="docTypeName=docTypeName")`。
+回填名称须在 header 声明，纯展示名称不随新增提交。工厂范围改用 `om_site_id=$factory`，交易类别按需指定 `transaction_type=3`。
+接口只接收 program、采购域及搜索分页条件。MES 从已部署的 Java 定义读取固定条件，通过 GP_MOULD 获取性质，逐项调用 DocGateway。
+更换 SDK 后同步更新索引和项目摘要，重新编译业务定义。使用查询和详情 BUSINESS_SCOPE 时，在手工 Business 中实现 scopeFilters 和 checkReadScope。

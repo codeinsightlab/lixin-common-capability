@@ -65,6 +65,23 @@ class FrontendTest(unittest.TestCase):
         self.d['fields'].remove(self.fields['header', 'approveStatus'])
         self.assertNotIn('header.approveStatus', self.render()['model'])
 
+    def test_doc_type_program_and_fixed_filters(self):
+        field = next(f for f in self.d['fields'] if f['area'] == 'editHeader' and f['type'] == 'warehouseSelector')
+        field.update(type='docTypeSelector')
+        cap = dict(self.d['capabilities']['warehouseSelector'], fields=['docTypeNo', 'docTypeName', 'docTypeFullName'],
+                   valueField='docTypeNo', displayField='docTypeName', rowKey='docTypeNo', filters=['om_site_id'])
+        self.d['capabilities']['docTypeSelector'] = cap
+        field['picker'].update(source='', fixedFilters=['om_site_id=$factory'], valueField='', rowKey='', fields=['@columns'], fill=[])
+        with self.assertRaisesRegex(ValueError, 'Document.program'):
+            self.render()
+        self.d['program'] = 'EXAMPLE.I02'
+        model = self.render()['model']
+        self.assertIn('"program": "EXAMPLE.I02"', model)
+        self.assertNotIn('$factory', model)
+        field['picker']['fixedFilters'] = ['om_site_id=1']
+        with self.assertRaisesRegex(ValueError, '工厂'):
+            self.render()
+
     def test_picker_contract(self):
         for key, value in [('rowKey', 'wrong'), ('valueField', 'absent'), ('fields', []),
                            ('pageSize', 0), ('fill', ['unitCode=missing']), ('displayField', 'warehouseNoX')]:

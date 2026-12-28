@@ -123,6 +123,9 @@ public class {{ name }}Service {
         {{ read.response }} data = records.get(0);
         if (!number.equals(data.get{{ read.identity }}()) || !plant.equals(data.get{{ read.scope }}()){% if d.kind %} || !"{{ d.kind }}".equals(data.get{{ read.category }}()){% endif %})
             throw new {{ error }}("ERP 详情身份或范围异常");
+{% if readScope %}
+        business.checkReadScope(data);
+{% endif %}
         return data;
     }
 

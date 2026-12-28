@@ -21,6 +21,10 @@ public class {{ name }}Business {
         return filters;
     }
 {% endif %}
+{% if readScope %}
+    public void checkReadScope({{ read.response }} data) {
+    }
+{% endif %}
 {% for op in writes %}
     public void {{ op.hook }}({{ op.request }} request) {
     }

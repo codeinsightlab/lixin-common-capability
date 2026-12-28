@@ -134,6 +134,7 @@ def model(d, c):
     for area in ('search','list','header','editHeader','updateHeader'):
         if any('.' in f['path'] for f in fields[area]):
             raise ValueError(f'{area}: 集合字段仅支持明细区域')
+    readScope = specs.get('read', {}).get('implementation') == 'BUSINESS_SCOPE' and 'read' in sdk
     businessScope = specs['query']['implementation']=='BUSINESS_SCOPE' and 'query' in sdk
     identity, site = d['identity'], d['site']
     match = re.fullmatch(re.escape(identity) + ' (asc|desc)', d['order'])
@@ -187,9 +188,11 @@ def model(d, c):
         if op.get('detail'):
             imports.add(op['detail']['child'])
     return dict(d=d, packages=d['packages'], name=d['code'], gateway=simple(c['gateway']),
-                sdkImports=sorted(imports), hooks=sorted(sdk[op['key']]['request'] for op in writes),
+                sdkImports=sorted(imports), hooks=sorted([sdk[op['key']]['request'] for op in writes] +
+                             ([sdk['read']['response']] if readScope else [])),
                 fields=fields, ops=list(ops.values()), writes=writes, edits=edits, edit=edit, direction=match[1],
                 missingOps=missing, hasResult=any(op['vo']=='Result' for op in ops.values()),
+                readScope=readScope,
                 businessScope=businessScope, query=ops['query'], read=ops['read'])
 
 

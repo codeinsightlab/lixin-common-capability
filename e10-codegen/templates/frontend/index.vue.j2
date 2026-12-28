@@ -193,6 +193,11 @@ export default {
       this.$refs.document.open({ header: newHeader(), lines: [] }, 'add')
     },
     save(draft) {
+{% for col in fields.editHeader if col.picker %}
+{% for target in col.picker.fill.values() if target not in fields.editHeader|map(attribute='props.field')|list %}
+      delete draft.header[{{ js(target) }}]
+{% endfor %}
+{% endfor %}
       return api.create(draft)
     },
     async saved(result, keepAdding) {

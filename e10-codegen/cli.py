@@ -67,7 +67,7 @@ def validate(d, c):
             continue
         require(not op['templateName'] and not op['detailField'], '打印配置仅适用于 print')
         require(key in catalog.SUPPORTED, f'不支持的标准操作 {key}')
-        require(op['source']=='SDK' and (op['implementation'] in ('','STANDARD') or (key=='query' and op['implementation']=='BUSINESS_SCOPE')) and not op['hook'],
+        require(op['source']=='SDK' and (op['implementation'] in ('','STANDARD') or (key in ('query','read') and op['implementation']=='BUSINESS_SCOPE')) and not op['hook'],
                 f'{key} 仅支持 SDK STANDARD，DB/CUSTOM/完整业务实现请使用独立业务代码')
         if key in missing:
             op.update(mode='MISSING', method='')
@@ -81,10 +81,13 @@ def validate(d, c):
             print('WARNING 写入操作需独立现场验收',key)
     identity, site = d['identity'], d['site']
     scoped = enabled['query']['implementation']=='BUSINESS_SCOPE'
+    read_scope = enabled.get('read', {}).get('implementation') == 'BUSINESS_SCOPE'
+    require(not read_scope or (scoped and 'read' in ops and 'query' in ops),
+            '详情业务范围需要同时提供 Query 业务范围和 Read 接口')
     if scoped:
         d['customScope'] = 'query' in ops and site not in ops['query']['outputs']
-        require(not d['kind'] and ('update' not in enabled or 'update' in missing),
-                'Business 范围不支持固定单别或修改')
+        require(not d['kind'] and ('update' not in enabled or 'update' in missing or (read_scope and site == 'om_site_id')),
+                'Business 范围不支持固定单别，修改需工厂字段和详情业务范围')
         require(site not in (identity, 'om_region_id') and re.fullmatch('[a-z][a-z0-9_]*', site),
                 '请指定详情中的工厂编码字段')
     require(re.fullmatch(r'[a-z][a-z0-9_]*',identity), '缺少明确单据身份')

@@ -7,6 +7,7 @@ import subprocess
 # the shape an adapter can expose, not a backend route or a unique identity.
 PICKERS = {
     'employeeSelector': ('employeeCode', 'employeeName', 'adminUnitCode', 'adminUnitName'),
+    'docTypeSelector': ('docTypeNo', 'docTypeName', 'docTypeFullName'),
     'warehouseSelector': ('warehouseCode', 'warehouseName'),
     'materialSelector': ('itemCode', 'itemName', 'specification', 'unitName'),
     'stockSelector': ('itemCode', 'itemName', 'warehouseName', 'lotCode', 'binCode', 'featureCode',
@@ -200,7 +201,22 @@ def validate(d):
         names[area].add(f['name'])
     for f in d['fields']:
         try:
-            check_field(f, names[f['area']], ops, d.get('capabilities', {}))
+            targets = names[f['area']]
+            if f['area'] == 'editHeader' and f['type'] == 'docTypeSelector':
+                if not re.fullmatch(r'[A-Za-z0-9_]+[.][A-Za-z0-9_]+', d.get('program', '')):
+                    raise ValueError('单据类型选择器需要 @Document.program')
+                fixed = pairs(f['picker']['fixedFilters'])
+                if 'program' in fixed or 'doc_category' in fixed:
+                    raise ValueError('程序编号和单据性质由 @Document.program 决定')
+                if 'om_region_id' in fixed and (fixed['om_region_id'] != '$header.omRegionId' or 'omRegionId' not in targets):
+                    raise ValueError('采购域需要绑定表头 omRegionId')
+                if 'om_site_id' in fixed and fixed['om_site_id'] != '$factory':
+                    raise ValueError('工厂需要绑定 $factory')
+                f['program'] = d['program']
+                targets = targets | (names['header'] & {'docTypeName'})
+            elif f['type'] == 'docTypeSelector':
+                raise ValueError('单据类型选择器仅支持新增表头')
+            check_field(f, targets, ops, d.get('capabilities', {}))
         except ValueError as exc:
             raise ValueError(f"{d['code']} {d['object']} {f['area']}/{f['path']} V2 {f['type']}: {exc}") from exc
     if 'query' not in missing and 'read' in ops and not any(f['type'] == 'documentNo' for f in d['fields']):
@@ -242,7 +258,11 @@ def selector(f):
             config[key] = options(p[key]) if key.endswith('Options') else p[key]
     if p['hiddenFilters']:
         config['hiddenFilters'] = p['hiddenFilters']
-    if p['fixedFilters']:
+    if f['type'] == 'docTypeSelector':
+        config['fixedFilters'] = {'program': f['program']}
+        if 'om_region_id' in pairs(p['fixedFilters']):
+            config['fixedFilters']['omRegionId'] = 'header'
+    elif p['fixedFilters']:
         config['fixedFilters'] = pairs(p['fixedFilters'])
     fill = pairs(p['fill'])
     return dict(props=config, source=capability_key(f), fill=fill)
