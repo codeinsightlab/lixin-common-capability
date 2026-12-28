@@ -27,11 +27,12 @@ public abstract class E10ObservedRecord {
     protected final <T> List<T> records(String field, Function<JsonNode, T> mapper) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isArray()) throw wrongType();
+        if (!value.isArray()) throw new FieldTypeError(field, "ARRAY", value);
         List<T> values = new ArrayList<>();
         for (JsonNode item : value) {
+            if (!item.isObject()) throw new FieldTypeError(field, "OBJECT", item);
             T record = mapper.apply(item);
-            if (record == null) throw wrongType();
+            if (record == null) throw new IllegalArgumentException("record mapper returned null");
             values.add(record);
         }
         return Collections.unmodifiableList(values);
@@ -42,40 +43,44 @@ public abstract class E10ObservedRecord {
     protected final String text(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isTextual()) throw wrongType();
+        if (!value.isTextual()) throw new FieldTypeError(field, "STRING", value);
         return value.textValue();
     }
     /** 已验证返回数字或文本的交换字段，保留 String 接口和原始 JSON 类型。 */
     protected final String numberText(String field) {
         JsonNode node = source.get(field);
-        return node != null && node.isNumber() ? node.asText() : text(field);
+        if (node == null || node.isNull()) return null;
+        if (!node.isNumber() && !node.isTextual()) throw new FieldTypeError(field, "NUMBER 或 STRING", node);
+        return node.asText();
     }
 
     /** 已验证返回布尔或文本的交换字段，不将数字解释为布尔。 */
     protected final String booleanText(String field) {
         JsonNode node = source.get(field);
-        return node != null && node.isBoolean() ? node.asText() : text(field);
+        if (node == null || node.isNull()) return null;
+        if (!node.isBoolean() && !node.isTextual()) throw new FieldTypeError(field, "BOOLEAN 或 STRING", node);
+        return node.asText();
     }
 
     /** 已观察布尔值，不将字符串布尔自动转换。 */
     protected final Boolean bool(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isBoolean()) throw wrongType();
+        if (!value.isBoolean()) throw new FieldTypeError(field, "BOOLEAN", value);
         return value.booleanValue();
     }
     /** 已观察整数，不推定上下界。 */
     protected final BigInteger integer(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isIntegralNumber()) throw wrongType();
+        if (!value.isIntegralNumber()) throw new FieldTypeError(field, "INTEGER", value);
         return value.bigIntegerValue();
     }
     /** 已观察JSON数值，使用BigDecimal保留精度；不接受数字字符串。 */
     protected final BigDecimal decimal(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isNumber()) throw wrongType();
+        if (!value.isNumber()) throw new FieldTypeError(field, "NUMBER", value);
         return value.decimalValue();
     }
     /** 交换结果允许数字及其十进制字符串。source 和 JSON 回写始终保留原类型。 */
@@ -85,7 +90,7 @@ public abstract class E10ObservedRecord {
         try {
             return new BigDecimal(node.textValue());
         } catch (NumberFormatException invalid) {
-            throw wrongType();
+            throw new FieldTypeError(field, "十进制数字文本", node);
         }
     }
 
@@ -96,7 +101,7 @@ public abstract class E10ObservedRecord {
         try {
             return new BigInteger(node.textValue());
         } catch (NumberFormatException invalid) {
-            throw wrongType();
+            throw new FieldTypeError(field, "整数文本", node);
         }
     }
 
@@ -106,9 +111,14 @@ public abstract class E10ObservedRecord {
         if (node == null || !node.isTextual()) return bool(field);
         if ("true".equalsIgnoreCase(node.textValue())) return Boolean.TRUE;
         if ("false".equalsIgnoreCase(node.textValue())) return Boolean.FALSE;
-        throw wrongType();
+        throw new FieldTypeError(field, "true/false 文本", node);
     }
 
-    /** 固定本地诊断，不包含字段值、单号或身份。 */
-    private static IllegalArgumentException wrongType() { return new IllegalArgumentException("observed row field has unexpected JSON type"); }
+    /** 仅提供映射字段和类型，绝不拼接原始字段值。 */
+    public static final class FieldTypeError extends IllegalArgumentException {
+        private static final long serialVersionUID = 1L;
+        private FieldTypeError(String field, String expected, JsonNode actual) {
+            super("ERP 返回字段 " + field + " 类型不匹配，期望 " + expected + "，实际 " + actual.getNodeType());
+        }
+    }
 }

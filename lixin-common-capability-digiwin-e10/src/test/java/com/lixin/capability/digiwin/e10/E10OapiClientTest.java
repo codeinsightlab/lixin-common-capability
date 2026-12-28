@@ -290,6 +290,8 @@ class E10OapiClientTest {
         };
         E10Exception e = failed(keep(builder("fixture")), HTTP_STATUS);
         assertEquals(status, e.getHttpStatus()); assertEquals("fixture raw failure", e.getRawResponse());
+        assertTrue(e.getErrorMessage().contains("HTTP " + status));
+        assertFalse(e.getErrorMessage().contains("fixture raw failure"));
         assertEquals(RESPONSE_RECEIVED, e.getOutcome()); take();
         assertNull(requests.poll(150, TimeUnit.MILLISECONDS));
     }
@@ -306,6 +308,7 @@ class E10OapiClientTest {
         reply = e -> { release.await(3, TimeUnit.SECONDS); send(e, 200, OK); };
         try {
             E10Exception e = failed(keep(builder("fixture").responseTimeoutMillis(120)), TIMEOUT);
+            assertTrue(e.getErrorMessage().contains("超时"));
             assertEquals(UNKNOWN, e.getOutcome()); assertNotNull(e.getCause());
             take(); assertNull(requests.poll(150, TimeUnit.MILLISECONDS));
         } finally { release.countDown(); }
@@ -323,12 +326,34 @@ class E10OapiClientTest {
         } finally { release.countDown(); }
     }
 
+    @Test void errorMessageShowsBusinessTextWithoutRawDataOrSuccessfulDescription() throws Exception {
+        String raw = "{\"std_data\":{\"execution\":{\"code\":\"0\",\"description\":\"执行成功\",\"token_id\":\"SECRET\"},"
+                + "\"parameter\":{\"result\":{\"error\":[{\"message\":\"CE1805: 存货日期未开放\",\"stack\":\"SECRET\"},"
+                + "{\"message\":\"token_id=SECRET\"},{\"message\":\"库存不足\",\"data\":{\"id\":\"SECRET\"}}]}}}}";
+        reply = exchange -> send(exchange, 200, raw);
+        E10Exception failure = failed(keep(builder("fixture")), RESULT_ERROR);
+        assertEquals("CE1805: 存货日期未开放\n库存不足", failure.getErrorMessage());
+        assertEquals(raw, failure.getRawResponse());
+        assertFalse(failure.getMessage().contains("CE1805"));
+        assertTrue(failure.getMessage().contains(failure.getCorrelationId()));
+    }
+
+    @Test void executionDescriptionUsedOnlyWhenSafe() throws Exception {
+        for (String description : new String[]{"单据不存在", "password: SECRET", "System.DataException: SECRET"}) {
+            reply = exchange -> send(exchange, 200, "{\"std_data\":{\"execution\":{\"code\":\"-1\",\"description\":\"" + description + "\"}}}");
+            E10Exception failure = failed(keep(builder("fixture")), EXECUTION);
+            assertEquals(description.contains("SECRET") ? "ERP 执行失败" : description, failure.getErrorMessage());
+        }
+    }
+
     @Test void connectionRefusalIsDistinctAndDefinitelyNotSent() throws Exception {
         int port;
         try (ServerSocket socket = new ServerSocket(0, 1, java.net.InetAddress.getByName("127.0.0.1"))) {
             port = socket.getLocalPort();
         }
         E10Exception e = failed(keep(builder("fixture").endpoint("http://127.0.0.1:" + port + "/External")), CONNECTION);
+        assertTrue(e.getErrorMessage().contains("Connection refused"));
+        assertFalse(e.getErrorMessage().contains("127.0.0.1"));
         assertEquals(NOT_SENT, e.getOutcome()); assertNotNull(e.getCause());
     }
 
@@ -564,6 +589,8 @@ class E10OapiClientTest {
             E10Exception failure = failed(client, E10Exception.Reason.valueOf(reason));
             response = failure.getResponse(); assertNotNull(response);
             assertEquals(raw, failure.getRawResponse()); assertEquals(200, failure.getHttpStatus());
+            if (errors) assertTrue(failure.getErrorMessage().contains("fixture-error"));
+            if (successes && errors) assertTrue(failure.getErrorMessage().contains("部分成功"));
         }
         assertEquals(expectedExecution, response.getExecutionStatus());
         assertEquals(expectedItems, response.getItemStatus());

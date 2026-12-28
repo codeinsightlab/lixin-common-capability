@@ -32,6 +32,9 @@ public final class E10Exception extends RuntimeException {
     public static E10Exception invalidRequest() {
         return new E10Exception(Reason.INVALID_REQUEST, Outcome.NOT_SENT, null, null, null, null, null);
     }
+    /** 用于界面纯文本展示。状态判断仍使用 reason 和 outcome，日志使用 getMessage()。 */
+    public String getErrorMessage() { return E10ErrorMessages.display(this); }
+
     public Reason getReason() { return reason; }
     public Outcome getOutcome() { return outcome; }
     public Integer getHttpStatus() { return httpStatus; }

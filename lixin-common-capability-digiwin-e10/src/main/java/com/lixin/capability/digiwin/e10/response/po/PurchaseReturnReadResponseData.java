@@ -8,7 +8,7 @@ import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.util.List;
 
 /** OAPI_PO_PURCHASE_RETURN Read_0001 response path=根；原始对象/未知字段始终保留，不推定必填。 */
-// 件数允许 JSON 数字和文本，保留 String getter 和原始节点。
+// 件数、原币和本币未税金额及税额、单据顺序允许 JSON 数字和文本，保留 String getter 和原始节点。
 @E10ManualMapping("79381bbbf622f9b266b71fe417b937a7324c18db0974ae81ab7ec55ad65a88dc")
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.NONE, getterVisibility = JsonAutoDetect.Visibility.NONE,
         isGetterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -186,10 +186,10 @@ public final class PurchaseReturnReadResponseData extends E10ObservedRecord {
         returnMode = text("return_mode");
         returnReason = text("return_reason");
         numberOfPieces = numberText("number_of_pieces");
-        transCurrNotTaxAmount = text("trans_curr_not_tax_amount");
-        localCurrNotTaxAmount = text("local_curr_not_tax_amount");
-        transCurrTax = text("trans_curr_tax");
-        localCurrTax = text("local_curr_tax");
+        transCurrNotTaxAmount = numberText("trans_curr_not_tax_amount");
+        localCurrNotTaxAmount = numberText("local_curr_not_tax_amount");
+        transCurrTax = numberText("trans_curr_tax");
+        localCurrTax = numberText("local_curr_tax");
         remark = text("remark");
         supplierName = text("supplier_name");
         deductibleValueAddedTaxFlag = exchangeBool("deductible_value_added_tax_flag");
@@ -201,7 +201,7 @@ public final class PurchaseReturnReadResponseData extends E10ObservedRecord {
         wholeTeamwork = exchangeBool("whole_teamwork");
         generateDocNo = text("generate_doc_no");
         throwStatus = exchangeBool("throw_status");
-        docOrder = text("doc_order");
+        docOrder = numberText("doc_order");
         omRegionId = text("om_region_id");
         supplyCenterName = text("supply_center_name");
         supplierNo = text("supplier_no");

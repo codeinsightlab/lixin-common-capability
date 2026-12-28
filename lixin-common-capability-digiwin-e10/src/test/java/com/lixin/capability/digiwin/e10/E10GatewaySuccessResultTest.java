@@ -12,6 +12,7 @@ import com.lixin.capability.digiwin.e10.response.E10OperationBusinessResponse;
 import com.lixin.capability.digiwin.e10.gateway.OapiImGateway;
 import com.lixin.capability.digiwin.e10.gateway.OapiPoGateway;
 import com.lixin.capability.digiwin.e10.response.po.PurchaseReturnQueryRow;
+import com.lixin.capability.digiwin.e10.response.po.PurchaseReturnReadResponseDataPurchaseReturnD;
 import com.lixin.capability.digiwin.e10.request.po.PurchaseArrivalReadRequest;
 import com.lixin.capability.digiwin.e10.request.po.PurchaseReturnReadRequest;
 import com.lixin.capability.digiwin.e10.response.po.PurchaseReturnReadResponseData;
@@ -237,6 +238,70 @@ class E10GatewaySuccessResultTest {
         }
     }
 
+    @Test void returnReadAcceptsNumericOrTextUntaxedAmountAfterPieces() throws Exception {
+        PurchaseReturnReadRequest key = new PurchaseReturnReadRequest();
+        key.setDocNo("fixture");
+        String prefix = "{\"number_of_pieces\":3,\"trans_curr_not_tax_amount\":";
+        for (String value : new String[]{"0", "-12.75", "\"001.20\"", "null"}) {
+            local(200, bytes(readEnvelope(prefix + value + "}")), 4096, client -> {
+                PurchaseReturnReadResponseData row = new OapiPoGateway(client).purchaseReturn()
+                        .read(key).getRecords().get(0);
+                assertEquals("3", row.getNumberOfPieces());
+                assertEquals("null".equals(value) ? null : value.replace("\"", ""), row.getTransCurrNotTaxAmount());
+                assertEquals("0".equals(value) || "-12.75".equals(value),
+                        row.getSource().get("trans_curr_not_tax_amount").isNumber());
+            });
+        }
+        for (String invalid : new String[]{"true", "{}", "[]"}) {
+            local(200, bytes(readEnvelope(prefix + invalid + "}")), 4096, client -> {
+                E10Exception error = assertThrows(E10Exception.class,
+                        () -> new OapiPoGateway(client).purchaseReturn().read(key));
+                assertTrue(error.getErrorMessage().contains("trans_curr_not_tax_amount"));
+                assertTrue(error.getErrorMessage().contains("NUMBER 或 STRING"));
+                assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+            });
+        }
+    }
+
+    @Test void returnReadMapsNumericHeaderAndMixedDetailWithoutChangingSource() throws Exception {
+        PurchaseReturnReadRequest key = new PurchaseReturnReadRequest();
+        key.setDocNo("fixture");
+        String data = "{\"local_curr_not_tax_amount\":-42.5,\"trans_curr_tax\":0,\"local_curr_tax\":3.5,"
+                + "\"doc_order\":2,\"purchase_return_detail\":[{\"number_of_pieces\":3,\"minus_stock_in_qty\":false,"
+                + "\"stock_out_business_qty\":1.5,\"settlement_local_curr_not_tax_amount\":10,\"settlement_local_curr_tax\":1,"
+                + "\"settlement_trans_curr_not_tax_amount\":20,\"settlement_trans_curr_tax\":2},"
+                + "{\"minus_stock_in_qty\":\"Y\",\"number_of_pieces\":\"003\",\"stock_out_business_qty\":null}]}";
+        local(200, bytes(readEnvelope(data)), 4096, client -> {
+            PurchaseReturnReadResponseData row = new OapiPoGateway(client).purchaseReturn().read(key).getRecords().get(0);
+            assertEquals("-42.5", row.getLocalCurrNotTaxAmount());
+            assertEquals("0", row.getTransCurrTax());
+            assertEquals("3.5", row.getLocalCurrTax());
+            assertEquals("2", row.getDocOrder());
+            PurchaseReturnReadResponseDataPurchaseReturnD line = row.getPurchaseReturnDetail().get(0);
+            assertEquals("3", line.getNumberOfPieces());
+            assertEquals("false", line.getMinusStockInQty());
+            assertEquals("1.5", line.getStockOutBusinessQty());
+            assertEquals("10", line.getSettlementLocalCurrNotTaxAmount());
+            assertEquals("1", line.getSettlementLocalCurrTax());
+            assertEquals("20", line.getSettlementTransCurrNotTaxAmount());
+            assertEquals("2", line.getSettlementTransCurrTax());
+            assertTrue(line.getSource().get("minus_stock_in_qty").isBoolean());
+            assertTrue(row.getSource().get("local_curr_not_tax_amount").isNumber());
+            PurchaseReturnReadResponseDataPurchaseReturnD second = row.getPurchaseReturnDetail().get(1);
+            assertEquals("Y", second.getMinusStockInQty());
+            assertEquals("003", second.getNumberOfPieces());
+            assertNull(second.getStockOutBusinessQty());
+        });
+    }
+
+    @Test void returnReadRejectsWrongScalarKinds() {
+        ObjectMapper mapper = new ObjectMapper();
+        assertThrows(IllegalArgumentException.class, () -> PurchaseReturnReadResponseData.from(
+                mapper.readTree("{\"local_curr_not_tax_amount\":true}")));
+        assertThrows(IllegalArgumentException.class, () -> PurchaseReturnReadResponseDataPurchaseReturnD.from(
+                mapper.readTree("{\"minus_stock_in_qty\":1}")));
+    }
+
     @Test void arrivalBatchReadAllowsNumericDeviationQuantityWithoutChangingText() throws Exception {
         String field = "accept_deviation_inventory_unit_qty";
         String data = "{\"arrival_data_detail\":[{\"" + field + "\":2.5},{\"" + field + "\":0},"
@@ -260,6 +325,8 @@ class E10GatewaySuccessResultTest {
                 key.setDocNo("fixture");
                 E10Exception error = assertThrows(E10Exception.class,
                         () -> new OapiPoGateway(client).purchaseArrival().read(key));
+                assertTrue(error.getErrorMessage().contains("accept_deviation_inventory_unit_qty"));
+                assertTrue(error.getErrorMessage().contains("NUMBER 或 STRING"));
                 assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
             });
         }

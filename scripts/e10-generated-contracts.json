@@ -295161,8 +295161,8 @@
                       "alias": "trans_curr_not_tax_amount",
                       "name": "transCurrNotTaxAmount",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "原币未税金额",
                       "property": "AMOUNT_UNINCLUDE_TAX_OC"
                     },
@@ -295170,8 +295170,8 @@
                       "alias": "local_curr_not_tax_amount",
                       "name": "localCurrNotTaxAmount",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "本币未税金额",
                       "property": "AMOUNT_UNINCLUDE_TAX_BC"
                     },
@@ -295179,8 +295179,8 @@
                       "alias": "trans_curr_tax",
                       "name": "transCurrTax",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "原币税额",
                       "property": "TAX_OC"
                     },
@@ -295188,8 +295188,8 @@
                       "alias": "local_curr_tax",
                       "name": "localCurrTax",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "本币税额",
                       "property": "TAX_BC"
                     },
@@ -295296,8 +295296,8 @@
                       "alias": "doc_order",
                       "name": "docOrder",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "单据顺序",
                       "property": "DOC_Sequence"
                     },
@@ -295819,8 +295819,8 @@
                       "alias": "number_of_pieces",
                       "name": "numberOfPieces",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "件数",
                       "property": "PIECES"
                     },
@@ -295954,8 +295954,8 @@
                       "alias": "minus_stock_in_qty",
                       "name": "minusStockInQty",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "booleanText",
+                      "typeSource": "ManualMapping",
                       "description": "扣已入库量",
                       "property": "DEDUCT_RECEIPTED_QTY"
                     },
@@ -295972,8 +295972,8 @@
                       "alias": "stock_out_business_qty",
                       "name": "stockOutBusinessQty",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "已出库业务数量",
                       "property": "ISSUED_BUSINESS_QTY"
                     },
@@ -295990,8 +295990,8 @@
                       "alias": "settlement_local_curr_not_tax_amount",
                       "name": "settlementLocalCurrNotTaxAmount",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "已结算本币未税金额",
                       "property": "SETTLEMENT_AMT_UN_TAX_BC"
                     },
@@ -296008,8 +296008,8 @@
                       "alias": "settlement_local_curr_tax",
                       "name": "settlementLocalCurrTax",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "已结算本币税额",
                       "property": "SETTLEMENT_TAX_BC"
                     },
@@ -296026,8 +296026,8 @@
                       "alias": "settlement_trans_curr_not_tax_amount",
                       "name": "settlementTransCurrNotTaxAmount",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "已结算原币未税金额",
                       "property": "SETTLEMENT_AMT_UN_TAX_OC"
                     },
@@ -296035,8 +296035,8 @@
                       "alias": "settlement_trans_curr_tax",
                       "name": "settlementTransCurrTax",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "已结算原币税额",
                       "property": "SETTLEMENT_TAX_OC"
                     },
@@ -296472,7 +296472,8 @@
                       "description": "源订序号",
                       "property": "SOURCE_ORDER_SALES_ORDER_DOC_SALES_ORDER_DOC_D_SequenceNumber"
                     }
-                  ]
+                  ],
+                  "manualMapping": true
                 }
               ]
             },
