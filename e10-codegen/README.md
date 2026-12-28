@@ -79,7 +79,7 @@ find "$out/generated" -type f
 - Document 填标题、页面、权限、字符串唯一身份、当前支持的 om_site_id 工厂与按身份 asc 或 desc 稳定排序。只在确认单别时填 kind。query 和 read 都要能返回该身份、工厂及配置的固定单别。
 - Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
 - Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
-- 列表逐行核验工厂和单据身份。身份缺失或为空白时整页报错。按 Document.identity 发出 eq 查询时，返回身份必须与查询值完全一致。like 和其他字段的 eq 不触发身份相等校验。
+- 列表通过 Query 参数限定工厂、单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
 - 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 @Op 上登记真实身份，例如确认仅需单号时使用 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
 - 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
 
@@ -154,8 +154,8 @@ python3 -B tests/integration/ui/adapters.py
 python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" --tsc "$TSC" --screens "$OUT/screens"
 ```
 
-当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，需在新增表头和 requiredInputs 显式声明必填 doc_type_no 才能输入单别。工厂仍由服务端赋值。Business 必须实现 scopeFilters 和 checkRows，缺省阻断。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
+当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，需在新增表头和 requiredInputs 显式声明必填 doc_type_no 才能输入单别。工厂仍由服务端赋值。Business.scopeFilters 默认按声明的工厂字段过滤。Query 无此字段时须提供实际的工厂条件映射，避免生成无范围的查询。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
 
 ### 标准操作缺失
 
-定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少查询或详情时阻断依赖原单核验的操作。打印复用详情。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。
+定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少详情时阻断依赖原单核验的操作。打印复用详情。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。

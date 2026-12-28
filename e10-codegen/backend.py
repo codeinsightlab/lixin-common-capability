@@ -63,7 +63,6 @@ def write_model(doc, op, info, fields):
     if op != 'create' and identity not in required:
         raise ValueError(f'{op}: writeContracts 需包含单据身份 {identity}')
     detail = None
-    header_checks, line_checks = [], []
     dual_update = op == 'update' and any(spec['value']=='create' for spec in doc['ops'])
     if op in EDIT:
         prefix = 'update' if dual_update else 'edit'
@@ -93,8 +92,6 @@ def write_model(doc, op, info, fields):
                 raise ValueError(f'{op}: {path} 请求类型或名称不一致')
             if path == site or (category and path == 'doc_type_no') or (op == 'create' and path == identity):
                 raise ValueError(f'{op}: {path} 不可由用户提供')
-            if path in required or f['required']:
-                (line_checks if f['area'].endswith('Line') else header_checks).append(f)
     else:
         header, lines = [], []
         bound = {identity}
@@ -104,7 +101,7 @@ def write_model(doc, op, info, fields):
     return dict(scope=scope, category=category, identity=identity_setter,
                 resultIdentity=string_accessor(info['outputs'], identity),
                 dtoPrefix='Update' if dual_update else '',
-                header=header, lines=lines, detail=detail, headerChecks=header_checks, lineChecks=line_checks,
+                header=header, lines=lines, detail=detail,
                 hook='before'+upper(op))
 
 
@@ -172,7 +169,7 @@ def model(d, c):
                 sdkImports=sorted(imports), hooks=sorted(sdk[op['key']]['request'] for op in writes),
                 fields=fields, ops=list(ops.values()), writes=writes, edits=edits, edit=edit, direction=match[1],
                 missingOps=missing, hasResult=any(op['vo']=='Result' for op in ops.values()),
-                businessScope=businessScope, queryClass=sdk.get('query',{}).get('response'), query=ops['query'], read=ops['read'])
+                businessScope=businessScope, query=ops['query'], read=ops['read'])
 
 
 def render(d, c, env):

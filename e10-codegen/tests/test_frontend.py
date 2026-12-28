@@ -133,7 +133,7 @@ class FrontendTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'saveLabel'):
             self.render()
 
-    def test_option_adapters_and_selector_guards(self):
+    def test_option_adapters_and_selector_passthrough(self):
         self.fields['search', 'approveStatus'].update(type='select',dictType='sys_yes_no')
         self.fields['editLine', 'businessUnitNo'].update(type='select',optionSource='unit')
         self.fields['editHeader', 'employeeNo']['placeholder']='选择员工'

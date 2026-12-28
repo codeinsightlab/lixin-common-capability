@@ -199,22 +199,6 @@ export default {
       return this.$refs.list.search()
     },
 {% endif %}
-{% if selectors %}
-    async loadSelector(source, query, fields) {
-      const page = await this.selectorLoaders[source](query)
-      if (!page || !Array.isArray(page.rows) || !Number.isSafeInteger(page.total) || page.total < 0) {
-        throw new Error(source + ' 需要返回 rows 和 total')
-      }
-      for (const row of page.rows) {
-        for (const key of fields) {
-          if (!row || !Object.prototype.hasOwnProperty.call(row, key) || row[key] === undefined) {
-            throw new Error(source + ' 返回行缺少 ' + key)
-          }
-        }
-      }
-      return page
-    },
-{% endif %}
 {% for e in editors.values() if e.multi %}
 {% set multi = e.multi %}
     pickLines{{ e.suffix }}(append) {
@@ -247,10 +231,7 @@ export default {
 {% set n = loop.index0 %}
 {% set value = group.client.valueField %}
 {% set label = group.client.displayField %}
-      const options{{ n }} = responses[{{ n }}].data.map(row => {
-        if (row.{{ value }} == null || row.{{ label }} == null) throw new Error('选项缺少 {{ value }} 或 {{ label }}')
-        return { value: row.{{ value }}, label: row.{{ label }} }
-      })
+      const options{{ n }} = responses[{{ n }}].data.map(row => ({ value: row.{{ value }}, label: row.{{ label }} }))
 {% for path, field in group.targets %}
       this.{{ path }}.find(f => f.field === {{ js(field) }}).options = options{{ n }}
 {% endfor %}

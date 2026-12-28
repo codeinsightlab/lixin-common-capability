@@ -116,7 +116,7 @@ class StandardTest(unittest.TestCase):
                 if key=='create':
                     self.assertIn('return api.create({})',page['index'])
                     self.assertNotIn('newHeader',page['index'])
-                if key in ('query','read'):
+                if key=='read':
                     self.assertIn('无法核验原单',code['Service'])
 
     def test_missing_operation_is_not_an_escape_for_typos(self):
@@ -137,7 +137,7 @@ class StandardTest(unittest.TestCase):
         self.assertEqual(['docNo'],[f['name'] for f in update['header']])
         self.assertEqual(['businessQty'],[f['name'] for f in update['lines']])
         self.assertIn('itemNo',[f['name'] for f in create['lines']])
-        self.assertEqual(['businessQty'],[f['name'] for f in update['lineChecks']])
+        self.assertNotIn('lineChecks', update)
         identity['readonly']=False
         with self.assertRaisesRegex(ValueError,'服务端字段'): self.check()
         identity['readonly']=True
@@ -217,9 +217,10 @@ class StandardTest(unittest.TestCase):
         env=jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT/'templates'),undefined=jinja2.StrictUndefined)
         code=backend.render(self.d,self.sdk,env)
         self.assertIn('business.scopeFilters()',code['Service'])
-        self.assertIn('business.checkRows(response.getRows())',code['Service'])
+        self.assertNotIn('checkRows',code['Service']+code['Business'])
         self.assertIn('!plant.equals(data.getOmSiteId())',code['Service'])
-        self.assertIn('throw new IllegalStateException',code['Business'])
+        self.assertNotIn('throw',code['Business'])
+        self.assertIn('erpPlantCode()',code['Business'])
         for site in ('om_region_id','doc_no','missing'):
             self.d['site']=site
             with self.assertRaises(ValueError):
@@ -278,14 +279,17 @@ class StandardTest(unittest.TestCase):
         env=jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT/'templates'),undefined=jinja2.StrictUndefined)
         self.check()
         fuzzy=backend.render(self.d,self.sdk,env)['Service']
-        self.assertIn('String identity = row.getDocNo()',fuzzy)
+        self.assertNotIn('visible(',fuzzy)
+        self.assertNotIn('query(check)',fuzzy)
+        self.assertNotIn('String identity = row.getDocNo()',fuzzy)
+        self.assertIn('condition(filters, "doc_no", "like"',fuzzy)
         self.assertNotIn('expectedIdentity',fuzzy)
         field=next(f for f in self.d['fields'] if f['area']=='search' and f['path']==self.d['identity'])
         field['operator']='eq'
         self.check()
         exact=backend.render(self.d,self.sdk,env)['Service']
-        self.assertIn('String expectedIdentity = input.docNo;',exact)
-        self.assertIn('!expectedIdentity.equals(identity)',exact)
+        self.assertIn('condition(filters, "doc_no", "=", input.docNo.toString())',exact)
+        self.assertNotIn('expectedIdentity',exact)
 
     def test_missing_template_and_parameter(self):
         self.check()

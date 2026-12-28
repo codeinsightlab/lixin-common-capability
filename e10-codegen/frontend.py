@@ -245,8 +245,7 @@ def selector(f):
     if p['fixedFilters']:
         config['fixedFilters'] = pairs(p['fixedFilters'])
     fill = pairs(p['fill'])
-    return dict(props=config, source=capability_key(f), fill=fill,
-                keys=list(dict.fromkeys([p['rowKey'], p['valueField'], *fill])))
+    return dict(props=config, source=capability_key(f), fill=fill)
 
 
 def field(f):

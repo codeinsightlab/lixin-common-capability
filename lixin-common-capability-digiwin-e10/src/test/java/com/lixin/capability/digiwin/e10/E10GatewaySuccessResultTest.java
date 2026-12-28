@@ -13,6 +13,8 @@ import com.lixin.capability.digiwin.e10.gateway.OapiImGateway;
 import com.lixin.capability.digiwin.e10.gateway.OapiPoGateway;
 import com.lixin.capability.digiwin.e10.response.po.PurchaseReturnQueryRow;
 import com.lixin.capability.digiwin.e10.request.po.PurchaseArrivalReadRequest;
+import com.lixin.capability.digiwin.e10.request.po.PurchaseReturnReadRequest;
+import com.lixin.capability.digiwin.e10.response.po.PurchaseReturnReadResponseData;
 import com.lixin.capability.digiwin.e10.response.po.PurchaseArrivalReadResponseDataPurchaseArrivalD;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
@@ -212,6 +214,25 @@ class E10GatewaySuccessResultTest {
                 E10Exception error = assertThrows(E10Exception.class, () -> new OapiPoGateway(client)
                         .purchaseReturn().query(E10QueryRequest.builder().build()));
                 assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+            });
+        }
+    }
+
+    @Test void returnReadAcceptsNumericAndTextPieceCountsOnly() throws Exception {
+        PurchaseReturnReadRequest key = new PurchaseReturnReadRequest();
+        key.setDocNo("fixture");
+        for (String value : new String[]{"0", "2.5", "\"001\"", "null", "true", "{}", "[]"}) {
+            String data = "{\"number_of_pieces\":" + value + "}";
+            local(200, bytes(readEnvelope(data)), 4096, client -> {
+                OapiPoGateway gateway = new OapiPoGateway(client);
+                if ("true".equals(value) || "{}".equals(value) || "[]".equals(value)) {
+                    E10Exception error = assertThrows(E10Exception.class, () -> gateway.purchaseReturn().read(key));
+                    assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+                    return;
+                }
+                PurchaseReturnReadResponseData row = gateway.purchaseReturn().read(key).getRecords().get(0);
+                assertEquals("null".equals(value) ? null : value.replace("\"", ""), row.getNumberOfPieces());
+                assertEquals("0".equals(value) || "2.5".equals(value), row.getSource().get("number_of_pieces").isNumber());
             });
         }
     }

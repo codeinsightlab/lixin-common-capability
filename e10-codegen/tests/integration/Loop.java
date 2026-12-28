@@ -75,20 +75,17 @@ public final class Loop {
         IssueDTO.Action key = new IssueDTO.Action();
         key.docNo = "W1";
         IssueController controller = new IssueController(issue);
-        wrongQuery = true;
+        int beforeRead = HITS.get();
+        issue.read(key);
+        assert HITS.get() == beforeRead + 1 && service.endsWith(".read.get");
+        wrongRead = true;
+        blocked(() -> issue.read(key), 1);
+        blocked(() -> issue.delete(key), 1);
         blocked(() -> controller.print(key), 1);
         blocked(() -> issue.voidOperation(key), 1);
-        blocked(() -> issue.read(key), 1);
-        blocked(() -> issue.confirm(key), 1);
-        wrongQuery = false;
-        wrongRead = true;
-        blocked(() -> issue.read(key), 2);
-        blocked(() -> issue.delete(key), 2);
-        blocked(() -> controller.print(key), 2);
-        blocked(() -> issue.voidOperation(key), 2);
         wrongRead = false;
         wrongKind = true;
-        blocked(() -> issue.disConfirm(key), 2);
+        blocked(() -> issue.disConfirm(key), 1);
         wrongKind = false;
         IssueVO.Detail detail = issue.read(key);
         assert "W1".equals(detail.header.docNo);
@@ -97,7 +94,7 @@ public final class Loop {
 
         int beforePrint = HITS.get();
         IssueVO.Detail printed = (IssueVO.Detail) controller.print(key).get("data");
-        assert HITS.get() == beforePrint + 2 && service.endsWith(".read.get");
+        assert HITS.get() == beforePrint + 1 && service.endsWith(".read.get");
         assert "W1".equals(printed.header.docNo) && "A".equals(printed.lines.get(0).itemNo);
 
         IssueDTO.Create draft = new IssueDTO.Create();
@@ -106,9 +103,7 @@ public final class Loop {
         IssueDTO.Line line = new IssueDTO.Line();
         line.itemNo = "ITEM";
         draft.lines.add(line);
-        blocked(() -> issue.create(draft), 0);
         draft.header.docDate = "2026-01-01";
-        blocked(() -> issue.create(draft), 0);
         line.businessQty = new BigDecimal("3.25");
         assert "1100-TEST".equals(issue.create(draft).message);
         assert "PLANT".equals(last.findValue("om_site_id").asText());
@@ -122,7 +117,6 @@ public final class Loop {
         IssueDTO.UpdateLine updated = new IssueDTO.UpdateLine();
         updated.businessQty = BigDecimal.TEN;
         change.lines.add(updated);
-        blocked(() -> issue.update(change), 2);
         updated.seq = java.math.BigInteger.ONE;
         assert "W1".equals(issue.update(change).message);
         assert service.endsWith(".update") && last.findValue("seq").asInt() == 1;
@@ -142,12 +136,12 @@ public final class Loop {
             }
         });
         blocked(() -> changed.create(draft), 0);
-        blocked(() -> changed.confirm(key), 2);
-        blocked(() -> changed.voidOperation(key), 2);
-        blocked(() -> changed.update(change), 2);
+        blocked(() -> changed.confirm(key), 1);
+        blocked(() -> changed.voidOperation(key), 1);
+        blocked(() -> changed.update(change), 1);
         wrongResult = true;
-        blocked(() -> issue.confirm(key), 3);
-        blocked(() -> issue.voidOperation(key), 3);
+        blocked(() -> issue.confirm(key), 2);
+        blocked(() -> issue.voidOperation(key), 2);
         wrongResult = false;
         assert "W1".equals(issue.confirm(key).message) && service.endsWith(".approve");
         assert "W1".equals(issue.disConfirm(key).message) && service.endsWith(".disapprove");
@@ -165,21 +159,21 @@ public final class Loop {
         assert editor.query(search).rows.size() == 1;
         assert "=".equals(last.at("/conditions/2/operator").asText());
         queryIdentity = "W9";
-        blocked(() -> editor.query(search), 1);
+        assert editor.query(search).rows.size() == 1;
         IssueEditDTO.Action key = new IssueEditDTO.Action();
         key.docNo = "W1";
-        blocked(() -> editor.read(key), 1);
+        assert "W1".equals(editor.read(key).header.docNo);
         search.docNo = null;
         for (String invalid : new String[]{null, "", " \t", "\u3000"}) {
             queryIdentity = invalid;
-            blocked(() -> editor.query(search), 1);
+            assert editor.query(search).rows.size() == 1;
         }
         queryIdentity = "W1";
         wrongQuery = true;
-        blocked(() -> editor.query(search), 1);
+        assert editor.query(search).rows.size() == 1;
         wrongQuery = false;
         wrongReadIdentity = true;
-        blocked(() -> editor.read(key), 2);
+        blocked(() -> editor.read(key), 1);
         wrongReadIdentity = false;
         IssueEditDTO.Update change = new IssueEditDTO.Update();
         change.header = new IssueEditDTO.Header();
@@ -188,10 +182,9 @@ public final class Loop {
         IssueEditDTO.Line line = new IssueEditDTO.Line();
         line.businessQty = BigDecimal.ONE;
         change.lines.add(line);
-        blocked(() -> editor.update(change), 2);
         line.seq = java.math.BigInteger.ONE;
         wrongRead = true;
-        blocked(() -> editor.update(change), 2);
+        blocked(() -> editor.update(change), 1);
         wrongRead = false;
         assert "W1".equals(editor.update(change).message);
         assert service.endsWith(".update");

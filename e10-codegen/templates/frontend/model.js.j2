@@ -1,5 +1,5 @@
 {% macro picker(p) -%}
-{ {{ js(p.props)[1:-1] }}, load: query => vm.loadSelector({{ js(p.source) }}, query, {{ js(p['keys']) }}) }
+{ {{ js(p.props)[1:-1] }}, load: query => vm.selectorLoaders[{{ js(p.source) }}](query) }
 {%- endmacro %}
 {% macro group(columns) -%}
 [
@@ -9,9 +9,8 @@
         selector: {{ picker(col.picker) }},
 {% if col.picker.fill %}
         onChange(value, row, selected) {
-          if (!selected) throw new Error("缺少选择器返回行")
 {% for src, dst in col.picker.fill.items() %}
-          vm.$set(row, {{ js(dst) }}, selected.{{ src }})
+          vm.$set(row, {{ js(dst) }}, selected ? selected.{{ src }} : null)
 {% endfor %}
         }
 {% endif %}

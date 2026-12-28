@@ -1,5 +1,11 @@
 package {{ packages.Business }};
 
+{% if businessScope %}
+{% import 'backend/profile.j2' as profile %}
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import {{ profile.factory }};
+{% endif %}
 {% for request in hooks %}
 import {{ request }};
 {% endfor %}
@@ -8,12 +14,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class {{ name }}Business {
 {% if businessScope %}
-    public com.fasterxml.jackson.databind.node.ArrayNode scopeFilters() {
-        throw new IllegalStateException("请实现工厂范围过滤");
-    }
-
-    public void checkRows(java.util.List<{{ queryClass }}> rows) {
-        throw new IllegalStateException("请实现本页工厂核验");
+    public ArrayNode scopeFilters() {
+        ArrayNode filters = JsonNodeFactory.instance.arrayNode();
+        filters.addObject().put("field_name", "{{ d.site }}").put("operator", "=")
+                .put("value", {{ profile.factory.split('.')[-1] }}.erpPlantCode());
+        return filters;
     }
 {% endif %}
 {% for op in writes %}

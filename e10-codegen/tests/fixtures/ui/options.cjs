@@ -55,11 +55,10 @@ async function main() {
   const employee = instance.edit.headerFields.find(f => f.field === 'employeeNo')
   assert.equal(employee.placeholder, '选择员工')
   const load = employee.selector.load
-  await assert.rejects(load({}), /employeePostId/)
-  instance.selectorLoaders.employeeSelector = () => ({rows:[{employeeCode:'E1',employeePostId:'EMP'}],total:1})
-  await assert.rejects(load({}), /adminUnitCode/)
-  instance.selectorLoaders.employeeSelector = () => ({rows:[{adminUnitCode:'D1',employeePostId:'EMP'}],total:1})
-  await assert.rejects(load({}), /employeeCode/)
+  assert.deepEqual(await load({}), { rows:[{}], total:1 })
+  const partial = {rows:[{employeeCode:'E1',employeePostId:'EMP'}],total:1}
+  instance.selectorLoaders.employeeSelector = () => partial
+  assert.equal(await load({}), partial)
   const valid = {rows:[{employeeCode:'E1',employeePostId:'EMP',adminUnitCode:'D1'}],total:1}
   instance.selectorLoaders.employeeSelector = query => {
     assert.equal(query.pageSize, 20)

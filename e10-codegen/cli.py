@@ -81,6 +81,7 @@ def validate(d, c):
     identity, site = d['identity'], d['site']
     scoped = enabled['query']['implementation']=='BUSINESS_SCOPE'
     if scoped:
+        d['customScope'] = 'query' in ops and site not in ops['query']['outputs']
         require(not d['kind'] and ('update' not in enabled or 'update' in missing),
                 'Business 范围不支持固定单别或修改')
         require(site not in (identity, 'om_region_id') and re.fullmatch('[a-z][a-z0-9_]*', site),
@@ -226,6 +227,11 @@ def generate(args):
         validate(d,contract)
         project.verify_capabilities(d,back,ui)
         sources={**backend.render(d,contract,env),**frontend.render(d,env)}
+        if d.get('customScope'):
+            custom = protect.safe(back,paths['Business'])
+            require(custom.is_file(), f"{code}: Query 不支持 {d['site']}，请在 Business.scopeFilters 中提供实际工厂条件")
+            if args.out:
+                sources['Business'] = custom.read_text(encoding='utf-8')
         roots={'backend':back,'frontend':ui}
         if args.out:
             target=project.external(Path.cwd(),args.out)/code

@@ -295152,8 +295152,8 @@
                       "alias": "number_of_pieces",
                       "name": "numberOfPieces",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "件数",
                       "property": "PIECES"
                     },
@@ -295761,7 +295761,8 @@
                       "property": "PURCHASE_RETURN_D",
                       "child": "PurchaseReturnReadResponseDataPurchaseReturnD"
                     }
-                  ]
+                  ],
+                  "manualMapping": true
                 },
                 {
                   "path": "PURCHASE_RETURN_D",
