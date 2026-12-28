@@ -115,6 +115,8 @@ public final class E10JavaApplication {
 在 [skills/](skills/) 中按模块选择接入契约。例如，向 Codex 提出以下需求。
 > 先读 `skills/oss-starter-usage-skill.md`，复用现有上传接口，核对配置、请求字段和失败处理。对象键由业务方提供。
 
+写入契约可用 `@Op.requiredInputs` 声明已核实的 ERP 必填路径。E10 SDK 内置单据生成注解 [com.lixin.capability.digiwin.e10.annotation.Schema](lixin-common-capability-digiwin-e10/src/main/java/com/lixin/capability/digiwin/e10/annotation/Schema.java)。[E10 CodeGen](e10-codegen/README.md) 直接使用项目指定的 SDK JAR 编译定义。
+
 E10 DTO 可用类级 `@E10ManualMapping` 保护人工映射，维护流程见 [E10 文档](docs/digiwin-e10.md#人工维护-dto)。调拨与库存交易单 Read 明细保留 String 接口及原始 JSON 类型。Query 翻页时总数可能缺失，参见[响应字段与分页说明](docs/digiwin-e10.md)。
 
 查找 E10 接口时，可在仓库根目录离线运行 `python3 scripts/find-e10.py PURCHASE_RETURN -o Confirm --fields`。

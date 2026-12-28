@@ -26,27 +26,15 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def project_schema(base):
-    return (HOME/'Schema.java').read_text().replace('package erp;', 'package '+base+';', 1)
-
-
-def read(path, package=""):
+def read(path, sdk_jar, package=""):
     javac = os.getenv('JAVAC', 'javac')
     v = subprocess.check_output([javac, '-version'], stderr=subprocess.STDOUT, text=True)
     flags = [] if 'javac 1.8.' in v else ['--release', '8']
     with tempfile.TemporaryDirectory() as dest:
-        schema, helper = HOME/'Schema.java', HOME/'helpers/Definition.java'
-        if package:
-            base = package.rsplit('.', 2)[0]
-            schema = path.parents[2]/'Schema.java'
-            require(schema.read_text() == project_schema(base), '主包 Schema.java 与生成器注解不一致，请核对版本')
-            source = helper.read_text().replace('import erp.Schema;', 'import '+base+'.Schema;')
-            helper = Path(dest)/'Definition.java'
-            helper.write_text(source)
         subprocess.run([javac, *flags, '-Xlint:-options','-proc:none', '-encoding', 'UTF-8', '-d', dest,
-                        schema, helper, path], check=True)
+                        '-cp', str(sdk_jar), HOME/'helpers/Definition.java', path], check=True)
         raw = subprocess.check_output([os.getenv('JAVA','java'), '-Dfile.encoding=UTF-8',
-                                       '-cp', dest, 'Definition', package + '.' + path.stem if package else path.stem])
+                                       '-cp', os.pathsep.join([dest, str(sdk_jar)]), 'Definition', package + '.' + path.stem if package else path.stem])
     d = json.loads(raw)
     require(path.stem == d['code'], '类名、文件名、code 应一致')
     return d
@@ -151,50 +139,68 @@ def validate(d, c):
     frontend.validate(d)
 
 
+def write_contracts(d, doc):
+    contracts=dict(doc.get('writeContracts',{}))
+    for op in d['ops']:
+        key=op['value']
+        fields=op.get('requiredInputs')
+        if fields:
+            require(key not in ('query','read','print'),f'{key} 不接受写入契约')
+            require(key not in contracts, f'{key} 的写入契约不能在 Java 与 JSON 重复声明')
+            contracts[key]=fields
+    return contracts
+
+
 def generate(args):
     import backend, catalog, frontend, project
     file=args.config.absolute()
     config,sdk,back,ui,env,template_hash=project.load(file)
     docs=config['documents']
-    require(docs and len({d['code'].lower() for d in docs})==len(docs),'单据编码缺失或重复')
+    if args.source:
+        require(args.command in ('init','inspect') and args.code, '--source 仅供指定编码的 init 或 inspect 使用')
+        group,obj,module=args.source
+        require(all(d['code'].lower()!=args.code.lower() for d in docs),'保护已有定义 '+args.code)
+        docs=[dict(code=args.code,group=group,object=obj,module=module)]
+    if args.command=='list' or any('object' not in doc for doc in docs):
+        catalog.verify_sdk(sdk)
+    require((docs or args.command=='list') and len({d['code'].lower() for d in docs})==len(docs),'单据编码缺失或重复')
     selected=[d for d in docs if not args.code or d['code']==args.code]
-    require(selected,'未找到单据')
+    require(selected or args.command=='list','未找到单据')
     batch=protect.Batch(args.command=='preview')
     result=[]
-    schema_ready=False
     for doc in selected:
         code=doc['code']
+        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),project.definition_path(config,doc))
+        require(definition.name==code+'.java','定义文件名与 code 不一致')
+        package=project.group_package(config['backend'],doc)
+        d=None
+        if 'object' not in doc:
+            d=read(definition,sdk['jar'],package)
+            doc=dict(doc,object=d['object'],module=d['module'])
+        if args.command=='list':
+            if d is None:
+                d=read(definition,sdk['jar'],package)
+            result.append(dict(code=code,title=d['title']))
+            continue
         module=doc.get('module','erp')
         require(re.fullmatch('[A-Z][a-zA-Z0-9]*',code) and re.fullmatch('[a-z][a-z0-9]*',module),'非法 code/module')
         contract=catalog.load(doc['group'],doc['object'],sdk)
         if args.command=='inspect':
             result.append(contract)
             continue
-        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),project.definition_path(config,doc))
-        require(definition.name==code+'.java','定义文件名与 code 不一致')
-        package=project.group_package(config['backend'],doc)
         if args.command=='init':
             require(not definition.exists(),'保护已有定义 '+str(definition))
             batch.claim(definition)
             draft=catalog.draft(contract,code,module,path=doc.get('pagePath'),permission=doc.get('permission'))
             if package:
-                base=config['backend']['basePackage']
-                if not schema_ready:
-                    schema=protect.safe(definition.parents[2],'Schema.java')
-                    expected=project_schema(base)
-                    if schema.exists():
-                        require(schema.read_text()==expected,'主包 Schema.java 与生成器注解不一致，请核对版本')
-                    else:
-                        batch.claim(schema)
-                        batch.stage(schema,None,expected.encode())
-                    schema_ready=True
-                draft='package '+package+';\n\n'+draft.replace('import erp.Schema.*;', 'import '+base+'.Schema.*;')
+                draft='package '+package+';\n\n'+draft
             batch.stage(definition,None,draft.encode())
             continue
-        d=read(definition,package)
+        if d is None:
+            d=read(definition,sdk['jar'],package)
         require((d['module'],d['group'],d['object'])==(module,doc['group'],contract['type']),'配置与 Java 业务对象不匹配')
         d.update(apiPath=doc.get('apiPath',d['path']),capabilities=config.get('capabilities',{}),
-                 writeContracts=doc.get('writeContracts',{}))
+                 writeContracts=write_contracts(d,doc))
         require(re.fullmatch(ROUTE,d['apiPath']),'非法 API 路径')
         require(doc.get('pagePath',d['path'])==d['path'] and doc.get('permission',d['permission'])==d['permission'],'页面或权限声明冲突')
         paths=project.layout(d,doc,config['backend'],config['frontend'])
@@ -218,6 +224,8 @@ def generate(args):
         meta=dict(code=code,manual=[key for key,(p,_) in outputs.items() if p.name==code+'Business.java' or p==roots['frontend']/paths['business']],roots={k:str(v) for k,v in roots.items()},version=contract['version'],
                   contract=contract['digest'],sdk=contract['jarSha256'],templates=template_hash,
                   definition=protect.digest(definition.read_bytes()),config=protect.digest(file.read_bytes()))
+        if config.get('capabilities'):
+            meta['capabilities']=protect.digest(protect.encode(config['capabilities']))
         manifest=protect.safe(roots['backend'],'.e10-codegen/'+code+'.json')
         def verify(retained):
             project.verify_ui(outputs,ui,config['frontend'].get('aliasRoot','src'))
@@ -226,7 +234,9 @@ def generate(args):
                     frontend.verify_extension(outputs[k][0],ui)
             project.compile_java(outputs,retained,sdk,config['backend'],back)
         batch.plan(manifest,outputs,meta,doc.get('mode',config.get('mode','REGENERATE')),verify,portable=bool(package))
-    if result:
+    if args.command=='list':
+        print(json.dumps(result,ensure_ascii=False))
+    elif result:
         print(json.dumps(result[0] if len(result)==1 else result,ensure_ascii=False,indent=2))
     batch.finish('generate' if args.command=='init' else args.command)
 
@@ -234,9 +244,10 @@ def generate(args):
 def main():
     import jinja2
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',choices=['inspect','init','validate','preview','generate','check'])
+    parser.add_argument('command',choices=['list','inspect','init','validate','preview','generate','check'])
     parser.add_argument('-c','--config',type=Path,required=True)
     parser.add_argument('--code')
+    parser.add_argument('--source',nargs=3,metavar=('GROUP','OBJECT','MODULE'))
     parser.add_argument('-o','--out',type=Path,help='隔离目录，不指定时使用配置中的工程根目录')
     args=parser.parse_args()
     try:

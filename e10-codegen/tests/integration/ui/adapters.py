@@ -7,8 +7,8 @@ import cli,project,frontend,catalog
 cfg=Path(os.environ['E10_CODEGEN_CONFIG']).resolve()
 conf,sdk,back,ui,env,_=project.load(cfg)
 issue=next(x for x in conf['documents'] if x['code']=='Issue')
-d=cli.read(cfg.parent/conf.get('definitions','.')/project.definition_path(conf,issue),project.group_package(conf['backend'],issue))
-d.update(capabilities=conf['capabilities'],apiPath=d['path'],writeContracts=issue['writeContracts'])
+d=cli.read(cfg.parent/conf.get('definitions','.')/project.definition_path(conf,issue),sdk["jar"],project.group_package(conf['backend'],issue))
+d.update(capabilities=conf['capabilities'],apiPath=d['path'],writeContracts=cli.write_contracts(d,issue))
 project.layout(d,issue,conf['backend'],conf['frontend'])
 cli.validate(d,catalog.load(d['group'],d['object'],sdk))
 def render(doc):

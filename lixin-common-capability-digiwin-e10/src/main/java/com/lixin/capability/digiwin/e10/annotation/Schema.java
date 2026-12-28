@@ -1,9 +1,9 @@
-package erp;
+package com.lixin.capability.digiwin.e10.annotation;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/** Development only. All paths are SDK JSON aliases relative to a single operation record. */
+/** E10 document generation metadata. All paths are SDK JSON aliases relative to a single operation record. */
 public final class Schema {
     private Schema() {}
 
@@ -35,6 +35,8 @@ public final class Schema {
         String hook() default "";
         String permission() default "";
         String label() default "";
+        /** Verified ERP request paths, independent of UI validation. Only for write operations. */
+        String[] requiredInputs() default {};
         String saveLabel() default "";
         String continueLabel() default "";
         /** Print only. The existing HiPrint template name and its table binding. */

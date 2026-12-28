@@ -2,6 +2,10 @@
 
 适用于业务项目接入 `lixin-common-capability-digiwin-e10`，或 AI 为调用方编写接入代码。以当前源码及 [README](../README.md#鼎捷-e10) 为准；历史联调授权与阶段报告不构成新一轮 ERP 调用授权。
 
+## 单据生成注解
+
+单据定义使用 `import com.lixin.capability.digiwin.e10.annotation.Schema.*;`。写入契约可用 `@Op.requiredInputs` 声明已核实的 ERP 必填路径。注解随 E10 SDK 提供，项目无需额外注解依赖。生成前核对 SDK JAR 和契约索引摘要，升级时移除旧的项目内 Schema 副本并更新定义导入。详见 [CodeGen Skill](../e10-codegen/skills/erp-document-generation/SKILL.md)。
+
 ## KTG-MES 接入前先判断新旧接口
 
 先在 KTG-MES 按 E10 服务名、业务对象和操作查找调用方，遵守其根目录 AGENTS.md。下表只适用于 KTG-MES。

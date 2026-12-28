@@ -1,4 +1,4 @@
-import erp.Schema.*;
+import com.lixin.capability.digiwin.e10.annotation.Schema.*;
 
 @Document(group="OAPI_IM", object="OAPI_IM_TRANSACTION_DOC", code="Issue", title="普通出库",
     module="wm", path="mes/wm/sample-issue", permission="mes:wm:sample-issue",

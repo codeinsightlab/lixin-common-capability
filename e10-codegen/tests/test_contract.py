@@ -110,6 +110,7 @@ class CatalogTest(unittest.TestCase):
             text = catalog.draft(model, 'Candidate', 'wm')
             self.assertEqual(text, catalog.draft(model, 'Candidate', 'wm'))
             self.assertNotRegex(text, r'(?m)^\s*@(Field|Op)\(')
+            self.assertIn('import com.lixin.capability.digiwin.e10.annotation.Schema.*;', text)
             self.assertIn('identity=""', text)
             self.assertIn('类型待确认', text)
             self.assertIn('path="doc_no"', text)
@@ -117,7 +118,7 @@ class CatalogTest(unittest.TestCase):
                 file = Path(tmp) / 'Candidate.java'
                 file.write_text(text, encoding='utf8')
                 subprocess.run([os.getenv('JAVAC', 'javac'), '-proc:none', '-encoding', 'UTF-8',
-                                '-d', tmp, catalog.HERE/'Schema.java', file], check=True)
+                                '-cp', str(self.sdk['jar']), '-d', tmp, file], check=True)
 
 
 if __name__ == '__main__':

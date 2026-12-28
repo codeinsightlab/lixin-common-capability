@@ -38,20 +38,20 @@ def exercise(config, root):
         @Field(area="updateLine", path="stock_in_detail.seq", label="序号", type="number", readonly=true),
         @Field(area="updateLine", path="stock_in_detail.business_qty", label="数量", type="number", required=true),''')
     issue.pop('definition', None)
-    issue['writeContracts'].update({op:['doc_no'] for op in actions})
+    if 'requiredInputs' not in source:
+        issue['writeContracts'].update({op:['doc_no'] for op in actions})
     update = dict(code='IssueEdit', module='wm', group='OAPI_IM', object='TRANSACTION_DOC',
                   writeContracts=dict(update=['doc_no','stock_in_detail.seq','stock_in_detail.business_qty']))
-    issue['writeContracts'].update(update['writeContracts'])
+    if 'requiredInputs' not in source:
+        issue['writeContracts'].update(update['writeContracts'])
     loop = (HERE/'Loop.java').read_text()
-    if grouped:
-        shutil.copyfile(definitions/'Schema.java',root/'Schema.java')
     for doc, text in [(issue,source),(update,(HERE/'IssueEdit.java').read_text())]:
         dest = root / project.definition_path(settings,doc)
         dest.parent.mkdir(parents=True,exist_ok=True)
         if grouped:
             package = project.group_package(settings['backend'],doc)
             if doc is update:
-                text = 'package '+package+';\n'+text.replace('import erp.Schema.', 'import '+settings['backend']['basePackage']+'.Schema.')
+                text = 'package '+package+';\n'+text
             loop = loop.replace('com.ktg.mes.wm.generated.'+doc['code'].lower()+'.*', package+'.*')
         dest.write_text(text)
     (root/'Loop.java').write_text(loop)

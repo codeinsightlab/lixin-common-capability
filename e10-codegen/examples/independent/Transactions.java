@@ -1,4 +1,4 @@
-import erp.Schema.*;
+import com.lixin.capability.digiwin.e10.annotation.Schema.*;
 
 @Document(group="OAPI_IM", object="OAPI_IM_TRANSACTION_DOC", code="Transactions", title="交易查询",
     module="inventory", path="reports/transactions", permission="reports:transactions",

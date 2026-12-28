@@ -16,7 +16,7 @@ import cli,backend,catalog,project
 class StandardTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        doc=cli.read(ROOT/'tests/fixtures/ui/Issue.java')
+        doc=cli.read(ROOT/'tests/fixtures/ui/Issue.java',configured_sdk()['jar'])
         cls.sdk=catalog.load(doc['group'],doc['object'],configured_sdk())
         doc.update(json.loads((ROOT/'tests/fixtures/ui/bindings.json').read_text()),
                    apiPath=doc['path'],writeContracts={'create':['doc_type_no','om_site_id','stock_in_detail.item_no']})
@@ -29,6 +29,16 @@ class StandardTest(unittest.TestCase):
     def check(self):
         cli.validate(self.d,self.sdk)
         return backend.model(self.d,self.sdk)
+
+    def test_write_contract_single_source(self):
+        d=dict(ops=[dict(value='confirm', requiredInputs=['doc_no'])])
+        self.assertEqual(cli.write_contracts(d,{}),{'confirm':['doc_no']})
+        with self.assertRaisesRegex(ValueError,'重复声明'):
+            cli.write_contracts(d,dict(writeContracts={'confirm':['doc_no']}))
+        for key in ('print','query','read'):
+            d['ops'][0]['value']=key
+            with self.assertRaisesRegex(ValueError,'不接受'):
+                cli.write_contracts(d,{})
 
     def test_grouped_sources(self):
         doc = dict(code='Issue', group='OAPI_IM')
@@ -98,7 +108,7 @@ class StandardTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'字段不存在'): self.check()
 
     def test_update_only_new_or_legacy_areas(self):
-        self.d.update(cli.read(ROOT/'tests/integration/IssueEdit.java'))
+        self.d.update(cli.read(ROOT/'tests/integration/IssueEdit.java',configured_sdk()['jar']))
         self.d['writeContracts']={'update':['doc_no','stock_in_detail.seq']}
         for f in self.d['fields']:
             f['area']=f['area'].replace('edit','update')

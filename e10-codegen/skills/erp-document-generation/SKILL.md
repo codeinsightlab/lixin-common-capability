@@ -7,10 +7,12 @@ description: 通过 E10 SDK 离线契约、项目 JSON 和 Java 单据定义生�
 
 先读[公共工具说明](../../README.md)和目标项目约束。只处理原生 SDK 单据。项目已有接口保持原调用链。业务记录、库存锁定、跨单据编排、未知结果恢复和无确定 SDK 映射的操作由项目正常编码。禁止生成业务专用脚本、未实现的 DB/CUSTOM 占位入口或 OAPI 失败切换来源。
 
+启用 groupByOapi 并省略 documents 时，使用 list 查看注解单据。新单据首次 inspect 或 init 指定 `--code 编码 --source 分组 对象 模块`。公共能力可通过 capabilities 引用同目录 JSON 文件。
+
 ## 生成前核对
 
 1. 设置 `E10_CODEGEN_HOME` 为公共工具目录，激活安装 requirements.txt 的 Python 环境。设置 `E10_M2` 为本机 Maven 仓库目录，确认 `java`、`javac` 可用，推荐 JDK 8。后续检查已有前端扩展还需 Node.js。仅使用可信的配置、模板、定义与已授权工程根目录。
-2. 参考[独立配置](../../examples/independent/project.json)。确认 sdk.version、jar、sha256、classpath 及配套索引与项目一致。不得为通过校验任意替换版本或摘要。核对 backend 和 frontend 根、独立包路径、组件和请求工具、模板覆盖以及维护模式。相对根路径按 JSON 所在目录解析。
+2. 参考[独立配置](../../examples/independent/project.json)。单据定义统一导入 `import com.lixin.capability.digiwin.e10.annotation.Schema.*;`。注解由 SDK JAR 提供，不在项目内复制 Schema.java。确认 sdk.version、jar、sha256、classpath 及配套索引与项目一致。不得为通过校验任意替换版本或摘要。核对 backend 和 frontend 根、独立包路径、组件和请求工具、模板覆盖以及维护模式。相对根路径按 JSON 所在目录解析。
 3. 在 documents 指定 group、object、code、module。配置可用短对象名，Java 定义使用 inspect 返回的完整 type。先选定业务对象与每个操作。inspect 复核 Gateway、方法、Request、Response、序列化字段、子集合、类型及未绑定警告。新定义才执行 init，已有定义直接编辑。init 写入配置指定的定义文件，不受隔离输出参数影响。
 
 ## 可复现的只读新单据演练
@@ -55,7 +57,7 @@ find "$work/output/InventoryView" -type f
 ## 实际工程操作
 
 - 调查业务身份、组织和工厂隔离、稳定排序、单别、权限、字段名称与业务含义。按操作独立核实字段。默认 String 只表明 SDK 当前类型，不能推断日期、精度或必填。填写 Document、Op、Field、Picker。确认表头、明细、查询条件、日期范围、展示格式、回填、行键和分页。
-- 支持的候选操作为 query、read、create、update、confirm、disConfirm、delete、void 和可选的本地打印 print。create 和 update 共存时分别用 editHeader/editLine 和 updateHeader/updateLine，修改身份只读。void 核对 SDK voidOperation。print 单独授权并复用 read，指定 templateName、可选 detailField，检查项目打印适配及模板，不登记为 SDK 写入。定义必须有 query 和 read，及各自独立权限。标准读要求工厂与唯一身份可校验。写入须在定义和 writeContracts 同时明确，核实必填参数及防越权条件。空 before 方法只供可选扩展。不能用空扩展代替业务保障。旧 source=DB、CUSTOM、implementation=BUSINESS 或 hook 交回业务层，保留已有人工实现。
+- 支持的候选操作为 query、read、create、update、confirm、disConfirm、delete、void 和可选的本地打印 print。create 和 update 共存时分别用 editHeader/editLine 和 updateHeader/updateLine，修改身份只读。void 核对 SDK voidOperation。print 单独授权并复用 read，指定 templateName、可选 detailField，检查项目打印适配及模板，不登记为 SDK 写入。定义必须有 query 和 read，及各自独立权限。标准读要求工厂与唯一身份可校验。已确认的写入参数优先使用 @Op.requiredInputs，已有 JSON writeContracts 不得与同操作注解重复，核实必填参数及防越权条件。空 before 方法只供可选扩展。不能用空扩展代替业务保障。旧 source=DB、CUSTOM、implementation=BUSINESS 或 hook 交回业务层，保留已有人工实现。
 - 列表逐行核验工厂和单据身份。身份缺失或为空白时整页报错。按 Document.identity 发出 eq 查询时，返回身份必须与查询值完全一致。like 和其他字段的 eq 不触发身份相等校验。
 - 只引用目标项目已验证并登记的能力。按需确认员工、仓库、物料、库存、字典、单位的实际接口、权限、过滤范围、行键和回填。确认目标 UI 的 List、Detail、Edit 契约。工程差异优先使用配置或 templates 覆盖，不写新生成器。
 - 先在同一隔离目录按上面四条命令执行。检查隔离结果后，要写入授权工程时去掉 `-o` 重跑 validate、preview、generate、check。省略 `--code` 会处理全部定义。隔离目录与实际工程有各自清单，正式写入前必须单独预览。不要手工复制覆盖冲突文件。

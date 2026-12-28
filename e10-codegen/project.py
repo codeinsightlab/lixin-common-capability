@@ -27,9 +27,26 @@ def external(base, value):
     return path.resolve()
 
 
+def discover(folder):
+    # The definition's filename matches its directory. Ignore generated service/DTO files.
+    docs=[]
+    for path in sorted(folder.glob('oapi_*/*/*.java')):
+        if path.parent.name == path.stem.lower():
+            safe(folder, path.relative_to(folder))
+            docs.append(dict(code=path.stem, group=path.parent.parent.name.upper()))
+    return docs
+
+
 def load(file):
     config=json.loads(file.read_text())
     base=file.parent
+    if isinstance(config.get('capabilities'),str):
+        resource=safe(base,config['capabilities'])
+        config['capabilities']=json.loads(resource.read_text(encoding='utf-8'))
+        if not isinstance(config['capabilities'],dict):
+            raise ValueError('公共能力文件应为 JSON 对象')
+    if 'documents' not in config and config['backend'].get('groupByOapi'):
+        config['documents']=discover(external(base,config.get('definitions','.')))
     sdk=dict(config['sdk'])
     for key in ('jar','index'):
         if key in sdk:

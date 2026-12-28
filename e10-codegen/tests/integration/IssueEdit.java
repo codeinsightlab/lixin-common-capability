@@ -1,4 +1,4 @@
-import erp.Schema.*;
+import com.lixin.capability.digiwin.e10.annotation.Schema.*;
 
 // Local SDK loopback case only.
 @Document(group="OAPI_IM", object="OAPI_IM_TRANSACTION_DOC", code="IssueEdit", title="测试交易单更新",

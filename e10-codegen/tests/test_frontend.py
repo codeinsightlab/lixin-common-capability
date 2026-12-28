@@ -24,7 +24,7 @@ class FrontendTest(unittest.TestCase):
     def setUpClass(cls):
         cls.env = Environment(loader=FileSystemLoader(ROOT/'templates'), undefined=StrictUndefined,
                               trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
-        cls.document = cli.read(FIX/'Issue.java')
+        cls.document = cli.read(FIX/'Issue.java', configured_sdk()['jar'])
         cls.contract = catalog.load('OAPI_IM', 'TRANSACTION_DOC', configured_sdk())
         cls.document.update(json.loads((FIX/'bindings.json').read_text()),
                             apiPath=cls.document['path'], writeContracts={'create': {}})

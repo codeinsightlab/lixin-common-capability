@@ -4,7 +4,7 @@
 
 - [从空白定义生成一张单据](skills/erp-document-generation/SKILL.md)
 - [独立项目配置](examples/independent/project.json) 与 [Java 单据定义](examples/independent/Transactions.java)
-- [注解](Schema.java) 与[默认模板](templates)
+- [SDK 注解](../lixin-common-capability-digiwin-e10/src/main/java/com/lixin/capability/digiwin/e10/annotation/Schema.java) 与[默认模板](templates)
 
 ## 安装与第一次使用
 
@@ -38,6 +38,7 @@ find "$out/generated" -type f
 
 |命令|作用|
 |---|---|
+|list|从 Java 注解读取编码和标题|
 |inspect|打印选中对象的真实 Gateway、操作、请求、响应、可见字段、类型及 SDK 元数据|
 |init|在 definitions 指定目录创建未启用的候选 Java，拒绝覆盖已有定义。隔离根不改变定义位置|
 |validate|校验配置、契约、字段、模板、导入、目标和维护策略，在临时目录检查候选 Java 编译|
@@ -47,6 +48,8 @@ find "$out/generated" -type f
 
 实际写入和隔离预览分别有各自清单。在同一个目标依次执行 validate、preview、generate、check。隔离成功后要直接落地时，重新对正式目标验证和预览。不要将隔离文件拷贝覆盖目标工程。
 
+在自动发现模式下，可在首次 inspect 或 init 时使用 `--code MyIssue --source OAPI_IM TRANSACTION_DOC wm` 指定分组、业务对象和模块。完成定义后直接使用 --code，操作和查询范围从 Java 注解读取。
+
 ## 项目 JSON
 
 配置、定义与模板均由开发者维护，不从业务请求动态获取。工程根、definitions、templates、sdk.jar、sdk.index、sdk.classpath 路径相对于配置文件，可用绝对路径、用户主目录或已定义的环境变量。backend.classpath 相对于后端根。模块、源码、视图、API 和能力文件路径均为相应工程内的相对路径。命令行 -c、-o 相对当前工作目录解析。不要用父级穿越或符号链接作为工程内输出路径。
@@ -55,17 +58,17 @@ find "$out/generated" -type f
 |---|---|
 |sdk|version、jar、sha256、classpath。可指定 index 替换内置 helpers/contracts.zip。classpath 列出 Jackson annotations、core、databind 等实际 JAR|
 |backend|已有 root 和 basePackage。module 默认为空，sourceDirectory 默认 src/main/java。packages 可分别覆盖 Controller、Service、DTO、VO、Business 的完整包名|
-|backend.groupByOapi|默认关闭。开启后 definitions 指向根包目录，init 在此维护 Schema.java（已存在且不同则停止），生成清单记录相对于后端的工程路径。Java 定义和源码共用 basePackage.分组.编码，分组与编码转小写。前端文件含 api.js 统一放到 viewsDirectory/分组/编码，不改变 API 或权限。不可混用自定义包名及单据文件路径。|
+|backend.groupByOapi|默认关闭。开启后 definitions 指向根包目录，init 生成的单据直接导入 SDK 的 com.lixin.capability.digiwin.e10.annotation.Schema，生成清单记录相对于后端的工程路径。Java 定义和源码共用 basePackage.分组.编码，分组与编码转小写。前端文件含 api.js 统一放到 viewsDirectory/分组/编码，不改变 API 或权限。不可混用自定义包名及单据文件路径。|
 |后端依赖|classpath 指向项目编译目录或依赖。bootArchive 可指定本地 Spring Boot JAR 读取 BOOT-INF/lib。pom 可用来检查直接声明的 SDK 版本，不负责解析继承属性或依赖树|
 |frontend|已有 root。viewsDirectory 默认 src/views，apiDirectory 默认 src/api。aliasRoot 默认 src。imports 配置 components、store、factory、request 和更新时的 permission 模块|
 |templates|可选自定义模板根目录，相同相对路径覆盖默认模板|
 |definitions|定义根目录，默认配置文件所在目录|
-|documents|数组。每项填 code、group、object。module 默认 erp，definition 默认 Code.java，类名、文件名及 code 必须相同|
+|documents|开启 groupByOapi 后可省略整个数组，按定义目录中的 oapi_分组/编码小写/编码.java 自动发现单据。显式配置时使用数组。每项填 code、group、object。module 默认 erp，definition 默认 Code.java，类名、文件名及 code 必须相同|
 |路径与权限|pagePath 和 permission 用于初稿，指定后须与注解一致。apiPath 为后端 URI 前缀，默认取注解 path。路径不加开头斜杠。权限前缀与每个操作独立后缀通过冒号连接|
 |前端文件|view 相对 viewsDirectory，apiFile 相对 apiDirectory 且不带 .js，默认都用 path。files 可按 index、model、api、business 覆盖相对前端根的完整文件名|
 |mode|顶层默认 REGENERATE，单个 document 可覆盖为 ONCE|
-|capabilities|仅在引用目标公共查询时配置，下文列出字段|
-|documents[].writeContracts|只对明确选择的写入操作提供已核验的必填路径数组，不能推断现场参数|
+|capabilities|可填写相对于项目配置的 JSON 文件名或内联对象。外部文件直接以能力名为键，生成清单跟踪内容摘要|
+|documents[].writeContracts|已有项目可沿用。新定义使用 @Op.requiredInputs 声明已核实的 ERP 必填路径，同一操作不能重复声明|
 
 例如独立配置中，Transactions 的 Java 基包为 demo.erp，Controller 独立放在 demo.web.inventory。逻辑页面是 reports/transactions，实际视图在 client/app/src/screens/stock/history，API 前缀是 /v1/transactions。工具不写路由表、菜单、权限数据或 SDK 连接配置。
 
@@ -77,12 +80,12 @@ find "$out/generated" -type f
 - Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
 - Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
 - 列表逐行核验工厂和单据身份。身份缺失或为空白时整页报错。按 Document.identity 发出 eq 查询时，返回身份必须与查询值完全一致。like 和其他字段的 eq 不触发身份相等校验。
-- 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 writeContracts 对应项登记真实身份，例如确认仅需单号时使用 `"confirm": ["doc_no"]`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
+- 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 @Op 上登记真实身份，例如确认仅需单号时使用 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
 - 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
 
 ### 作废与打印
 
-`@Op(value="void", permission="void", label="作废")` 对应 /void 和 SDK voidOperation。先核实该对象的真实服务及单键 writeContracts。作废和删除分别授权，互不替代。
+`@Op(value="void", permission="void", label="作废", requiredInputs="doc_no")` 对应 /void 和 SDK voidOperation。先核实该对象的真实服务及单键契约。作废和删除分别授权，互不替代。
 
 `@Op(value="print", permission="print", label="打印", templateName="普通出库单", detailField="issueLines")` 使用独立 /print 鉴权后按当前工厂重读详情，无需写契约。前端需提供 ErpDocumentV2/printDocument.js 和同名 hiprint 模板。表头平铺，username 为打印人，明细集合名默认 lines，勿与表头重名。打印回调无法证明已出纸。
 

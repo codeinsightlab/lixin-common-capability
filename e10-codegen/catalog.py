@@ -105,10 +105,7 @@ def _bind(api, model, routes):
     return bound
 
 
-def load(group, obj, sdk):
-    """Resolve a module-qualified type, short type or exact service name."""
-    if not re.fullmatch('OAPI_[A-Z0-9]+', group):
-        raise ValueError(f'无效 SDK 模块 {group}')
+def verify_sdk(sdk):
     jar = Path(sdk['jar'])
     version = artifact_version(jar)
     if version != sdk['version']:
@@ -116,6 +113,14 @@ def load(group, obj, sdk):
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
     if digest != sdk['sha256']:
         raise ValueError('SDK JAR SHA-256 与项目锁定值不一致')
+    return jar, version, digest
+
+
+def load(group, obj, sdk):
+    """Resolve a module-qualified type, short type or exact service name."""
+    if not re.fullmatch('OAPI_[A-Z0-9]+', group):
+        raise ValueError(f'无效 SDK 模块 {group}')
+    jar, version, digest = verify_sdk(sdk)
     index = Path(sdk.get('index') or INDEX)
     try:
         with ZipFile(index) as archive:

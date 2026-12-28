@@ -46,6 +46,30 @@ class ProjectTest(unittest.TestCase):
             '@Field(area="list", path="employee_no", label="经办人员", type="text"),\n'
             '        @Field(area="list", path="doc_date"'))
 
+    def test_grouped_annotations_and_external_capabilities(self):
+        self.settings.pop('documents')
+        b=self.settings['backend']
+        b.pop('packages')
+        b['groupByOapi']=True
+        self.settings['capabilities']='capabilities.json'
+        self.project.write_text(json.dumps(self.settings))
+        self.assertIn('capabilities.json',self.invoke('list',success=False))
+        (self.directory/'capabilities.json').write_text('{}')
+        self.assertEqual(json.loads(self.invoke('list')),[])
+        self.invoke('init','--code','Transactions','--source','OAPI_IM','TRANSACTION_DOC','inventory')
+        folder=self.directory/'oapi_im/transactions'
+        draft=folder/'Transactions.java'
+        self.assertIn('package demo.erp.oapi_im.transactions;',draft.read_text())
+        self.assertEqual([p.name for p in folder.iterdir()],['Transactions.java'])
+        draft.write_text('package demo.erp.oapi_im.transactions;\n'+self.doc.read_text())
+        (folder/'TransactionsService.java').write_text('// not a definition')
+        self.assertEqual(json.loads(self.invoke('list')),[dict(code='Transactions',title='交易查询')])
+        self.invoke('generate')
+        self.invoke('check')
+        self.assertIn('保护已有定义',self.invoke('init','--code','Transactions','--source','OAPI_IM','TRANSACTION_DOC','inventory',success=False))
+        (self.directory/'capabilities.json').write_text('{"unused":{}}')
+        self.assertIn('capabilities',self.invoke('check',success=False))
+
     def test_direct_paths_preview_and_determinism(self):
         before = self.snapshot()
         self.invoke('validate')

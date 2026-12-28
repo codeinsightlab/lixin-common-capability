@@ -1,4 +1,4 @@
-import erp.Schema;
+import com.lixin.capability.digiwin.e10.annotation.Schema;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
 import java.lang.reflect.Method;
