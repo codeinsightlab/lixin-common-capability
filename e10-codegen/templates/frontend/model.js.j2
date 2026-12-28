@@ -5,7 +5,9 @@
 {% if col.picker %}
       {{ js(col.props)[:-1] }},
         selector: {{ picker(col.picker) }},
-{% if col.picker.fill %}
+{% if col.picker.bindings %}
+        copyLine: selected => copyLine(selected, {{ js(col.picker.bindings) }})
+{% elif col.picker.fill %}
         onChange(value, row, selected) {
 {% for src, dst in col.picker.fill.items() %}
           vm.$set(row, {{ js(dst) }}, selected ? selected.{{ src }} : null)
@@ -24,6 +26,16 @@
 {% endfor %}
     ]
 {%- endmacro %}
+{% if fields.editLine|selectattr('picker')|list or fields.updateLine|selectattr('picker')|list or components %}
+function copyLine(selected, bindings) {
+  const values = {}
+  for (const [target, source] of Object.entries(bindings)) {
+    values[target] = selected && selected[source] != null ? selected[source] : null
+  }
+  return values
+}
+
+{% endif %}
 // 表头和明细各维护一次字段顺序。模式只提供该字段的显示或输入属性。
 export function documentModel(vm) {
 {% for key, columns in document.items() %}
@@ -131,11 +143,7 @@ export const newHeader = () => ({{ js(defaults.editHeader) }})
 export const {{ editor.picker }} = vm => ({{ picker(multi.selector) }})
 
 export function makeLine{{ editor.suffix }}(selected) {
-  const row = {{ js(defaults[editor.line]) }}
-{% for dst, src in multi.fill.items() %}
-  row.{{ dst }} = selected.{{ src }}
-{% endfor %}
-  return row
+  return { ...{{ js(defaults[editor.line]) }}, ...copyLine(selected, {{ js(multi.selector.bindings) }}) }
 }
 {% endif %}
 {% endfor %}

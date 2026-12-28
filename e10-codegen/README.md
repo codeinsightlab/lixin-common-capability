@@ -173,3 +173,5 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 回填名称须在 header 声明，纯展示名称不随新增提交。工厂范围改用 `om_site_id=$factory`，交易类别按需指定 `transaction_type=3`。
 接口按 documentCode 和 fieldPath 定位 @Document 与 @Picker，按声明顺序接收 $header.<字段名> 对应的 headerValues 和搜索分页条件。MES 从已部署的 Java 定义读取固定条件，通过 GP_MOULD 获取性质，逐项调用 DocGateway。
 更换 SDK 后同步更新索引和项目摘要，重新编译业务定义。使用查询和详情 BUSINESS_SCOPE 时，在手工 Business 中实现 scopeFilters 和 checkReadScope。
+
+单选字段按公共能力 displayField 取名称，与 valueField 编码组合展示。通过 @Picker.fill 将名称映射到详情字段可用于回显，未映射时名称只保留在选择控件中。请求标记 erpDocument，宿主拦截器已提示的异常可用 erpNotified 标识。

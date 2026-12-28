@@ -1,7 +1,7 @@
 import request from '{{ imports.request }}'
 {% for op in ops.values() %}
 export async function {{ op.client }}(data) {
-  const response = await request({ url: '/{{ d.apiPath }}/{{ op.value }}', method: 'post', data{% if op.value in ['query', 'read', 'print'] %}, headers: { repeatSubmit: false }{% elif op.value in ['create', 'update'] and op.value in editors %}, erpSave: true{% endif %} })
+  const response = await request({ url: '/{{ d.apiPath }}/{{ op.value }}', method: 'post', erpDocument: true, data{% if op.value in ['query', 'read', 'print'] %}, headers: { repeatSubmit: false }{% elif op.value in ['create', 'update'] and op.value in editors %}, erpSave: true{% endif %} })
   return response.data
 }
 {% endfor %}

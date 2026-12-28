@@ -65,6 +65,21 @@ class FrontendTest(unittest.TestCase):
         self.d['fields'].remove(self.fields['header', 'approveStatus'])
         self.assertNotIn('header.approveStatus', self.render()['model'])
 
+    def test_purchase_picker_header_binding(self):
+        field = next(f for f in self.d['fields'] if f['area'] == 'editHeader' and f['type'] == 'warehouseSelector')
+        other = next(f['name'] for f in self.d['fields'] if f['area'] == 'editHeader' and f != field)
+        field.update(type='supplierSelector')
+        self.d['capabilities']['supplierSelector'] = dict(self.d['capabilities']['warehouseSelector'],
+            fields=['supplierNo', 'supplierName', 'supplierFullName'], filters=['omRegionId'],
+            valueField='supplierNo', displayField='supplierName', rowKey='supplierNo')
+        field['picker'].update(source='', fixedFilters=['omRegionId=$header.' + other], valueField='', rowKey='', fields=['@columns'], fill=[])
+        model = self.render()['model']
+        self.assertIn('$header.' + other, model)
+        self.assertIn('"selectedNameField": "supplierName"', model)
+        field['picker']['fixedFilters'] = ['omRegionId=$header.unknown']
+        with self.assertRaisesRegex(ValueError, '无效表头绑定'):
+            self.render()
+
     def test_doc_type_program_and_fixed_filters(self):
         field = next(f for f in self.d['fields'] if f['area'] == 'editHeader' and f['type'] == 'warehouseSelector')
         field.update(type='docTypeSelector')
@@ -268,6 +283,7 @@ async function main() {
     '@/components/ErpDocumentV2/printDocument': stub({ printDocument: args => printed.push(args) }),
     '@/utils/request': stub({ default: request => {
       assert.equal(request.method, 'post')
+      assert.equal(request.erpDocument, true)
       const key = request.url.split('/').pop()
       calls.push([key, request.data])
       if (key === 'print') assert.equal(request.headers.repeatSubmit, false)

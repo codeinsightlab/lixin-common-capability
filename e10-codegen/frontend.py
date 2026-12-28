@@ -6,6 +6,8 @@ import subprocess
 # ErpDocumentV2/*Selector.vue display fields, in component order. These specify
 # the shape an adapter can expose, not a backend route or a unique identity.
 PICKERS = {
+    'supplyCenterSelector': ('omRegionId', 'supplyCenterName'),
+    'supplierSelector': ('supplierNo', 'supplierName', 'supplierFullName'),
     'employeeSelector': ('employeeCode', 'employeeName', 'adminUnitCode', 'adminUnitName'),
     'docTypeSelector': ('docTypeNo', 'docTypeName', 'docTypeFullName'),
     'warehouseSelector': ('warehouseCode', 'warehouseName'),
@@ -217,9 +219,16 @@ def validate(d):
                 if 'om_site_id' in fixed and fixed['om_site_id'] != '$factory':
                     raise ValueError('工厂需要绑定 $factory')
                 f['documentCode'] = d['code']
-                targets = targets | names['header']
             elif f['type'] == 'docTypeSelector':
                 raise ValueError('单据类型选择器仅支持新增表头')
+            elif f['type'] in PICKERS:
+                for value in pairs(f['picker']['fixedFilters']).values():
+                    if value.startswith('$header.') and (f['area'] != 'editHeader' or value[8:] not in targets - {f['name']}):
+                        raise ValueError(f'无效表头绑定 {value}')
+            if f['area'] == 'editHeader' and f['type'] in PICKERS:
+                targets = targets | names['header']
+            if f['area'] in ('editLine', 'updateLine') and f['type'] in PICKERS:
+                targets = targets | names['line']
             check_field(f, targets, ops, d.get('capabilities', {}))
         except ValueError as exc:
             raise ValueError(f"{d['code']} {d['object']} {f['area']}/{f['path']} V2 {f['type']}: {exc}") from exc
@@ -268,7 +277,10 @@ def selector(f):
     elif p['fixedFilters']:
         config['fixedFilters'] = pairs(p['fixedFilters'])
     fill = pairs(p['fill'])
-    return dict(props=config, source=capability_key(f), fill=fill)
+    bindings = {}
+    if f['area'] in ('editLine', 'updateLine'):
+        bindings = {f['name']: p['valueField'], **{dst: src for src, dst in fill.items()}}
+    return dict(props=config, source=capability_key(f), fill=fill, bindings=bindings)
 
 
 def field(f):
@@ -306,6 +318,9 @@ def document_fields(fields, editors):
                     if key in props:
                         entry['layout'].setdefault(key, props.pop(key))
                 entry['modes'][mode] = dict(props=props, picker=col['picker'])
+                display = props.get('displayField')
+                if display and 'view' in entry['modes']:
+                    entry['modes']['view']['props'].setdefault('displayField', display)
     return {key: list(group.values()) for key, group in groups.items()}
 
 
@@ -349,10 +364,16 @@ def model(d):
         if f['type'] in PICKERS:
             selectors[source] = client
             p = f['picker']
+            if not p['multiple']:
+                props = fields[f['area']][-1]['props']
+                label = p['displayField'] or pairs(p['fill']).get(cap['displayField'])
+                if label:
+                    props['displayField'] = label
+                else:
+                    props['selectedNameField'] = cap['displayField']
             if p['multiple']:
                 multi = dict(component=f['type'][0].upper()+f['type'][1:], selector=selector(f),
-                             value=p['valueField'], fill={f['name']: p['valueField'],
-                                                         **{dst: src for src, dst in pairs(p['fill']).items()}})
+                             value=p['valueField'])
                 editor = next(e for e in editors.values() if f['area'] == e['line'])
                 editor['multi'] = multi
                 if multi['component'] not in components:
