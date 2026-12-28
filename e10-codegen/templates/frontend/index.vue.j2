@@ -109,7 +109,7 @@ export default {
         if (!isCurrent()) return
         await printDocument({
           templateName: {{ js(ops.print.templateName) }}, detailField: {{ js(ops.print.detailField) }},
-          record, username: store.getters.nickName || store.getters.name, isCurrent
+          detail: this.list.detail, record, username: store.getters.nickName || store.getters.name, isCurrent
         })
       } finally {
         if (!detail._isDestroyed) this.list.detail.busy = false
@@ -171,7 +171,7 @@ export default {
       this.$refs.{{ u.ref }}.open(draft)
     },
     async {{ u.save }}(draft) {
-      if (!checkPermi([this.{{ u.ref }}.savePermission])) throw new Error('无更新权限')
+      if (!checkPermi([this.{{ u.ref }}.savePermission])) return { status: 'failed', message: '无更新权限' }
       return api.update(draft)
     },
     async {{ u.saved }}(result, keepAdding) {

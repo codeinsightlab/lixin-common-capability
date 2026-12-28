@@ -51,12 +51,13 @@ class StandardTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             project.group_package(b, dict(doc, group='../escape'))
 
-    def test_print_requires_a_template_and_has_no_write_path(self):
+    def test_print_uses_detail_by_default_and_has_no_write_path(self):
         self.d['ops']=self.d['ops'][:2]
         self.d['fields']=[f for f in self.d['fields'] if not f['area'].startswith('edit')]
         op=dict(self.d['ops'][1],value='print',permission='print',label='打印')
         self.d['ops'].append(op)
-        with self.assertRaisesRegex(ValueError,'templateName'): self.check()
+        self.check()
+        self.assertEqual(self.d['title'],op['templateName'])
         op['templateName']='示例单'
         self.assertFalse(self.check()['writes'])
         self.assertEqual(('PRINT','','lines'),(op['mode'],op['method'],op['detailField']))

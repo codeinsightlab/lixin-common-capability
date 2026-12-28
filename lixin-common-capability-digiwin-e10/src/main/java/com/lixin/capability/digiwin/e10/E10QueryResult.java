@@ -1,6 +1,7 @@
 package com.lixin.capability.digiwin.e10;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -32,15 +33,21 @@ public final class E10QueryResult {
     public <T> List<T> mapRows(Function<JsonNode, T> mapper) {
         if (mapper == null) throw new IllegalArgumentException("row mapper is required");
         JsonNode rows = response.parameterView().get("rows");
+        E10ObservedRecord.Batch batch = new E10ObservedRecord.Batch();
         List<T> records = new ArrayList<>(rows.size());
         for (JsonNode row : rows) {
             try {
-                T record = mapper.apply(row.deepCopy());
+                T record = batch.map("rows[" + records.size() + "]", row.deepCopy(), mapper);
                 if (record == null) throw new IllegalArgumentException("row mapper cannot return null");
                 records.add(record);
             } catch (IllegalArgumentException cause) {
                 throw E10ContractSupport.malformed(response, "invalid query rows[" + records.size() + "]", cause);
             }
+        }
+        try {
+            batch.verify();
+        } catch (E10ObservedRecord.FieldTypeError cause) {
+            throw E10ContractSupport.malformed(response, "invalid query rows", cause);
         }
         return Collections.unmodifiableList(records);
     }

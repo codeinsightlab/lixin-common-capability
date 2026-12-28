@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.function.Function;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
@@ -27,11 +28,15 @@ public abstract class E10ObservedRecord {
     protected final <T> List<T> records(String field, Function<JsonNode, T> mapper) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isArray()) throw new FieldTypeError(field, "ARRAY", value);
+        if (!value.isArray()) return mismatch(field, "ARRAY", value);
         List<T> values = new ArrayList<>();
         for (JsonNode item : value) {
-            if (!item.isObject()) throw new FieldTypeError(field, "OBJECT", item);
-            T record = mapper.apply(item);
+            String path = field + "[" + values.size() + "]";
+            if (!item.isObject()) {
+                values.add(mismatch(path, "OBJECT", item));
+                continue;
+            }
+            T record = at(path, item, mapper);
             if (record == null) throw new IllegalArgumentException("record mapper returned null");
             values.add(record);
         }
@@ -43,14 +48,14 @@ public abstract class E10ObservedRecord {
     protected final String text(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isTextual()) throw new FieldTypeError(field, "STRING", value);
+        if (!value.isTextual()) return mismatch(field, "STRING", value);
         return value.textValue();
     }
     /** 已验证返回数字或文本的交换字段，保留 String 接口和原始 JSON 类型。 */
     protected final String numberText(String field) {
         JsonNode node = source.get(field);
         if (node == null || node.isNull()) return null;
-        if (!node.isNumber() && !node.isTextual()) throw new FieldTypeError(field, "NUMBER 或 STRING", node);
+        if (!node.isNumber() && !node.isTextual()) return mismatch(field, "NUMBER 或 STRING", node);
         return node.asText();
     }
 
@@ -58,7 +63,7 @@ public abstract class E10ObservedRecord {
     protected final String booleanText(String field) {
         JsonNode node = source.get(field);
         if (node == null || node.isNull()) return null;
-        if (!node.isBoolean() && !node.isTextual()) throw new FieldTypeError(field, "BOOLEAN 或 STRING", node);
+        if (!node.isBoolean() && !node.isTextual()) return mismatch(field, "BOOLEAN 或 STRING", node);
         return node.asText();
     }
 
@@ -66,21 +71,21 @@ public abstract class E10ObservedRecord {
     protected final Boolean bool(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isBoolean()) throw new FieldTypeError(field, "BOOLEAN", value);
+        if (!value.isBoolean()) return mismatch(field, "BOOLEAN", value);
         return value.booleanValue();
     }
     /** 已观察整数，不推定上下界。 */
     protected final BigInteger integer(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isIntegralNumber()) throw new FieldTypeError(field, "INTEGER", value);
+        if (!value.isIntegralNumber()) return mismatch(field, "INTEGER", value);
         return value.bigIntegerValue();
     }
     /** 已观察JSON数值，使用BigDecimal保留精度；不接受数字字符串。 */
     protected final BigDecimal decimal(String field) {
         JsonNode value = source.get(field);
         if (value == null || value.isNull()) return null;
-        if (!value.isNumber()) throw new FieldTypeError(field, "NUMBER", value);
+        if (!value.isNumber()) return mismatch(field, "NUMBER", value);
         return value.decimalValue();
     }
     /** 交换结果允许数字及其十进制字符串。source 和 JSON 回写始终保留原类型。 */
@@ -90,7 +95,7 @@ public abstract class E10ObservedRecord {
         try {
             return new BigDecimal(node.textValue());
         } catch (NumberFormatException invalid) {
-            throw new FieldTypeError(field, "十进制数字文本", node);
+            return mismatch(field, "十进制数字文本", node);
         }
     }
 
@@ -101,7 +106,7 @@ public abstract class E10ObservedRecord {
         try {
             return new BigInteger(node.textValue());
         } catch (NumberFormatException invalid) {
-            throw new FieldTypeError(field, "整数文本", node);
+            return mismatch(field, "整数文本", node);
         }
     }
 
@@ -111,14 +116,60 @@ public abstract class E10ObservedRecord {
         if (node == null || !node.isTextual()) return bool(field);
         if ("true".equalsIgnoreCase(node.textValue())) return Boolean.TRUE;
         if ("false".equalsIgnoreCase(node.textValue())) return Boolean.FALSE;
-        throw new FieldTypeError(field, "true/false 文本", node);
+        return mismatch(field, "true/false 文本", node);
     }
 
-    /** 仅提供映射字段和类型，绝不拼接原始字段值。 */
+    // DTO 构造器通过方法引用同步嵌套调用。仅在一次响应映射期间收集错误，不返回残缺记录。
+    private static final ThreadLocal<Batch> ACTIVE = new ThreadLocal<>();
+
+    /** 按响应收集类型冲突。每行映射结束后立即恢复原线程上下文。 */
+    public static final class Batch {
+        private String path = "";
+        private final LinkedHashMap<String, String> errors = new LinkedHashMap<>();
+
+        /** 在行内继续检查其余字段；返回的记录仅在整批通过后才可交给调用方。 */
+        public <T> T map(String row, JsonNode node, Function<JsonNode, T> mapper) {
+            Batch previous = ACTIVE.get();
+            ACTIVE.set(this);
+            try {
+                return at(row, node, mapper);
+            } finally {
+                if (previous == null) ACTIVE.remove();
+                else ACTIVE.set(previous);
+            }
+        }
+
+        /** 每类字段错误保留首次出现的完整位置。 */
+        public void verify() {
+            if (!errors.isEmpty()) throw new FieldTypeError(String.join("\n", errors.values()));
+        }
+    }
+
+    private static <T> T at(String segment, JsonNode node, Function<JsonNode, T> mapper) {
+        Batch current = ACTIVE.get();
+        if (current == null) return mapper.apply(node);
+        String parent = current.path;
+        current.path = parent + segment + ".";
+        try {
+            return mapper.apply(node);
+        } finally {
+            current.path = parent;
+        }
+    }
+
+    private static <T> T mismatch(String field, String expected, JsonNode actual) {
+        Batch current = ACTIVE.get();
+        String path = (current == null ? "" : current.path) + field;
+        String types = " 类型不匹配，期望 " + expected + "，实际 " + actual.getNodeType();
+        String message = "ERP 返回字段 " + path + types;
+        if (current == null) throw new FieldTypeError(message);
+        current.errors.putIfAbsent(path.replaceAll("\\[\\d+\\]", "[]") + types, message);
+        return null;
+    }
+
+    /** 只提供字段路径和类型，不含原始字段值。 */
     public static final class FieldTypeError extends IllegalArgumentException {
         private static final long serialVersionUID = 1L;
-        private FieldTypeError(String field, String expected, JsonNode actual) {
-            super("ERP 返回字段 " + field + " 类型不匹配，期望 " + expected + "，实际 " + actual.getNodeType());
-        }
+        private FieldTypeError(String message) { super(message); }
     }
 }

@@ -133,3 +133,7 @@ E10 DTO 可用类级 `@E10ManualMapping` 保护人工映射，维护流程见 [E
 本项目中由项目方自主开发且有权授权的代码采用 [Apache License 2.0](LICENSE)，允许个人和企业按许可条款使用、修改、商业集成及分发。
 
 第三方依赖、鼎捷 E10 原始资料及衍生内容中的第三方权利不在本项目授权范围内。再分发前请查阅[第三方许可与风险清单](THIRD_PARTY.md)。
+
+### E10 单据提交和字段诊断
+
+`E10Exception.isDefinitiveFailure()` 仅在未发送或 ERP 明确全部拒绝时返回 true。其他写入异常须核对原单。类型化 Query 和操作结果映射按响应聚合字段类型错误，`getErrorMessage()` 按行和明细路径列出每类冲突的首个位置，不含字段值。有冲突仍抛 PROTOCOL，不返回部分 DTO。JSON 语法或信封损坏时无法继续遍历。

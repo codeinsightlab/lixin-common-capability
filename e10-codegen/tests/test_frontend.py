@@ -236,6 +236,7 @@ async function main() {
       const key = request.url.split('/').pop()
       calls.push([key, request.data])
       if (key === 'print') assert.equal(request.headers.repeatSubmit, false)
+      if (['create','update'].includes(key)) assert.equal(request.erpSave, true)
       return { data: key === 'print' ? record : { status } }
     } })
   }
@@ -277,7 +278,7 @@ async function main() {
   updated.lines[0].businessQty = 3
   assert.equal(record.lines[0].businessQty, 0)
   canEdit = false
-  await assert.rejects(instance.saveUpdate(updated), /权限/)
+  assert.equal((await instance.saveUpdate(updated)).status, 'failed')
   canEdit = true
   await instance.saveUpdate(updated)
   assert.deepEqual(calls, [['create', { header: { employeeNo: 'E1' }, lines: [] }], ['update', updated]])
@@ -298,6 +299,7 @@ async function main() {
   assert.equal(printed[0].detailField, 'lines')
   assert.equal(printed[0].username, 'user')
   assert.equal(printed[0].record, record)
+  assert.equal(printed[0].detail, list.detail)
   const pending = actions[6].action(ctx)
   instance.scope = 'B'
   await pending

@@ -59,6 +59,7 @@ def validate(d, c):
         if key == 'print':
             require(op['source']=='SDK' and not op['implementation'] and not op['hook'],
                     'print 仅支持使用标准详情打印')
+            op['templateName'] = op['templateName'] or d['title']
             require(op['templateName'].strip() and op['templateName']==op['templateName'].strip(),
                     'print 需指定有效 templateName')
             require(key not in d['writeContracts'], 'print 不属于写入操作')

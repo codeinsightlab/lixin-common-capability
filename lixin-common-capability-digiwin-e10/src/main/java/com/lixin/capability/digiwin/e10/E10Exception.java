@@ -35,6 +35,15 @@ public final class E10Exception extends RuntimeException {
     /** 用于界面纯文本展示。状态判断仍使用 reason 和 outcome，日志使用 getMessage()。 */
     public String getErrorMessage() { return E10ErrorMessages.display(this); }
 
+    /** 仅未发送或有明确整批拒绝证据时，允许用户修改后重提。 */
+    public boolean isDefinitiveFailure() {
+        if (outcome == Outcome.NOT_SENT) return true;
+        if (outcome != Outcome.RESPONSE_RECEIVED || response == null
+                || response.getItemStatus() != E10Response.ItemStatus.ALL_FAILED) return false;
+        return reason == Reason.RESULT_ERROR || (reason == Reason.EXECUTION
+                && response.getExecutionStatus() == E10Response.ExecutionStatus.FAILURE);
+    }
+
     public Reason getReason() { return reason; }
     public Outcome getOutcome() { return outcome; }
     public Integer getHttpStatus() { return httpStatus; }

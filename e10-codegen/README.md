@@ -87,7 +87,7 @@ find "$out/generated" -type f
 
 `@Op(value="void", permission="void", label="作废", requiredInputs="doc_no")` 对应 /void 和 SDK voidOperation。先核实该对象的真实服务及单键契约。作废和删除分别授权，互不替代。
 
-`@Op(value="print", permission="print", label="打印", templateName="普通出库单", detailField="issueLines")` 使用独立 /print 鉴权后按当前工厂重读详情，无需写契约。前端需提供 ErpDocumentV2/printDocument.js 和同名 hiprint 模板。表头平铺，username 为打印人，明细集合名默认 lines，勿与表头重名。打印回调无法证明已出纸。
+`@Op(value="print", permission="print", label="打印", templateName="普通出库单", detailField="issueLines")` 使用独立 /print 鉴权后按当前工厂重读详情，无需写契约。前端使用 ErpDocumentV2/printDocument.js，按详情字段预览，不要求预置数据库模板。
 
 业务可在 business.js 的 configure 中按单据状态设置 list.detail.actions 对应操作的 disabled。写入条件仍由后端和 ERP 校验。未配置的操作不会因分配权限自动生成。
 
@@ -159,3 +159,5 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 ### 标准操作缺失
 
 定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少详情时阻断依赖原单核验的操作。打印复用详情。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。
+
+打印操作沿用独立权限，templateName 可省略，默认使用单据标题。打印传入配置后的 list.detail，按 headerFields 和 detailColumns 及原顺序渲染已授权记录。生成的编辑保存请求设置 erpSave，接入方应把明确拒绝标记为 saveStatus=failed，其他不确定异常保留 unknown 并核对原单。

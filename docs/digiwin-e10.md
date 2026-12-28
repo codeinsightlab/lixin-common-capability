@@ -259,3 +259,7 @@ mvn -o -q -pl lixin-common-capability-digiwin-e10 -Dtest=E10OapiLiveReadIT test
 2. 生成和检查都跳过已确认类的 Java 覆盖。摘要变化、缺失或受保护模型从分组中消失时，在写入前停止。按提示人工合并后再更新摘要。需要恢复自动维护时，移除注解并重新生成。不要只删除注解值。分组生成不会更新全量清单，正式同步须在仓库根目录运行全量生成和检查。
 3. `find-e10.py --fields` 的 manualMapping 标记表示实际实现以手工 Java 为准。清单保留推导的字段契约，标准构造赋值中改变的标量读取器记为 ManualMapping。调拨、库存交易、采购到货 Read 单身和采购退货 Query 行及 Read 表头、明细使用类级保护。到货特采库存单位数量 accept_deviation_inventory_unit_qty 和退货件数（列表 pieces、详情 number_of_pieces）、退货表头原币和本币未税金额及税额、单据顺序、明细已出库业务数量和四项结算金额接受数字或文本。退货明细 minus_stock_in_qty 接受布尔或文本。上述字段保留 String getter 和原始 JSON 类型。摘要不验证手工逻辑，修改后必须运行 Java 映射回归。
 4. 本地有授权原包时运行 `python3 -B scripts/test_e10_manual_mapping.py`，覆盖保留、解除、契约变化和过期删除保护。测试仅操作临时 Java 目录。
+
+### E10 单据提交和字段诊断
+
+`E10Exception.isDefinitiveFailure()` 仅在未发送或 ERP 明确全部拒绝时返回 true。其他写入异常须核对原单。类型化 Query 和操作结果映射按响应聚合字段类型错误，`getErrorMessage()` 按行和明细路径列出每类冲突的首个位置，不含字段值。有冲突仍抛 PROTOCOL，不返回部分 DTO。JSON 语法或信封损坏时无法继续遍历。

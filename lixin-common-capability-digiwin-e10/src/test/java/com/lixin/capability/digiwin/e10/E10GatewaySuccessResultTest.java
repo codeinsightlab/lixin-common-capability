@@ -219,6 +219,40 @@ class E10GatewaySuccessResultTest {
         }
     }
 
+    @Test void aggregatesFieldTypesAcrossHeadersAndNestedLines() throws Exception {
+        String data = "{\"doc_no\":42,\"purchase_return_detail\":[{\"business_qty\":\"PRIVATE-VALUE\","
+                + "\"item_no\":false},null,{\"item_no\":false}]},{\"purchase_return_detail\":{}}";
+        local(200, bytes(readEnvelope(data)), 4096, client -> {
+            PurchaseReturnReadRequest key = new PurchaseReturnReadRequest();
+            key.setDocNo("fixture");
+            E10Exception error = assertThrows(E10Exception.class,
+                    () -> new OapiPoGateway(client).purchaseReturn().read(key));
+            String text = error.getErrorMessage();
+            assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+            assertFalse(error.isDefinitiveFailure());
+            assertTrue(text.contains("result.success[0].doc_no"));
+            assertTrue(text.contains("purchase_return_detail[0].business_qty"));
+            assertTrue(text.contains("purchase_return_detail[0].item_no"));
+            assertTrue(text.contains("purchase_return_detail[1] 类型不匹配"));
+            assertTrue(text.contains("result.success[1].purchase_return_detail"));
+            assertFalse(text.contains("PRIVATE-VALUE"));
+            assertFalse(text.contains("[2].item_no"));
+            assertNotNull(error.getResponse());
+            assertThrows(IllegalArgumentException.class, () -> PurchaseReturnReadResponseData.from(
+                    new ObjectMapper().readTree("{\"doc_no\":42}")));
+        });
+    }
+
+    @Test void aggregatesQueryRowsWithoutReportingValues() throws Exception {
+        String rows = "{\"rows\":[{\"pieces\":false},{\"doc_no\":99}]}";
+        local(200, bytes(envelope("0", rows)), 4096, client -> {
+            E10Exception error = assertThrows(E10Exception.class, () -> new OapiPoGateway(client)
+                    .purchaseReturn().query(E10QueryRequest.builder().build()));
+            assertTrue(error.getErrorMessage().contains("rows[0].pieces"));
+            assertTrue(error.getErrorMessage().contains("rows[1].doc_no"));
+        });
+    }
+
     @Test void returnReadAcceptsNumericAndTextPieceCountsOnly() throws Exception {
         PurchaseReturnReadRequest key = new PurchaseReturnReadRequest();
         key.setDocNo("fixture");

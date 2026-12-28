@@ -2,6 +2,7 @@ package com.lixin.capability.digiwin.e10;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.lixin.capability.digiwin.e10.response.E10ObservedRecord;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -51,13 +52,15 @@ public final class E10OperationResult {
         if (mapper == null) throw new IllegalArgumentException("success mapper is required");
         JsonNode success = response.parameterView().path("result").path("success");
         if (success.isMissingNode() || success.isNull()) return Optional.empty();
+        E10ObservedRecord.Batch batch = new E10ObservedRecord.Batch();
         List<T> records = new ArrayList<>(success.size());
         try {
             for (JsonNode item : success) {
-                T record = mapper.apply(item.deepCopy());
+                T record = batch.map("result.success[" + records.size() + "]", item.deepCopy(), mapper);
                 if (record == null) throw new IllegalArgumentException("success mapper cannot return null");
                 records.add(record);
             }
+            batch.verify();
         } catch (IllegalArgumentException cause) {
             throw E10ContractSupport.malformed(response, "operation success item mapping failed", cause);
         }
