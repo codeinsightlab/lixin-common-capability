@@ -161,3 +161,7 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少详情时阻断依赖原单核验的操作。打印复用详情。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。
 
 打印操作沿用独立权限，templateName 可省略，默认使用单据标题。打印传入配置后的 list.detail，按 headerFields 和 detailColumns 及原顺序渲染已授权记录。生成的编辑保存请求设置 erpSave，接入方应把明确拒绝标记为 saveStatus=failed，其他不确定异常保留 unknown 并核对原单。
+
+### 统一单据弹窗
+
+前端宿主提供 List.vue 的 openDetail 和 Document.vue。每张单据只挂载一个 Document，通过 view、add、edit 切换。生成器按表头和明细分别归并 Java 注解中的同名字段，顺序、标签优先采用 Read，然后是 Create、Update。各操作保留自己的控件、必填项、选择器、权限和提交契约。仅查看可用的字段不进入写请求。business.js 的 configure 扩展接收对应模式的字段投影。

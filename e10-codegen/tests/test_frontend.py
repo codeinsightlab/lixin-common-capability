@@ -56,6 +56,15 @@ class FrontendTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'required'):
             self.render()
 
+    def test_approval_buttons_only_use_declared_header_status(self):
+        for key in ('confirm', 'disConfirm'):
+            self.d['ops'].append(dict(self.d['ops'][0], value=key, permission=key, label=key))
+        model = self.render()['model']
+        for status in ('N', 'Y'):
+            self.assertIn(f"disabled: ({{ header }}) => header.approveStatus !== '{status}'", model)
+        self.d['fields'].remove(self.fields['header', 'approveStatus'])
+        self.assertNotIn('header.approveStatus', self.render()['model'])
+
     def test_picker_contract(self):
         for key, value in [('rowKey', 'wrong'), ('valueField', 'absent'), ('fields', []),
                            ('pageSize', 0), ('fill', ['unitCode=missing']), ('displayField', 'warehouseNoX')]:
@@ -208,8 +217,9 @@ class FrontendTest(unittest.TestCase):
                                         delete=['doc_no'], void=['doc_no'])
         cli.validate(self.d, self.contract)
         files = self.render()
-        self.assertIn('ref="updateEdit" :model="updateEdit" :save="saveUpdate" @saved="savedUpdate"', files['index'])
-        self.assertIn('ref="edit" :model="edit" :save="save" @saved="saved"', files['index'])
+        self.assertEqual(files['index'].count('<erp-document '), 1)
+        self.assertNotIn('<erp-edit', files['index'])
+        self.assertEqual(files['model'].count('field: "businessQty"'), 1)
         subprocess.run(['node', '--experimental-vm-modules', '-e', """
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
@@ -250,8 +260,10 @@ async function main() {
     ...component.methods, scope: 'A', $nextTick() {}, $message: { success() {} },
     $refs: {
       list: { $refs: { detail }, refresh() { refreshed++ }, search() { refreshed++ } },
-      edit: { open(draft) { created = draft }, reset(draft) { created = draft } },
-      updateEdit: { open(draft) { updated = draft } }
+      document: Object.assign(detail, {
+        open(draft, mode) { if (mode === 'add') created = draft; else if (mode === 'edit') updated = draft },
+        reset(draft) { created = draft }
+      })
     }
   }
   Object.assign(instance, component.data.call(instance))
@@ -273,7 +285,7 @@ async function main() {
   await instance.saved({}, true)
   assert.deepEqual(created, { header: {}, lines: [] })
   actions[1].action(ctx)
-  assert.equal(closed, 1)
+  assert.equal(closed, 0)
   assert.deepEqual(updated, { header: row, lines: [{ businessQty: 0 }] })
   updated.lines[0].businessQty = 3
   assert.equal(record.lines[0].businessQty, 0)
@@ -287,7 +299,7 @@ async function main() {
     await action.action(ctx)
     assert.deepEqual(calls.at(-1), [action.key, row])
   }
-  assert.equal(closed, 2)
+  assert.equal(closed, 1)
   assert.equal(refreshed, 5)
   status = 'unknown'
   await assert.rejects(actions[5].action(ctx), /核对/)

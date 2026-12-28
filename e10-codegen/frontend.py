@@ -209,7 +209,7 @@ def validate(d):
         raise ValueError(f"{d['code']} 详情动作需要 read")
     for area in ('editLine', 'updateLine'):
         if sum(f['picker']['multiple'] for f in d['fields'] if f['area'] == area) > 1:
-            raise ValueError(f"{d['code']} {area} Edit.onAdd 仅支持一个多选入口")
+            raise ValueError(f"{d['code']} {area} onAdd 仅支持一个多选入口")
     if not dual and (names['updateHeader'] or names['updateLine']):
         raise ValueError('updateHeader、updateLine 用于同时启用新增与修改的定义')
 
@@ -266,11 +266,34 @@ def field(f):
     return dict(props=data, picker=selector(f) if inline else None)
 
 
+def document_fields(fields, editors):
+    """One ordered definition per header/line key. Keep operation-specific input contracts."""
+    groups = {'headerFields': {}, 'detailColumns': {}}
+    sources = [('view', 'header', 'line')]
+    for key, editor in editors.items():
+        editor['mode'] = 'add' if key == 'create' else 'edit'
+        sources.append((editor['mode'], editor['header'], editor['line']))
+    for mode, header, line in sources:
+        for group, area in zip(groups.values(), (header, line)):
+            for col in fields[area]:
+                props = col['props'].copy()
+                name, label = props.pop('field'), props.pop('label')
+                entry = group.setdefault(name, dict(field=name, label=label, layout={}, modes={}))
+                for key in ('width', 'minWidth', 'fixed'):
+                    if key in props:
+                        entry['layout'].setdefault(key, props.pop(key))
+                entry['modes'][mode] = dict(props=props, picker=col['picker'])
+    return {key: list(group.values()) for key, group in groups.items()}
+
+
 def model(d):
     ops = {op['value']: dict(op, acl=d['permission'] + ':' + op['permission'],
                              client={'delete': 'remove', 'void': 'voidOperation'}.get(op['value'], op['value']))
            for op in d['ops']}
     missing = {k for k in ('create','update') if k in ops and ops[k].get('mode')=='MISSING'}
+    # TODO: 出现其他审核字段时，按单据契约指定表头路径，不在运行时猜测字段别名。
+    approval_field = next((f['name'] for f in d['fields']
+                           if f['area'] == 'header' and f['path'] == 'approve_status'), None)
     buttons = [dict(ops[key], icon='el-icon-' + icon) for key, icon in WRITE_ICONS.items() if key in ops]
     editors = {}
     option_paths = {'search': 'list.searchFields'}
@@ -315,8 +338,8 @@ def model(d):
             group = option_groups.setdefault((source, f['dictType']),
                                              dict(client=client, arg=f['dictType'], targets=[]))
             group['targets'].append((option_paths[f['area']], f['name']))
-    return dict(d=d, imports=d['imports'], ops=ops, edit=edit, buttons=buttons, fields=fields,
-                editors=editors, components=components, defaults=defaults,
+    return dict(d=d, imports=d['imports'], ops=ops, edit=edit, buttons=buttons, fields=fields, approval_field=approval_field,
+                document=document_fields(fields, editors), editors=editors, components=components, defaults=defaults,
                 multi=next(iter(editors.values()))['multi'] if editors else None, clients=clients, selectors=selectors,
                 option_groups=list(option_groups.values()), js=js)
 

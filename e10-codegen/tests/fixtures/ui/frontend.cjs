@@ -50,7 +50,7 @@ async function main() {
   const line = model.namespace.makeLine({ itemCode: 'M1', lotCode: 'L1' })
   assert.equal(line.itemNo, 'M1')
   assert.equal(line.lotNo, 'L1')
-  const edit = model.namespace.editModel({ $set(row, k, v) { row[k] = v } })
+  const edit = model.namespace.documentModel({ $set(row, k, v) { row[k] = v } }).add
   const employee = edit.headerFields.find(field => field.type === 'employeeSelector')
   const header = {}
   employee.onChange('E1', header, { adminUnitCode: 'D1' })

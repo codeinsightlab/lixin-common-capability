@@ -59,7 +59,7 @@ find "$work/output/InventoryView" -type f
 - 调查业务身份、组织和工厂隔离、稳定排序、单别、权限、字段名称与业务含义。按操作独立核实字段。默认 String 只表明 SDK 当前类型，不能推断日期、精度或必填。填写 Document、Op、Field、Picker。确认表头、明细、查询条件、日期范围、展示格式、回填、行键和分页。
 - 支持的候选操作为 query、read、create、update、confirm、disConfirm、delete、void 和可选的本地打印 print。create 和 update 共存时分别用 editHeader/editLine 和 updateHeader/updateLine，修改身份只读。void 核对 SDK voidOperation。print 单独授权并复用 read，指定 templateName、可选 detailField，检查项目打印适配及模板，不登记为 SDK 写入。定义必须有 query 和 read，及各自独立权限。标准读要求工厂与唯一身份可校验。已确认的写入参数优先使用 @Op.requiredInputs，已有 JSON writeContracts 不得与同操作注解重复，核实必填参数及防越权条件。空 before 方法只供可选扩展。不能用空扩展代替业务保障。旧 source=DB、CUSTOM、implementation=BUSINESS 或 hook 交回业务层，保留已有人工实现。
 - 列表通过 Query 参数限定工厂、单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
-- 只引用目标项目已验证并登记的能力。按需确认员工、仓库、物料、库存、字典、单位的实际接口、权限、过滤范围、行键和回填。确认目标 UI 的 List、Detail、Edit 契约。工程差异优先使用配置或 templates 覆盖，不写新生成器。
+- 只引用目标项目已验证并登记的能力。按需确认员工、仓库、物料、库存、字典、单位的实际接口、权限、过滤范围、行键和回填。确认目标 UI 的 List 和 Document 契约。工程差异优先使用配置或 templates 覆盖，不写新生成器。
 - 先在同一隔离目录按上面四条命令执行。检查隔离结果后，要写入授权工程时去掉 `-o` 重跑 validate、preview、generate、check。省略 `--code` 会处理全部定义。隔离目录与实际工程有各自清单，正式写入前必须单独预览。不要手工复制覆盖冲突文件。
 - REGENERATE 按清单保护自动文件。修改定义后重跑，人工扩展 Business.java 和前端 business.js 保留。缺少方法时在人工文件补签名或修正 import 后重试。ONCE 首次生成后全部归人工，切换至 ONCE 时保留源码，禁止直接改回覆盖。新参考代码用未使用的隔离目录生成。
 - 验收包括重复生成、Java 8 编译、目标前端类型检查和构建、浏览器交互、真实权限与范围检查。写操作只在隔离模拟或本地回环测试。真实 ERP 验收需要单独授权，报告生成结果、失败项、人工归属及未验证事项。生成成功不代表生产可用。

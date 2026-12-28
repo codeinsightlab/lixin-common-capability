@@ -1,9 +1,7 @@
 {% macro picker(p) -%}
 { {{ js(p.props)[1:-1] }}, load: query => vm.selectorLoaders[{{ js(p.source) }}](query) }
 {%- endmacro %}
-{% macro group(columns) -%}
-[
-{% for col in columns %}
+{% macro control(col) -%}
 {% if col.picker %}
       {{ js(col.props)[:-1] }},
         selector: {{ picker(col.picker) }},
@@ -14,15 +12,69 @@
 {% endfor %}
         }
 {% endif %}
-      },
+      }
 {% else %}
-      {{ js(col.props) }},
+      {{ js(col.props) }}
 {% endif %}
+{%- endmacro %}
+{% macro group(columns) -%}
+[
+{% for col in columns %}
+      {{ control(col)|trim }},
 {% endfor %}
     ]
 {%- endmacro %}
-/** @returns {import('{{ imports.components }}/model').ListModel} */
-export function listModel(vm) {
+// 表头和明细各维护一次字段顺序。模式只提供该字段的显示或输入属性。
+export function documentModel(vm) {
+{% for key, columns in document.items() %}
+  const {{ key }} = [
+{% for col in columns %}
+    { field: {{ js(col.field) }}, label: {{ js(col.label) }},{% for key, value in col.layout.items() %} {{ key }}: {{ js(value) }},{% endfor %}{{ '\n' -}}
+
+{% for mode, attrs in col.modes.items() %}
+      {{ mode }}: {{ control(attrs)|trim }},
+{% endfor %}
+    },
+{% endfor %}
+  ]
+{% endfor %}
+  const select = (fields, mode) => fields.map(({ view, add, edit, ...layout }) => {
+    const display = view || { type: 'text' }
+    if (mode === 'view') return { ...layout, ...display }
+    const input = mode === 'add' ? add : edit
+    return input ? { ...layout, ...input } : { ...layout, ...display, displayOnly: true }
+  })
+  const layout = mode => ({
+    headerFields: select(headerFields, mode),
+    detailColumns: select(detailColumns, mode)
+  })
+  return {
+{% if 'read' in ops %}
+    view: layout('view'),
+{% endif %}
+{% for editor in editors.values() %}
+    {{ editor.mode }}: {
+      ...layout('{{ editor.mode }}'),
+      title: {{ js(editor.op.label + d.title) }},
+      savePermission: {{ js(editor.op.acl) }},
+{% if editor.op.saveLabel %}
+      saveLabel: {{ js(editor.op.saveLabel) }},
+{% endif %}
+{% if editor.mode == 'edit' and not editor.op.continueLabel %}
+      showContinue: false,
+{% elif editor.op.continueLabel %}
+      continueLabel: {{ js(editor.op.continueLabel) }},
+{% endif %}
+      newLine: () => ({{ js(defaults[editor.line]) }}),
+{% if editor.multi %}
+      onAdd: ({ append }) => vm.pickLines{{ editor.suffix }}(append)
+{% endif %}
+    },
+{% endfor %}
+  }
+}
+
+export function listModel(vm, document) {
   return {
     title: {{ js(d.title) }},
     queryPermission: {{ js(ops.query.acl) }},
@@ -41,8 +93,7 @@ export function listModel(vm) {
       busy: false,
 {% endif %}
       title: {{ js(d.title + '详情') }},
-      headerFields: {{ group(fields.header) }},
-      detailColumns: {{ group(fields.line) }},
+      ...document.view,
       actions: [
 {% if 'update' in ops %}
         {
@@ -53,6 +104,9 @@ export function listModel(vm) {
 {% for op in buttons %}
         {
           key: '{{ op.value }}', icon: '{{ op.icon }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
+{% if approval_field and op.value in ('confirm', 'disConfirm') %}
+          disabled: ({ header }) => header.{{ approval_field }} !== '{{ "N" if op.value == "confirm" else "Y" }}',
+{% endif %}
           confirm: {{ js('确认' + op.label + '当前单据？') }},
           action: context => vm.perform('{{ op.value }}', context)
         },
@@ -72,30 +126,7 @@ export function listModel(vm) {
 export const newHeader = () => ({{ js(defaults.editHeader) }})
 {% endif %}
 {% for editor in editors.values() %}
-{% set edit = editor.op %}
 {% set multi = editor.multi %}
-
-/** @returns {import('{{ imports.components }}/model').EditModel} */
-export function {{ editor.ref }}Model(vm) {
-  return {
-    title: {{ js(edit.label + d.title) }},
-    savePermission: {{ js(edit.acl) }},
-{% if edit.saveLabel %}
-    saveLabel: {{ js(edit.saveLabel) }},
-{% endif %}
-{% if edit.value == 'update' and not edit.continueLabel %}
-    showContinue: false,
-{% elif edit.continueLabel %}
-    continueLabel: {{ js(edit.continueLabel) }},
-{% endif %}
-    headerFields: {{ group(fields[editor.header]) }},
-    detailColumns: {{ group(fields[editor.line]) }},
-    newLine: () => ({{ js(defaults[editor.line]) }}),
-{% if multi %}
-    onAdd: ({ append }) => vm.pickLines{{ editor.suffix }}(append)
-{% endif %}
-  }
-}
 {% if multi %}
 export const {{ editor.picker }} = vm => ({{ picker(multi.selector) }})
 

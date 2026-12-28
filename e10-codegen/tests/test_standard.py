@@ -30,6 +30,15 @@ class StandardTest(unittest.TestCase):
         cli.validate(self.d,self.sdk)
         return backend.model(self.d,self.sdk)
 
+    def test_read_projection_includes_matching_create_fields(self):
+        fields = self.check()['fields']
+        for area, names in [('header', ('employeeNo', 'departmentNo', 'limitWarehouseNo')),
+                            ('line', ('lotNo', 'itemFeatureNo', 'storageSpacesNo'))]:
+            projected = [f['name'] for f in fields[area]]
+            self.assertEqual(len(set(projected)), len(projected))
+            self.assertTrue(set(names) <= set(projected))
+        self.assertNotIn('approveStatus', [f['name'] for f in fields['editHeader']])
+
     def test_write_contract_single_source(self):
         d=dict(ops=[dict(value='confirm', requiredInputs=['doc_no'])])
         self.assertEqual(cli.write_contracts(d,{}),{'confirm':['doc_no']})

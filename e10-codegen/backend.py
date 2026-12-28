@@ -105,6 +105,26 @@ def write_model(doc, op, info, fields):
                 hook='before'+upper(op))
 
 
+def complete_read_fields(fields, outputs):
+    # 只补齐与写入字段路径完全一致的 Read 标量，类型以响应为准。
+    for area, source in (('header', 'editHeader'), ('line', 'editLine')):
+        declared = {f['name'] for f in fields[area]}
+        for f in fields[source]:
+            if f['name'] in declared:
+                continue
+            path = f['path']
+            target = outputs.get(path)
+            if not target or target['name'] != f['name'] or target['kind'] not in SCALARS:
+                print('WARNING Read 无对应字段，详情仅保留位置', path)
+                continue
+            if area == 'line' and fields[area] and path.split('.')[0] != fields[area][0]['path'].split('.')[0]:
+                print('WARNING Read 明细集合不同，详情仅保留位置', path)
+                continue
+            fields[area].append(field_model(dict(area=area, path=path, name=target['name'],
+                                                 kind=target['kind'], operator='')))
+            declared.add(f['name'])
+
+
 def model(d, c):
     sdk = document_operations(c)
     specs = {o['value']: o for o in d['ops']}
@@ -149,6 +169,7 @@ def model(d, c):
             op.update(identity=string_accessor(outputs, identity), scope=None if businessScope and key=="query" else string_accessor(outputs, site),
                       category=string_accessor(outputs, 'doc_type_no') if d['kind'] else None)
             if key=='read':
+                complete_read_fields(fields, outputs)
                 op.update(inputIdentity=string_accessor(info['inputs'], identity),
                           detail=collection(outputs, fields['line']))
         else:

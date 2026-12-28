@@ -1,18 +1,14 @@
 <template>
   <div :key="scope">
-{% if 'read' in ops %}
-    <erp-list ref="list" :model="list" :load="load"
-              :load-detail="detail" detail-permission="{{ ops.read.acl|e }}">
+    <erp-list ref="list" :model="list" :load="load"{% if 'read' in ops %} :open-detail="openView" detail-permission="{{ ops.read.acl|e }}"{% endif %} />
+{% if edit or 'read' in ops %}
+    <erp-document ref="document" :modes="modes"{% if 'read' in ops %} :load="detail"{% endif %} @refresh="$refs.list.refresh()">
       <template #lineTools="scope"><slot name="lineTools" v-bind="scope" /></template>
+      <template #editLineTools="scope"><slot name="editLineTools" v-bind="scope" /></template>
       <template #history="scope"><slot name="history" v-bind="scope" /></template>
-    </erp-list>
-{% else %}
-    <erp-list ref="list" :model="list" :load="load" />
+    </erp-document>
 {% endif %}
 {% for e in editors.values() %}
-    <erp-edit ref="{{ e.ref }}" :model="{{ e.ref }}" :save="{{ e.save }}" @saved="{{ e.saved }}">
-      <template #lineTools="scope"><slot name="editLineTools" v-bind="scope" mode="{{ e.op.value }}" /></template>
-    </erp-edit>
 {% if e.multi %}
     <{{ e.multi.component }} ref="{{ e.picker }}" v-bind="{{ e.picker }}" multiple
         @confirm="appendRows{{ e.suffix }}" @cancel="append{{ e.suffix }} = null" />
@@ -25,8 +21,8 @@
 import { factoryState } from '{{ imports.factory }}'
 import store from '{{ imports.store }}'
 import ErpList from '{{ imports.components }}/List.vue'
-{% if edit %}
-import ErpEdit from '{{ imports.components }}/Edit.vue'
+{% if edit or 'read' in ops %}
+import ErpDocument from '{{ imports.components }}/Document.vue'
 {% endif %}
 {% if 'update' in editors %}
 import { checkPermi } from '{{ imports.permission }}'
@@ -41,16 +37,22 @@ import {{ component }} from '{{ imports.components }}/{{ component }}.vue'
 import { {{ source.export }} as {{ source.alias }} } from '{{ source["import"] }}'
 {% endfor %}
 import * as api from '{{ imports.api }}'
-import { listModel{% if 'create' in editors %}, newHeader{% endif %}{% for e in editors.values() %}, {{ e.ref }}Model{% if e.multi %}, {{ e.picker }}, makeLine{{ e.suffix }}{% endif %}{% endfor %} } from '{{ imports.model }}'
+import { documentModel, listModel{% if 'create' in editors %}, newHeader{% endif %}{% for e in editors.values() %}{% if e.multi %}, {{ e.picker }}, makeLine{{ e.suffix }}{% endif %}{% endfor %} } from '{{ imports.model }}'
 import { configure } from '{{ imports.business }}'
 
 export default {
   name: '{{ d.code }}',
-  components: { ErpList{% if edit %}, ErpEdit{% endif %}{% for component in components %}, {{ component }}{% endfor %} },
+  components: { ErpList{% if edit or 'read' in ops %}, ErpDocument{% endif %}{% for component in components %}, {{ component }}{% endfor %} },
   data() {
-    const list = listModel(this)
+    const modes = documentModel(this)
+    const list = listModel(this, modes)
+{% if 'read' in ops %}
+    modes.view = list.detail
+{% endif %}
 {% for e in editors.values() %}
-    const {{ e.ref }} = {{ e.ref }}Model(this)
+    const {{ e.ref }} = modes.{{ e.mode }}
+    {{ e.ref }}.save = this.{{ e.save }}
+    {{ e.ref }}.saved = this.{{ e.saved }}
 {% endfor %}
 {% if selectors %}
     const selectorLoaders = Object.create(null)
@@ -62,11 +64,11 @@ export default {
 {% set u = editors['update'] %}
     const update = {
       label: {{ js(ops['update'].label) }}, permission: {{ u.ref }}.savePermission, model: {{ u.ref }},
-      open: draft => this.$refs.{{ u.ref }}.open(draft), submit: this.{{ u.save }}
+      open: draft => this.$refs.document.open(draft, 'edit'), submit: this.{{ u.save }}
     }
 {% endif %}
     configure(list, {{ 'edit' if edit else 'undefined' }}, {{ 'update' if 'update' in editors else 'undefined' }}, {{ 'selectorLoaders' if selectors else 'undefined' }})
-    return { list, load: api.pager(){% if selectors %}, selectorLoaders{% endif %}{% for e in editors.values() %}, {{ e.ref }}{% if e.multi %}, {{ e.picker }}: {{ e.picker }}(this), append{{ e.suffix }}: null{% endif %}{% endfor %} }
+    return { list, modes, load: api.pager(){% if selectors %}, selectorLoaders{% endif %}{% for e in editors.values() %}, {{ e.ref }}{% if e.multi %}, {{ e.picker }}: {{ e.picker }}(this), append{{ e.suffix }}: null{% endif %}{% endfor %} }
   },
   computed: {
     scope() {
@@ -92,6 +94,9 @@ export default {
   },
   methods: {
 {% if 'read' in ops %}
+    openView(row) {
+      return this.$refs.document.view(row)
+    },
     detail(row) {
       return api.read({ {{ d.idName }}: row.{{ d.idName }} })
     },
@@ -99,7 +104,7 @@ export default {
 {% if 'print' in ops %}
     async printRecord({ row, header }) {
       const scope = this.scope
-      const detail = this.$refs.list.$refs.detail
+      const detail = this.$refs.document
       const isCurrent = () => !this._isDestroyed && this.scope === scope && !detail._isDestroyed &&
         detail.row === row && detail.record && detail.record.header === header
       if (!isCurrent()) return
@@ -124,7 +129,7 @@ export default {
 {% endfor %}
       }
       const scope = this.scope
-      const detail = this.$refs.list.$refs.detail
+      const detail = this.$refs.document
       this.list.detail.busy = true
       try {
         const result = await actions[key]({ {{ d.idName }}: row.{{ d.idName }} })
@@ -137,7 +142,7 @@ export default {
 {% if 'delete' in ops %}
         if (key === 'delete') {
           this.list.detail.busy = false
-          this.$refs.list.$refs.detail.close()
+          this.$refs.document.close()
           return this.$refs.list.refresh()
         }
 {% endif %}
@@ -167,8 +172,7 @@ export default {
         lines: []
 {% endif %}
       }
-      this.$refs.list.$refs.detail.close()
-      this.$refs.{{ u.ref }}.open(draft)
+      this.$refs.document.open(draft, 'edit')
     },
     async {{ u.save }}(draft) {
       if (!checkPermi([this.{{ u.ref }}.savePermission])) return { status: 'failed', message: '无更新权限' }
@@ -176,7 +180,7 @@ export default {
     },
     async {{ u.saved }}(result, keepAdding) {
       this.$message.success(result.message || '更新成功')
-      if (keepAdding) this.$refs.{{ u.ref }}.cancel()
+      if (keepAdding) this.$refs.document.cancel()
       this.load = api.pager()
       await this.$nextTick()
       return this.$refs.list.refresh()
@@ -186,14 +190,14 @@ export default {
     openCreate() { return api.create({}) },
 {% elif 'create' in editors %}
     openCreate() {
-      this.$refs.edit.open({ header: newHeader(), lines: [] })
+      this.$refs.document.open({ header: newHeader(), lines: [] }, 'add')
     },
     save(draft) {
       return api.create(draft)
     },
     async saved(result, keepAdding) {
       this.$message.success(result.message || '保存成功')
-      if (keepAdding) this.$refs.edit.reset({ header: newHeader(), lines: [] })
+      if (keepAdding) this.$refs.document.reset({ header: newHeader(), lines: [] })
       this.load = api.pager()
       await this.$nextTick()
       return this.$refs.list.search()
