@@ -47,6 +47,9 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual('PurchaseArrivalDisConfirmRequest',
                          self.arrival['operations']['disConfirm']['request'].split('.')[-1])
         self.assertNotIn('om_site_id', self.arrival['operations']['query']['outputs'])
+        quantity = self.arrival['operations']['read']['outputs']['arrival_data_detail.accept_deviation_inventory_unit_qty']
+        self.assertTrue(quantity['manualMapping'])
+        self.assertEqual(('String', 'ManualMapping'), (quantity['kind'], quantity['typeSource']))
 
     def test_distinct_contracts(self):
         read = self.issue['operations']['read']['outputs']
@@ -99,6 +102,12 @@ class CatalogTest(unittest.TestCase):
                 archive.writestr('metadata.json', json.dumps(dict(version=self.sdk['version'], sha256='0' * 64)))
             with self.assertRaisesRegex(ValueError, '索引'):
                 catalog.load('OAPI_MO', 'MO', dict(self.sdk, index=index))
+
+    def test_return_quantity_mapping(self):
+        contract = catalog.load('OAPI_PO', 'PURCHASE_RETURN', self.sdk)
+        pieces = contract['operations']['query']['outputs']['pieces']
+        self.assertTrue(pieces['manualMapping'])
+        self.assertEqual(('String', 'ManualMapping'), (pieces['kind'], pieces['typeSource']))
 
     def test_draft_routing(self):
         text = catalog.draft(self.mo, 'Candidate', 'wk', path='external/page', permission='app:doc')

@@ -276053,8 +276053,8 @@
                       "alias": "accept_deviation_inventory_unit_qty",
                       "name": "acceptDeviationInventoryUnitQty",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "numberText",
+                      "typeSource": "ManualMapping",
                       "description": "特采库存单位数量",
                       "property": "SP_RECEIPT_INVENTORY_QTY"
                     },
@@ -276580,7 +276580,8 @@
                       "description": "自定义字段13",
                       "property": "UDF042"
                     }
-                  ]
+                  ],
+                  "manualMapping": true
                 }
               ]
             },
@@ -293777,8 +293778,8 @@
               "alias": "pieces",
               "name": "pieces",
               "kind": "String",
-              "reader": "text",
-              "typeSource": "default.String",
+              "reader": "numberText",
+              "typeSource": "ManualMapping",
               "description": "件数",
               "definitionType": "Auto",
               "visibleRaw": null
@@ -296913,7 +296914,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "manualMapping": true
         },
         {
           "type": "OAPI_PO_REQUISITION",

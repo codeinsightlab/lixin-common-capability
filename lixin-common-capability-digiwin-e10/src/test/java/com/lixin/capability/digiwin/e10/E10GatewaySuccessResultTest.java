@@ -10,6 +10,10 @@ import com.lixin.capability.digiwin.e10.response.im.TransferDocReadResponseDataT
 import com.lixin.capability.digiwin.e10.response.im.TransactionDocConfirmResponseData;
 import com.lixin.capability.digiwin.e10.response.E10OperationBusinessResponse;
 import com.lixin.capability.digiwin.e10.gateway.OapiImGateway;
+import com.lixin.capability.digiwin.e10.gateway.OapiPoGateway;
+import com.lixin.capability.digiwin.e10.response.po.PurchaseReturnQueryRow;
+import com.lixin.capability.digiwin.e10.request.po.PurchaseArrivalReadRequest;
+import com.lixin.capability.digiwin.e10.response.po.PurchaseArrivalReadResponseDataPurchaseArrivalD;
 import com.lixin.capability.digiwin.e10.gateway.OapiMoGateway;
 import com.lixin.capability.digiwin.e10.request.E10QueryRequest;
 import com.lixin.capability.digiwin.e10.response.E10BusinessResponse;
@@ -189,6 +193,55 @@ class E10GatewaySuccessResultTest {
             assertEquals(new java.math.BigDecimal("1.25"), rows.get(0).getPlanQty());
             assertThrows(UnsupportedOperationException.class, rows::clear);
         });
+    }
+
+    @Test void purchaseReturnQueryPreservesNumericAndTextPieces() throws Exception {
+        String rows = "{\"rows\":[{\"pieces\":0},{\"pieces\":12.5},{\"pieces\":\"001\"},{\"pieces\":null},{}]}";
+        local(200, bytes(envelope("0", rows)), 4096, client -> {
+            java.util.List<PurchaseReturnQueryRow> result = new OapiPoGateway(client)
+                    .purchaseReturn().query(E10QueryRequest.builder().build()).getRows();
+            assertEquals("0", result.get(0).getPieces());
+            assertTrue(result.get(0).getSource().get("pieces").isNumber());
+            assertEquals("12.5", result.get(1).getPieces());
+            assertEquals("001", result.get(2).getPieces());
+            assertNull(result.get(3).getPieces());
+            assertNull(result.get(4).getPieces());
+        });
+        for (String bad : new String[]{"false", "{}", "[]"}) {
+            local(200, bytes(envelope("0", "{\"rows\":[{\"pieces\":" + bad + "}]}")), 4096, client -> {
+                E10Exception error = assertThrows(E10Exception.class, () -> new OapiPoGateway(client)
+                        .purchaseReturn().query(E10QueryRequest.builder().build()));
+                assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+            });
+        }
+    }
+
+    @Test void arrivalBatchReadAllowsNumericDeviationQuantityWithoutChangingText() throws Exception {
+        String field = "accept_deviation_inventory_unit_qty";
+        String data = "{\"arrival_data_detail\":[{\"" + field + "\":2.5},{\"" + field + "\":0},"
+                + "{\"" + field + "\":\"02.50\"},{\"" + field + "\":null},{}]}";
+        local(200, bytes(readEnvelope(data)), 4096, client -> {
+            PurchaseArrivalReadRequest key = new PurchaseArrivalReadRequest();
+            key.setDocNo("fixture");
+            java.util.List<PurchaseArrivalReadResponseDataPurchaseArrivalD> lines = new OapiPoGateway(client)
+                    .purchaseArrival().read(java.util.Collections.singletonList(key)).getRecords().get(0).getArrivalDataDetail();
+            assertEquals("2.5", lines.get(0).getAcceptDeviationInventoryUnitQty());
+            assertTrue(lines.get(0).getSource().get(field).isNumber());
+            assertEquals("0", lines.get(1).getAcceptDeviationInventoryUnitQty());
+            assertEquals("02.50", lines.get(2).getAcceptDeviationInventoryUnitQty());
+            assertNull(lines.get(3).getAcceptDeviationInventoryUnitQty());
+            assertNull(lines.get(4).getAcceptDeviationInventoryUnitQty());
+        });
+        for (String bad : new String[]{"true", "{}", "[]"}) {
+            String invalid = "{\"arrival_data_detail\":[{\"" + field + "\":" + bad + "}]}";
+            local(200, bytes(readEnvelope(invalid)), 4096, client -> {
+                PurchaseArrivalReadRequest key = new PurchaseArrivalReadRequest();
+                key.setDocNo("fixture");
+                E10Exception error = assertThrows(E10Exception.class,
+                        () -> new OapiPoGateway(client).purchaseArrival().read(key));
+                assertEquals(E10Exception.Reason.PROTOCOL, error.getReason());
+            });
+        }
     }
 
     @Test void transferReadPreservesNumericLineFieldsAndLegacyText() throws Exception {

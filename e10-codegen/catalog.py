@@ -91,7 +91,8 @@ def _bind(api, model, routes):
             raise ValueError(f'{service} 操作不匹配或重名，请核对实际 SDK')
         if op['operation'] == 'Query':
             inputs = []
-            outputs = [dict(path='', className=model['queryClass'], fields=model['queryFields'])]
+            outputs = [dict(path='', className=model['queryClass'], fields=model['queryFields'],
+                            manualMapping=model.get('manualMapping', False))]
             request = 'E10QueryRequest'
         else:
             if service not in entries:
