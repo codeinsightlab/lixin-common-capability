@@ -2,7 +2,7 @@
   "sdk": {
     "version": "0.1.0-SNAPSHOT",
     "jar": "${E10_M2}/com/lixin/lixin-common-capability-digiwin-e10/0.1.0-SNAPSHOT/lixin-common-capability-digiwin-e10-0.1.0-SNAPSHOT.jar",
-    "sha256": "4513c62e990c08f0833e569f828d2f36b27f033effca49951bd823a56a2627fb",
+    "sha256": "4677042c2f5e612f5aca3a678950c34020d0219faeffd971e19b4b11c6d289ac",
     "classpath": [
       "${E10_M2}/com/fasterxml/jackson/core/jackson-annotations/2.15.0/jackson-annotations-2.15.0.jar",
       "${E10_M2}/com/fasterxml/jackson/core/jackson-core/2.15.0/jackson-core-2.15.0.jar",

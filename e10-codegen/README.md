@@ -158,7 +158,7 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 
 ### 标准操作缺失
 
-定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少详情时阻断依赖原单核验的操作。打印复用详情。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。
+定义中的 @Op 决定生成范围。SDK 未提供已声明的标准操作时，保留独立权限、前端入口、API、Controller 和 Service。Service 直接抛出明确的 OAPI 缺失异常，不调用 ERP 或 Business。缺失的新增和修改直接调用报错入口，不生成虚构编辑字段。缺少详情时阻断依赖原单核验的操作。打印复用详情。单头或明细的 @Field 可设置 print=false，仅从打印排版排除，默认 true。同一区域同名字段任一模式关闭即不打印。未知操作、契约未绑定、SDK 和索引不一致仍阻止生成。SDK 补齐后重新核对写入契约及字段，再生成并验收。
 
 打印操作沿用独立权限，templateName 可省略，默认使用单据标题。打印传入配置后的 list.detail，按 headerFields 和 detailColumns 及原顺序渲染已授权记录。生成的编辑保存请求设置 erpSave，接入方应把明确拒绝标记为 saveStatus=failed，其他不确定异常保留 unknown 并核对原单。
 
@@ -175,3 +175,5 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 更换 SDK 后同步更新索引和项目摘要，重新编译业务定义。使用查询和详情 BUSINESS_SCOPE 时，在手工 Business 中实现 scopeFilters 和 checkReadScope。
 
 单选字段按公共能力 displayField 取名称，与 valueField 编码组合展示。通过 @Picker.fill 将名称映射到详情字段可用于回显，未映射时名称只保留在选择控件中。请求标记 erpDocument，宿主拦截器已提示的异常可用 erpNotified 标识。
+
+审核、撤审成功后调用 refresh({ deferList: true }) 回读当前详情，关闭时合并刷新一次列表。只查看或仅操作失败不触发列表刷新。删除成功用 close({ skipList: true })，由删除操作刷新列表。

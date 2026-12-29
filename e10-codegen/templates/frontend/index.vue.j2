@@ -142,11 +142,11 @@ export default {
 {% if 'delete' in ops %}
         if (key === 'delete') {
           this.list.detail.busy = false
-          this.$refs.document.close()
+          this.$refs.document.close({ skipList: true })
           return this.$refs.list.refresh()
         }
 {% endif %}
-        await refresh()
+        await refresh({ deferList: key === 'confirm' || key === 'disConfirm' })
       } finally {
         if (!detail._isDestroyed) this.list.detail.busy = false
       }

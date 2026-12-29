@@ -286,6 +286,8 @@ def selector(f):
 def field(f):
     p = f['picker']
     data = {'field': f['name'], 'label': f['label'], 'type': 'text' if p['multiple'] else f['type']}
+    if not f['print']:
+        data['print'] = False
     for k in ('width', 'minWidth', 'fixed', 'required', 'placeholder'):
         if f[k] and not (k == 'required' and p['multiple']):
             data[k] = f[k]
@@ -314,7 +316,7 @@ def document_fields(fields, editors):
                 props = col['props'].copy()
                 name, label = props.pop('field'), props.pop('label')
                 entry = group.setdefault(name, dict(field=name, label=label, layout={}, modes={}))
-                for key in ('width', 'minWidth', 'fixed'):
+                for key in ('width', 'minWidth', 'fixed', 'print'):
                     if key in props:
                         entry['layout'].setdefault(key, props.pop(key))
                 entry['modes'][mode] = dict(props=props, picker=col['picker'])

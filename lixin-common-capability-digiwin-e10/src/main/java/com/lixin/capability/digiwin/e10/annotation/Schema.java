@@ -63,6 +63,8 @@ public final class Schema {
         String fixed() default "";
         boolean required() default false;
         boolean readonly() default false;
+        /** 是否在单据打印中展示该字段，不影响页面和读写契约。 */
+        boolean print() default true;
         Picker picker() default @Picker;
     }
 

@@ -47,6 +47,16 @@ class FrontendTest(unittest.TestCase):
         subprocess.run(['node', '--experimental-vm-modules', FIX/name], input=json.dumps(payload),
                        text=True, check=True)
 
+    def test_print_opt_out(self):
+        self.assertTrue(self.fields['header', 'docNo']['print'])
+        self.assertNotIn('print: false', self.render()['model'])
+        self.fields['header', 'docDate']['print'] = False
+        self.fields['line', 'itemNo']['print'] = False
+        model = self.render()['model']
+        self.assertEqual(model.count('print: false'), 2)
+        for name in ('docDate', 'itemNo'):
+            self.assertRegex(model, 'field: "' + name + '",[^\n]*print: false')
+
     def test_area_specific_types(self):
         self.fields['header', 'docNo']['type'] = 'documentNo'
         with self.assertRaisesRegex(ValueError, 'header/doc_no'):
