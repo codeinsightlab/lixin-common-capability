@@ -2,7 +2,7 @@
   <div :key="scope">
     <erp-list ref="list" :model="list" :load="load"{% if 'read' in ops %} :open-detail="openView" detail-permission="{{ ops.read.acl|e }}"{% endif %} />
 {% if edit or 'read' in ops %}
-    <erp-document ref="document" :modes="modes"{% if 'read' in ops %} :load="detail"{% endif %} @refresh="$refs.list.refresh()">
+    <erp-document ref="document" :page-name="$options.name" :modes="modes"{% if 'create' in ops %} :create-action="createAction"{% endif %}{% if 'read' in ops %} :load="detail"{% endif %} @refresh="$refs.list.refresh()">
       <template #lineTools="scope"><slot name="lineTools" v-bind="scope" /></template>
       <template #editLineTools="scope"><slot name="editLineTools" v-bind="scope" /></template>
       <template #history="scope"><slot name="history" v-bind="scope" /></template>
@@ -71,6 +71,9 @@ export default {
     return { list, modes, load: api.pager(){% if selectors %}, selectorLoaders{% endif %}{% for e in editors.values() %}, {{ e.ref }}{% if e.multi %}, {{ e.picker }}: {{ e.picker }}(this), append{{ e.suffix }}: null{% endif %}{% endfor %} }
   },
   computed: {
+{% if 'create' in ops %}
+    createAction() { return this.list.toolbarActions.find(action => action.key === 'create') },
+{% endif %}
     scope() {
       return JSON.stringify([factoryState.factoryId, store.getters.name])
     }
@@ -176,6 +179,13 @@ export default {
     },
     async {{ u.save }}(draft) {
       if (!checkPermi([this.{{ u.ref }}.savePermission])) return { status: 'failed', message: '无更新权限' }
+{% if editors['update'].displayTargets %}
+      for (const row of draft.lines) {
+{% for target in editors['update'].displayTargets %}
+        delete row[{{ js(target) }}]
+{% endfor %}
+      }
+{% endif %}
       return api.update(draft)
     },
     async {{ u.saved }}(result, keepAdding) {
@@ -198,6 +208,13 @@ export default {
       delete draft.header[{{ js(target) }}]
 {% endfor %}
 {% endfor %}
+{% if editors.create.displayTargets %}
+      for (const row of draft.lines) {
+{% for target in editors.create.displayTargets %}
+        delete row[{{ js(target) }}]
+{% endfor %}
+      }
+{% endif %}
       return api.create(draft)
     },
     async saved(result, keepAdding) {

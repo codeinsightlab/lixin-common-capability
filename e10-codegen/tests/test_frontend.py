@@ -47,6 +47,13 @@ class FrontendTest(unittest.TestCase):
         subprocess.run(['node', '--experimental-vm-modules', FIX/name], input=json.dumps(payload),
                        text=True, check=True)
 
+    def test_line_picker_label_is_local_to_draft(self):
+        self.stock['fill'] = []
+        files = self.render()
+        self.assertIn('"_display_itemNo": "itemName"', files['model'])
+        self.assertIn('delete row["_display_itemNo"]', files['index'])
+        self.assertNotIn('delete row["itemNo"]', files['index'])
+
     def test_print_opt_out(self):
         self.assertTrue(self.fields['header', 'docNo']['print'])
         self.assertNotIn('print: false', self.render()['model'])

@@ -321,7 +321,7 @@ def document_fields(fields, editors):
                         entry['layout'].setdefault(key, props.pop(key))
                 entry['modes'][mode] = dict(props=props, picker=col['picker'])
                 display = props.get('displayField')
-                if display and 'view' in entry['modes']:
+                if display and not display.startswith('_display_') and 'view' in entry['modes']:
                     entry['modes']['view']['props'].setdefault('displayField', display)
     return {key: list(group.values()) for key, group in groups.items()}
 
@@ -371,6 +371,11 @@ def model(d):
                 label = p['displayField'] or pairs(p['fill']).get(cap['displayField'])
                 if label:
                     props['displayField'] = label
+                elif f['area'] in ('editLine', 'updateLine'):
+                    # Keep the selected label with its row across copy and remount.
+                    label = '_display_' + f['name']
+                    props['displayField'] = label
+                    fields[f['area']][-1]['picker']['bindings'][label] = cap['displayField']
                 else:
                     props['selectedNameField'] = cap['displayField']
             if p['multiple']:
@@ -384,6 +389,11 @@ def model(d):
             group = option_groups.setdefault((source, f['dictType']),
                                              dict(client=client, arg=f['dictType'], targets=[]))
             group['targets'].append((option_paths[f['area']], f['name']))
+    for editor in editors.values():
+        columns = fields[editor['line']]
+        # Document already strips displayOnly columns. These labels have no column.
+        editor['displayTargets'] = [col['props']['displayField'] for col in columns
+                                    if col['props'].get('displayField', '').startswith('_display_')]
     return dict(d=d, imports=d['imports'], ops=ops, edit=edit, buttons=buttons, fields=fields, approval_field=approval_field,
                 document=document_fields(fields, editors), editors=editors, components=components, defaults=defaults,
                 multi=next(iter(editors.values()))['multi'] if editors else None, clients=clients, selectors=selectors,
