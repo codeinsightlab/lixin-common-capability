@@ -1,3 +1,5 @@
+{# 列表运行时传入 key，详情在生成时已知操作。 #}
+{% set reverse, approved, pending = 'disConfirm', 'Y', 'N' %}
 {% macro picker(p) -%}
 { {{ js(p.props)[1:-1] }}, load: query => vm.selectorLoaders[{{ js(p.source) }}](query) }
 {%- endmacro %}
@@ -61,9 +63,7 @@ export function documentModel(vm) {
     detailColumns: select(detailColumns, mode)
   })
   return {
-{% if 'read' in ops %}
     view: layout('view'),
-{% endif %}
 {% for editor in editors.values() %}
     {{ editor.mode }}: {
       ...layout('{{ editor.mode }}'),
@@ -102,11 +102,10 @@ export function listModel(vm, document) {
       permission: {{ js(ops.create.acl) }}, action: () => vm.openCreate()
     }],
 {% endif %}
-{% if 'read' in ops %}
-{% if list_approval and ('update' in ops or 'delete' in ops or 'confirm' in ops or 'disConfirm' in ops or 'void' in ops) %}
+{% if list_approval and ('update' in ops or buttons) %}
     listOperations: {
       number: row => row.{{ d.idName }},
-      eligible: (row, key) => row.{{ list_approval }} === (key === 'disConfirm' ? 'Y' : 'N'),
+      eligible: (row, key) => row.{{ list_approval }} === (key === '{{ reverse }}' ? '{{ approved }}' : '{{ pending }}'),
       scope: () => vm.scope,
 {% if 'update' in ops %}
       edit: (row, action) => vm.editRow(row, action),
@@ -128,7 +127,7 @@ export function listModel(vm, document) {
         {
           key: 'update', icon: 'el-icon-edit', label: {{ js(ops['update'].label) }}, permission: {{ js(ops['update'].acl) }},
 {% if approval_field %}
-          disabled: ({ header }) => header.{{ approval_field }} !== 'N',
+          disabled: ({ header }) => header.{{ approval_field }} !== '{{ pending }}',
 {% endif %}
           action: context => vm.openUpdate(context)
         },
@@ -137,7 +136,7 @@ export function listModel(vm, document) {
         {
           key: '{{ op.value }}', icon: '{{ op.icon }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
 {% if approval_field %}
-          disabled: ({ header }) => header.{{ approval_field }} !== '{{ "N" if op.value != "disConfirm" else "Y" }}',
+          disabled: ({ header }) => header.{{ approval_field }} !== '{{ approved if op.value == reverse else pending }}',
 {% endif %}
           confirm: {{ js('确认' + op.label + '当前单据？') }},
           action: context => vm.perform('{{ op.value }}', context)
@@ -151,7 +150,6 @@ export function listModel(vm, document) {
 {% endif %}
       ]
     }
-{% endif %}
   }
 }
 {% if 'create' in editors %}

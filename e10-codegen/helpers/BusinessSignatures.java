@@ -27,7 +27,7 @@ public final class BusinessSignatures extends AbstractProcessor {
                         signature.append(modifier).append(' ');
                 }
                 signature.append(method.getReturnType()).append(' ').append(method.getSimpleName()).append(parameters);
-                System.out.println(type.getQualifiedName() + "\t" + method.getSimpleName() + "\t" + signature);
+                System.out.println(type.getQualifiedName() + "\t" + signature);
             }
         }
         return false;

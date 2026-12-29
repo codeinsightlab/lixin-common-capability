@@ -41,6 +41,7 @@ def read(path, sdk_jar, package=""):
 
 
 def validate(d, c):
+    """Bind a fresh reflected declaration in place. Both projections consume these validated facts."""
     import frontend, catalog
     require(re.fullmatch('[A-Z][A-Za-z0-9]*', d['code']) and re.fullmatch('[a-z][a-z0-9]*', d['module']),
             'code 用大驼峰，module 用小写标识符')
@@ -52,10 +53,12 @@ def validate(d, c):
     enabled = {op['value']: op for op in d['ops']}
     require(len(enabled) == len(d['ops']) and {'query','read'} <= enabled.keys(), '需唯一 query/read 操作')
     require(len({o['permission'] for o in d['ops']}) == len(enabled), '操作权限必须独立')
+    d.update(operations=enabled, sdkOps=ops)
     missing = {key for key in enabled if key in catalog.SUPPORTED and key not in ops}
     # Never let a dependent write bypass the original factory/identity checks.
     for key, op in enabled.items():
         require(re.fullmatch(IDENT,op['permission']) and op['label'].strip(), f'{key} 需独立权限及标签')
+        op['acl'] = d['permission'] + ':' + op['permission']
         if key == 'print':
             require(op['source']=='SDK' and not op['implementation'] and not op['hook'],
                     'print 仅支持使用标准详情打印')
@@ -69,11 +72,14 @@ def validate(d, c):
         require(key in catalog.SUPPORTED, f'不支持的标准操作 {key}')
         require(op['source']=='SDK' and (op['implementation'] in ('','STANDARD') or (key in ('query','read') and op['implementation']=='BUSINESS_SCOPE')) and not op['hook'],
                 f'{key} 仅支持 SDK STANDARD，DB/CUSTOM/完整业务实现请使用独立业务代码')
+        op['sdkMethod'] = 'voidOperation' if key == 'void' else key
         if key in missing:
             op.update(mode='MISSING', method='')
             print('WARNING', d['code'], key, 'OAPI 缺失，仅生成报错入口')
             continue
-        require(not ops[key].get('blocked'), f'{key} SDK 未绑定，请核对契约')
+        info = ops[key]
+        require(not info.get('blocked') and info['method'] == op['sdkMethod'] and info['request'] and info['response'],
+                f'{key} SDK 未绑定，请核对契约')
         op['mode'] = 'STANDARD'
         op['method'] = '' if key in ('query','read') else 'before' + key[0].upper() + key[1:]
         if op['method']:
@@ -81,9 +87,10 @@ def validate(d, c):
             print('WARNING 写入操作需独立现场验收',key)
     identity, site = d['identity'], d['site']
     scoped = enabled['query']['implementation']=='BUSINESS_SCOPE'
-    read_scope = enabled.get('read', {}).get('implementation') == 'BUSINESS_SCOPE'
+    read_scope = enabled['read']['implementation'] == 'BUSINESS_SCOPE'
     require(not read_scope or (scoped and 'read' in ops and 'query' in ops),
             '详情业务范围需要同时提供 Query 业务范围和 Read 接口')
+    d.update(businessScope=scoped and 'query' in ops, readScope=read_scope)
     if scoped:
         d['customScope'] = 'query' in ops and site not in ops['query']['outputs']
         require(not d['kind'] and ('update' not in enabled or 'update' in missing or (read_scope and site == 'om_site_id')),
@@ -91,7 +98,9 @@ def validate(d, c):
         require(site not in (identity, 'om_region_id') and re.fullmatch('[a-z][a-z0-9_]*', site),
                 '请指定详情中的工厂编码字段')
     require(re.fullmatch(r'[a-z][a-z0-9_]*',identity), '缺少明确单据身份')
-    require(re.fullmatch(identity+' (asc|desc)', d['order']), '当前仅支持按唯一身份稳定排序 asc/desc')
+    order = re.fullmatch(identity+' (asc|desc)', d['order'])
+    require(order, '当前仅支持按唯一身份稳定排序 asc/desc')
+    d['direction'] = order[1]
     require(not d['kind'] or re.fullmatch('[A-Za-z0-9_-]+', d['kind']), '非法单别')
     for key in ('query','read'):
         if key in missing:
@@ -103,12 +112,12 @@ def validate(d, c):
                     f'{key} 无法保障当前工厂，交由业务实现')
         require(not d['kind'] or 'doc_type_no' in fields, f'{key} 无法限定单别')
     d['idName'] = next((ops[k]['outputs'][identity]['name'] for k in ('query','read') if k in ops), identity)
-    areas = {'search':'query','list':'query','header':'read','line':'read',
-             'editHeader':'create' if 'create' in enabled else 'update',
-             'editLine':'create' if 'create' in enabled else 'update'}
-    if 'create' in enabled:
-        areas.update(updateHeader='update', updateLine='update')
-    elif 'update' in enabled:
+    areas = {'search':'query','list':'query','header':'read','line':'read'}
+    for key in enabled.keys() & catalog.EDIT:
+        prefix = 'update' if key == 'update' and 'create' in enabled else 'edit'
+        enabled[key]['prefix'] = prefix
+        areas[prefix+'Header'] = areas[prefix+'Line'] = key
+    if 'create' not in enabled and 'update' in enabled:
         selected = {f['area'] for f in d['fields']}
         if selected & {'updateHeader','updateLine'}:
             require(not selected & {'editHeader','editLine'}, '单独修改不能混用 edit 与 update 区域')
@@ -117,7 +126,7 @@ def validate(d, c):
                     f['area'] = 'edit' + f['area'][6:]
     if missing:
         d['fields'] = [f for f in d['fields'] if areas.get(f['area']) not in missing]
-    seen, roots = set(), {}
+    names, roots = {area: set() for area in frontend.AREAS}, {}
     for f in d['fields']:
         a, path = f['area'], f['path']
         key = areas.get(a)
@@ -143,24 +152,24 @@ def validate(d, c):
             input_kind = (key == 'create' and not d['kind'] and a == 'editHeader' and
                           path == 'doc_type_no' and f['required'] and not f['readonly'])
             require(path != site and (path != 'doc_type_no' or input_kind) and (path != identity or (key=='update' and f['readonly'])),context+' 服务端字段禁止用户赋值')
-        require((a,field['name']) not in seen,context+' 同一区域字段名冲突')
-        seen.add((a,field['name']))
+        require(field['name'] not in names[a],context+' 同一区域字段名冲突')
+        names[a].add(field['name'])
         f.update(name=field['name'],kind=field['kind'])
         if 'default.String' in str(field.get('typeSource')):
             print('WARNING default.String 需核查',context)
-    require('query' in missing or ('list',d['idName']) in seen, '列表需投影身份字段')
-    require('read' in missing or any(a=='header' for a,n in seen), '详情不能缺少表头字段')
+    require('query' in missing or d['idName'] in names['list'], '列表需投影身份字段')
+    require('read' in missing or names['header'], '详情不能缺少表头字段')
     for key in (enabled.keys() & catalog.EDIT) - missing:
-        require(any(areas[a]==key for a,n in seen), f'{key} 编辑区域缺少字段')
+        require(any(names[a] for a in areas if areas[a]==key), f'{key} 编辑区域缺少字段')
     if 'print' in enabled:
         detail = enabled['print']['detailField']
         require(re.fullmatch('[a-zA-Z_][a-zA-Z0-9_]*',detail)
                 and detail not in ('constructor','__proto__','prototype','username','toString','valueOf',
                                    'hasOwnProperty','isPrototypeOf','propertyIsEnumerable','toLocaleString',
                                    '__defineGetter__','__defineSetter__','__lookupGetter__','__lookupSetter__')
-                and ('header',detail) not in seen and ('header','username') not in seen,
+                and not {detail,'username'} & names['header'],
                 'print 明细字段 detailField 非法或打印字段与表头冲突')
-    frontend.validate(d)
+    frontend.validate(d, names)
 
 
 def write_contracts(d, doc):
@@ -194,9 +203,10 @@ def generate(args):
     result=[]
     for doc in selected:
         code=doc['code']
-        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),project.definition_path(config,doc))
+        location=project.group_package(config['backend'],doc)
+        package, relative = location
+        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),relative)
         require(definition.name==code+'.java','定义文件名与 code 不一致')
-        package=project.group_package(config['backend'],doc)
         d=None
         if 'object' not in doc:
             d=read(definition,sdk['jar'],package)
@@ -227,7 +237,7 @@ def generate(args):
                  writeContracts=write_contracts(d,doc))
         require(re.fullmatch(ROUTE,d['apiPath']),'非法 API 路径')
         require(doc.get('pagePath',d['path'])==d['path'] and doc.get('permission',d['permission'])==d['permission'],'页面或权限声明冲突')
-        paths=project.layout(d,doc,config['backend'],config['frontend'])
+        paths=project.layout(d,doc,config['backend'],config['frontend'],location)
         validate(d,contract)
         project.verify_capabilities(d,back,ui)
         sources={**backend.render(d,contract,env),**frontend.render(d,env)}
@@ -241,6 +251,7 @@ def generate(args):
             target=project.external(Path.cwd(),args.out)/code
             roots={k:target/k for k in roots}
         outputs={}
+        manual=[]
         for k,text in sources.items():
             side='backend' if k in project.KINDS else 'frontend'
             path=protect.safe(roots[side],paths[k])
@@ -250,7 +261,9 @@ def generate(args):
                 require('package '+d['packages'][k]+';' in text,'模板目标包不一致 '+key)
             require(not re.search(r'{[%#]|{{\s*(?:d|imports|packages)\.',text),'未替换模板变量 '+key)
             outputs[key]=(path,text)
-        meta=dict(code=code,manual=[key for key,(p,_) in outputs.items() if p.name==code+'Business.java' or p==roots['frontend']/paths['business']],roots={k:str(v) for k,v in roots.items()},version=contract['version'],
+            if k in ('Business', 'business'):
+                manual.append(key)
+        meta=dict(code=code,manual=manual,roots={k:str(v) for k,v in roots.items()},version=contract['version'],
                   contract=contract['digest'],sdk=contract['jarSha256'],templates=template_hash,
                   definition=protect.digest(definition.read_bytes()),config=protect.digest(file.read_bytes()))
         if config.get('capabilities'):
@@ -260,7 +273,7 @@ def generate(args):
             project.verify_ui(outputs,ui,config['frontend'].get('aliasRoot','src'))
             for k in retained:
                 if k.startswith('frontend/') and k in outputs:
-                    frontend.verify_extension(outputs[k][0],ui)
+                    frontend.verify_extension(outputs[k][0])
             project.compile_java(outputs,retained,sdk,config['backend'],back)
         batch.plan(manifest,outputs,meta,doc.get('mode',config.get('mode','REGENERATE')),verify,portable=bool(package))
     if args.command=='list':

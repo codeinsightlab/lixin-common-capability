@@ -1,13 +1,11 @@
 <template>
   <div :key="scope">
-    <erp-list ref="list" :model="list" :load="load"{% if 'read' in ops %} :open-detail="openView" detail-permission="{{ ops.read.acl|e }}"{% endif %} />
-{% if edit or 'read' in ops %}
-    <erp-document ref="document" :page-name="$options.name" :modes="modes"{% if 'create' in ops %} :create-action="createAction"{% endif %}{% if 'read' in ops %} :load="detail"{% endif %} @refresh="$refs.list.refresh($event)">
+    <erp-list ref="list" :model="list" :load="load" :open-detail="openView" detail-permission="{{ ops.read.acl|e }}" />
+    <erp-document ref="document" :page-name="$options.name" :modes="modes"{% if 'create' in ops %} :create-action="createAction"{% endif %} :load="detail" @refresh="$refs.list.refresh($event)">
       <template #lineTools="scope"><slot name="lineTools" v-bind="scope" /></template>
       <template #editLineTools="scope"><slot name="editLineTools" v-bind="scope" /></template>
       <template #history="scope"><slot name="history" v-bind="scope" /></template>
     </erp-document>
-{% endif %}
 {% for e in editors.values() %}
 {% if e.multi %}
     <{{ e.multi.component }} ref="{{ e.picker }}" v-bind="{{ e.picker }}" multiple
@@ -21,9 +19,7 @@
 import { factoryState } from '{{ imports.factory }}'
 import store from '{{ imports.store }}'
 import ErpList from '{{ imports.components }}/List.vue'
-{% if edit or 'read' in ops %}
 import ErpDocument from '{{ imports.components }}/Document.vue'
-{% endif %}
 {% if 'update' in editors %}
 import { checkPermi } from '{{ imports.permission }}'
 {% endif %}
@@ -42,13 +38,11 @@ import { configure } from '{{ imports.business }}'
 
 export default {
   name: '{{ d.code }}',
-  components: { ErpList{% if edit or 'read' in ops %}, ErpDocument{% endif %}{% for component in components %}, {{ component }}{% endfor %} },
+  components: { ErpList, ErpDocument{% for component in components %}, {{ component }}{% endfor %} },
   data() {
     const modes = documentModel(this)
     const list = listModel(this, modes)
-{% if 'read' in ops %}
     modes.view = list.detail
-{% endif %}
 {% for e in editors.values() %}
     const {{ e.ref }} = modes.{{ e.mode }}
     {{ e.ref }}.save = this.{{ e.save }}
@@ -96,14 +90,12 @@ export default {
     }
   },
   methods: {
-{% if 'read' in ops %}
     openView(row) {
       return this.$refs.document.view(row)
     },
     detail(row) {
       return api.read({ {{ d.idName }}: row.{{ d.idName }} })
     },
-{% endif %}
 {% if 'print' in ops %}
     async printRecord({ row, header }) {
       const scope = this.scope
@@ -155,7 +147,7 @@ export default {
       }
     },
 {% endif %}
-{% if list_approval and 'update' in ops and 'read' in ops %}
+{% if list_approval and 'update' in ops %}
     async editRow(row, action) {
       const dialog = this.$refs.document
       await dialog.view(row)

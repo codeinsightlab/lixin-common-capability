@@ -64,7 +64,7 @@ find "$out/generated" -type f
 |templates|可选自定义模板根目录，相同相对路径覆盖默认模板|
 |definitions|定义根目录，默认配置文件所在目录|
 |documents|开启 groupByOapi 后可省略整个数组，按定义目录中的 oapi_分组/编码小写/编码.java 自动发现单据。显式配置时使用数组。每项填 code、group、object。module 默认 erp，definition 默认 Code.java，类名、文件名及 code 必须相同|
-|路径与权限|pagePath 和 permission 用于初稿，指定后须与注解一致。apiPath 为后端 URI 前缀，默认取注解 path。路径不加开头斜杠。权限前缀与每个操作独立后缀通过冒号连接|
+|路径与权限|pagePath 和 permission 用于初稿，指定后须与注解一致。apiPath 为后端 URI 前缀，默认取注解 path。路径不加开头斜杠。权限前缀与每个操作独立后缀通过冒号连接。新单据按 OAPI 模块命名，例如前缀 `erp:oapi_im:issue` 与新增后缀 `add` 组成 `erp:oapi_im:issue:add`。已有权限按声明保留|
 |前端文件|view 相对 viewsDirectory，apiFile 相对 apiDirectory 且不带 .js，默认都用 path。files 可按 index、model、api、business 覆盖相对前端根的完整文件名|
 |mode|顶层默认 REGENERATE，单个 document 可覆盖为 ONCE|
 |capabilities|可填写相对于项目配置的 JSON 文件名或内联对象。外部文件直接以能力名为键，生成清单跟踪内容摘要|
@@ -82,7 +82,7 @@ find "$out/generated" -type f
 - Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
 - 列表通过 Query 参数限定工厂、单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
 - 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 @Op 上登记真实身份，例如确认仅需单号时使用 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
-- 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
+- 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。`@Op.source` 仅允许默认 SDK，`@Op.hook` 必须为空。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
 
 ### 作废与打印
 
@@ -94,7 +94,15 @@ find "$out/generated" -type f
 
 ## 公共查询
 
-按实现、验证、登记、使用的顺序接入。在 capabilities 中按 employeeSelector、warehouseSelector、materialSelector、stockSelector、dict、unit 登记。Picker.source 可显式选择已登记的其他键。字典用 dictType，单位用 optionSource="unit"。固定参数、行键、可选字段与库存身份必须来自实际接口。
+按实现、验证、登记、使用的顺序接入。控件由 Field.type 决定，能力键取 Picker.source，省略时使用控件名。品号必须指定来源，示例见下表。
+
+|Field.type|Picker.source|能力配置|
+|---|---|---|
+|employeeSelector、warehouseSelector、supplierSelector、supplyCenterSelector、docTypeSelector|可省略|默认同名能力，也可指定已登记的键|
+|itemSelector|material 或 stock|物料或库存查询|
+|itemSelector|自定义键|在对应能力中提供 itemSource，值为 material 或 stock|
+
+例如 `type="itemSelector", picker=@Picker(source="stock")`。字典用 dictType，单位用 optionSource="unit"。固定参数、行键、可选字段与库存身份必须来自实际接口。
 
 |字段|用途|
 |---|---|
@@ -104,11 +112,11 @@ find "$out/generated" -type f
 |fields、valueField、displayField|真实响应行字段、取值字段和显示字段|
 |rowKey、filters、pageSizeMax、pagination|选择器的唯一行键、支持筛选、分页上限和 rows-total 契约。字典与单位使用各自已验证的选项接口|
 
-例如已登记员工能力时，编辑字段可写 `@Field(area="editHeader", path="employee_no", label="员工", type="employeeSelector", picker=@Picker(fill={"adminUnitCode=departmentNo"}))`。回填左侧是选中行字段，右侧是同一区域已声明的 Java 字段。库存行键不等于物料号。静态校验检查绑定和源码证据，不能证明现场角色、返回数据、工厂范围或查询可用性。
+例如已登记员工能力时，编辑字段可写 `@Field(area="editHeader", path="employee_no", label="员工", type="employeeSelector", picker=@Picker(fill={"adminUnitCode=departmentNo"}))`。回填左侧是选中行字段，右侧是已声明的 Java 字段。新增表头可回填详情表头，编辑明细可回填详情明细的展示字段。仅展示的名称不随草稿提交。库存行键不等于物料号。静态校验检查绑定和源码证据，不能证明现场角色、返回数据、工厂范围或查询可用性。
 
 ## 模板维护与分发
 
-SDK 反射和字段映射在程序端完成。backend.model 与 frontend.model 生成上下文。模板只负责呈现。默认模板采用 RuoYi 风格的权限、响应和工厂契约。项目覆盖 [backend/profile.j2](examples/independent/templates/backend/profile.j2) 可调整 ajaxResult、exception、factory、security、permission、registry、gatewayMethod。若方法签名、返回包装或交互不同，在项目模板根按原目录覆盖对应 .j2。模板使用 Jinja2 StrictUndefined；缺失必要变量或模板将中止。
+cli.validate 绑定操作、权限、编辑区域与字段，frontend.validate 解析选择器和选项。backend.model 与 frontend.model 只读取已绑定的声明，分别生成模板上下文。模板只负责呈现。默认模板采用 RuoYi 风格的权限、响应和工厂契约。项目覆盖 [backend/profile.j2](examples/independent/templates/backend/profile.j2) 可调整 ajaxResult、exception、factory、security、permission、registry、gatewayMethod。若方法签名、返回包装或交互不同，在项目模板根按原目录覆盖对应 .j2。模板使用 Jinja2 StrictUndefined；缺失必要变量或模板将中止。
 
 |模板位置|可用内容|
 |---|---|
@@ -146,13 +154,13 @@ export E10_CODEGEN_CONFIG="$PWD/examples/independent/project.json"
 python3 -B -m unittest discover -s tests -v
 ```
 
-KTG 预设集成验收另需两个已构建的业务工程、Node、TypeScript、Playwright 和本机 Chrome。设置 E10_CODEGEN_CONFIG 为后端 ktg-mes/src/main/java/com/ktg/mes/erp/generated/project.json 绝对路径，UI 为前端根目录，TSC 为 typescript/bin/tsc。回环写入仅发送至测试服务器。浏览器脚本只在临时副本构建。
+KTG 预设集成验收另需两个已构建的业务工程、Node、TypeScript、Playwright 和本机 Chrome。设置 E10_CODEGEN_CONFIG 为后端 ktg-mes/src/main/java/com/ktg/mes/erp/generated/project.json 绝对路径，UI 为前端根目录，TSC 为 typescript/bin/tsc。回环使用 tests/fixtures/ui/Issue.java 的固定契约，写入仅发送至测试服务器。adapters.py 使用宿主 Issue。历史 browser.py 需要 WorkOrder 与 Issue 样例及对应目录布局，不能直接使用当前 MES 的三单输出。
 
 ```sh
 python3 -B tests/integration/loopback.py
 python3 -B tests/integration/ui/adapters.py
 ./codegen generate -c "$E10_CODEGEN_CONFIG" -o "$OUT"
-python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" --tsc "$TSC" --screens "$OUT/screens"
+./codegen check -c "$E10_CODEGEN_CONFIG" -o "$OUT"
 ```
 
 当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，需在新增表头和 requiredInputs 显式声明必填 doc_type_no 才能输入单别。工厂仍由服务端赋值。Business.scopeFilters 默认按声明的工厂字段过滤。Query 无此字段时须提供实际的工厂条件映射，避免生成无范围的查询。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
@@ -177,7 +185,7 @@ python3 -B tests/integration/ui/browser.py --full --ui "$UI" --examples "$OUT" -
 
 单选字段按公共能力 displayField 取名称，与 valueField 编码组合展示。通过 @Picker.fill 将名称映射到详情字段可用于回显，未映射时名称只保留在选择控件中。请求标记 erpDocument，宿主拦截器已提示的异常可用 erpNotified 标识。
 
-审核、撤审成功后调用 refresh({ deferList: true }) 回读当前详情，关闭时合并刷新一次列表。只查看或仅操作失败不触发列表刷新。删除成功用 close({ skipList: true })，由删除操作刷新列表。
+审核、撤审成功后调用 `refresh({ operation: key, deferList: true })` 回读当前详情，关闭时合并刷新一次列表。只查看或仅操作失败不触发列表刷新。删除成功用 close({ skipList: true })，由删除操作刷新列表。
 
 编辑操作可在 @Op 配置 lineTools={"bom","workOrder","stock"}，按需启用 BOM、工单选料和直接分配库存。quantityField 指定数字明细字段，warehouseField 可选，指定限用仓库表头字段。均使用前端模型名。需要库存来源的行内 itemSelector 和支持 picking 的 Document，权限及查询由项目提供。
 

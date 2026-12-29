@@ -20,7 +20,7 @@ async function test(){
     ['loadStock','stock','lotCode']]) {
     const query = {pageNum:2,pageSize:10,filters:{[field]:'X',keyword:'abc',factoryId:8,plant:'BAD',pageNum:1},context:{row:{}}}
     assert.deepEqual(await api.namespace[fn](query),{rows:[{code:'R1'}],total:2})
-    assert.deepEqual(sent,{method:'get',url:'/mes/erp/selector/'+route,params:{[field]:'X',keyword:'abc',pageNum:2,pageSize:10}})
+    assert.deepEqual(sent,{method:'get',erpDocument:true,url:'/mes/erp/selector/'+route,params:{[field]:'X',keyword:'abc',pageNum:2,pageSize:10}})
   }
   console.log('PASS four real GET clients, pagination and filter boundaries')
 }

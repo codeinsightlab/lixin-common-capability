@@ -126,7 +126,7 @@ class Batch:
             old_bytes = current(file)
             self.observed[file] = old_bytes
             data = text.encode()
-            extension = key in meta['manual'] if 'manual' in meta else key.endswith(('Business.java', '/business.js'))
+            extension = key in meta['manual']
             entry = previous.get(key)
             if old_bytes is not None:
                 if extension and mode != 'ONCE':

@@ -80,26 +80,23 @@ def load(file):
 
 
 def group_package(b, doc):
+    """Return the declaration package and relative file. Grouped views share its directory."""
+    name = doc['code'] + '.java'
     if not b.get('groupByOapi', False):
-        return ''
+        return '', doc.get('definition', name)
     if not re.fullmatch(r'[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*', b['basePackage']):
         raise ValueError('非法生成根包')
     if not re.fullmatch(r'OAPI_[A-Z0-9_]+',doc['group']) or not re.fullmatch('[A-Z][a-zA-Z0-9]*',doc['code']):
         raise ValueError('非法 OAPI 分组或单据编码')
     if b.get('packages') or any(k in doc for k in ('files','view','apiFile','definition')):
         raise ValueError('按 OAPI 分组时不能另行覆盖包名或文件路径')
-    return '.'.join([b['basePackage'], doc['group'].lower(), doc['code'].lower()])
+    group, code = doc['group'].lower(), doc['code'].lower()
+    return f"{b['basePackage']}.{group}.{code}", f'{group}/{code}/{name}'
 
 
-def definition_path(config, doc):
-    package = group_package(config['backend'], doc)
-    name = doc['code'] + '.java'
-    return '/'.join([doc['group'].lower(),doc['code'].lower(),name]) if package else doc.get('definition',name)
-
-
-def layout(d,doc,b,f):
+def layout(d,doc,b,f,location):
+    grouped, definition = location
     name=d['code']
-    grouped=group_package(b,doc)
     base=grouped or b['basePackage']+'.'+d['module']+'.generated.'+name.lower()
     if not re.fullmatch(r'[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*',base):
         raise ValueError('Java 包名不合法')
@@ -110,9 +107,8 @@ def layout(d,doc,b,f):
         if not re.fullmatch(r'[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*',p):
             raise ValueError('非法目标包名 '+p)
         paths[k]=source / p.replace('.','/') / (name+k+'.java')
-    view=Path(f.get('viewsDirectory','src/views'))/doc.get('view',d['path'])
-    if grouped:
-        view=Path(f.get('viewsDirectory','src/views'))/doc['group'].lower()/name.lower()
+    folder = Path(definition).parent if grouped else doc.get('view',d['path'])
+    view=Path(f.get('viewsDirectory','src/views'))/folder
     paths.update(index=view/'index.vue',business=view/'business.js',model=view/'model.js',
                  api=view/'api.js' if grouped else Path(f.get('apiDirectory','src/api'))/(doc.get('apiFile',d['path'])+'.js'))
     for kind,value in doc.get('files',{}).items():
@@ -127,18 +123,9 @@ def layout(d,doc,b,f):
 
 
 def verify_capabilities(d,back,ui):
-    used=set()
-    for field in d['fields']:
-        if field['type'].endswith('Selector'):
-            used.add(field['picker']['source'] or field['type'])
-        if field.get('dictType'):
-            used.add('dict')
-        if field.get('optionSource') in ('unit','mesUnit'):
-            used.add('unit')
+    used = {f['capability'] for f in d['fields'] if f['capability']}
     for name in used:
-        cap=d['capabilities'].get(name)
-        if not cap:
-            raise ValueError('目标项目未登记公共能力 '+name)
+        cap=d['capabilities'][name]
         client=safe(ui,cap['clientFile']).read_text()
         transport=safe(ui,cap['transportFile']).read_text() if cap.get('transportFile') else client
         server=safe(back,cap['controllerFile']).read_text()
@@ -225,9 +212,9 @@ def compile_java(outputs, retained, sdk, b, back):
         if expected:
             signatures = {expected: set(), actual: set()}
             for line in proc.stdout.splitlines():
-                owner, *parts = line.split('\t')
-                if owner in signatures and len(parts) == 2:
-                    signatures[owner].add(parts[1])
+                owner, sep, signature = line.partition('\t')
+                if sep and owner in signatures:
+                    signatures[owner].add(signature)
             if not signatures[expected]:
                 errors.append('无法确认 Business 模板中的必要方法')
             for missing in sorted(signatures[expected] - signatures[actual]):

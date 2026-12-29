@@ -211,11 +211,11 @@ class ProtectionTest(unittest.TestCase):
     def test_frontend_hook_signature(self):
         hook = self.root/'custom.js'
         hook.write_text("import {a} from './business'\nexport function configure(list) { a(list) }")
-        frontend.verify_extension(hook, self.root)
+        frontend.verify_extension(hook)
         for text in ['// export function configure() {}', 'export const configure = 3']:
             hook.write_text(text)
             with self.assertRaisesRegex(ValueError, 'configure'):
-                frontend.verify_extension(hook, self.root)
+                frontend.verify_extension(hook)
 
     def test_java_hook_signature_and_visibility(self):
         key = 'backend/DemoBusiness.java'

@@ -52,11 +52,12 @@ class StandardTest(unittest.TestCase):
     def test_grouped_sources(self):
         doc = dict(code='Issue', group='OAPI_IM')
         b = dict(groupByOapi=True, basePackage='demo.erp.generated')
-        paths = project.layout(self.d, doc, b, dict(imports={}, viewsDirectory='src/views/erp'))
+        location = project.group_package(b, doc)
+        paths = project.layout(self.d, doc, b, dict(imports={}, viewsDirectory='src/views/erp'), location)
         self.assertEqual(str(paths['Controller']), 'src/main/java/demo/erp/generated/oapi_im/issue/IssueController.java')
         self.assertEqual(str(paths['api']), 'src/views/erp/oapi_im/issue/api.js')
         self.assertEqual(self.d['imports']['api'], './api')
-        self.assertEqual(project.definition_path(dict(backend=b), doc), 'oapi_im/issue/Issue.java')
+        self.assertEqual(location[1], 'oapi_im/issue/Issue.java')
         with self.assertRaises(ValueError):
             project.group_package(b, dict(doc, group='../escape'))
 
@@ -153,6 +154,41 @@ class StandardTest(unittest.TestCase):
         identity['readonly']=True
         qty['path']='stock_in_detail.item_no'
         with self.assertRaisesRegex(ValueError,'字段不存在'): self.check()
+
+    def test_missing_create_keeps_update_area_and_first_editor_ref(self):
+        import frontend
+        self.d['ops'].append(dict(self.d['ops'][2], value='update', permission='modify'))
+        self.d['writeContracts']['update'] = ['doc_no','stock_in_detail.business_qty']
+        fields = {f['path']:f for f in self.d['fields']}
+        self.d['fields'].extend([
+            dict(fields['doc_no'], area='updateHeader', type='input', readonly=True),
+            dict(fields['stock_in_detail.business_qty'], area='updateLine')])
+        sdk = deepcopy(self.sdk)
+        del sdk['operations']['create']
+        cli.validate(self.d, sdk)
+        before = deepcopy(self.d)
+        java = backend.model(self.d, sdk)
+        page = frontend.model(self.d)
+        self.assertEqual('Update', java['edit']['dtoPrefix'])
+        self.assertEqual(['update'], list(page['editors']))
+        self.assertEqual('edit', page['editors']['update']['ref'])
+        self.assertEqual('updateLine', page['editors']['update']['line'])
+        self.assertEqual(self.d, before)
+
+    def test_shared_permission_and_read_only_projections(self):
+        import frontend
+        self.d['permission'] = 'erp:oapi_im:issue'
+        self.d['ops'][2]['permission'] = 'add'
+        cli.validate(self.d, self.sdk)
+        before = deepcopy(self.d)
+        java = backend.model(self.d, self.sdk)
+        page = frontend.model(self.d)
+        self.assertEqual('erp:oapi_im:issue:add', java['edit']['permission'])
+        self.assertEqual(java['edit']['permission'], page['ops']['create']['acl'])
+        editors = deepcopy(page['editors'])
+        frontend.document_fields(page['fields'], page['editors'])
+        self.assertEqual(page['editors'], editors)
+        self.assertEqual(self.d, before)
 
     def test_update_only_new_or_legacy_areas(self):
         self.d.update(cli.read(ROOT/'tests/integration/IssueEdit.java',configured_sdk()['jar']))
@@ -272,6 +308,7 @@ class StandardTest(unittest.TestCase):
         with self.assertRaises(ValueError): self.check()
 
     def test_missing_capability_files(self):
+        self.check()
         for cap in self.d['capabilities'].values():
             cap['clientFile']='missing.js'
         with TemporaryDirectory() as tmp, self.assertRaises(FileNotFoundError):

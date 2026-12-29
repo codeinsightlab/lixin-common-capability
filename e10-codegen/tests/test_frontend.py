@@ -37,7 +37,7 @@ class FrontendTest(unittest.TestCase):
         self.stock = self.item['picker']
 
     def render(self):
-        frontend.validate(self.d)
+        cli.validate(self.d, self.contract)
         return frontend.render(self.d, self.env)
 
     def run_module(self, name):
@@ -96,6 +96,7 @@ class FrontendTest(unittest.TestCase):
     def test_approval_buttons_only_use_declared_header_status(self):
         for key in ('confirm', 'disConfirm'):
             self.d['ops'].append(dict(self.d['ops'][0], value=key, permission=key, label=key))
+        self.d['writeContracts'].update(confirm=['doc_no'], disConfirm=['doc_no'])
         model = self.render()['model']
         for status in ('N', 'Y'):
             self.assertIn(f"disabled: ({{ header }}) => header.approveStatus !== '{status}'", model)
@@ -128,6 +129,8 @@ class FrontendTest(unittest.TestCase):
             self.render()
         self.d['program'] = 'EXAMPLE.I02'
         model = self.render()['model']
+        self.assertEqual(field['fixed'], '')
+        self.assertEqual(field['fixedFilters'], {'om_site_id':'$factory'})
         self.assertIn('"documentCode": "' + self.d['code'] + '"', model)
         self.assertIn('"fieldPath": "' + field['path'] + '"', model)
         cap['filters'].append('scope_no')
@@ -166,7 +169,7 @@ class FrontendTest(unittest.TestCase):
         self.assertIn('businessQty: row.businessQty',page)
         self.assertNotIn('openCreate', page)
         self.assertNotIn('api.create', page)
-        self.fields['line','businessQty']['path'] = 'other_field'
+        self.d['fields'].remove(self.fields['line','businessQty'])
         with self.assertRaisesRegex(ValueError, 'update'):
             self.render()
 
@@ -209,14 +212,14 @@ class FrontendTest(unittest.TestCase):
             with self.subTest(attrs=attrs), self.assertRaises(ValueError):
                 f=copy.deepcopy(self.item)
                 f['picker'].update(attrs)
-                frontend.check_field(f, {'itemNo'}, set(), self.d['capabilities'])
+                frontend.check_field(f, {'itemNo'}, self.d['capabilities'])
         for attrs in (dict(dictType='../foo'),dict(optionSource='missing'),
                       dict(dictType='sys_yes_no',options=['Y=是']),
                       dict(dictType='sys_yes_no',optionSource='unit'),
                       dict(optionSource='mesUnit', kind='BigDecimal')):
             with self.subTest(attrs=attrs), self.assertRaises(ValueError):
                 f = dict(self.fields['search', 'approveStatus'],type='select',**attrs)
-                frontend.check_field(f,set(),set(),self.d['capabilities'])
+                frontend.check_field(f,set(),self.d['capabilities'])
         self.d['ops'][0]['saveLabel']='不适用'
         with self.assertRaisesRegex(ValueError,'saveLabel'):
             self.render()
@@ -284,11 +287,11 @@ class FrontendTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             js=Path(tmp)/'business.js'
             js.write_text("import demo from './demo'; throw new Error('must not run'); export function configure() {}")
-            frontend.verify_extension(js,Path(tmp))
+            frontend.verify_extension(js)
             for invalid in ('// export function configure() {}','export const configure=1','invalid js ...'):
                 js.write_text(invalid)
                 with self.assertRaisesRegex(ValueError,'configure'):
-                    frontend.verify_extension(js,Path(tmp))
+                    frontend.verify_extension(js)
 
     def test_document_actions(self):
         for key in ('print', 'void', 'disConfirm', 'update', 'confirm', 'delete'):

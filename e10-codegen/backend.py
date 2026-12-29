@@ -1,6 +1,5 @@
 """Build a typed E10 document model. Engineering conventions live in the templates."""
-import re
-from catalog import document_operations, LABELS, READ, EDIT, SUPPORTED
+from catalog import LABELS, READ, EDIT
 
 SCALARS = {'String', 'BigDecimal', 'BigInteger', 'Integer', 'Long', 'Boolean', 'Double',
            'LocalDate', 'LocalDateTime', 'OffsetDateTime', 'LocalTime'}
@@ -63,9 +62,8 @@ def write_model(doc, op, info, fields):
     if op != 'create' and identity not in required:
         raise ValueError(f'{op}: writeContracts 需包含单据身份 {identity}')
     detail = None
-    dual_update = op == 'update' and any(spec['value']=='create' for spec in doc['ops'])
+    prefix = doc['operations'][op].get('prefix')
     if op in EDIT:
-        prefix = 'update' if dual_update else 'edit'
         header, lines = fields[prefix+'Header'], fields[prefix+'Line']
         edit = header + lines
         selected = {f['path'] for f in edit}
@@ -85,13 +83,6 @@ def write_model(doc, op, info, fields):
             raise ValueError('update: 编辑表头必须声明单据身份')
         detail = collection(inputs, lines)
         bound = selected | ({site} if scope else set()) | ({'doc_type_no'} if category else set())
-        for f in edit:
-            path = f['path']
-            item = column(inputs, path)
-            if item['kind'] != f['kind'] or item['name'] != f['name']:
-                raise ValueError(f'{op}: {path} 请求类型或名称不一致')
-            if path == site or (category and path == 'doc_type_no') or (op == 'create' and path == identity):
-                raise ValueError(f'{op}: {path} 不可由用户提供')
     else:
         header, lines = [], []
         bound = {identity}
@@ -100,9 +91,9 @@ def write_model(doc, op, info, fields):
         raise ValueError(f'{op}: 必填参数不存在或未映射 {sorted(missing)}')
     return dict(scope=scope, category=category, identity=identity_setter,
                 resultIdentity=string_accessor(info['outputs'], identity),
-                dtoPrefix='Update' if dual_update else '',
+                dtoPrefix='Update' if prefix == 'update' else '',
                 header=header, lines=lines, detail=detail,
-                hook='before'+upper(op))
+                hook=doc['operations'][op]['method'])
 
 
 def complete_read_fields(fields, outputs):
@@ -126,45 +117,33 @@ def complete_read_fields(fields, outputs):
 
 
 def model(d, c):
-    sdk = document_operations(c)
-    specs = {o['value']: o for o in d['ops']}
-    if not READ <= specs.keys() or not specs.keys() <= SUPPORTED | {'print'}:
-        raise ValueError('需要标准 query/read 及支持的操作')
+    """Java projection after cli.validate, including input/output and required-field checks."""
+    sdk, specs = d['sdkOps'], d['operations']
     fields = {a: [field_model(f) for f in d['fields'] if f['area']==a] for a in AREAS}
     for area in ('search','list','header','editHeader','updateHeader'):
         if any('.' in f['path'] for f in fields[area]):
             raise ValueError(f'{area}: 集合字段仅支持明细区域')
-    readScope = specs.get('read', {}).get('implementation') == 'BUSINESS_SCOPE' and 'read' in sdk
-    businessScope = specs['query']['implementation']=='BUSINESS_SCOPE' and 'query' in sdk
+    readScope, businessScope = d['readScope'], d['businessScope']
     identity, site = d['identity'], d['site']
-    match = re.fullmatch(re.escape(identity) + ' (asc|desc)', d['order'])
-    if not match:
-        raise ValueError('order: 请提供单一稳定键和 asc/desc')
     ops = {}
     for key, spec in specs.items():
-        permission = d['permission']+':'+spec['permission']
+        permission = spec['acl']
         if key == 'print':
-            if spec['mode'] != 'PRINT':
-                raise ValueError('print: 需要打印模板')
             ops[key] = dict(key=key, method='print', service='read', dto='Action', vo='Detail', permission=permission)
             continue
-        if spec['mode']=='MISSING' and key not in sdk and spec['source']=='SDK':
-            method = 'voidOperation' if key=='void' else key
+        if spec['mode']=='MISSING':
+            method = spec['sdkMethod']
             ops[key] = dict(key=key, method=method, service=method, permission=permission,
                             dto='Query' if key=='query' else 'Action',
                             vo={'query':'Page','read':'Detail'}.get(key,'Result'), missing=LABELS[key])
             continue
-        if spec['source'] != 'SDK' or spec['mode'] != 'STANDARD' or spec['hook']:
-            raise ValueError(f'{key}: 仅支持标准 SDK 操作')
         info = sdk[key]
-        if info.get('blocked') or info['method'] != ('voidOperation' if key == 'void' else key) or not info['request'] or not info['response']:
-            raise ValueError(f'{key}: SDK 操作未绑定')
         if key not in EDIT | {'query'} and set(info['inputs']) != {identity}:
             raise ValueError(f'{key}: 需要单一字符串键 {identity}，复合身份请独立定位')
         dto = 'Query' if key=='query' else upper(key) if key in EDIT else 'Action'
         vo = {'query':'Page', 'read':'Detail'}.get(key,'Result')
         op = dict(key=key, request=simple(info['request']), response=simple(info['response']),
-                  dto=dto, vo=vo, permission=permission, method=info['method'], service=info['method'])
+                  dto=dto, vo=vo, permission=permission, method=spec['sdkMethod'], service=spec['sdkMethod'])
         if key in READ:
             outputs = info['outputs']
             op.update(identity=string_accessor(outputs, identity), scope=None if businessScope and key=="query" else string_accessor(outputs, site),
@@ -190,7 +169,7 @@ def model(d, c):
     return dict(d=d, packages=d['packages'], name=d['code'], gateway=simple(c['gateway']),
                 sdkImports=sorted(imports), hooks=sorted([sdk[op['key']]['request'] for op in writes] +
                              ([sdk['read']['response']] if readScope else [])),
-                fields=fields, ops=list(ops.values()), writes=writes, edits=edits, edit=edit, direction=match[1],
+                fields=fields, ops=list(ops.values()), writes=writes, edits=edits, edit=edit, direction=d['direction'],
                 missingOps=missing, hasResult=any(op['vo']=='Result' for op in ops.values()),
                 readScope=readScope,
                 businessScope=businessScope, query=ops['query'], read=ops['read'])

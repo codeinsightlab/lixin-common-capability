@@ -1,6 +1,6 @@
 """KTG profile integration with the real SDK and generated Java, no application startup.
 
-Use a project config containing the Issue sample and the KTG preset. All generated
+Use the KTG preset with the fixed Issue sample expected by Loop.java. All generated
 files and registers are isolated. The SDK client connects to a local stub only.
 """
 import json
@@ -20,38 +20,31 @@ import project
 
 def exercise(config, root):
     settings, sdk, backend, frontend, _, _ = project.load(config)
-    issue = next(d for d in settings['documents'] if d['code'] == 'Issue')
-    definitions = project.external(config.parent, settings.get('definitions', '.'))
-    source = (definitions / project.definition_path(settings, issue)).read_text()
-    grouped = settings['backend'].get('groupByOapi', False)
+    issue = dict(code='Issue', module='wm', group='OAPI_IM', object='TRANSACTION_DOC',
+                 writeContracts=dict(create=['om_site_id','doc_type_no','stock_in_detail.item_no']))
+    source = (HOME/'tests/fixtures/ui/Issue.java').read_text()
     actions = ('confirm', 'disConfirm', 'delete', 'void')
-    if '@Op(value="void"' not in source:
-        extra = ''.join(f',\n        @Op(value="{op}", permission="{op}", label="{op}")' for op in actions)
-        if 'label="新增")' not in source:
-            raise RuntimeError('Expected the Issue sample with create enabled')
-        extra += ',\n        @Op(value="update", permission="update", label="修改"),'
-        extra += '\n        @Op(value="print", permission="print", label="打印", templateName="回环模板")'
-        source = source.replace('label="新增")', 'label="新增")' + extra)
-        source = source.replace('fields={', '''fields={
+    extra = ''.join(f',\n        @Op(value="{op}", permission="{op}", label="{op}")' for op in actions)
+    if 'label="新增")' not in source:
+        raise RuntimeError('Expected the Issue sample with create enabled')
+    extra += ',\n        @Op(value="update", permission="update", label="修改"),'
+    extra += '\n        @Op(value="print", permission="print", label="打印", templateName="回环模板")'
+    source = source.replace('label="新增")', 'label="新增")' + extra)
+    source = source.replace('fields={', '''fields={
         @Field(area="line", path="stock_in_detail.seq", label="序号", type="number"),
         @Field(area="updateHeader", path="doc_no", label="单号", type="input", readonly=true),
         @Field(area="updateLine", path="stock_in_detail.seq", label="序号", type="number", readonly=true),
         @Field(area="updateLine", path="stock_in_detail.business_qty", label="数量", type="number", required=true),''')
-    issue.pop('definition', None)
-    if 'requiredInputs' not in source:
-        issue['writeContracts'].update({op:['doc_no'] for op in actions})
     update = dict(code='IssueEdit', module='wm', group='OAPI_IM', object='TRANSACTION_DOC',
                   writeContracts=dict(update=['doc_no','stock_in_detail.seq','stock_in_detail.business_qty']))
-    if 'requiredInputs' not in source:
-        issue['writeContracts'].update(update['writeContracts'])
+    issue['writeContracts'].update({op:['doc_no'] for op in actions}, **update['writeContracts'])
     loop = (HERE/'Loop.java').read_text()
     for doc, text in [(issue,source),(update,(HERE/'IssueEdit.java').read_text())]:
-        dest = root / project.definition_path(settings,doc)
+        package, relative = project.group_package(settings['backend'],doc)
+        dest = root / relative
         dest.parent.mkdir(parents=True,exist_ok=True)
-        if grouped:
-            package = project.group_package(settings['backend'],doc)
-            if doc is update:
-                text = 'package '+package+';\n'+text
+        if package:
+            text = 'package '+package+';\n'+text
             loop = loop.replace('com.ktg.mes.wm.generated.'+doc['code'].lower()+'.*', package+'.*')
         dest.write_text(text)
     (root/'Loop.java').write_text(loop)

@@ -7,7 +7,7 @@ description: 通过 E10 SDK 离线契约、项目 JSON 和 Java 单据定义生�
 
 先读[公共工具说明](../../README.md)和目标项目约束。只处理原生 SDK 单据。项目已有接口保持原调用链。业务记录、库存锁定、跨单据编排、未知结果恢复和无确定 SDK 映射的操作由项目正常编码。禁止生成业务专用脚本、未实现的 DB/CUSTOM 占位入口或 OAPI 失败切换来源。
 
-启用 groupByOapi 并省略 documents 时，使用 list 查看注解单据。新单据首次 inspect 或 init 指定 `--code 编码 --source 分组 对象 模块`。公共能力可通过 capabilities 引用同目录 JSON 文件。
+启用 groupByOapi 并省略 documents 时，使用 list 查看注解单据。新单据首次 inspect 或 init 指定 `--code 编码 --source 分组 对象 模块`。公共能力可通过 capabilities 引用同目录 JSON 文件。控件、能力键与 itemSource 按[公共查询声明表](../../README.md#公共查询)核对。新单据按 OAPI 模块命名权限，例如 `erp:oapi_im:issue:add`，保留已有声明的权限。
 
 ## 生成前核对
 
@@ -57,7 +57,7 @@ find "$work/output/InventoryView" -type f
 ## 实际工程操作
 
 - 调查业务身份、组织和工厂隔离、稳定排序、单别、权限、字段名称与业务含义。按操作独立核实字段。默认 String 只表明 SDK 当前类型，不能推断日期、精度或必填。填写 Document、Op、Field、Picker。确认表头、明细、查询条件、日期范围、展示格式、回填、行键和分页。
-- 支持的候选操作为 query、read、create、update、confirm、disConfirm、delete、void 和可选的本地打印 print。create 和 update 共存时分别用 editHeader/editLine 和 updateHeader/updateLine，修改身份只读。void 核对 SDK voidOperation。print 单独授权并复用 read，指定 templateName、可选 detailField，检查项目打印适配及模板，不登记为 SDK 写入。定义必须有 query 和 read，及各自独立权限。标准读要求工厂与唯一身份可校验。已确认的写入参数优先使用 @Op.requiredInputs，已有 JSON writeContracts 不得与同操作注解重复，核实必填参数及防越权条件。空 before 方法只供可选扩展。不能用空扩展代替业务保障。旧 source=DB、CUSTOM、implementation=BUSINESS 或 hook 交回业务层，保留已有人工实现。
+- 支持的候选操作为 query、read、create、update、confirm、disConfirm、delete、void 和可选的本地打印 print。create 和 update 共存时分别用 editHeader/editLine 和 updateHeader/updateLine，修改身份只读。void 核对 SDK voidOperation。print 单独授权并复用 read，指定 templateName、可选 detailField，检查项目打印适配及模板，不登记为 SDK 写入。定义必须有 query 和 read，及各自独立权限。标准读要求工厂与唯一身份可校验。已确认的写入参数优先使用 @Op.requiredInputs，已有 JSON writeContracts 不得与同操作注解重复，核实必填参数及防越权条件。空 before 方法只供可选扩展。不能用空扩展代替业务保障。@Op.source 保持 SDK，@Op.hook 留空。旧 source=DB、CUSTOM、implementation=BUSINESS 或 hook 仅用于迁移诊断，交回业务层，保留已有人工实现。
 - 列表通过 Query 参数限定工厂、单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
 - 只引用目标项目已验证并登记的能力。按需确认员工、仓库、物料、库存、字典、单位的实际接口、权限、过滤范围、行键和回填。确认目标 UI 的 List 和 Document 契约。工程差异优先使用配置或 templates 覆盖，不写新生成器。
 - 先在同一隔离目录按上面四条命令执行。检查隔离结果后，要写入授权工程时去掉 `-o` 重跑 validate、preview、generate、check。省略 `--code` 会处理全部定义。隔离目录与实际工程有各自清单，正式写入前必须单独预览。不要手工复制覆盖冲突文件。
@@ -74,7 +74,7 @@ find "$work/output/InventoryView" -type f
 
 单选字段按公共能力 displayField 取名称，与 valueField 编码组合展示。通过 @Picker.fill 将名称映射到详情字段可用于回显，未映射时名称只保留在选择控件中。请求标记 erpDocument，宿主拦截器已提示的异常可用 erpNotified 标识。
 
-审核、撤审成功后调用 refresh({ deferList: true }) 回读当前详情，关闭时合并刷新一次列表。只查看或仅操作失败不触发列表刷新。删除成功用 close({ skipList: true })，由删除操作刷新列表。
+审核、撤审成功后调用 `refresh({ operation: key, deferList: true })` 回读当前详情，关闭时合并刷新一次列表。只查看或仅操作失败不触发列表刷新。删除成功用 close({ skipList: true })，由删除操作刷新列表。
 
 编辑操作可在 @Op 配置 lineTools={"bom","workOrder","stock"}，按需启用 BOM、工单选料和直接分配库存。quantityField 指定数字明细字段，warehouseField 可选，指定限用仓库表头字段。均使用前端模型名。需要库存来源的行内 itemSelector 和支持 picking 的 Document，权限及查询由项目提供。
 

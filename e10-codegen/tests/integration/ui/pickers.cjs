@@ -7,7 +7,7 @@ const calls = []
 const rows = {
   employees: { employeePostId:'P1', employeeCode:'E1', employeeName:'A', adminUnitCode:'D1', adminUnitName:'D' },
   warehouses: { warehouseId:'W1', warehouseCode:'WH1', warehouseName:'Warehouse', warehouseType:'1' },
-  stock: { stockId:'S1', itemCode:'M1', warehouseCode:'WH1', unitCode:'EA', lotCode:'L1', binCode:'B1', featureCode:'F1' },
+  stock: { stockId:'S1', itemName:'Item', specification:'Spec', warehouseName:'Warehouse', unitName:'件', itemCode:'M1', warehouseCode:'WH1', unitCode:'EA', lotCode:'L1', binCode:'B1', featureCode:'F1' },
   materials: { itemId:'I1', itemCode:'M1', itemName:'Item', specification:'Spec', unitName:'EA' }
 }
 const client = new vm.SourceTextModule(fs.readFileSync(process.argv[2], 'utf8'))
@@ -23,6 +23,7 @@ async function mount(files) {
   const page = new vm.SourceTextModule(files['index.vue'].split('<script>')[1].split('</script>')[0])
   await page.link(name => {
     if(name === '@/api/mes/erp/selector') return client
+    if(name === '@/api/system/dict/data') return new vm.SourceTextModule('export function getDicts(){throw Error("unexpected dictionary request")}')
     if(name === '@/utils/request') return transport
     if(name === './model' || name === './business') return new vm.SourceTextModule(files[name.slice(2)+'.js'])
     if(name === '@/utils/permission') return new vm.SourceTextModule('export function checkPermi(){return true}')
@@ -42,7 +43,8 @@ async function test() {
   const issue = await mount(samples.Issue)
   const material = await mount(samples.MaterialPick)
 
-  assert.equal(issue.length,3)
+  assert.equal(issue.length,4)
+  assert.ok(issue.some(f=>f.field==='docTypeNo'))
   assert.equal(material.length,1)
   for(const [field,route,key,value,filters,size] of [
     ['employeeNo','employees','employeePostId','employeeCode',{keyword:'E',adminUnitCode:'D1'},20],
@@ -62,12 +64,15 @@ async function test() {
     assert.equal(call.url,'/mes/erp/selector/'+route)
     assert.equal(call.method,'get')
     assert.deepEqual(call.params,{...filters,pageNum:2,pageSize:size})
-    if(f.onChange) {
+    if(route==='stock') {
+      assert.equal(f.displayField,'itemName')
+      assert.deepEqual(f.copyLine(rows.stock), {itemNo:'M1',itemName:'Item',itemSpec:'Spec',warehouseName:'Warehouse',
+        warehouseNo:'WH1',businessUnitNo:'EA',businessUnitName:'件',lotNo:'L1',storageSpacesNo:'B1',itemFeatureNo:'F1'})
+    } else if(route==='employees' || route==='warehouses') {
       const draft={}
       f.onChange(rows[route][value],draft,rows[route])
-      if(route==='employees') assert.deepEqual(draft,{departmentNo:'D1'})
-      if(route==='stock') assert.deepEqual(draft,{warehouseNo:'WH1',businessUnitNo:'EA',lotNo:'L1',storageSpacesNo:'B1',itemFeatureNo:'F1'})
-    } else assert.ok(route!=='employees' && route!=='stock')
+      assert.deepEqual(draft,route==='employees'?{departmentNo:'D1',employeeName:'A'}:{limitWarehouseName:'Warehouse'})
+    }
   }
   assert.equal(calls.length,4)
   console.log('PASS generated four picker integrations and real client boundaries')
