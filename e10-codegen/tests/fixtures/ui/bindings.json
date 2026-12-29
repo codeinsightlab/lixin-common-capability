@@ -58,7 +58,7 @@
       "pagination": "rows-total",
       "pageSizeMax": 100
     },
-    "materialSelector": {
+    "material": {
       "import": "@/api/test/selector",
       "export": "loadMaterials",
       "url": "/test/materialSelector",
@@ -87,7 +87,7 @@
       "pagination": "rows-total",
       "pageSizeMax": 100
     },
-    "stockSelector": {
+    "stock": {
       "import": "@/api/test/selector",
       "export": "loadStock",
       "url": "/test/stockSelector",
@@ -103,6 +103,7 @@
         "binCode",
         "featureCode",
         "inventoryQty",
+        "unitName",
         "unitCode",
         "warehouseCode",
         "specification",

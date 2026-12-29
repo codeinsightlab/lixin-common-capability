@@ -19,8 +19,7 @@ def render(doc):
 i=render(d)
 m=copy.deepcopy(d)
 m['fields']=[f for f in m['fields'] if f['type'] not in ('employeeSelector','warehouseSelector')]
-next(f for f in m['fields'] if f['type']=='stockSelector').update(type='materialSelector')
-next(f for f in m['fields'] if f['type']=='materialSelector')['picker'].update(fill=[],fields=['@columns'],rowKey='',valueField='',pageSize=20,allowPageSizeChange=True)
+next(f for f in m['fields'] if f['type']=='itemSelector')['picker'].update(source='material',fill=[],fields=['@columns'],rowKey='',valueField='',pageSize=20,allowPageSizeChange=True)
 for f in d['fields']:
     if f['area']=='search' and f['path']=='approve_status':
         f.update(type='select',dictType='sys_yes_no')

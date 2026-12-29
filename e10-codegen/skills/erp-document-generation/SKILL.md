@@ -75,3 +75,7 @@ find "$work/output/InventoryView" -type f
 单选字段按公共能力 displayField 取名称，与 valueField 编码组合展示。通过 @Picker.fill 将名称映射到详情字段可用于回显，未映射时名称只保留在选择控件中。请求标记 erpDocument，宿主拦截器已提示的异常可用 erpNotified 标识。
 
 审核、撤审成功后调用 refresh({ deferList: true }) 回读当前详情，关闭时合并刷新一次列表。只查看或仅操作失败不触发列表刷新。删除成功用 close({ skipList: true })，由删除操作刷新列表。
+
+编辑操作可在 @Op 配置 lineTools={"bom","workOrder","stock"}，按需启用 BOM、工单选料和直接分配库存。quantityField 指定数字明细字段，warehouseField 可选，指定限用仓库表头字段。均使用前端模型名。需要库存来源的行内 itemSelector 和支持 picking 的 Document，权限及查询由项目提供。
+
+品号字段统一使用 type="itemSelector"，通过 @Picker(source="material") 查物料，或 source="stock" 查库存。两者都用 fill 配置回填，库存必须保留库存行身份。自定义数据源需在能力登记中声明 itemSource。

@@ -268,7 +268,7 @@ class StandardTest(unittest.TestCase):
         with self.assertRaises(ValueError): self.check()
 
     def test_missing_capability(self):
-        self.d['capabilities'].pop('stockSelector')
+        self.d['capabilities'].pop('stock')
         with self.assertRaises(ValueError): self.check()
 
     def test_missing_capability_files(self):

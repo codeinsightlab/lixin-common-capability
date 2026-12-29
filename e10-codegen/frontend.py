@@ -11,13 +11,12 @@ PICKERS = {
     'employeeSelector': ('employeeCode', 'employeeName', 'adminUnitCode', 'adminUnitName'),
     'docTypeSelector': ('docTypeNo', 'docTypeName', 'docTypeFullName'),
     'warehouseSelector': ('warehouseCode', 'warehouseName'),
-    'materialSelector': ('itemCode', 'itemName', 'specification', 'unitName'),
-    'stockSelector': ('itemCode', 'itemName', 'warehouseName', 'lotCode', 'binCode', 'featureCode',
-                      'inventoryQty', 'unitCode', 'warehouseCode', 'specification'),
+    'itemSelector': ('itemCode', 'itemName', 'specification', 'unitName'),
 }
+STOCK_FIELDS = {'warehouseName', 'lotCode', 'binCode', 'featureCode', 'inventoryQty', 'unitCode', 'warehouseCode'}
 PICKER_PROPS = {
-    'splitItem': 'stockSelector', 'lotFilter': 'stockSelector', 'showAvailable': 'stockSelector',
-    'keywordOnly': 'materialSelector', 'categoryOptions': 'materialSelector', 'typeOptions': 'warehouseSelector',
+    'splitItem': 'itemSelector', 'lotFilter': 'stock', 'showAvailable': 'stock',
+    'keywordOnly': 'itemSelector', 'categoryOptions': 'material', 'typeOptions': 'warehouseSelector',
 }
 FIELDS = {'input', 'textarea', 'number', 'date', 'dateRange', 'select'} | set(PICKERS)
 CELLS = {'text', 'number', 'amount', 'date', 'status'}
@@ -63,6 +62,8 @@ def initial(f):
 
 
 def capability_key(f):
+    if f['type'] == 'itemSelector' and not f['picker']['source']:
+        raise ValueError('品号 itemSelector 需要 Picker.source')
     if f['type'] in PICKERS:
         return f['picker']['source'] or f['type']
     if f['dictType']:
@@ -90,9 +91,17 @@ def binding(f, capabilities):
 
 
 def check_picker(f, names, cap):
+    f.pop("itemSource", None)
     p = f['picker']
+    if f['type'] == 'itemSelector':
+        source = cap.get('itemSource', p['source'])
+        if source not in ('material', 'stock'):
+            raise ValueError('品号来源需登记为 material 或 stock')
+        if p['splitItem'] and p['keywordOnly']:
+            raise ValueError('splitItem 与 keywordOnly 不能同时启用')
+        f['itemSource'] = source
     for key, component in PICKER_PROPS.items():
-        if p[key] and f['type'] != component:
+        if p[key] and component not in (f['type'], f.get('itemSource')):
             raise ValueError(f'Picker.{key} 仅用于 {component}')
     if f['type'] not in PICKERS:
         if any(p[k] for k in ('source', 'rowKey', 'fill', 'valueField', 'displayField',
@@ -107,7 +116,7 @@ def check_picker(f, names, cap):
         raise ValueError('选择器 pageSize 超过登记的分页上限')
     if not set(pairs(p['fixedFilters'])) <= set(cap['filters']) or not set(p['hiddenFilters']) <= set(cap['filters']):
         raise ValueError('公共 Picker 不支持该查询条件')
-    if f['type'] == 'stockSelector':
+    if f.get('itemSource') == 'stock':
         if p['rowKey'] and p['rowKey'] != cap.get('rowKey'):
             raise ValueError('库存 Picker 必须使用已登记的行身份')
         if not p['valueField'] and f['path'].split('.')[-1] != 'item_no':
@@ -123,6 +132,8 @@ def check_picker(f, names, cap):
     if not set(p['fields']) <= set(cap['fields']):
         raise ValueError('公共 Picker.fields 包含接口未返回的字段')
     visible = set(PICKERS[f['type']])
+    if f.get('itemSource') == 'stock':
+        visible.update(STOCK_FIELDS)
     if p['showAvailable']:
         visible.add('availableQty')
     if p['categoryOptions']:
@@ -144,7 +155,7 @@ def check_picker(f, names, cap):
         raise ValueError('Picker.displayField 必须是 fill 回填的目标字段')
     if not all(map(valid_key, [*pairs(p['fixedFilters']), *p['hiddenFilters']])):
         raise ValueError('Picker 过滤项名称无效')
-    if p['multiple'] and (f['area'] not in ('editLine', 'updateLine') or f['type'] not in {'materialSelector', 'stockSelector'}
+    if p['multiple'] and (f['area'] not in ('editLine', 'updateLine') or f['type'] != 'itemSelector'
                           or p['displayField'] or f['readonly']):
         raise ValueError('多选仅限独立库存或物料弹窗追加编辑明细，明细展示 valueField')
 
@@ -239,6 +250,20 @@ def validate(d):
     for area in ('editLine', 'updateLine'):
         if sum(f['picker']['multiple'] for f in d['fields'] if f['area'] == area) > 1:
             raise ValueError(f"{d['code']} {area} onAdd 仅支持一个多选入口")
+    for op in d['ops']:
+        tools = op.get('lineTools', [])
+        qty, warehouse = op.get('quantityField'), op.get('warehouseField')
+        if not (tools or qty or warehouse):
+            continue
+        if op['value'] not in ('create', 'update') or not tools or set(tools) - {'bom', 'workOrder', 'stock'}:
+            raise ValueError('lineTools 仅用于新增或修改，支持 bom、workOrder、stock')
+        prefix = 'update' if dual and op['value'] == 'update' else 'edit'
+        lines = [f for f in d['fields'] if f['area'] == prefix + 'Line']
+        stocks = [f for f in lines if f.get('itemSource') == 'stock' and not f['picker']['multiple']]
+        if len(stocks) != 1 or not any(f['name'] == qty and f['type'] == 'number' for f in lines):
+            raise ValueError('lineTools 需要一个库存来源的行内 itemSelector 和数字明细 quantityField')
+        if warehouse and warehouse not in names[prefix + 'Header']:
+            raise ValueError('warehouseField 必须是当前表头字段')
     if not dual and (names['updateHeader'] or names['updateLine']):
         raise ValueError('updateHeader、updateLine 用于同时启用新增与修改的定义')
 
@@ -266,6 +291,8 @@ def validate(d):
 def selector(f):
     p = f['picker']
     config = {k: p[k] for k in ('rowKey', 'pageSize', 'allowPageSizeChange')}
+    if f['type'] == 'itemSelector':
+        config['source'] = f['itemSource']
     for key in PICKER_PROPS:
         if p[key]:
             config[key] = options(p[key]) if key.endswith('Options') else p[key]

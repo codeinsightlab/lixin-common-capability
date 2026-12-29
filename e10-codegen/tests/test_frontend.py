@@ -47,6 +47,18 @@ class FrontendTest(unittest.TestCase):
         subprocess.run(['node', '--experimental-vm-modules', FIX/name], input=json.dumps(payload),
                        text=True, check=True)
 
+    def test_picking_is_opt_in_per_operation(self):
+        self.assertNotIn('picking:', self.render()['model'])
+        op = next(o for o in self.d['ops'] if o['value'] == 'create')
+        op.update(lineTools=['workOrder'], quantityField='businessQty', warehouseField='')
+        self.assertIn('picking: { tools: ["workOrder"]', self.render()['model'])
+        op['warehouseField'] = 'unknown'
+        with self.assertRaisesRegex(ValueError, 'warehouseField'):
+            self.render()
+        op.update(warehouseField='', quantityField='itemNo')
+        with self.assertRaisesRegex(ValueError, 'quantityField'):
+            self.render()
+
     def test_line_picker_label_is_local_to_draft(self):
         self.stock['fill'] = []
         files = self.render()
@@ -158,13 +170,15 @@ class FrontendTest(unittest.TestCase):
         for kind, expected, column in [
             ('employeeSelector', 'employeeCode', 'adminUnitName'),
             ('warehouseSelector', 'warehouseCode', 'warehouseName'),
-            ('materialSelector', 'itemCode', 'specification'),
-            ('stockSelector', 'itemCode', 'binCode')
+            ('material', 'itemCode', 'specification'),
+            ('stock', 'itemCode', 'binCode')
         ]:
             with self.subTest(kind=kind):
                 f = copy.deepcopy(self.item)
-                f['type'] = kind
+                item = kind in ('stock', 'material')
+                f['type'] = 'itemSelector' if item else kind
                 p = f['picker']
+                p['source'] = kind if item else ''
                 p.update(fields=['@columns'], fill=[], valueField='', rowKey='')
                 cap = self.d['capabilities'][kind]
                 frontend.check_picker(f, {'itemNo'},cap)
@@ -175,14 +189,14 @@ class FrontendTest(unittest.TestCase):
                 frontend.check_picker(f, {'itemNo'},cap)
                 self.assertEqual(column,p['valueField'])
         self.stock.update(fields=['@columns'],valueField='',splitItem=True,lotFilter=True,showAvailable=True)
-        self.d['capabilities']['stockSelector']['fields'].append('availableQty')
+        self.d['capabilities']['stock']['fields'].append('availableQty')
         self.render()
         self.assertIn('availableQty',self.stock['fields'])
         for key in ('splitItem','lotFilter','showAvailable'):
             self.assertTrue(frontend.selector(self.item)['props'][key])
 
     def test_unsupported_capabilities(self):
-        for attrs in (dict(keywordOnly=True),dict(typeOptions=['A=类型']),dict(source='unknown'),
+        for attrs in (dict(keywordOnly=True,splitItem=True),dict(typeOptions=['A=类型']),dict(source='unknown'),
                       dict(source='/made/up'),dict(categoryOptions=['A=分类'])):
             with self.subTest(attrs=attrs), self.assertRaises(ValueError):
                 f=copy.deepcopy(self.item)
@@ -211,7 +225,7 @@ class FrontendTest(unittest.TestCase):
 
     def test_public_stock_guards_and_explicit_value(self):
         names={'itemNo','warehouseNo','businessUnitNo','lotNo','storageSpacesNo','itemFeatureNo'}
-        cap=self.d['capabilities']['stockSelector']
+        cap=self.d['capabilities']['stock']
         for attrs in (dict(showAvailable=True),dict(pageSize=101),dict(rowKey='itemCode'),
                       dict(fixedFilters=['plantCode=OTHER']),dict(fields=['stockId','itemCode','availableQty'])):
             with self.subTest(attrs=attrs), self.assertRaises(ValueError):
@@ -229,11 +243,17 @@ class FrontendTest(unittest.TestCase):
         self.assertEqual('WH1',output['fixedFilters']['warehouseCode'])
         self.assertEqual(37,output['pageSize'])
 
+    def test_item_selector_requires_source(self):
+        self.stock['source'] = ''
+        with self.assertRaisesRegex(ValueError, 'Picker.source'):
+            self.render()
+
     def test_explicit_source_requires_registration(self):
         self.stock['source']='alternate'
         with self.assertRaisesRegex(ValueError,'未登记'):
             self.render()
-        cap=dict(self.d['capabilities']['stockSelector'])
+        cap=dict(self.d['capabilities']['stock'])
+        cap['itemSource']='stock'
         cap['import']='@/inventory'
         cap['export']='loadBalance'
         self.d['capabilities']['alternate']=cap
@@ -243,7 +263,7 @@ class FrontendTest(unittest.TestCase):
         self.assertNotIn('@/inventory',files['business'])
 
     def test_undeclared_selector_fails_before_render(self):
-        del self.d['capabilities']['stockSelector']
+        del self.d['capabilities']['stock']
         with self.assertRaisesRegex(ValueError,'未登记'):
             self.render()
 

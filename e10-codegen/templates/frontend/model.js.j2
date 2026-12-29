@@ -69,6 +69,9 @@ export function documentModel(vm) {
       ...layout('{{ editor.mode }}'),
       title: {{ js(editor.op.label + d.title) }},
       savePermission: {{ js(editor.op.acl) }},
+{% if editor.op.get('lineTools') %}
+      picking: { tools: {{ js(editor.op.lineTools) }}, quantityField: {{ js(editor.op.quantityField) }}, warehouseField: {{ js(editor.op.warehouseField) }} },
+{% endif %}
 {% if editor.op.saveLabel %}
       saveLabel: {{ js(editor.op.saveLabel) }},
 {% endif %}

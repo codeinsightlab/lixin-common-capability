@@ -39,6 +39,10 @@ public final class Schema {
         String label() default "";
         /** Verified ERP request paths, independent of UI validation. Only for write operations. */
         String[] requiredInputs() default {};
+        /** Material picking tools and their editor model field names. */
+        String[] lineTools() default {};
+        String quantityField() default "";
+        String warehouseField() default "";
         String saveLabel() default "";
         String continueLabel() default "";
         /** Print only. The existing HiPrint template name and its table binding. */
