@@ -10,7 +10,7 @@ export async function {{ op.client }}(data) {
 export function pager() {
   let version = 0
   let cached
-  return async ({ filters, pageSize, pageNum }) => {
+  return async ({ filters, pageSize, pageNum, removed = 0 }) => {
     const current = ++version
     const page = await query({ ...filters, pageNum, pageSize })
     if (!page.scope) throw new Error('列表缺少工厂及用户范围')
@@ -18,7 +18,7 @@ export function pager() {
     let total = page.total
     if (total == null && pageNum > 1) {
       if (cached && cached.key === key) {
-        total = cached.total
+        total = Math.max(0, cached.total - removed)
       } else {
         const first = await query({ ...filters, pageNum: 1, pageSize })
         if (first.scope !== page.scope) throw new Error('查询范围已变化，请重新查询')

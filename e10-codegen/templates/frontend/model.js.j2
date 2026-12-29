@@ -113,7 +113,7 @@ export function listModel(vm, document) {
 {% endif %}
 {% if buttons %}
       execute: (key, row) => vm.executeOperation(key, row),
-      invalidate: () => vm.resetPager()
+      statusField: {{ js(list_approval) }}
 {% endif %}
     },
 {% endif %}

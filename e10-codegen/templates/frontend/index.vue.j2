@@ -2,7 +2,7 @@
   <div :key="scope">
     <erp-list ref="list" :model="list" :load="load"{% if 'read' in ops %} :open-detail="openView" detail-permission="{{ ops.read.acl|e }}"{% endif %} />
 {% if edit or 'read' in ops %}
-    <erp-document ref="document" :page-name="$options.name" :modes="modes"{% if 'create' in ops %} :create-action="createAction"{% endif %}{% if 'read' in ops %} :load="detail"{% endif %} @refresh="$refs.list.refresh()">
+    <erp-document ref="document" :page-name="$options.name" :modes="modes"{% if 'create' in ops %} :create-action="createAction"{% endif %}{% if 'read' in ops %} :load="detail"{% endif %} @refresh="$refs.list.refresh($event)">
       <template #lineTools="scope"><slot name="lineTools" v-bind="scope" /></template>
       <template #editLineTools="scope"><slot name="editLineTools" v-bind="scope" /></template>
       <template #history="scope"><slot name="history" v-bind="scope" /></template>
@@ -133,7 +133,6 @@ export default {
       }
       return actions[key]({ {{ d.idName }}: row.{{ d.idName }} })
     },
-    resetPager() { this.load = api.pager() },
     async perform(key, { row, refresh }) {
       const scope = this.scope
       const detail = this.$refs.document
@@ -143,17 +142,14 @@ export default {
         if (result.status !== 'success') throw new Error(result.message || '单据操作未确认，请核对')
         if (this._isDestroyed || this.scope !== scope || detail._isDestroyed) return
         this.$message.success(result.message || '操作成功')
-        this.load = api.pager()
-        await this.$nextTick()
-        if (this._isDestroyed || this.scope !== scope || detail._isDestroyed) return
 {% if 'delete' in ops %}
         if (key === 'delete') {
           this.list.detail.busy = false
           this.$refs.document.close({ skipList: true })
-          return this.$refs.list.refresh()
+          return this.$refs.list.refresh({ operation: key })
         }
 {% endif %}
-        await refresh({ deferList: key === 'confirm' || key === 'disConfirm' })
+        await refresh({ operation: key, deferList: key === 'confirm' || key === 'disConfirm' })
       } finally {
         if (!detail._isDestroyed) this.list.detail.busy = false
       }
@@ -205,8 +201,6 @@ export default {
     async {{ u.saved }}(result, keepAdding) {
       this.$message.success(result.message || '更新成功')
       if (keepAdding) this.$refs.document.cancel()
-      this.load = api.pager()
-      await this.$nextTick()
       return this.$refs.list.refresh()
     },
 {% endif %}
@@ -234,8 +228,6 @@ export default {
     async saved(result, keepAdding) {
       this.$message.success(result.message || '保存成功')
       if (keepAdding) this.$refs.document.reset({ header: newHeader(), lines: [] })
-      this.load = api.pager()
-      await this.$nextTick()
       return this.$refs.list.search()
     },
 {% endif %}
