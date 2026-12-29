@@ -217,9 +217,8 @@ export default {
 {% endif %}
       return api.create(draft)
     },
-    async saved(result, keepAdding) {
+    async saved(result) {
       this.$message.success(result.message || '保存成功')
-      if (keepAdding) this.$refs.document.reset({ header: newHeader(), lines: [] })
       return this.$refs.list.search()
     },
 {% endif %}

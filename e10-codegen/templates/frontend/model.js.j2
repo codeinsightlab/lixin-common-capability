@@ -1,4 +1,3 @@
-{# 列表运行时传入 key，详情在生成时已知操作。 #}
 {% set reverse, approved, pending = 'disConfirm', 'Y', 'N' %}
 {% macro picker(p) -%}
 { {{ js(p.props)[1:-1] }}, load: query => vm.selectorLoaders[{{ js(p.source) }}](query) }
@@ -80,6 +79,9 @@ export function documentModel(vm) {
 {% elif editor.op.continueLabel %}
       continueLabel: {{ js(editor.op.continueLabel) }},
 {% endif %}
+{% if editor.mode == 'add' %}
+      newHeader,
+{% endif %}
       newLine: () => ({{ js(defaults[editor.line]) }}),
 {% if editor.multi %}
       onAdd: ({ append }) => vm.pickLines{{ editor.suffix }}(append)
@@ -90,6 +92,9 @@ export function documentModel(vm) {
 }
 
 export function listModel(vm, document) {
+{% if (list_approval or approval_field) and ('update' in ops or buttons) %}
+  const eligible = (status, key) => status === (key === '{{ reverse }}' ? '{{ approved }}' : '{{ pending }}')
+{% endif %}
   return {
     title: {{ js(d.title) }},
     queryPermission: {{ js(ops.query.acl) }},
@@ -105,7 +110,7 @@ export function listModel(vm, document) {
 {% if list_approval and ('update' in ops or buttons) %}
     listOperations: {
       number: row => row.{{ d.idName }},
-      eligible: (row, key) => row.{{ list_approval }} === (key === '{{ reverse }}' ? '{{ approved }}' : '{{ pending }}'),
+      eligible: (row, key) => eligible(row.{{ list_approval }}, key),
       scope: () => vm.scope,
 {% if 'update' in ops %}
       edit: (row, action) => vm.editRow(row, action),
@@ -127,7 +132,7 @@ export function listModel(vm, document) {
         {
           key: 'update', icon: 'el-icon-edit', label: {{ js(ops['update'].label) }}, permission: {{ js(ops['update'].acl) }},
 {% if approval_field %}
-          disabled: ({ header }) => header.{{ approval_field }} !== '{{ pending }}',
+          disabled: ({ header }) => !eligible(header.{{ approval_field }}, 'update'),
 {% endif %}
           action: context => vm.openUpdate(context)
         },
@@ -136,7 +141,7 @@ export function listModel(vm, document) {
         {
           key: '{{ op.value }}', icon: '{{ op.icon }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
 {% if approval_field %}
-          disabled: ({ header }) => header.{{ approval_field }} !== '{{ approved if op.value == reverse else pending }}',
+          disabled: ({ header }) => !eligible(header.{{ approval_field }}, '{{ op.value }}'),
 {% endif %}
           confirm: {{ js('确认' + op.label + '当前单据？') }},
           action: context => vm.perform('{{ op.value }}', context)

@@ -98,8 +98,9 @@ class FrontendTest(unittest.TestCase):
             self.d['ops'].append(dict(self.d['ops'][0], value=key, permission=key, label=key))
         self.d['writeContracts'].update(confirm=['doc_no'], disConfirm=['doc_no'])
         model = self.render()['model']
-        for status in ('N', 'Y'):
-            self.assertIn(f"disabled: ({{ header }}) => header.approveStatus !== '{status}'", model)
+        self.assertEqual(model.count("key === 'disConfirm' ? 'Y' : 'N'"), 1)
+        for key in ('confirm', 'disConfirm'):
+            self.assertIn(f"disabled: ({{ header }}) => !eligible(header.approveStatus, '{key}')", model)
         self.d['fields'].remove(self.fields['header', 'approveStatus'])
         self.assertNotIn('header.approveStatus', self.render()['model'])
 
@@ -372,7 +373,8 @@ async function main() {
   created.header.employeeNo = 'E1'
   await instance.save(created)
   await instance.saved({}, true)
-  assert.deepEqual(created, { header: {}, lines: [] })
+  assert.equal(created.header.employeeNo, 'E1') // Document owns reset
+  assert.deepEqual(instance.edit.newHeader(), {})
   actions[1].action(ctx)
   assert.equal(closed, 0)
   assert.deepEqual(updated, { header: row, lines: [{ businessQty: 0 }] })
