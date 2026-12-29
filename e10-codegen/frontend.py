@@ -215,6 +215,8 @@ def validate(d):
     for f in d['fields']:
         try:
             targets = names[f['area']]
+            if f['currentFactoryName'] and (f['area'] != 'header' or f['type'] != 'text' or f['name'] in names['editHeader']):
+                raise ValueError('currentFactoryName 仅用于新增时只读的 header 文本字段')
             if f['area'] == 'editHeader' and f['type'] == 'docTypeSelector':
                 if not re.fullmatch(r'[A-Za-z0-9_]+[.][A-Za-z0-9_]+', d.get('program', '')):
                     raise ValueError('单据类型选择器需要 @Document.program')
@@ -313,6 +315,8 @@ def selector(f):
 def field(f):
     p = f['picker']
     data = {'field': f['name'], 'label': f['label'], 'type': 'text' if p['multiple'] else f['type']}
+    if f['currentFactoryName']:
+        data['currentFactoryName'] = True
     if not f['print']:
         data['print'] = False
     for k in ('width', 'minWidth', 'fixed', 'required', 'placeholder'):
@@ -343,7 +347,7 @@ def document_fields(fields, editors):
                 props = col['props'].copy()
                 name, label = props.pop('field'), props.pop('label')
                 entry = group.setdefault(name, dict(field=name, label=label, layout={}, modes={}))
-                for key in ('width', 'minWidth', 'fixed', 'print'):
+                for key in ('width', 'minWidth', 'fixed', 'print', 'currentFactoryName'):
                     if key in props:
                         entry['layout'].setdefault(key, props.pop(key))
                 entry['modes'][mode] = dict(props=props, picker=col['picker'])
@@ -361,6 +365,8 @@ def model(d):
     # TODO: 出现其他审核字段时，按单据契约指定表头路径，不在运行时猜测字段别名。
     approval_field = next((f['name'] for f in d['fields']
                            if f['area'] == 'header' and f['path'] == 'approve_status'), None)
+    list_approval = next((f['name'] for f in d['fields']
+                          if f['area'] == 'list' and f['path'] == 'approve_status'), None)
     buttons = [dict(ops[key], icon='el-icon-' + icon) for key, icon in WRITE_ICONS.items() if key in ops]
     editors = {}
     option_paths = {'search': 'list.searchFields'}
@@ -421,7 +427,7 @@ def model(d):
         # Document already strips displayOnly columns. These labels have no column.
         editor['displayTargets'] = [col['props']['displayField'] for col in columns
                                     if col['props'].get('displayField', '').startswith('_display_')]
-    return dict(d=d, imports=d['imports'], ops=ops, edit=edit, buttons=buttons, fields=fields, approval_field=approval_field,
+    return dict(d=d, imports=d['imports'], ops=ops, edit=edit, buttons=buttons, fields=fields, approval_field=approval_field, list_approval=list_approval,
                 document=document_fields(fields, editors), editors=editors, components=components, defaults=defaults,
                 multi=next(iter(editors.values()))['multi'] if editors else None, clients=clients, selectors=selectors,
                 option_groups=list(option_groups.values()), js=js)

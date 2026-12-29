@@ -62,6 +62,8 @@ public final class Schema {
         String optionSource() default "";
         String placeholder() default "";
         String initial() default "";
+        /** 新增时只读展示当前工厂名称，仅用于 header 文本字段。 */
+        boolean currentFactoryName() default false;
         int width() default 0;
         int minWidth() default 0;
         String fixed() default "";

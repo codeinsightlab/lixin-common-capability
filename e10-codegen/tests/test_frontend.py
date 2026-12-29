@@ -66,6 +66,14 @@ class FrontendTest(unittest.TestCase):
         self.assertIn('delete row["_display_itemNo"]', files['index'])
         self.assertNotIn('delete row["itemNo"]', files['index'])
 
+    def test_factory_name_is_explicit_readonly_header(self):
+        self.assertNotIn('currentFactoryName', self.render()['model'])
+        self.fields['header', 'docNo']['currentFactoryName'] = True
+        self.assertIn('field: "docNo", label: "单号", currentFactoryName: true', self.render()['model'])
+        self.fields['line', 'itemNo']['currentFactoryName'] = True
+        with self.assertRaisesRegex(ValueError, 'currentFactoryName'):
+            self.render()
+
     def test_print_opt_out(self):
         self.assertTrue(self.fields['header', 'docNo']['print'])
         self.assertNotIn('print: false', self.render()['model'])

@@ -125,17 +125,21 @@ export default {
     },
 {% endif %}
 {% if buttons %}
-    async perform(key, { row, refresh }) {
+    executeOperation(key, row) {
       const actions = {
 {% for op in buttons %}
         {{ op.value }}: api.{{ op.client }},
 {% endfor %}
       }
+      return actions[key]({ {{ d.idName }}: row.{{ d.idName }} })
+    },
+    resetPager() { this.load = api.pager() },
+    async perform(key, { row, refresh }) {
       const scope = this.scope
       const detail = this.$refs.document
       this.list.detail.busy = true
       try {
-        const result = await actions[key]({ {{ d.idName }}: row.{{ d.idName }} })
+        const result = await this.executeOperation(key, row)
         if (result.status !== 'success') throw new Error(result.message || '单据操作未确认，请核对')
         if (this._isDestroyed || this.scope !== scope || detail._isDestroyed) return
         this.$message.success(result.message || '操作成功')
@@ -153,6 +157,16 @@ export default {
       } finally {
         if (!detail._isDestroyed) this.list.detail.busy = false
       }
+    },
+{% endif %}
+{% if list_approval and 'update' in ops and 'read' in ops %}
+    async editRow(row, action) {
+      const dialog = this.$refs.document
+      await dialog.view(row)
+      if (dialog._isDestroyed || dialog.row !== row || !dialog.viewing || !dialog.record) return
+      const context = dialog.detailScope
+      if (action.disabled && action.disabled(context)) return this.$message.warning('仅可修改未审核单据')
+      return action.action(context)
     },
 {% endif %}
 {% if 'update' in ops and 'update' not in editors %}

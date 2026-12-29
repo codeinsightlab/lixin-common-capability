@@ -77,6 +77,7 @@ find "$out/generated" -type f
 首次只指定 OAPI_IM、TRANSACTION_DOC、业务 code 和项目上下文即可 init。object 支持该分组短名、完整类型或精确服务名。先 inspect 并对照已接入服务。再执行 `"$tool" init -c "$config" --code 新编码`。已存在的定义直接编辑。初稿中字段和操作均为注释，身份、工厂和排序须人工确认。类型来源 default.String 不等同于官方声明必填或前端控件类型。
 
 - Document 填标题、页面、权限、字符串唯一身份、当前支持的 om_site_id 工厂与按身份 asc 或 desc 稳定排序。只在确认单别时填 kind。query 和 read 都要能返回该身份、工厂及配置的固定单别。
+- 在只读表头名称字段声明 `@Field(area="header", path="plant_name", label="工厂", type="text", currentFactoryName=true)`。新增由 ErpDocumentV2 展示当前工厂名称，不向 Create 传递名称。修改、详情照常读取原单。不要同时声明同名 editHeader。
 - Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
 - Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
 - 列表通过 Query 参数限定工厂、单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。

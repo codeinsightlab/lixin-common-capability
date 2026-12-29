@@ -103,6 +103,20 @@ export function listModel(vm, document) {
     }],
 {% endif %}
 {% if 'read' in ops %}
+{% if list_approval and ('update' in ops or 'delete' in ops or 'confirm' in ops or 'disConfirm' in ops or 'void' in ops) %}
+    listOperations: {
+      number: row => row.{{ d.idName }},
+      eligible: (row, key) => row.{{ list_approval }} === (key === 'disConfirm' ? 'Y' : 'N'),
+      scope: () => vm.scope,
+{% if 'update' in ops %}
+      edit: (row, action) => vm.editRow(row, action),
+{% endif %}
+{% if buttons %}
+      execute: (key, row) => vm.executeOperation(key, row),
+      invalidate: () => vm.resetPager()
+{% endif %}
+    },
+{% endif %}
     detail: {
 {% if buttons or 'print' in ops %}
       busy: false,
@@ -113,14 +127,17 @@ export function listModel(vm, document) {
 {% if 'update' in ops %}
         {
           key: 'update', icon: 'el-icon-edit', label: {{ js(ops['update'].label) }}, permission: {{ js(ops['update'].acl) }},
+{% if approval_field %}
+          disabled: ({ header }) => header.{{ approval_field }} !== 'N',
+{% endif %}
           action: context => vm.openUpdate(context)
         },
 {% endif %}
 {% for op in buttons %}
         {
           key: '{{ op.value }}', icon: '{{ op.icon }}', label: {{ js(op.label) }}, permission: {{ js(op.acl) }},
-{% if approval_field and op.value in ('confirm', 'disConfirm') %}
-          disabled: ({ header }) => header.{{ approval_field }} !== '{{ "N" if op.value == "confirm" else "Y" }}',
+{% if approval_field %}
+          disabled: ({ header }) => header.{{ approval_field }} !== '{{ "N" if op.value != "disConfirm" else "Y" }}',
 {% endif %}
           confirm: {{ js('确认' + op.label + '当前单据？') }},
           action: context => vm.perform('{{ op.value }}', context)
