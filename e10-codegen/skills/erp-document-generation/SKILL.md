@@ -9,6 +9,41 @@ description: 通过 E10 SDK 离线契约、项目 JSON 和 Java 单据定义生�
 
 启用 groupByOapi 并省略 documents 时，使用 list 查看注解单据。新单据首次 inspect 或 init 指定 `--code 编码 --source 分组 对象 模块`。公共能力可通过 capabilities 引用同目录 JSON 文件。控件、能力键与 itemSource 按[公共查询声明表](../../README.md#公共查询)核对。新单据按 OAPI 模块命名权限，例如 `erp:oapi_im:issue:add`，保留已有声明的权限。
 
+## AI 如何选择生成范围
+
+先看改动影响哪些产物，直接选最小范围。项目已提供的配置、目录和单据编码由 AI 读取，无需用户逐次提供。
+
+|任务|执行方式|
+|---|---|
+|新单据|先 inspect，再 init 定义，核实注解、权限和契约后首次生成两端|
+|单据布局、交互、选择器显示或回填声明|只生成 frontend。只改共享运行时组件且生成内容不变时直接测试组件|
+|Controller、Service、请求映射|只生成 backend。涉及前端请求形状时一起生成 frontend|
+|公共模板升级|按模板影响端批量处理实际消费者|
+|共享字段、权限、SDK 或契约变化|对照 DTO、页面及 API，影响两端或无法确定时预览 both|
+|Business.java、business.js|直接人工或 AI 维护。用对应端 validate 检查依赖，无需重新生成|
+
+```sh
+tool="$E10_CODEGEN_HOME/codegen"
+config=ktg-mes/src/main/java/com/ktg/mes/erp/generated/project.json
+"$tool" list -c "$config"
+# 新定义示例，仅在获得新增定义授权后执行 init
+"$tool" inspect -c "$config" --code MyIssue --source OAPI_IM TRANSACTION_DOC wm
+"$tool" init -c "$config" --code MyIssue --source OAPI_IM TRANSACTION_DOC wm
+# 已有定义，先隔离验证
+for action in validate preview generate check; do
+  "$tool" "$action" -c "$config" --side frontend --code ArrivalAudit --code ReturnAudit -o target/erp-preview || break
+done
+"$tool" generate -c "$config" --side backend --code Issue -o target/erp-preview
+"$tool" check -c "$config" --side backend --code Issue -o target/erp-preview
+"$tool" generate -c "$config" --code Issue --skip-business -o target/erp-preview
+```
+
+首次生成按单据、按端判断。目标已有人工文件直接校验。Java 定义与对应 Java 产物同目录时，全新隔离目录优先复制工程已有的人工扩展。外置定义不按同名编码借用宿主扩展，可预置人工文件。已有目标不覆盖。该端既没有清单记录也没有自动产物时才允许创建缺少的骨架。使用 `--skip-business` 禁止创建骨架。前端须提供导出 configure 的 business.js，后端写操作或业务范围须提供可编译的 Business.java，标准只读后端可以不需要它。Query 缺少范围字段时必须人工实现 scopeFilters。缺少依赖会在写入前报错。
+
+日常生成不渲染已有 Business 模板，不替人工补方法。所需文件缺失时从版本库恢复或手工补齐，再校验。新增操作后按签名提示补方法，删除操作后原人工代码留待审查。仅改骨架模板不影响已初始化项目。
+
+分端检查只覆盖所选端。旧清单首次生成升级，另一端保留历史。ONCE 只用 both。init 直接写定义，禁止 -o。命令参数见公共 README。
+
 ## 生成前核对
 
 1. 设置 `E10_CODEGEN_HOME` 为公共工具目录，激活安装 requirements.txt 的 Python 环境。设置 `E10_M2` 为本机 Maven 仓库目录，确认 `java`、`javac` 可用，推荐 JDK 8。后续检查已有前端扩展还需 Node.js。仅使用可信的配置、模板、定义与已授权工程根目录。
@@ -62,7 +97,7 @@ find "$work/output/InventoryView" -type f
 - 只引用目标项目已验证并登记的能力。按需确认员工、仓库、物料、库存、字典、单位的实际接口、权限、过滤范围、行键和回填。确认目标 UI 的 List 和 Document 契约。工程差异优先使用配置或 templates 覆盖，不写新生成器。
 - 先在同一隔离目录按上面四条命令执行。检查隔离结果后，要写入授权工程时去掉 `-o` 重跑 validate、preview、generate、check。省略 `--code` 会处理全部定义。隔离目录与实际工程有各自清单，正式写入前必须单独预览。不要手工复制覆盖冲突文件。
 - REGENERATE 按清单保护自动文件。修改定义后重跑，人工扩展 Business.java 和前端 business.js 保留。缺少方法时在人工文件补签名或修正 import 后重试。ONCE 首次生成后全部归人工，切换至 ONCE 时保留源码，禁止直接改回覆盖。新参考代码用未使用的隔离目录生成。
-- 验收包括重复生成、Java 8 编译、目标前端类型检查和构建、浏览器交互、真实权限与范围检查。写操作只在隔离模拟或本地回环测试。真实 ERP 验收需要单独授权，报告生成结果、失败项、人工归属及未验证事项。生成成功不代表生产可用。
+- 按受影响端验收重复生成、Java 8 编译或目标前端类型检查和构建、浏览器交互、真实权限与范围检查。写操作只在隔离模拟或本地回环测试。真实 ERP 验收需要单独授权，报告生成结果、失败项、人工归属及未验证事项。生成成功不代表生产可用。
 
 当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，需在新增表头和 requiredInputs 显式声明必填 doc_type_no 才能输入单别。工厂仍由服务端赋值。Business.scopeFilters 默认按声明的工厂字段过滤。Query 无此字段时须提供实际的工厂条件映射，避免生成无范围的查询。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
 

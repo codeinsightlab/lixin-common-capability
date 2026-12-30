@@ -406,19 +406,19 @@ def model(d):
                 option_groups=list(option_groups.values()), js=js)
 
 
-def render(d, env):
+def render(d, env, skeleton=True):
     context = model(d)
     templates = {'api': 'api.js', 'index': 'index.vue', 'model': 'model.js', 'business': 'business.js'}
     return {key: env.get_template('frontend/' + name + '.j2').render(**context)
-            for key, name in templates.items()}
+            for key, name in templates.items() if skeleton or key != 'business'}
 
 
-def verify_extension(file):
+def verify_extension(file, text=None):
     """Parse, never execute, the user-owned ES module. Node's built-in parser works without npm."""
-    if not file.exists():
-        return
-    if file.is_symlink() or not file.is_file():
+    if file.is_symlink() or (file.exists() and not file.is_file()):
         raise ValueError(f'{file} 人工扩展路径无效')
+    if text is None:
+        text=file.read_text()
     result = subprocess.run(['node', '--experimental-vm-modules', '-e', """
 const vm = require('node:vm')
 const moduleText = require('node:fs').readFileSync(0, 'utf8')
@@ -429,6 +429,6 @@ const names = [...new Set(['default', ...moduleText.matchAll(/[A-Za-z_$][A-Za-z_
 source.link(() => new vm.SyntheticModule(names, () => {})).then(() => {
   if (typeof source.namespace.configure !== 'function') process.exitCode = 1
 })
-"""], input=file.read_text(), capture_output=True, text=True)
+"""], input=text, capture_output=True, text=True)
     if result.returncode:
         raise ValueError(f'{file} 需使用 export function configure(...) 声明，请检查语法和模块绑定。{result.stderr[:500]}')

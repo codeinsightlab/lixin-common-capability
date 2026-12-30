@@ -127,6 +127,60 @@ class ProjectTest(unittest.TestCase):
         self.invoke('generate',success=False)
         self.assertEqual(expected,self.snapshot())
 
+    def test_side_plans_and_manual_lifecycle(self):
+        manifest=self.backend/'.e10-codegen/Transactions.json'
+        self.invoke('generate','--side','backend','--skip-business')
+        self.assertFalse(self.entry.exists())
+        self.assertIn('--skip-business',self.invoke('generate','--side','frontend','--skip-business',success=False))
+        self.invoke('generate','--side','frontend')
+        self.invoke('check')
+        original=json.loads(manifest.read_text())
+        self.add_field()
+        self.invoke('validate','--side','backend')
+        self.assertNotIn('--- '+str(self.model),self.invoke('preview','--side','backend'))
+        self.invoke('generate','--side','backend')
+        self.invoke('check','--side','backend')
+        changed=json.loads(manifest.read_text())
+        self.assertEqual(original['inputs']['frontend'],changed['inputs']['frontend'])
+        self.assertNotEqual(original['inputs']['backend'],changed['inputs']['backend'])
+        for k,v in original['files'].items():
+            if k.startswith('frontend/'):
+                self.assertEqual(changed['files'][k],v)
+        self.assertNotIn('employeeNo',self.model.read_text())
+        self.invoke('check','--side','frontend',success=False)
+        self.invoke('generate','--side','frontend')
+        self.assertIn('employeeNo',self.model.read_text())
+        self.invoke('check')
+        self.extension.unlink()
+        before=self.snapshot()
+        self.invoke('check','--side','backend')
+        self.assertIn('人工文件缺失',self.invoke('generate',success=False))
+        self.assertEqual(before,self.snapshot())
+
+    def test_unselected_and_owned_templates_never_loaded(self):
+        self.invoke('generate')
+        custom=self.directory/'templates'
+        for name in ['backend/Service.java.j2','frontend/business.js.j2']:
+            path=custom/name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text('{% broken %}')
+        self.extension.write_text('export function configure() {}')
+        self.invoke('check','--side','frontend','--code','Transactions')
+        self.invoke('generate','--side','frontend','--code','Transactions','--code','Missing',success=False)
+        self.invoke('validate','--side','backend',success=False)
+        (custom/'backend/Service.java.j2').unlink()
+        self.invoke('check')
+        self.extension.unlink()
+        self.assertIn('人工文件缺失',self.invoke('generate',success=False))
+
+    def test_skip_requires_valid_extension(self):
+        self.extension.parent.mkdir(parents=True,exist_ok=True)
+        self.extension.write_text('export const configure = 4')
+        self.assertIn('configure',self.invoke('generate','--skip-business',success=False))
+        self.extension.write_text('export function configure() {}')
+        self.invoke('generate','--skip-business')
+        self.assertEqual(self.extension.read_text(),'export function configure() {}')
+
     def test_bilateral_conflict(self):
         self.invoke('generate')
         self.add_field()

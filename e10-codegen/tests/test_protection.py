@@ -63,6 +63,22 @@ class ProtectionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'归属'):
             generate()
 
+    def test_legacy_partial_preserves_ownership_and_inputs(self):
+        self.publish()
+        old=json.loads(self.manifest.read_text())
+        outputs={k:(self.target(k),v+' changed') for k,v in self.files.items() if k.startswith('frontend/')}
+        meta=dict(code='Demo', roots=self.roots, manual=['frontend/ext.js'], inputs={'frontend':{'definition':'new'}})
+        batch=protect.Batch()
+        batch.plan(self.manifest,outputs,meta,'REGENERATE',lambda _:None,side='frontend')
+        batch.finish('generate')
+        new=json.loads(self.manifest.read_text())
+        self.assertEqual(new['inputs']['backend']['definition'],'original')
+        self.assertEqual(new['manual'],old['manual'])
+        for k,v in old['files'].items():
+            if k.startswith('backend/'):
+                self.assertEqual(v,new['files'][k])
+        self.assertEqual(set(new['files']),set(old['files']))
+
     def test_deterministic_preview_and_hashes(self):
         self.plan(preview=True).finish('preview')
         self.assertIn('+controller', self.capture.getvalue())
@@ -224,7 +240,7 @@ class ProtectionTest(unittest.TestCase):
         outputs = {key:(self.target(key),source)}
         sdk = dict(jar=str(self.root),classpath=[])
         def verify(candidate):
-            project.compile_java(outputs, {key:candidate.encode()}, sdk, {}, self.root)
+            project.compile_java(outputs, {key:candidate.encode()}, sdk, {}, self.root, {'public void beforeConfirm(java.lang.String)'})
         verify(source)
         for replacement in ('private void','public static void','public int'):
             candidate = source.replace('public void', replacement).replace(') {}', ') {throw new Error();}')

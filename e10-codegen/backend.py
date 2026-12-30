@@ -175,10 +175,20 @@ def model(d, c):
                 businessScope=businessScope, query=ops['query'], read=ops['read'])
 
 
-def render(d, c, env):
+def signatures(d):
+    required = {'public void '+op['method']+'('+d['sdkOps'][key]['request']+')'
+                for key,op in d['operations'].items() if op.get('method') and op['mode']=='STANDARD'}
+    if d['businessScope']:
+        required.add('public com.fasterxml.jackson.databind.node.ArrayNode scopeFilters()')
+    if d['readScope']:
+        required.add('public void checkReadScope('+d['sdkOps']['read']['response']+')')
+    return required
+
+
+def render(d, c, env, skeleton=True):
     context = model(d, c)
     targets = ['Controller','Service','DTO','VO']
-    if context['writes'] or context['businessScope']:
+    if skeleton and (context['writes'] or context['businessScope']):
         targets.append('Business')
     return {key: env.get_template('backend/'+key+'.java.j2').render(**context).strip()+'\n'
             for key in targets}

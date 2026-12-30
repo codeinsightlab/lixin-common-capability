@@ -70,12 +70,35 @@ class Batch:
                         content.decode().splitlines(True), str(path), str(path))), end='')
         self.changes[path] = (old, content)
 
-    def plan(self, manifest, outputs, meta, mode, verify, portable=False):
+    def observe(self, path):
+        data = current(path)
+        if path in self.observed and self.observed[path] != data:
+            raise ValueError('生成期间文件变化 ' + str(path))
+        self.observed[path] = data
+        return data
+
+    def business(self, manifest, side, path, auto, original, skip, custom_scope=False):
+        """None permits the first skeleton only. Existing manual code never enters Jinja."""
+        data = self.observe(path)
+        if data is not None:
+            return data.decode()
+        history = json.loads(self.observe(manifest) or b'{}').get('files', {})
+        if any(k.startswith(side+'/') for k in history) or any(p.exists() for p in auto):
+            raise ValueError('人工文件缺失，请恢复或手工补齐 '+str(path))
+        if original != path and original.is_file():
+            # Seed a fresh isolated project from the actual manual extension.
+            return self.observe(original).decode()
+        if custom_scope:
+            raise ValueError('请在 Business.scopeFilters 中提供实际工厂条件 '+str(path))
+        if skip:
+            raise ValueError('--skip-business 需要预先提供人工文件 '+str(path))
+        return None
+
+    def plan(self, manifest, outputs, meta, mode, verify, portable=False, side='both'):
         if mode not in ('ONCE', 'REGENERATE'):
             raise ValueError('未知维护模式')
         self.claim(manifest)
-        prior = current(manifest)
-        self.observed[manifest] = prior
+        prior = self.observe(manifest)
         old = json.loads(prior) if prior is not None else {}
         roots = meta['roots']
         if portable:
@@ -87,10 +110,28 @@ class Batch:
             if (old.get('code') != meta['code'] or old.get('roots') != meta['roots']
                     or old.get('mode') not in ('ONCE', 'REGENERATE') or not old.get('files')):
                 raise ValueError('清单归属变化，请先核对 ' + str(manifest))
+        previous = old.get('files', {})
+        kept = {}
+        if side != 'both':
+            if mode == 'ONCE' or old.get('mode') == 'ONCE':
+                raise ValueError('ONCE 接管必须使用 --side both')
+            kept = {k:v for k,v in previous.items() if not k.startswith(side+'/')}
+            previous = {k:v for k,v in previous.items() if k not in kept}
+            for key in kept:
+                self.claim(target_of(roots,key))
+            meta['manual'] = sorted(meta['manual'] + [k for k in old.get('manual',[]) if k in kept])
+            if kept:
+                other = 'frontend' if side=='backend' else 'backend'
+                legacy = {k:v for k,v in old.items() if k not in ('code','manual','roots','files','mode','inputs')}
+                meta['inputs'][other] = old['inputs'][other] if 'inputs' in old else legacy
+        if old:
             for k, v in meta.items():
                 if old.get(k) != v:
                     print('WARNING 输入变化', k, manifest)
-        previous = old.get('files', {})
+            for target,values in meta.get('inputs',{}).items():
+                for k,v in values.items():
+                    if old.get('inputs',{}).get(target,old).get(k) != v:
+                        print('WARNING 输入变化',target,k,manifest)
         for key, (file, _) in outputs.items():
             if target_of(roots, key) != file:
                 raise ValueError('清单路径与输出不一致 ' + key)
@@ -111,7 +152,7 @@ class Batch:
                 self.stage(manifest, prior, encode(old))
             return
 
-        entries, retained = {}, {}
+        entries, retained = kept, {}
         for key, file in stale.items():
             if previous[key]['policy'] != 'manual':
                 self.errors.append('不再生成的文件，请人工核对 ' + key)
@@ -123,13 +164,12 @@ class Batch:
                 if self.observed[file] is not None:
                     retained[key] = self.observed[file]
         for key, (file, text) in outputs.items():
-            old_bytes = current(file)
-            self.observed[file] = old_bytes
+            old_bytes = self.observe(file)
             data = text.encode()
             extension = key in meta['manual']
             entry = previous.get(key)
             if old_bytes is not None:
-                if extension and mode != 'ONCE':
+                if extension:
                     print('MANUAL', file)
                     retained[key] = old_bytes
                     entries[key] = dict(policy='manual', sha256=(entry or {}).get('sha256', digest(old_bytes)))

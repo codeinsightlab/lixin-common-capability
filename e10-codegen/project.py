@@ -37,7 +37,7 @@ def discover(folder):
     return docs
 
 
-def load(file):
+def load(file, side='both'):
     config=json.loads(file.read_text())
     base=file.parent
     if isinstance(config.get('capabilities'),str):
@@ -54,9 +54,9 @@ def load(file):
     sdk['classpath']=[str(external(base,p)) for p in sdk.get('classpath',[])]
     b,f=config['backend'],config['frontend']
     back,ui=external(base,b['root']),external(base,f['root'])
-    if not back.is_dir() or not ui.is_dir():
+    if not back.is_dir() or (side in ('both','frontend') and not ui.is_dir()):
         raise ValueError('请先创建已授权的目标工程根目录')
-    if b.get('pom'):
+    if side in ('both','backend') and b.get('pom'):
         pom=ET.parse(safe(back,b['pom']))
         versions=[dep.findtext('{*}version') for dep in pom.findall('./{*}dependencies/{*}dependency')
                   if dep.findtext('{*}artifactId')=='lixin-common-capability-digiwin-e10']
@@ -70,13 +70,15 @@ def load(file):
         roots.insert(0,custom)
     env=jinja2.Environment(loader=jinja2.FileSystemLoader(roots),undefined=jinja2.StrictUndefined,
                            trim_blocks=True,lstrip_blocks=True,keep_trailing_newline=True,autoescape=False)
-    signatures={}
-    for name in env.list_templates():
-        if name.endswith('.j2'):
-            source=env.loader.get_source(env,name)[0]
-            env.get_template(name)
-            signatures[name]=digest(source.encode())
-    return config,sdk,back,ui,env,digest(encode(signatures))
+    hashes={}
+    for target in ('backend','frontend'):
+        if side in ('both',target):
+            sources={name:digest(env.loader.get_source(env,name)[0].encode())
+                     for name in env.list_templates() if name.endswith('.j2')
+                     and not name.startswith(('frontend/' if target=='backend' else 'backend/'))
+                     and name not in ('backend/Business.java.j2','frontend/business.js.j2')}
+            hashes[target]=digest(encode(sources))
+    return config,sdk,back,ui,env,hashes
 
 
 def group_package(b, doc):
@@ -162,7 +164,7 @@ def verify_ui(sources,ui,alias):
                 raise ValueError('导入不存在 '+name)
 
 
-def compile_java(outputs, retained, sdk, b, back):
+def compile_java(outputs, retained, sdk, b, back, expected):
     """javac checks actual candidate calls, including retained before methods. No application startup."""
     javac=os.environ.get('JAVAC','javac')
     flags=[] if '1.8.' in subprocess.check_output([javac,'-version'],stderr=subprocess.STDOUT,text=True) else ['--release','8']
@@ -177,7 +179,6 @@ def compile_java(outputs, retained, sdk, b, back):
                         (tmp/Path(item).name).write_bytes(archive.read(item))
             cp.append(str(tmp/'*'))
         files = []
-        expected = None
         actual = None
         # Compare resolved declarations too. A Java call alone accepts e.g. static methods
         # and discarded return values, which would silently change the extension contract.
@@ -187,14 +188,9 @@ def compile_java(outputs, retained, sdk, b, back):
             source = tmp / file.name
             source.write_bytes(retained.get(key, text.encode()))
             files.append(source)
-            if key in retained and file.name.endswith('Business.java'):
+            if file.name.endswith('Business.java'):
                 package = re.search(r'\bpackage\s+([\w.]+)\s*;', text).group(1)
                 actual = package + '.' + file.stem
-                expected = package + '._ExpectedBusiness'
-                prototype = tmp / '_ExpectedBusiness.java'
-                prototype.write_text(re.sub(r'\b' + re.escape(file.stem) + r'\b', '_ExpectedBusiness', text),
-                                     encoding='utf8')
-                files.append(prototype)
         for key, data in retained.items():
             if key not in outputs and key.endswith('.java'):
                 source = tmp / 'retained' / Path(key).name
@@ -205,19 +201,21 @@ def compile_java(outputs, retained, sdk, b, back):
         processing = ['-proc:none']
         if expected:
             subprocess.run([*command, '-proc:none', HOME/'helpers/BusinessSignatures.java'], check=True)
-            processing = ['-processorpath', tmp, '-processor', 'BusinessSignatures']
+            # Only enable the project's own Lombok for manual Java that uses it.
+            processors = ['BusinessSignatures']
+            processor_path = [str(tmp)]
+            lombok = next(tmp.glob('lombok-*.jar'), None)
+            if lombok and any(p.name.endswith('Business.java') and 'lombok.' in p.read_text() for p in files):
+                processor_path.append(str(lombok))
+                processors.append('lombok.launch.AnnotationProcessorHider$AnnotationProcessor')
+            processing = ['-processorpath', os.pathsep.join(processor_path), '-processor', ','.join(processors)]
         proc = subprocess.run([*command, *processing, '-cp', os.pathsep.join(cp), *files],
                               text=True, capture_output=True)
         errors = []
         if expected:
-            signatures = {expected: set(), actual: set()}
-            for line in proc.stdout.splitlines():
-                owner, sep, signature = line.partition('\t')
-                if sep and owner in signatures:
-                    signatures[owner].add(signature)
-            if not signatures[expected]:
-                errors.append('无法确认 Business 模板中的必要方法')
-            for missing in sorted(signatures[expected] - signatures[actual]):
+            signatures = {sig for line in proc.stdout.splitlines()
+                          for owner,sep,sig in [line.partition('\t')] if sep and owner == actual}
+            for missing in sorted(expected - signatures):
                 errors.append('人工扩展缺少方法或签名不匹配 ' + missing)
         if proc.returncode:
             errors.append(proc.stderr)

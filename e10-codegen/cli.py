@@ -187,17 +187,25 @@ def write_contracts(d, doc):
 def generate(args):
     import backend, catalog, frontend, project
     file=args.config.absolute()
-    config,sdk,back,ui,env,template_hash=project.load(file)
+    side=args.side or 'both'
+    if args.command in ('list','inspect','init'):
+        require(not args.side and not args.skip_business,'分端和跳过骨架只适用于 validate/preview/generate/check')
+    require(not (args.command=='init' and args.out),'init 直接写入定义目录，不能指定 -o')
+    config,sdk,back,ui,env,template_hash=project.load(file,'metadata' if args.command in ('list','inspect','init') else side)
+    codes=args.code or []
+    require(len(set(codes))==len(codes),'重复的 --code')
     docs=config['documents']
     if args.source:
-        require(args.command in ('init','inspect') and args.code, '--source 仅供指定编码的 init 或 inspect 使用')
+        require(args.command in ('init','inspect') and len(codes)==1, '--source 仅供指定单个编码的 init 或 inspect 使用')
         group,obj,module=args.source
-        require(all(d['code'].lower()!=args.code.lower() for d in docs),'保护已有定义 '+args.code)
-        docs=[dict(code=args.code,group=group,object=obj,module=module)]
+        require(all(d['code'].lower()!=codes[0].lower() for d in docs),'保护已有定义 '+codes[0])
+        docs=[dict(code=codes[0],group=group,object=obj,module=module)]
     if args.command=='list' or any('object' not in doc for doc in docs):
         catalog.verify_sdk(sdk)
     require((docs or args.command=='list') and len({d['code'].lower() for d in docs})==len(docs),'单据编码缺失或重复')
-    selected=[d for d in docs if not args.code or d['code']==args.code]
+    unknown=set(codes)-{d['code'] for d in docs}
+    require(not unknown,'未找到单据 '+', '.join(sorted(unknown)))
+    selected=[d for d in docs if not codes or d['code'] in codes]
     require(selected or args.command=='list','未找到单据')
     batch=protect.Batch(args.command=='preview')
     result=[]
@@ -239,43 +247,61 @@ def generate(args):
         require(doc.get('pagePath',d['path'])==d['path'] and doc.get('permission',d['permission'])==d['permission'],'页面或权限声明冲突')
         paths=project.layout(d,doc,config['backend'],config['frontend'],location)
         validate(d,contract)
-        project.verify_capabilities(d,back,ui)
-        sources={**backend.render(d,contract,env),**frontend.render(d,env)}
-        if d.get('customScope'):
-            custom = protect.safe(back,paths['Business'])
-            require(custom.is_file(), f"{code}: Query 不支持 {d['site']}，请在 Business.scopeFilters 中提供实际工厂条件")
-            if args.out:
-                sources['Business'] = custom.read_text(encoding='utf-8')
-        roots={'backend':back,'frontend':ui}
+        base={'backend':back,'frontend':ui}
+        roots=base
         if args.out:
             target=project.external(Path.cwd(),args.out)/code
-            roots={k:target/k for k in roots}
+            roots={k:target/k for k in base}
+        manifest=protect.safe(roots['backend'],'.e10-codegen/'+code+'.json')
+        def existing(target,kind,automatic):
+            path=protect.safe(roots[target],paths[kind])
+            # External fixtures may share a code with the host without sharing its Business.
+            local=definition == back/paths['Business'].with_name(code+'.java')
+            original=protect.safe(base[target],paths[kind]) if args.out and local else path
+            return batch.business(manifest,target,path,
+                (protect.safe(roots[target],paths[k]) for k in automatic),
+                original,args.skip_business,
+                kind=='Business' and d.get('customScope'))
+        sources={}
+        if side!='frontend':
+            required=backend.signatures(d)
+            java=existing('backend','Business',(k for k in project.KINDS if k!='Business')) if required else None
+            sources.update(backend.render(d,contract,env,skeleton=java is None))
+            if java is not None:
+                sources['Business']=java
+        if side!='backend':
+            project.verify_capabilities(d,back,ui)
+            js=existing('frontend','business',('index','model','api'))
+            sources.update(frontend.render(d,env,skeleton=js is None))
+            if js is not None:
+                sources['business']=js
         outputs={}
         manual=[]
         for k,text in sources.items():
-            side='backend' if k in project.KINDS else 'frontend'
-            path=protect.safe(roots[side],paths[k])
-            key=side+'/'+paths[k].as_posix()
+            target='backend' if k in project.KINDS else 'frontend'
+            path=protect.safe(roots[target],paths[k])
+            key=target+'/'+paths[k].as_posix()
             require(key not in outputs and text.strip(),'重复或空文件 '+key)
-            if side=='backend':
+            if target=='backend':
                 require('package '+d['packages'][k]+';' in text,'模板目标包不一致 '+key)
-            require(not re.search(r'{[%#]|{{\s*(?:d|imports|packages)\.',text),'未替换模板变量 '+key)
+            require(k in ('Business','business') or not re.search(r'{[%#]|{{\s*(?:d|imports|packages)\.',text),'未替换模板变量 '+key)
             outputs[key]=(path,text)
             if k in ('Business', 'business'):
                 manual.append(key)
-        meta=dict(code=code,manual=manual,roots={k:str(v) for k,v in roots.items()},version=contract['version'],
-                  contract=contract['digest'],sdk=contract['jarSha256'],templates=template_hash,
-                  definition=protect.digest(definition.read_bytes()),config=protect.digest(file.read_bytes()))
+        common=dict(version=contract['version'],contract=contract['digest'],sdk=contract['jarSha256'],
+                    definition=protect.digest(definition.read_bytes()),config=protect.digest(file.read_bytes()))
         if config.get('capabilities'):
-            meta['capabilities']=protect.digest(protect.encode(config['capabilities']))
-        manifest=protect.safe(roots['backend'],'.e10-codegen/'+code+'.json')
+            common['capabilities']=protect.digest(protect.encode(config['capabilities']))
+        meta=dict(code=code,manual=sorted(manual),roots={k:str(v) for k,v in roots.items()},
+                  inputs={k:dict(common,templates=h) for k,h in template_hash.items()})
         def verify(retained):
-            project.verify_ui(outputs,ui,config['frontend'].get('aliasRoot','src'))
-            for k in retained:
-                if k.startswith('frontend/') and k in outputs:
-                    frontend.verify_extension(outputs[k][0])
-            project.compile_java(outputs,retained,sdk,config['backend'],back)
-        batch.plan(manifest,outputs,meta,doc.get('mode',config.get('mode','REGENERATE')),verify,portable=bool(package))
+            if side!='backend':
+                project.verify_ui(outputs,ui,config['frontend'].get('aliasRoot','src'))
+                frontend.verify_extension(protect.safe(roots['frontend'],paths['business']),sources['business'])
+            if side!='frontend':
+                project.compile_java(outputs,retained,sdk,config['backend'],back,required)
+        batch.plan(manifest,outputs,meta,doc.get('mode',config.get('mode','REGENERATE')),verify,
+                   portable=bool(package),side=side)
     if args.command=='list':
         print(json.dumps(result,ensure_ascii=False))
     elif result:
@@ -288,7 +314,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command',choices=['list','inspect','init','validate','preview','generate','check'])
     parser.add_argument('-c','--config',type=Path,required=True)
-    parser.add_argument('--code')
+    parser.add_argument('--code',action='append',help='可重复指定单据编码')
+    parser.add_argument('--side',choices=['both','backend','frontend'],help='默认 both')
+    parser.add_argument('--skip-business',action='store_true',help='不生成骨架，必须提供所需人工文件')
     parser.add_argument('--source',nargs=3,metavar=('GROUP','OBJECT','MODULE'))
     parser.add_argument('-o','--out',type=Path,help='隔离目录，不指定时使用配置中的工程根目录')
     args=parser.parse_args()

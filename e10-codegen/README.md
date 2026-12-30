@@ -34,13 +34,13 @@ find "$out/generated" -type f
 
 ## 命令
 
-统一命令格式为 `codegen <命令> -c project.json [--code 单据编码] [-o 隔离根]`。不传 --code 时处理所有配置单据。可将命令放进团队显式执行的开发脚本。未提供 Maven Goal，禁止将生成自动绑定至 compile 或 package。运行期不需要 Python、Jinja2、模板或 Schema 注解。
+统一命令格式为 `codegen <命令> -c project.json [--code 编码]... [--side both|backend|frontend] [--skip-business] [-o 隔离根]`。不传 --code 时处理所有配置单据。可将命令放进团队显式执行的开发脚本。未提供 Maven Goal，禁止将生成自动绑定至 compile 或 package。运行期不需要 Python、Jinja2、模板或 Schema 注解。
 
 |命令|作用|
 |---|---|
 |list|从 Java 注解读取编码和标题|
 |inspect|打印选中对象的真实 Gateway、操作、请求、响应、可见字段、类型及 SDK 元数据|
-|init|在 definitions 指定目录创建未启用的候选 Java，拒绝覆盖已有定义。隔离根不改变定义位置|
+|init|在 definitions 指定目录创建未启用的候选 Java，拒绝覆盖已有定义。不允许指定 -o|
 |validate|校验配置、契约、字段、模板、导入、目标和维护策略，在临时目录检查候选 Java 编译|
 |preview|显示新增、保留、更新和差异，冲突时失败，不写目标源码|
 |generate|完成整批验证后写目标源码和清单|
@@ -49,6 +49,51 @@ find "$out/generated" -type f
 实际写入和隔离预览分别有各自清单。在同一个目标依次执行 validate、preview、generate、check。隔离成功后要直接落地时，重新对正式目标验证和预览。不要将隔离文件拷贝覆盖目标工程。
 
 在自动发现模式下，可在首次 inspect 或 init 时使用 `--code MyIssue --source OAPI_IM TRANSACTION_DOC wm` 指定分组、业务对象和模块。完成定义后直接使用 --code，操作和查询范围从 Java 注解读取。
+
+## AI 如何选择生成范围
+
+先看改动影响哪些产物，直接选最小范围。项目已提供的配置、目录和单据编码由 AI 读取，无需用户逐次提供。
+
+|任务|执行方式|
+|---|---|
+|新单据|先 inspect，再 init 定义，核实注解、权限和契约后首次生成两端|
+|单据布局、交互、选择器显示或回填声明|只生成 frontend。只改共享运行时组件且生成内容不变时直接测试组件|
+|Controller、Service、请求映射|只生成 backend。涉及前端请求形状时一起生成 frontend|
+|公共模板升级|按模板影响端批量处理实际消费者|
+|共享字段、权限、SDK 或契约变化|对照 DTO、页面及 API，影响两端或无法确定时预览 both|
+|Business.java、business.js|直接人工或 AI 维护。用对应端 validate 检查依赖，无需重新生成|
+
+|参数|适用范围|
+|---|---|
+|`-c / --config`|所有命令必填，项目 JSON|
+|`--code`|重复指定编码，省略处理全部。未知或重复编码报错。多单据同批预检、写入及异常回滚|
+|`--source GROUP OBJECT MODULE`|inspect、init 的单个新定义|
+|`--side`|validate、preview、generate、check，默认 both。backend 跳过前端渲染和 Node，frontend 跳过后端渲染和候选工程编译，仍使用 JDK 读取注解并核对公共能力|
+|`--skip-business`|上述四个命令，禁建人工骨架，保留必要依赖检查|
+|`-o / --out`|上述四个命令，输出到 隔离根/编码/backend 和 frontend。省略使用实际工程|
+|`-h / --help`|显示帮助|
+
+```sh
+tool="$E10_CODEGEN_HOME/codegen"
+config=ktg-mes/src/main/java/com/ktg/mes/erp/generated/project.json
+"$tool" list -c "$config"
+# 新定义示例，仅在获得新增定义授权后执行 init
+"$tool" inspect -c "$config" --code MyIssue --source OAPI_IM TRANSACTION_DOC wm
+"$tool" init -c "$config" --code MyIssue --source OAPI_IM TRANSACTION_DOC wm
+# 已有定义，先隔离验证
+for action in validate preview generate check; do
+  "$tool" "$action" -c "$config" --side frontend --code ArrivalAudit --code ReturnAudit -o target/erp-preview || break
+done
+"$tool" generate -c "$config" --side backend --code Issue -o target/erp-preview
+"$tool" check -c "$config" --side backend --code Issue -o target/erp-preview
+"$tool" generate -c "$config" --code Issue --skip-business -o target/erp-preview
+```
+
+首次生成按单据、按端判断。目标已有人工文件直接校验。Java 定义与对应 Java 产物同目录时，全新隔离目录优先复制工程已有的人工扩展。外置定义不按同名编码借用宿主扩展，可预置人工文件。已有目标不覆盖。该端既没有清单记录也没有自动产物时才允许创建缺少的骨架。使用 `--skip-business` 禁止创建骨架。前端须提供导出 configure 的 business.js，后端写操作或业务范围须提供可编译的 Business.java，标准只读后端可以不需要它。Query 缺少范围字段时必须人工实现 scopeFilters。缺少依赖会在写入前报错。
+
+日常生成不渲染已有 Business 模板，不替人工补方法。所需文件缺失时从版本库恢复或手工补齐，再校验。新增操作后按签名提示补方法，删除操作后原人工代码留待审查。仅改骨架模板不影响已初始化项目。
+
+清单位于后端根的 `.e10-codegen/<Code>.json`。files 和 manual 合并保留另一端，inputs.backend 与 inputs.frontend 各自记录生成时的输入及模板摘要。分端只核对选中端的产物，公共配置、Java 定义和契约仍以完整输入摘要记录。共享输入改变后，另一端保留原摘要，完整 check 可能提示需复核。旧清单首次生成按端迁移，旧端摘要保留至该端生成。旧清单直接 check 会报告格式差异，先预览确认。仅前端生成也可能更新这份清单。ONCE 仅允许 both。
 
 ## 项目 JSON
 
