@@ -1,6 +1,6 @@
 import com.lixin.capability.digiwin.e10.annotation.Schema.*;
 
-// fields 为空时按 SDK 投影。开放访问前必须实现 Business 范围和写入校验。
+// 请先根据业务页面填写 @Field，默认关闭 SDK 自动投影。开放访问前必须实现 Business 范围和写入校验。
 @Document(group={{ c.group|literal }}, object={{ c.type|literal }}, code={{ code|literal }}, title={{ code|literal }},
     module={{ module|literal }}, path={{ path|literal }}, permission={{ permission|literal }},
     identity={{ identity|literal }}, site="", order={{ (identity ~ ' desc')|literal }},

@@ -23,7 +23,7 @@ description: 开发或调整 E10 ERP 单据时使用。判断需求归属，基�
 生成器只按 SDK 契约、声明、项目配置、模板和选项做确定性转换，不读取现场业务状态。工厂、采购域、公司、数据权限、单据性质、业务必填及办理资格由宿主和开发者决定。缺少增强配置允许基础生成，仍须检查技术契约、路径、类型、映射、编译和文件归属。
 
 1. 核对 SDK JAR、版本、摘要和索引，不随意改摘要绕过检查。直接导入 SDK 的 `Schema.*`。用 `list` 查已有定义，`inspect` 核对操作、身份、别名及集合。已有定义直接维护，新定义才用 `init`。项目就绪后只需 code、group、object，模块默认 erp。自动发现时使用 `--code 编码 --source 分组 对象 [模块]`。
-2. 原始定义可直接生成。`fields={}` 使用契约投影，非空默认限制字段范围。显式 documents 项需要增量覆盖时才用已有的 `contractFields`。不猜 default.String 的业务含义。核对多集合警告和首个页面明细。见[投影与增强](../../README.md#从契约开始)及[公共查询](../../README.md#公共查询)。
+2. 默认按业务页面填写显式 `@Field`。空声明无法直接生成。仅在明确需要自动投影时，在对应 documents 项设置 `"contractFields": true`。不猜 default.String 的业务含义。核对多集合警告和首个页面明细。见[投影与增强](../../README.md#从契约开始)及[公共查询](../../README.md#公共查询)。
 3. 保留已有权限，新单据按 OAPI 模块命名，如 `erp:oapi_im:issue:add`。按操作独立鉴权，按钮由宿主配置和权限决定。缺失 SDK 操作不得伪造成功。`@Op.requiredInputs` 可选，用于映射检查，与页面 required 和运行时校验分开。
 4. 未配置 site 时保留默认拒绝。开放前在 Business 实现 scopeKey、有效的 scopeFilters、checkReadScope 和相应写入前校验。不得用空方法、客户端组织字段或全量查询替代授权。已有范围约束继续生效。
 
@@ -56,7 +56,7 @@ import json
 from pathlib import Path
 p = Path('project.json')
 cfg = json.loads(p.read_text())
-cfg['documents'] = [dict(code='InventoryView', group='OAPI_IM', object='TRANSACTION_DOC')]
+cfg['documents'] = [dict(code='InventoryView', group='OAPI_IM', object='TRANSACTION_DOC', contractFields=True)]
 p.write_text(json.dumps(cfg, indent=2))
 PY
 "$tool" inspect -c project.json --code InventoryView > "$work/inspect.json"

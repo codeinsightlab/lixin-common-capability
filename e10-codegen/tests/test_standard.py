@@ -234,11 +234,12 @@ class StandardTest(unittest.TestCase):
         self.assertEqual('create', self.check()['edit']['key'])
 
     def test_auto_fields_and_frontend_boundary(self):
-        self.d.update(site='', identity='', order='', kind='', fields=[], writeContracts={})
+        self.d.update(site='', identity='', order='', kind='', fields=[], writeContracts={}, contractFields=True)
         self.check()
         self.assertEqual('doc_no', self.d['identity'])
         self.assertIn('public java.lang.String scopeKey()', backend.signatures(self.d))
         self.assertTrue(self.d['extraLists']['line'])
+        self.d['contractFields'] = False
         self.d['fields'][0]['type']='unsupportedWidget'
         cli.validate(self.d,self.sdk,'backend')
         with self.assertRaisesRegex(ValueError,'unsupportedWidget'):

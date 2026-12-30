@@ -52,6 +52,10 @@ class ProjectTest(unittest.TestCase):
         self.invoke('init','-o',str(out))
         self.assertEqual(original,self.doc.read_bytes())
         self.invoke('init','-o',str(out),success=False)
+        self.assertIn('请先声明 @Field', self.invoke('generate','-o',str(out),success=False))
+        self.assertFalse(list(out.rglob('TransactionsService.java')))
+        self.settings['documents'][0]['contractFields'] = True
+        self.project.write_text(json.dumps(self.settings))
         self.invoke('generate','-o',str(out))
         self.invoke('check','-o',str(out))
         service = next(out.rglob('TransactionsService.java')).read_text()

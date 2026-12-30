@@ -187,7 +187,8 @@ def validate(d, c, side='both'):
                 if f['area'] in ('updateHeader','updateLine'):
                     f['area'] = 'edit' + f['area'][6:]
     d['extraLists'] = {}
-    d['automatic'] = not d['fields'] or d.get('contractFields', False)
+    d['automatic'] = d.get('contractFields', False)
+    require(d['fields'] or d['automatic'], d['code'] + ' 请先声明 @Field。仅在需要 SDK 自动投影时为该单据显式设置 contractFields=true')
     if d['automatic']:
         print('INFO', d['code'], '按 SDK 类型投影，default.String 不推断业务含义，详见 inspect')
         d['fields'] = contract_fields(d, areas)
