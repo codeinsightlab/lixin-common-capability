@@ -287055,8 +287055,8 @@
                       "alias": "direct_supply",
                       "name": "directSupply",
                       "kind": "String",
-                      "reader": "text",
-                      "typeSource": "default.String",
+                      "reader": "booleanText",
+                      "typeSource": "ManualMapping",
                       "description": "直供",
                       "property": "DIRECT_SUPPLY"
                     },
@@ -287412,7 +287412,8 @@
                       "property": "PURCHASE_ORDER_SD",
                       "child": "PurchaseOrderReadResponseDataPurchaseOrderDPurchaseOrderSd"
                     }
-                  ]
+                  ],
+                  "manualMapping": true
                 },
                 {
                   "path": "PURCHASE_ORDER_D.PURCHASE_ORDER_SD",
