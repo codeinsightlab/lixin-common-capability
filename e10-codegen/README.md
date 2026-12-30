@@ -2,7 +2,7 @@
 
 离线开发工具，按真实 E10 SDK 签名、目标项目 JSON 和 Java 定义生成标准单据源码。目标是使用 Spring MVC、Spring Security、Java 8、Vue 2 和 ErpDocumentV2 或等价契约的工程。生成结果在目标项目编译运行。生成阶段无需启动业务应用、登录 ERP 或访问数据库。
 
-- [从空白定义生成一张单据](skills/erp-document-generation/SKILL.md)
+- [单据开发规则及独立演练](skills/erp-document-generation/SKILL.md)
 - [独立项目配置](examples/independent/project.json) 与 [Java 单据定义](examples/independent/Transactions.java)
 - [SDK 注解](../lixin-common-capability-digiwin-e10/src/main/java/com/lixin/capability/digiwin/e10/annotation/Schema.java) 与[默认模板](templates)
 
@@ -48,20 +48,11 @@ find "$out/generated" -type f
 
 实际写入和隔离预览分别有各自清单。在同一个目标依次执行 validate、preview、generate、check。隔离成功后要直接落地时，重新对正式目标验证和预览。不要将隔离文件拷贝覆盖目标工程。
 
-在自动发现模式下，可在首次 inspect 或 init 时使用 `--code MyIssue --source OAPI_IM TRANSACTION_DOC wm` 指定分组、业务对象和模块。完成定义后直接使用 --code，操作和查询范围从 Java 注解读取。
+在自动发现模式下，可在首次 inspect 或 init 时使用 `--code MyIssue --source OAPI_IM TRANSACTION_DOC wm` 指定分组、业务对象和模块。完成定义后直接使用 --code，操作从 Java 声明读取，实际授权范围由宿主和 Business 落实。
 
 ## AI 如何选择生成范围
 
-先看改动影响哪些产物，直接选最小范围。项目已提供的配置、目录和单据编码由 AI 读取，无需用户逐次提供。
-
-|任务|执行方式|
-|---|---|
-|新单据|先 inspect，再 init 定义，核实注解、权限和契约后首次生成两端|
-|单据布局、交互、选择器显示或回填声明|只生成 frontend。只改共享运行时组件且生成内容不变时直接测试组件|
-|Controller、Service、请求映射|只生成 backend。涉及前端请求形状时一起生成 frontend|
-|公共模板升级|按模板影响端批量处理实际消费者|
-|共享字段、权限、SDK 或契约变化|对照 DTO、页面及 API，影响两端或无法确定时预览 both|
-|Business.java、business.js|直接人工或 AI 维护。用对应端 validate 检查依赖，无需重新生成|
+按[公共 Skill 的开发决策](skills/erp-document-generation/SKILL.md#先决定改哪里)区分声明、生成文件、公共实现和具体业务。禁止手改自动文件。先判断是否需要生成，再按[实际影响选择端](skills/erp-document-generation/SKILL.md#只生成受影响的端)。仅调整 Business 或未改变调用契约的运行时组件时直接验证，不重新生成。
 
 |参数|适用范围|
 |---|---|
@@ -73,20 +64,18 @@ find "$out/generated" -type f
 |`-o / --out`|init 写入隔离根/definitions，其余生成命令输出到 隔离根/编码/backend 和 frontend。省略使用实际工程|
 |`-h / --help`|显示帮助|
 
+已有单据的分端验证示例使用独立工程。批量时重复 `--code`，只选实际消费者。新单据见[离线初始化演练](skills/erp-document-generation/SKILL.md#可复现的新单据离线演练)。
+
 ```sh
+set -eu
 tool="$E10_CODEGEN_HOME/codegen"
-config=ktg-mes/src/main/java/com/ktg/mes/erp/generated/project.json
+config="$E10_CODEGEN_HOME/examples/independent/project.json"
+out="$(mktemp -d)"
+out="$(cd "$out" && pwd -P)"
 "$tool" list -c "$config"
-# 新定义示例，仅在获得新增定义授权后执行 init
-"$tool" inspect -c "$config" --code MyIssue --source OAPI_IM TRANSACTION_DOC wm
-"$tool" init -c "$config" --code MyIssue --source OAPI_IM TRANSACTION_DOC wm
-# 已有定义，先隔离验证
 for action in validate preview generate check; do
-  "$tool" "$action" -c "$config" --side frontend --code ArrivalAudit --code ReturnAudit -o target/erp-preview || break
+  "$tool" "$action" -c "$config" --side frontend --code Transactions -o "$out"
 done
-"$tool" generate -c "$config" --side backend --code Issue -o target/erp-preview
-"$tool" check -c "$config" --side backend --code Issue -o target/erp-preview
-"$tool" generate -c "$config" --code Issue --skip-business -o target/erp-preview
 ```
 
 首次生成按单据、按端判断。目标已有人工文件直接校验。Java 定义与对应 Java 产物同目录时，全新隔离目录优先复制工程已有的人工扩展。外置定义不按同名编码借用宿主扩展，可预置人工文件。已有目标不覆盖。该端既没有清单记录也没有自动产物时才允许创建缺少的骨架。使用 `--skip-business` 禁止创建骨架。前端须提供导出 configure 的 business.js，后端写操作或业务范围须提供可编译的 Business.java，标准只读后端可以不需要它。Query 缺少范围字段时必须在开放访问前人工实现 scopeFilters。缺少依赖会在写入前报错。
@@ -135,8 +124,8 @@ done
 - Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影或权限契约时停止生成。
 - Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
 - 列表通过 Query 参数限定授权范围、已配置的单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
-- 显式工厂方案创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 @Op 上登记真实身份，例如确认仅需单号时使用 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
-- 写入首次生成 Business。已声明 site 及写入约束时保留原扩展点，否则骨架默认拒绝写入。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。`@Op.source` 仅允许默认 SDK，`@Op.hook` 必须为空。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
+- 显式工厂方案创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作可选登记已核实的必填路径，例如 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
+- 写入首次生成 Business。已声明 site 及写入约束时保留原扩展点，否则骨架默认拒绝写入。生成 Service 执行标准检查。幂等、审批版本、库存校验、业务流水和未知结果恢复由 Business 或独立业务代码负责。只有标准操作无法承载实际流程时，才改用独立业务入口。`@Op.source` 仅允许默认 SDK，`@Op.hook` 必须为空。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
 
 ### 作废与打印
 
@@ -190,13 +179,13 @@ python3 -B -m unittest discover -s tests -v
 
 ## 维护策略与验收
 
-REGENERATE 按后端根 .e10-codegen/Code.json 清单检查归属和哈希。自动文件有人工变更、旧自动文件不再生成、跨单据路径重叠或必要扩展签名缺失时整批停止。先人工核对差异，保留必要逻辑，修正定义、模板或人工方法后再预览。Business.java 和前端 business.js 属于首建人工文件，使用声明式 export function configure。修改操作时需人工补全签名，不自动合并自定义源码。
+REGENERATE 按后端根 .e10-codegen/Code.json 清单检查归属和哈希。自动文件有人工变更、旧自动文件不再生成、跨单据路径重叠或必要扩展签名缺失时整批停止。先人工核对差异，保留必要逻辑，修正定义、模板或人工方法后再预览。Business.java 和 business.js 是首建后独立维护的正式业务入口。前端使用声明式 export function configure。修改操作时需人工补全签名，不自动合并自定义源码。
 
 ONCE 首次生成后由人工维护。REGENERATE 改为 ONCE 再 generate 会保留现有源码并记录接管。改回配置不能恢复覆盖。需要重新纳管时先在新隔离目录生成、比对当前源码并明确移交目标文件。没有强制覆盖选项。生产工程清单记录实际根路径，移动目录后须重新核对归属。
 
 双仓写入采用统一预检、各文件同目录暂存、替换前复查和正常异常回滚。并发外部写入、进程中止、断电或磁盘错误可能需要人工核对，不提供跨文件系统事务。避免同时运行多个写入任务。
 
-交付前核对重复生成、Java 8 编译、前端类型与构建、浏览器、权限及工厂隔离。SDK 写入先用本地回环验证。真实 ERP 写入和正式上线须另行授权验收。
+按影响端核对重复生成、Java 8 编译、前端类型与构建。以业务人员能在页面独立完成实际流程为验收目标，验证权限、数据范围和失败处理，单独记录未验证环节。SDK 写入先用本地回环验证。真实 ERP 写入和正式上线须另行授权验收。
 
 ## 工具维护者回归
 
