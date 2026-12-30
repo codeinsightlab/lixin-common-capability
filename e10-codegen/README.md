@@ -40,7 +40,7 @@ find "$out/generated" -type f
 |---|---|
 |list|从 Java 注解读取编码和标题|
 |inspect|打印选中对象的真实 Gateway、操作、请求、响应、可见字段、类型及 SDK 元数据|
-|init|在 definitions 指定目录创建未启用的候选 Java，拒绝覆盖已有定义。不允许指定 -o|
+|init|初始化可生成的 Java 定义，拒绝覆盖。支持 -o|
 |validate|校验配置、契约、字段、模板、导入、目标和维护策略，在临时目录检查候选 Java 编译|
 |preview|显示新增、保留、更新和差异，冲突时失败，不写目标源码|
 |generate|完成整批验证后写目标源码和清单|
@@ -67,10 +67,10 @@ find "$out/generated" -type f
 |---|---|
 |`-c / --config`|所有命令必填，项目 JSON|
 |`--code`|重复指定编码，省略处理全部。未知或重复编码报错。多单据同批预检、写入及异常回滚|
-|`--source GROUP OBJECT MODULE`|inspect、init 的单个新定义|
+|`--source GROUP OBJECT [MODULE]`|inspect、init 的单个新定义|
 |`--side`|validate、preview、generate、check，默认 both。backend 跳过前端渲染和 Node，frontend 跳过后端渲染和候选工程编译，仍使用 JDK 读取注解并核对公共能力|
 |`--skip-business`|上述四个命令，禁建人工骨架，保留必要依赖检查|
-|`-o / --out`|上述四个命令，输出到 隔离根/编码/backend 和 frontend。省略使用实际工程|
+|`-o / --out`|init 写入隔离根/definitions，其余生成命令输出到 隔离根/编码/backend 和 frontend。省略使用实际工程|
 |`-h / --help`|显示帮助|
 
 ```sh
@@ -89,7 +89,7 @@ done
 "$tool" generate -c "$config" --code Issue --skip-business -o target/erp-preview
 ```
 
-首次生成按单据、按端判断。目标已有人工文件直接校验。Java 定义与对应 Java 产物同目录时，全新隔离目录优先复制工程已有的人工扩展。外置定义不按同名编码借用宿主扩展，可预置人工文件。已有目标不覆盖。该端既没有清单记录也没有自动产物时才允许创建缺少的骨架。使用 `--skip-business` 禁止创建骨架。前端须提供导出 configure 的 business.js，后端写操作或业务范围须提供可编译的 Business.java，标准只读后端可以不需要它。Query 缺少范围字段时必须人工实现 scopeFilters。缺少依赖会在写入前报错。
+首次生成按单据、按端判断。目标已有人工文件直接校验。Java 定义与对应 Java 产物同目录时，全新隔离目录优先复制工程已有的人工扩展。外置定义不按同名编码借用宿主扩展，可预置人工文件。已有目标不覆盖。该端既没有清单记录也没有自动产物时才允许创建缺少的骨架。使用 `--skip-business` 禁止创建骨架。前端须提供导出 configure 的 business.js，后端写操作或业务范围须提供可编译的 Business.java，标准只读后端可以不需要它。Query 缺少范围字段时必须在开放访问前人工实现 scopeFilters。缺少依赖会在写入前报错。
 
 日常生成不渲染已有 Business 模板，不替人工补方法。所需文件缺失时从版本库恢复或手工补齐，再校验。新增操作后按签名提示补方法，删除操作后原人工代码留待审查。仅改骨架模板不影响已初始化项目。
 
@@ -117,23 +117,32 @@ done
 
 例如独立配置中，Transactions 的 Java 基包为 demo.erp，Controller 独立放在 demo.web.inventory。逻辑页面是 reports/transactions，实际视图在 client/app/src/screens/stock/history，API 前缀是 /v1/transactions。工具不写路由表、菜单、权限数据或 SDK 连接配置。
 
-## 从对象到业务定义
+## 从契约开始
 
-首次只指定 OAPI_IM、TRANSACTION_DOC、业务 code 和项目上下文即可 init。object 支持该分组短名、完整类型或精确服务名。先 inspect 并对照已接入服务。再执行 `"$tool" init -c "$config" --code 新编码`。已存在的定义直接编辑。初稿中字段和操作均为注释，身份、工厂和排序须人工确认。类型来源 default.String 不等同于官方声明必填或前端控件类型。
+在已配好 SDK 和输出路径的工程，单据只需 `code`、`group`、`object`。模块默认 erp。init 从 Read 单字符串键推导身份及降序，启用可绑定的标准操作。用 inspect 查询完整路径及类型。缺少可靠身份、复合键、未绑定类型须独立处理，不能填猜测值。完整定义仍用 SDK 的 Schema，init 代填必要成员。
 
-- Document 填标题、页面、权限、字符串唯一身份、当前支持的 om_site_id 工厂与按身份 asc 或 desc 稳定排序。只在确认单别时填 kind。query 和 read 都要能返回该身份、工厂及配置的固定单别。
+- `fields={}` 按 Query、Read、Create、Update 分别投影列表、详情和编辑字段。不自动生成搜索、选择器、程序号或业务必填。字符串默认普通文本，数值用数字，LocalDate 用日期，布尔编辑使用选择。SDK 的 default.String 不能证明日期语义。
+- 非空 fields 默认保持显式字段范围。若要保留契约投影再只覆盖个别字段，在显式 `documents[]` 对应项增加 `"contractFields": true`，以 area 和 path 替换整条字段声明或追加搜索，例如 `@Field(area="search", path="doc_no", label="单号", type="input", operator="like")`。OAPI like 为前缀匹配，传普通文本 W，生成 W%，不要自行拼通配符。布局、Picker、required 和默认值按需配置。`@Op.requiredInputs` 可省略，填写时按 SDK 输入路径检查映射，不代替运行时校验。
+- 每个操作的页面只取契约首个一级明细。其余一级集合在基础 Java 投影保留为 SDK 强类型列表，嵌套读集合仅后端映射，嵌套写入不自动展开。检查 WARNING，尤其要核对读写集合语义。控件、导入或能力暂缺时可先用 `--side backend`，随后单独验收前端。
+- `site=""` 时不推断工厂、采购域或公司。Business.scopeKey 在 ERP 调用前校验访问并返回非空范围键，scopeFilters 返回真实非空限制条件，checkReadScope 校验原单，before 方法落实写权限、组织赋值和业务必填。骨架默认拒绝。不要相信客户端提交的组织字段。保留显式 site 的既有约束。宿主决定菜单、按钮、角色和业务规则，前端通过 configure 增强。生成通过不代表可开放访问。
+- `init -o "$out"` 只写隔离根下的 definitions。后续沿用同一个 -o，目录存在时优先读取该目录。正式接入时人工核对声明并按目标工程重新预览，禁止覆盖现有声明。
+
+独立工程从 examples/independent 复制适配层，按 [Skill 演练](skills/erp-document-generation/SKILL.md) 执行。无需 KTG-MES 源码。
+
+### 可选的业务声明
+
 - 在只读表头名称字段声明 `@Field(area="header", path="plant_name", label="工厂", type="text", currentFactoryName=true)`。新增由 ErpDocumentV2 展示当前工厂名称，不向 Create 传递名称。修改、详情照常读取原单。不要同时声明同名 editHeader。
-- Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影、权限契约或标准写保障时停止生成。
+- Op 要求 query 和 read。可同时声明 create 和 update。还支持 confirm、disConfirm、delete、void 和 print。每项独立声明权限与标签。列表提供新增，详情提供修改、删除、审核、撤审、作废和打印。角色按需分配查询、详情和各操作权限。后端逐项鉴权。默认 POST /操作名，默认前端读取 response.data。缺少单键、必要投影或权限契约时停止生成。
 - Field 的 search、list 查 Query 输出；header、line 查 Read 输出；新增使用 editHeader、editLine。两种编辑同时启用时修改使用 updateHeader、updateLine，身份只读。仅修改时可沿用 editHeader、editLine。使用序列化别名，明细只映射一个一级集合。列表声明 documentNo 详情入口。搜索用 eq、like、range，区间配 dateRange。按钮 saveLabel、continueLabel 只供编辑操作。
-- 列表通过 Query 参数限定工厂、单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
-- 创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 @Op 上登记真实身份，例如确认仅需单号时使用 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
-- 写入生成首建 Business 和空 before 方法，用于可选的附加校验或补参。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。`@Op.source` 仅允许默认 SDK，`@Op.hook` 必须为空。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
+- 列表通过 Query 参数限定授权范围、已配置的单别及搜索条件，直接映射返回行。详情和打印直接 Read，原单写入前只读一次详情核对身份与归属。requiredInputs 用于生成期检查映射，额外业务校验由 Business 按需实现。
+- 显式工厂方案创建以服务端工厂和必要固定单别赋值。更新声明只读身份和可回填的同类型详情字段。审核类单键操作在 @Op 上登记真实身份，例如确认仅需单号时使用 `requiredInputs="doc_no"`。生成器能核对声明的字段是否可映射，无法推断未提供的业务必填规则。
+- 写入首次生成 Business。已声明 site 及写入约束时保留原扩展点，否则骨架默认拒绝写入。必要校验由生成 Service 承担。不得把更复杂的幂等、审批版本、库存校验、未知结果处理或业务流水交给空方法。需要这些能力时，排除相应标准操作，由项目独立实现。`@Op.source` 仅允许默认 SDK，`@Op.hook` 必须为空。旧 DB、CUSTOM、BUSINESS、hook 模式只保留迁移诊断，不能生成占位方法。保留原有人工文件及调用路径。
 
 ### 作废与打印
 
 `@Op(value="void", permission="void", label="作废", requiredInputs="doc_no")` 对应 /void 和 SDK voidOperation。先核实该对象的真实服务及单键契约。作废和删除分别授权，互不替代。
 
-`@Op(value="print", permission="print", label="打印", templateName="普通出库单", detailField="issueLines")` 使用独立 /print 鉴权后按当前工厂重读详情，无需写契约。前端使用 ErpDocumentV2/printDocument.js，按详情字段预览，不要求预置数据库模板。
+`@Op(value="print", permission="print", label="打印", templateName="普通出库单", detailField="issueLines")` 使用独立 /print 鉴权后按授权范围重读详情，无需写契约。前端使用 ErpDocumentV2/printDocument.js，按详情字段预览，不要求预置数据库模板。
 
 业务可在 business.js 的 configure 中按单据状态设置 list.detail.actions 对应操作的 disabled。写入条件仍由后端和 ERP 校验。未配置的操作不会因分配权限自动生成。
 
@@ -167,7 +176,7 @@ cli.validate 绑定操作、权限、编辑区域与字段，frontend.validate �
 |---|---|
 |backend/Controller、Service、DTO、VO、Business.java.j2|d、packages、name、gateway、sdkImports、hooks、fields、ops、writes、edit、edits、query、read、direction|
 |frontend/index.vue.j2、model.js.j2、api.js.j2、business.js.j2|d、imports、ops、edit、editors、buttons、fields、defaults、multi、clients、selectors、option_groups、js|
-|helpers/draft.java.j2|供工具维护者生成未确认初稿，独立于项目输出模板|
+|helpers/draft.java.j2|生成基础定义，独立于项目输出模板|
 
 分发更新 SDK 时，在公共仓库先核对官方 IntegrationObjects 归档、各分组索引、e10-generated-contracts.json 与真实 JAR，再由维护者重新打包。例子从公共工具目录执行。
 
@@ -208,7 +217,7 @@ python3 -B tests/integration/ui/adapters.py
 ./codegen check -c "$E10_CODEGEN_CONFIG" -o "$OUT"
 ```
 
-当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，需在新增表头和 requiredInputs 显式声明必填 doc_type_no 才能输入单别。工厂仍由服务端赋值。Business.scopeFilters 默认按声明的工厂字段过滤。Query 无此字段时须提供实际的工厂条件映射，避免生成无范围的查询。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
+当列表缺少工厂编码、详情有已核实的工厂编码时，可仅在 query 的 @Op 设置 implementation="BUSINESS_SCOPE"。site 指向详情工厂编码。可配合新增、删除、审撤、作废与打印。未固定 kind 时，可在新增表头显式声明 doc_type_no，业务要求必填时再登记 requiredInputs。工厂仍由服务端赋值。Business.scopeFilters 默认按声明的工厂字段过滤。Query 无此字段时须提供实际的工厂条件映射，避免生成无范围的查询。详情和审撤前仍按单号及当前工厂编码核验 SDK 详情。禁止把营运域当作工厂。
 
 ### 标准操作缺失
 

@@ -307,6 +307,11 @@ def field(f, cap):
         data['props'] = {'disabled': True}
     if f['options'] or f['dictType'] or f['optionSource']:
         data['options'] = options(f['choices'])
+        if f['kind'] == 'Boolean':
+            for option in data['options']:
+                if option['value'] not in ('true','false'):
+                    raise ValueError('Boolean 选项必须为 true 或 false')
+                option['value'] = option['value'] == 'true'
     picker = None
     if f['type'] in PICKERS and not p['multiple']:
         picker = selector(f)

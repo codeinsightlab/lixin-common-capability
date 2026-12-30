@@ -35,12 +35,65 @@ def read(path, sdk_jar, package=""):
                         '-cp', str(sdk_jar), HOME/'helpers/Definition.java', path], check=True)
         raw = subprocess.check_output([os.getenv('JAVA','java'), '-Dfile.encoding=UTF-8',
                                        '-cp', os.pathsep.join([dest, str(sdk_jar)]), 'Definition', package + '.' + path.stem if package else path.stem])
-    d = json.loads(raw)
+    d, defaults = map(json.loads, raw.splitlines())
+    d['fieldDefaults'] = defaults
     require(path.stem == d['code'], '类名、文件名、code 应一致')
     return d
 
 
-def validate(d, c):
+def contract_fields(d, areas):
+    """Project SDK scalars and one editable detail. Retain other typed lists for Java."""
+    import backend, copy
+    # Explicit overlays replace a single SDK field. Search conditions are additive.
+    overrides = {(f['area'], f['path']): f for f in d['fields']}
+    require(len(overrides) == len(d['fields']), '重复配置同一区域的字段路径')
+    fields = []
+    for area, key in areas.items():
+        if area == 'search' or key not in d['sdkOps']:
+            continue
+        editing = area.endswith(('Header', 'Line'))
+        line = area == 'line' or area.endswith('Line')
+        model = d['sdkOps'][key]['inputs' if editing else 'outputs']
+        roots = [path for path, f in model.items() if '.' not in path and f['child']]
+        if line:
+            for root in roots[1:]:
+                d['extraLists'].setdefault(key, []).append(model[root])
+                print('WARNING', d['code'], key, root, '仅后端映射，页面明细为', roots[0])
+        for path, f in model.items():
+            if path.count('.') != int(line) or (line and path.split('.')[0] != roots[0]):
+                continue
+            if f['child']:
+                if line:
+                    require(not editing, f"{key}.{path} 不支持嵌套写入，请显式选择可映射的字段")
+                    d['extraLists'].setdefault(area, []).append(f)
+                    print('WARNING', key, path, '嵌套集合仅后端映射')
+                continue
+            if f['kind'] not in backend.SCALARS:
+                raise ValueError(f'{key}.{path} 不支持 {f["kind"]}，请显式选择类型化字段')
+            identity = path == d['identity']
+            if editing and (path == d['site'] or (d['kind'] and path == 'doc_type_no') or
+                            (identity and key == 'create')):
+                continue
+            if (area, path) in overrides:
+                fields.append(overrides.pop((area, path)))
+                continue
+            kind = 'input' if editing else 'text'
+            if area == 'list' and identity:
+                kind = 'documentNo'
+            elif f['kind'] in ('BigDecimal','BigInteger','Integer','Long','Double'):
+                kind = 'number'
+            elif f['kind'] == 'LocalDate':
+                kind = 'date'
+            field = copy.deepcopy(d['fieldDefaults'])
+            field.update(area=area, path=path, type=kind, label=f['description'].strip() or f['name'],
+                         readonly=editing and identity)
+            if editing and f['kind'] == 'Boolean':
+                field.update(type='select', options=['true=true','false=false'])
+            fields.append(field)
+    return fields + list(overrides.values())
+
+
+def validate(d, c, side='both'):
     """Bind a fresh reflected declaration in place. Both projections consume these validated facts."""
     import frontend, catalog
     require(re.fullmatch('[A-Z][A-Za-z0-9]*', d['code']) and re.fullmatch('[a-z][a-z0-9]*', d['module']),
@@ -83,16 +136,21 @@ def validate(d, c):
         op['mode'] = 'STANDARD'
         op['method'] = '' if key in ('query','read') else 'before' + key[0].upper() + key[1:]
         if op['method']:
-            require(key in d['writeContracts'], f'{key} 未配置已核对的必填字段和写入授权')
             print('WARNING 写入操作需独立现场验收',key)
-    identity, site = d['identity'], d['site']
+    identity = d['identity'] or catalog.read_identity(ops)
+    site = d['site']
+    d['identity'] = identity
+    if not d['order']:
+        d['order'] = identity + ' desc'
     scoped = enabled['query']['implementation']=='BUSINESS_SCOPE'
     read_scope = enabled['read']['implementation'] == 'BUSINESS_SCOPE'
-    require(not read_scope or (scoped and 'read' in ops and 'query' in ops),
+    require(not site or not read_scope or (scoped and 'read' in ops and 'query' in ops),
             '详情业务范围需要同时提供 Query 业务范围和 Read 接口')
     d.update(businessScope=scoped and 'query' in ops, readScope=read_scope)
-    if scoped:
-        d['customScope'] = 'query' in ops and site not in ops['query']['outputs']
+    if not site:
+        d.update(businessScope=True, readScope='read' in ops)
+        print('WARNING', d['code'], '未声明范围，需在 Business 中授权')
+    elif scoped:
         require(not d['kind'] and ('update' not in enabled or 'update' in missing or (read_scope and site == 'om_site_id')),
                 'Business 范围不支持固定单别，修改需工厂字段和详情业务范围')
         require(site not in (identity, 'om_region_id') and re.fullmatch('[a-z][a-z0-9_]*', site),
@@ -107,13 +165,17 @@ def validate(d, c):
             continue
         fields = ops[key]['outputs']
         require(identity in fields and fields[identity]['kind']=='String', f'{key} 缺少字符串身份 {identity}')
-        if not scoped or key == 'read':
+        if site and key == 'query' and site not in fields:
+            d['businessScope'] = True
+        elif site and (not scoped or key == 'read'):
             require((scoped or site == 'om_site_id') and site in fields and fields[site]['kind']=='String',
                     f'{key} 无法保障当前工厂，交由业务实现')
         require(not d['kind'] or 'doc_type_no' in fields, f'{key} 无法限定单别')
     d['idName'] = next((ops[k]['outputs'][identity]['name'] for k in ('query','read') if k in ops), identity)
     areas = {'search':'query','list':'query','header':'read','line':'read'}
-    for key in enabled.keys() & catalog.EDIT:
+    for key in enabled:
+        if key not in catalog.EDIT:
+            continue
         prefix = 'update' if key == 'update' and 'create' in enabled else 'edit'
         enabled[key]['prefix'] = prefix
         areas[prefix+'Header'] = areas[prefix+'Line'] = key
@@ -124,6 +186,16 @@ def validate(d, c):
             for f in d['fields']:
                 if f['area'] in ('updateHeader','updateLine'):
                     f['area'] = 'edit' + f['area'][6:]
+    d['extraLists'] = {}
+    d['automatic'] = not d['fields'] or d.get('contractFields', False)
+    if d['automatic']:
+        print('INFO', d['code'], '按 SDK 类型投影，default.String 不推断业务含义，详见 inspect')
+        d['fields'] = contract_fields(d, areas)
+    for key, paths in d['writeContracts'].items():
+        require(key in catalog.SUPPORTED - catalog.READ and (key in ops or key in missing), f'{key} 无有效 SDK 写入契约')
+        if key in ops:
+            require(isinstance(paths, list) and all(isinstance(x,str) and x in ops[key]['inputs'] for x in paths),
+                    f'{key} requiredInputs 路径不存在，请 inspect 核对')
     if missing:
         d['fields'] = [f for f in d['fields'] if areas.get(f['area']) not in missing]
     names, roots = {area: set() for area in frontend.AREAS}, {}
@@ -131,9 +203,9 @@ def validate(d, c):
         a, path = f['area'], f['path']
         key = areas.get(a)
         require(key in enabled, f'{a} {path} 缺少对应操作')
-        side = 'inputs' if key in catalog.EDIT else 'outputs'
-        model = ops[key][side]
-        context = f"{key} {ops[key]['request' if side=='inputs' else 'response']} {a}.{path}"
+        editing = key in catalog.EDIT
+        model = ops[key]['inputs' if editing else 'outputs']
+        context = f"{key} {ops[key]['request' if editing else 'response']} {a}.{path}"
         require(path in model, context+' 字段不存在，请按 inspect 路径修正')
         field = model[path]
         require(not field['child'] and field['kind'] not in ('Object','JsonNode','Map'), context+' 需选择具体标量')
@@ -150,12 +222,12 @@ def validate(d, c):
             require(field['name'] not in ('pageSize','pageNum') and path not in forbidden,context+' 禁止覆盖范围')
         if key in catalog.EDIT:
             input_kind = (key == 'create' and not d['kind'] and a == 'editHeader' and
-                          path == 'doc_type_no' and f['required'] and not f['readonly'])
-            require(path != site and (path != 'doc_type_no' or input_kind) and (path != identity or (key=='update' and f['readonly'])),context+' 服务端字段禁止用户赋值')
+                          path == 'doc_type_no' and not f['readonly'])
+            require(path != site and (path != 'doc_type_no' or input_kind or (not site and not d['kind'])) and (path != identity or (key=='update' and f['readonly'])),context+' 服务端字段禁止用户赋值')
         require(field['name'] not in names[a],context+' 同一区域字段名冲突')
         names[a].add(field['name'])
         f.update(name=field['name'],kind=field['kind'])
-        if 'default.String' in str(field.get('typeSource')):
+        if 'default.String' in str(field.get('typeSource')) and not d.get('automatic'):
             print('WARNING default.String 需核查',context)
     require('query' in missing or d['idName'] in names['list'], '列表需投影身份字段')
     require('read' in missing or names['header'], '详情不能缺少表头字段')
@@ -169,7 +241,8 @@ def validate(d, c):
                                    '__defineGetter__','__defineSetter__','__lookupGetter__','__lookupSetter__')
                 and not {detail,'username'} & names['header'],
                 'print 明细字段 detailField 非法或打印字段与表头冲突')
-    frontend.validate(d, names)
+    if side != 'backend':
+        frontend.validate(d, names)
 
 
 def write_contracts(d, doc):
@@ -190,14 +263,22 @@ def generate(args):
     side=args.side or 'both'
     if args.command in ('list','inspect','init'):
         require(not args.side and not args.skip_business,'分端和跳过骨架只适用于 validate/preview/generate/check')
-    require(not (args.command=='init' and args.out),'init 直接写入定义目录，不能指定 -o')
     config,sdk,back,ui,env,template_hash=project.load(file,'metadata' if args.command in ('list','inspect','init') else side)
+    definitions=project.external(file.parent,config.get('definitions','.'))
+    if args.out:
+        isolated=project.external(Path.cwd(),args.out)/'definitions'
+        if args.command=='init' or isolated.is_dir():
+            definitions=isolated
+            if config.get('discover'):
+                config['documents']=project.discover(definitions)
     codes=args.code or []
     require(len(set(codes))==len(codes),'重复的 --code')
     docs=config['documents']
     if args.source:
         require(args.command in ('init','inspect') and len(codes)==1, '--source 仅供指定单个编码的 init 或 inspect 使用')
-        group,obj,module=args.source
+        require(len(args.source) in (2,3), '--source GROUP OBJECT [MODULE]')
+        group,obj=args.source[:2]
+        module=args.source[2] if len(args.source)==3 else 'erp'
         require(all(d['code'].lower()!=codes[0].lower() for d in docs),'保护已有定义 '+codes[0])
         docs=[dict(code=codes[0],group=group,object=obj,module=module)]
     if args.command=='list' or any('object' not in doc for doc in docs):
@@ -213,7 +294,7 @@ def generate(args):
         code=doc['code']
         location=project.group_package(config['backend'],doc)
         package, relative = location
-        definition=protect.safe(project.external(file.parent,config.get('definitions','.')),relative)
+        definition=protect.safe(definitions,relative)
         require(definition.name==code+'.java','定义文件名与 code 不一致')
         d=None
         if 'object' not in doc:
@@ -241,12 +322,13 @@ def generate(args):
         if d is None:
             d=read(definition,sdk['jar'],package)
         require((d['module'],d['group'],d['object'])==(module,doc['group'],contract['type']),'配置与 Java 业务对象不匹配')
-        d.update(apiPath=doc.get('apiPath',d['path']),capabilities=config.get('capabilities',{}),
+        require(isinstance(doc.get('contractFields', False), bool), 'contractFields 必须为布尔值')
+        d.update(contractFields=doc.get('contractFields', False), apiPath=doc.get('apiPath',d['path']),capabilities=config.get('capabilities',{}),
                  writeContracts=write_contracts(d,doc))
         require(re.fullmatch(ROUTE,d['apiPath']),'非法 API 路径')
         require(doc.get('pagePath',d['path'])==d['path'] and doc.get('permission',d['permission'])==d['permission'],'页面或权限声明冲突')
-        paths=project.layout(d,doc,config['backend'],config['frontend'],location)
-        validate(d,contract)
+        paths=project.layout(d,doc,config['backend'],config['frontend'],location,side)
+        validate(d,contract,side)
         base={'backend':back,'frontend':ui}
         roots=base
         if args.out:
@@ -260,8 +342,7 @@ def generate(args):
             original=protect.safe(base[target],paths[kind]) if args.out and local else path
             return batch.business(manifest,target,path,
                 (protect.safe(roots[target],paths[k]) for k in automatic),
-                original,args.skip_business,
-                kind=='Business' and d.get('customScope'))
+                original,args.skip_business)
         sources={}
         if side!='frontend':
             required=backend.signatures(d)
@@ -290,10 +371,10 @@ def generate(args):
                 manual.append(key)
         common=dict(version=contract['version'],contract=contract['digest'],sdk=contract['jarSha256'],
                     definition=protect.digest(definition.read_bytes()),config=protect.digest(file.read_bytes()))
-        if config.get('capabilities'):
-            common['capabilities']=protect.digest(protect.encode(config['capabilities']))
         meta=dict(code=code,manual=sorted(manual),roots={k:str(v) for k,v in roots.items()},
                   inputs={k:dict(common,templates=h) for k,h in template_hash.items()})
+        if side!='backend' and config.get('capabilities'):
+            meta['inputs']['frontend']['capabilities']=protect.digest(protect.encode(config['capabilities']))
         def verify(retained):
             if side!='backend':
                 project.verify_ui(outputs,ui,config['frontend'].get('aliasRoot','src'))
@@ -317,7 +398,7 @@ def main():
     parser.add_argument('--code',action='append',help='可重复指定单据编码')
     parser.add_argument('--side',choices=['both','backend','frontend'],help='默认 both')
     parser.add_argument('--skip-business',action='store_true',help='不生成骨架，必须提供所需人工文件')
-    parser.add_argument('--source',nargs=3,metavar=('GROUP','OBJECT','MODULE'))
+    parser.add_argument('--source',nargs='+',metavar='SOURCE')
     parser.add_argument('-o','--out',type=Path,help='隔离目录，不指定时使用配置中的工程根目录')
     args=parser.parse_args()
     try:

@@ -16,7 +16,9 @@
 </template>
 
 <script>
+{% if d.site %}
 import { factoryState } from '{{ imports.factory }}'
+{% endif %}
 import store from '{{ imports.store }}'
 import ErpList from '{{ imports.components }}/List.vue'
 import ErpDocument from '{{ imports.components }}/Document.vue'
@@ -69,7 +71,11 @@ export default {
     createAction() { return this.list.toolbarActions.find(action => action.key === 'create') },
 {% endif %}
     scope() {
+{% if d.site %}
       return JSON.stringify([factoryState.factoryId, store.getters.name])
+{% else %}
+      return store.getters.name
+{% endif %}
     }
   },
 {% if option_groups %}

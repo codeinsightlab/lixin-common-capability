@@ -46,6 +46,21 @@ class ProjectTest(unittest.TestCase):
             '@Field(area="list", path="employee_no", label="经办人员", type="text"),\n'
             '        @Field(area="list", path="doc_date"'))
 
+    def test_isolated_init_is_executable_and_closed(self):
+        out = self.directory/'trial'
+        original = self.doc.read_bytes()
+        self.invoke('init','-o',str(out))
+        self.assertEqual(original,self.doc.read_bytes())
+        self.invoke('init','-o',str(out),success=False)
+        self.invoke('generate','-o',str(out))
+        self.invoke('check','-o',str(out))
+        service = next(out.rglob('TransactionsService.java')).read_text()
+        business = next(out.rglob('TransactionsBusiness.java')).read_text()
+        self.assertIn('business.scopeKey()',service)
+        self.assertNotIn('erpPlantCode',service)
+        self.assertIn('尚未实现访问授权',business)
+        self.assertIn('尚未授权 create',business)
+
     def test_grouped_annotations_and_external_capabilities(self):
         self.settings.pop('documents')
         b=self.settings['backend']
@@ -53,7 +68,8 @@ class ProjectTest(unittest.TestCase):
         b['groupByOapi']=True
         self.settings['capabilities']='capabilities.json'
         self.project.write_text(json.dumps(self.settings))
-        self.assertIn('capabilities.json',self.invoke('list',success=False))
+        self.assertEqual(json.loads(self.invoke('list')),[])
+        self.assertIn('capabilities.json',self.invoke('validate','--side','frontend',success=False))
         (self.directory/'capabilities.json').write_text('{}')
         self.assertEqual(json.loads(self.invoke('list')),[])
         self.invoke('init','--code','Transactions','--source','OAPI_IM','TRANSACTION_DOC','inventory')

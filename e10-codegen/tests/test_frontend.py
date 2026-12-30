@@ -27,7 +27,7 @@ class FrontendTest(unittest.TestCase):
         cls.document = cli.read(FIX/'Issue.java', configured_sdk()['jar'])
         cls.contract = catalog.load('OAPI_IM', 'TRANSACTION_DOC', configured_sdk())
         cls.document.update(json.loads((FIX/'bindings.json').read_text()),
-                            apiPath=cls.document['path'], writeContracts={'create': {}})
+                            apiPath=cls.document['path'], writeContracts={})
         cli.validate(cls.document, cls.contract)
 
     def setUp(self):
@@ -159,7 +159,7 @@ class FrontendTest(unittest.TestCase):
     def test_update_only_with_readable_fields(self):
         op = next(o for o in self.d['ops'] if o['value'] == 'create')
         op.update(value='update', permission='update', label='修改')
-        self.d['writeContracts'] = {'update': {}}
+        self.d['writeContracts'] = {}
         self.d['fields'] = [f for f in self.d['fields'] if not f['area'].startswith('edit')]
         self.d['fields'].extend([dict(self.fields['header', 'docNo'], area='editHeader', type='input', readonly=True),
                                  self.fields['editLine', 'businessQty']])
@@ -302,7 +302,7 @@ class FrontendTest(unittest.TestCase):
             dict(self.fields['header', 'docNo'], area='updateHeader', type='input', readonly=True),
             dict(self.fields['editLine', 'businessQty'], area='updateLine')
         ])
-        self.d['writeContracts'].update(update={}, confirm=['doc_no'], disConfirm=['doc_no'],
+        self.d['writeContracts'].update(confirm=['doc_no'], disConfirm=['doc_no'],
                                         delete=['doc_no'], void=['doc_no'])
         cli.validate(self.d, self.contract)
         files = self.render()

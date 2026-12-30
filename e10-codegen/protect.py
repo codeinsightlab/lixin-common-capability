@@ -77,7 +77,7 @@ class Batch:
         self.observed[path] = data
         return data
 
-    def business(self, manifest, side, path, auto, original, skip, custom_scope=False):
+    def business(self, manifest, side, path, auto, original, skip):
         """None permits the first skeleton only. Existing manual code never enters Jinja."""
         data = self.observe(path)
         if data is not None:
@@ -88,8 +88,6 @@ class Batch:
         if original != path and original.is_file():
             # Seed a fresh isolated project from the actual manual extension.
             return self.observe(original).decode()
-        if custom_scope:
-            raise ValueError('请在 Business.scopeFilters 中提供实际工厂条件 '+str(path))
         if skip:
             raise ValueError('--skip-business 需要预先提供人工文件 '+str(path))
         return None

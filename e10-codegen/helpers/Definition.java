@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 import java.util.StringJoiner;
 
 /** Reads annotation values without initializing the business class. */
+@Schema.Field(area="", path="", type="", label="")
 public final class Definition {
     private static String json(Object value) throws ReflectiveOperationException {
         if (value instanceof Annotation) {
@@ -35,6 +36,8 @@ public final class Definition {
         Schema.Document doc = Class.forName(args[0], false, Definition.class.getClassLoader())
                 .getAnnotation(Schema.Document.class);
         if (doc == null) throw new IllegalArgumentException("Missing @Document");
+        // Use the installed SDK's defaults, including nested Picker defaults.
         System.out.println(json(doc));
+        System.out.println(json(Definition.class.getAnnotation(Schema.Field.class)));
     }
 }

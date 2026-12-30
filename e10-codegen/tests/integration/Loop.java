@@ -64,7 +64,7 @@ public final class Loop {
         assert terms.size() == 6 && "om_site_id".equals(terms.get(0).path("field_name").asText());
         assert "PLANT".equals(terms.get(0).path("value").asText());
         assert "1100".equals(terms.get(1).path("value").asText());
-        assert "%W%".equals(terms.get(2).path("value").asText());
+        assert "W%".equals(terms.get(2).path("value").asText());
         assert "2026-01-03".equals(terms.get(4).path("value").asText());
         assert "Y".equals(terms.get(5).path("value").asText());
         assert "doc_no".equals(last.path("orders").get(0).path("field_name").asText());

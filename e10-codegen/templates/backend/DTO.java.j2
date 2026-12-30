@@ -23,6 +23,9 @@ public final class {{ name }}DTO {
 
     public static final class {{ edit.dto }} {
         public {{ edit.dtoPrefix }}Header header;
+{% for f in d.extraLists.get(edit.key, []) %}
+        public List<{{ f.child }}> {{ f.name }};
+{% endfor %}
         public List<{{ edit.dtoPrefix }}Line> lines = new ArrayList<>();
     }
 

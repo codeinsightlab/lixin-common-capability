@@ -68,8 +68,6 @@ class CatalogTest(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 catalog.load(module, name, self.sdk)
         # No typed LocalDate or enum among current indexed scalar business properties.
-        self.assertEqual('date', catalog._suggest('LocalDate', True))
-        self.assertEqual('待确认', catalog._suggest('Enum', True))
 
     def test_mismatched_version_and_field(self):
         with self.assertRaisesRegex(ValueError, '9.9.9-test'):
@@ -85,10 +83,8 @@ class CatalogTest(unittest.TestCase):
         c = self.issue
         text = catalog.draft(c, 'Issue', 'wm')
         self.assertIn('@Op(value="void", permission="void"', text)
-        self.assertIn('@Field(area="updateHeader", path="doc_no"', text)
-        self.assertIn('@Field(area="updateLine", path="stock_in_detail.business_qty"', text)
         self.assertNotIn('Selector', text)
-        self.assertNotRegex(text, r'(?m)^\s*@(Field|Op)\(')
+        self.assertIn('fields={}', text)
 
     def test_stale_contract_bundle(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,11 +109,11 @@ class CatalogTest(unittest.TestCase):
         for model in [self.mo, self.issue, self.arrival]:
             text = catalog.draft(model, 'Candidate', 'wm')
             self.assertEqual(text, catalog.draft(model, 'Candidate', 'wm'))
-            self.assertNotRegex(text, r'(?m)^\s*@(Field|Op)\(')
+            self.assertIn('fields={}', text)
             self.assertIn('import com.lixin.capability.digiwin.e10.annotation.Schema.*;', text)
-            self.assertIn('identity=""', text)
-            self.assertIn('类型待确认', text)
-            self.assertIn('path="doc_no"', text)
+            self.assertIn('identity="doc_no"', text)
+            self.assertNotIn('待确认', text)
+            self.assertIn('@Op(value="create", permission="add"', text)
             with tempfile.TemporaryDirectory() as tmp:
                 file = Path(tmp) / 'Candidate.java'
                 file.write_text(text, encoding='utf8')

@@ -1,35 +1,12 @@
 import com.lixin.capability.digiwin.e10.annotation.Schema.*;
 
-// SDK {{ c.version }} · {{ c.gateway }}
-// Read 候选键 {{ identity }}。请核实身份、工厂范围、查询条件、排序与独立权限。
-// 按需保留已核实字段并取消注释，删除不用的候选项。写操作还需完成业务保护。
-@Document(group={{ c.group|literal }}, object={{ c.type|literal }}, code={{ code|literal }}, title="待确认",
+// fields 为空时按 SDK 投影。开放访问前必须实现 Business 范围和写入校验。
+@Document(group={{ c.group|literal }}, object={{ c.type|literal }}, code={{ code|literal }}, title={{ code|literal }},
     module={{ module|literal }}, path={{ path|literal }}, permission={{ permission|literal }},
-    identity="", site="", order="",
+    identity={{ identity|literal }}, site="", order={{ (identity ~ ' desc')|literal }},
     ops={
-{% for name, op in c.operations.items() %}
-        // {{ op.request }} → {{ op.response }} · {{ op.service }}
-{% if op.get('blocked') or name not in supported %}
-        // {{ name }} 未开放 · {{ op.get('blocked', '仅供查阅') }}
-{% else %}
-        // @Op(value={{ name|literal }}, permission={{ name|literal }}, label={{ (op.description or '待确认')|literal }}),
-{% endif %}
+{% for key in operations %}
+        @Op(value="{{ key }}", permission="{{ 'add' if key == 'create' else key }}", label={{ labels[key]|literal }}),
 {% endfor %}
-{% for name, label in labels.items() if name not in c.operations %}
-        // OAPI 缺失，启用后由 Service 明确报错
-        // @Op(value="{{ name }}", permission="{{ name }}", label="{{ label }}"),
-{% endfor %}
-    },
-    fields={
-{% for section in groups %}
-        // {{ section.name }} · {{ section.direction }}
-{% for f in section.fields %}
-{% if f.child %}
-        // {{ f.path }} · 明细集合 {{ f.child }}
-{% else %}
-        // @Field(area={{ f.area|literal }}, path={{ f.path|literal }}, label={{ (f.description or '待确认')|literal }}, type={{ f.hint|literal }}), // {{ f.kind }} · {{ f.typeSource }}{{ ' · 类型待确认' if f.uncertain else '' }}{{ ' · 多层明细需业务扩展' if f.deep else '' }}
-{% endif %}
-{% endfor %}
-{% endfor %}
-    })
+    }, fields={})
 public final class {{ code }} {}

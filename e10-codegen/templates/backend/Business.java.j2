@@ -3,8 +3,10 @@ package {{ packages.Business }};
 {% if businessScope %}
 {% import 'backend/profile.j2' as profile %}
 import com.fasterxml.jackson.databind.node.ArrayNode;
+{% if d.site %}
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import {{ profile.factory }};
+{% endif %}
 {% endif %}
 {% for request in hooks %}
 import {{ request }};
@@ -14,19 +16,33 @@ import org.springframework.stereotype.Component;
 @Component
 public class {{ name }}Business {
 {% if businessScope %}
+{% if not d.site %}
+    // 在任何 ERP 调用前校验当前主体及授权范围，返回稳定的分页隔离键。
+    public String scopeKey() {
+        throw new IllegalStateException("尚未实现访问授权");
+    }
+{% endif %}
     public ArrayNode scopeFilters() {
+{% if d.site and d.site in d.sdkOps.query.outputs %}
         ArrayNode filters = JsonNodeFactory.instance.arrayNode();
         filters.addObject().put("field_name", "{{ d.site }}").put("operator", "=")
                 .put("value", {{ profile.factory.split('.')[-1] }}.erpPlantCode());
         return filters;
+{% else %}
+        throw new IllegalStateException("尚未实现查询范围");
+{% endif %}
     }
 {% endif %}
 {% if readScope %}
     public void checkReadScope({{ read.response }} data) {
+        throw new IllegalStateException("尚未校验原单归属");
     }
 {% endif %}
 {% for op in writes %}
     public void {{ op.hook }}({{ op.request }} request) {
+{% if not d.site or op.key not in d.writeContracts %}
+        throw new IllegalStateException("尚未授权 {{ op.key }} 写入");
+{% endif %}
     }
 {% endfor %}
 }

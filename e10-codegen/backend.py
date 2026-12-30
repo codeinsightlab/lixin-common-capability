@@ -52,14 +52,15 @@ def write_model(doc, op, info, fields):
     identity, site, kind = doc['identity'], doc['site'], doc['kind']
     inputs = info['inputs']
     required = doc.get('writeContracts', {}).get(op)
-    if not isinstance(required, list) or not required or not all(isinstance(p, str) and p for p in required):
+    if required is not None and (not isinstance(required, list) or not required or not all(isinstance(p, str) and p for p in required)):
         raise ValueError(f'{op}: 缺少已核验的 writeContracts 必填字段清单')
+    required = required or []
     if len(set(required)) != len(required):
         raise ValueError(f'{op}: writeContracts 必填字段重复')
     scope = string_accessor(inputs, site) if site in inputs else None
     category = string_accessor(inputs, 'doc_type_no') if 'doc_type_no' in inputs else None
     identity_setter = None if op == 'create' else string_accessor(inputs, identity)
-    if op != 'create' and identity not in required:
+    if required and op != 'create' and identity not in required:
         raise ValueError(f'{op}: writeContracts 需包含单据身份 {identity}')
     detail = None
     prefix = doc['operations'][op].get('prefix')
@@ -69,19 +70,18 @@ def write_model(doc, op, info, fields):
         selected = {f['path'] for f in edit}
         if not selected - {identity}:
             raise ValueError(f'{op}: 缺少可写业务字段')
-        if op == 'create' and (not scope or site not in required):
+        if required and site and op == 'create' and (not scope or site not in required):
             raise ValueError(f'create: 需要可由服务端赋值的工厂字段 {site} 并登记为必填')
         if op == 'create' and kind and not category:
             raise ValueError('create: SDK 缺少固定单别字段 doc_type_no')
-        if category and not kind:
-            if op != 'create' or not any(f['path']=='doc_type_no' and f['required'] and not f['readonly'] for f in header):
-                raise ValueError(f'{op}: 需固定单别或显式声明新增必填单别')
+        if not kind:
             category = None
-        if op == 'create' and 'doc_type_no' in inputs and 'doc_type_no' not in required:
+        if required and site and op == 'create' and 'doc_type_no' in inputs and 'doc_type_no' not in required:
             raise ValueError('create: writeContracts 需包含 doc_type_no')
         if op == 'update' and identity not in {f['path'] for f in header}:
             raise ValueError('update: 编辑表头必须声明单据身份')
         detail = collection(inputs, lines)
+        selected.update(path for path in inputs if any(path.startswith(x['path']+'.') or path == x['path'] for x in doc['extraLists'].get(op, [])))
         bound = selected | ({site} if scope else set()) | ({'doc_type_no'} if category else set())
     else:
         header, lines = [], []
@@ -146,7 +146,7 @@ def model(d, c):
                   dto=dto, vo=vo, permission=permission, method=spec['sdkMethod'], service=spec['sdkMethod'])
         if key in READ:
             outputs = info['outputs']
-            op.update(identity=string_accessor(outputs, identity), scope=None if businessScope and key=="query" else string_accessor(outputs, site),
+            op.update(identity=string_accessor(outputs, identity), scope=None if not site or (businessScope and key=="query") else string_accessor(outputs, site),
                       category=string_accessor(outputs, 'doc_type_no') if d['kind'] else None)
             if key=='read':
                 complete_read_fields(fields, outputs)
@@ -178,6 +178,8 @@ def model(d, c):
 def signatures(d):
     required = {'public void '+op['method']+'('+d['sdkOps'][key]['request']+')'
                 for key,op in d['operations'].items() if op.get('method') and op['mode']=='STANDARD'}
+    if not d['site']:
+        required.add('public java.lang.String scopeKey()')
     if d['businessScope']:
         required.add('public com.fasterxml.jackson.databind.node.ArrayNode scopeFilters()')
     if d['readScope']:

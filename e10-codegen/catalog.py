@@ -149,18 +149,6 @@ def load(group, obj, sdk):
     return result
 
 
-def _suggest(kind, edit):
-    if kind in ('BigDecimal', 'BigInteger', 'Long', 'Integer', 'Double'):
-        return 'number'
-    if kind in ('LocalDate', 'LocalDateTime', 'Date'):
-        return 'date'
-    if kind == 'String':
-        return 'input' if edit else 'text'
-    if kind == 'Boolean' and not edit:
-        return 'text'
-    return '待确认'
-
-
 def document_operations(c):
     """Keep inspect keyed by real SDK method; definitions use the public /void route."""
     return {('void' if name == 'voidOperation' else name): op
@@ -168,34 +156,29 @@ def document_operations(c):
 
 
 def draft(c, code, module, path=None, permission=None):
-    """Render a compilable but deliberately inactive candidate definition."""
+    """Pin the verified operation set. Business authorization remains closed."""
     from jinja2 import Environment, FileSystemLoader, StrictUndefined
     if not re.fullmatch('[A-Z][A-Za-z0-9]*', code) or not re.fullmatch('[a-z][a-z0-9]*', module):
         raise ValueError('code 需为 PascalCase，module 需为小写模块名')
     slug = re.sub('(?<!^)(?=[A-Z])', '-', code).lower()
-    key = code[0].lower() + code[1:]
     ops = document_operations(c)
-    identity = ', '.join(ops.get('read', {}).get('inputs', {})) or '无明确 Read 键'
-    groups = []
-    for operation in ('query', 'read', 'create', 'update'):
-        if operation not in ops:
-            continue
-        edit = operation in ('create', 'update')
-        direction = 'inputs' if edit else 'outputs'
-        rows = []
-        for alias, field in ops[operation][direction].items():
-            area = ('editLine' if '.' in alias else 'editHeader') if edit else (
-                'list' if operation == 'query' else 'line' if '.' in alias else 'header')
-            if operation == 'update':
-                area = 'updateLine' if '.' in alias else 'updateHeader'
-            source = field['typeSource']
-            rows.append(dict(field, path=alias, area=area, hint=_suggest(field['kind'], edit),
-                             uncertain=source.startswith('default.String') or source == 'unknown',
-                             deep=alias.count('.') > 1))
-        groups.append(dict(name=operation, direction=direction, fields=rows))
+    identity = read_identity(ops)
+    operations = []
+    for key in LABELS:
+        if key in ops and ops[key].get('blocked'):
+            raise ValueError(f'{key} SDK 未绑定，请核对 inspect')
+        if key in ops or key in READ:
+            operations.append(key)
     env = Environment(loader=FileSystemLoader(HERE / 'helpers'), undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters['literal'] = lambda s: json.dumps(s, ensure_ascii=False)
     return env.get_template('draft.java.j2').render(
-        c=dict(c, operations=ops), identity=identity, code=code, module=module, groups=groups, supported=SUPPORTED, labels=LABELS,
-        path=path or f'{module}/{slug}', permission=permission or f'{module}:{key}')
+        c=c, identity=identity, code=code, module=module, operations=operations, labels=LABELS,
+        path=path or f'{module}/{slug}', permission=permission or f"erp:{c['group'].lower()}:{code.lower()}")
+
+
+def read_identity(ops):
+    inputs = ops.get('read', {}).get('inputs', {})
+    if len(inputs) != 1 or next(iter(inputs.values()))['kind'] != 'String':
+        raise ValueError('技术边界：Read 需要单一字符串键，请 inspect 后独立处理复合身份')
+    return next(iter(inputs))

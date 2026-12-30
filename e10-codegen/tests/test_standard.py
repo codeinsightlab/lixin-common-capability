@@ -85,7 +85,7 @@ class StandardTest(unittest.TestCase):
     def test_void_requires_independent_contract_and_real_sdk_binding(self):
         op=dict(self.d['ops'][1],value='void',permission='void',label='作废')
         self.d['ops'].append(op)
-        with self.assertRaisesRegex(ValueError,'void'): self.check()
+        self.check()
         self.d['writeContracts']['void']=['doc_no']
         model=self.check()
         action=model['writes'][-1]
@@ -229,9 +229,21 @@ class StandardTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'STANDARD'): self.check()
                 op.update(hook='',source='SDK')
 
-    def test_explicit_writes_only(self):
+    def test_optional_write_contract(self):
         del self.d['writeContracts']['create']
-        with self.assertRaises(ValueError): self.check()
+        self.assertEqual('create', self.check()['edit']['key'])
+
+    def test_auto_fields_and_frontend_boundary(self):
+        self.d.update(site='', identity='', order='', kind='', fields=[], writeContracts={})
+        self.check()
+        self.assertEqual('doc_no', self.d['identity'])
+        self.assertIn('public java.lang.String scopeKey()', backend.signatures(self.d))
+        self.assertTrue(self.d['extraLists']['line'])
+        self.d['fields'][0]['type']='unsupportedWidget'
+        cli.validate(self.d,self.sdk,'backend')
+        with self.assertRaisesRegex(ValueError,'unsupportedWidget'):
+            cli.validate(self.d,self.sdk)
+
 
     def test_incomplete_write(self):
         for fields in ([],['doc_type_no'],['om_site_id'],['om_site_id','doc_type_no','invented']):
@@ -283,8 +295,7 @@ class StandardTest(unittest.TestCase):
         self.assertIn('request.setDocTypeNo(input.header.docTypeNo)',service)
         self.assertNotIn('condition(filters, "doc_type_no"',service)
         field['required']=False
-        with self.assertRaises(ValueError):
-            self.check()
+        self.check()
 
     def test_scope_and_identity(self):
         for k,v in [('kind',''),('site','om_region_id'),('identity','plant_name'),('order','missing desc'),('title','待确认')]:
@@ -329,7 +340,7 @@ class StandardTest(unittest.TestCase):
         self.assertNotIn('visible(',fuzzy)
         self.assertNotIn('query(check)',fuzzy)
         self.assertNotIn('String identity = row.getDocNo()',fuzzy)
-        self.assertIn('condition(filters, "doc_no", "like"',fuzzy)
+        self.assertIn('condition(filters, "doc_no", "like", input.docNo + "%");',fuzzy)
         self.assertNotIn('expectedIdentity',fuzzy)
         field=next(f for f in self.d['fields'] if f['area']=='search' and f['path']==self.d['identity'])
         field['operator']='eq'

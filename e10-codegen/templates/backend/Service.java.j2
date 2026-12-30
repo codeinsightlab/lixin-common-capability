@@ -12,8 +12,10 @@ import {{ packages.VO }}.{{ name }}VO;
 import {{ packages.Business }}.{{ name }}Business;
 {% endif %}
 import {{ p.exception }};
+{% if d.site %}
 import {{ p.factory }};
 import {{ p.security }};
+{% endif %}
 import {{ p.registry }};
 {% for cls in sdkImports %}
 import {{ cls }};
@@ -41,12 +43,20 @@ public class {{ name }}Service {
 {% endif %}
     }
 
+{% if d.site %}
     private String plant() {
         {{ factory }}.required();
         String plant = {{ factory }}.erpPlantCode();
         if (plant == null || plant.trim().isEmpty()) throw new {{ error }}("工厂范围无效");
         return plant;
     }
+{% else %}
+    private String scopeKey() {
+        String key = business.scopeKey();
+        if (key == null || key.trim().isEmpty()) throw new {{ error }}("缺少授权范围");
+        return key;
+    }
+{% endif %}
 
 {% for op in missingOps %}
     public {{ name }}VO.{{ op.vo }} {{ op.method }}({{ name }}DTO.{{ op.dto }} input) {
@@ -63,7 +73,16 @@ public class {{ name }}Service {
         if (input.pageNum < 1 || input.pageSize < 1 || input.pageSize > 100)
             throw new {{ error }}("分页范围无效");
 {% if businessScope %}
+{% if not d.site %}
+        String scope = scopeKey();
+{% endif %}
         ArrayNode filters = business.scopeFilters();
+{% if not d.site %}
+        if (filters == null || filters.size() == 0) throw new {{ error }}("缺少查询范围");
+{% if d.kind %}
+        condition(filters, "doc_type_no", "=", "{{ d.kind }}");
+{% endif %}
+{% endif %}
 {% else %}
         ArrayNode filters = JsonNodeFactory.instance.arrayNode();
         condition(filters, "{{ d.site }}", "=", plant());
@@ -81,7 +100,7 @@ public class {{ name }}Service {
 {% else %}
         if (input.{{ f.name }} != null && !input.{{ f.name }}.toString().trim().isEmpty())
 {% if f.operator == 'like' %}
-            condition(filters, "{{ f.path }}", "like", "%" + input.{{ f.name }} + "%");
+            condition(filters, "{{ f.path }}", "like", input.{{ f.name }} + "%");
 {% else %}
             condition(filters, "{{ f.path }}", "=", input.{{ f.name }}.toString());
 {% endif %}
@@ -104,24 +123,31 @@ public class {{ name }}Service {
         if (!count.isMissingNode() && !count.isNull()) {
             page.total = Long.valueOf(count.asText());
         }
+{% if d.site %}
         page.scope = {{ factory }}.required() + ":" + {{ security }}.getUserId();
+{% else %}
+        page.scope = scope;
+{% endif %}
         return page;
     }
 
 {% endif %}
 {% if read.get('missing') %}
-    private void load(String number, String plant) {
+    private void load(String number{% if d.site %}, String plant{% endif %}) {
         throw new {{ error }}("OAPI {{ read.missing }}缺失，无法核验原单（{{ name }}）");
     }
 {% else %}
-    private {{ read.response }} load(String number, String plant) {
+    private {{ read.response }} load(String number{% if d.site %}, String plant{% endif %}) {
+{% if not d.site %}
+        scopeKey();
+{% endif %}
         if (number == null || number.trim().isEmpty()) throw new {{ error }}("请提供单据身份");
         {{ read.request }} request = new {{ read.request }}();
         request.set{{ read.inputIdentity }}(number);
         List<{{ read.response }}> records = {{ gatewayRef }}.read(request).getRecords();
         if (records.size() != 1) throw new {{ error }}("ERP 未返回唯一单据，请核对原单");
         {{ read.response }} data = records.get(0);
-        if (!number.equals(data.get{{ read.identity }}()) || !plant.equals(data.get{{ read.scope }}()){% if d.kind %} || !"{{ d.kind }}".equals(data.get{{ read.category }}()){% endif %})
+        if (!number.equals(data.get{{ read.identity }}()){% if d.site %} || !plant.equals(data.get{{ read.scope }}()){% endif %}{% if d.kind %} || !"{{ d.kind }}".equals(data.get{{ read.category }}()){% endif %})
             throw new {{ error }}("ERP 详情身份或范围异常");
 {% if readScope %}
         business.checkReadScope(data);
@@ -130,7 +156,7 @@ public class {{ name }}Service {
     }
 
     public {{ name }}VO.Detail read({{ name }}DTO.Action input) {
-        {{ read.response }} data = load(input.{{ d.idName }}, plant());
+        {{ read.response }} data = load(input.{{ d.idName }}{% if d.site %}, plant(){% endif %});
         {{ name }}VO.Detail detail = new {{ name }}VO.Detail();
         detail.header = new {{ name }}VO.Header();
 {% for f in fields.header %}
@@ -143,19 +169,32 @@ public class {{ name }}Service {
 {% for f in fields.line %}
                 result.{{ f.name }} = row.get{{ f.access }}();
 {% endfor %}
+{% for f in d.extraLists.get('line', []) %}
+                result.{{ f.name }} = row.get{{ f.name|first|upper }}{{ f.name[1:] }}();
+{% endfor %}
                 detail.lines.add(result);
             }
         }
 {% endif %}
+{% for f in d.extraLists.get('read', []) %}
+        detail.{{ f.name }} = data.get{{ f.name|first|upper }}{{ f.name[1:] }}();
+{% endfor %}
         return detail;
     }
 {% endif %}
 {% for op in writes %}
 
     public {{ name }}VO.Result {{ op.method }}({{ name }}DTO.{{ op.dto }} input) {
+{% if d.site %}
         String plant = plant();
+{% elif not op.identity %}
+        scopeKey();
+{% endif %}
         {{ op.request }} request = new {{ op.request }}();
 {% if op.key in ('create','update') %}
+{% for f in d.extraLists.get(op.key, []) %}
+        request.set{{ f.name|first|upper }}{{ f.name[1:] }}(input.{{ f.name }});
+{% endfor %}
         if (input.header == null || input.lines == null) throw new {{ error }}("请提供表头和明细");
 {% for f in op.header %}
         request.set{{ f.access }}(input.header.{{ f.name }});
@@ -177,7 +216,7 @@ public class {{ name }}Service {
 {% endif %}
 {% if op.identity %}
         String expected = request.get{{ op.identity }}();
-        load(expected, plant);
+        load(expected{% if d.site %}, plant{% endif %});
 {% endif %}
 {% if op.scope %}
         request.set{{ op.scope }}(plant);

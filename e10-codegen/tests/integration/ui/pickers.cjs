@@ -65,13 +65,14 @@ async function test() {
     assert.equal(call.method,'get')
     assert.deepEqual(call.params,{...filters,pageNum:2,pageSize:size})
     if(route==='stock') {
-      assert.equal(f.displayField,'itemName')
-      assert.deepEqual(f.copyLine(rows.stock), {itemNo:'M1',itemName:'Item',itemSpec:'Spec',warehouseName:'Warehouse',
+      assert.equal(f.displayField,'_display_itemNo')
+      assert.deepEqual(f.copyLine(rows.stock), {itemNo:'M1',_display_itemNo:'Item',itemSpec:'Spec',
         warehouseNo:'WH1',businessUnitNo:'EA',businessUnitName:'件',lotNo:'L1',storageSpacesNo:'B1',itemFeatureNo:'F1'})
     } else if(route==='employees' || route==='warehouses') {
       const draft={}
       f.onChange(rows[route][value],draft,rows[route])
-      assert.deepEqual(draft,route==='employees'?{departmentNo:'D1',employeeName:'A'}:{limitWarehouseName:'Warehouse'})
+      if(route==='employees') assert.equal(f.selectedNameField,'employeeName')
+      assert.deepEqual(draft,route==='employees'?{departmentNo:'D1'}:{limitWarehouseName:'Warehouse'})
     }
   }
   assert.equal(calls.length,4)

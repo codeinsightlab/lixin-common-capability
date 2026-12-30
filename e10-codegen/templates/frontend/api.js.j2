@@ -13,7 +13,7 @@ export function pager() {
   return async ({ filters, pageSize, pageNum, removed = 0 }) => {
     const current = ++version
     const page = await query({ ...filters, pageNum, pageSize })
-    if (!page.scope) throw new Error('列表缺少工厂及用户范围')
+    if (!page.scope) throw new Error('{{ '列表缺少工厂及用户范围' if d.site else '列表缺少业务范围标识' }}')
     const key = JSON.stringify([page.scope, filters, pageSize])
     let total = page.total
     if (total == null && pageNum > 1) {

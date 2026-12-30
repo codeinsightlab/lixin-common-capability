@@ -40,20 +40,24 @@ def discover(folder):
 def load(file, side='both'):
     config=json.loads(file.read_text())
     base=file.parent
+    if side in ('metadata','backend'):
+        config.pop('capabilities',None)
     if isinstance(config.get('capabilities'),str):
         resource=safe(base,config['capabilities'])
         config['capabilities']=json.loads(resource.read_text(encoding='utf-8'))
         if not isinstance(config['capabilities'],dict):
             raise ValueError('公共能力文件应为 JSON 对象')
     if 'documents' not in config and config['backend'].get('groupByOapi'):
+        config['discover']=True
         config['documents']=discover(external(base,config.get('definitions','.')))
     sdk=dict(config['sdk'])
     for key in ('jar','index'):
         if key in sdk:
             sdk[key]=str(external(base,sdk[key]))
     sdk['classpath']=[str(external(base,p)) for p in sdk.get('classpath',[])]
-    b,f=config['backend'],config['frontend']
-    back,ui=external(base,b['root']),external(base,f['root'])
+    b=config['backend']
+    f=config.setdefault('frontend', {}) if side in ('metadata','backend') else config['frontend']
+    back,ui=external(base,b['root']),external(base,f.get('root','.'))
     if not back.is_dir() or (side in ('both','frontend') and not ui.is_dir()):
         raise ValueError('请先创建已授权的目标工程根目录')
     if side in ('both','backend') and b.get('pom'):
@@ -96,7 +100,7 @@ def group_package(b, doc):
     return f"{b['basePackage']}.{group}.{code}", f'{group}/{code}/{name}'
 
 
-def layout(d,doc,b,f,location):
+def layout(d,doc,b,f,location,side='both'):
     grouped, definition = location
     name=d['code']
     base=grouped or b['basePackage']+'.'+d['module']+'.generated.'+name.lower()
@@ -109,6 +113,8 @@ def layout(d,doc,b,f,location):
         if not re.fullmatch(r'[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*',p):
             raise ValueError('非法目标包名 '+p)
         paths[k]=source / p.replace('.','/') / (name+k+'.java')
+    if side=='backend':
+        return paths
     folder = Path(definition).parent if grouped else doc.get('view',d['path'])
     view=Path(f.get('viewsDirectory','src/views'))/folder
     paths.update(index=view/'index.vue',business=view/'business.js',model=view/'model.js',
@@ -117,7 +123,7 @@ def layout(d,doc,b,f,location):
         if kind not in ('model','index','api','business') or not value.endswith('.vue' if kind=='index' else '.js'):
             raise ValueError('非法前端文件 '+kind)
         paths[kind]=Path(value)
-    d['imports']=dict(f['imports'])
+    d['imports']=dict(f.get('imports',{}))
     for k in ('model','business','api'):
         rel=os.path.relpath(paths[k].with_suffix(''),paths['index'].parent).replace(os.sep,'/')
         d['imports'][k]=rel if rel.startswith('.') else './'+rel
